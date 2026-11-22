@@ -1,0 +1,112 @@
+---
+slug: "meron-0-6-0"
+version: "0.6.0"
+title: "Meron 0.6.0 brings two-way sync to calendars, contacts, and tasks"
+publishedAt: "2026-11-22"
+readingTime: "3 min read"
+summary: "Edit events, contacts, and tasks in Meron on desktop and sync changes back to your provider. On desktop and mobile, forward matching mail with rules and choose what appears below a conversation."
+highlights:
+  - "Sync calendars with CalDAV or Google Calendar"
+  - "Edit address books from CardDAV or Google Contacts"
+  - "Sync CalDAV task lists and Google Tasks"
+  - "Forward matching mail with rules and customize the conversation footer"
+image: "/screenshots/blog/meron-060-calendar-sync.webp"
+releaseBadge: "Release · v0.6.0"
+---
+
+<PostSection>
+
+Move a meeting, update a phone number, or check off a task in Meron. With two-way sync on desktop, those changes go back to the connected service, and changes made elsewhere show up in Meron.
+
+Version 0.6.0 is also available on mobile. Both desktop and mobile gain automatic forwarding for matching mail and new options for the bottom of a conversation.
+
+</PostSection>
+
+<PostSection>
+
+## Set up the calendars you want to use
+
+On desktop, open **Settings → Calendars & tasks** to connect a CalDAV server or sign in to Google Calendar. Meron can discover CalDAV settings from existing mail accounts. Choose which calendars to sync, then use the calendar list to show or hide them and give each a color. You can also create, rename, or delete calendars and choose how often Meron syncs.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-calendar-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-calendar-sync-dark.webp"
+  alt="Calendar month view with the Studio and Personal calendars listed on the left and their events marked in blue and green"
+  width={2560}
+  height={1600}
+/>
+
+When you edit an event, use the time picker to set its start and end or build a custom repeat schedule, such as the last Friday of each month. You can also import and export `.ics` files to move a calendar, a single event, or a recurring series.
+
+</PostSection>
+
+<PostSection>
+
+## Edit contacts in your synced address books
+
+Click the title in the desktop Contacts view and choose **Manage address books…** to connect CardDAV or Google Contacts. Use the same menu to switch between address books, **All contacts**, and **Other contacts** from your mail. If you already connected Google Calendar, Calendar and Contacts share a Google sign-in.
+
+Add or edit a contact and Meron saves the changes back to the address book. You can keep a Markdown note with a synced contact or save a private note on your device.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-contacts-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-contacts-sync-dark.webp"
+  alt="Contacts panel showing a Studio Directory contact and a formatted note with a list of project details"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Turn an email into a task you can finish elsewhere
+
+Connect CalDAV task lists or Google Tasks in **Settings → Calendars & tasks**. Google Tasks is managed from the Google Calendar account card. When an email needs follow-up, add it to a synced task list. Set a due date on your desktop and check it off from another device connected to the same service.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-tasks-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-tasks-sync-dark.webp"
+  alt="Studio task list next to a mail conversation, with due dates and one task in the expanded Completed section"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Let a rule forward matching mail
+
+Add a **Forward to** action to a mail rule. For example, match messages from a supplier and forward them to a shared orders inbox. Meron sends the forward from the account that received the message, with the original attached. The rule runs when Meron syncs mail on your desktop or mobile device.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-forwarding-rule.webp"
+  darkSrc="/screenshots/blog/meron-060-forwarding-rule-dark.webp"
+  alt="Rule editor matching messages with Invoice in the subject and an attachment, with a billing address entered in Forward to"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## More ways to read and triage mail
+
+- **Conversation footer.** In **Settings → Messages → Bottom of conversation**, choose a quick-reply box, a row of action buttons, or an empty footer. You can still reach message actions in the header.
+- **Spam and unread mail.** Choose **Mark as spam** from the desktop thread menu or the mobile conversation menu. On desktop, you can also right-click the unified inbox to mark all its messages as read.
+- **Remote content and avatars.** Use the button in the message header to show blocked content or allow it for that sender. Meron also saves sender avatars locally on desktop and Android.
+- **Composer fixes.** Sending with <Key>⌘Enter</Key> or <Key>Ctrl+Enter</Key> no longer inserts an extra line break. This release also fixes duplicate pasted images and pasted links.
+
+See the [full changelog](/changelog) for storage, packaging, and other platform fixes.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Get Meron 0.6.0"
+  text="Download Meron for desktop or mobile. Meron is free and open source."
+  download="Download Meron"
+  changelog="View changelog"
+  github="GitHub releases"
+/>

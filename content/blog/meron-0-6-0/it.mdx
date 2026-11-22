@@ -1,0 +1,112 @@
+---
+slug: "meron-0-6-0"
+version: "0.6.0"
+title: "Meron 0.6.0 porta la sincronizzazione bidirezionale per calendari, contatti e attività"
+publishedAt: "2026-11-22"
+readingTime: "3 min di lettura"
+summary: "Modifica eventi, contatti e attività in Meron su desktop e sincronizza le modifiche con il tuo provider. Su desktop e mobile, inoltra i messaggi corrispondenti con le regole e scegli cosa mostrare sotto una conversazione."
+highlights:
+  - "Sincronizza i calendari con CalDAV o Google Calendar"
+  - "Modifica le rubriche da CardDAV o Contatti Google"
+  - "Sincronizza gli elenchi di attività CalDAV e Google Tasks"
+  - "Inoltra i messaggi corrispondenti con le regole e personalizza il piè di conversazione"
+image: "/screenshots/blog/meron-060-calendar-sync.webp"
+releaseBadge: "Rilascio · v0.6.0"
+---
+
+<PostSection>
+
+Sposta una riunione, aggiorna un numero di telefono o spunta un'attività in Meron. Con la sincronizzazione bidirezionale su desktop, queste modifiche tornano al servizio collegato e quelle fatte altrove compaiono in Meron.
+
+La versione 0.6.0 è disponibile anche su mobile. Sia desktop sia mobile aggiungono l'inoltro automatico per i messaggi corrispondenti e nuove opzioni per la parte inferiore di una conversazione.
+
+</PostSection>
+
+<PostSection>
+
+## Configura i calendari che vuoi usare
+
+Su desktop, apri **Impostazioni → Calendari e attività** per collegare un server CalDAV o accedere a Google Calendar. Meron può rilevare automaticamente le impostazioni CalDAV dagli account email esistenti. Scegli quali calendari sincronizzare, poi usa l'elenco dei calendari per mostrarli o nasconderli e assegnare a ciascuno un colore. Puoi anche creare, rinominare o eliminare calendari e decidere con quale frequenza Meron sincronizza.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-calendar-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-calendar-sync-dark.webp"
+  alt="Vista mensile del calendario con i calendari Studio e Personal elencati a sinistra e i loro eventi evidenziati in blu e verde"
+  width={2560}
+  height={1600}
+/>
+
+Quando modifichi un evento, usa il selettore orario per impostare inizio e fine o crea una ricorrenza personalizzata, come l'ultimo venerdì di ogni mese. Puoi anche importare ed esportare file `.ics` per spostare un calendario, un singolo evento o una serie ricorrente.
+
+</PostSection>
+
+<PostSection>
+
+## Modifica i contatti nelle rubriche sincronizzate
+
+Fai clic sul titolo nella vista Contatti su desktop e scegli **Gestisci rubriche…** per collegare CardDAV o Contatti Google. Usa lo stesso menu per passare tra le rubriche, **Tutti i contatti** e **Altri contatti** dalle tue email. Se hai già collegato Google Calendar, Calendario e Contatti condividono lo stesso accesso Google.
+
+Aggiungi o modifica un contatto e Meron salva le modifiche nella rubrica. Puoi tenere una nota in Markdown con un contatto sincronizzato oppure salvare una nota privata sul tuo dispositivo.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-contacts-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-contacts-sync-dark.webp"
+  alt="Pannello Contatti che mostra un contatto di Studio Directory e una nota formattata con un elenco di dettagli del progetto"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Trasforma un'email in un'attività da completare altrove
+
+Collega elenchi di attività CalDAV o Google Tasks in **Impostazioni → Calendari e attività**. Google Tasks si gestisce dalla scheda account di Google Calendar. Quando un'email richiede un seguito, aggiungila a un elenco di attività sincronizzato. Imposta una data di scadenza su desktop e spuntala da un altro dispositivo collegato allo stesso servizio.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-tasks-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-tasks-sync-dark.webp"
+  alt="Elenco attività Studio accanto a una conversazione email, con date di scadenza e un'attività nella sezione espansa Completate"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Lascia che una regola inoltri i messaggi corrispondenti
+
+Aggiungi l'azione **Inoltra a** a una regola email. Per esempio, intercetta i messaggi di un fornitore e inoltrali a una casella condivisa per gli ordini. Meron invia l'inoltro dall'account che ha ricevuto il messaggio, allegando l'originale. La regola viene eseguita quando Meron sincronizza la posta su desktop o mobile.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-forwarding-rule.webp"
+  darkSrc="/screenshots/blog/meron-060-forwarding-rule-dark.webp"
+  alt="Editor di regole che abbina i messaggi con Invoice nell'oggetto e un allegato, con un indirizzo di fatturazione inserito in Inoltra a"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Più modi per leggere e organizzare la posta
+
+- **Piè di conversazione.** In **Impostazioni → Messaggi → Fondo della conversazione**, scegli un riquadro di risposta rapida, una fila di pulsanti di azione o un piè di pagina vuoto. Le azioni del messaggio restano sempre disponibili nell'intestazione.
+- **Spam e posta non letta.** Scegli **Segna come spam** dal menu della discussione su desktop o dal menu della conversazione su mobile. Su desktop puoi anche fare clic destro sulla posta in arrivo unificata per segnare tutti i messaggi come letti.
+- **Contenuti remoti e avatar.** Usa il pulsante nell'intestazione del messaggio per mostrare i contenuti bloccati o consentirli per quel mittente. Meron salva inoltre localmente gli avatar dei mittenti su desktop e Android.
+- **Correzioni dell'editor.** L'invio con <Key>⌘Enter</Key> o <Key>Ctrl+Enter</Key> non inserisce più un'interruzione di riga extra. Questo rilascio corregge anche le immagini incollate duplicate e i link incollati.
+
+Consulta il [changelog completo](/changelog) per correzioni su archiviazione, pacchetti e altre piattaforme.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Scarica Meron 0.6.0"
+  text="Scarica Meron per desktop o mobile. Meron è gratuito e open source."
+  download="Scarica Meron"
+  changelog="Vedi il changelog"
+  github="GitHub Releases"
+/>

@@ -1,0 +1,112 @@
+---
+slug: "meron-0-6-0"
+version: "0.6.0"
+title: "Meron 0.6.0 bringt Zwei-Wege-Synchronisierung für Kalender, Kontakte und Aufgaben"
+publishedAt: "2026-11-22"
+readingTime: "3 Min. Lesezeit"
+summary: "Bearbeiten Sie Termine, Kontakte und Aufgaben in Meron auf dem Desktop und synchronisieren Sie Änderungen zurück zu Ihrem Anbieter. Auf Desktop und Mobilgeräten lassen sich passende E-Mails per Regel weiterleiten und die Fußzeile unter einer Konversation anpassen."
+highlights:
+  - "Kalender mit CalDAV oder Google Kalender synchronisieren"
+  - "Adressbücher aus CardDAV oder Google Kontakte bearbeiten"
+  - "CalDAV-Aufgabenlisten und Google Tasks synchronisieren"
+  - "Passende E-Mails per Regel weiterleiten und die Konversations-Fußzeile anpassen"
+image: "/screenshots/blog/meron-060-calendar-sync.webp"
+releaseBadge: "Release · v0.6.0"
+---
+
+<PostSection>
+
+Verschieben Sie einen Termin, aktualisieren Sie eine Telefonnummer oder haken Sie eine Aufgabe in Meron ab. Mit der Zwei-Wege-Synchronisierung auf dem Desktop werden diese Änderungen an den verbundenen Dienst zurückgespielt, und Änderungen von anderen Geräten erscheinen direkt in Meron.
+
+Version 0.6.0 ist auch für Mobilgeräte verfügbar. Sowohl Desktop als auch Mobilgeräte erhalten automatische Weiterleitung für passende E-Mails und neue Optionen für den Bereich unterhalb einer Konversation.
+
+</PostSection>
+
+<PostSection>
+
+## Richten Sie die Kalender ein, die Sie nutzen möchten
+
+Öffnen Sie auf dem Desktop **Einstellungen → Kalender & Aufgaben**, um einen CalDAV-Server zu verbinden oder sich bei Google Kalender anzumelden. Meron kann CalDAV-Einstellungen automatisch aus bestehenden E-Mail-Konten ermitteln. Wählen Sie aus, welche Kalender synchronisiert werden sollen, blenden Sie sie in der Kalenderliste ein oder aus und weisen Sie jedem eine Farbe zu. Sie können Kalender außerdem erstellen, umbenennen oder löschen und festlegen, wie oft Meron synchronisiert.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-calendar-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-calendar-sync-dark.webp"
+  alt="Monatsansicht des Kalenders mit den links aufgeführten Kalendern Studio und Personal und ihren blau und grün markierten Terminen"
+  width={2560}
+  height={1600}
+/>
+
+Beim Bearbeiten eines Termins legen Sie über die Zeitauswahl Start und Ende fest oder erstellen eine eigene Wiederholungsregel, zum Beispiel jeden letzten Freitag im Monat. Zudem können Sie `.ics`-Dateien importieren und exportieren, um einen Kalender, einen einzelnen Termin oder eine Terminserie zu übertragen.
+
+</PostSection>
+
+<PostSection>
+
+## Kontakte in synchronisierten Adressbüchern bearbeiten
+
+Klicken Sie in der Desktop-Kontaktansicht auf den Titel und wählen Sie **Adressbücher verwalten…**, um CardDAV oder Google Kontakte zu verbinden. Über dasselbe Menü wechseln Sie zwischen Adressbüchern, **Alle Kontakte** und **Weitere Kontakte** aus Ihren E-Mails. Wenn Sie Google Kalender bereits verbunden haben, teilen sich Kalender und Kontakte eine Google-Anmeldung.
+
+Fügen Sie einen Kontakt hinzu oder bearbeiten Sie ihn – Meron speichert die Änderungen direkt im Adressbuch. Zu einem synchronisierten Kontakt können Sie eine Markdown-Notiz pflegen oder eine private Notiz nur auf Ihrem Gerät speichern.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-contacts-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-contacts-sync-dark.webp"
+  alt="Kontaktbereich mit einem Kontakt aus Studio Directory und einer formatierten Notiz mit einer Liste von Projektdetails"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Eine E-Mail in eine Aufgabe verwandeln, die Sie überall erledigen können
+
+Verbinden Sie CalDAV-Aufgabenlisten oder Google Tasks unter **Einstellungen → Kalender & Aufgaben**. Google Tasks wird über die Kontokarte von Google Kalender verwaltet. Wenn eine E-Mail eine Nachverfolgung erfordert, fügen Sie sie einer synchronisierten Aufgabenliste hinzu. Legen Sie am Desktop ein Fälligkeitsdatum fest und haken Sie die Aufgabe auf einem anderen Gerät ab, das mit demselben Dienst verbunden ist.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-tasks-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-tasks-sync-dark.webp"
+  alt="Aufgabenliste Studio neben einer E-Mail-Konversation mit Fälligkeitsdaten und einer Aufgabe im aufgeklappten Bereich Erledigt"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Passende E-Mails per Regel weiterleiten
+
+Fügen Sie einer E-Mail-Regel die Aktion **Weiterleiten an** hinzu. So können Sie etwa Nachrichten eines Lieferanten erkennen und an ein gemeinsames Bestellpostfach weiterleiten. Meron sendet die Weiterleitung über das Konto, das die Nachricht empfangen hat, und hängt das Original an. Die Regel wird ausgeführt, sobald Meron auf dem Desktop oder Mobilgerät E-Mails synchronisiert.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-forwarding-rule.webp"
+  darkSrc="/screenshots/blog/meron-060-forwarding-rule-dark.webp"
+  alt="Regeleditor für Nachrichten mit Invoice im Betreff und einem Anhang sowie einer Rechnungsadresse im Feld Weiterleiten an"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Weitere Verbesserungen beim Lesen und Sortieren
+
+- **Konversations-Fußzeile.** Wählen Sie unter **Einstellungen → Nachrichten → Ende der Konversation** zwischen einem Schnellantwortfeld, einer Reihe von Aktionsschaltflächen oder einer leeren Fußzeile. Nachrichtenaktionen bleiben weiterhin in der Kopfzeile erreichbar.
+- **Spam und ungelesene E-Mails.** Wählen Sie **Als Spam markieren** im Desktop-Thread-Menü oder im mobilen Konversationsmenü. Auf dem Desktop können Sie zudem den gemeinsamen Posteingang mit der rechten Maustaste anklicken, um alle Nachrichten als gelesen zu markieren.
+- **Externe Inhalte und Avatare.** Nutzen Sie die Schaltfläche in der Nachrichtenkopfzeile, um blockierte Inhalte anzuzeigen oder für diesen Absender zuzulassen. Meron speichert Absender-Avatare jetzt zudem lokal auf Desktop und Android.
+- **Korrekturen im Editor.** Das Senden mit <Key>⌘Enter</Key> oder <Key>Ctrl+Enter</Key> fügt keinen zusätzlichen Zeilenumbruch mehr ein. Dieses Release behebt außerdem doppelt eingefügte Bilder und eingefügte Links.
+
+Weitere Speicher-, Paketierungs- und Plattformkorrekturen finden Sie im [vollständigen Changelog](/changelog).
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.6.0 herunterladen"
+  text="Laden Sie Meron für Desktop oder Mobilgeräte herunter. Meron ist kostenlos und Open Source."
+  download="Meron herunterladen"
+  changelog="Changelog ansehen"
+  github="GitHub Releases"
+/>

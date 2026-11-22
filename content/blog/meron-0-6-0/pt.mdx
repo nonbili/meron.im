@@ -1,0 +1,112 @@
+---
+slug: "meron-0-6-0"
+version: "0.6.0"
+title: "O Meron 0.6.0 traz sincronização bidirecional para calendários, contactos e tarefas"
+publishedAt: "2026-11-22"
+readingTime: "3 min de leitura"
+summary: "Edite eventos, contactos e tarefas no Meron para computador e sincronize as alterações de volta para o seu fornecedor. No computador e no telemóvel, reencaminhe e-mails correspondentes com regras e escolha o que aparece abaixo de uma conversa."
+highlights:
+  - "Sincronize calendários com CalDAV ou Google Calendar"
+  - "Edite livros de endereços a partir de CardDAV ou Contactos Google"
+  - "Sincronize listas de tarefas CalDAV e Google Tasks"
+  - "Reencaminhe e-mails correspondentes com regras e personalize o rodapé da conversa"
+image: "/screenshots/blog/meron-060-calendar-sync.webp"
+releaseBadge: "Lançamento · v0.6.0"
+---
+
+<PostSection>
+
+Mova uma reunião, atualize um número de telefone ou marque uma tarefa como concluída no Meron. Com a sincronização bidirecional no computador, essas alterações regressam ao serviço ligado e as alterações feitas noutro local aparecem no Meron.
+
+A versão 0.6.0 também está disponível para telemóvel. Tanto o computador como o telemóvel ganham reencaminhamento automático para mensagens correspondentes e novas opções para a parte inferior de uma conversa.
+
+</PostSection>
+
+<PostSection>
+
+## Configure os calendários que quer usar
+
+No computador, abra **Definições → Calendários e tarefas** para ligar um servidor CalDAV ou iniciar sessão no Google Calendar. O Meron consegue detetar definições CalDAV a partir de contas de e-mail existentes. Escolha que calendários sincronizar e use a lista de calendários para os mostrar ou ocultar e atribuir uma cor a cada um. Também pode criar, renomear ou eliminar calendários e definir a frequência de sincronização.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-calendar-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-calendar-sync-dark.webp"
+  alt="Vista mensal do calendário com os calendários Studio e Personal à esquerda e os respetivos eventos assinalados a azul e verde"
+  width={2560}
+  height={1600}
+/>
+
+Ao editar um evento, use o seletor de hora para definir início e fim ou crie uma repetição personalizada, como a última sexta-feira de cada mês. Também pode importar e exportar ficheiros `.ics` para mover um calendário, um evento único ou uma série recorrente.
+
+</PostSection>
+
+<PostSection>
+
+## Edite contactos nos seus livros de endereços sincronizados
+
+Clique no título na vista Contactos no computador e escolha **Gerir livros de endereços…** para ligar CardDAV ou Contactos Google. Use o mesmo menu para alternar entre livros de endereços, **Todos os contactos** e **Outros contactos** do seu e-mail. Se já ligou o Google Calendar, o Calendário e os Contactos partilham o mesmo início de sessão Google.
+
+Adicione ou edite um contacto e o Meron guarda as alterações de volta no livro de endereços. Pode manter uma nota em Markdown num contacto sincronizado ou guardar uma nota privada no seu dispositivo.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-contacts-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-contacts-sync-dark.webp"
+  alt="Painel de contactos a mostrar um contacto de Studio Directory e uma nota formatada com uma lista de detalhes do projeto"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Transforme um e-mail numa tarefa que pode concluir noutro local
+
+Ligue listas de tarefas CalDAV ou Google Tasks em **Definições → Calendários e tarefas**. O Google Tasks é gerido a partir do cartão de conta do Google Calendar. Quando um e-mail precisar de acompanhamento, adicione-o a uma lista de tarefas sincronizada. Defina uma data limite no computador e marque-a como concluída noutro dispositivo ligado ao mesmo serviço.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-tasks-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-tasks-sync-dark.webp"
+  alt="Lista de tarefas Studio junto a uma conversa de e-mail, com datas limite e uma tarefa na secção expandida Concluídas"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Deixe uma regra reencaminhar e-mails correspondentes
+
+Adicione uma ação **Reencaminhar para** a uma regra de e-mail. Por exemplo, selecione mensagens de um fornecedor e reencaminhe-as para uma caixa de entrada partilhada de encomendas. O Meron envia o reencaminhamento a partir da conta que recebeu a mensagem, com o original em anexo. A regra é executada quando o Meron sincroniza o e-mail no computador ou no telemóvel.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-forwarding-rule.webp"
+  darkSrc="/screenshots/blog/meron-060-forwarding-rule-dark.webp"
+  alt="Editor de regras que seleciona mensagens com Invoice no assunto e um anexo, com um endereço de faturação em Reencaminhar para"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Mais formas de ler e organizar o e-mail
+
+- **Rodapé da conversa.** Em **Definições → Mensagens → Parte inferior da conversa**, escolha uma caixa de resposta rápida, uma fila de botões de ação ou um rodapé vazio. Continua a poder aceder às ações da mensagem no cabeçalho.
+- **Spam e e-mail não lido.** Escolha **Marcar como spam** no menu de conversas do computador ou no menu da conversa no telemóvel. No computador, também pode clicar com o botão direito na caixa de entrada unificada para marcar todas as mensagens como lidas.
+- **Conteúdo remoto e avatares.** Use o botão no cabeçalho da mensagem para mostrar conteúdo bloqueado ou permiti-lo para esse remetente. O Meron também guarda localmente os avatares dos remetentes no computador e no Android.
+- **Correções no compositor.** Enviar com <Key>⌘Enter</Key> ou <Key>Ctrl+Enter</Key> já não insere uma quebra de linha extra. Este lançamento também corrige imagens coladas duplicadas e ligações coladas.
+
+Consulte o [histórico completo de versões](/changelog) para correções de armazenamento, empacotamento e outras plataformas.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Obtenha o Meron 0.6.0"
+  text="Descarregue o Meron para computador ou telemóvel. O Meron é gratuito e de código aberto."
+  download="Descarregar Meron"
+  changelog="Ver histórico de versões"
+  github="GitHub Releases"
+/>

@@ -1,0 +1,112 @@
+---
+slug: "meron-0-6-0"
+version: "0.6.0"
+title: "Meron 0.6.0 wprowadza dwukierunkową synchronizację kalendarzy, kontaktów i zadań"
+publishedAt: "2026-11-22"
+readingTime: "3 min czytania"
+summary: "Edytuj wydarzenia, kontakty i zadania w Meronie na komputerze i synchronizuj zmiany z powrotem z dostawcą. Na komputerze i telefonie przekazuj pasujące wiadomości za pomocą reguł i wybierz, co pojawia się pod konwersacją."
+highlights:
+  - "Synchronizuj kalendarze z CalDAV lub Kalendarzem Google"
+  - "Edytuj książki adresowe z CardDAV lub Kontaktów Google"
+  - "Synchronizuj listy zadań CalDAV oraz Google Tasks"
+  - "Przekazuj pasujące wiadomości regułami i dostosuj stopkę konwersacji"
+image: "/screenshots/blog/meron-060-calendar-sync.webp"
+releaseBadge: "Wydanie · v0.6.0"
+---
+
+<PostSection>
+
+Przenieś spotkanie, zaktualizuj numer telefonu albo odhacz zadanie w Meronie. Dzięki dwukierunkowej synchronizacji na komputerze te zmiany trafiają z powrotem do połączonej usługi, a zmiany wprowadzone gdzie indziej pojawiają się w Meronie.
+
+Wersja 0.6.0 jest dostępna również na urządzeniach mobilnych. Zarówno wersja na komputer, jak i mobilna zyskują automatyczne przekazywanie pasujących wiadomości oraz nowe opcje dla dolnej części konwersacji.
+
+</PostSection>
+
+<PostSection>
+
+## Skonfiguruj kalendarze, których chcesz używać
+
+Na komputerze otwórz **Ustawienia → Kalendarze i zadania**, aby połączyć serwer CalDAV lub zalogować się do Kalendarza Google. Meron potrafi wykryć ustawienia CalDAV z istniejących kont pocztowych. Wybierz kalendarze do synchronizacji, a następnie na liście kalendarzy pokazuj je lub ukrywaj i nadawaj każdemu kolor. Możesz też tworzyć, zmieniać nazwy i usuwać kalendarze oraz wybrać częstotliwość synchronizacji.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-calendar-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-calendar-sync-dark.webp"
+  alt="Widok miesiąca w kalendarzu z kalendarzami Studio i Personal po lewej oraz ich wydarzeniami oznaczonymi na niebiesko i zielono"
+  width={2560}
+  height={1600}
+/>
+
+Podczas edycji wydarzenia skorzystaj z wyboru godziny, aby ustawić początek i koniec, lub utwórz własny harmonogram powtarzania, na przykład w ostatni piątek każdego miesiąca. Możesz także importować i eksportować pliki `.ics`, aby przenieść kalendarz, pojedyncze wydarzenie lub serię cykliczną.
+
+</PostSection>
+
+<PostSection>
+
+## Edytuj kontakty w zsynchronizowanych książkach adresowych
+
+Kliknij tytuł w widoku Kontakty na komputerze i wybierz **Zarządzaj książkami adresowymi…**, aby połączyć CardDAV lub Kontakty Google. W tym samym menu przełączysz się między książkami adresowymi, widokiem **Wszystkie kontakty** oraz **Innymi kontaktami** z poczty. Jeśli masz już połączony Kalendarz Google, Kalendarz i Kontakty korzystają z tego samego logowania Google.
+
+Dodaj lub edytuj kontakt, a Meron zapisze zmiany z powrotem w książce adresowej. Przy zsynchronizowanym kontakcie możesz trzymać notatkę w Markdown albo zapisać prywatną notatkę wyłącznie na swoim urządzeniu.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-contacts-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-contacts-sync-dark.webp"
+  alt="Panel Kontaktów pokazujący kontakt z Studio Directory oraz sformatowaną notatkę z listą szczegółów projektu"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Zamień e-mail w zadanie, które dokończysz w innym miejscu
+
+Połącz listy zadań CalDAV lub Google Tasks w **Ustawienia → Kalendarze i zadania**. Usługą Google Tasks zarządzasz z karty konta Kalendarza Google. Gdy wiadomość wymaga dalszych działań, dodaj ją do zsynchronizowanej listy zadań. Ustaw termin na komputerze i odhacz zadanie z innego urządzenia podłączonego do tej samej usługi.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-tasks-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-tasks-sync-dark.webp"
+  alt="Lista zadań Studio obok konwersacji pocztowej, z terminami wykonania i jednym zadaniem w rozwiniętej sekcji Ukończone"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Pozwól regule przekazywać pasujące wiadomości
+
+Dodaj akcję **Przekaż do** do reguły pocztowej. Na przykład dopasuj wiadomości od dostawcy i przekazuj je do wspólnej skrzynki zamówień. Meron wysyła przekazaną wiadomość z konta, które ją otrzymało, z oryginałem w załączniku. Reguła uruchamia się, gdy Meron synchronizuje pocztę na komputerze lub urządzeniu mobilnym.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-forwarding-rule.webp"
+  darkSrc="/screenshots/blog/meron-060-forwarding-rule-dark.webp"
+  alt="Edytor reguł dopasowujący wiadomości ze słowem Invoice w temacie i załącznikiem, z adresem rozliczeniowym w polu Przekaż do"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Więcej sposobów na czytanie i porządkowanie poczty
+
+- **Stopka konwersacji.** W **Ustawienia → Wiadomości → Dół konwersacji** wybierz pole szybkiej odpowiedzi, pasek przycisków akcji albo pustą stopkę. Akcje wiadomości pozostają dostępne w nagłówku.
+- **Spam i nieprzeczytane.** Wybierz **Oznacz jako spam** w menu wątku na komputerze lub menu konwersacji na telefonie. Na komputerze możesz także kliknąć prawym przyciskiem wspólną skrzynkę odbiorczą, aby oznaczyć wszystkie jej wiadomości jako przeczytane.
+- **Treści zdalne i awatary.** Użyj przycisku w nagłówku wiadomości, aby pokazać zablokowane treści lub zezwolić na nie dla tego nadawcy. Meron zapisuje też lokalnie awatary nadawców na komputerze i Androidzie.
+- **Poprawki edytora.** Wysyłanie skrótem <Key>⌘Enter</Key> lub <Key>Ctrl+Enter</Key> nie wstawia już dodatkowego przejścia do nowej linii. Wydanie usuwa także problem zduplikowanych wklejanych obrazów i wklejanych linków.
+
+Zobacz [pełną listę zmian](/changelog), aby sprawdzić poprawki pamięci, pakietów i innych platform.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Pobierz Meron 0.6.0"
+  text="Pobierz Meron na komputer lub telefon. Meron jest darmowy i otwartoźródłowy."
+  download="Pobierz Meron"
+  changelog="Zobacz listę zmian"
+  github="Wydania na GitHubie"
+/>

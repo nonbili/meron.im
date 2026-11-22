@@ -1,0 +1,112 @@
+---
+slug: "meron-0-6-0"
+version: "0.6.0"
+title: "Meron 0.6.0 takvimler, kişiler ve görevler için çift yönlü eşitleme getiriyor"
+publishedAt: "2026-11-22"
+readingTime: "3 dk okuma süresi"
+summary: "Masaüstünde Meron üzerinden etkinlikleri, kişileri ve görevleri düzenleyin ve değişiklikleri sağlayıcınızla eşitleyin. Masaüstü ve mobilde kurallarla eşleşen postaları iletin ve bir görüşmenin altında ne görüneceğini seçin."
+highlights:
+  - "Takvimleri CalDAV veya Google Takvim ile eşitleyin"
+  - "CardDAV veya Google Kişiler adres defterlerini düzenleyin"
+  - "CalDAV görev listelerini ve Google Görevler'i eşitleyin"
+  - "Kurallarla eşleşen postaları iletin ve görüşme alt bilgisini özelleştirin"
+image: "/screenshots/blog/meron-060-calendar-sync.webp"
+releaseBadge: "Sürüm · v0.6.0"
+---
+
+<PostSection>
+
+Meron'da bir toplantıyı taşıyın, bir telefon numarasını güncelleyin veya bir görevi tamamlandı olarak işaretleyin. Masaüstündeki çift yönlü eşitleme sayesinde bu değişiklikler bağlı hizmete geri gönderilir ve başka yerde yapılan değişiklikler Meron'da görünür.
+
+0.6.0 sürümü mobilde de kullanılabilir. Hem masaüstü hem de mobil, eşleşen postalar için otomatik iletme ve görüşmenin alt kısmı için yeni seçenekler kazanıyor.
+
+</PostSection>
+
+<PostSection>
+
+## Kullanmak istediğiniz takvimleri kurun
+
+Masaüstünde bir CalDAV sunucusu bağlamak veya Google Takvim'de oturum açmak için **Ayarlar → Takvimler ve görevler** bölümünü açın. Meron, mevcut e-posta hesaplarından CalDAV ayarlarını otomatik olarak bulabilir. Hangi takvimlerin eşitleneceğini seçin, ardından takvim listesini kullanarak bunları gösterin veya gizleyin ve her birine bir renk verin. Ayrıca takvim oluşturabilir, yeniden adlandırabilir, silebilir ve Meron'un ne sıklıkla eşitleme yapacağını belirleyebilirsiniz.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-calendar-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-calendar-sync-dark.webp"
+  alt="Solda Studio ve Personal takvimlerinin listelendiği ve etkinliklerinin mavi ile yeşil renklerle işaretlendiği aylık takvim görünümü"
+  width={2560}
+  height={1600}
+/>
+
+Bir etkinliği düzenlerken başlangıç ve bitişi ayarlamak için saat seçiciyi kullanın veya her ayın son cuması gibi özel bir yineleme düzeni oluşturun. Bir takvimi, tek bir etkinliği veya yinelenen bir seriyi taşımak için `.ics` dosyalarını içe ve dışa aktarabilirsiniz.
+
+</PostSection>
+
+<PostSection>
+
+## Eşitlenmiş adres defterlerindeki kişileri düzenleyin
+
+Masaüstü Kişiler görünümünde başlığa tıklayın ve CardDAV veya Google Kişiler'i bağlamak için **Adres defterlerini yönet…** seçeneğini seçin. Adres defterleri, **Tüm kişiler** ve postalarınızdaki **Diğer kişiler** arasında geçiş yapmak için aynı menüyü kullanın. Google Takvim'i zaten bağladıysanız Takvim ve Kişiler aynı Google oturumunu paylaşır.
+
+Bir kişi ekleyin veya düzenleyin; Meron değişiklikleri adres defterine geri kaydeder. Eşitlenmiş bir kişiyle birlikte bir Markdown notu tutabilir veya cihazınızda özel bir not saklayabilirsiniz.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-contacts-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-contacts-sync-dark.webp"
+  alt="Bir Studio Directory kişisini ve proje ayrıntılarının listesini içeren biçimlendirilmiş bir notu gösteren Kişiler paneli"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Bir e-postayı başka yerde tamamlayabileceğiniz bir göreve dönüştürün
+
+**Ayarlar → Takvimler ve görevler** altında CalDAV görev listelerini veya Google Görevler'i bağlayın. Google Görevler, Google Takvim hesap kartından yönetilir. Bir e-posta takip gerektirdiğinde onu eşitlenmiş bir görev listesine ekleyin. Masaüstünde bir bitiş tarihi belirleyin ve aynı hizmete bağlı başka bir cihazdan tamamlandı olarak işaretleyin.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-tasks-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-tasks-sync-dark.webp"
+  alt="Bir e-posta görüşmesinin yanında bitiş tarihleri ve genişletilmiş Tamamlananlar bölümünde bir görev bulunan Studio görev listesi"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Eşleşen postaları bir kuralla iletin
+
+Bir posta kuralına **Şuraya ilet** eylemi ekleyin. Örneğin, bir tedarikçiden gelen iletileri eşleştirip paylaşılan bir sipariş gelen kutusuna iletebilirsiniz. Meron, iletmeyi iletiyi alan hesaptan ve orijinal iletiyi ek olarak ekleyerek gönderir. Kural, Meron masaüstü veya mobil cihazınızda postaları eşitlediğinde çalışır.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-forwarding-rule.webp"
+  darkSrc="/screenshots/blog/meron-060-forwarding-rule-dark.webp"
+  alt="Konusunda Invoice geçen ve eki bulunan iletileri eşleştiren, Şuraya ilet alanına fatura adresi girilmiş kural düzenleyici"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Postaları okumanın ve düzenlemenin daha fazla yolu
+
+- **Görüşme alt bilgisi.** **Ayarlar → İletiler → Görüşmenin alt kısmı** bölümünde hızlı yanıt kutusu, eylem düğmeleri satırı veya boş alt bilgi seçin. İleti eylemlerine üst bilgiden de ulaşmaya devam edebilirsiniz.
+- **Spam ve okunmamış postalar.** Masaüstü konu menüsünden veya mobil görüşme menüsünden **Spam olarak işaretle** seçeneğini kullanın. Masaüstünde, tüm iletilerini okundu olarak işaretlemek için birleşik gelen kutusuna sağ tıklayabilirsiniz.
+- **Uzak içerik ve avatarlar.** Engellenen içeriği göstermek veya o gönderen için izin vermek amacıyla ileti üst bilgisindeki düğmeyi kullanın. Meron ayrıca masaüstü ve Android'de gönderen avatarlarını yerel olarak kaydeder.
+- **Oluşturucu düzeltmeleri.** <Key>⌘Enter</Key> veya <Key>Ctrl+Enter</Key> ile göndermek artık fazladan satır sonu eklemiyor. Bu sürüm ayrıca yinelenen yapıştırılmış görselleri ve yapıştırılmış bağlantıları da düzeltiyor.
+
+Depolama, paketleme ve diğer platform düzeltmeleri için [tam değişiklik günlüğüne](/changelog) göz atın.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.6.0'ı Edinin"
+  text="Masaüstü veya mobil için Meron'u indirin. Meron ücretsiz ve açık kaynaklıdır."
+  download="Meron'u İndir"
+  changelog="Değişiklik Günlüğünü Gör"
+  github="GitHub Sürümleri"
+/>

@@ -1,0 +1,112 @@
+---
+slug: "meron-0-6-0"
+version: "0.6.0"
+title: "Meron 0.6.0, 캘린더·연락처·할 일 양방향 동기화 지원"
+publishedAt: "2026-11-22"
+readingTime: "3분 분량"
+summary: "데스크톱용 Meron에서 일정, 연락처, 할 일을 편집하고 변경 사항을 공급자와 동기화하세요. 데스크톱과 모바일에서는 규칙으로 조건에 맞는 메일을 전달하고 대화 하단에 표시할 항목을 선택할 수 있습니다."
+highlights:
+  - "CalDAV 또는 Google 캘린더와 캘린더 동기화"
+  - "CardDAV 또는 Google 주소록에서 주소록 편집"
+  - "CalDAV 할 일 목록 및 Google Tasks 동기화"
+  - "규칙으로 일치하는 메일 자동 전달 및 대화 하단 맞춤 설정"
+image: "/screenshots/blog/meron-060-calendar-sync.webp"
+releaseBadge: "릴리스 · v0.6.0"
+---
+
+<PostSection>
+
+Meron에서 회의 일정을 옮기거나 전화번호를 수정하고 할 일을 완료 표시해 보세요. 데스크톱의 양방향 동기화 덕분에 이러한 변경 사항은 연결된 서비스로 다시 반영되며, 다른 곳에서 변경한 내용도 Meron에 바로 표시됩니다.
+
+0.6.0 버전은 모바일에서도 사용할 수 있습니다. 데스크톱과 모바일 모두 조건에 맞는 메일 자동 전달 기능과 대화 하단을 위한 새로운 옵션이 추가되었습니다.
+
+</PostSection>
+
+<PostSection>
+
+## 사용할 캘린더 설정하기
+
+데스크톱에서 <Strong>설정 → 캘린더 및 할 일</Strong>을 열어 CalDAV 서버를 연결하거나 Google 캘린더에 로그인하세요. Meron은 기존 메일 계정에서 CalDAV 설정을 자동으로 찾을 수 있습니다. 동기화할 캘린더를 선택한 뒤 캘린더 목록에서 표시하거나 숨기고 각 캘린더에 색상을 지정할 수 있습니다. 캘린더를 생성, 이름 변경 또는 삭제하고 동기화 주기도 설정할 수 있습니다.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-calendar-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-calendar-sync-dark.webp"
+  alt="왼쪽에 Studio와 Personal 캘린더가 표시되고 각 일정이 파란색과 초록색으로 표시된 캘린더 월간 보기"
+  width={2560}
+  height={1600}
+/>
+
+일정을 편집할 때는 시간 선택기로 시작과 종료 시각을 지정하거나 매월 마지막 금요일 같은 맞춤 반복 일정을 만들 수 있습니다. 또한 `.ics` 파일을 가져오거나 내보내어 캘린더 전체, 단일 일정 또는 반복 일정을 옮길 수 있습니다.
+
+</PostSection>
+
+<PostSection>
+
+## 동기화된 주소록에서 연락처 편집하기
+
+데스크톱 연락처 보기에서 제목을 클릭하고 <Strong>주소록 관리…</Strong>를 선택해 CardDAV 또는 Google 주소록을 연결하세요. 같은 메뉴에서 여러 주소록, <Strong>모든 연락처</Strong>, 메일에서 가져온 <Strong>기타 연락처</Strong> 사이를 전환할 수 있습니다. 이미 Google 캘린더를 연결했다면 캘린더와 연락처가 동일한 Google 로그인을 공유합니다.
+
+연락처를 추가하거나 편집하면 Meron이 변경 사항을 주소록에 다시 저장합니다. 동기화된 연락처에 Markdown 메모를 함께 보관하거나 기기에만 비공개 메모를 저장할 수도 있습니다.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-contacts-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-contacts-sync-dark.webp"
+  alt="Studio Directory 연락처와 프로젝트 세부 목록이 담긴 서식 있는 메모를 보여 주는 연락처 패널"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 이메일을 다른 곳에서도 끝낼 수 있는 할 일로 바꾸기
+
+<Strong>설정 → 캘린더 및 할 일</Strong>에서 CalDAV 할 일 목록이나 Google Tasks를 연결하세요. Google Tasks는 Google 캘린더 계정 카드에서 관리합니다. 후속 조치가 필요한 이메일은 동기화된 할 일 목록에 추가하세요. 데스크톱에서 마감일을 설정하고 같은 서비스에 연결된 다른 기기에서 완료 표시할 수 있습니다.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-tasks-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-tasks-sync-dark.webp"
+  alt="이메일 대화 옆에 표시된 Studio 할 일 목록, 마감일과 펼쳐진 완료됨 섹션의 할 일 하나가 표시됨"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 규칙으로 조건에 맞는 메일 자동 전달하기
+
+메일 규칙에 <Strong>다음으로 전달</Strong> 동작을 추가하세요. 예를 들어 공급업체에서 온 메시지를 찾아 공용 주문 수신함으로 전달할 수 있습니다. Meron은 메시지를 받은 계정에서 원본을 첨부해 전달합니다. 규칙은 데스크톱이나 모바일 기기에서 메일을 동기화할 때 실행됩니다.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-forwarding-rule.webp"
+  darkSrc="/screenshots/blog/meron-060-forwarding-rule-dark.webp"
+  alt="제목에 Invoice가 포함되고 첨부 파일이 있는 메시지를 일치시키며 다음으로 전달에 청구 주소가 입력된 규칙 편집기"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 메일을 읽고 정리하는 더 다양한 방법
+
+- <Strong>대화 하단 영역.</Strong> <Strong>설정 → 메시지 → 대화 하단</Strong>에서 빠른 답장 상자, 동작 버튼 줄 또는 빈 하단 중 하나를 선택할 수 있습니다. 메시지 동작은 헤더에서도 계속 사용할 수 있습니다.
+- <Strong>스팸 및 읽지 않은 메일.</Strong> 데스크톱 스레드 메뉴나 모바일 대화 메뉴에서 <Strong>스팸으로 표시</Strong>를 선택하세요. 데스크톱에서는 통합 받은편지함을 마우스 오른쪽 버튼으로 클릭해 모든 메시지를 읽음으로 표시할 수도 있습니다.
+- <Strong>원격 콘텐츠 및 아바타.</Strong> 메시지 헤더의 버튼을 사용해 차단된 콘텐츠를 표시하거나 해당 발신자에 대해 허용할 수 있습니다. 또한 데스크톱과 Android에서 발신자 아바타를 로컬에 저장합니다.
+- <Strong>작성기 수정 사항.</Strong> <Key>⌘Enter</Key> 또는 <Key>Ctrl+Enter</Key>로 전송할 때 더 이상 불필요한 줄바꿈이 삽입되지 않습니다. 이 릴리스에서는 붙여넣은 이미지 중복 문제와 붙여넣은 링크 문제도 수정했습니다.
+
+저장소, 패키징 및 기타 플랫폼 수정 사항은 [전체 변경 이력](/changelog)에서 확인하세요.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.6.0 받기"
+  text="데스크톱 또는 모바일용 Meron을 다운로드하세요. Meron은 무료 오픈소스입니다."
+  download="Meron 다운로드"
+  changelog="변경 이력 보기"
+  github="GitHub Releases"
+/>

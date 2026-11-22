@@ -1,0 +1,112 @@
+---
+slug: "meron-0-6-0"
+version: "0.6.0"
+title: "Meron 0.6.0 apporte la synchronisation bidirectionnelle pour les calendriers, contacts et tâches"
+publishedAt: "2026-11-22"
+readingTime: "3 min de lecture"
+summary: "Modifiez vos événements, contacts et tâches dans Meron sur ordinateur et synchronisez vos changements vers votre fournisseur. Sur ordinateur et mobile, transférez les e-mails correspondants avec des règles et choisissez ce qui s'affiche en bas d'une conversation."
+highlights:
+  - "Synchronisez vos calendriers avec CalDAV ou Google Agenda"
+  - "Modifiez vos carnets d'adresses depuis CardDAV ou Google Contacts"
+  - "Synchronisez vos listes de tâches CalDAV et Google Tasks"
+  - "Transférez les e-mails correspondants par règle et personnalisez le pied de conversation"
+image: "/screenshots/blog/meron-060-calendar-sync.webp"
+releaseBadge: "Publication · v0.6.0"
+---
+
+<PostSection>
+
+Déplacez une réunion, mettez à jour un numéro de téléphone ou cochez une tâche dans Meron. Grâce à la synchronisation bidirectionnelle sur ordinateur, ces modifications sont renvoyées vers le service connecté, et celles effectuées ailleurs apparaissent dans Meron.
+
+La version 0.6.0 est également disponible sur mobile. Les versions ordinateur et mobile gagnent toutes deux le transfert automatique pour les e-mails correspondants ainsi que de nouvelles options pour le bas d'une conversation.
+
+</PostSection>
+
+<PostSection>
+
+## Configurez les calendriers que vous souhaitez utiliser
+
+Sur ordinateur, ouvrez **Paramètres → Calendriers et tâches** pour connecter un serveur CalDAV ou vous connecter à Google Agenda. Meron peut détecter automatiquement les paramètres CalDAV à partir de vos comptes de messagerie existants. Choisissez les calendriers à synchroniser, puis utilisez la liste des calendriers pour les afficher ou les masquer et attribuer une couleur à chacun. Vous pouvez aussi créer, renommer ou supprimer des calendriers et choisir la fréquence de synchronisation de Meron.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-calendar-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-calendar-sync-dark.webp"
+  alt="Vue mensuelle du calendrier avec les calendriers Studio et Personal listés à gauche et leurs événements en bleu et vert"
+  width={2560}
+  height={1600}
+/>
+
+Lorsque vous modifiez un événement, utilisez le sélecteur d'heure pour définir le début et la fin ou créez une récurrence personnalisée, comme le dernier vendredi de chaque mois. Vous pouvez également importer et exporter des fichiers `.ics` pour déplacer un calendrier, un événement isolé ou une série récurrente.
+
+</PostSection>
+
+<PostSection>
+
+## Modifiez vos contacts dans vos carnets d'adresses synchronisés
+
+Cliquez sur le titre dans la vue Contacts sur ordinateur et choisissez **Gérer les carnets d'adresses…** pour connecter CardDAV ou Google Contacts. Utilisez le même menu pour basculer entre vos carnets d'adresses, **Tous les contacts** et **Autres contacts** issus de vos e-mails. Si vous avez déjà connecté Google Agenda, Agenda et Contacts partagent la même connexion Google.
+
+Ajoutez ou modifiez un contact et Meron enregistre les changements dans le carnet d'adresses. Vous pouvez conserver une note Markdown avec un contact synchronisé ou enregistrer une note privée sur votre appareil.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-contacts-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-contacts-sync-dark.webp"
+  alt="Panneau Contacts affichant un contact de Studio Directory et une note mise en forme contenant une liste de détails de projet"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Transformez un e-mail en tâche à terminer ailleurs
+
+Connectez des listes de tâches CalDAV ou Google Tasks dans **Paramètres → Calendriers et tâches**. Google Tasks se gère depuis la carte de compte Google Agenda. Lorsqu'un e-mail demande un suivi, ajoutez-le à une liste de tâches synchronisée. Fixez une date d'échéance sur votre ordinateur et cochez-la depuis un autre appareil connecté au même service.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-tasks-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-tasks-sync-dark.webp"
+  alt="Liste de tâches Studio à côté d'une conversation mail, avec des dates d'échéance et une tâche dans la section dépliée Terminées"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Laissez une règle transférer les e-mails correspondants
+
+Ajoutez une action **Transférer à** à une règle de messagerie. Par exemple, détectez les messages d'un fournisseur et transférez-les vers une boîte de commandes partagée. Meron envoie le transfert depuis le compte ayant reçu le message, avec l'original en pièce jointe. La règle s'exécute lorsque Meron synchronise les e-mails sur votre ordinateur ou votre mobile.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-forwarding-rule.webp"
+  darkSrc="/screenshots/blog/meron-060-forwarding-rule-dark.webp"
+  alt="Éditeur de règle correspondant aux messages avec Invoice dans l'objet et une pièce jointe, avec une adresse de facturation saisie dans Transférer à"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Plus de façons de lire et trier vos e-mails
+
+- **Pied de conversation.** Dans **Paramètres → Messages → Bas de la conversation**, choisissez un champ de réponse rapide, une rangée de boutons d'action ou un pied vide. Les actions du message restent accessibles dans l'en-tête.
+- **Spam et messages non lus.** Choisissez **Marquer comme spam** dans le menu de discussion sur ordinateur ou le menu de conversation sur mobile. Sur ordinateur, vous pouvez aussi faire un clic droit sur la boîte de réception unifiée pour marquer tous ses messages comme lus.
+- **Contenu distant et avatars.** Utilisez le bouton dans l'en-tête du message pour afficher le contenu bloqué ou l'autoriser pour cet expéditeur. Meron enregistre aussi localement les avatars des expéditeurs sur ordinateur et Android.
+- **Corrections de l'éditeur.** L'envoi avec <Key>⌘Enter</Key> ou <Key>Ctrl+Enter</Key> n'insère plus de saut de ligne supplémentaire. Cette version corrige également les images collées en double et les liens collés.
+
+Consultez le [journal des modifications complet](/changelog) pour les correctifs de stockage, d'empaquetage et d'autres plateformes.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Obtenir Meron 0.6.0"
+  text="Téléchargez Meron pour ordinateur ou mobile. Meron est gratuit et open source."
+  download="Télécharger Meron"
+  changelog="Voir le journal des modifications"
+  github="GitHub Releases"
+/>

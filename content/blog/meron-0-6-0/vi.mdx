@@ -1,0 +1,112 @@
+---
+slug: "meron-0-6-0"
+version: "0.6.0"
+title: "Meron 0.6.0 mang đồng bộ hai chiều cho lịch, danh bạ và tác vụ"
+publishedAt: "2026-11-22"
+readingTime: "3 phút đọc"
+summary: "Chỉnh sửa sự kiện, liên hệ và tác vụ trong Meron trên máy tính rồi đồng bộ thay đổi trở lại nhà cung cấp của bạn. Trên máy tính và di động, tự động chuyển tiếp thư khớp quy tắc và chọn nội dung hiển thị ở cuối cuộc trò chuyện."
+highlights:
+  - "Đồng bộ lịch với CalDAV hoặc Google Lịch"
+  - "Chỉnh sửa sổ địa chỉ từ CardDAV hoặc Danh bạ Google"
+  - "Đồng bộ danh sách tác vụ CalDAV và Google Tasks"
+  - "Chuyển tiếp thư khớp quy tắc và tùy chỉnh chân trang cuộc trò chuyện"
+image: "/screenshots/blog/meron-060-calendar-sync.webp"
+releaseBadge: "Phát hành · v0.6.0"
+---
+
+<PostSection>
+
+Dời một cuộc họp, cập nhật số điện thoại hoặc đánh dấu hoàn thành một tác vụ ngay trong Meron. Với tính năng đồng bộ hai chiều trên máy tính, các thay đổi đó được đồng bộ ngược lại dịch vụ đã kết nối, và những thay đổi thực hiện ở nơi khác cũng xuất hiện trong Meron.
+
+Phiên bản 0.6.0 cũng đã có mặt trên di động. Cả bản máy tính lẫn di động đều có thêm tính năng tự động chuyển tiếp cho thư khớp điều kiện và các tùy chọn mới cho phần cuối cuộc trò chuyện.
+
+</PostSection>
+
+<PostSection>
+
+## Thiết lập các lịch bạn muốn dùng
+
+Trên máy tính, mở **Cài đặt → Lịch & tác vụ** để kết nối máy chủ CalDAV hoặc đăng nhập Google Lịch. Meron có thể tự động tìm cài đặt CalDAV từ các tài khoản email hiện có. Chọn lịch muốn đồng bộ, sau đó dùng danh sách lịch để hiện hoặc ẩn và đặt màu cho từng lịch. Bạn cũng có thể tạo, đổi tên hoặc xóa lịch và chọn tần suất đồng bộ của Meron.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-calendar-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-calendar-sync-dark.webp"
+  alt="Chế độ xem tháng của lịch với hai lịch Studio và Personal ở bên trái cùng các sự kiện được đánh dấu màu xanh dương và xanh lá"
+  width={2560}
+  height={1600}
+/>
+
+Khi chỉnh sửa sự kiện, dùng bộ chọn thời gian để đặt giờ bắt đầu và kết thúc hoặc tạo lịch lặp lại tùy chỉnh, chẳng hạn thứ Sáu cuối cùng của mỗi tháng. Bạn cũng có thể nhập và xuất tệp `.ics` để di chuyển cả lịch, một sự kiện riêng lẻ hoặc chuỗi sự kiện lặp lại.
+
+</PostSection>
+
+<PostSection>
+
+## Chỉnh sửa liên hệ trong sổ địa chỉ đã đồng bộ
+
+Nhấp vào tiêu đề trong chế độ xem Danh bạ trên máy tính và chọn **Quản lý sổ địa chỉ…** để kết nối CardDAV hoặc Danh bạ Google. Dùng cùng menu đó để chuyển giữa các sổ địa chỉ, **Tất cả liên hệ** và **Liên hệ khác** từ email của bạn. Nếu đã kết nối Google Lịch, Lịch và Danh bạ sẽ dùng chung một lần đăng nhập Google.
+
+Thêm hoặc sửa liên hệ và Meron sẽ lưu thay đổi trở lại sổ địa chỉ. Bạn có thể lưu ghi chú Markdown cùng một liên hệ đã đồng bộ hoặc lưu ghi chú riêng tư trên thiết bị của mình.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-contacts-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-contacts-sync-dark.webp"
+  alt="Bảng Danh bạ hiển thị một liên hệ từ Studio Directory và ghi chú có định dạng chứa danh sách chi tiết dự án"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Biến email thành tác vụ để hoàn thành ở nơi khác
+
+Kết nối danh sách tác vụ CalDAV hoặc Google Tasks trong **Cài đặt → Lịch & tác vụ**. Google Tasks được quản lý từ thẻ tài khoản Google Lịch. Khi một email cần theo dõi tiếp, hãy thêm nó vào danh sách tác vụ đã đồng bộ. Đặt hạn chót trên máy tính và đánh dấu hoàn thành từ thiết bị khác kết nối cùng dịch vụ.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-tasks-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-tasks-sync-dark.webp"
+  alt="Danh sách tác vụ Studio bên cạnh một cuộc trò chuyện email, có ngày đến hạn và một tác vụ trong mục Đã hoàn thành đang mở rộng"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Để quy tắc tự động chuyển tiếp thư phù hợp
+
+Thêm hành động **Chuyển tiếp tới** vào một quy tắc thư. Ví dụ, lọc thư từ nhà cung cấp và chuyển tiếp chúng đến hộp thư đơn hàng dùng chung. Meron gửi thư chuyển tiếp từ tài khoản đã nhận thư kèm theo thư gốc dưới dạng tệp đính kèm. Quy tắc chạy khi Meron đồng bộ thư trên máy tính hoặc thiết bị di động của bạn.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-forwarding-rule.webp"
+  darkSrc="/screenshots/blog/meron-060-forwarding-rule-dark.webp"
+  alt="Trình chỉnh sửa quy tắc lọc các thư có Invoice trong tiêu đề và có tệp đính kèm, với địa chỉ thanh toán được nhập trong mục Chuyển tiếp tới"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Thêm nhiều cách đọc và xử lý thư
+
+- **Chân trang cuộc trò chuyện.** Trong **Cài đặt → Thư → Cuối cuộc trò chuyện**, chọn khung trả lời nhanh, hàng nút hành động hoặc chân trang trống. Bạn vẫn có thể truy cập các hành động thư ngay ở phần đầu thư.
+- **Thư rác và thư chưa đọc.** Chọn **Đánh dấu là thư rác** từ menu chuỗi thư trên máy tính hoặc menu cuộc trò chuyện trên di động. Trên máy tính, bạn cũng có thể nhấp chuột phải vào hộp thư đến hợp nhất để đánh dấu tất cả thư là đã đọc.
+- **Nội dung từ xa và ảnh đại diện.** Dùng nút ở phần đầu thư để hiển thị nội dung bị chặn hoặc cho phép với người gửi đó. Meron cũng lưu cục bộ ảnh đại diện người gửi trên máy tính và Android.
+- **Sửa lỗi trình soạn thư.** Gửi bằng <Key>⌘Enter</Key> hoặc <Key>Ctrl+Enter</Key> không còn chèn thêm dòng trống thừa. Bản phát hành này cũng khắc phục lỗi dán ảnh bị trùng và lỗi dán liên kết.
+
+Xem [nhật ký thay đổi đầy đủ](/changelog) để biết thêm các bản sửa lỗi về lưu trữ, đóng gói và các nền tảng khác.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Tải Meron 0.6.0"
+  text="Tải Meron cho máy tính hoặc di động. Meron hoàn toàn miễn phí và là mã nguồn mở."
+  download="Tải Meron"
+  changelog="Xem nhật ký thay đổi"
+  github="Bản phát hành GitHub"
+/>

@@ -1,0 +1,112 @@
+---
+slug: "meron-0-6-0"
+version: "0.6.0"
+title: "Meron 0.6.0 brengt tweerichtingssynchronisatie voor agenda's, contacten en taken"
+publishedAt: "2026-11-22"
+readingTime: "3 min leestijd"
+summary: "Bewerk afspraken, contacten en taken in Meron op desktop en synchroniseer wijzigingen terug naar je provider. Op desktop en mobiel stuur je overeenkomende e-mails automatisch door met regels en kies je wat onder een gesprek verschijnt."
+highlights:
+  - "Synchroniseer agenda's met CalDAV of Google Agenda"
+  - "Bewerk adresboeken vanuit CardDAV of Google Contacten"
+  - "Synchroniseer CalDAV-takenlijsten en Google Tasks"
+  - "Stuur overeenkomende e-mails door met regels en pas de gespreksvoettekst aan"
+image: "/screenshots/blog/meron-060-calendar-sync.webp"
+releaseBadge: "Release · v0.6.0"
+---
+
+<PostSection>
+
+Verplaats een vergadering, werk een telefoonnummer bij of vink een taak af in Meron. Met tweerichtingssynchronisatie op desktop worden die wijzigingen teruggestuurd naar de gekoppelde dienst, en wijzigingen die elders zijn gemaakt verschijnen in Meron.
+
+Versie 0.6.0 is ook beschikbaar op mobiel. Zowel desktop als mobiel krijgen automatisch doorsturen voor overeenkomende e-mails en nieuwe opties voor de onderkant van een gesprek.
+
+</PostSection>
+
+<PostSection>
+
+## Stel de agenda's in die je wilt gebruiken
+
+Open op desktop **Instellingen → Agenda's en taken** om een CalDAV-server te koppelen of in te loggen bij Google Agenda. Meron kan CalDAV-instellingen automatisch detecteren vanuit bestaande e-mailaccounts. Kies welke agenda's je wilt synchroniseren en gebruik daarna de agendalijst om ze te tonen of te verbergen en elk een kleur te geven. Je kunt ook agenda's aanmaken, hernoemen of verwijderen en bepalen hoe vaak Meron synchroniseert.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-calendar-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-calendar-sync-dark.webp"
+  alt="Maandoverzicht van de agenda met links de agenda's Studio en Personal en hun afspraken in blauw en groen"
+  width={2560}
+  height={1600}
+/>
+
+Gebruik bij het bewerken van een afspraak de tijdkiezer voor begin- en eindtijd of stel een aangepast herhalingsschema in, zoals de laatste vrijdag van elke maand. Je kunt ook `.ics`-bestanden importeren en exporteren om een agenda, een losse afspraak of een herhalende reeks te verplaatsen.
+
+</PostSection>
+
+<PostSection>
+
+## Bewerk contacten in je gesynchroniseerde adresboeken
+
+Klik op de titel in de desktopweergave Contacten en kies **Adresboeken beheren…** om CardDAV of Google Contacten te koppelen. Gebruik hetzelfde menu om te schakelen tussen adresboeken, **Alle contacten** en **Overige contacten** uit je e-mail. Als je Google Agenda al hebt gekoppeld, delen Agenda en Contacten één Google-aanmelding.
+
+Voeg een contact toe of bewerk het en Meron slaat de wijzigingen direct op in het adresboek. Je kunt een Markdown-notitie bewaren bij een gesynchroniseerd contact of een privénotitie op je eigen apparaat opslaan.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-contacts-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-contacts-sync-dark.webp"
+  alt="Contactenpaneel met een contact uit Studio Directory en een opgemaakte notitie met een lijst van projectdetails"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Maak van een e-mail een taak die je elders kunt afronden
+
+Koppel CalDAV-takenlijsten of Google Tasks in **Instellingen → Agenda's en taken**. Google Tasks beheer je vanuit de accountkaart van Google Agenda. Wanneer een e-mail opvolging vraagt, voeg je die toe aan een gesynchroniseerde takenlijst. Stel op desktop een vervaldatum in en vink de taak af vanaf een ander apparaat dat met dezelfde dienst is gekoppeld.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-tasks-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-tasks-sync-dark.webp"
+  alt="Studio-takenlijst naast een e-mailgesprek, met vervaldatums en één taak in de uitgeklapte sectie Voltooid"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Laat een regel overeenkomende e-mails doorsturen
+
+Voeg de actie **Doorsturen naar** toe aan een e-mailregel. Herken bijvoorbeeld berichten van een leverancier en stuur ze door naar een gedeelde bestelinbox. Meron verstuurt het doorgestuurde bericht vanaf het account dat de e-mail ontving, met het origineel als bijlage. De regel wordt uitgevoerd wanneer Meron e-mail synchroniseert op desktop of mobiel.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-forwarding-rule.webp"
+  darkSrc="/screenshots/blog/meron-060-forwarding-rule-dark.webp"
+  alt="Regeleditor die berichten met Invoice in het onderwerp en een bijlage herkent, met een facturatieadres ingevuld bij Doorsturen naar"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Meer manieren om e-mail te lezen en te ordenen
+
+- **Gespreksvoettekst.** Kies in **Instellingen → Berichten → Onderkant van gesprek** voor een vak voor snel antwoorden, een rij actieknoppen of een lege voettekst. Berichtacties blijven bereikbaar in de koptekst.
+- **Spam en ongelezen e-mail.** Kies **Markeren als spam** via het desktop-threadmenu of het mobiele gespreksmenu. Op desktop kun je ook met rechts klikken op de gezamenlijke inbox om alle berichten als gelezen te markeren.
+- **Externe inhoud en avatars.** Gebruik de knop in de berichtkop om geblokkeerde inhoud te tonen of voor die afzender toe te staan. Meron slaat avatars van afzenders bovendien lokaal op op desktop en Android.
+- **Oplossingen in de editor.** Verzenden met <Key>⌘Enter</Key> of <Key>Ctrl+Enter</Key> voegt geen extra regelovergang meer toe. Deze release lost ook dubbele geplakte afbeeldingen en geplakte links op.
+
+Bekijk de [volledige changelog](/changelog) voor verbeteringen aan opslag, pakketten en andere platformen.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Download Meron 0.6.0"
+  text="Download Meron voor desktop of mobiel. Meron is gratis en open source."
+  download="Meron downloaden"
+  changelog="Bekijk changelog"
+  github="GitHub-releases"
+/>

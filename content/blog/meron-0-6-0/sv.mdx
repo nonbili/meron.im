@@ -1,0 +1,112 @@
+---
+slug: "meron-0-6-0"
+version: "0.6.0"
+title: "Meron 0.6.0 ger tvåvägssynkronisering för kalendrar, kontakter och uppgifter"
+publishedAt: "2026-11-22"
+readingTime: "3 min läsning"
+summary: "Redigera händelser, kontakter och uppgifter i Meron på datorn och synkronisera ändringar tillbaka till din leverantör. På dator och mobil kan du vidarebefordra matchande mejl med regler och välja vad som visas under en konversation."
+highlights:
+  - "Synkronisera kalendrar med CalDAV eller Google Kalender"
+  - "Redigera adressböcker från CardDAV eller Google Kontakter"
+  - "Synkronisera CalDAV-uppgiftslistor och Google Tasks"
+  - "Vidarebefordra matchande mejl med regler och anpassa konversationsfoten"
+image: "/screenshots/blog/meron-060-calendar-sync.webp"
+releaseBadge: "Utgåva · v0.6.0"
+---
+
+<PostSection>
+
+Flytta ett möte, uppdatera ett telefonnummer eller bocka av en uppgift i Meron. Med tvåvägssynkronisering på datorn skickas ändringarna tillbaka till den anslutna tjänsten, och ändringar som görs på annat håll dyker upp i Meron.
+
+Version 0.6.0 finns även för mobil. Både dator och mobil får automatisk vidarebefordran för matchande mejl och nya alternativ för nederkanten av en konversation.
+
+</PostSection>
+
+<PostSection>
+
+## Ställ in de kalendrar du vill använda
+
+På datorn öppnar du **Inställningar → Kalendrar och uppgifter** för att ansluta en CalDAV-server eller logga in på Google Kalender. Meron kan automatiskt hitta CalDAV-inställningar från befintliga mejlkonton. Välj vilka kalendrar som ska synkroniseras och använd sedan kalenderlistan för att visa eller dölja dem och ge varje kalender en färg. Du kan även skapa, byta namn på eller ta bort kalendrar och välja hur ofta Meron synkroniserar.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-calendar-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-calendar-sync-dark.webp"
+  alt="Månadsvy i kalendern med kalendrarna Studio och Personal till vänster och deras händelser markerade i blått och grönt"
+  width={2560}
+  height={1600}
+/>
+
+När du redigerar en händelse använder du tidsväljaren för start och slut eller skapar ett anpassat upprepningsschema, som sista fredagen i varje månad. Du kan också importera och exportera `.ics`-filer för att flytta en kalender, en enskild händelse eller en återkommande serie.
+
+</PostSection>
+
+<PostSection>
+
+## Redigera kontakter i dina synkroniserade adressböcker
+
+Klicka på rubriken i Kontaktvyn på datorn och välj **Hantera adressböcker…** för att ansluta CardDAV eller Google Kontakter. Använd samma meny för att växla mellan adressböcker, **Alla kontakter** och **Andra kontakter** från din e-post. Om du redan har anslutit Google Kalender delar Kalender och Kontakter samma Google-inloggning.
+
+Lägg till eller redigera en kontakt så sparar Meron ändringarna tillbaka i adressboken. Du kan spara en Markdown-anteckning med en synkroniserad kontakt eller spara en privat anteckning lokalt på din enhet.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-contacts-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-contacts-sync-dark.webp"
+  alt="Kontaktpanelen som visar en kontakt från Studio Directory och en formaterad anteckning med en lista över projektdetaljer"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Gör ett mejl till en uppgift du kan slutföra någon annanstans
+
+Anslut CalDAV-uppgiftslistor eller Google Tasks i **Inställningar → Kalendrar och uppgifter**. Google Tasks hanteras från kontokortet för Google Kalender. När ett mejl kräver uppföljning lägger du till det i en synkroniserad uppgiftslista. Sätt ett förfallodatum på datorn och bocka av det från en annan enhet ansluten till samma tjänst.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-tasks-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-tasks-sync-dark.webp"
+  alt="Uppgiftslistan Studio bredvid en mejlkonversation, med förfallodatum och en uppgift i den expanderade sektionen Slutförda"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Låt en regel vidarebefordra matchande mejl
+
+Lägg till åtgärden **Vidarebefordra till** i en mejlregel. Du kan till exempel matcha meddelanden från en leverantör och vidarebefordra dem till en delad orderinkorg. Meron skickar vidarebefordran från kontot som tog emot meddelandet, med originalet bifogat. Regeln körs när Meron synkroniserar e-post på datorn eller mobilen.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-forwarding-rule.webp"
+  darkSrc="/screenshots/blog/meron-060-forwarding-rule-dark.webp"
+  alt="Regelredigerare som matchar meddelanden med Invoice i ämnet och en bilaga, med en faktureringsadress ifylld i Vidarebefordra till"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Fler sätt att läsa och hantera e-post
+
+- **Konversationsfot.** Under **Inställningar → Meddelanden → Nederkant av konversation** väljer du en snabbsvarsruta, en rad med åtgärdsknappar eller en tom sidfot. Du når fortfarande meddelandeåtgärder i rubriken.
+- **Skräppost och oläst e-post.** Välj **Markera som skräppost** i trådmenyn på datorn eller konversationsmenyn på mobilen. På datorn kan du också högerklicka på den gemensamma inkorgen för att markera alla meddelanden som lästa.
+- **Fjärrinnehåll och avatarer.** Använd knappen i meddelanderubriken för att visa blockerat innehåll eller tillåta det för den avsändaren. Meron sparar även avsändaravatarer lokalt på datorn och Android.
+- **Fixar i redigeraren.** Att skicka med <Key>⌘Enter</Key> eller <Key>Ctrl+Enter</Key> infogar inte längre en extra radbrytning. Utgåvan åtgärdar också duplicerade inklistrade bilder och inklistrade länkar.
+
+Se den [fullständiga ändringsloggen](/changelog) för korrigeringar kring lagring, paketering och andra plattformar.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Skaffa Meron 0.6.0"
+  text="Ladda ner Meron för dator eller mobil. Meron är gratis och har öppen källkod."
+  download="Ladda ner Meron"
+  changelog="Visa ändringslogg"
+  github="GitHub Releases"
+/>

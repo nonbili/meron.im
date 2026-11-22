@@ -1,0 +1,112 @@
+---
+slug: "meron-0-6-0"
+version: "0.6.0"
+title: "Meron 0.6.0 ievieš divvirzienu sinhronizāciju kalendāriem, kontaktiem un uzdevumiem"
+publishedAt: "2026-11-22"
+readingTime: "3 min lasīšanai"
+summary: "Rediģējiet notikumus, kontaktus un uzdevumus Meron datora lietotnē un sinhronizējiet izmaiņas atpakaļ pie pakalpojumu sniedzēja. Datorā un mobilajā lietotnē pārsūtiet atbilstošos e-pastus ar noteikumiem un izvēlieties, kas rādās zem sarunas."
+highlights:
+  - "Sinhronizējiet kalendārus ar CalDAV vai Google kalendāru"
+  - "Rediģējiet adrešu grāmatas no CardDAV vai Google kontaktiem"
+  - "Sinhronizējiet CalDAV uzdevumu sarakstus un Google Tasks"
+  - "Pārsūtiet atbilstošos e-pastus ar noteikumiem un pielāgojiet sarunas kājeni"
+image: "/screenshots/blog/meron-060-calendar-sync.webp"
+releaseBadge: "Laidiens · v0.6.0"
+---
+
+<PostSection>
+
+Pārceliet sapulci, atjauniniet tālruņa numuru vai atzīmējiet uzdevumu kā izpildītu lietotnē Meron. Ar divvirzienu sinhronizāciju datorā šīs izmaiņas tiek nosūtītas atpakaļ uz piesaistīto pakalpojumu, un citur veiktās izmaiņas parādās Meron.
+
+Versija 0.6.0 ir pieejama arī mobilajās ierīcēs. Gan datora, gan mobilā versija iegūst automātisku pārsūtīšanu atbilstošajiem e-pastiem un jaunas opcijas sarunas apakšdaļai.
+
+</PostSection>
+
+<PostSection>
+
+## Iestatiet kalendārus, kurus vēlaties izmantot
+
+Datorā atveriet **Iestatījumi → Kalendāri un uzdevumi**, lai pievienotu CalDAV serveri vai pierakstītos Google kalendārā. Meron var automātiski noteikt CalDAV iestatījumus no esošajiem e-pasta kontiem. Izvēlieties, kurus kalendārus sinhronizēt, pēc tam kalendāru sarakstā tos parādiet vai paslēpiet un piešķiriet katram krāsu. Varat arī izveidot, pārdēvēt vai dzēst kalendārus un izvēlēties sinhronizācijas biežumu.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-calendar-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-calendar-sync-dark.webp"
+  alt="Kalendāra mēneša skats ar kalendāriem Studio un Personal kreisajā pusē un to notikumiem zilā un zaļā krāsā"
+  width={2560}
+  height={1600}
+/>
+
+Rediģējot notikumu, izmantojiet laika atlasītāju sākuma un beigu norādīšanai vai izveidojiet pielāgotu atkārtošanās grafiku, piemēram, katra mēneša pēdējā piektdienā. Varat arī importēt un eksportēt `.ics` failus, lai pārvietotu kalendāru, atsevišķu notikumu vai atkārtotu sēriju.
+
+</PostSection>
+
+<PostSection>
+
+## Rediģējiet kontaktus sinhronizētajās adrešu grāmatās
+
+Datora Kontaktu skatā noklikšķiniet uz virsraksta un izvēlieties **Pārvaldīt adrešu grāmatas…**, lai pievienotu CardDAV vai Google kontaktus. Izmantojiet to pašu izvēlni, lai pārslēgtos starp adrešu grāmatām, **Visi kontakti** un **Citi kontakti** no jūsu e-pastiem. Ja jau esat pievienojis Google kalendāru, Kalendārs un Kontakti izmanto vienu Google pierakstīšanos.
+
+Pievienojiet vai rediģējiet kontaktu, un Meron saglabās izmaiņas atpakaļ adrešu grāmatā. Sinhronizētam kontaktam varat pievienot Markdown piezīmi vai saglabāt privātu piezīmi savā ierīcē.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-contacts-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-contacts-sync-dark.webp"
+  alt="Kontaktu panelis ar Studio Directory kontaktu un formatētu piezīmi, kurā ir projekta detaļu saraksts"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Pārvērtiet e-pastu uzdevumā, ko varat pabeigt citur
+
+Pievienojiet CalDAV uzdevumu sarakstus vai Google Tasks sadaļā **Iestatījumi → Kalendāri un uzdevumi**. Google Tasks tiek pārvaldīts Google kalendāra konta kartītē. Kad e-pastam nepieciešama tālāka rīcība, pievienojiet to sinhronizētam uzdevumu sarakstam. Iestatiet izpildes termiņu datorā un atzīmējiet uzdevumu kā pabeigtu citā ierīcē, kas pieslēgta tam pašam pakalpojumam.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-tasks-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-tasks-sync-dark.webp"
+  alt="Studio uzdevumu saraksts blakus e-pasta sarunai ar termiņiem un vienu uzdevumu izvērstajā sadaļā Pabeigtie"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Ļaujiet noteikumam pārsūtīt atbilstošos e-pastus
+
+Pievienojiet e-pasta noteikumam darbību **Pārsūtīt uz**. Piemēram, atlasiet piegādātāja ziņojumus un pārsūtiet tos uz koplietotu pasūtījumu iesūtni. Meron nosūta pārsūtījumu no konta, kas saņēma ziņojumu, pievienojot oriģinālu kā pielikumu. Noteikums darbojas, kad Meron sinhronizē pastu datorā vai mobilajā ierīcē.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-forwarding-rule.webp"
+  darkSrc="/screenshots/blog/meron-060-forwarding-rule-dark.webp"
+  alt="Noteikumu redaktors, kas atlasa ziņojumus ar Invoice temata rindā un pielikumu, ar norēķinu adresi laukā Pārsūtīt uz"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Vairāk veidu, kā lasīt un šķirot e-pastu
+
+- **Sarunas kājene.** Sadaļā **Iestatījumi → Ziņojumi → Sarunas apakšdaļa** izvēlieties ātrās atbildes lodziņu, darbību pogu rindu vai tukšu kājeni. Ziņojuma darbības joprojām ir pieejamas galvenē.
+- **Mēstules un nelasītie e-pasti.** Izvēlieties **Atzīmēt kā mēstuli** datora pavedienu izvēlnē vai mobilajā sarunas izvēlnē. Datorā varat arī ar peles labo pogu noklikšķināt uz apvienotās iesūtnes, lai atzīmētu visus tās ziņojumus kā lasītus.
+- **Attālais saturs un avatari.** Izmantojiet pogu ziņojuma galvenē, lai parādītu bloķēto saturu vai atļautu to šim sūtītājam. Meron arī saglabā sūtītāju avatarus lokāli datorā un Android ierīcēs.
+- **Redaktora labojumi.** Nosūtīšana ar <Key>⌘Enter</Key> vai <Key>Ctrl+Enter</Key> vairs nepievieno lieku rindas pārtraukumu. Šis laidiens arī novērš dubultu ielīmētu attēlu un ielīmētu saišu problēmas.
+
+Skatiet [pilnu izmaiņu žurnālu](/changelog), lai uzzinātu par krātuves, pakošanas un citiem platformu labojumiem.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Iegūstiet Meron 0.6.0"
+  text="Lejupielādējiet Meron datoram vai mobilajai ierīcei. Meron ir bezmaksas un atvērtā koda programma."
+  download="Lejupielādēt Meron"
+  changelog="Skatīt izmaiņu žurnālu"
+  github="GitHub laidieni"
+/>

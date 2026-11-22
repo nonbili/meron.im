@@ -1,0 +1,112 @@
+---
+slug: "meron-0-6-0"
+version: "0.6.0"
+title: "Meron 0.6.0 menghadirkan sinkronisasi dua arah untuk kalender, kontak, dan tugas"
+publishedAt: "2026-11-22"
+readingTime: "3 mnt waktu baca"
+summary: "Edit acara, kontak, dan tugas di Meron versi desktop dan sinkronkan perubahan kembali ke penyedia Anda. Di desktop dan seluler, teruskan email yang cocok dengan aturan dan pilih apa yang tampil di bawah percakapan."
+highlights:
+  - "Sinkronkan kalender dengan CalDAV atau Google Kalender"
+  - "Edit buku alamat dari CardDAV atau Google Kontak"
+  - "Sinkronkan daftar tugas CalDAV dan Google Tasks"
+  - "Teruskan email yang cocok dengan aturan dan sesuaikan footer percakapan"
+image: "/screenshots/blog/meron-060-calendar-sync.webp"
+releaseBadge: "Rilis · v0.6.0"
+---
+
+<PostSection>
+
+Pindahkan rapat, perbarui nomor telepon, atau centang tugas di Meron. Dengan sinkronisasi dua arah di desktop, perubahan tersebut dikirim kembali ke layanan yang terhubung, dan perubahan yang dibuat di tempat lain akan muncul di Meron.
+
+Versi 0.6.0 juga tersedia di seluler. Baik desktop maupun seluler mendapatkan penerusan otomatis untuk email yang cocok serta opsi baru untuk bagian bawah percakapan.
+
+</PostSection>
+
+<PostSection>
+
+## Siapkan kalender yang ingin Anda gunakan
+
+Di desktop, buka **Pengaturan → Kalender & tugas** untuk menghubungkan server CalDAV atau masuk ke Google Kalender. Meron dapat menemukan pengaturan CalDAV secara otomatis dari akun email yang ada. Pilih kalender mana yang akan disinkronkan, lalu gunakan daftar kalender untuk menampilkan atau menyembunyikannya serta memberi warna pada masing-masing. Anda juga dapat membuat, mengganti nama, atau menghapus kalender dan memilih seberapa sering Meron melakukan sinkronisasi.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-calendar-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-calendar-sync-dark.webp"
+  alt="Tampilan bulanan kalender dengan kalender Studio dan Personal di sebelah kiri serta acaranya ditandai warna biru dan hijau"
+  width={2560}
+  height={1600}
+/>
+
+Saat mengedit acara, gunakan pemilih waktu untuk mengatur mulai dan selesai atau buat jadwal pengulangan khusus, seperti hari Jumat terakhir setiap bulan. Anda juga dapat mengimpor dan mengekspor file `.ics` untuk memindahkan kalender, satu acara, atau rangkaian berulang.
+
+</PostSection>
+
+<PostSection>
+
+## Edit kontak di buku alamat yang tersinkronisasi
+
+Klik judul pada tampilan Kontak desktop lalu pilih **Kelola buku alamat…** untuk menghubungkan CardDAV atau Google Kontak. Gunakan menu yang sama untuk beralih antar buku alamat, **Semua kontak**, dan **Kontak lainnya** dari email Anda. Jika Anda sudah menghubungkan Google Kalender, Kalender dan Kontak menggunakan login Google yang sama.
+
+Tambahkan atau edit kontak dan Meron akan menyimpan perubahan kembali ke buku alamat. Anda dapat menyimpan catatan Markdown bersama kontak yang disinkronkan atau menyimpan catatan pribadi di perangkat Anda.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-contacts-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-contacts-sync-dark.webp"
+  alt="Panel kontak yang menampilkan kontak Studio Directory dan catatan terformat berisi daftar detail proyek"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Ubah email menjadi tugas yang bisa diselesaikan di perangkat lain
+
+Hubungkan daftar tugas CalDAV atau Google Tasks di **Pengaturan → Kalender & tugas**. Google Tasks dikelola dari kartu akun Google Kalender. Saat sebuah email memerlukan tindak lanjut, tambahkan ke daftar tugas yang tersinkronisasi. Atur tenggat waktu di desktop dan centang dari perangkat lain yang terhubung ke layanan yang sama.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-tasks-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-tasks-sync-dark.webp"
+  alt="Daftar tugas Studio di sebelah percakapan email, dengan tenggat waktu dan satu tugas di bagian Selesai yang diperluas"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Biarkan aturan meneruskan email yang cocok
+
+Tambahkan tindakan **Teruskan ke** pada aturan email. Misalnya, cocokkan pesan dari pemasok dan teruskan ke kotak masuk pesanan bersama. Meron mengirim penerusan dari akun yang menerima pesan tersebut, dengan email asli sebagai lampiran. Aturan dijalankan saat Meron menyinkronkan email di desktop atau perangkat seluler Anda.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-forwarding-rule.webp"
+  darkSrc="/screenshots/blog/meron-060-forwarding-rule-dark.webp"
+  alt="Editor aturan yang mencocokkan pesan dengan Invoice di subjek dan memiliki lampiran, dengan alamat penagihan pada kolom Teruskan ke"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Cara lain untuk membaca dan memilah email
+
+- **Footer percakapan.** Di **Pengaturan → Pesan → Bagian bawah percakapan**, pilih kotak balas cepat, baris tombol tindakan, atau footer kosong. Anda tetap dapat mengakses tindakan pesan di header.
+- **Spam dan email belum dibaca.** Pilih **Tandai sebagai spam** dari menu utas desktop atau menu percakapan seluler. Di desktop, Anda juga dapat mengklik kanan kotak masuk terpadu untuk menandai semua pesannya sebagai sudah dibaca.
+- **Konten jarak jauh dan avatar.** Gunakan tombol di header pesan untuk menampilkan konten yang diblokir atau mengizinkannya bagi pengirim tersebut. Meron juga menyimpan avatar pengirim secara lokal di desktop dan Android.
+- **Perbaikan editor.** Mengirim dengan <Key>⌘Enter</Key> atau <Key>Ctrl+Enter</Key> tidak lagi menyisipkan baris baru tambahan. Rilis ini juga memperbaiki gambar tempelan ganda dan tautan yang ditempel.
+
+Lihat [catatan perubahan lengkap](/changelog) untuk perbaikan penyimpanan, pengemasan, dan platform lainnya.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Dapatkan Meron 0.6.0"
+  text="Unduh Meron untuk desktop atau seluler. Meron gratis dan bersumber terbuka."
+  download="Unduh Meron"
+  changelog="Lihat catatan perubahan"
+  github="Rilis GitHub"
+/>

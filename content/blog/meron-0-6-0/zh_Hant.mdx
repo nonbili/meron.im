@@ -1,0 +1,112 @@
+---
+slug: "meron-0-6-0"
+version: "0.6.0"
+title: "Meron 0.6.0 為行事曆、聯絡人與任務帶來雙向同步"
+publishedAt: "2026-11-22"
+readingTime: "3 分鐘閱讀"
+summary: "在桌面版 Meron 中編輯活動、聯絡人與任務，並將變更同步回服務供應商。桌面版與行動版皆支援透過規則自動轉寄相符郵件，並可自訂對話底部顯示內容。"
+highlights:
+  - "與 CalDAV 或 Google 日曆雙向同步行事曆"
+  - "編輯來自 CardDAV 或 Google 聯絡人的通訊錄"
+  - "同步 CalDAV 任務清單與 Google Tasks"
+  - "透過規則自動轉寄相符郵件並自訂對話頁尾"
+image: "/screenshots/blog/meron-060-calendar-sync.webp"
+releaseBadge: "發布 · v0.6.0"
+---
+
+<PostSection>
+
+在 Meron 中移動會議時間、更新電話號碼，或勾選完成一項任務。透過桌面版的雙向同步，這些變更會回傳至已連結的服務，你在其他地方所做的修改也會顯示在 Meron 中。
+
+0.6.0 版本也已同步推出行動版。桌面版與行動版皆新增了相符郵件的自動轉寄功能，以及對話底部的全新選項。
+
+</PostSection>
+
+<PostSection>
+
+## 設定你想使用的行事曆
+
+在桌面版開啟 <Strong>設定 → 行事曆與任務</Strong>，即可連線 CalDAV 伺服器或登入 Google 日曆。Meron 可從現有的郵件帳戶自動偵測 CalDAV 設定。選擇要同步的行事曆，再透過行事曆清單顯示或隱藏它們，並為每個行事曆指定顏色。你也可以建立、重新命名或刪除行事曆，並選擇 Meron 的同步頻率。
+
+<BlogImage
+  src="/screenshots/blog/meron-060-calendar-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-calendar-sync-dark.webp"
+  alt="行事曆月檢視，左側列出 Studio 與 Personal 行事曆，對應的活動以藍色與綠色標示"
+  width={2560}
+  height={1600}
+/>
+
+編輯活動時，可使用時間選擇器設定開始與結束時間，或建立自訂重複排程，例如每個月的最後一個星期五。你也可以匯入與匯出 `.ics` 檔案，用來搬移整個行事曆、單一活動或重複活動系列。
+
+</PostSection>
+
+<PostSection>
+
+## 在已同步的通訊錄中編輯聯絡人
+
+在桌面版聯絡人檢視中點擊標題，選擇 <Strong>管理通訊錄…</Strong> 來連線 CardDAV 或 Google 聯絡人。使用同一個選單即可在各個通訊錄、<Strong>所有聯絡人</Strong>以及來自郵件的<Strong>其他聯絡人</Strong>之間切換。如果你已經連結 Google 日曆，行事曆與聯絡人會共用同一組 Google 登入。
+
+新增或編輯聯絡人後，Meron 會將變更儲存回通訊錄。你可以為已同步的聯絡人保留 Markdown 備註，或在裝置上儲存私人備註。
+
+<BlogImage
+  src="/screenshots/blog/meron-060-contacts-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-contacts-sync-dark.webp"
+  alt="聯絡人面板顯示一位來自 Studio Directory 的聯絡人，以及包含專案細節清單的格式化備註"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 將電子郵件轉為可在他處完成的任務
+
+在 <Strong>設定 → 行事曆與任務</Strong> 中連線 CalDAV 任務清單或 Google Tasks。Google Tasks 可從 Google 日曆帳戶卡片進行管理。當某封郵件需要後續追蹤時，將它加入已同步的任務清單。在桌面版設定截止日期，並從連線至同一服務的其他裝置勾選完成。
+
+<BlogImage
+  src="/screenshots/blog/meron-060-tasks-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-tasks-sync-dark.webp"
+  alt="位於郵件對話旁的 Studio 任務清單，顯示截止日期與已展開的已完成區塊中的一項任務"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 讓規則自動轉寄相符的郵件
+
+在郵件規則中加入 <Strong>轉寄至</Strong> 動作。例如，比對來自供應商的郵件，並將其轉寄至共用的訂單收件匣。Meron 會以收到該郵件的帳戶寄出轉寄信，並將原始郵件作為附件。規則會在 Meron 於桌面版或行動裝置同步郵件時執行。
+
+<BlogImage
+  src="/screenshots/blog/meron-060-forwarding-rule.webp"
+  darkSrc="/screenshots/blog/meron-060-forwarding-rule-dark.webp"
+  alt="規則編輯器比對主旨包含 Invoice 且含有附件的郵件，並在轉寄至欄位輸入帳務信箱地址"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 更多閱讀與整理郵件的方式
+
+- <Strong>對話頁尾。</Strong>在 <Strong>設定 → 訊息 → 對話底部</Strong> 中，可選擇快速回覆框、動作按鈕列或空白頁尾。你仍可在郵件標頭中使用各項訊息動作。
+- <Strong>垃圾郵件與未讀郵件。</Strong>從桌面版討論串選單或行動版對話選單選擇 <Strong>標記為垃圾郵件</Strong>。在桌面版上，你也可以在整合收件匣按右鍵，將所有郵件標記為已讀。
+- <Strong>遠端內容與頭像。</Strong>使用郵件標頭中的按鈕顯示被封鎖的內容，或針對該寄件者允許載入。Meron 現在也會在桌面版與 Android 上將寄件者頭像儲存在本機。
+- <Strong>撰寫器修正。</Strong>使用 <Key>⌘Enter</Key> 或 <Key>Ctrl+Enter</Key> 寄出時不再插入多餘換行。此版本同時修正了貼上圖片重複與貼上連結的問題。
+
+檢視[完整更新日誌](/changelog)以了解儲存、封裝與其他平台的修正項目。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="取得 Meron 0.6.0"
+  text="下載桌面版或行動版 Meron。Meron 是一款免費且開源的軟體。"
+  download="下載 Meron"
+  changelog="檢視更新日誌"
+  github="GitHub Releases"
+/>

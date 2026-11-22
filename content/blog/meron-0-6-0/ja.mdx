@@ -1,0 +1,112 @@
+---
+slug: "meron-0-6-0"
+version: "0.6.0"
+title: "Meron 0.6.0 でカレンダー・連絡先・タスクの双方向同期に対応"
+publishedAt: "2026-11-22"
+readingTime: "3分で読めます"
+summary: "デスクトップ版 Meron で予定、連絡先、タスクを編集し、変更をプロバイダーに同期できます。デスクトップとモバイルの両方で、ルールによる自動転送や会話フッターのカスタマイズにも対応しました。"
+highlights:
+  - "CalDAV または Google カレンダーとのカレンダー同期"
+  - "CardDAV または Google 連絡先からのアドレス帳編集"
+  - "CalDAV タスクリストと Google ToDo リストの同期"
+  - "ルールによるメール自動転送と会話フッターのカスタマイズ"
+image: "/screenshots/blog/meron-060-calendar-sync.webp"
+releaseBadge: "リリース · v0.6.0"
+---
+
+<PostSection>
+
+Meron 上で会議の時間を変更したり、電話番号を更新したり、タスクにチェックを入れたりできます。デスクトップ版の双方向同期により、これらの変更は接続先のサービスへ反映され、他の場所で行った変更も Meron に表示されます。
+
+バージョン 0.6.0 はモバイル版でも利用できます。デスクトップ版とモバイル版の両方に、条件に一致するメールの自動転送と、会話の下部に表示する項目の新しいオプションが追加されました。
+
+</PostSection>
+
+<PostSection>
+
+## 使いたいカレンダーを設定する
+
+デスクトップ版では、<Strong>設定 → カレンダーとタスク</Strong> を開いて CalDAV サーバーに接続するか、Google カレンダーにサインインします。Meron は既存のメールアカウントから CalDAV 設定を自動検出できます。同期するカレンダーを選択したら、カレンダー一覧で表示・非表示を切り替えたり、それぞれに色を設定したりできます。カレンダーの作成、名前変更、削除や、同期頻度の設定も行えます。
+
+<BlogImage
+  src="/screenshots/blog/meron-060-calendar-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-calendar-sync-dark.webp"
+  alt="左側に Studio と Personal のカレンダーが並び、それぞれの予定が青と緑で表示されたカレンダーの月表示"
+  width={2560}
+  height={1600}
+/>
+
+予定を編集する際は、時刻ピッカーで開始・終了時刻を設定したり、「毎月の最終金曜日」のようなカスタム繰り返しスケジュールを作成したりできます。また、`.ics` ファイルのインポート・エクスポートにより、カレンダー全体や単一の予定、繰り返しの予定を移行することも可能です。
+
+</PostSection>
+
+<PostSection>
+
+## 同期したアドレス帳の連絡先を編集する
+
+デスクトップ版の連絡先ビューでタイトルをクリックし、<Strong>アドレス帳を管理…</Strong> を選んで CardDAV または Google 連絡先を接続します。同じメニューから、各アドレス帳、<Strong>すべての連絡先</Strong>、メールから取得した<Strong>その他の連絡先</Strong>を切り替えられます。すでに Google カレンダーを接続している場合、カレンダーと連絡先で同じ Google サインインを共有します。
+
+連絡先を追加・編集すると、Meron は変更をアドレス帳に保存します。同期した連絡先に Markdown メモを残したり、お使いのデバイス上にプライベートメモを保存したりすることもできます。
+
+<BlogImage
+  src="/screenshots/blog/meron-060-contacts-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-contacts-sync-dark.webp"
+  alt="Studio Directory の連絡先と、プロジェクト詳細のリストが書かれた書式付きメモを表示する連絡先パネル"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## メールをタスクにして、他のデバイスで完了する
+
+<Strong>設定 → カレンダーとタスク</Strong> で CalDAV タスクリストまたは Google ToDo リストを接続します。Google ToDo リストは Google カレンダーのアカウントカードから管理できます。フォローアップが必要なメールは、同期したタスクリストに追加しましょう。デスクトップで期限を設定し、同じサービスに接続された別のデバイスから完了チェックを入れられます。
+
+<BlogImage
+  src="/screenshots/blog/meron-060-tasks-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-tasks-sync-dark.webp"
+  alt="メール会話の横に並ぶ Studio タスクリスト。期限と、展開された完了セクション内の1件のタスクを表示"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## ルールで一致するメールを自動転送する
+
+メールルールに<Strong>転送先</Strong>アクションを追加できます。たとえば、取引先からのメールを条件に指定し、共有の注文用受信トレイへ転送できます。Meron はメールを受信したアカウントから、元のメールを添付して転送します。ルールはデスクトップまたはモバイルでメールを同期するときに実行されます。
+
+<BlogImage
+  src="/screenshots/blog/meron-060-forwarding-rule.webp"
+  darkSrc="/screenshots/blog/meron-060-forwarding-rule-dark.webp"
+  alt="件名に Invoice を含み添付ファイルがあるメールに一致し、転送先に請求用アドレスが入力されたルールエディター"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## メールの閲覧と整理をもっと快適に
+
+- <Strong>会話フッター：</Strong><Strong>設定 → メッセージ → 会話の下部</Strong> で、クイック返信ボックス、アクションボタンの行、またはフッターなしを選べます。メッセージのアクションは引き続きヘッダーからも操作できます。
+- <Strong>迷惑メールと未読管理：</Strong>デスクトップのスレッドメニューまたはモバイルの会話メニューから<Strong>迷惑メールとして報告</Strong>を選択できます。デスクトップでは、統合受信トレイを右クリックしてすべてのメッセージを既読にすることもできます。
+- <Strong>リモートコンテンツとアバター：</Strong>メッセージヘッダーのボタンから、ブロックされたコンテンツを表示したり、その送信元に対して許可したりできます。また、デスクトップと Android で送信者のアバターをローカルに保存するようになりました。
+- <Strong>作成画面の修正：</Strong><Key>⌘Enter</Key> または <Key>Ctrl+Enter</Key> で送信した際に余分な改行が入らなくなりました。貼り付けた画像の重複や貼り付けたリンクに関する不具合も修正しています。
+
+ストレージ、パッケージング、その他のプラットフォーム向け修正については、[更新履歴](/changelog)をご覧ください。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.6.0 を入手"
+  text="デスクトップ版またはモバイル版の Meron をダウンロード。Meron は無料でオープンソースです。"
+  download="Meron をダウンロード"
+  changelog="更新履歴を見る"
+  github="GitHub リリース"
+/>

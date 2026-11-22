@@ -1,0 +1,112 @@
+---
+slug: "meron-0-6-0"
+version: "0.6.0"
+title: "Meron 0.6.0 为日历、联系人和任务带来双向同步"
+publishedAt: "2026-11-22"
+readingTime: "3 分钟阅读"
+summary: "在桌面端 Meron 中编辑日程、联系人和任务，并将更改同步回服务提供商。桌面端与移动端均支持通过规则自动转发匹配邮件，并可自定义会话底部显示内容。"
+highlights:
+  - "与 CalDAV 或 Google 日历双向同步日历"
+  - "编辑来自 CardDAV 或 Google 联系人的通讯录"
+  - "同步 CalDAV 任务列表和 Google Tasks"
+  - "通过规则自动转发匹配邮件并自定义会话底部区域"
+image: "/screenshots/blog/meron-060-calendar-sync.webp"
+releaseBadge: "发布 · v0.6.0"
+---
+
+<PostSection>
+
+在 Meron 中调整会议时间、更新电话号码或勾选完成一项任务。借助桌面端的双向同步，这些更改会同步回已连接的服务，你在其他地方所做的修改也会显示在 Meron 中。
+
+0.6.0 版本现已同步登陆移动端。桌面端与移动端均新增了匹配邮件的自动转发功能，以及会话底部的全新显示选项。
+
+</PostSection>
+
+<PostSection>
+
+## 设置你想使用的日历
+
+在桌面端打开 <Strong>设置 → 日历与任务</Strong>，即可连接 CalDAV 服务器或登录 Google 日历。Meron 可以从现有邮件账户自动发现 CalDAV 配置。选择需要同步的日历，随后在日历列表中控制它们的显示或隐藏，并为每个日历指定颜色。你还可以新建、重命名或删除日历，并设置 Meron 的同步频率。
+
+<BlogImage
+  src="/screenshots/blog/meron-060-calendar-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-calendar-sync-dark.webp"
+  alt="日历月视图，左侧列出 Studio 和 Personal 日历，对应的日程以蓝色和绿色标示"
+  width={2560}
+  height={1600}
+/>
+
+编辑日程时，可通过时间选择器设定开始与结束时间，或创建自定义重复计划（例如每月的最后一个星期五）。你还可以导入和导出 `.ics` 文件，用于迁移整个日历、单个日程或重复日程系列。
+
+</PostSection>
+
+<PostSection>
+
+## 在已同步的通讯录中编辑联系人
+
+在桌面端联系人视图中点击标题，选择 <Strong>管理通讯录…</Strong> 来连接 CardDAV 或 Google 联系人。使用同一菜单可在各个通讯录、<Strong>所有联系人</Strong>以及来自邮件的<Strong>其他联系人</Strong>之间切换。如果你已经连接了 Google 日历，日历和联系人将共享同一个 Google 登录。
+
+添加或编辑联系人后，Meron 会将更改保存回对应通讯录。你可以为已同步的联系人保留一份 Markdown 备注，或在本地设备上保存私人备注。
+
+<BlogImage
+  src="/screenshots/blog/meron-060-contacts-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-contacts-sync-dark.webp"
+  alt="联系人面板展示了一位来自 Studio Directory 的联系人以及包含项目详情列表的格式化备注"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 将邮件转为可在他处完成的任务
+
+在 <Strong>设置 → 日历与任务</Strong> 中连接 CalDAV 任务列表或 Google Tasks。Google Tasks 可在 Google 日历账户卡片中管理。当某封邮件需要跟进时，将其添加到已同步的任务列表中。在桌面端设定截止日期，并在连接到同一服务的其他设备上勾选完成。
+
+<BlogImage
+  src="/screenshots/blog/meron-060-tasks-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-tasks-sync-dark.webp"
+  alt="位于邮件会话旁的 Studio 任务列表，显示截止日期以及已展开的已完成分组中的一项任务"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 让规则自动转发匹配的邮件
+
+为邮件规则添加 <Strong>转发至</Strong> 操作。例如，匹配来自供应商的邮件并将其转发至共享订单收件箱。Meron 会使用收到该邮件的账户发送转发，并将原始邮件作为附件附带。规则会在 Meron 于桌面端或移动端同步邮件时执行。
+
+<BlogImage
+  src="/screenshots/blog/meron-060-forwarding-rule.webp"
+  darkSrc="/screenshots/blog/meron-060-forwarding-rule-dark.webp"
+  alt="规则编辑器匹配主题包含 Invoice 且带有附件的邮件，并在转发至栏位中填写了账单邮箱地址"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 更多阅读与整理邮件的方式
+
+- <Strong>会话底部区域。</Strong>在 <Strong>设置 → 邮件 → 会话底部</Strong> 中，可选择快速回复框、操作按钮栏或留空。你仍可在邮件顶部操作栏中使用各项操作。
+- <Strong>垃圾邮件与未读邮件。</Strong>在桌面端会话菜单或移动端对话菜单中选择 <Strong>标记为垃圾邮件</Strong>。在桌面端，你还可以右键点击统一收件箱，将其中所有邮件标记为已读。
+- <Strong>远程内容与头像。</Strong>使用邮件顶部的按钮显示被拦截的远程内容，或为该发件人放行。Meron 现在也会在桌面端和 Android 上将发件人头像保存到本地。
+- <Strong>编辑器修复。</Strong>使用 <Key>⌘Enter</Key> 或 <Key>Ctrl+Enter</Key> 发送邮件时不再插入多余的换行。本次更新还修复了粘贴图片重复以及粘贴链接的问题。
+
+查看[完整更新日志](/changelog)，了解存储、打包及其他平台相关的修复内容。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="获取 Meron 0.6.0"
+  text="下载桌面端或移动端 Meron。Meron 是一款免费且开源的软件。"
+  download="下载 Meron"
+  changelog="查看更新日志"
+  github="GitHub Releases"
+/>

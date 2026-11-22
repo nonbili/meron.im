@@ -1,0 +1,112 @@
+---
+slug: "meron-0-6-0"
+version: "0.6.0"
+title: "Meron 0.6.0 toob kahesuunalise sünkroonimise kalendritele, kontaktidele ja ülesannetele"
+publishedAt: "2026-11-22"
+readingTime: "3 min lugemist"
+summary: "Muuda sündmusi, kontakte ja ülesandeid Meroni töölauarakenduses ning sünkrooni muudatused tagasi teenusepakkujasse. Töölaua- ja mobiilirakenduses saab reeglitega kirju edastada ning valida, mis kuvatakse vestluse all."
+highlights:
+  - "Sünkrooni kalendreid CalDAV-i või Google Calendariga"
+  - "Muuda aadressiraamatuid CardDAV-i või Google Contactsiga"
+  - "Sünkrooni CalDAV-i ülesannete loendeid ja Google Tasksi"
+  - "Edasta sobivaid kirju reeglitega ja kohanda vestluse jalust"
+image: "/screenshots/blog/meron-060-calendar-sync.webp"
+releaseBadge: "Väljalase · v0.6.0"
+---
+
+<PostSection>
+
+Tõsta koosolek ümber, uuenda telefoninumbrit või märgi ülesanne Meronis tehtuks. Tänu töölauarakenduse kahesuunalisele sünkroonimisele jõuavad need muudatused tagasi ühendatud teenusesse ning mujal tehtud muudatused ilmuvad Meronis.
+
+Versioon 0.6.0 on saadaval ka mobiilis. Nii töölaua- kui ka mobiilirakendus saavad sobivate kirjade automaatse edastamise ja uued valikud vestluse alaosa jaoks.
+
+</PostSection>
+
+<PostSection>
+
+## Seadista kalendrid, mida soovid kasutada
+
+Ava töölauarakenduses **Seaded → Kalendrid ja ülesanded**, et ühendada CalDAV-server või logida sisse Google Calendarisse. Meron suudab olemasolevate meilikontode põhjal CalDAV-i seaded ise tuvastada. Vali sünkroonitavad kalendrid, seejärel kuva või peida neid kalendriloendis ja määra igale värv. Samuti saad kalendreid luua, ümber nimetada või kustutada ning valida, kui tihti Meron sünkroonib.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-calendar-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-calendar-sync-dark.webp"
+  alt="Kalendri kuuvaade, kus vasakul on loetletud kalendrid Studio ja Personal ning nende sündmused on tähistatud sinise ja rohelisega"
+  width={2560}
+  height={1600}
+/>
+
+Sündmust muutes saad ajavalijaga määrata alguse ja lõpu või luua kohandatud kordumise, näiteks iga kuu viimasel reedel. Lisaks saad importida ja eksportida `.ics`-faile, et teisaldada kalender, üksik sündmus või korduv sari.
+
+</PostSection>
+
+<PostSection>
+
+## Muuda kontakte sünkroonitud aadressiraamatutes
+
+Klõpsa töölauarakenduse Kontaktide vaates pealkirjal ja vali **Halda aadressiraamatuid…**, et ühendada CardDAV või Google Contacts. Sama menüü kaudu saad lülituda aadressiraamatute, vaate **Kõik kontaktid** ja sinu kirjadest pärinevate **Muude kontaktide** vahel. Kui oled juba ühendanud Google Calendari, jagavad Kalender ja Kontaktid sama Google'i sisselogimist.
+
+Lisa või muuda kontakti ja Meron salvestab muudatused tagasi aadressiraamatusse. Sünkroonitud kontakti juures saad hoida Markdowni märkmeid või salvestada privaatse märkme oma seadmesse.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-contacts-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-contacts-sync-dark.webp"
+  alt="Kontaktide paneel, mis näitab Studio Directory kontakti ja vormindatud märkmet projektidetailide loendiga"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Muuda kiri ülesandeks, mille saad mujal lõpetada
+
+Ühenda CalDAV-i ülesannete loendid või Google Tasks jaotises **Seaded → Kalendrid ja ülesanded**. Google Tasksi hallatakse Google Calendari kontokaardilt. Kui mõni kiri vajab järeltegevust, lisa see sünkroonitud ülesannete loendisse. Määra tähtaeg töölauarakenduses ja märgi see tehtuks mõnes teises sama teenusega ühendatud seadmes.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-tasks-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-tasks-sync-dark.webp"
+  alt="Studio ülesannete loend meilivestluse kõrval koos tähtaegade ja ühe ülesandega avatud jaotises Tehtud"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Lase reeglil sobivad kirjad edastada
+
+Lisa meilireeglile tegevus **Edasta aadressile**. Näiteks leia tarnija kirjad ja edasta need jagatud tellimuste postkasti. Meron saadab edastuse kontolt, mis kirja vastu võttis, lisades algse kirja manusena. Reegel käivitub siis, kui Meron sünkroonib kirju sinu arvutis või telefonis.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-forwarding-rule.webp"
+  darkSrc="/screenshots/blog/meron-060-forwarding-rule-dark.webp"
+  alt="Reegliredaktor, mis otsib kirju pealkirjaga Invoice ja manusega ning mille väljal Edasta aadressile on arveldusaadress"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Rohkem võimalusi kirjade lugemiseks ja haldamiseks
+
+- **Vestluse jalus.** Jaotises **Seaded → Sõnumid → Vestluse alaosa** saad valida kiirvastuse kasti, tegevusnuppude rea või tühja jaluse. Sõnumi tegevused jäävad endiselt kättesaadavaks päises.
+- **Rämpspost ja lugemata kirjad.** Vali **Märgi rämpspostiks** töölaua lõimemenüüst või mobiili vestlusmenüüst. Töölauarakenduses saad ühendatud postkastil paremklõpsates märkida kõik selle kirjad loetuks.
+- **Kaug­sisu ja avatarid.** Kasuta kirja päises olevat nuppu, et kuvada blokeeritud sisu või lubada see konkreetse saatja puhul. Meron salvestab saatjate avatarid nüüd kohalikult töölauarakenduses ja Androidis.
+- **Kirjaredaktori parandused.** Saatmine klahvikombinatsiooniga <Key>⌘Enter</Key> või <Key>Ctrl+Enter</Key> ei lisa enam liigset reavahetust. See väljalase parandab ka topelt kleebitud pildid ja kleebitud lingid.
+
+Salvestusruumi, pakendamise ja muude platvormiparanduste kohta vaata [täielikku muudatuste logi](/changelog).
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Hangi Meron 0.6.0"
+  text="Laadi alla Meron töölaua- või mobiiliseadmele. Meron on tasuta ja avatud lähtekoodiga."
+  download="Laadi alla Meron"
+  changelog="Vaata muudatuste logi"
+  github="GitHubi väljalasked"
+/>

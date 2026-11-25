@@ -10,12 +10,13 @@ const inter = Inter({
 });
 
 const siteUrl = "https://meron.im";
+const title = "Meron: The one-in-a-melon open source and cross-platform email client";
 const description =
-  "Meron is a calmer, local-first email client — chat-style unified inbox, Kanban board with saved searches and tags, inbox & sent-mail rules, local calendar, OpenPGP encryption, and beautiful themes. Open source for macOS, Windows, Linux, iOS, and Android.";
+  "The one-in-a-melon open source and cross-platform email client. Calm and local-first, with a chat-style unified inbox, Kanban board with saved searches and tags, inbox & sent-mail rules, local calendar, OpenPGP encryption, and beautiful themes on macOS, Windows, Linux, iOS, and Android.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Meron: Messages that spark joy",
+  title,
   description,
   alternates: {
     types: {
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Meron: Messages that spark joy",
+    title,
     description,
     url: siteUrl,
     siteName: "Meron",
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Meron: Messages that spark joy",
+    title,
     description,
     images: ["/screenshots/kanban-board.png"],
   },

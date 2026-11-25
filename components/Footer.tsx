@@ -9,7 +9,7 @@ export function Footer({ locale = "en" }: { locale?: Locale }) {
   const blogTitle = getBlogIndexStrings(locale).title;
   return (
     <footer className="border-t border-border/60">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-5 py-10 text-sm text-muted md:flex-row">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-5 py-8 text-sm text-muted md:flex-row">
         <div className="group flex items-center gap-2.5">
           <Image
             src="/meron.png"
@@ -19,7 +19,6 @@ export function Footer({ locale = "en" }: { locale?: Locale }) {
             className="rounded transition-transform duration-300 group-hover:scale-105"
           />
           <span className="font-semibold text-foreground">Meron</span>
-          <span>{t("footer.copyright")}</span>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-medium">
           <a
@@ -69,6 +68,12 @@ export function Footer({ locale = "en" }: { locale?: Locale }) {
           >
             <Rss size={18} />
           </a>
+        </div>
+      </div>
+      <div className="border-t border-border/60">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 py-5 text-center text-xs text-muted md:flex-row md:text-left">
+          <p>{t("footer.copyright")}</p>
+          <p>{t("footer.tagline")}</p>
         </div>
       </div>
     </footer>

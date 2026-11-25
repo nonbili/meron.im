@@ -46,8 +46,8 @@ export function LatestReleases({ locale = "en" }: { locale?: Locale }) {
             href={localizePath(`/blog/${post.slug}`, locale)}
             className="group grid items-baseline gap-2 py-5 sm:grid-cols-[7rem_1fr_auto] sm:gap-6"
           >
-            <span className="text-xs text-muted">
-              {formatBlogDate(post.publishedAt, locale)}
+            <span className="whitespace-nowrap text-xs text-muted">
+              {formatBlogDate(post.publishedAt, locale, "short")}
             </span>
             <h3 className="text-base font-semibold leading-snug text-foreground transition-colors group-hover:text-accent">
               {post.title}

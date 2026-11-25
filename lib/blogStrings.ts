@@ -142,7 +142,11 @@ export const BLOG_INDEX_STRINGS: Record<Locale, BlogIndexStrings> = {
 };
 
 
-export function formatBlogDate(date: string, locale: Locale = defaultLocale): string {
+export function formatBlogDate(
+  date: string,
+  locale: Locale = defaultLocale,
+  month: "long" | "short" = "long",
+): string {
   const intlLocale =
     locale === "zh_Hans"
       ? "zh-CN"
@@ -155,14 +159,14 @@ export function formatBlogDate(date: string, locale: Locale = defaultLocale): st
   try {
     return new Intl.DateTimeFormat(intlLocale, {
       year: "numeric",
-      month: "long",
+      month,
       day: "numeric",
       timeZone: "UTC",
     }).format(new Date(`${date}T00:00:00Z`));
   } catch {
     return new Intl.DateTimeFormat("en-US", {
       year: "numeric",
-      month: "long",
+      month,
       day: "numeric",
       timeZone: "UTC",
     }).format(new Date(`${date}T00:00:00Z`));

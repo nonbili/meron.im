@@ -1,0 +1,89 @@
+---
+slug: "meron-0-6-1"
+version: "0.6.1"
+title: "Meron 0.6.1 toob kalendrite, kontaktide ja ülesannete kahesuunalise sünkroonimise mobiili"
+publishedAt: "2026-11-25"
+readingTime: "3 min lugemist"
+summary: "Muuda sündmusi, kontakte ja ülesandeid telefonis ning sünkrooni muudatused tagasi teenusepakkujale. Töölaual saad vestluse toiminguid kinnitada ja luua e-posti reegleid, mis vastavad kõigile tingimustele või mõnele neist."
+highlights:
+  - "Kalendrite, kontaktide ja ülesannete kahesuunaline sünkroonimine mobiilis"
+  - "Kinnita toiminguid töölaua vestluse tööriistaribale"
+  - "Kõik või mõni reegli tingimus, sealhulgas kirja sisu"
+  - "Postkasti lugemata kirjade arv Windowsi tegumiribal"
+image: "/screenshots/blog/meron-061-conversation-toolbar.webp"
+releaseBadge: "Väljalase · v0.6.1"
+---
+
+<PostSection>
+
+Lükka koosolek edasi, uuenda kontakti või märgi ülesanne tehtuks otse telefonis. Meron 0.6.1 toob Androidi ja iOS-i kahesuunalise sünkroonimise, mis jõudis töölauale versioonis 0.6.0. Muudatused lähevad tagasi ühendatud teenusesse ja mujal tehtud muudatused ilmuvad telefoni.
+
+Töölaual saad valida, millised toimingud on vestluse ülaosas, ja kirjutada reegleid, mis vaatavad kirjade sisse.
+
+</PostSection>
+
+<PostSection>
+
+## Ühenda kalendrid, kontaktid ja ülesanded mobiilis
+
+Ava **Seaded → Kalendrid ja ülesanded**, et ühendada Google'i kalender või CalDAV-server. Saad sünkroonida CalDAV-i ülesandeloendeid või lubada Google Tasksi oma Google'i kalendri kontol. Kontaktide jaoks ava jaotises **Kontaktid** aadressiraamatute menüü ja vali **Halda aadressiraamatuid…**, et ühendada CardDAV või Google'i kontaktid.
+
+Kalendris vali, milliseid kalendreid näidata, ja määra sündmustele kohandatud kordused, näiteks iga kuu viimane reede. Samuti saad importida ja eksportida `.ics`-faile.
+
+</PostSection>
+
+<PostSection>
+
+## Enim kasutatud toimingud vestluse kohal
+
+Töölaua vestluse tööriistariba hõljub nüüd kirjade kohal ja teema on näha kirjade loendis. Ava **Seaded → Kirjad → Vestluse ülaosa**, et valida, milliseid toiminguid kinnitada. Võid näiteks kinnitada toimingu **Märgi rämpspostiks** ja ülejäänud leida menüüst **⋯**.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-conversation-toolbar.webp"
+  darkSrc="/screenshots/blog/meron-061-conversation-toolbar-dark.webp"
+  alt="Studio postkast, kus on avatud novembri arve lõim ja kirja kohal hõljuval tööriistaribal on kinnitatud toiming Märgi rämpspostiks"
+  width={2560}
+  height={1600}
+/>
+
+Kirja päiste või algteksti vaatamiseks vali selle menüüst **Näita originaali**. Algtekst avaneb eraldi aknas, kus saad toiminguga **Salvesta .eml-failina** salvestada täpse koopia.
+
+</PostSection>
+
+<PostSection>
+
+## Kõik või mõni tingimus reeglis
+
+Töölaual koostad reegli, lisades iga tingimuse jaoks ühe rea. Näiteks saabuvate arvete sildistamiseks määra reegel valikule **Kõik tingimused**, otsi väljast **Teema või sisu** sõna `invoice` ja kasuta välja **Saatja** koos valikuga **ei sisalda**, et välistada oma testdomeen. Kasuta valikut **Mõni tingimus**, kui piisab ühest vastest.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-rule-conditions.webp"
+  darkSrc="/screenshots/blog/meron-061-rule-conditions-dark.webp"
+  alt="Reeglite redaktor, mis on seatud vastama kõigile tingimustele ja lisab sildi Billing, kui teema või sisu sisaldab sõna invoice ja saatja aadress välistab example.test"
+  width={2560}
+  height={1600}
+/>
+
+Reeglid saavad vastendada ka silte või kontrollida ainult välja **Sisu**. Meron ootab enne sisu tingimuse hindamist, kuni kirja tekst on alla laaditud. Väljadele **Saatja**, **Saaja** ja **Teema** saad ühele reale sisestada mitu komadega eraldatud väärtust.
+
+</PostSection>
+
+<PostSection>
+
+## Muud täiustused
+
+- **Töölaua postkast.** Lülita jaotises **Seaded → Üldine** sisse **Kuva eelvaade eraldi real**, et saatja, teema ja eelvaade saaksid igaüks oma rea. Vajuta <Key>Backspace</Key> (macOS-is <Key>⌫</Key>), et kustutada valitud lõim. Windowsis saab tegumiriba ikoon näidata postkasti lugemata kirjade arvu.
+- **Kirjade kirjutamine.** Kui link kuvab oma URL-i, uuendab selle teksti muutmine ka lingi sihtkohta. Tsitaadist väljumiseks vajuta kaks korda <Key>Enter</Key>. macOS-is saad taas faile manustada, lohistades need koostamisaknasse. OpenPGP-ga saad jätkata allkirjastamist ka siis, kui krüpteerimine on välja lülitatud ja adressaatidel on võtmed.
+- **Kirjade lugemine.** Laiad fikseeritud laiusega kirjad keritakse horisontaalselt ja lihttekstis lingid avanevad ilma lõpus oleva kirjavahemärgita. Mobiilis avanevad rohkemad lingid õigesti ja saatjate pildid on teravamad. Lülita välja **Sulgemiseks tõmba üles**, et vestlus jääks lõpust edasi kerides avatuks.
+
+Kontode seadistamise, Androidi kerimise ja iOS-i stabiilsuse paranduste kohta vaata [täielikku muudatuste logi](/changelog).
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Hangi Meron 0.6.1"
+  text="Laadi alla Meron töölaua- või mobiiliseadmele. Meron on tasuta ja avatud lähtekoodiga."
+  download="Laadi alla Meron"
+  changelog="Vaata muudatuste logi"
+  github="GitHubi väljalasked"
+/>

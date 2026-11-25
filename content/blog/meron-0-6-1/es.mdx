@@ -1,0 +1,89 @@
+---
+slug: "meron-0-6-1"
+version: "0.6.1"
+title: "Meron 0.6.1 lleva la sincronización bidireccional de calendarios, contactos y tareas al móvil"
+publishedAt: "2026-11-25"
+readingTime: "Lectura de 3 min"
+summary: "Edita eventos, contactos y tareas en tu teléfono y sincroniza los cambios con tu proveedor. En escritorio, fija acciones de la conversación y crea reglas de correo que cumplan todas las condiciones o cualquiera de ellas."
+highlights:
+  - "Sincronización bidireccional de calendarios, contactos y tareas en el móvil"
+  - "Fija acciones en la barra de herramientas de la conversación en escritorio"
+  - "Cumple todas las condiciones de una regla o cualquiera, incluido el texto del mensaje"
+  - "Consulta los no leídos de la bandeja de entrada en la barra de tareas de Windows"
+image: "/screenshots/blog/meron-061-conversation-toolbar.webp"
+releaseBadge: "Lanzamiento · v0.6.1"
+---
+
+<PostSection>
+
+Cambia la hora de una reunión, actualiza un contacto o marca una tarea como hecha desde tu teléfono. Meron 0.6.1 lleva a Android e iOS la sincronización bidireccional que llegó al escritorio con la versión 0.6.0. Los cambios vuelven al servicio conectado, y los que hagas en otros lugares aparecen en tu teléfono.
+
+En escritorio, puedes elegir qué acciones aparecen en la parte superior de una conversación y escribir reglas que examinan el contenido de los mensajes.
+
+</PostSection>
+
+<PostSection>
+
+## Conecta tus calendarios, contactos y tareas en el móvil
+
+Abre **Ajustes → Calendarios y tareas** para conectar Google Calendar o un servidor CalDAV. Puedes sincronizar listas de tareas de CalDAV o activar Google Tasks en tu cuenta de Google Calendar. Para los contactos, abre el menú de libretas de direcciones en **Contactos** y elige **Gestionar libretas de direcciones…** para conectar CardDAV o Google Contacts.
+
+En el calendario, elige qué calendarios mostrar y define repeticiones personalizadas para los eventos, como el último viernes de cada mes. También puedes importar y exportar archivos `.ics`.
+
+</PostSection>
+
+<PostSection>
+
+## Pon tus acciones más usadas sobre la conversación
+
+En escritorio, la barra de herramientas de la conversación ahora flota sobre los mensajes, y el asunto aparece en la lista de mensajes. Abre **Ajustes → Mensajes → Parte superior de la conversación** para elegir qué acciones fijar. Puedes fijar **Marcar como spam**, por ejemplo, y acceder al resto desde el menú **⋯**.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-conversation-toolbar.webp"
+  darkSrc="/screenshots/blog/meron-061-conversation-toolbar-dark.webp"
+  alt="Bandeja de entrada de Studio con el hilo de la factura de noviembre abierto y Marcar como spam fijado en la barra de herramientas flotante sobre el mensaje"
+  width={2560}
+  height={1600}
+/>
+
+Para revisar los encabezados o el código fuente de un mensaje, elige **Mostrar original** en su menú. El código fuente se abre en una ventana aparte, donde puedes guardar una copia exacta con **Guardar como .eml**.
+
+</PostSection>
+
+<PostSection>
+
+## Cumple todas las condiciones o cualquiera en una regla
+
+En escritorio, crea una regla añadiendo una fila por condición. Por ejemplo, para etiquetar las facturas entrantes, configura la regla en **Todas las condiciones**, busca `invoice` en **Asunto o cuerpo** y usa **De** con **no contiene** para excluir tu dominio de pruebas. Usa **Cualquier condición** cuando baste con una sola coincidencia.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-rule-conditions.webp"
+  darkSrc="/screenshots/blog/meron-061-rule-conditions-dark.webp"
+  alt="Editor de reglas configurado para cumplir todas las condiciones y añadir la etiqueta Billing cuando el asunto o el cuerpo contiene invoice y la dirección del remitente excluye example.test"
+  width={2560}
+  height={1600}
+/>
+
+Las reglas también pueden coincidir con etiquetas o revisar solo el campo **Cuerpo**. Meron espera a que se descargue el texto del mensaje antes de evaluar una condición sobre el cuerpo. En **De**, **Para** y **Asunto**, puedes escribir varios valores separados por comas en una sola fila.
+
+</PostSection>
+
+<PostSection>
+
+## Más mejoras
+
+- **Bandeja de entrada en escritorio.** Activa **Mostrar la vista previa en su propia línea** en **Ajustes → General** para dar una línea al remitente, otra al asunto y otra a la vista previa. Pulsa <Key>Backspace</Key> (<Key>⌫</Key> en macOS) para eliminar el hilo seleccionado. En Windows, el icono de la barra de tareas puede mostrar los no leídos de la bandeja de entrada.
+- **Redacción.** Cuando un enlace muestra su URL, al editar ese texto también se actualiza el destino. Pulsa <Key>Enter</Key> dos veces para salir de una cita. En macOS, vuelves a poder adjuntar archivos soltándolos en el editor. Con OpenPGP, puedes seguir firmando con el cifrado desactivado aunque los destinatarios tengan claves.
+- **Lectura.** Los correos anchos de ancho fijo se desplazan en horizontal, y los enlaces en texto plano se abren sin la puntuación final. En el móvil, más enlaces se abren correctamente y las imágenes de los remitentes se ven más nítidas. Desactiva **Deslizar hacia arriba para cerrar** para mantener abierta una conversación al desplazarte más allá del final.
+
+Consulta el [registro de cambios completo](/changelog) para ver las correcciones de configuración de cuentas, desplazamiento en Android y estabilidad en iOS.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Obtén Meron 0.6.1"
+  text="Descarga Meron para escritorio o móvil. Meron es gratuito y de código abierto."
+  download="Descargar Meron"
+  changelog="Ver registro de cambios"
+  github="GitHub Releases"
+/>

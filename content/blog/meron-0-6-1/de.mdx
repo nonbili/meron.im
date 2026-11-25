@@ -1,0 +1,89 @@
+---
+slug: "meron-0-6-1"
+version: "0.6.1"
+title: "Meron 0.6.1 bringt Zwei-Wege-Synchronisierung für Kalender, Kontakte und Aufgaben auf Mobilgeräte"
+publishedAt: "2026-11-25"
+readingTime: "3 Min. Lesezeit"
+summary: "Bearbeiten Sie Termine, Kontakte und Aufgaben auf Ihrem Smartphone und synchronisieren Sie Änderungen zurück zu Ihrem Anbieter. Auf dem Desktop können Sie Konversationsaktionen anheften und E-Mail-Regeln erstellen, die alle oder eine Bedingung erfüllen."
+highlights:
+  - "Zwei-Wege-Synchronisierung für Kalender, Kontakte und Aufgaben auf Mobilgeräten"
+  - "Aktionen an die Konversationsleiste auf dem Desktop anheften"
+  - "Alle oder eine Regelbedingung erfüllen, auch im Nachrichtentext"
+  - "Anzahl ungelesener Nachrichten in der Windows-Taskleiste"
+image: "/screenshots/blog/meron-061-conversation-toolbar.webp"
+releaseBadge: "Release · v0.6.1"
+---
+
+<PostSection>
+
+Verschieben Sie einen Termin, aktualisieren Sie einen Kontakt oder haken Sie eine Aufgabe auf Ihrem Smartphone ab. Meron 0.6.1 bringt die Zwei-Wege-Synchronisierung, die mit 0.6.0 auf dem Desktop eingeführt wurde, auf Android und iOS. Änderungen werden an den verbundenen Dienst zurückgespielt, und Änderungen von anderswo erscheinen auf Ihrem Smartphone.
+
+Auf dem Desktop wählen Sie aus, welche Aktionen oben in einer Konversation erscheinen, und erstellen Regeln, die den Inhalt von Nachrichten prüfen.
+
+</PostSection>
+
+<PostSection>
+
+## Kalender, Kontakte und Aufgaben auf dem Smartphone verbinden
+
+Öffnen Sie **Einstellungen → Kalender & Aufgaben**, um Google Kalender oder einen CalDAV-Server zu verbinden. Sie können Aufgabenlisten über CalDAV synchronisieren oder Google Tasks in Ihrem Google-Kalender-Konto aktivieren. Für Kontakte öffnen Sie in **Kontakte** das Adressbuchmenü und wählen **Adressbücher verwalten…**, um CardDAV oder Google Kontakte zu verbinden.
+
+Im Kalender wählen Sie aus, welche Kalender angezeigt werden, und legen eigene Wiederholungen für Termine fest, zum Beispiel jeden letzten Freitag im Monat. Außerdem können Sie `.ics`-Dateien importieren und exportieren.
+
+</PostSection>
+
+<PostSection>
+
+## Häufig genutzte Aktionen über der Konversation
+
+Die Konversationsleiste auf dem Desktop schwebt jetzt über den Nachrichten, und der Betreff steht in der Nachrichtenliste. Öffnen Sie **Einstellungen → Nachrichten → Oben in der Konversation**, um auszuwählen, welche Aktionen angeheftet werden. Heften Sie zum Beispiel **Als Spam markieren** an und erreichen Sie alle weiteren Aktionen über das Menü **⋯**.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-conversation-toolbar.webp"
+  darkSrc="/screenshots/blog/meron-061-conversation-toolbar-dark.webp"
+  alt="Studio-Posteingang mit geöffnetem Thread zur Novemberrechnung und der angehefteten Aktion Als Spam markieren in der schwebenden Leiste über der Nachricht"
+  width={2560}
+  height={1600}
+/>
+
+Um die Header oder den Quelltext einer Nachricht zu prüfen, wählen Sie im Nachrichtenmenü **Original anzeigen**. Der Quelltext öffnet sich in einem eigenen Fenster, in dem Sie mit **Als .eml speichern** eine exakte Kopie sichern können.
+
+</PostSection>
+
+<PostSection>
+
+## Alle oder eine Bedingung in einer Regel erfüllen
+
+Auf dem Desktop erstellen Sie eine Regel, indem Sie für jede Bedingung eine Zeile hinzufügen. Um etwa eingehende Rechnungen zu taggen, stellen Sie die Regel auf **Alle Bedingungen**, suchen in **Betreff oder Nachrichtentext** nach `invoice` und schließen mit **Von** und **enthält nicht** Ihre Testdomain aus. Verwenden Sie **Eine Bedingung**, wenn ein einziger Treffer genügt.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-rule-conditions.webp"
+  darkSrc="/screenshots/blog/meron-061-rule-conditions-dark.webp"
+  alt="Regeleditor, der alle Bedingungen erfüllen muss und den Tag Billing hinzufügt, wenn Betreff oder Nachrichtentext invoice enthält und die Absenderadresse example.test ausschließt"
+  width={2560}
+  height={1600}
+/>
+
+Regeln können auch Tags erkennen oder nur das Feld **Nachrichtentext** prüfen. Meron wartet, bis der Nachrichtentext heruntergeladen ist, bevor eine Bedingung zum Nachrichtentext ausgewertet wird. In **Von**, **An** und **Betreff** können Sie mehrere kommagetrennte Werte in einer Zeile eingeben.
+
+</PostSection>
+
+<PostSection>
+
+## Weitere Verbesserungen
+
+- **Posteingang auf dem Desktop.** Aktivieren Sie **Vorschau in eigener Zeile anzeigen** unter **Einstellungen → Generell**, damit Absender, Betreff und Vorschau jeweils eine eigene Zeile erhalten. Mit <Key>Backspace</Key> (<Key>⌫</Key> unter macOS) löschen Sie den ausgewählten Thread. Unter Windows kann das Taskleistensymbol die Anzahl ungelesener Nachrichten im Posteingang anzeigen.
+- **E-Mails schreiben.** Wenn ein Link seine URL anzeigt, aktualisiert das Bearbeiten dieses Texts auch das Linkziel. Drücken Sie zweimal <Key>Enter</Key>, um ein Zitat zu verlassen. Unter macOS können Sie Dateien wieder per Drag & Drop in den Editor anhängen. Mit OpenPGP können Sie bei deaktivierter Verschlüsselung weiterhin signieren, auch wenn Empfänger Schlüssel haben.
+- **E-Mails lesen.** Breite E-Mails mit fester Zeichenbreite lassen sich horizontal scrollen, und Links in reinem Text öffnen sich ohne nachgestellte Satzzeichen. Auf Mobilgeräten öffnen sich mehr Links korrekt, und Absenderbilder sind schärfer. Deaktivieren Sie **Zum Schließen nach oben ziehen**, damit eine Konversation geöffnet bleibt, wenn Sie über das Ende hinausscrollen.
+
+Korrekturen bei der Kontoeinrichtung, beim Scrollen unter Android und bei der Stabilität unter iOS finden Sie im [vollständigen Changelog](/changelog).
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.6.1 herunterladen"
+  text="Laden Sie Meron für Desktop oder Mobilgeräte herunter. Meron ist kostenlos und Open Source."
+  download="Meron herunterladen"
+  changelog="Changelog ansehen"
+  github="GitHub Releases"
+/>

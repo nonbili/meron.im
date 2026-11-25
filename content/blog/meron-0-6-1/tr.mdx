@@ -1,0 +1,89 @@
+---
+slug: "meron-0-6-1"
+version: "0.6.1"
+title: "Meron 0.6.1 takvimler, kişiler ve görevler için çift yönlü senkronizasyonu mobile getiriyor"
+publishedAt: "2026-11-25"
+readingTime: "3 dk okuma süresi"
+summary: "Etkinlikleri, kişileri ve görevleri telefonunuzda düzenleyin ve değişiklikleri sağlayıcınızla senkronize edin. Masaüstünde konuşma eylemlerini sabitleyin ve tüm koşullarla ya da herhangi biriyle eşleşen posta kuralları oluşturun."
+highlights:
+  - "Mobilde takvim, kişi ve görevler için çift yönlü senkronizasyon"
+  - "Masaüstü konuşma araç çubuğuna eylem sabitleme"
+  - "İleti metni dahil, tüm kural koşulları veya herhangi biriyle eşleşme"
+  - "Windows görev çubuğunda gelen kutusu okunmamış sayısı"
+image: "/screenshots/blog/meron-061-conversation-toolbar.webp"
+releaseBadge: "Sürüm · v0.6.1"
+---
+
+<PostSection>
+
+Bir toplantının saatini değiştirin, bir kişiyi güncelleyin veya bir görevi telefonunuzdan tamamlandı olarak işaretleyin. Meron 0.6.1, 0.6.0 sürümüyle masaüstüne gelen çift yönlü senkronizasyonu Android ve iOS'a getiriyor. Değişiklikler bağlı hizmete geri gönderilir, başka yerlerde yaptığınız değişiklikler de telefonunuzda görünür.
+
+Masaüstünde, bir konuşmanın üstünde hangi eylemlerin görüneceğini seçebilir ve iletilerin içine bakan kurallar yazabilirsiniz.
+
+</PostSection>
+
+<PostSection>
+
+## Mobilde takvimlerinizi, kişilerinizi ve görevlerinizi bağlayın
+
+Google Takvim'i veya bir CalDAV sunucusunu bağlamak için **Ayarlar → Takvimler ve görevler** bölümünü açın. CalDAV'dan görev listelerini senkronize edebilir veya Google Takvim hesabınızda Google Tasks'ı etkinleştirebilirsiniz. Kişiler için **Kişiler** bölümünde adres defteri menüsünü açın ve CardDAV ya da Google Kişiler'i bağlamak için **Adres defterlerini yönet…** seçeneğini seçin.
+
+Takvimde hangi takvimlerin gösterileceğini seçin ve etkinlikler için her ayın son cuması gibi özel tekrarlar ayarlayın. `.ics` dosyalarını içe ve dışa da aktarabilirsiniz.
+
+</PostSection>
+
+<PostSection>
+
+## En çok kullandığınız eylemler konuşmanın üstünde
+
+Masaüstü konuşma araç çubuğu artık iletilerin üzerinde yüzüyor ve konu, ileti listesinde gösteriliyor. Hangi eylemlerin sabitleneceğini seçmek için **Ayarlar → İletiler → Konuşmanın üst kısmı** bölümünü açın. Örneğin **Spam olarak işaretle** eylemini sabitleyebilir, diğerlerine **⋯** menüsünden ulaşabilirsiniz.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-conversation-toolbar.webp"
+  darkSrc="/screenshots/blog/meron-061-conversation-toolbar-dark.webp"
+  alt="Kasım faturası konuşmasının açık olduğu Studio gelen kutusu ve iletinin üzerindeki yüzen araç çubuğuna sabitlenmiş Spam olarak işaretle eylemi"
+  width={2560}
+  height={1600}
+/>
+
+Bir iletinin üst bilgilerini veya ham kaynağını incelemek için ileti menüsünden **Orijinali göster** seçeneğini seçin. Kaynak ayrı bir pencerede açılır ve buradan **.eml olarak kaydet** ile birebir kopyasını kaydedebilirsiniz.
+
+</PostSection>
+
+<PostSection>
+
+## Bir kuralda tüm koşullarla veya herhangi biriyle eşleşin
+
+Masaüstünde her koşul için bir satır ekleyerek kural oluşturursunuz. Örneğin gelen faturaları etiketlemek için kuralı **Tüm koşullar** olarak ayarlayın, **Konu veya gövde** alanında `invoice` arayın ve test alan adınızı hariç tutmak için **Kimden** alanını **içermez** ile kullanın. Tek bir eşleşme yeterliyse **Herhangi bir koşul** seçeneğini kullanın.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-rule-conditions.webp"
+  darkSrc="/screenshots/blog/meron-061-rule-conditions-dark.webp"
+  alt="Tüm koşullarla eşleşecek şekilde ayarlanmış kural düzenleyici; konu veya gövde invoice içerdiğinde ve gönderen adresi example.test'i hariç tuttuğunda Billing etiketini ekliyor"
+  width={2560}
+  height={1600}
+/>
+
+Kurallar etiketlerle de eşleşebilir veya yalnızca **Gövde** alanını kontrol edebilir. Meron, bir gövde koşulunu değerlendirmeden önce ileti metninin indirilmesini bekler. **Kimden**, **Kime** ve **Konu** alanlarında tek bir satıra virgülle ayrılmış birden çok değer girebilirsiniz.
+
+</PostSection>
+
+<PostSection>
+
+## Diğer iyileştirmeler
+
+- **Masaüstü gelen kutusu.** Gönderen, konu ve önizlemenin her birine ayrı satır vermek için **Ayarlar → Genel** bölümünde **Önizlemeyi ayrı satırda göster** seçeneğini açın. Seçili konuşmayı silmek için <Key>Backspace</Key> (macOS'ta <Key>⌫</Key>) tuşuna basın. Windows'ta görev çubuğu simgesi gelen kutusundaki okunmamış ileti sayısını gösterebilir.
+- **E-posta yazma.** Bir bağlantı kendi URL'sini gösterdiğinde, bu metni düzenlemek hedefi de günceller. Bir alıntıdan çıkmak için <Key>Enter</Key> tuşuna iki kez basın. macOS'ta dosyaları düzenleyiciye bırakarak yeniden ekleyebilirsiniz. OpenPGP ile, alıcıların anahtarları olsa bile şifreleme kapalıyken imzalamaya devam edebilirsiniz.
+- **E-posta okuma.** Geniş, sabit genişlikli e-postalar yatay olarak kayar ve düz metin bağlantıları sondaki noktalama işaretleri olmadan açılır. Mobilde daha fazla bağlantı doğru açılır ve gönderen görselleri daha nettir. Sonun ötesine kaydırdığınızda konuşmanın açık kalması için **Kapatmak için yukarı çek** seçeneğini kapatın.
+
+Hesap kurulumu, Android'de kaydırma ve iOS kararlılığı düzeltmeleri için [tam değişiklik günlüğüne](/changelog) göz atın.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.6.1'i Edinin"
+  text="Masaüstü veya mobil için Meron'u indirin. Meron ücretsiz ve açık kaynaklıdır."
+  download="Meron'u İndir"
+  changelog="Değişiklik Günlüğünü Gör"
+  github="GitHub Sürümleri"
+/>

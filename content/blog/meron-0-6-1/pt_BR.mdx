@@ -1,0 +1,89 @@
+---
+slug: "meron-0-6-1"
+version: "0.6.1"
+title: "Meron 0.6.1 leva a sincronização bidirecional de calendários, contatos e tarefas ao celular"
+publishedAt: "2026-11-25"
+readingTime: "Leitura de 3 min"
+summary: "Edite eventos, contatos e tarefas no celular e sincronize as alterações com o seu provedor. No desktop, fixe ações da conversa e crie regras de e-mail que correspondam a todas as condições ou a qualquer uma."
+highlights:
+  - "Sincronização bidirecional de calendários, contatos e tarefas no celular"
+  - "Fixe ações na barra de ferramentas da conversa no desktop"
+  - "Corresponda a todas as condições de uma regra ou a qualquer uma, incluindo o texto da mensagem"
+  - "Veja as mensagens não lidas da caixa de entrada na barra de tarefas do Windows"
+image: "/screenshots/blog/meron-061-conversation-toolbar.webp"
+releaseBadge: "Lançamento · v0.6.1"
+---
+
+<PostSection>
+
+Remarque uma reunião, atualize um contato ou conclua uma tarefa no celular. O Meron 0.6.1 leva ao Android e ao iOS a sincronização bidirecional lançada no desktop na versão 0.6.0. As alterações voltam para o serviço conectado, e as que você fizer em outros lugares aparecem no celular.
+
+No desktop, você pode escolher quais ações aparecem no topo de uma conversa e criar regras que analisam o conteúdo das mensagens.
+
+</PostSection>
+
+<PostSection>
+
+## Conecte seus calendários, contatos e tarefas no celular
+
+Abra **Configurações → Calendários e tarefas** para conectar o Google Agenda ou um servidor CalDAV. Você pode sincronizar listas de tarefas CalDAV ou ativar o Google Tasks na sua conta do Google Agenda. Para os contatos, abra o menu de catálogos de endereços em **Contatos** e escolha **Gerenciar catálogos de endereços…** para conectar o CardDAV ou o Google Contatos.
+
+Na agenda, escolha quais calendários mostrar e defina repetições personalizadas para os eventos, como a última sexta-feira de cada mês. Você também pode importar e exportar arquivos `.ics`.
+
+</PostSection>
+
+<PostSection>
+
+## Coloque as ações que você mais usa acima da conversa
+
+No desktop, a barra de ferramentas da conversa agora flutua acima das mensagens, e o assunto aparece na lista de mensagens. Abra **Configurações → Mensagens → Parte superior da conversa** para escolher quais ações fixar. Você pode fixar **Marcar como spam**, por exemplo, e acessar as demais pelo menu **⋯**.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-conversation-toolbar.webp"
+  darkSrc="/screenshots/blog/meron-061-conversation-toolbar-dark.webp"
+  alt="Caixa de entrada do Studio com a conversa da fatura de novembro aberta e Marcar como spam fixado na barra de ferramentas flutuante acima da mensagem"
+  width={2560}
+  height={1600}
+/>
+
+Para analisar os cabeçalhos ou o código-fonte de uma mensagem, escolha **Mostrar original** no menu dela. O código-fonte abre em uma janela separada, onde você pode salvar uma cópia exata com **Salvar como .eml**.
+
+</PostSection>
+
+<PostSection>
+
+## Todas as condições ou qualquer uma em uma regra
+
+No desktop, crie uma regra adicionando uma linha por condição. Para etiquetar faturas recebidas, por exemplo, defina a regra como **Todas as condições**, procure `invoice` em **Assunto ou corpo** e use **De** com **não contém** para excluir seu domínio de testes. Use **Qualquer condição** quando uma única correspondência for suficiente.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-rule-conditions.webp"
+  darkSrc="/screenshots/blog/meron-061-rule-conditions-dark.webp"
+  alt="Editor de regras definido para corresponder a todas as condições e adicionar a etiqueta Billing quando o assunto ou o corpo contém invoice e o endereço do remetente exclui example.test"
+  width={2560}
+  height={1600}
+/>
+
+As regras também podem corresponder a etiquetas ou verificar apenas o campo **Corpo**. O Meron espera o texto da mensagem ser baixado antes de avaliar uma condição sobre o corpo. Em **De**, **Para** e **Assunto**, você pode inserir vários valores separados por vírgulas em uma única linha.
+
+</PostSection>
+
+<PostSection>
+
+## Mais melhorias
+
+- **Caixa de entrada no desktop.** Ative **Mostrar a prévia em uma linha própria** em **Configurações → Geral** para dar uma linha a cada um: remetente, assunto e prévia. Pressione <Key>Backspace</Key> (<Key>⌫</Key> no macOS) para excluir a conversa selecionada. No Windows, o ícone da barra de tarefas pode mostrar as mensagens não lidas da caixa de entrada.
+- **Escrever e-mails.** Quando um link exibe sua URL, editar esse texto também atualiza o destino. Pressione <Key>Enter</Key> duas vezes para sair de uma citação. No macOS, voltou a ser possível anexar arquivos soltando-os no editor. Com OpenPGP, você pode continuar assinando com a criptografia desativada mesmo quando os destinatários têm chaves.
+- **Ler e-mails.** E-mails largos de largura fixa rolam na horizontal, e links em texto simples abrem sem a pontuação final. No celular, mais links abrem corretamente e as imagens dos remetentes estão mais nítidas. Desative **Puxar para cima para fechar** para manter uma conversa aberta ao rolar além do fim.
+
+Veja o [histórico completo de versões](/changelog) para correções na configuração de contas, na rolagem no Android e na estabilidade no iOS.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Obtenha o Meron 0.6.1"
+  text="Baixe o Meron para desktop ou celular. O Meron é gratuito e de código aberto."
+  download="Baixar Meron"
+  changelog="Ver histórico de versões"
+  github="GitHub Releases"
+/>

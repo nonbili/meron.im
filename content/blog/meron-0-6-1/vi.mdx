@@ -1,0 +1,89 @@
+---
+slug: "meron-0-6-1"
+version: "0.6.1"
+title: "Meron 0.6.1 mang đồng bộ hai chiều cho lịch, danh bạ và công việc lên di động"
+publishedAt: "2026-11-25"
+readingTime: "3 phút đọc"
+summary: "Chỉnh sửa sự kiện, danh bạ và công việc trên điện thoại rồi đồng bộ thay đổi về nhà cung cấp của bạn. Trên máy tính, ghim các thao tác của cuộc hội thoại và tạo quy tắc thư khớp với tất cả hoặc bất kỳ điều kiện nào."
+highlights:
+  - "Đồng bộ hai chiều lịch, danh bạ và công việc trên di động"
+  - "Ghim thao tác vào thanh công cụ cuộc hội thoại trên máy tính"
+  - "Khớp tất cả hoặc bất kỳ điều kiện nào của quy tắc, kể cả nội dung thư"
+  - "Xem số thư chưa đọc trong hộp thư đến trên thanh tác vụ Windows"
+image: "/screenshots/blog/meron-061-conversation-toolbar.webp"
+releaseBadge: "Phát hành · v0.6.1"
+---
+
+<PostSection>
+
+Dời lịch một cuộc họp, cập nhật một liên hệ hoặc đánh dấu hoàn thành một công việc ngay trên điện thoại. Meron 0.6.1 mang tính năng đồng bộ hai chiều đã ra mắt trên máy tính ở phiên bản 0.6.0 lên Android và iOS. Thay đổi được gửi về dịch vụ đã kết nối, và thay đổi bạn thực hiện ở nơi khác sẽ hiện trên điện thoại.
+
+Trên máy tính, bạn có thể chọn thao tác nào xuất hiện ở đầu cuộc hội thoại và viết quy tắc xem xét nội dung bên trong thư.
+
+</PostSection>
+
+<PostSection>
+
+## Kết nối lịch, danh bạ và công việc trên di động
+
+Mở **Thiết lập → Lịch & công việc** để kết nối Google Calendar hoặc máy chủ CalDAV. Bạn có thể đồng bộ danh sách công việc từ CalDAV hoặc bật Google Tasks trên tài khoản Google Calendar. Với danh bạ, hãy mở menu sổ địa chỉ trong **Danh bạ** và chọn **Quản lý sổ địa chỉ…** để kết nối CardDAV hoặc Google Contacts.
+
+Trong Lịch, chọn những lịch cần hiển thị và đặt lặp lại tùy chỉnh cho sự kiện, chẳng hạn thứ Sáu cuối cùng của mỗi tháng. Bạn cũng có thể nhập và xuất tệp `.ics`.
+
+</PostSection>
+
+<PostSection>
+
+## Đặt các thao tác hay dùng nhất phía trên cuộc hội thoại
+
+Thanh công cụ cuộc hội thoại trên máy tính giờ nổi phía trên các thư, còn tiêu đề hiển thị trong danh sách thư. Mở **Thiết lập → Thư → Đầu cuộc hội thoại** để chọn thao tác cần ghim. Ví dụ, bạn có thể ghim **Đánh dấu là thư rác** và dùng các thao tác còn lại từ menu **⋯**.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-conversation-toolbar.webp"
+  darkSrc="/screenshots/blog/meron-061-conversation-toolbar-dark.webp"
+  alt="Hộp thư đến Studio đang mở chuỗi thư hóa đơn tháng 11, với Đánh dấu là thư rác được ghim trên thanh công cụ nổi phía trên thư"
+  width={2560}
+  height={1600}
+/>
+
+Để xem tiêu đề kỹ thuật hoặc mã nguồn thô của một thư, hãy chọn **Hiển thị bản gốc** từ menu của thư. Mã nguồn mở trong một cửa sổ riêng, nơi bạn có thể lưu bản sao chính xác bằng **Lưu dưới dạng .eml**.
+
+</PostSection>
+
+<PostSection>
+
+## Khớp tất cả hoặc bất kỳ điều kiện nào trong quy tắc
+
+Trên máy tính, tạo quy tắc bằng cách thêm một hàng cho mỗi điều kiện. Ví dụ, để gắn thẻ cho hóa đơn gửi đến, đặt quy tắc thành **Tất cả điều kiện**, tìm `invoice` trong **Tiêu đề hoặc nội dung**, và dùng **Từ** với **không chứa** để loại trừ tên miền thử nghiệm của bạn. Dùng **Bất kỳ điều kiện nào** khi chỉ cần một điều kiện khớp.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-rule-conditions.webp"
+  darkSrc="/screenshots/blog/meron-061-rule-conditions-dark.webp"
+  alt="Trình chỉnh sửa quy tắc được đặt để khớp tất cả điều kiện và thêm thẻ Billing khi tiêu đề hoặc nội dung chứa invoice và địa chỉ người gửi loại trừ example.test"
+  width={2560}
+  height={1600}
+/>
+
+Quy tắc cũng có thể khớp theo thẻ hoặc chỉ kiểm tra trường **Nội dung**. Meron đợi tải xong nội dung thư rồi mới đánh giá điều kiện về nội dung. Trong **Từ**, **Đến** và **Tiêu đề**, bạn có thể nhập nhiều giá trị phân tách bằng dấu phẩy trong cùng một hàng.
+
+</PostSection>
+
+<PostSection>
+
+## Thêm nhiều cải tiến khác
+
+- **Hộp thư đến trên máy tính.** Bật **Hiển thị bản xem trước trên dòng riêng** trong **Thiết lập → Chung** để người gửi, tiêu đề và bản xem trước mỗi thứ có một dòng. Nhấn <Key>Backspace</Key> (<Key>⌫</Key> trên macOS) để xóa chuỗi thư đang chọn. Trên Windows, biểu tượng trên thanh tác vụ có thể hiển thị số thư chưa đọc trong hộp thư đến.
+- **Soạn thư.** Khi một liên kết hiển thị URL của nó, việc chỉnh sửa văn bản đó cũng cập nhật đích đến. Nhấn <Key>Enter</Key> hai lần để thoát khỏi trích dẫn. Trên macOS, bạn lại có thể đính kèm tệp bằng cách thả chúng vào trình soạn thảo. Với OpenPGP, bạn có thể tiếp tục ký khi tắt mã hóa ngay cả khi người nhận có khóa.
+- **Đọc thư.** Email rộng dùng phông chữ cố định có thể cuộn ngang, và liên kết dạng văn bản thuần mở ra mà không kèm dấu câu ở cuối. Trên di động, nhiều liên kết mở đúng hơn và ảnh người gửi sắc nét hơn. Tắt **Kéo lên để đóng** để giữ cuộc hội thoại mở khi bạn cuộn quá phần cuối.
+
+Xem [nhật ký thay đổi đầy đủ](/changelog) để biết các bản sửa lỗi về thiết lập tài khoản, cuộn trên Android và độ ổn định trên iOS.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Tải Meron 0.6.1"
+  text="Tải Meron cho máy tính hoặc di động. Meron hoàn toàn miễn phí và là mã nguồn mở."
+  download="Tải Meron"
+  changelog="Xem nhật ký thay đổi"
+  github="Bản phát hành GitHub"
+/>

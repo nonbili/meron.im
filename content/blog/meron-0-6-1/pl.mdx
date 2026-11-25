@@ -1,0 +1,89 @@
+---
+slug: "meron-0-6-1"
+version: "0.6.1"
+title: "Meron 0.6.1 wprowadza dwukierunkową synchronizację kalendarzy, kontaktów i zadań na urządzeniach mobilnych"
+publishedAt: "2026-11-25"
+readingTime: "3 min czytania"
+summary: "Edytuj wydarzenia, kontakty i zadania na telefonie i synchronizuj zmiany z powrotem u swojego dostawcy. Na komputerze przypinaj akcje rozmowy i twórz reguły poczty, które spełniają wszystkie warunki lub dowolny z nich."
+highlights:
+  - "Dwukierunkowa synchronizacja kalendarzy, kontaktów i zadań na urządzeniach mobilnych"
+  - "Przypinanie akcji do paska narzędzi rozmowy na komputerze"
+  - "Wszystkie lub dowolny warunek reguły, także w treści wiadomości"
+  - "Liczba nieprzeczytanych w skrzynce odbiorczej na pasku zadań Windows"
+image: "/screenshots/blog/meron-061-conversation-toolbar.webp"
+releaseBadge: "Wydanie · v0.6.1"
+---
+
+<PostSection>
+
+Przełóż spotkanie, zaktualizuj kontakt lub odhacz zadanie na telefonie. Meron 0.6.1 wprowadza na Androida i iOS dwukierunkową synchronizację, która w wersji 0.6.0 pojawiła się na komputerach. Zmiany trafiają z powrotem do połączonej usługi, a zmiany wprowadzone gdzie indziej pojawiają się na telefonie.
+
+Na komputerze możesz wybrać, które akcje pojawiają się u góry rozmowy, i tworzyć reguły, które zaglądają do treści wiadomości.
+
+</PostSection>
+
+<PostSection>
+
+## Połącz kalendarze, kontakty i zadania na telefonie
+
+Otwórz **Ustawienia → Kalendarze i zadania**, aby połączyć Kalendarz Google lub serwer CalDAV. Możesz synchronizować listy zadań z CalDAV albo włączyć Google Tasks na koncie Kalendarza Google. W przypadku kontaktów otwórz menu książek adresowych w sekcji **Kontakty** i wybierz **Zarządzaj książkami adresowymi…**, aby połączyć CardDAV lub Kontakty Google.
+
+W kalendarzu wybierz, które kalendarze mają być widoczne, i ustawiaj niestandardowe powtórzenia wydarzeń, na przykład w ostatni piątek każdego miesiąca. Możesz też importować i eksportować pliki `.ics`.
+
+</PostSection>
+
+<PostSection>
+
+## Najczęściej używane akcje nad rozmową
+
+Pasek narzędzi rozmowy na komputerze unosi się teraz nad wiadomościami, a temat widać na liście wiadomości. Otwórz **Ustawienia → Wiadomości → Góra rozmowy**, aby wybrać akcje do przypięcia. Możesz przypiąć na przykład **Oznacz jako spam**, a po pozostałe sięgać przez menu **⋯**.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-conversation-toolbar.webp"
+  darkSrc="/screenshots/blog/meron-061-conversation-toolbar-dark.webp"
+  alt="Skrzynka odbiorcza Studio z otwartym wątkiem listopadowej faktury i akcją Oznacz jako spam przypiętą do pływającego paska narzędzi nad wiadomością"
+  width={2560}
+  height={1600}
+/>
+
+Aby sprawdzić nagłówki lub surowe źródło wiadomości, wybierz **Pokaż oryginał** z jej menu. Źródło otworzy się w osobnym oknie, w którym możesz zapisać dokładną kopię za pomocą **Zapisz jako .eml**.
+
+</PostSection>
+
+<PostSection>
+
+## Wszystkie lub dowolny warunek w regule
+
+Na komputerze regułę tworzysz, dodając jeden wiersz na każdy warunek. Aby na przykład oznaczać przychodzące faktury tagiem, ustaw regułę na **Wszystkie warunki**, szukaj `invoice` w polu **Temat lub treść** i użyj **Od** z **nie zawiera**, aby wykluczyć domenę testową. Wybierz **Dowolny warunek**, gdy wystarczy jedno dopasowanie.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-rule-conditions.webp"
+  darkSrc="/screenshots/blog/meron-061-rule-conditions-dark.webp"
+  alt="Edytor reguł ustawiony na spełnienie wszystkich warunków, dodający tag Billing, gdy temat lub treść zawiera invoice, a adres nadawcy wyklucza example.test"
+  width={2560}
+  height={1600}
+/>
+
+Reguły mogą też dopasowywać tagi lub sprawdzać samo pole **Treść**. Meron czeka na pobranie treści wiadomości, zanim oceni warunek dotyczący treści. W polach **Od**, **Do** i **Temat** możesz wpisać w jednym wierszu kilka wartości oddzielonych przecinkami.
+
+</PostSection>
+
+<PostSection>
+
+## Więcej usprawnień
+
+- **Skrzynka odbiorcza na komputerze.** Włącz **Pokazuj podgląd w osobnym wierszu** w **Ustawienia → Ogólne**, aby nadawca, temat i podgląd miały każdy własny wiersz. Naciśnij <Key>Backspace</Key> (<Key>⌫</Key> w macOS), aby usunąć zaznaczony wątek. W systemie Windows ikona na pasku zadań może pokazywać liczbę nieprzeczytanych wiadomości w skrzynce odbiorczej.
+- **Pisanie wiadomości.** Gdy link wyświetla swój adres URL, edycja tego tekstu aktualizuje również jego cel. Naciśnij dwukrotnie <Key>Enter</Key>, aby wyjść z cytatu. W macOS znów możesz dołączać pliki, upuszczając je w edytorze. Z OpenPGP możesz nadal podpisywać wiadomości przy wyłączonym szyfrowaniu, nawet jeśli odbiorcy mają klucze.
+- **Czytanie wiadomości.** Szerokie wiadomości o stałej szerokości znaków przewijają się w poziomie, a linki w zwykłym tekście otwierają się bez końcowej interpunkcji. Na urządzeniach mobilnych więcej linków otwiera się poprawnie, a obrazy nadawców są ostrzejsze. Wyłącz **Przeciągnij w górę, aby zamknąć**, aby rozmowa pozostawała otwarta po przewinięciu poza jej koniec.
+
+Zobacz [pełną listę zmian](/changelog), aby sprawdzić poprawki konfiguracji kont, przewijania na Androidzie i stabilności na iOS.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Pobierz Meron 0.6.1"
+  text="Pobierz Meron na komputer lub telefon. Meron jest darmowy i otwartoźródłowy."
+  download="Pobierz Meron"
+  changelog="Zobacz listę zmian"
+  github="Wydania na GitHubie"
+/>

@@ -1,0 +1,89 @@
+---
+slug: "meron-0-6-1"
+version: "0.6.1"
+title: "O Meron 0.6.1 leva a sincronização bidirecional de calendários, contactos e tarefas ao telemóvel"
+publishedAt: "2026-11-25"
+readingTime: "3 min de leitura"
+summary: "Edite eventos, contactos e tarefas no telemóvel e sincronize as alterações com o seu fornecedor. No computador, fixe ações da conversa e crie regras de correio que correspondam a todas as condições ou a qualquer uma."
+highlights:
+  - "Sincronização bidirecional de calendários, contactos e tarefas no telemóvel"
+  - "Fixe ações na barra de ferramentas da conversa no computador"
+  - "Corresponda a todas as condições de uma regra ou a qualquer uma, incluindo o texto da mensagem"
+  - "Veja as mensagens não lidas da caixa de entrada na barra de tarefas do Windows"
+image: "/screenshots/blog/meron-061-conversation-toolbar.webp"
+releaseBadge: "Lançamento · v0.6.1"
+---
+
+<PostSection>
+
+Remarque uma reunião, atualize um contacto ou conclua uma tarefa no telemóvel. O Meron 0.6.1 leva ao Android e ao iOS a sincronização bidirecional introduzida no computador na versão 0.6.0. As alterações regressam ao serviço ligado, e as que fizer noutros sítios aparecem no telemóvel.
+
+No computador, pode escolher que ações aparecem no topo de uma conversa e escrever regras que analisam o conteúdo das mensagens.
+
+</PostSection>
+
+<PostSection>
+
+## Ligue os seus calendários, contactos e tarefas no telemóvel
+
+Abra **Configurações → Calendários e tarefas** para ligar o Google Calendar ou um servidor CalDAV. Pode sincronizar listas de tarefas CalDAV ou ativar o Google Tasks na sua conta do Google Calendar. Para os contactos, abra o menu dos livros de endereços em **Contactos** e escolha **Gerir livros de endereços…** para ligar o CardDAV ou o Google Contactos.
+
+No calendário, escolha que calendários mostrar e defina repetições personalizadas para os eventos, como a última sexta-feira de cada mês. Também pode importar e exportar ficheiros `.ics`.
+
+</PostSection>
+
+<PostSection>
+
+## Coloque as ações que mais usa por cima da conversa
+
+No computador, a barra de ferramentas da conversa flutua agora por cima das mensagens, e o assunto aparece na lista de mensagens. Abra **Configurações → Mensagens → Topo da conversa** para escolher que ações fixar. Pode fixar **Marcar como spam**, por exemplo, e aceder às restantes a partir do menu **⋯**.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-conversation-toolbar.webp"
+  darkSrc="/screenshots/blog/meron-061-conversation-toolbar-dark.webp"
+  alt="Caixa de entrada do Studio com a conversa da fatura de novembro aberta e Marcar como spam fixado na barra de ferramentas flutuante por cima da mensagem"
+  width={2560}
+  height={1600}
+/>
+
+Para analisar os cabeçalhos ou o código-fonte de uma mensagem, escolha **Mostrar original** no respetivo menu. O código-fonte abre numa janela separada, onde pode gravar uma cópia exata com **Gravar como .eml**.
+
+</PostSection>
+
+<PostSection>
+
+## Todas as condições ou qualquer uma numa regra
+
+No computador, crie uma regra adicionando uma linha por condição. Para etiquetar faturas recebidas, por exemplo, defina a regra como **Todas as condições**, procure `invoice` em **Assunto ou corpo** e use **De** com **não contém** para excluir o seu domínio de testes. Use **Qualquer condição** quando bastar uma correspondência.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-rule-conditions.webp"
+  darkSrc="/screenshots/blog/meron-061-rule-conditions-dark.webp"
+  alt="Editor de regras definido para corresponder a todas as condições e adicionar a etiqueta Billing quando o assunto ou o corpo contém invoice e o endereço do remetente exclui example.test"
+  width={2560}
+  height={1600}
+/>
+
+As regras também podem corresponder a etiquetas ou verificar apenas o campo **Corpo**. O Meron aguarda que o texto da mensagem seja transferido antes de avaliar uma condição sobre o corpo. Em **De**, **Para** e **Assunto**, pode introduzir vários valores separados por vírgulas numa única linha.
+
+</PostSection>
+
+<PostSection>
+
+## Mais melhorias
+
+- **Caixa de entrada no computador.** Ative **Mostrar a pré-visualização numa linha própria** em **Configurações → Geral** para dar uma linha a cada um: remetente, assunto e pré-visualização. Prima <Key>Backspace</Key> (<Key>⌫</Key> no macOS) para eliminar a conversa selecionada. No Windows, o ícone da barra de tarefas pode mostrar as mensagens não lidas da caixa de entrada.
+- **Escrever mensagens.** Quando uma ligação mostra o seu URL, editar esse texto também atualiza o destino. Prima <Key>Enter</Key> duas vezes para sair de uma citação. No macOS, volta a ser possível anexar ficheiros largando-os no editor. Com OpenPGP, pode continuar a assinar com a encriptação desativada mesmo quando os destinatários têm chaves.
+- **Ler mensagens.** Os e-mails largos de largura fixa deslocam-se na horizontal, e as ligações em texto simples abrem sem a pontuação final. No telemóvel, mais ligações abrem corretamente e as imagens dos remetentes estão mais nítidas. Desative **Puxar para cima para fechar** para manter uma conversa aberta quando se desloca para além do fim.
+
+Consulte o [histórico completo de versões](/changelog) para correções na configuração de contas, no deslocamento no Android e na estabilidade no iOS.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Obtenha o Meron 0.6.1"
+  text="Descarregue o Meron para computador ou telemóvel. O Meron é gratuito e de código aberto."
+  download="Descarregar Meron"
+  changelog="Ver histórico de versões"
+  github="GitHub Releases"
+/>

@@ -1,0 +1,89 @@
+---
+slug: "meron-0-6-1"
+version: "0.6.1"
+title: "Meron 0.6.1 ger mobilen tvåvägssynkronisering för kalendrar, kontakter och uppgifter"
+publishedAt: "2026-11-25"
+readingTime: "3 min läsning"
+summary: "Redigera händelser, kontakter och uppgifter på telefonen och synkronisera ändringarna tillbaka till din leverantör. På datorn kan du fästa konversationsåtgärder och skapa e-postregler som matchar alla villkor eller något av dem."
+highlights:
+  - "Tvåvägssynkronisering för kalendrar, kontakter och uppgifter på mobilen"
+  - "Fäst åtgärder i konversationens verktygsfält på datorn"
+  - "Matcha alla eller något regelvillkor, även i meddelandetexten"
+  - "Se antalet olästa i inkorgen i Windows aktivitetsfält"
+image: "/screenshots/blog/meron-061-conversation-toolbar.webp"
+releaseBadge: "Utgåva · v0.6.1"
+---
+
+<PostSection>
+
+Flytta ett möte, uppdatera en kontakt eller bocka av en uppgift på telefonen. Meron 0.6.1 ger Android och iOS den tvåvägssynkronisering som kom till datorn i 0.6.0. Ändringar skickas tillbaka till den anslutna tjänsten, och ändringar du gör på annat håll visas på telefonen.
+
+På datorn kan du välja vilka åtgärder som visas högst upp i en konversation och skriva regler som tittar i meddelandena.
+
+</PostSection>
+
+<PostSection>
+
+## Anslut kalendrar, kontakter och uppgifter på mobilen
+
+Öppna **Inställningar → Kalendrar och uppgifter** för att ansluta Google Kalender eller en CalDAV-server. Du kan synkronisera uppgiftslistor från CalDAV eller aktivera Google Tasks på ditt Google Kalender-konto. För kontakter öppnar du adressboksmenyn i **Kontakter** och väljer **Hantera adressböcker…** för att ansluta CardDAV eller Google Kontakter.
+
+I kalendern väljer du vilka kalendrar som ska visas och ställer in anpassade upprepningar för händelser, till exempel sista fredagen varje månad. Du kan också importera och exportera `.ics`-filer.
+
+</PostSection>
+
+<PostSection>
+
+## Lägg dina mest använda åtgärder ovanför konversationen
+
+Konversationens verktygsfält på datorn svävar nu ovanför meddelandena, och ämnet visas i meddelandelistan. Öppna **Inställningar → Meddelanden → Högst upp i konversationen** för att välja vilka åtgärder som ska fästas. Du kan till exempel fästa **Markera som skräppost** och nå resten från menyn **⋯**.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-conversation-toolbar.webp"
+  darkSrc="/screenshots/blog/meron-061-conversation-toolbar-dark.webp"
+  alt="Studio-inkorgen med tråden om novemberfakturan öppen och Markera som skräppost fäst i det svävande verktygsfältet ovanför meddelandet"
+  width={2560}
+  height={1600}
+/>
+
+För att granska ett meddelandes huvuden eller råa källkod väljer du **Visa original** i meddelandemenyn. Källan öppnas i ett separat fönster där du kan spara en exakt kopia med **Spara som .eml**.
+
+</PostSection>
+
+<PostSection>
+
+## Matcha alla villkor eller något av dem i en regel
+
+På datorn bygger du en regel genom att lägga till en rad per villkor. För att tagga inkommande fakturor ställer du till exempel in regeln på **Alla villkor**, letar efter `invoice` i **Ämne eller meddelandetext** och använder **Från** med **innehåller inte** för att utesluta din testdomän. Använd **Något villkor** när det räcker med en enda träff.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-rule-conditions.webp"
+  darkSrc="/screenshots/blog/meron-061-rule-conditions-dark.webp"
+  alt="Regelredigeraren inställd på att matcha alla villkor och lägga till taggen Billing när ämnet eller meddelandetexten innehåller invoice och avsändaradressen utesluter example.test"
+  width={2560}
+  height={1600}
+/>
+
+Regler kan också matcha taggar eller kontrollera enbart fältet **Meddelandetext**. Meron väntar tills meddelandetexten har laddats ner innan ett villkor för meddelandetexten utvärderas. I **Från**, **Till** och **Ämne** kan du ange flera kommaseparerade värden på en och samma rad.
+
+</PostSection>
+
+<PostSection>
+
+## Fler förbättringar
+
+- **Inkorgen på datorn.** Slå på **Visa förhandsvisningen på en egen rad** under **Inställningar → Allmänt** för att ge avsändare, ämne och förhandsvisning en rad var. Tryck på <Key>Backspace</Key> (<Key>⌫</Key> på macOS) för att ta bort den markerade tråden. På Windows kan ikonen i aktivitetsfältet visa antalet olästa i inkorgen.
+- **Skriva e-post.** När en länk visar sin URL uppdateras målet när du redigerar texten. Tryck på <Key>Enter</Key> två gånger för att lämna ett citat. På macOS kan du åter bifoga filer genom att släppa dem i redigeraren. Med OpenPGP kan du fortsätta signera med kryptering avstängd även när mottagarna har nycklar.
+- **Läsa e-post.** Breda e-postmeddelanden med fast teckenbredd rullar horisontellt, och länkar i ren text öppnas utan avslutande skiljetecken. På mobilen öppnas fler länkar korrekt och avsändarbilder är skarpare. Stäng av **Dra uppåt för att stänga** för att hålla en konversation öppen när du rullar förbi slutet.
+
+Se den [fullständiga ändringsloggen](/changelog) för korrigeringar av kontokonfiguration, rullning på Android och stabilitet på iOS.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Skaffa Meron 0.6.1"
+  text="Ladda ner Meron för dator eller mobil. Meron är gratis och har öppen källkod."
+  download="Ladda ner Meron"
+  changelog="Visa ändringslogg"
+  github="GitHub Releases"
+/>

@@ -1,0 +1,89 @@
+---
+slug: "meron-0-6-1"
+version: "0.6.1"
+title: "Meron 0.6.1 brengt tweerichtingssynchronisatie voor agenda's, contacten en taken naar mobiel"
+publishedAt: "2026-11-25"
+readingTime: "3 min leestijd"
+summary: "Bewerk afspraken, contacten en taken op je telefoon en synchroniseer wijzigingen terug naar je provider. Op desktop zet je gespreksacties vast en maak je mailregels die aan alle voorwaarden of aan één voorwaarde voldoen."
+highlights:
+  - "Tweerichtingssynchronisatie voor agenda's, contacten en taken op mobiel"
+  - "Acties vastzetten in de gespreksbalk op desktop"
+  - "Aan alle of één regelvoorwaarde voldoen, ook in de berichttekst"
+  - "Aantal ongelezen berichten in de Windows-taakbalk"
+image: "/screenshots/blog/meron-061-conversation-toolbar.webp"
+releaseBadge: "Release · v0.6.1"
+---
+
+<PostSection>
+
+Verplaats een vergadering, werk een contact bij of vink een taak af op je telefoon. Meron 0.6.1 brengt de tweerichtingssynchronisatie die in 0.6.0 op desktop verscheen naar Android en iOS. Wijzigingen gaan terug naar de gekoppelde dienst, en wijzigingen die je elders maakt verschijnen op je telefoon.
+
+Op desktop kies je welke acties bovenaan een gesprek staan en schrijf je regels die in berichten kijken.
+
+</PostSection>
+
+<PostSection>
+
+## Koppel je agenda's, contacten en taken op mobiel
+
+Open **Instellingen → Agenda’s en taken** om Google Agenda of een CalDAV-server te koppelen. Je kunt takenlijsten via CalDAV synchroniseren of Google Tasks inschakelen in je Google Agenda-account. Voor contacten open je het adresboekmenu in **Contacten** en kies je **Adresboeken beheren…** om CardDAV of Google Contacten te koppelen.
+
+In de agenda kies je welke agenda's je wilt zien en stel je aangepaste herhalingen in voor afspraken, zoals de laatste vrijdag van elke maand. Je kunt ook `.ics`-bestanden importeren en exporteren.
+
+</PostSection>
+
+<PostSection>
+
+## Je meestgebruikte acties boven het gesprek
+
+De gespreksbalk op desktop zweeft nu boven de berichten, en het onderwerp staat in de berichtenlijst. Open **Instellingen → Berichten → Bovenaan het gesprek** om te kiezen welke acties je vastzet. Zet bijvoorbeeld **Markeren als spam** vast en bereik de rest via het menu **⋯**.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-conversation-toolbar.webp"
+  darkSrc="/screenshots/blog/meron-061-conversation-toolbar-dark.webp"
+  alt="Studio-inbox met de draad over de factuur van november geopend en Markeren als spam vastgezet in de zwevende balk boven het bericht"
+  width={2560}
+  height={1600}
+/>
+
+Om de headers of de bron van een bericht te bekijken, kies je **Origineel tonen** in het berichtmenu. De bron opent in een apart venster, waar je met **Opslaan als .eml** een exacte kopie bewaart.
+
+</PostSection>
+
+<PostSection>
+
+## Aan alle of één voorwaarde voldoen in een regel
+
+Op desktop bouw je een regel door per voorwaarde een rij toe te voegen. Om bijvoorbeeld binnenkomende facturen te labelen, stel je de regel in op **Alle voorwaarden**, zoek je naar `invoice` in **Onderwerp of berichttekst** en gebruik je **Van** met **bevat niet** om je testdomein uit te sluiten. Gebruik **Eén voorwaarde** als één overeenkomst genoeg is.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-rule-conditions.webp"
+  darkSrc="/screenshots/blog/meron-061-rule-conditions-dark.webp"
+  alt="Regeleditor ingesteld op alle voorwaarden, die het label Billing toevoegt wanneer onderwerp of berichttekst invoice bevat en het afzenderadres example.test uitsluit"
+  width={2560}
+  height={1600}
+/>
+
+Regels kunnen ook op labels filteren of alleen het veld **Berichttekst** controleren. Meron wacht tot de berichttekst is gedownload voordat een voorwaarde op de berichttekst wordt beoordeeld. In **Van**, **Aan** en **Onderwerp** kun je meerdere door komma's gescheiden waarden in één rij invoeren.
+
+</PostSection>
+
+<PostSection>
+
+## Meer verbeteringen
+
+- **Inbox op desktop.** Zet **Voorbeeld op een eigen regel tonen** aan in **Instellingen → Algemeen** om afzender, onderwerp en voorbeeld elk een eigen regel te geven. Druk op <Key>Backspace</Key> (<Key>⌫</Key> op macOS) om de geselecteerde draad te verwijderen. Op Windows kan het taakbalkpictogram het aantal ongelezen berichten in je inbox tonen.
+- **Mail schrijven.** Als een link zijn URL toont, wordt bij het bewerken van die tekst ook de bestemming bijgewerkt. Druk twee keer op <Key>Enter</Key> om een citaat te verlaten. Op macOS kun je weer bestanden bijvoegen door ze in de editor te slepen. Met OpenPGP kun je blijven ondertekenen terwijl versleuteling uit staat, ook als ontvangers sleutels hebben.
+- **Mail lezen.** Brede e-mails met vaste tekenbreedte scrollen horizontaal, en links in platte tekst openen zonder afsluitende leestekens. Op mobiel openen meer links correct en zijn afzenderafbeeldingen scherper. Zet **Omhoog trekken om te sluiten** uit om een gesprek open te houden als je voorbij het einde scrolt.
+
+Bekijk de [volledige changelog](/changelog) voor oplossingen rond het instellen van accounts, scrollen op Android en stabiliteit op iOS.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Download Meron 0.6.1"
+  text="Download Meron voor desktop of mobiel. Meron is gratis en open source."
+  download="Meron downloaden"
+  changelog="Bekijk changelog"
+  github="GitHub-releases"
+/>

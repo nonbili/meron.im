@@ -1,0 +1,89 @@
+---
+slug: "meron-0-6-1"
+version: "0.6.1"
+title: "Meron 0.6.1 でモバイル版もカレンダー・連絡先・タスクの双方向同期に対応"
+publishedAt: "2026-11-25"
+readingTime: "3分で読めます"
+summary: "スマートフォンで予定、連絡先、タスクを編集し、変更をプロバイダーに同期できます。デスクトップ版では、会話のアクションをピン留めしたり、すべてまたはいずれかの条件に一致するメールルールを作成したりできます。"
+highlights:
+  - "モバイル版でのカレンダー・連絡先・タスクの双方向同期"
+  - "デスクトップ版の会話ツールバーにアクションをピン留め"
+  - "本文を含め、すべてまたはいずれかのルール条件に一致"
+  - "Windows のタスクバーに受信トレイの未読数を表示"
+image: "/screenshots/blog/meron-061-conversation-toolbar.webp"
+releaseBadge: "リリース · v0.6.1"
+---
+
+<PostSection>
+
+スマートフォンで会議の時間を変更したり、連絡先を更新したり、タスクにチェックを入れたりできます。Meron 0.6.1 では、0.6.0 でデスクトップ版に導入された双方向同期が Android と iOS でも使えるようになりました。変更は接続先のサービスへ反映され、他の場所で行った変更もスマートフォンに表示されます。
+
+デスクトップ版では、会話の上部に表示するアクションを選んだり、メッセージの中身を確認するルールを作成したりできます。
+
+</PostSection>
+
+<PostSection>
+
+## モバイル版でカレンダー・連絡先・タスクを接続する
+
+<Strong>設定 → カレンダーとタスク</Strong> を開いて、Google カレンダーまたは CalDAV サーバーに接続します。CalDAV のタスクリストを同期したり、Google カレンダーのアカウントで Google ToDo リストを有効にしたりできます。連絡先は、<Strong>連絡先</Strong>のアドレス帳メニューを開いて <Strong>アドレス帳を管理…</Strong> を選び、CardDAV または Google 連絡先を接続します。
+
+カレンダーでは、表示するカレンダーを選んだり、「毎月の最終金曜日」のようなカスタム繰り返しを予定に設定したりできます。`.ics` ファイルのインポート・エクスポートにも対応しています。
+
+</PostSection>
+
+<PostSection>
+
+## よく使うアクションを会話の上に配置する
+
+デスクトップ版の会話ツールバーはメッセージの上に浮かぶようになり、件名はメッセージ一覧に表示されます。<Strong>設定 → メッセージ → 会話の上部</Strong> を開いて、ピン留めするアクションを選びます。たとえば<Strong>迷惑メールにする</Strong>をピン留めし、その他のアクションは <Strong>⋯</Strong> メニューから操作できます。
+
+<BlogImage
+  src="/screenshots/blog/meron-061-conversation-toolbar.webp"
+  darkSrc="/screenshots/blog/meron-061-conversation-toolbar-dark.webp"
+  alt="11月の請求書のスレッドを開いた Studio の受信トレイ。メッセージ上部のフローティングツールバーに「迷惑メールにする」がピン留めされている"
+  width={2560}
+  height={1600}
+/>
+
+メッセージのヘッダーやソースを確認するには、メッセージメニューから<Strong>元のメッセージを表示</Strong>を選びます。ソースは別ウィンドウで開き、<Strong>.eml として保存</Strong>で完全なコピーを保存できます。
+
+</PostSection>
+
+<PostSection>
+
+## ルールですべてまたはいずれかの条件に一致させる
+
+デスクトップ版では、条件ごとに1行ずつ追加してルールを作成します。たとえば届いた請求書にタグを付けるには、ルールを<Strong>すべての条件</Strong>に設定し、<Strong>件名または本文</Strong>で `invoice` を探し、<Strong>差出人</Strong>と<Strong>を含まない</Strong>を使ってテスト用ドメインを除外します。1つでも一致すればよい場合は<Strong>いずれかの条件</Strong>を使います。
+
+<BlogImage
+  src="/screenshots/blog/meron-061-rule-conditions.webp"
+  darkSrc="/screenshots/blog/meron-061-rule-conditions-dark.webp"
+  alt="すべての条件に一致する設定のルールエディター。件名または本文に invoice を含み、送信者アドレスが example.test を除く場合に Billing タグを追加する"
+  width={2560}
+  height={1600}
+/>
+
+ルールではタグに一致させたり、<Strong>本文</Strong>フィールドだけを確認したりすることもできます。本文の条件は、Meron がメッセージ本文のダウンロードを待ってから評価します。<Strong>差出人</Strong>、<Strong>宛先</Strong>、<Strong>件名</Strong>では、1行にカンマ区切りで複数の値を入力できます。
+
+</PostSection>
+
+<PostSection>
+
+## その他の改善
+
+- <Strong>デスクトップの受信トレイ：</Strong><Strong>設定 → 一般</Strong> で<Strong>プレビューを別の行に表示</Strong>をオンにすると、差出人、件名、プレビューがそれぞれ1行ずつ表示されます。<Key>Backspace</Key>（macOS では <Key>⌫</Key>）で選択中のスレッドを削除できます。Windows では、タスクバーのアイコンに受信トレイの未読数を表示できます。
+- <Strong>メールの作成：</Strong>URL をそのまま表示しているリンクでは、テキストを編集するとリンク先も更新されます。<Key>Enter</Key> を2回押すと引用から抜けられます。macOS では、作成画面へのファイルのドロップによる添付が再び使えるようになりました。OpenPGP では、宛先に鍵がある場合でも、暗号化をオフにしたまま署名を続けられます。
+- <Strong>メールの閲覧：</Strong>幅の広い固定幅のメールは横スクロールで表示され、プレーンテキストのリンクは末尾の句読点を含まずに開きます。モバイル版では、より多くのリンクが正しく開き、送信者の画像が鮮明になりました。<Strong>上に引いて閉じる</Strong>をオフにすると、末尾を越えてスクロールしても会話が開いたままになります。
+
+アカウント設定、Android のスクロール、iOS の安定性に関する修正については、[更新履歴](/changelog)をご覧ください。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.6.1 を入手"
+  text="デスクトップ版またはモバイル版の Meron をダウンロード。Meron は無料でオープンソースです。"
+  download="Meron をダウンロード"
+  changelog="更新履歴を見る"
+  github="GitHub リリース"
+/>

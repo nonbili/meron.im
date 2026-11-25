@@ -1,0 +1,89 @@
+---
+slug: "meron-0-6-1"
+version: "0.6.1"
+title: "Meron 0.6.1 為行動版帶來行事曆、聯絡人與任務的雙向同步"
+publishedAt: "2026-11-25"
+readingTime: "3 分鐘閱讀"
+summary: "在手機上編輯活動、聯絡人與任務，並將變更同步回服務供應商。在桌面版中，你可以釘選對話操作，並建立符合所有或任一條件的郵件規則。"
+highlights:
+  - "行動版支援行事曆、聯絡人與任務的雙向同步"
+  - "將操作釘選到桌面版對話工具列"
+  - "規則可符合所有或任一條件，包括郵件內文"
+  - "在 Windows 工作列上查看收件匣未讀數"
+image: "/screenshots/blog/meron-061-conversation-toolbar.webp"
+releaseBadge: "發布 · v0.6.1"
+---
+
+<PostSection>
+
+在手機上更改會議時間、更新聯絡人或勾選任務。Meron 0.6.1 將 0.6.0 在桌面版推出的雙向同步帶到了 Android 與 iOS。變更會同步回已連結的服務，你在其他地方所做的變更也會顯示在手機上。
+
+在桌面版中，你可以選擇對話頂部要顯示哪些操作，並撰寫能檢查郵件內容的規則。
+
+</PostSection>
+
+<PostSection>
+
+## 在行動版連結行事曆、聯絡人與任務
+
+開啟<Strong>設定 → 行事曆與任務</Strong>，連結 Google 日曆或 CalDAV 伺服器。你可以同步 CalDAV 任務清單，或在 Google 日曆帳號中啟用 Google Tasks。聯絡人方面，請在<Strong>聯絡人</Strong>中開啟通訊錄選單，選擇<Strong>管理通訊錄…</Strong>，即可連結 CardDAV 或 Google 通訊錄。
+
+在行事曆中，你可以選擇要顯示的行事曆，並為活動設定自訂重複，例如每月最後一個星期五。你也可以匯入與匯出 `.ics` 檔案。
+
+</PostSection>
+
+<PostSection>
+
+## 把最常用的操作放在對話上方
+
+桌面版的對話工具列現在會浮動在郵件上方，主旨則顯示在郵件列表中。開啟<Strong>設定 → 郵件 → 對話頂部</Strong>，選擇要釘選的操作。例如，你可以釘選<Strong>標示為垃圾郵件</Strong>，其餘操作則可從 <Strong>⋯</Strong> 選單中使用。
+
+<BlogImage
+  src="/screenshots/blog/meron-061-conversation-toolbar.webp"
+  darkSrc="/screenshots/blog/meron-061-conversation-toolbar-dark.webp"
+  alt="Studio 收件匣中開啟了 11 月發票的對話，郵件上方的浮動工具列中釘選了「標示為垃圾郵件」"
+  width={2560}
+  height={1600}
+/>
+
+若要查看郵件的標頭或原始碼，請從郵件選單中選擇<Strong>顯示原始郵件</Strong>。原始碼會在獨立視窗中開啟，你可以透過<Strong>另存為 .eml</Strong> 儲存一份完全相同的副本。
+
+</PostSection>
+
+<PostSection>
+
+## 讓規則符合所有或任一條件
+
+在桌面版中，每個條件新增一列即可建立規則。例如，若要為收到的發票加上標籤，可將規則設為<Strong>所有條件</Strong>，在<Strong>主旨或內文</Strong>中尋找 `invoice`，並對<Strong>寄件者</Strong>使用<Strong>不包含</Strong>來排除測試網域。只需符合一個條件時，請使用<Strong>任一條件</Strong>。
+
+<BlogImage
+  src="/screenshots/blog/meron-061-rule-conditions.webp"
+  darkSrc="/screenshots/blog/meron-061-rule-conditions-dark.webp"
+  alt="規則編輯器設為符合所有條件：當主旨或內文包含 invoice 且寄件者地址不包含 example.test 時，加上 Billing 標籤"
+  width={2560}
+  height={1600}
+/>
+
+規則也可以比對標籤，或單獨檢查<Strong>內文</Strong>欄位。Meron 會等待郵件內文下載完成後再判斷內文條件。在<Strong>寄件者</Strong>、<Strong>收件者</Strong>與<Strong>主旨</Strong>中，你可以在一列內輸入多個以逗號分隔的值。
+
+</PostSection>
+
+<PostSection>
+
+## 更多改進
+
+- <Strong>桌面版收件匣。</Strong>在<Strong>設定 → 一般</Strong>中開啟<Strong>在獨立一行顯示預覽</Strong>，讓寄件者、主旨與預覽各佔一行。按下 <Key>Backspace</Key>（macOS 上為 <Key>⌫</Key>）即可刪除選取的對話。在 Windows 上，工作列圖示可以顯示收件匣未讀數。
+- <Strong>撰寫郵件。</Strong>當連結直接顯示其網址時，編輯該文字也會一併更新連結目標。按兩下 <Key>Enter</Key> 即可離開引文。在 macOS 上，又可以將檔案拖進編輯器來加入附件了。使用 OpenPGP 時，即使收件者有金鑰，你也能在關閉加密的情況下持續簽署。
+- <Strong>閱讀郵件。</Strong>較寬的等寬郵件可以水平捲動，純文字連結開啟時不再帶上結尾的標點符號。在行動版上，更多連結能正確開啟，寄件者圖像也更清晰。關閉<Strong>上拉關閉</Strong>後，捲動超過結尾時對話會維持開啟。
+
+檢視[完整更新日誌](/changelog)以了解帳號設定、Android 捲動與 iOS 穩定性的修正項目。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="取得 Meron 0.6.1"
+  text="下載桌面版或行動版 Meron。Meron 是一款免費且開源的軟體。"
+  download="下載 Meron"
+  changelog="檢視更新日誌"
+  github="GitHub Releases"
+/>

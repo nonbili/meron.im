@@ -1,0 +1,89 @@
+---
+slug: "meron-0-6-1"
+version: "0.6.1"
+title: "Meron 0.6.1 menghadirkan sinkronisasi dua arah untuk kalender, kontak, dan tugas di seluler"
+publishedAt: "2026-11-25"
+readingTime: "3 mnt waktu baca"
+summary: "Edit acara, kontak, dan tugas di ponsel Anda dan sinkronkan perubahannya kembali ke penyedia Anda. Di desktop, sematkan tindakan percakapan dan buat aturan email yang cocok dengan semua kondisi atau salah satunya."
+highlights:
+  - "Sinkronisasi dua arah untuk kalender, kontak, dan tugas di seluler"
+  - "Sematkan tindakan ke bilah alat percakapan di desktop"
+  - "Cocokkan semua atau salah satu kondisi aturan, termasuk isi pesan"
+  - "Lihat jumlah belum dibaca kotak masuk di bilah tugas Windows"
+image: "/screenshots/blog/meron-061-conversation-toolbar.webp"
+releaseBadge: "Rilis · v0.6.1"
+---
+
+<PostSection>
+
+Jadwalkan ulang rapat, perbarui kontak, atau centang tugas dari ponsel Anda. Meron 0.6.1 menghadirkan sinkronisasi dua arah yang diperkenalkan di desktop pada versi 0.6.0 ke Android dan iOS. Perubahan dikirim kembali ke layanan yang terhubung, dan perubahan yang Anda buat di tempat lain muncul di ponsel Anda.
+
+Di desktop, Anda dapat memilih tindakan yang muncul di bagian atas percakapan dan menulis aturan yang memeriksa isi pesan.
+
+</PostSection>
+
+<PostSection>
+
+## Hubungkan kalender, kontak, dan tugas Anda di seluler
+
+Buka **Pengaturan → Kalender & tugas** untuk menghubungkan Google Kalender atau server CalDAV. Anda dapat menyinkronkan daftar tugas dari CalDAV atau mengaktifkan Google Tasks di akun Google Kalender Anda. Untuk kontak, buka menu buku alamat di **Kontak** lalu pilih **Kelola buku alamat…** untuk menghubungkan CardDAV atau Google Kontak.
+
+Di Kalender, pilih kalender yang ingin ditampilkan dan atur pengulangan khusus untuk acara, misalnya Jumat terakhir setiap bulan. Anda juga dapat mengimpor dan mengekspor file `.ics`.
+
+</PostSection>
+
+<PostSection>
+
+## Letakkan tindakan yang paling sering digunakan di atas percakapan
+
+Bilah alat percakapan di desktop kini mengambang di atas pesan, dan subjek ditampilkan di daftar pesan. Buka **Pengaturan → Pesan → Bagian atas percakapan** untuk memilih tindakan yang ingin disematkan. Misalnya, Anda dapat menyematkan **Tandai sebagai spam** dan mengakses sisanya dari menu **⋯**.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-conversation-toolbar.webp"
+  darkSrc="/screenshots/blog/meron-061-conversation-toolbar-dark.webp"
+  alt="Kotak masuk Studio dengan utas faktur November terbuka dan Tandai sebagai spam disematkan di bilah alat mengambang di atas pesan"
+  width={2560}
+  height={1600}
+/>
+
+Untuk memeriksa header atau sumber mentah sebuah pesan, pilih **Tampilkan asli** dari menu pesannya. Sumber terbuka di jendela terpisah, tempat Anda dapat menyimpan salinan persisnya dengan **Simpan sebagai .eml**.
+
+</PostSection>
+
+<PostSection>
+
+## Cocokkan semua atau salah satu kondisi dalam aturan
+
+Di desktop, buat aturan dengan menambahkan satu baris per kondisi. Misalnya, untuk memberi tag pada faktur yang masuk, atur aturan ke **Semua kondisi**, cari `invoice` di **Subjek atau isi**, dan gunakan **Dari** dengan **tidak berisi** untuk mengecualikan domain pengujian Anda. Gunakan **Salah satu kondisi** jika satu kecocokan saja sudah cukup.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-rule-conditions.webp"
+  darkSrc="/screenshots/blog/meron-061-rule-conditions-dark.webp"
+  alt="Editor aturan yang diatur untuk mencocokkan semua kondisi dan menambahkan tag Billing ketika subjek atau isi berisi invoice dan alamat pengirim mengecualikan example.test"
+  width={2560}
+  height={1600}
+/>
+
+Aturan juga dapat mencocokkan tag atau hanya memeriksa kolom **Isi**. Meron menunggu teks pesan selesai diunduh sebelum mengevaluasi kondisi isi. Di **Dari**, **Kepada**, dan **Subjek**, Anda dapat memasukkan beberapa nilai yang dipisahkan koma dalam satu baris.
+
+</PostSection>
+
+<PostSection>
+
+## Peningkatan lainnya
+
+- **Kotak masuk desktop.** Aktifkan **Tampilkan pratinjau di barisnya sendiri** di **Pengaturan → Umum** agar pengirim, subjek, dan pratinjau masing-masing mendapat satu baris. Tekan <Key>Backspace</Key> (<Key>⌫</Key> di macOS) untuk menghapus utas yang dipilih. Di Windows, ikon bilah tugas dapat menampilkan jumlah belum dibaca di kotak masuk.
+- **Menulis email.** Saat tautan menampilkan URL-nya, mengedit teks tersebut juga memperbarui tujuannya. Tekan <Key>Enter</Key> dua kali untuk keluar dari kutipan. Di macOS, Anda kembali dapat melampirkan file dengan menjatuhkannya ke editor. Dengan OpenPGP, Anda dapat tetap menandatangani dengan enkripsi dinonaktifkan meskipun penerima memiliki kunci.
+- **Membaca email.** Email lebar dengan lebar tetap dapat digulir secara horizontal, dan tautan teks biasa terbuka tanpa tanda baca di akhir. Di seluler, lebih banyak tautan terbuka dengan benar dan gambar pengirim lebih tajam. Nonaktifkan **Tarik ke atas untuk menutup** agar percakapan tetap terbuka saat Anda menggulir melewati bagian akhir.
+
+Lihat [catatan perubahan lengkap](/changelog) untuk perbaikan penyiapan akun, pengguliran di Android, dan stabilitas iOS.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Dapatkan Meron 0.6.1"
+  text="Unduh Meron untuk desktop atau seluler. Meron gratis dan bersumber terbuka."
+  download="Unduh Meron"
+  changelog="Lihat catatan perubahan"
+  github="Rilis GitHub"
+/>

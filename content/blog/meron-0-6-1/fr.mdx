@@ -1,0 +1,89 @@
+---
+slug: "meron-0-6-1"
+version: "0.6.1"
+title: "Meron 0.6.1 apporte la synchronisation bidirectionnelle des calendriers, contacts et tâches sur mobile"
+publishedAt: "2026-11-25"
+readingTime: "3 min de lecture"
+summary: "Modifiez vos événements, contacts et tâches sur votre téléphone et synchronisez les changements avec votre fournisseur. Sur ordinateur, épinglez des actions de conversation et créez des règles de courrier qui correspondent à toutes les conditions ou à une seule."
+highlights:
+  - "Synchronisation bidirectionnelle des calendriers, contacts et tâches sur mobile"
+  - "Épinglez des actions dans la barre d'outils de conversation sur ordinateur"
+  - "Correspondance avec toutes les conditions ou une seule, y compris le texte du message"
+  - "Nombre de messages non lus dans la barre des tâches de Windows"
+image: "/screenshots/blog/meron-061-conversation-toolbar.webp"
+releaseBadge: "Publication · v0.6.1"
+---
+
+<PostSection>
+
+Déplacez une réunion, mettez à jour un contact ou cochez une tâche depuis votre téléphone. Meron 0.6.1 apporte sur Android et iOS la synchronisation bidirectionnelle introduite sur ordinateur avec la version 0.6.0. Les modifications sont renvoyées au service connecté, et celles que vous faites ailleurs apparaissent sur votre téléphone.
+
+Sur ordinateur, vous pouvez choisir les actions affichées en haut d'une conversation et écrire des règles qui examinent le contenu des messages.
+
+</PostSection>
+
+<PostSection>
+
+## Connectez vos calendriers, contacts et tâches sur mobile
+
+Ouvrez **Paramètres → Calendriers et tâches** pour connecter Google Agenda ou un serveur CalDAV. Vous pouvez synchroniser des listes de tâches CalDAV ou activer Google Tasks sur votre compte Google Agenda. Pour les contacts, ouvrez le menu des carnets d'adresses dans **Contacts** et choisissez **Gérer les carnets d’adresses…** pour connecter CardDAV ou Google Contacts.
+
+Dans le calendrier, choisissez les calendriers à afficher et définissez des répétitions personnalisées pour vos événements, comme le dernier vendredi de chaque mois. Vous pouvez aussi importer et exporter des fichiers `.ics`.
+
+</PostSection>
+
+<PostSection>
+
+## Placez vos actions favorites au-dessus de la conversation
+
+Sur ordinateur, la barre d'outils de conversation flotte désormais au-dessus des messages, et l'objet apparaît dans la liste des messages. Ouvrez **Paramètres → Messages → Haut de la conversation** pour choisir les actions à épingler. Vous pouvez par exemple épingler **Marquer comme indésirable** et accéder aux autres depuis le menu **⋯**.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-conversation-toolbar.webp"
+  darkSrc="/screenshots/blog/meron-061-conversation-toolbar-dark.webp"
+  alt="Boîte de réception Studio avec le fil de la facture de novembre ouvert et Marquer comme indésirable épinglé dans la barre d'outils flottante au-dessus du message"
+  width={2560}
+  height={1600}
+/>
+
+Pour examiner les en-têtes ou la source brute d'un message, choisissez **Afficher l'original** dans son menu. La source s'ouvre dans une fenêtre séparée, où vous pouvez en enregistrer une copie exacte avec **Enregistrer en .eml**.
+
+</PostSection>
+
+<PostSection>
+
+## Toutes les conditions ou une seule dans une règle
+
+Sur ordinateur, créez une règle en ajoutant une ligne par condition. Pour étiqueter les factures entrantes, par exemple, réglez la règle sur **Toutes les conditions**, recherchez `invoice` dans **Objet ou corps**, et utilisez **De** avec **ne contient pas** pour exclure votre domaine de test. Choisissez **Une condition** lorsqu'une seule correspondance suffit.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-rule-conditions.webp"
+  darkSrc="/screenshots/blog/meron-061-rule-conditions-dark.webp"
+  alt="Éditeur de règles réglé sur toutes les conditions, qui ajoute l'étiquette Billing lorsque l'objet ou le corps contient invoice et que l'adresse de l'expéditeur exclut example.test"
+  width={2560}
+  height={1600}
+/>
+
+Les règles peuvent aussi correspondre à des étiquettes ou vérifier uniquement le champ **Corps**. Meron attend que le texte du message soit téléchargé avant d'évaluer une condition sur le corps. Dans **De**, **À** et **Objet**, vous pouvez saisir plusieurs valeurs séparées par des virgules sur une même ligne.
+
+</PostSection>
+
+<PostSection>
+
+## Autres améliorations
+
+- **Boîte de réception sur ordinateur.** Activez **Afficher l'aperçu sur sa propre ligne** dans **Paramètres → Général** pour donner une ligne chacun à l'expéditeur, à l'objet et à l'aperçu. Appuyez sur <Key>Backspace</Key> (<Key>⌫</Key> sur macOS) pour supprimer le fil sélectionné. Sous Windows, l'icône de la barre des tâches peut afficher le nombre de messages non lus.
+- **Rédaction.** Lorsqu'un lien affiche son URL, modifier ce texte met aussi à jour sa destination. Appuyez deux fois sur <Key>Enter</Key> pour sortir d'une citation. Sur macOS, vous pouvez de nouveau joindre des fichiers en les déposant dans l'éditeur. Avec OpenPGP, vous pouvez continuer à signer avec le chiffrement désactivé même si les destinataires ont des clés.
+- **Lecture.** Les e-mails larges à chasse fixe défilent horizontalement, et les liens en texte brut s'ouvrent sans la ponctuation finale. Sur mobile, davantage de liens s'ouvrent correctement et les images des expéditeurs sont plus nettes. Désactivez **Tirer vers le haut pour fermer** pour garder une conversation ouverte lorsque vous faites défiler au-delà de la fin.
+
+Consultez le [journal des modifications complet](/changelog) pour les correctifs liés à la configuration des comptes, au défilement sur Android et à la stabilité sur iOS.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Obtenir Meron 0.6.1"
+  text="Téléchargez Meron pour ordinateur ou mobile. Meron est gratuit et open source."
+  download="Télécharger Meron"
+  changelog="Voir le journal des modifications"
+  github="GitHub Releases"
+/>

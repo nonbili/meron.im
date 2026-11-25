@@ -1,0 +1,89 @@
+---
+slug: "meron-0-6-1"
+version: "0.6.1"
+title: "Meron 0.6.1 ienes mobilajās ierīcēs kalendāru, kontaktu un uzdevumu divvirzienu sinhronizāciju"
+publishedAt: "2026-11-25"
+readingTime: "3 min lasīšanai"
+summary: "Rediģējiet notikumus, kontaktus un uzdevumus tālrunī un sinhronizējiet izmaiņas atpakaļ pie sava pakalpojumu sniedzēja. Datorā piespraudiet sarunas darbības un veidojiet pasta kārtulas, kas atbilst visiem nosacījumiem vai jebkuram no tiem."
+highlights:
+  - "Kalendāru, kontaktu un uzdevumu divvirzienu sinhronizācija mobilajās ierīcēs"
+  - "Piespraudiet darbības sarunas rīkjoslai datorā"
+  - "Visi vai jebkurš kārtulas nosacījums, arī ziņojuma saturā"
+  - "Iesūtnes nelasīto skaits Windows uzdevumjoslā"
+image: "/screenshots/blog/meron-061-conversation-toolbar.webp"
+releaseBadge: "Laidiens · v0.6.1"
+---
+
+<PostSection>
+
+Pārceliet sapulci, atjauniniet kontaktu vai atzīmējiet uzdevumu kā paveiktu tieši tālrunī. Meron 0.6.1 ienes Android un iOS ierīcēs divvirzienu sinhronizāciju, kas datorā parādījās versijā 0.6.0. Izmaiņas tiek nosūtītas atpakaļ uz pievienoto pakalpojumu, un citur veiktās izmaiņas parādās tālrunī.
+
+Datorā varat izvēlēties, kuras darbības redzamas sarunas augšā, un rakstīt kārtulas, kas pārbauda ziņojumu saturu.
+
+</PostSection>
+
+<PostSection>
+
+## Pievienojiet kalendārus, kontaktus un uzdevumus mobilajā ierīcē
+
+Atveriet **Iestatījumi → Kalendāri un uzdevumi**, lai pievienotu Google kalendāru vai CalDAV serveri. Varat sinhronizēt uzdevumu sarakstus no CalDAV vai iespējot Google Tasks savā Google kalendāra kontā. Kontaktiem sadaļā **Kontakti** atveriet adrešu grāmatu izvēlni un izvēlieties **Pārvaldīt adrešu grāmatas…**, lai pievienotu CardDAV vai Google kontaktpersonas.
+
+Kalendārā izvēlieties, kurus kalendārus rādīt, un iestatiet notikumiem pielāgotus atkārtojumus, piemēram, katra mēneša pēdējo piektdienu. Varat arī importēt un eksportēt `.ics` failus.
+
+</PostSection>
+
+<PostSection>
+
+## Biežāk lietotās darbības virs sarunas
+
+Sarunas rīkjosla datorā tagad peld virs ziņojumiem, un temats redzams ziņojumu sarakstā. Atveriet **Iestatījumi → Ziņojumi → Sarunas augšā**, lai izvēlētos, kuras darbības piespraust. Piemēram, varat piespraust **Atzīmēt kā surogātpastu** un pārējām piekļūt izvēlnē **⋯**.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-conversation-toolbar.webp"
+  darkSrc="/screenshots/blog/meron-061-conversation-toolbar-dark.webp"
+  alt="Studio iesūtne ar atvērtu novembra rēķina pavedienu un darbību Atzīmēt kā surogātpastu, kas piesprausta peldošajai rīkjoslai virs ziņojuma"
+  width={2560}
+  height={1600}
+/>
+
+Lai apskatītu ziņojuma galvenes vai neapstrādāto avotu, tā izvēlnē izvēlieties **Rādīt oriģinālu**. Avots tiek atvērts atsevišķā logā, kur ar **Saglabāt kā .eml** varat saglabāt precīzu kopiju.
+
+</PostSection>
+
+<PostSection>
+
+## Visi vai jebkurš nosacījums kārtulā
+
+Datorā kārtulu veidojat, pievienojot pa vienai rindai katram nosacījumam. Piemēram, lai ienākošajiem rēķiniem pievienotu birku, iestatiet kārtulai **Visi nosacījumi**, meklējiet `invoice` laukā **Temats vai saturs** un izmantojiet **No** ar **nesatur**, lai izslēgtu savu testa domēnu. Izmantojiet **Jebkurš nosacījums**, ja pietiek ar vienu atbilstību.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-rule-conditions.webp"
+  darkSrc="/screenshots/blog/meron-061-rule-conditions-dark.webp"
+  alt="Kārtulu redaktors, kas iestatīts atbilst visiem nosacījumiem un pievieno birku Billing, ja temats vai saturs satur invoice un sūtītāja adrese izslēdz example.test"
+  width={2560}
+  height={1600}
+/>
+
+Kārtulas var arī atbilst birkām vai pārbaudīt tikai lauku **Saturs**. Pirms satura nosacījuma izvērtēšanas Meron gaida, līdz ziņojuma teksts ir lejupielādēts. Laukos **No**, **Kam** un **Temats** vienā rindā varat ievadīt vairākas ar komatu atdalītas vērtības.
+
+</PostSection>
+
+<PostSection>
+
+## Citi uzlabojumi
+
+- **Iesūtne datorā.** Sadaļā **Iestatījumi → Vispārīgie** ieslēdziet **Rādīt priekšskatījumu atsevišķā rindā**, lai sūtītājam, tematam un priekšskatījumam katram būtu sava rinda. Nospiediet <Key>Backspace</Key> (macOS — <Key>⌫</Key>), lai dzēstu atlasīto pavedienu. Sistēmā Windows uzdevumjoslas ikona var rādīt iesūtnes nelasīto ziņojumu skaitu.
+- **Vēstuļu rakstīšana.** Ja saite rāda savu URL, šī teksta rediģēšana atjaunina arī saites mērķi. Divreiz nospiediet <Key>Enter</Key>, lai izietu no citāta. macOS atkal varat pievienot failus, ievelkot tos rakstīšanas logā. Ar OpenPGP varat turpināt parakstīt arī ar izslēgtu šifrēšanu, pat ja adresātiem ir atslēgas.
+- **Vēstuļu lasīšana.** Plati vēstules ar fiksēta platuma tekstu ritinās horizontāli, un vienkārša teksta saites atveras bez beigu pieturzīmēm. Mobilajās ierīcēs vairāk saišu atveras pareizi, un sūtītāju attēli ir asāki. Izslēdziet **Velciet uz augšu, lai aizvērtu**, lai saruna paliktu atvērta, ritinot tālāk par tās beigām.
+
+Skatiet [pilnu izmaiņu žurnālu](/changelog), lai uzzinātu par kontu iestatīšanas, Android ritināšanas un iOS stabilitātes labojumiem.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Iegūstiet Meron 0.6.1"
+  text="Lejupielādējiet Meron datoram vai mobilajai ierīcei. Meron ir bezmaksas un atvērtā koda programma."
+  download="Lejupielādēt Meron"
+  changelog="Skatīt izmaiņu žurnālu"
+  github="GitHub laidieni"
+/>

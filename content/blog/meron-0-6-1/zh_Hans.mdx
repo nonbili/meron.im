@@ -1,0 +1,89 @@
+---
+slug: "meron-0-6-1"
+version: "0.6.1"
+title: "Meron 0.6.1 为移动端带来日历、联系人和任务的双向同步"
+publishedAt: "2026-11-25"
+readingTime: "3 分钟阅读"
+summary: "在手机上编辑日程、联系人和任务，并将更改同步回服务提供商。在桌面端，你可以固定会话操作，并创建匹配所有或任一条件的邮件规则。"
+highlights:
+  - "移动端支持日历、联系人和任务的双向同步"
+  - "将操作固定到桌面端会话工具栏"
+  - "规则可匹配所有或任一条件，包括邮件正文"
+  - "在 Windows 任务栏上查看收件箱未读数"
+image: "/screenshots/blog/meron-061-conversation-toolbar.webp"
+releaseBadge: "发布 · v0.6.1"
+---
+
+<PostSection>
+
+在手机上改期会议、更新联系人或勾选任务。Meron 0.6.1 将 0.6.0 在桌面端引入的双向同步带到了 Android 和 iOS。更改会同步回已连接的服务，你在其他地方所做的更改也会显示在手机上。
+
+在桌面端，你可以选择会话顶部显示哪些操作，并编写可以检查邮件内容的规则。
+
+</PostSection>
+
+<PostSection>
+
+## 在移动端连接日历、联系人和任务
+
+打开<Strong>设置 → 日历与任务</Strong>，连接 Google 日历或 CalDAV 服务器。你可以同步 CalDAV 任务列表，或在 Google 日历账户中启用 Google Tasks。对于联系人，在<Strong>联系人</Strong>中打开通讯录菜单，选择<Strong>管理通讯录…</Strong>，即可连接 CardDAV 或 Google 通讯录。
+
+在日历中，你可以选择要显示的日历，并为日程设置自定义重复，例如每月最后一个星期五。你还可以导入和导出 `.ics` 文件。
+
+</PostSection>
+
+<PostSection>
+
+## 把最常用的操作放在会话上方
+
+桌面端的会话工具栏现在悬浮在邮件上方，主题则显示在邮件列表中。打开<Strong>设置 → 邮件 → 会话顶部</Strong>，选择要固定的操作。例如，你可以固定<Strong>标记为垃圾邮件</Strong>，其余操作则可从 <Strong>⋯</Strong> 菜单中使用。
+
+<BlogImage
+  src="/screenshots/blog/meron-061-conversation-toolbar.webp"
+  darkSrc="/screenshots/blog/meron-061-conversation-toolbar-dark.webp"
+  alt="Studio 收件箱中打开了 11 月发票的会话，邮件上方的悬浮工具栏中固定了“标记为垃圾邮件”"
+  width={2560}
+  height={1600}
+/>
+
+要查看邮件的标头或原始源码，请从邮件菜单中选择<Strong>显示原始邮件</Strong>。源码会在单独的窗口中打开，你可以通过<Strong>另存为 .eml</Strong> 保存一份完全相同的副本。
+
+</PostSection>
+
+<PostSection>
+
+## 让规则匹配所有或任一条件
+
+在桌面端，每个条件添加一行即可构建规则。例如，要为收到的发票添加标签，可将规则设为<Strong>所有条件</Strong>，在<Strong>主题或正文</Strong>中查找 `invoice`，并对<Strong>发件人</Strong>使用<Strong>不包含</Strong>来排除测试域名。只需满足一个条件时，请使用<Strong>任一条件</Strong>。
+
+<BlogImage
+  src="/screenshots/blog/meron-061-rule-conditions.webp"
+  darkSrc="/screenshots/blog/meron-061-rule-conditions-dark.webp"
+  alt="规则编辑器设为匹配所有条件：当主题或正文包含 invoice 且发件人地址不包含 example.test 时，添加 Billing 标签"
+  width={2560}
+  height={1600}
+/>
+
+规则还可以匹配标签，或单独检查<Strong>正文</Strong>字段。Meron 会等待邮件正文下载完成后再判断正文条件。在<Strong>发件人</Strong>、<Strong>收件人</Strong>和<Strong>主题</Strong>中，你可以在一行内输入多个以逗号分隔的值。
+
+</PostSection>
+
+<PostSection>
+
+## 更多改进
+
+- <Strong>桌面端收件箱。</Strong>在<Strong>设置 → 常规</Strong>中开启<Strong>在单独一行显示预览</Strong>，让发件人、主题和预览各占一行。按 <Key>Backspace</Key>（macOS 上为 <Key>⌫</Key>）可删除选中的会话。在 Windows 上，任务栏图标可以显示收件箱未读数。
+- <Strong>撰写邮件。</Strong>当链接直接显示其 URL 时，编辑该文本会同时更新链接目标。按两次 <Key>Enter</Key> 可退出引用。在 macOS 上，又可以将文件拖入编辑器来添加附件了。使用 OpenPGP 时，即使收件人有密钥，你也可以在关闭加密的情况下保持签名。
+- <Strong>阅读邮件。</Strong>较宽的等宽邮件可以水平滚动，纯文本链接打开时不再带上末尾的标点。在移动端，更多链接可以正确打开，发件人头像也更清晰。关闭<Strong>上拉关闭</Strong>后，滚动到末尾时会话会保持打开。
+
+查看[完整更新日志](/changelog)，了解账户设置、Android 滚动和 iOS 稳定性方面的修复。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="获取 Meron 0.6.1"
+  text="下载桌面端或移动端 Meron。Meron 是一款免费且开源的软件。"
+  download="下载 Meron"
+  changelog="查看更新日志"
+  github="GitHub Releases"
+/>

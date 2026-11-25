@@ -1,0 +1,89 @@
+---
+slug: "meron-0-6-1"
+version: "0.6.1"
+title: "Meron 0.6.1 brings two-way sync for calendars, contacts, and tasks to mobile"
+publishedAt: "2026-11-25"
+readingTime: "3 min read"
+summary: "Edit events, contacts, and tasks on your phone and sync changes back to your provider. On desktop, pin conversation actions and build mail rules that match all or any conditions."
+highlights:
+  - "Two-way calendar, contacts, and task sync on mobile"
+  - "Pin actions to the desktop conversation toolbar"
+  - "Match all or any rule conditions, including message text"
+  - "See your inbox unread count on the Windows taskbar"
+image: "/screenshots/blog/meron-061-conversation-toolbar.webp"
+releaseBadge: "Release · v0.6.1"
+---
+
+<PostSection>
+
+Reschedule a meeting, update a contact, or check off a task on your phone. Meron 0.6.1 brings the two-way sync introduced on desktop in 0.6.0 to Android and iOS. Changes go back to the connected service, and changes you make elsewhere show up on your phone.
+
+On desktop, you can choose which actions appear at the top of a conversation and write rules that look inside messages.
+
+</PostSection>
+
+<PostSection>
+
+## Connect your calendars, contacts, and tasks on mobile
+
+Open **Settings → Calendars & tasks** to connect Google Calendar or a CalDAV server. You can sync task lists from CalDAV or enable Google Tasks on your Google Calendar account. For contacts, open the address book menu in **Contacts** and choose **Manage address books…** to connect CardDAV or Google Contacts.
+
+In Calendar, choose which calendars to show and set custom repeats for events, such as the last Friday of each month. You can also import and export `.ics` files.
+
+</PostSection>
+
+<PostSection>
+
+## Put your most-used actions above the conversation
+
+The desktop conversation toolbar now floats above the messages, with the subject in the message list. Open **Settings → Messages → Top of conversation** to choose which actions to pin. You can pin **Mark as spam**, for example, and reach the rest from the **⋯** menu.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-conversation-toolbar.webp"
+  darkSrc="/screenshots/blog/meron-061-conversation-toolbar-dark.webp"
+  alt="Studio inbox with the November invoice thread open and Mark as spam pinned in the floating toolbar above the message"
+  width={2560}
+  height={1600}
+/>
+
+To inspect a message's headers or raw source, choose **Show original** from its message menu. The source opens in a separate window where you can save an exact copy with **Save as .eml**.
+
+</PostSection>
+
+<PostSection>
+
+## Match all or any conditions in a rule
+
+On desktop, build a rule by adding one row per condition. To tag incoming invoices, for example, set the rule to **All conditions**, look for `invoice` in **Subject or body**, and use **From** with **doesn't contain** to exclude your test domain. Use **Any condition** when a single match is enough.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-rule-conditions.webp"
+  darkSrc="/screenshots/blog/meron-061-rule-conditions-dark.webp"
+  alt="Rule editor set to match all conditions and add the Billing tag when the subject or body contains invoice and the sender address excludes example.test"
+  width={2560}
+  height={1600}
+/>
+
+Rules can also match tags or check the **Body** field on its own. Meron waits for the message text to download before evaluating a body condition. In **From**, **To**, and **Subject**, you can enter several comma-separated values in a single row.
+
+</PostSection>
+
+<PostSection>
+
+## More improvements
+
+- **Desktop inbox.** Turn on **Show preview on its own line** in **Settings → General** to give the sender, subject, and preview a line each. Press <Key>Backspace</Key> (<Key>⌫</Key> on macOS) to delete the selected thread. On Windows, the taskbar icon can show your inbox unread count.
+- **Writing mail.** When a link displays its URL, editing that text updates the destination. Press <Key>Enter</Key> twice to leave a quote. On macOS, you can attach files by dropping them into the composer again. With OpenPGP, you can keep signing on with encryption turned off even when recipients have keys.
+- **Reading mail.** Wide, fixed-width emails scroll horizontally, and plain-text links open without trailing punctuation. On mobile, more links open correctly and sender images are sharper. Turn off **Pull up to close** to keep a conversation open when you scroll past the end.
+
+See the [full changelog](/changelog) for account setup, Android scrolling, and iOS stability fixes.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Get Meron 0.6.1"
+  text="Download Meron for desktop or mobile. Meron is free and open source."
+  download="Download Meron"
+  changelog="View changelog"
+  github="GitHub releases"
+/>

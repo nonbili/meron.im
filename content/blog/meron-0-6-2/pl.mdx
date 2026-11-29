@@ -1,0 +1,108 @@
+---
+slug: "meron-0-6-2"
+version: "0.6.2"
+title: "Meron 0.6.2 wprowadza widok tygodnia w kalendarzu i tłumaczenie wiadomości na urządzeniu"
+publishedAt: "2026-11-29"
+readingTime: "3 min czytania"
+summary: "Przekładaj wydarzenia, przeciągając je w Kalendarzu na komputerze, tłumacz wiadomości na telefonie i odpowiadaj na konkretny fragment na dowolnym urządzeniu."
+highlights:
+  - "Zobacz swój tydzień jednym rzutem oka i przeciągaj wydarzenia na komputerze, aby je przełożyć"
+  - "Tłumacz wiadomości na telefonie, także offline po zainstalowaniu pakietów językowych"
+  - "Cytuj zaznaczony tekst w odpowiedziach na komputerze, Androidzie i iOS"
+  - "Udostępniaj i importuj reguły poczty oraz archiwizuj wiadomości w Folderach lokalnych na komputerze"
+image: "/screenshots/blog/meron-062-calendar-week.webp"
+releaseBadge: "Wydanie · v0.6.2"
+---
+
+<PostSection>
+
+Przenieś spotkanie, przeciągając je na wolny termin. Przeczytaj wiadomość w innym języku na telefonie. Odpowiedz na to jedno zdanie, które wymaga odpowiedzi. Meron 0.6.2 dodaje widok tygodnia na komputerze, tłumaczenie na urządzeniu mobilnym oraz funkcję **Cytuj w odpowiedzi** na obu platformach.
+
+</PostSection>
+
+<PostSection>
+
+## Zobacz swój tydzień i przesuwaj spotkania w kalendarzu
+
+Na komputerze wybierz **Tydzień** w Kalendarzu, aby zobaczyć swój plan dnia godzina po godzinie. Jeśli czwartkowe popołudnie lepiej pasuje na przegląd projektu, przeciągnij wydarzenie na tę godzinę na siatce.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-062-calendar-week-dark.webp"
+  alt="Kalendarz na komputerze w widoku Tydzień z wydarzeniem Design review zaplanowanym na czwartek na 14:00"
+  width={2560}
+  height={1600}
+/>
+
+Na komputerze i urządzeniach mobilnych opcja **Ustawienia → Kalendarze i zadania → Dodaj zaakceptowane zaproszenia do** pozwala wybrać zsynchronizowany kalendarz, do którego trafiają zaakceptowane spotkania. Dla każdego konta pocztowego możesz ustawić inne miejsce docelowe w sekcji **Ustawienia → Konta pocztowe**. Zsynchronizowane zaproszenia pozostają powiązane z oryginalną wiadomością, a odrzucone spotkania są ukrywane w zsynchronizowanych kalendarzach.
+
+</PostSection>
+
+<PostSection>
+
+## Tłumacz wiadomości na telefonie
+
+Otwórz menu wiadomości i stuknij **Przetłumacz**. Telefon przetłumaczy wiadomość lokalnie. Meron pobiera pakiety językowe w razie potrzeby, a po ich zainstalowaniu możesz tłumaczyć także offline. Stuknij **Pokaż oryginał**, aby wrócić do pierwotnej treści, lub wybierz inny język.
+
+Tłumaczenie na urządzeniu jest dostępne w systemie iOS oraz w kompilacjach na Androida z Google Play i wydań na GitHubie.
+
+Mobilny pasek narzędzi rozmowy można teraz również dostosować. Przejdź do **Ustawienia → Wiadomości → Góra rozmowy**, aby przypiąć najczęściej używane akcje. Z górnego paska możesz też przeszukiwać otwarty wątek.
+
+</PostSection>
+
+<PostSection>
+
+## Odpowiadaj na konkretny fragment
+
+Gdy wiadomość zawiera kilka pytań, zaznacz to, na które chcesz odpowiedzieć. Wybierz **Cytuj w odpowiedzi** z menu kontekstowego na komputerze lub z menu zaznaczenia tekstu na Androidzie i iOS. Meron otworzy odpowiedź z zacytowanym wyłącznie tym fragmentem.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-quote-in-reply.webp"
+  darkSrc="/screenshots/blog/meron-062-quote-in-reply-dark.webp"
+  alt="Wiadomość z dwoma pytaniami oraz wersja robocza odpowiedzi cytująca tylko pytanie o przeniesienie przeglądu projektu na czwartek"
+  width={2560}
+  height={1600}
+/>
+
+Na komputerze szybkie odpowiedzi zachowują teraz swoje wersje robocze podczas przełączania kart rozmów. Edytor nie traci fokusu, gdy korzystasz z jego paska narzędzi lub przełączasz między tekstem sformatowanym a zwykłym.
+
+</PostSection>
+
+<PostSection>
+
+## Udostępniaj reguły i archiwizuj pocztę lokalnie
+
+Edytor reguł na komputerze i urządzeniach mobilnych pokazuje akcje przypisane do każdej reguły. Użyj **Dodaj akcję**, aby dodać kolejny krok. Aby udostępnić regułę, wybierz **Udostępnij regułę**, aby skopiować ją jako JSON. Wklej ten JSON w **Importuj regułę** na innej instalacji. Zaimportowane reguły są domyślnie wyłączone, dzięki czemu możesz sprawdzić konta, warunki i akcje przed ich włączeniem.
+
+Na komputerze wybierz folder w sekcji **Foldery lokalne** jako miejsce docelowe dla akcji **Kopiuj do** lub **Przenieś do**. Reguła może na przykład kopiować wiadomości zawierające „invoice” do lokalnego folderu Invoices. Jeśli wybierzesz **Przenieś do**, Meron zweryfikuje lokalną kopię przed przeniesieniem kopii z serwera do Kosza. Klienci MCP na komputerze mogą również edytować reguły dzięki uprawnieniu **Zarządzaj regułami poczty**.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-rule-actions.webp"
+  darkSrc="/screenshots/blog/meron-062-rule-actions-dark.webp"
+  alt="Edytor reguł skonfigurowany tak, aby kopiować przychodzące wiadomości do lokalnego folderu Invoices, gdy temat lub treść zawiera invoice"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Więcej usprawnień
+
+- **Wyszukiwanie w skrzynce odbiorczej.** Wyszukiwanie rozpoczęte w Skrzynce odbiorczej obejmuje teraz całe konto z wyjątkiem Kosza i Spamu. Meron pokazuje jeden wynik dla wiadomości znajdującej się w kilku folderach lub pod kilkoma etykietami.
+- **Czytanie i załączniki.** Przeczytane i nieprzeczytane wątki łatwiej od siebie odróżnić, a wstępnie sformatowany tekst wiadomości zawija się. Na komputerze przeciągnij załącznik z wiadomości, panelu szczegółów lub galerii i upuść go w folderze albo w innej aplikacji.
+- **Kanban.** Przytrzymaj <Key>Ctrl</Key> (<Key>Option</Key> w macOS) podczas przeciągania karty na komputerze, aby skopiować ją do innej kolumny.
+- **Wysyłanie.** Meron daje wolnym serwerom SMTP więcej czasu na odpowiedź i wysyła przekierowania oparte na regułach tylko raz.
+
+[Pełna lista zmian](/changelog) obejmuje również poprawki usuwania klawiszem <Key>Backspace</Key> w macOS, wklejania obrazów ze schowka oraz synchronizacji folderów na urządzeniach mobilnych.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Pobierz Meron 0.6.2"
+  text="Pobierz Meron na komputer lub telefon. Meron jest darmowy i otwartoźródłowy."
+  download="Pobierz Meron"
+  changelog="Zobacz listę zmian"
+  github="Wydania na GitHubie"
+/>

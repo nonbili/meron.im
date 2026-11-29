@@ -1,0 +1,108 @@
+---
+slug: "meron-0-6-2"
+version: "0.6.2"
+title: "Meron 0.6.2 ger en veckokalender och e-postöversättning direkt på enheten"
+publishedAt: "2026-11-29"
+readingTime: "3 min läsning"
+summary: "Boka om händelser genom att dra dem i Kalendern på datorn, översätt e-post på telefonen och svara på ett specifikt stycke på vilken enhet som helst."
+highlights:
+  - "Se hela veckan på en gång och dra händelser för att boka om dem på datorn"
+  - "Översätt e-post på telefonen, även offline när språkpaket väl har installerats"
+  - "Citera markerad text i svar på datorn, Android och iOS"
+  - "Dela och importera e-postregler samt arkivera e-post till Lokala mappar på datorn"
+image: "/screenshots/blog/meron-062-calendar-week.webp"
+releaseBadge: "Utgåva · v0.6.2"
+---
+
+<PostSection>
+
+Flytta ett möte genom att dra det till en ledig tid. Läs ett e-postmeddelande på ett annat språk på telefonen. Svara på just den mening som behöver ett svar. Meron 0.6.2 lägger till en veckovy på datorn, översättning på enheten i mobilen och **Citera i svar** på båda.
+
+</PostSection>
+
+<PostSection>
+
+## Se din vecka och flytta möten i kalendern
+
+På datorn väljer du **Vecka** i Kalendern för att se schemat dag för dag och timme för timme. Om torsdag eftermiddag passar bättre för en designgenomgång drar du bara händelsen till den tiden i rutnätet.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-062-calendar-week-dark.webp"
+  alt="Kalendern på datorn i veckovy med Design review schemalagd till torsdag kl. 14:00"
+  width={2560}
+  height={1600}
+/>
+
+På dator och mobil låter **Inställningar → Kalendrar och uppgifter → Lägg till accepterade inbjudningar i** dig välja vilken synkroniserad kalender möten hamnar i när du tackar ja. Du kan ange olika mål för varje e-postkonto under **Inställningar → E-postkonton**. Synkroniserade inbjudningar förblir länkade till det ursprungliga e-postmeddelandet, och avböjda möten döljs från synkroniserade kalendrar.
+
+</PostSection>
+
+<PostSection>
+
+## Översätt e-post på telefonen
+
+Öppna meddelandemenyn och tryck på **Översätt**. Telefonen översätter e-postmeddelandet lokalt. Meron laddar ner språkpaket vid behov, och du kan översätta offline så snart paketen är installerade. Tryck på **Visa original** för att växla tillbaka, eller välj ett annat språk.
+
+Översättning på enheten finns på iOS och i Android-versioner från Google Play och GitHub Releases.
+
+Konversationens verktygsfält på mobilen kan nu också anpassas. Gå till **Inställningar → Meddelanden → Högst upp i konversationen** för att fästa de åtgärder du använder mest. Du kan också söka i den öppna tråden från den övre raden.
+
+</PostSection>
+
+<PostSection>
+
+## Svara på ett specifikt stycke
+
+När ett e-postmeddelande innehåller flera frågor markerar du den du vill svara på. Välj **Citera i svar** i högerklicksmenyn på datorn eller i textmarkeringsmenyn på Android och iOS. Meron öppnar ett svar med bara det stycket citerat.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-quote-in-reply.webp"
+  darkSrc="/screenshots/blog/meron-062-quote-in-reply-dark.webp"
+  alt="Ett e-postmeddelande med två frågor och ett svarsutkast som bara citerar frågan om att flytta designgenomgången till torsdag"
+  width={2560}
+  height={1600}
+/>
+
+På datorn behåller snabbsvar även sina utkast när du byter konversationsflik. Redigeraren behåller fokus när du använder verktygsfältet eller växlar mellan formaterad text och ren text.
+
+</PostSection>
+
+<PostSection>
+
+## Dela regler och arkivera e-post lokalt
+
+Regelredigeraren på dator och mobil visar vilka åtgärder varje regel är inställd på att utföra. Använd **Lägg till åtgärd** för att lägga till ännu ett steg. För att dela en regel väljer du **Dela regel** för att kopiera den som JSON. Klistra in den JSON-koden i **Importera regel** på en annan installation. Importerade regler börjar inaktiverade så att du kan granska konton, villkor och åtgärder innan du slår på dem.
+
+På datorn väljer du en mapp under **Lokala mappar** som mål för **Kopiera till** eller **Flytta till**. En regel kan till exempel kopiera meddelanden som innehåller ”invoice” till en lokal mapp som heter Invoices. Om du väljer **Flytta till** verifierar Meron den lokala kopian innan serverkopian skickas till Papperskorgen. MCP-klienter på datorn kan också redigera regler med behörigheten **Hantera e-postregler**.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-rule-actions.webp"
+  darkSrc="/screenshots/blog/meron-062-rule-actions-dark.webp"
+  alt="Regelredigeraren inställd på att kopiera inkommande e-post till den lokala mappen Invoices när ämnet eller meddelandetexten innehåller invoice"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Fler förbättringar
+
+- **Sökning i inkorgen.** En sökning som startas i Inkorgen omfattar nu hela kontot utom Papperskorgen och Skräppost. Meron visar ett enda resultat för ett meddelande som finns i flera mappar eller har flera etiketter.
+- **Läsning och bilagor.** Lästa och olästa trådar är lättare att skilja åt, och förformaterad e-posttext radbryts. På datorn kan du dra en bilaga ut ur ett meddelande, detaljpanelen eller galleriet och släppa den i en mapp eller en annan app.
+- **Kanban.** Håll ner <Key>Ctrl</Key> (<Key>Option</Key> på macOS) medan du drar ett kort på datorn för att kopiera det till en annan kolumn.
+- **Skicka.** Meron ger långsamma SMTP-servrar mer tid att svara och skickar regelbaserade vidarebefordringar endast en gång.
+
+Den [fullständiga ändringsloggen](/changelog) täcker även korrigeringar för borttagning med <Key>Backspace</Key> på macOS, inklistring av bilder från urklipp och synkronisering av mappar på mobilen.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Skaffa Meron 0.6.2"
+  text="Ladda ner Meron för dator eller mobil. Meron är gratis och har öppen källkod."
+  download="Ladda ner Meron"
+  changelog="Visa ändringslogg"
+  github="GitHub Releases"
+/>

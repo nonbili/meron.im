@@ -1,0 +1,108 @@
+---
+slug: "meron-0-6-2"
+version: "0.6.2"
+title: "Meron 0.6.2 帶來行事曆週檢視與行動版裝置端郵件翻譯"
+publishedAt: "2026-11-29"
+readingTime: "3 分鐘閱讀"
+summary: "在桌面版行事曆中拖曳更改活動時間，在手機上翻譯郵件，並在任何裝置上針對特定段落進行回覆。"
+highlights:
+  - "在桌面版一眼掌握本週行程，拖曳活動即可重新排程"
+  - "在手機上翻譯郵件，安裝語言套件後支援離線翻譯"
+  - "在桌面版、Android 與 iOS 回覆時引用選取的文字"
+  - "分享與匯入郵件規則，並在桌面版將郵件封存至本機資料夾"
+image: "/screenshots/blog/meron-062-calendar-week.webp"
+releaseBadge: "發布 · v0.6.2"
+---
+
+<PostSection>
+
+將會議拖曳到空檔即可更改時間，在手機上閱讀外語郵件，只回覆需要回答的那一句。Meron 0.6.2 帶來桌面版週檢視、行動版裝置端翻譯，以及雙平台皆支援的<Strong>在回覆中引用</Strong>。
+
+</PostSection>
+
+<PostSection>
+
+## 掌握本週行程，在行事曆中直接移動會議
+
+在桌面版行事曆中選擇<Strong>週</Strong>檢視，即可依日期與時段查看行程。若週四下午更適合舉行設計檢討，只需在格線上將活動拖曳到該時段即可。
+
+<BlogImage
+  src="/screenshots/blog/meron-062-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-062-calendar-week-dark.webp"
+  alt="處於週檢視的桌面版行事曆，Design review 排定在週四 14:00"
+  width={2560}
+  height={1600}
+/>
+
+在桌面版與行動版中，透過<Strong>設定 → 行事曆與任務 → 將已接受的邀請新增至</Strong>可選擇接受會議後要寫入的同步行事曆。你也可以在<Strong>設定 → 郵件帳號</Strong>下為每個郵件帳號指定不同的目標行事曆。同步後的邀請仍會連結至原始郵件，已拒絕的會議則會從同步行事曆中隱藏。
+
+</PostSection>
+
+<PostSection>
+
+## 在手機上翻譯郵件
+
+開啟郵件選單並點一下<Strong>翻譯</Strong>，手機會在裝置本機翻譯郵件。Meron 會依需求下載語言套件，安裝完成後即可離線翻譯。點一下<Strong>顯示原文</Strong>可切回原文，或選擇其他語言。
+
+裝置端翻譯支援 iOS，以及來自 Google Play 與 GitHub Releases 的 Android 版本。
+
+行動版對話工具列現在也能自訂。前往<Strong>設定 → 郵件 → 對話頂部</Strong>即可釘選最常用的操作。你也可以從頂部工具列在目前開啟的對話內搜尋。
+
+</PostSection>
+
+<PostSection>
+
+## 針對特定段落回覆
+
+當一封郵件提出多個問題時，選取你想回答的那一段。在桌面版的右鍵選單，或 Android 與 iOS 的文字選取選單中選擇<Strong>在回覆中引用</Strong>，Meron 便會開啟一封僅引用該段落的回覆。
+
+<BlogImage
+  src="/screenshots/blog/meron-062-quote-in-reply.webp"
+  darkSrc="/screenshots/blog/meron-062-quote-in-reply-dark.webp"
+  alt="一封包含兩個問題的郵件，以及僅引用關於將設計檢討改至週四該問題的回覆草稿"
+  width={2560}
+  height={1600}
+/>
+
+在桌面版中，切換對話分頁時快速回覆也會保留草稿。使用工具列或在富文字與純文字之間切換時，編輯器也會維持輸入焦點。
+
+</PostSection>
+
+<PostSection>
+
+## 分享規則並在本機封存郵件
+
+桌面版與行動版的規則編輯器會顯示每條規則設定執行的操作。使用<Strong>新增操作</Strong>可加入更多步驟。若要分享規則，請選擇<Strong>分享規則</Strong>將其複製為 JSON，再將該 JSON 貼入另一台裝置的<Strong>匯入規則</Strong>。匯入的規則預設為停用狀態，方便你在啟用前先檢視帳號、條件與操作。
+
+在桌面版中，可選擇<Strong>本機資料夾</Strong>下的資料夾作為<Strong>複製到</Strong>或<Strong>移動到</Strong>的目的地。例如，規則可將包含「invoice」的郵件複製到本機的 Invoices 資料夾。若選擇<Strong>移動到</Strong>，Meron 會先驗證本機副本，再將伺服器上的副本移至垃圾桶。桌面版 MCP 用戶端在取得<Strong>管理郵件規則</Strong>權限後也可以編輯規則。
+
+<BlogImage
+  src="/screenshots/blog/meron-062-rule-actions.webp"
+  darkSrc="/screenshots/blog/meron-062-rule-actions-dark.webp"
+  alt="已設定完成的規則編輯器：當主旨或內文包含 invoice 時，將收到的郵件複製到本機 Invoices 資料夾"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 更多改進
+
+- <Strong>收件匣搜尋。</Strong>從收件匣開始的搜尋現在會涵蓋除垃圾桶與垃圾郵件外的整個帳號。若同一封郵件出現在多個資料夾或標籤中，Meron 只會顯示一筆結果。
+- <Strong>閱讀與附件。</Strong>已讀與未讀對話更容易區分，預先格式化的郵件文字也會自動換行。在桌面版中，你可以從郵件、詳細資料面板或圖庫中拖曳附件並放進資料夾或其他應用程式。
+- <Strong>看板。</Strong>在桌面版拖曳卡片時按住 <Key>Ctrl</Key>（macOS 上為 <Key>Option</Key>），即可將卡片複製到另一欄。
+- <Strong>寄送。</Strong>Meron 會給予較慢的 SMTP 伺服器更多回應時間，並確保規則觸發的轉寄只會寄送一次。
+
+[完整更新日誌](/changelog)亦涵蓋 macOS <Key>Backspace</Key> 刪除、剪貼簿貼上圖片與行動版資料夾同步修正。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="取得 Meron 0.6.2"
+  text="下載桌面版或行動版 Meron。Meron 是一款免費且開源的軟體。"
+  download="下載 Meron"
+  changelog="檢視更新日誌"
+  github="GitHub Releases"
+/>

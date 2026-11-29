@@ -1,0 +1,108 @@
+---
+slug: "meron-0-6-2"
+version: "0.6.2"
+title: "Meron 0.6.2 menghadirkan kalender mingguan dan terjemahan email langsung di perangkat"
+publishedAt: "2026-11-29"
+readingTime: "3 mnt waktu baca"
+summary: "Jadwalkan ulang acara dengan menyeretnya di Kalender desktop, terjemahkan email di ponsel Anda, dan balas bagian tertentu di perangkat mana pun."
+highlights:
+  - "Lihat minggu Anda sekilas dan seret acara untuk menjadwalkan ulang di desktop"
+  - "Terjemahkan email di ponsel Anda, termasuk secara offline setelah paket bahasa terpasang"
+  - "Kutip teks yang dipilih dalam balasan di desktop, Android, dan iOS"
+  - "Bagikan dan impor aturan email, serta arsipkan email ke Folder Lokal di desktop"
+image: "/screenshots/blog/meron-062-calendar-week.webp"
+releaseBadge: "Rilis · v0.6.2"
+---
+
+<PostSection>
+
+Pindahkan rapat dengan menyeretnya ke slot yang kosong. Baca email dalam bahasa lain di ponsel Anda. Balas satu kalimat saja yang memerlukan jawaban. Meron 0.6.2 menambahkan tampilan minggu di desktop, terjemahan langsung di perangkat di seluler, dan **Kutip dalam Balasan** di keduanya.
+
+</PostSection>
+
+<PostSection>
+
+## Lihat minggu Anda dan pindahkan rapat di kalender
+
+Di desktop, pilih **Minggu** di Kalender untuk melihat jadwal Anda berdasarkan hari dan jam. Jika Kamis sore lebih cocok untuk tinjauan desain, seret acara tersebut ke waktu itu di kisi kalender.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-062-calendar-week-dark.webp"
+  alt="Kalender desktop dalam tampilan Minggu dengan Design review dijadwalkan pada Kamis pukul 14:00"
+  width={2560}
+  height={1600}
+/>
+
+Di desktop dan seluler, **Pengaturan → Kalender & tugas → Tambahkan undangan yang diterima ke** memungkinkan Anda memilih kalender tersinkronisasi tujuan rapat saat Anda menerimanya. Anda dapat menetapkan tujuan berbeda untuk setiap akun email di **Pengaturan → Akun email**. Undangan yang disinkronkan tetap terhubung ke email aslinya, dan rapat yang ditolak disembunyikan dari kalender yang disinkronkan.
+
+</PostSection>
+
+<PostSection>
+
+## Terjemahkan email di ponsel Anda
+
+Buka menu pesan lalu ketuk **Terjemahkan**. Ponsel Anda menerjemahkan email secara lokal. Meron mengunduh paket bahasa sesuai kebutuhan, dan Anda dapat menerjemahkan secara offline setelah paket terpasang. Ketuk **Tampilkan asli** untuk kembali, atau pilih bahasa lain.
+
+Terjemahan langsung di perangkat tersedia di iOS dan pada build Android dari Google Play serta GitHub Releases.
+
+Bilah alat percakapan di seluler kini juga dapat disesuaikan. Buka **Pengaturan → Pesan → Bagian atas percakapan** untuk menyematkan tindakan yang paling sering Anda gunakan. Anda juga dapat mencari di dalam utas yang terbuka dari bilah atas.
+
+</PostSection>
+
+<PostSection>
+
+## Balas bagian tertentu
+
+Saat sebuah email mengajukan beberapa pertanyaan, pilih pertanyaan yang ingin Anda jawab. Pilih **Kutip dalam Balasan** dari menu klik kanan di desktop atau menu pilihan teks di Android dan iOS. Meron membuka balasan dengan hanya bagian tersebut yang dikutip.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-quote-in-reply.webp"
+  darkSrc="/screenshots/blog/meron-062-quote-in-reply-dark.webp"
+  alt="Email dengan dua pertanyaan dan draf balasan yang hanya mengutip pertanyaan tentang memindahkan tinjauan desain ke hari Kamis"
+  width={2560}
+  height={1600}
+/>
+
+Di desktop, balasan cepat juga mempertahankan drafnya saat Anda berpindah tab percakapan. Editor tetap menjaga fokus saat Anda menggunakan bilah alatnya atau beralih antara teks kaya dan teks biasa.
+
+</PostSection>
+
+<PostSection>
+
+## Bagikan aturan dan arsipkan email secara lokal
+
+Editor aturan di desktop dan seluler menampilkan tindakan yang diatur untuk dijalankan oleh setiap aturan. Gunakan **Tambahkan tindakan** untuk menambah langkah lain. Untuk membagikan aturan, pilih **Bagikan aturan** agar disalin sebagai JSON. Tempel JSON tersebut ke **Impor aturan** di instalasi lain. Aturan yang diimpor dimulai dalam keadaan nonaktif sehingga Anda dapat meninjau akun, kondisi, dan tindakannya sebelum mengaktifkannya.
+
+Di desktop, pilih folder di bawah **Folder Lokal** sebagai tujuan **Salin ke** atau **Pindahkan ke**. Misalnya, sebuah aturan dapat menyalin pesan yang berisi “invoice” ke folder lokal Invoices. Jika Anda memilih **Pindahkan ke**, Meron memverifikasi salinan lokal sebelum mengirim salinan server ke Sampah. Klien MCP desktop juga dapat mengedit aturan dengan izin **Kelola aturan email**.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-rule-actions.webp"
+  darkSrc="/screenshots/blog/meron-062-rule-actions-dark.webp"
+  alt="Editor aturan yang dikonfigurasi untuk menyalin email masuk ke folder lokal Invoices ketika subjek atau isi berisi invoice"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Peningkatan lainnya
+
+- **Pencarian kotak masuk.** Pencarian yang dimulai dari Kotak Masuk kini mencakup seluruh akun kecuali Sampah dan Spam. Meron menampilkan satu hasil untuk pesan yang ditemukan di beberapa folder atau label.
+- **Membaca dan lampiran.** Utas yang sudah dibaca dan belum dibaca lebih mudah dibedakan, dan teks email terformat sebelumnya otomatis membungkus baris. Di desktop, seret lampiran keluar dari pesan, panel detail, atau galeri lalu jatuhkan ke folder atau aplikasi lain.
+- **Kanban.** Tahan <Key>Ctrl</Key> (<Key>Option</Key> di macOS) sambil menyeret kartu di desktop untuk menyalinnya ke kolom lain.
+- **Pengiriman.** Meron memberi waktu respons lebih lama untuk server SMTP yang lambat dan hanya mengirim penerusan berbasis aturan satu kali.
+
+[Catatan perubahan lengkap](/changelog) juga mencakup perbaikan penghapusan dengan <Key>Backspace</Key> di macOS, tempel gambar dari papan klip, dan sinkronisasi folder di seluler.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Dapatkan Meron 0.6.2"
+  text="Unduh Meron untuk desktop atau seluler. Meron gratis dan bersumber terbuka."
+  download="Unduh Meron"
+  changelog="Lihat catatan perubahan"
+  github="Rilis GitHub"
+/>

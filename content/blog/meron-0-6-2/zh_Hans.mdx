@@ -1,0 +1,108 @@
+---
+slug: "meron-0-6-2"
+version: "0.6.2"
+title: "Meron 0.6.2 带来日历周视图与移动端本地邮件翻译"
+publishedAt: "2026-11-29"
+readingTime: "3 分钟阅读"
+summary: "在桌面端日历中拖动改期日程，在手机上本地翻译邮件，并在任意设备上针对特定段落进行回复。"
+highlights:
+  - "在桌面端一眼看清本周日程，拖动即可改期"
+  - "在手机上翻译邮件，安装语言包后支持离线翻译"
+  - "在桌面端、Android 和 iOS 回复时引用选中文本"
+  - "分享和导入邮件规则，并在桌面端将邮件归档到本地文件夹"
+image: "/screenshots/blog/meron-062-calendar-week.webp"
+releaseBadge: "发布 · v0.6.2"
+---
+
+<PostSection>
+
+将会议拖动到空闲时段完成改期，在手机上阅读外语邮件，只回复需要回答的那一句话。Meron 0.6.2 带来了桌面端周视图、移动端本地翻译，以及双端支持的<Strong>在回复中引用</Strong>。
+
+</PostSection>
+
+<PostSection>
+
+## 一览本周日程，直接在日历中调整会议
+
+在桌面端日历中选择<Strong>周</Strong>视图，即可按天和小时查看日程。如果周四下午更适合开设计评审，直接把日程拖到网格中的对应时间即可。
+
+<BlogImage
+  src="/screenshots/blog/meron-062-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-062-calendar-week-dark.webp"
+  alt="处于周视图的桌面端日历，Design review 安排在周四 14:00"
+  width={2560}
+  height={1600}
+/>
+
+在桌面端和移动端，通过<Strong>设置 → 日历与任务 → 将已接受的邀请添加到</Strong>可以选择接受会议后要写入的同步日历。你也可以在<Strong>设置 → 邮件账户</Strong>下为每个邮件账户指定不同的目标日历。同步后的邀请仍会关联到原始邮件，已拒绝的会议则会从同步日历中隐藏。
+
+</PostSection>
+
+<PostSection>
+
+## 在手机上翻译邮件
+
+打开邮件菜单并轻点<Strong>翻译</Strong>，手机会在本地翻译邮件内容。Meron 会按需下载语言包，安装完成后即可离线翻译。轻点<Strong>显示原文</Strong>可切回原文，也可以切换其他语言。
+
+设备端翻译支持 iOS，以及来自 Google Play 和 GitHub Releases 的 Android 版本。
+
+移动端会话工具栏现在也支持自定义。前往<Strong>设置 → 邮件 → 会话顶部</Strong>即可固定最常用的操作。你还可以从顶部栏在当前打开的会话内进行搜索。
+
+</PostSection>
+
+<PostSection>
+
+## 针对特定段落回复
+
+当一封邮件里包含多个问题时，选中你想回答的那一段。在桌面端的右键菜单，或 Android 与 iOS 的文本选择菜单中选择<Strong>在回复中引用</Strong>，Meron 就会打开一封仅引用该段落的回复。
+
+<BlogImage
+  src="/screenshots/blog/meron-062-quote-in-reply.webp"
+  darkSrc="/screenshots/blog/meron-062-quote-in-reply-dark.webp"
+  alt="一封包含两个问题的邮件，以及仅引用关于将设计评审改到周四那个问题的回复草稿"
+  width={2560}
+  height={1600}
+/>
+
+在桌面端，切换会话标签页时快速回复也会保留草稿。使用工具栏或在富文本与纯文本之间切换时，编辑器会保持输入焦点。
+
+</PostSection>
+
+<PostSection>
+
+## 分享规则并在本地归档邮件
+
+桌面端和移动端的规则编辑器会显示每条规则已设置的操作。使用<Strong>添加操作</Strong>可增加更多步骤。要分享规则，选择<Strong>分享规则</Strong>将其复制为 JSON，再粘贴到另一台设备的<Strong>导入规则</Strong>中。导入的规则默认处于禁用状态，方便你在启用前先检查账户、条件和操作。
+
+在桌面端，可以选择<Strong>本地文件夹</Strong>下的文件夹作为<Strong>复制到</Strong>或<Strong>移动到</Strong>的目标。例如，用规则将包含“invoice”的邮件复制到本地的 Invoices 文件夹。选择<Strong>移动到</Strong>时，Meron 会先校验本地副本，再将服务器上的副本移至废纸篓。桌面端 MCP 客户端在获得<Strong>管理邮件规则</Strong>权限后也可以编辑规则。
+
+<BlogImage
+  src="/screenshots/blog/meron-062-rule-actions.webp"
+  darkSrc="/screenshots/blog/meron-062-rule-actions-dark.webp"
+  alt="已配置好的规则编辑器：当主题或正文包含 invoice 时，将收到的邮件复制到本地 Invoices 文件夹"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 更多改进
+
+- <Strong>收件箱搜索。</Strong>在收件箱发起的搜索现在会覆盖除废纸篓和垃圾邮件外的整个账户。对于同时出现在多个文件夹或标签中的邮件，Meron 只显示一条结果。
+- <Strong>阅读与附件。</Strong>已读与未读会话更易于区分，预格式化邮件文本也会自动换行。在桌面端，你可以从邮件、详情面板或图库中直接拖出附件并放到文件夹或其他应用中。
+- <Strong>看板。</Strong>在桌面端拖动卡片时按住 <Key>Ctrl</Key>（macOS 上为 <Key>Option</Key>），即可将其复制到另一列。
+- <Strong>发送。</Strong>Meron 为较慢的 SMTP 服务器提供更长的响应时间，并确保基于规则的转发只会发送一次。
+
+[完整更新日志](/changelog)还涵盖了 macOS <Key>Backspace</Key> 删除、剪贴板粘贴图片以及移动端文件夹同步修复。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="获取 Meron 0.6.2"
+  text="下载桌面端或移动端 Meron。Meron 是一款免费且开源的软件。"
+  download="下载 Meron"
+  changelog="查看更新日志"
+  github="GitHub Releases"
+/>

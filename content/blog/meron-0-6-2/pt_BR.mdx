@@ -1,0 +1,108 @@
+---
+slug: "meron-0-6-2"
+version: "0.6.2"
+title: "Meron 0.6.2 traz calendário semanal e tradução de e-mails no dispositivo"
+publishedAt: "2026-11-29"
+readingTime: "Leitura de 3 min"
+summary: "Remarque eventos arrastando-os no Calendário no desktop, traduza e-mails no celular e responda a um trecho específico em qualquer dispositivo."
+highlights:
+  - "Veja sua semana de relance e arraste eventos para remarcar no desktop"
+  - "Traduza e-mails no celular, inclusive offline assim que os pacotes de idiomas forem instalados"
+  - "Cite texto selecionado nas respostas no desktop, Android e iOS"
+  - "Compartilhe e importe regras de e-mail e arquive mensagens em Pastas locais no desktop"
+image: "/screenshots/blog/meron-062-calendar-week.webp"
+releaseBadge: "Lançamento · v0.6.2"
+---
+
+<PostSection>
+
+Mova uma reunião arrastando-a para um horário livre. Leia um e-mail em outro idioma no celular. Responda à única frase que precisa de resposta. O Meron 0.6.2 adiciona uma visualização semanal no desktop, tradução no dispositivo no celular e **Citar na resposta** em ambos.
+
+</PostSection>
+
+<PostSection>
+
+## Veja sua semana e mova reuniões no calendário
+
+No desktop, escolha **Semana** no Calendário para ver sua agenda por dia e horário. Se quinta-feira à tarde for melhor para uma revisão de design, arraste o evento para esse horário na grade.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-062-calendar-week-dark.webp"
+  alt="Calendário no desktop na visualização Semana com Design review agendada para quinta-feira às 14:00"
+  width={2560}
+  height={1600}
+/>
+
+No desktop e no celular, **Configurações → Calendários e tarefas → Adicionar convites aceitos a** permite escolher o calendário sincronizado para onde vão as reuniões quando você as aceita. Você pode definir um destino diferente para cada conta de e-mail em **Configurações → Contas de e-mail**. Os convites sincronizados continuam vinculados ao e-mail original, e as reuniões recusadas ficam ocultas nos calendários sincronizados.
+
+</PostSection>
+
+<PostSection>
+
+## Traduza e-mails no celular
+
+Abra o menu da mensagem e toque em **Traduzir**. Seu celular traduz o e-mail localmente. O Meron baixa os pacotes de idiomas conforme necessário, e você pode traduzir offline assim que os pacotes forem instalados. Toque em **Mostrar original** para voltar atrás ou escolha outro idioma.
+
+A tradução no dispositivo está disponível no iOS e nas compilações para Android do Google Play e do GitHub Releases.
+
+A barra de ferramentas da conversa no celular também pode ser personalizada agora. Acesse **Configurações → Mensagens → Parte superior da conversa** para fixar as ações que você mais usa. Você também pode pesquisar dentro da conversa aberta a partir da barra superior.
+
+</PostSection>
+
+<PostSection>
+
+## Responda a um trecho específico
+
+Quando um e-mail traz várias perguntas, selecione a que você quer responder. Escolha **Citar na resposta** no menu do botão direito no desktop ou no menu de seleção de texto no Android e no iOS. O Meron abre uma resposta citando apenas esse trecho.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-quote-in-reply.webp"
+  darkSrc="/screenshots/blog/meron-062-quote-in-reply-dark.webp"
+  alt="Um e-mail com duas perguntas e um rascunho de resposta citando apenas a pergunta sobre mover a revisão de design para quinta-feira"
+  width={2560}
+  height={1600}
+/>
+
+No desktop, as respostas rápidas também mantêm seus rascunhos quando você troca de aba de conversa. O editor mantém o foco quando você usa a barra de ferramentas dele ou alterna entre texto formatado e texto simples.
+
+</PostSection>
+
+<PostSection>
+
+## Compartilhe regras e arquive e-mails localmente
+
+O editor de regras no desktop e no celular mostra as ações que cada regra está configurada para executar. Use **Adicionar ação** para incluir outra etapa. Para compartilhar uma regra, escolha **Compartilhar regra** para copiá-la como JSON. Cole esse JSON em **Importar regra** em outra instalação. Regras importadas começam desativadas para que você possa revisar as contas, condições e ações antes de ativá-las.
+
+No desktop, escolha uma pasta em **Pastas locais** como destino de **Copiar para** ou **Mover para**. Por exemplo, uma regra pode copiar mensagens que contenham “invoice” para uma pasta local Invoices. Se você escolher **Mover para**, o Meron verifica a cópia local antes de enviar a cópia do servidor para a Lixeira. Clientes MCP no desktop também podem editar regras com a permissão **Gerenciar regras de e-mail**.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-rule-actions.webp"
+  darkSrc="/screenshots/blog/meron-062-rule-actions-dark.webp"
+  alt="Editor de regras configurado para copiar e-mails recebidos para a pasta local Invoices quando o assunto ou o corpo contém invoice"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Mais melhorias
+
+- **Pesquisa na caixa de entrada.** Uma pesquisa iniciada na Caixa de entrada agora abrange toda a conta, exceto Lixeira e Spam. O Meron mostra um único resultado para uma mensagem encontrada em várias pastas ou etiquetas.
+- **Leitura e anexos.** Conversas lidas e não lidas estão mais fáceis de diferenciar, e o texto pré-formatado dos e-mails faz quebra de linha. No desktop, arraste um anexo de uma mensagem, do painel de detalhes ou da galeria e solte-o em uma pasta ou em outro aplicativo.
+- **Kanban.** Segure <Key>Ctrl</Key> (<Key>Option</Key> no macOS) enquanto arrasta um cartão no desktop para copiá-lo para outra coluna.
+- **Envio.** O Meron dá mais tempo para servidores SMTP lentos responderem e envia encaminhamentos baseados em regras apenas uma vez.
+
+O [histórico completo de versões](/changelog) também traz correções para a exclusão com <Key>Backspace</Key> no macOS, colagem de imagens da área de transferência e sincronização de pastas no celular.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Obtenha o Meron 0.6.2"
+  text="Baixe o Meron para desktop ou celular. O Meron é gratuito e de código aberto."
+  download="Baixar Meron"
+  changelog="Ver histórico de versões"
+  github="GitHub Releases"
+/>

@@ -1,0 +1,108 @@
+---
+slug: "meron-0-6-2"
+version: "0.6.2"
+title: "Meron 0.6.2 bringt einen Wochenkalender und E-Mail-Übersetzung direkt auf dem Gerät"
+publishedAt: "2026-11-29"
+readingTime: "3 Min. Lesezeit"
+summary: "Verschieben Sie Termine per Drag & Drop im Desktop-Kalender, übersetzen Sie E-Mails auf Ihrem Smartphone und antworten Sie auf jedem Gerät gezielt auf einzelne Textstellen."
+highlights:
+  - "Behalten Sie Ihre Woche im Blick und verschieben Sie Termine auf dem Desktop per Drag & Drop"
+  - "Übersetzen Sie E-Mails auf Ihrem Smartphone – nach dem Herunterladen der Sprachpakete auch offline"
+  - "Zitieren Sie markierten Text in Antworten auf Desktop, Android und iOS"
+  - "Teilen und importieren Sie E-Mail-Regeln und archivieren Sie E-Mails auf dem Desktop in Lokale Ordner"
+image: "/screenshots/blog/meron-062-calendar-week.webp"
+releaseBadge: "Release · v0.6.2"
+---
+
+<PostSection>
+
+Verschieben Sie ein Meeting einfach in ein freies Zeitfenster. Lesen Sie eine E-Mail auf Ihrem Smartphone in einer anderen Sprache. Antworten Sie gezielt auf den einen Satz, der eine Rückmeldung braucht. Meron 0.6.2 bringt eine Wochenansicht auf dem Desktop, Übersetzung direkt auf Mobilgeräten und **In Antwort zitieren** auf beiden Plattformen.
+
+</PostSection>
+
+<PostSection>
+
+## Ihre Woche im Blick und Termine direkt im Kalender verschieben
+
+Wählen Sie auf dem Desktop im Kalender **Woche**, um Ihren Zeitplan nach Tag und Uhrzeit zu sehen. Wenn Donnerstagnachmittag besser für ein Design-Review passt, ziehen Sie den Termin im Raster einfach auf diese Uhrzeit.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-062-calendar-week-dark.webp"
+  alt="Desktop-Kalender in der Wochenansicht mit dem Termin Design review am Donnerstag um 14:00 Uhr"
+  width={2560}
+  height={1600}
+/>
+
+Auf Desktop und Mobilgeräten legen Sie unter **Einstellungen → Kalender & Aufgaben → Angenommene Einladungen hinzufügen zu** fest, in welchen synchronisierten Kalender Meetings beim Annehmen übernommen werden. Unter **Einstellungen → E-Mail-Konten** können Sie für jedes E-Mail-Konto ein eigenes Ziel festlegen. Synchronisierte Einladungen bleiben mit der ursprünglichen E-Mail verknüpft, und abgelehnte Meetings werden in synchronisierten Kalendern ausgeblendet.
+
+</PostSection>
+
+<PostSection>
+
+## E-Mails auf dem Smartphone übersetzen
+
+Öffnen Sie das Nachrichtenmenü und tippen Sie auf **Übersetzen**. Ihr Smartphone übersetzt die E-Mail lokal. Meron lädt Sprachpakete bei Bedarf herunter, und sobald sie installiert sind, können Sie auch offline übersetzen. Tippen Sie auf **Original anzeigen**, um zurückzuwechseln, oder wählen Sie eine andere Sprache.
+
+Die Übersetzung direkt auf dem Gerät ist unter iOS sowie in Android-Builds aus Google Play und von GitHub Releases verfügbar.
+
+Auch die mobile Konversationsleiste lässt sich jetzt anpassen. Gehen Sie zu **Einstellungen → Nachrichten → Oben in der Konversation**, um Ihre meistgenutzten Aktionen anzuheften. Über die obere Leiste können Sie außerdem innerhalb des geöffneten Threads suchen.
+
+</PostSection>
+
+<PostSection>
+
+## Gezielt auf eine Textstelle antworten
+
+Wenn eine E-Mail mehrere Fragen enthält, markieren Sie diejenige, auf die Sie antworten möchten. Wählen Sie **In Antwort zitieren** im Kontextmenü auf dem Desktop oder im Textauswahlmenü unter Android und iOS. Meron öffnet eine Antwort, in der nur diese Passage zitiert ist.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-quote-in-reply.webp"
+  darkSrc="/screenshots/blog/meron-062-quote-in-reply-dark.webp"
+  alt="Eine E-Mail mit zwei Fragen und ein Antwortentwurf, der nur die Frage nach dem Verschieben des Design-Reviews auf Donnerstag zitiert"
+  width={2560}
+  height={1600}
+/>
+
+Auf dem Desktop behalten Schnellantworten außerdem ihre Entwürfe, wenn Sie zwischen Konversations-Tabs wechseln. Der Editor behält den Fokus, wenn Sie seine Symbolleiste nutzen oder zwischen formatiertem Text und reinem Text wechseln.
+
+</PostSection>
+
+<PostSection>
+
+## Regeln teilen und E-Mails lokal archivieren
+
+Der Regeleditor auf Desktop und Mobilgeräten zeigt die Aktionen an, die für jede Regel eingerichtet sind. Mit **Aktion hinzufügen** ergänzen Sie einen weiteren Schritt. Um eine Regel zu teilen, wählen Sie **Regel teilen**, um sie als JSON zu kopieren. Fügen Sie dieses JSON auf einer anderen Installation unter **Regel importieren** ein. Importierte Regeln sind zunächst deaktiviert, damit Sie Konten, Bedingungen und Aktionen vor dem Aktivieren prüfen können.
+
+Auf dem Desktop können Sie einen Ordner unter **Lokale Ordner** als Ziel für **Kopieren nach** oder **Verschieben nach** auswählen. Eine Regel kann zum Beispiel Nachrichten, die „invoice“ enthalten, in einen lokalen Ordner „Invoices“ kopieren. Wenn Sie **Verschieben nach** wählen, überprüft Meron zuerst die lokale Kopie, bevor die Serverkopie in den Papierkorb verschoben wird. Desktop-MCP-Clients können Regeln mit der Berechtigung **E-Mail-Regeln verwalten** ebenfalls bearbeiten.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-rule-actions.webp"
+  darkSrc="/screenshots/blog/meron-062-rule-actions-dark.webp"
+  alt="Regeleditor, der eingehende E-Mails in den lokalen Ordner Invoices kopiert, wenn Betreff oder Nachrichtentext invoice enthält"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Weitere Verbesserungen
+
+- **Posteingangssuche.** Eine im Posteingang gestartete Suche durchsucht jetzt das gesamte Konto außer Papierkorb und Spam. Meron zeigt für eine Nachricht, die in mehreren Ordnern oder Tags vorkommt, nur ein Ergebnis an.
+- **Lesen und Anhänge.** Gelesene und ungelesene Threads lassen sich leichter unterscheiden, und vorformatierter E-Mail-Text wird umgebrochen. Auf dem Desktop können Sie einen Anhang aus einer Nachricht, dem Detailbereich oder der Galerie ziehen und in einem Ordner oder einer anderen App ablegen.
+- **Kanban.** Halten Sie auf dem Desktop beim Ziehen einer Karte <Key>Ctrl</Key> (unter macOS <Key>Option</Key>) gedrückt, um sie in eine andere Spalte zu kopieren.
+- **Senden.** Meron gibt langsamen SMTP-Servern mehr Zeit zum Antworten und sendet regelbasierte Weiterleitungen nur einmal.
+
+Das [vollständige Changelog](/changelog) enthält außerdem Details zum Löschen mit <Key>Backspace</Key> unter macOS, zum Einfügen von Bildern aus der Zwischenablage und zu Korrekturen bei der mobilen Ordnersynchronisierung.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.6.2 herunterladen"
+  text="Laden Sie Meron für Desktop oder Mobilgeräte herunter. Meron ist kostenlos und Open Source."
+  download="Meron herunterladen"
+  changelog="Changelog ansehen"
+  github="GitHub Releases"
+/>

@@ -1,0 +1,108 @@
+---
+slug: "meron-0-6-2"
+version: "0.6.2"
+title: "Meron 0.6.2 apporte un calendrier hebdomadaire et la traduction d'e-mails sur l'appareil"
+publishedAt: "2026-11-29"
+readingTime: "3 min de lecture"
+summary: "Reprogrammez des événements par glisser-déposer dans le Calendrier sur ordinateur, traduisez des e-mails sur votre téléphone et répondez à un passage précis depuis n'importe quel appareil."
+highlights:
+  - "Consultez votre semaine en un coup d'œil et faites glisser vos événements pour les reprogrammer sur ordinateur"
+  - "Traduisez vos e-mails sur votre téléphone, y compris hors ligne une fois les packs de langues installés"
+  - "Citez du texte sélectionné dans vos réponses sur ordinateur, Android et iOS"
+  - "Partagez et importez des règles de courrier, et archivez vos messages dans Dossiers locaux sur ordinateur"
+image: "/screenshots/blog/meron-062-calendar-week.webp"
+releaseBadge: "Publication · v0.6.2"
+---
+
+<PostSection>
+
+Déplacez une réunion en la faisant glisser vers un créneau libre. Lisez un e-mail dans une autre langue sur votre téléphone. Répondez uniquement à la phrase qui demande une réponse. Meron 0.6.2 ajoute une vue hebdomadaire sur ordinateur, la traduction sur l'appareil sur mobile et **Citer dans la réponse** sur les deux.
+
+</PostSection>
+
+<PostSection>
+
+## Consultez votre semaine et déplacez vos réunions dans le calendrier
+
+Sur ordinateur, choisissez **Semaine** dans le Calendrier pour voir votre emploi du temps jour par jour et heure par heure. Si le jeudi après-midi convient mieux pour une revue de design, faites glisser l'événement jusqu'à ce créneau sur la grille.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-062-calendar-week-dark.webp"
+  alt="Calendrier sur ordinateur en vue Semaine avec Design review planifié le jeudi à 14 h 00"
+  width={2560}
+  height={1600}
+/>
+
+Sur ordinateur et mobile, **Paramètres → Calendriers et tâches → Ajouter les invitations acceptées à** vous permet de choisir le calendrier synchronisé dans lequel les réunions sont enregistrées lorsque vous les acceptez. Vous pouvez définir une destination différente pour chaque compte dans **Paramètres → Comptes de messagerie**. Les invitations synchronisées restent liées à l'e-mail d'origine, et les réunions refusées sont masquées des calendriers synchronisés.
+
+</PostSection>
+
+<PostSection>
+
+## Traduisez vos e-mails sur votre téléphone
+
+Ouvrez le menu du message et touchez **Traduire**. Votre téléphone traduit l'e-mail localement. Meron télécharge les packs de langues selon vos besoins, et vous pouvez traduire hors ligne une fois qu'ils sont installés. Touchez **Afficher l'original** pour revenir au texte initial, ou choisissez une autre langue.
+
+La traduction sur l'appareil est disponible sur iOS ainsi que dans les versions Android de Google Play et de GitHub Releases.
+
+La barre d'outils de conversation sur mobile est désormais personnalisable elle aussi. Rendez-vous dans **Paramètres → Messages → Haut de la conversation** pour épingler les actions que vous utilisez le plus. Vous pouvez également effectuer une recherche dans le fil ouvert depuis la barre supérieure.
+
+</PostSection>
+
+<PostSection>
+
+## Répondez à un passage précis
+
+Lorsqu'un e-mail pose plusieurs questions, sélectionnez celle à laquelle vous souhaitez répondre. Choisissez **Citer dans la réponse** dans le menu contextuel sur ordinateur ou dans le menu de sélection de texte sur Android et iOS. Meron ouvre une réponse en ne citant que ce passage.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-quote-in-reply.webp"
+  darkSrc="/screenshots/blog/meron-062-quote-in-reply-dark.webp"
+  alt="Un e-mail comportant deux questions et un brouillon de réponse ne citant que la question concernant le report de la revue de design au jeudi"
+  width={2560}
+  height={1600}
+/>
+
+Sur ordinateur, les réponses rapides conservent aussi leurs brouillons lorsque vous changez d'onglet de conversation. L'éditeur garde le focus lorsque vous utilisez sa barre d'outils ou que vous basculez entre texte enrichi et texte brut.
+
+</PostSection>
+
+<PostSection>
+
+## Partagez vos règles et archivez votre courrier localement
+
+L'éditeur de règles sur ordinateur et mobile affiche les actions configurées pour chaque règle. Utilisez **Ajouter une action** pour ajouter une étape supplémentaire. Pour partager une règle, choisissez **Partager la règle** afin de la copier au format JSON. Collez ce JSON dans **Importer une règle** sur une autre installation. Les règles importées démarrent désactivées afin que vous puissiez vérifier les comptes, conditions et actions avant de les activer.
+
+Sur ordinateur, choisissez un dossier sous **Dossiers locaux** comme destination pour **Copier vers** ou **Déplacer vers**. Une règle peut par exemple copier les messages contenant « invoice » dans un dossier local Invoices. Si vous choisissez **Déplacer vers**, Meron vérifie la copie locale avant d'envoyer la copie du serveur à la Corbeille. Les clients MCP sur ordinateur peuvent également modifier les règles avec l'autorisation **Gérer les règles de courrier**.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-rule-actions.webp"
+  darkSrc="/screenshots/blog/meron-062-rule-actions-dark.webp"
+  alt="Éditeur de règles configuré pour copier le courrier entrant dans le dossier local Invoices lorsque l'objet ou le corps contient invoice"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Autres améliorations
+
+- **Recherche dans la boîte de réception.** Une recherche lancée depuis la boîte de réception couvre désormais l'ensemble du compte, sauf la Corbeille et les Indésirables. Meron affiche un seul résultat pour un message présent dans plusieurs dossiers ou étiquettes.
+- **Lecture et pièces jointes.** Les fils lus et non lus se distinguent plus facilement, et le texte préformaté des e-mails passe automatiquement à la ligne. Sur ordinateur, faites glisser une pièce jointe depuis un message, le panneau de détails ou la galerie et déposez-la dans un dossier ou une autre application.
+- **Kanban.** Maintenez <Key>Ctrl</Key> (<Key>Option</Key> sur macOS) en faisant glisser une carte sur ordinateur pour la copier dans une autre colonne.
+- **Envoi.** Meron accorde plus de temps de réponse aux serveurs SMTP lents et n'envoie qu'une seule fois les transferts déclenchés par une règle.
+
+Le [journal des modifications complet](/changelog) couvre aussi la suppression avec <Key>Backspace</Key> sur macOS, le collage d'images depuis le presse-papiers et les correctifs de synchronisation des dossiers sur mobile.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Obtenir Meron 0.6.2"
+  text="Téléchargez Meron pour ordinateur ou mobile. Meron est gratuit et open source."
+  download="Télécharger Meron"
+  changelog="Voir le journal des modifications"
+  github="GitHub Releases"
+/>

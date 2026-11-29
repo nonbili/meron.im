@@ -1,0 +1,108 @@
+---
+slug: "meron-0-6-2"
+version: "0.6.2"
+title: "O Meron 0.6.2 traz um calendário semanal e tradução de e-mails no dispositivo"
+publishedAt: "2026-11-29"
+readingTime: "3 min de leitura"
+summary: "Remarque eventos arrastando-os no Calendário no computador, traduza e-mails no telemóvel e responda a uma passagem específica em qualquer dispositivo."
+highlights:
+  - "Veja a sua semana num relance e arraste eventos para remarcar no computador"
+  - "Traduza e-mails no telemóvel, incluindo offline assim que os pacotes de idiomas estiverem instalados"
+  - "Cite texto selecionado nas respostas no computador, Android e iOS"
+  - "Partilhe e importe regras de correio e arquive e-mails em Pastas locais no computador"
+image: "/screenshots/blog/meron-062-calendar-week.webp"
+releaseBadge: "Lançamento · v0.6.2"
+---
+
+<PostSection>
+
+Mova uma reunião arrastando-a para um horário livre. Leia um e-mail noutro idioma no telemóvel. Responda à única frase que precisa de resposta. O Meron 0.6.2 adiciona uma vista semanal no computador, tradução no dispositivo no telemóvel e **Citar na resposta** em ambos.
+
+</PostSection>
+
+<PostSection>
+
+## Veja a sua semana e mova reuniões no calendário
+
+No computador, escolha **Semana** no Calendário para ver a sua agenda por dia e por hora. Se quinta-feira à tarde funcionar melhor para uma revisão de design, arraste o evento para essa hora na grelha.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-062-calendar-week-dark.webp"
+  alt="Calendário no computador na vista Semana com Design review agendada para quinta-feira às 14:00"
+  width={2560}
+  height={1600}
+/>
+
+No computador e no telemóvel, **Configurações → Calendários e tarefas → Adicionar convites aceites a** permite escolher o calendário sincronizado para onde vão as reuniões quando as aceita. Pode definir um destino diferente para cada conta de correio em **Configurações → Contas de correio**. Os convites sincronizados mantêm-se ligados ao e-mail original e as reuniões recusadas ficam ocultas nos calendários sincronizados.
+
+</PostSection>
+
+<PostSection>
+
+## Traduza e-mails no telemóvel
+
+Abra o menu da mensagem e toque em **Traduzir**. O telemóvel traduz o e-mail localmente. O Meron descarrega os pacotes de idiomas conforme necessário, e pode traduzir offline assim que os pacotes estiverem instalados. Toque em **Mostrar original** para voltar atrás ou escolha outro idioma.
+
+A tradução no dispositivo está disponível no iOS e nas compilações para Android do Google Play e do GitHub Releases.
+
+A barra de ferramentas da conversa no telemóvel também é agora personalizável. Aceda a **Configurações → Mensagens → Topo da conversa** para fixar as ações que mais usa. Também pode pesquisar dentro da conversa aberta a partir da barra superior.
+
+</PostSection>
+
+<PostSection>
+
+## Responda a uma passagem específica
+
+Quando um e-mail coloca várias perguntas, selecione aquela a que pretende responder. Escolha **Citar na resposta** no menu do botão direito no computador ou no menu de seleção de texto no Android e no iOS. O Meron abre uma resposta com apenas essa passagem citada.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-quote-in-reply.webp"
+  darkSrc="/screenshots/blog/meron-062-quote-in-reply-dark.webp"
+  alt="Um e-mail com duas perguntas e um rascunho de resposta a citar apenas a pergunta sobre mover a revisão de design para quinta-feira"
+  width={2560}
+  height={1600}
+/>
+
+No computador, as respostas rápidas também mantêm os seus rascunhos quando muda de separador de conversa. O editor mantém o foco quando usa a respetiva barra de ferramentas ou alterna entre texto formatado e texto simples.
+
+</PostSection>
+
+<PostSection>
+
+## Partilhe regras e arquive correio localmente
+
+O editor de regras no computador e no telemóvel mostra as ações que cada regra está configurada para executar. Use **Adicionar ação** para acrescentar outro passo. Para partilhar uma regra, escolha **Partilhar regra** para a copiar como JSON. Cole esse JSON em **Importar regra** noutra instalação. As regras importadas começam desativadas para poder rever as contas, condições e ações antes de as ativar.
+
+No computador, escolha uma pasta em **Pastas locais** como destino de **Copiar para** ou **Mover para**. Por exemplo, uma regra pode copiar mensagens que contenham “invoice” para uma pasta local Invoices. Se escolher **Mover para**, o Meron verifica a cópia local antes de enviar a cópia do servidor para o Lixo. Os clientes MCP no computador também podem editar regras com a permissão **Gerir regras de correio**.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-rule-actions.webp"
+  darkSrc="/screenshots/blog/meron-062-rule-actions-dark.webp"
+  alt="Editor de regras configurado para copiar correio recebido para a pasta local Invoices quando o assunto ou o corpo contém invoice"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Mais melhorias
+
+- **Pesquisa na caixa de entrada.** Uma pesquisa iniciada na Caixa de entrada abrange agora toda a conta, exceto Lixo e Spam. O Meron mostra um único resultado para uma mensagem encontrada em várias pastas ou etiquetas.
+- **Leitura e anexos.** As conversas lidas e não lidas são mais fáceis de distinguir, e o texto pré-formatado dos e-mails faz quebra de linha. No computador, arraste um anexo para fora de uma mensagem, do painel de detalhes ou da galeria e largue-o numa pasta ou noutra aplicação.
+- **Kanban.** Mantenha premida a tecla <Key>Ctrl</Key> (<Key>Option</Key> no macOS) enquanto arrasta um cartão no computador para o copiar para outra coluna.
+- **Envio.** O Meron dá mais tempo de resposta a servidores SMTP lentos e envia reencaminhamentos baseados em regras apenas uma vez.
+
+O [histórico completo de versões](/changelog) também inclui correções para a eliminação com <Key>Backspace</Key> no macOS, colagem de imagens da área de transferência e sincronização de pastas no telemóvel.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Obtenha o Meron 0.6.2"
+  text="Descarregue o Meron para computador ou telemóvel. O Meron é gratuito e de código aberto."
+  download="Descarregar Meron"
+  changelog="Ver histórico de versões"
+  github="GitHub Releases"
+/>

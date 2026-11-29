@@ -1,0 +1,108 @@
+---
+slug: "meron-0-6-2"
+version: "0.6.2"
+title: "Meron 0.6.2 toob nädalakalendri ja seadmesisese e-kirjade tõlkimise"
+publishedAt: "2026-11-29"
+readingTime: "3 min lugemist"
+summary: "Muuda sündmuste aega neid töölaua Kalendris lohistades, tõlgi e-kirju telefonis ja vasta kindlale lõigule mis tahes seadmes."
+highlights:
+  - "Vaata kogu nädalat korraga ja lohista sündmusi töölaual uuele ajale"
+  - "Tõlgi e-kirju telefonis, sealhulgas võrguühenduseta pärast keelepakettide paigaldamist"
+  - "Tsiteeri valitud teksti vastustes töölaual, Androidis ja iOS-is"
+  - "Jaga ja impordi e-posti reegleid ning arhiveeri kirju töölaual Kohalikesse kaustadesse"
+image: "/screenshots/blog/meron-062-calendar-week.webp"
+releaseBadge: "Väljalase · v0.6.2"
+---
+
+<PostSection>
+
+Lohista koosolek vabale ajale. Loe telefonis mõnes teises keeles kirjutatud e-kirja. Vasta just sellele ühele lausele, mis vastust vajab. Meron 0.6.2 lisab töölaua nädalavaate, seadmesisese tõlkimise mobiilis ning toimingu **Tsiteeri vastuses** mõlemas.
+
+</PostSection>
+
+<PostSection>
+
+## Vaata oma nädalat ja tõsta koosolekuid kalendris ümber
+
+Vali töölaual Kalendris **Nädal**, et näha oma ajakava päevade ja tundide kaupa. Kui neljapäeva pärastlõuna sobib disainiülevaatuseks paremini, lohista sündmus ruudustikul sellele ajale.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-062-calendar-week-dark.webp"
+  alt="Töölaua kalender nädalavaates, kus Design review on määratud neljapäevaks kell 14:00"
+  width={2560}
+  height={1600}
+/>
+
+Töölaual ja mobiilis võimaldab **Seaded → Kalendrid ja ülesanded → Lisa vastuvõetud kutsed kalendrisse** valida sünkroonitud kalendri, kuhu koosolekud nende vastuvõtmisel lisatakse. Saad iga e-posti konto jaoks määrata eraldi sihtkoha jaotises **Seaded → E-posti kontod**. Sünkroonitud kutsed jäävad seotuks algse e-kirjaga ja tagasi lükatud koosolekud peidetakse sünkroonitud kalendritest.
+
+</PostSection>
+
+<PostSection>
+
+## Tõlgi e-kirju oma telefonis
+
+Ava kirja menüü ja puuduta **Tõlgi**. Telefon tõlgib e-kirja kohapeal. Meron laadib vajaduse korral alla keelepaketid ning pärast nende paigaldamist saad tõlkida ka võrguühenduseta. Tagasi lülitamiseks puuduta **Näita originaali** või vali mõni muu keel.
+
+Seadmesisene tõlkimine on saadaval iOS-is ning Google Play ja GitHub Releasesi kaudu levitatavates Androidi versioonides.
+
+Nüüd saad kohandada ka mobiili vestluse tööriistariba. Ava **Seaded → Kirjad → Vestluse ülaosa**, et kinnitada enim kasutatud toimingud. Ülaribalt saad otsida ka avatud lõime seest.
+
+</PostSection>
+
+<PostSection>
+
+## Vasta konkreetsele lõigule
+
+Kui e-kirjas on mitu küsimust, vali see, millele soovid vastata. Vali **Tsiteeri vastuses** töölaual paremklõpsu menüüst või Androidis ja iOS-is tekstivaliku menüüst. Meron avab vastuse, milles on tsiteeritud ainult see lõik.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-quote-in-reply.webp"
+  darkSrc="/screenshots/blog/meron-062-quote-in-reply-dark.webp"
+  alt="Kahe küsimusega e-kiri ja vastuse mustand, mis tsiteerib ainult küsimust disainiülevaatuse neljapäevale tõstmise kohta"
+  width={2560}
+  height={1600}
+/>
+
+Töölaual säilitavad kiirvastused oma mustandid ka vestluse vahekaartide vahel lülitudes. Koostamisaken hoiab fookust ka siis, kui kasutad selle tööriistariba või lülitad vormindatud ja lihtteksti vahel.
+
+</PostSection>
+
+<PostSection>
+
+## Jaga reegleid ja arhiveeri kirju kohalikult
+
+Reeglite redaktor töölaual ja mobiilis näitab toiminguid, mida iga reegel täidab. Kasuta nuppu **Lisa toiming**, et lisada veel üks samm. Reegli jagamiseks vali **Jaga reeglit**, et kopeerida see JSON-ina. Kleebi see JSON teises paigalduses valikusse **Impordi reegel**. Imporditud reeglid on algul välja lülitatud, et saaksid kontod, tingimused ja toimingud enne sisselülitamist üle vaadata.
+
+Töölaual vali toimingu **Kopeeri kausta** või **Teisalda kausta** sihtkohaks mõni kaust jaotisest **Kohalikud kaustad**. Näiteks saab reegel kopeerida sõna „invoice“ sisaldavad kirjad kohalikku kausta Invoices. Kui valid **Teisalda kausta**, kontrollib Meron kohalikku koopiat enne serverikoopia prügikasti saatmist. Töölaua MCP-kliendid saavad reegleid muuta ka loaga **Halda e-posti reegleid**.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-rule-actions.webp"
+  darkSrc="/screenshots/blog/meron-062-rule-actions-dark.webp"
+  alt="Reeglite redaktor, mis on seadistatud kopeerima saabuvaid kirju kohalikku kausta Invoices, kui teema või sisu sisaldab sõna invoice"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Muud täiustused
+
+- **Postkasti otsing.** Postkastist alustatud otsing hõlmab nüüd kogu kontot, välja arvatud prügikast ja rämpspost. Mitmes kaustas või sildi all oleva kirja kohta näitab Meron ühte tulemust.
+- **Lugemine ja manused.** Loetud ja lugemata lõimed on selgemini eristatavad ning eelvormindatud e-kirja tekst murdub ridadele. Töölaual lohista manus kirjast, üksikasjade paneelist või galeriist kausta või teise rakendusse.
+- **Kanban.** Hoia töölaual kaarti lohistades all klahvi <Key>Ctrl</Key> (macOS-is <Key>Option</Key>), et kopeerida see teise veergu.
+- **Saatmine.** Meron annab aeglastele SMTP-serveritele vastamiseks rohkem aega ja saadab reeglipõhiseid edastusi ainult ühe korra.
+
+[Täielik muudatuste logi](/changelog) käsitleb ka macOS-is klahviga <Key>Backspace</Key> kustutamist, piltide kleepimist lõikelaualt ja mobiili kaustade sünkroonimise parandusi.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Hangi Meron 0.6.2"
+  text="Laadi alla Meron töölaua- või mobiiliseadmele. Meron on tasuta ja avatud lähtekoodiga."
+  download="Laadi alla Meron"
+  changelog="Vaata muudatuste logi"
+  github="GitHubi väljalasked"
+/>

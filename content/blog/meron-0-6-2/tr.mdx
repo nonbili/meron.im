@@ -1,0 +1,108 @@
+---
+slug: "meron-0-6-2"
+version: "0.6.2"
+title: "Meron 0.6.2 haftalık takvim görünümü ve cihaz içi e-posta çevirisi getiriyor"
+publishedAt: "2026-11-29"
+readingTime: "3 dk okuma süresi"
+summary: "Masaüstü Takvim'de etkinlikleri sürükleyerek yeniden planlayın, telefonunuzda e-postaları çevirin ve herhangi bir cihazda belirli bir pasaja yanıt verin."
+highlights:
+  - "Masaüstünde haftanızı bir bakışta görün ve etkinlikleri sürükleyerek yeniden planlayın"
+  - "Telefonunuzda e-postaları çevirin; dil paketleri yüklendikten sonra çevrimdışı olarak da kullanın"
+  - "Masaüstü, Android ve iOS'ta yanıtlarda seçili metni alıntılayın"
+  - "Posta kurallarını paylaşın ve içe aktarın, masaüstünde e-postaları Yerel Klasörler'e arşivleyin"
+image: "/screenshots/blog/meron-062-calendar-week.webp"
+releaseBadge: "Sürüm · v0.6.2"
+---
+
+<PostSection>
+
+Bir toplantıyı boş bir zaman dilimine sürükleyerek taşıyın. Telefonunuzda başka bir dildeki e-postayı okuyun. Yalnızca yanıt gerektiren o tek cümleye cevap verin. Meron 0.6.2, masaüstüne hafta görünümü, mobile cihaz içi çeviri ve her ikisine **Yanıtta alıntıla** özelliğini ekliyor.
+
+</PostSection>
+
+<PostSection>
+
+## Haftanızı görün ve takvimde toplantıları taşıyın
+
+Masaüstünde programınızı gün ve saat bazında görmek için Takvim'de **Hafta** görünümünü seçin. Bir tasarım incelemesi için perşembe öğleden sonra daha uygunsa, etkinliği ızgara üzerinde o saate sürükleyin.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-062-calendar-week-dark.webp"
+  alt="Perşembe 14:00'e planlanmış Tasarım incelemesi ile Hafta görünümünde masaüstü Takvim"
+  width={2560}
+  height={1600}
+/>
+
+Masaüstü ve mobilde **Ayarlar → Takvimler ve görevler → Kabul edilen davetleri şuraya ekle** seçeneğiyle, kabul ettiğiniz toplantıların hangi senkronize takvime ekleneceğini seçebilirsiniz. **Ayarlar → Posta hesapları** altında her posta hesabı için farklı bir hedef belirleyebilirsiniz. Senkronize davetler orijinal e-postaya bağlı kalır ve reddedilen toplantılar senkronize takvimlerde gizlenir.
+
+</PostSection>
+
+<PostSection>
+
+## Telefonunuzda e-postaları çevirin
+
+İleti menüsünü açın ve **Çevir** seçeneğine dokunun. Telefonunuz e-postayı yerel olarak çevirir. Meron gerektiğinde dil paketlerini indirir ve paketler yüklendikten sonra çevrimdışı çeviri yapabilirsiniz. Geri dönmek için **Orijinali göster** seçeneğine dokunun veya başka bir dil seçin.
+
+Cihaz içi çeviri, iOS'ta ve Google Play ile GitHub Releases üzerinden sunulan Android sürümlerinde kullanılabilir.
+
+Mobil konuşma araç çubuğu da artık özelleştirilebilir. En çok kullandığınız eylemleri sabitlemek için **Ayarlar → İletiler → Konuşmanın üst kısmı** bölümüne gidin. Üst çubuktan açık konuşma içinde arama da yapabilirsiniz.
+
+</PostSection>
+
+<PostSection>
+
+## Belirli bir pasaja yanıt verin
+
+Bir e-posta birden fazla soru içerdiğinde yanıtlamak istediğiniz kısmı seçin. Masaüstünde sağ tık menüsünden veya Android ve iOS'ta metin seçim menüsünden **Yanıtta alıntıla** seçeneğini seçin. Meron yalnızca o pasajın alıntılandığı bir yanıt açar.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-quote-in-reply.webp"
+  darkSrc="/screenshots/blog/meron-062-quote-in-reply-dark.webp"
+  alt="İki soru içeren bir e-posta ve yalnızca tasarım incelemesini perşembeye taşıma sorusunu alıntılayan yanıt taslağı"
+  width={2560}
+  height={1600}
+/>
+
+Masaüstünde hızlı yanıtlar, konuşma sekmeleri arasında geçiş yaptığınızda da taslaklarını korur. Düzenleyici, araç çubuğunu kullandığınızda veya zengin metin ile düz metin arasında geçiş yaptığınızda odağını korur.
+
+</PostSection>
+
+<PostSection>
+
+## Kuralları paylaşın ve e-postaları yerel olarak arşivleyin
+
+Masaüstü ve mobildeki kural düzenleyici, her kuralın uygulayacağı eylemleri gösterir. Başka bir adım eklemek için **Eylem ekle** seçeneğini kullanın. Bir kuralı paylaşmak için **Kuralı paylaş** ile JSON olarak kopyalayın. Bu JSON'u başka bir kurulumda **Kuralı içe aktar** bölümüne yapıştırın. İçe aktarılan kurallar devre dışı olarak başlar; böylece etkinleştirmeden önce hesapları, koşulları ve eylemleri gözden geçirebilirsiniz.
+
+Masaüstünde **Kopyala** veya **Taşı** hedefi olarak **Yerel Klasörler** altından bir klasör seçebilirsiniz. Örneğin bir kural, “invoice” içeren iletileri yerel bir Invoices klasörüne kopyalayabilir. **Taşı** seçeneğini kullanırsanız Meron, sunucudaki kopyayı Çöp Kutusu'na göndermeden önce yerel kopyayı doğrular. Masaüstü MCP istemcileri de **Posta kurallarını yönet** izniyle kuralları düzenleyebilir.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-rule-actions.webp"
+  darkSrc="/screenshots/blog/meron-062-rule-actions-dark.webp"
+  alt="Konu veya gövde invoice içerdiğinde gelen e-postaları yerel Invoices klasörüne kopyalamak üzere yapılandırılmış kural düzenleyici"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Diğer iyileştirmeler
+
+- **Gelen kutusu araması.** Gelen Kutusu'ndan başlatılan bir arama artık Çöp Kutusu ve İstenmeyen dışındaki tüm hesabı kapsar. Meron, birden fazla klasörde veya etikette bulunan bir ileti için tek bir sonuç gösterir.
+- **Okuma ve ekler.** Okunmuş ve okunmamış konuşmalar birbirinden daha kolay ayırt edilir ve önceden biçimlendirilmiş e-posta metinleri satır kaydırır. Masaüstünde bir eki iletiden, ayrıntılar panelinden veya galeriden sürükleyip bir klasöre ya da başka bir uygulamaya bırakabilirsiniz.
+- **Kanban.** Masaüstünde bir kartı başka bir sütuna kopyalamak için sürüklerken <Key>Ctrl</Key> (macOS'ta <Key>Option</Key>) tuşunu basılı tutun.
+- **Gönderim.** Meron yavaş SMTP sunucularına yanıt vermeleri için daha fazla süre tanır ve kural tabanlı yönlendirmeleri yalnızca bir kez gönderir.
+
+[Tam değişiklik günlüğü](/changelog) ayrıca macOS <Key>Backspace</Key> ile silme, panodan görsel yapıştırma ve mobil klasör senkronizasyonu düzeltmelerini de kapsar.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.6.2'yi Edinin"
+  text="Masaüstü veya mobil için Meron'u indirin. Meron ücretsiz ve açık kaynaklıdır."
+  download="Meron'u İndir"
+  changelog="Değişiklik Günlüğünü Gör"
+  github="GitHub Sürümleri"
+/>

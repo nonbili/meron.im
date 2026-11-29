@@ -1,0 +1,108 @@
+---
+slug: "meron-0-6-2"
+version: "0.6.2"
+title: "Meron 0.6.2 brengt een weekagenda en e-mailvertaling op je apparaat"
+publishedAt: "2026-11-29"
+readingTime: "3 min leestijd"
+summary: "Verplaats afspraken door ze te slepen in de desktopagenda, vertaal e-mail op je telefoon en antwoord op een specifiek fragment op elk apparaat."
+highlights:
+  - "Bekijk je week in één oogopslag en sleep afspraken om ze te verplaatsen op desktop"
+  - "Vertaal e-mail op je telefoon, ook offline zodra taalpakketten zijn geïnstalleerd"
+  - "Citeer geselecteerde tekst in antwoorden op desktop, Android en iOS"
+  - "Deel en importeer mailregels en archiveer mail naar Lokale mappen op desktop"
+image: "/screenshots/blog/meron-062-calendar-week.webp"
+releaseBadge: "Release · v0.6.2"
+---
+
+<PostSection>
+
+Verplaats een vergadering door die naar een vrij tijdslot te slepen. Lees een e-mail in een andere taal op je telefoon. Beantwoord precies die ene zin die om een reactie vraagt. Meron 0.6.2 voegt een weekweergave op desktop, vertaling op het apparaat op mobiel en **Citeren in antwoord** op beide toe.
+
+</PostSection>
+
+<PostSection>
+
+## Bekijk je week en verplaats vergaderingen in de agenda
+
+Kies op desktop **Week** in de agenda om je planning per dag en uur te zien. Komt donderdagmiddag beter uit voor een ontwerpbespreking, sleep de afspraak dan naar dat tijdstip op het raster.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-062-calendar-week-dark.webp"
+  alt="Desktopagenda in de weekweergave met Design review gepland op donderdag om 14:00"
+  width={2560}
+  height={1600}
+/>
+
+Op desktop en mobiel kies je via **Instellingen → Agenda’s en taken → Geaccepteerde uitnodigingen toevoegen aan** in welke gesynchroniseerde agenda vergaderingen terechtkomen wanneer je ze accepteert. Via **Instellingen → Mailaccounts** kun je per mailaccount een andere bestemming instellen. Gesynchroniseerde uitnodigingen blijven gekoppeld aan de oorspronkelijke e-mail, en geweigerde vergaderingen worden verborgen in gesynchroniseerde agenda’s.
+
+</PostSection>
+
+<PostSection>
+
+## Vertaal e-mail op je telefoon
+
+Open het berichtmenu en tik op **Vertalen**. Je telefoon vertaalt de e-mail lokaal. Meron downloadt taalpakketten wanneer dat nodig is, en zodra ze zijn geïnstalleerd kun je ook offline vertalen. Tik op **Origineel tonen** om terug te schakelen of kies een andere taal.
+
+Vertalen op het apparaat is beschikbaar op iOS en in Android-builds van Google Play en GitHub-releases.
+
+De gespreksbalk op mobiel is nu ook aanpasbaar. Ga naar **Instellingen → Berichten → Bovenaan het gesprek** om de acties vast te zetten die je het meest gebruikt. Je kunt vanaf de bovenste balk ook binnen de geopende draad zoeken.
+
+</PostSection>
+
+<PostSection>
+
+## Antwoord op een specifiek fragment
+
+Als een e-mail meerdere vragen bevat, selecteer dan de vraag die je wilt beantwoorden. Kies **Citeren in antwoord** in het rechtermuisknopmenu op desktop of in het tekstselectiemenu op Android en iOS. Meron opent een antwoord waarin alleen dat fragment is geciteerd.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-quote-in-reply.webp"
+  darkSrc="/screenshots/blog/meron-062-quote-in-reply-dark.webp"
+  alt="Een e-mail met twee vragen en een antwoordconcept waarin alleen de vraag over het verplaatsen van de ontwerpbespreking naar donderdag wordt geciteerd"
+  width={2560}
+  height={1600}
+/>
+
+Op desktop behouden snelle antwoorden hun concept ook wanneer je van gesprekstabblad wisselt. De editor behoudt de focus wanneer je de werkbalk gebruikt of schakelt tussen opgemaakte en platte tekst.
+
+</PostSection>
+
+<PostSection>
+
+## Deel regels en archiveer mail lokaal
+
+De regeleditor op desktop en mobiel toont welke acties voor elke regel zijn ingesteld. Gebruik **Actie toevoegen** om nog een stap toe te voegen. Om een regel te delen kies je **Regel delen**, zodat de regel als JSON wordt gekopieerd. Plak die JSON in **Regel importeren** op een andere installatie. Geïmporteerde regels staan standaard uit, zodat je accounts, voorwaarden en acties kunt controleren voordat je ze aanzet.
+
+Op desktop kun je een map onder **Lokale mappen** kiezen als bestemming voor **Kopiëren naar** of **Verplaatsen naar**. Een regel kan bijvoorbeeld berichten met “invoice” kopiëren naar een lokale map Invoices. Als je **Verplaatsen naar** kiest, controleert Meron eerst de lokale kopie voordat de serverkopie naar de Prullenbak gaat. Ook MCP-clients op desktop kunnen regels bewerken met de machtiging **Mailregels beheren**.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-rule-actions.webp"
+  darkSrc="/screenshots/blog/meron-062-rule-actions-dark.webp"
+  alt="Regeleditor ingesteld om binnenkomende mail naar de lokale map Invoices te kopiëren wanneer onderwerp of berichttekst invoice bevat"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Meer verbeteringen
+
+- **Zoeken in de inbox.** Een zoekopdracht vanuit de Inbox doorzoekt nu het hele account behalve Prullenbak en Spam. Meron toont één resultaat voor een bericht dat in meerdere mappen of labels voorkomt.
+- **Lezen en bijlagen.** Gelezen en ongelezen draden zijn makkelijker te onderscheiden, en vooraf opgemaakte e-mailtekst loopt netjes door op een nieuwe regel. Op desktop sleep je een bijlage uit een bericht, het detailpaneel of de galerij rechtstreeks naar een map of een andere app.
+- **Kanban.** Houd <Key>Ctrl</Key> (<Key>Option</Key> op macOS) ingedrukt terwijl je op desktop een kaart sleept om deze naar een andere kolom te kopiëren.
+- **Verzenden.** Meron geeft trage SMTP-servers meer tijd om te reageren en verstuurt regelgebaseerde doorsturingen slechts één keer.
+
+De [volledige changelog](/changelog) behandelt ook oplossingen voor verwijderen met <Key>Backspace</Key> op macOS, het plakken van afbeeldingen vanaf het klembord en mapsynchronisatie op mobiel.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Download Meron 0.6.2"
+  text="Download Meron voor desktop of mobiel. Meron is gratis en open source."
+  download="Meron downloaden"
+  changelog="Bekijk changelog"
+  github="GitHub-releases"
+/>

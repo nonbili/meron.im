@@ -1,0 +1,108 @@
+---
+slug: "meron-0-6-2"
+version: "0.6.2"
+title: "Meron 0.6.2 brings a weekly calendar and on-device email translation"
+publishedAt: "2026-11-29"
+readingTime: "3 min read"
+summary: "Reschedule events by dragging them in desktop Calendar, translate email on your phone, and reply to a specific passage on any device."
+highlights:
+  - "See your week at a glance and drag events to reschedule on desktop"
+  - "Translate email on your phone, including offline once language packs are installed"
+  - "Quote selected text in replies on desktop, Android, and iOS"
+  - "Share and import mail rules, and archive mail to Local Folders on desktop"
+image: "/screenshots/blog/meron-062-calendar-week.webp"
+releaseBadge: "Release · v0.6.2"
+---
+
+<PostSection>
+
+Move a meeting by dragging it to an open slot. Read an email in another language on your phone. Reply to the one sentence that needs an answer. Meron 0.6.2 adds a desktop week view, on-device translation on mobile, and **Quote in Reply** on both.
+
+</PostSection>
+
+<PostSection>
+
+## See your week and move meetings on the calendar
+
+On desktop, choose **Week** in Calendar to see your schedule by day and hour. If Thursday afternoon works better for a design review, drag the event to that time on the grid.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-062-calendar-week-dark.webp"
+  alt="Desktop Calendar in Week view with Design review scheduled for Thursday at 14:00"
+  width={2560}
+  height={1600}
+/>
+
+On desktop and mobile, **Settings → Calendars & tasks → Add accepted invitations to** lets you choose the synced calendar where meetings go when you accept them. You can set a different destination for each mail account under **Settings → Mail accounts**. Synced invitations stay linked to the original email, and declined meetings are hidden from synced calendars.
+
+</PostSection>
+
+<PostSection>
+
+## Translate email on your phone
+
+Open the message menu and tap **Translate**. Your phone translates the email locally. Meron downloads language packs as needed, and you can translate offline once the packs are installed. Tap **Show original** to switch back, or choose a different language.
+
+On-device translation is available on iOS and in Android builds from Google Play and GitHub Releases.
+
+The mobile conversation toolbar is customizable now, too. Go to **Settings → Messages → Top of conversation** to pin the actions you use most. You can also search within the open thread from the top bar.
+
+</PostSection>
+
+<PostSection>
+
+## Reply to a specific passage
+
+When an email raises several questions, select the one you want to answer. Choose **Quote in Reply** from the right-click menu on desktop or the text selection menu on Android and iOS. Meron opens a reply with just that passage quoted.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-quote-in-reply.webp"
+  darkSrc="/screenshots/blog/meron-062-quote-in-reply-dark.webp"
+  alt="An email with two questions and a reply draft quoting only the question about moving the design review to Thursday"
+  width={2560}
+  height={1600}
+/>
+
+On desktop, quick replies also keep their drafts when you switch conversation tabs. The composer keeps focus when you use its toolbar or switch between rich and plain text.
+
+</PostSection>
+
+<PostSection>
+
+## Share rules and archive mail locally
+
+The rules editor on desktop and mobile shows the actions each rule is set to take. Use **Add action** to add another step. To share a rule, choose **Share rule** to copy it as JSON. Paste that JSON into **Import rule** on another installation. Imported rules start disabled so you can review the accounts, conditions, and actions before turning them on.
+
+On desktop, choose a folder under **Local Folders** as a **Copy to** or **Move to** destination. For example, a rule can copy messages containing “invoice” into a local Invoices folder. If you choose **Move to**, Meron verifies the local copy before sending the server copy to Trash. Desktop MCP clients can also edit rules with the **Manage mail rules** permission.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-rule-actions.webp"
+  darkSrc="/screenshots/blog/meron-062-rule-actions-dark.webp"
+  alt="Rule editor configured to copy incoming mail to the local Invoices folder when the subject or body contains invoice"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## More improvements
+
+- **Inbox search.** A search started in the Inbox now covers the whole account except Trash and Junk. Meron shows one result for a message found in several folders or labels.
+- **Reading and attachments.** Read and unread threads are easier to tell apart, and preformatted email text wraps. On desktop, drag an attachment out of a message, the details panel, or the gallery and drop it into a folder or another app.
+- **Kanban.** Hold <Key>Ctrl</Key> (<Key>Option</Key> on macOS) while dragging a card on desktop to copy it to another column.
+- **Sending.** Meron gives slow SMTP servers more time to respond and sends rule-based forwards only once.
+
+The [full changelog](/changelog) also covers macOS <Key>Backspace</Key> deletion, clipboard image paste, and mobile folder sync fixes.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Get Meron 0.6.2"
+  text="Download Meron for desktop or mobile. Meron is free and open source."
+  download="Download Meron"
+  changelog="View changelog"
+  github="GitHub releases"
+/>

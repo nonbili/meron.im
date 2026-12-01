@@ -50,7 +50,7 @@ Write normal Markdown here.
 `slug` is optional; if supplied, it must match the directory name. Translations
 include their own frontmatter so titles, summaries, and highlights are localized.
 
-Available components are defined in `components/BlogPost.tsx`:
+Available components are defined in `components/MdxComponents.tsx` (shared with docs) and `components/BlogPost.tsx` (`ReleaseCTA`):
 
 - `Strong`, `Em`: emphasis for text where adjacent CJK punctuation prevents Markdown emphasis from parsing.
 - `PostSection`: groups a heading and its paragraphs with consistent spacing.

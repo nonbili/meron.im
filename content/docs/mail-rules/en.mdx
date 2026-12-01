@@ -1,0 +1,268 @@
+---
+title: "Mail rules"
+summary: "Tag, star, mark read, copy, move, or forward mail automatically, right away or after a delay."
+section: "Mail"
+order: 1
+---
+
+<PostSection>
+
+Mail rules handle routine mail for you. Set a rule up once, and Meron can tag invoices, star mail from a client, clear sign-in codes after you read them, archive old newsletters, or forward matching mail to another address.
+
+Rules run on your device while Meron syncs mail. They are available on desktop, Android, and iOS.
+
+</PostSection>
+
+<PostSection>
+
+## Create and order rules
+
+Open **Settings → Rules** and choose **Add rule**. Every rule has four parts:
+
+1. **Applies to:** **All mail**, or only **Selected accounts**.
+2. **Run on:** **Mail I receive** or **Mail I send**.
+3. **When mail matches:** the conditions a message has to meet.
+4. **Then:** one or more actions to take.
+
+Rules run from top to bottom. If more than one rule moves a message, the first one decides where it goes. Drag rules to reorder them, or use **Move up** and **Move down**.
+
+Turn a rule off with its **Rule on** switch without deleting it. **Recent activity** below the list shows what your rules did and when.
+
+<BlogImage
+  src="/screenshots/blog/meron-0411-rules-list.png"
+  alt="Settings showing the Rules list with drag handles, timing descriptions, Run buttons, and Recent activity"
+  caption="Order rules, run them on existing mail, and check Recent activity in Settings → Rules."
+  width={1280}
+  height={820}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Conditions
+
+Each condition is one row. Choose what to check, how to compare it, and the value.
+
+- **From**, **To**, **Subject**, **Body**, **Subject or body**, **Attachment name:** **contains**, **doesn't contain**, **matches pattern**, or **doesn't match pattern**.
+- **Tag**, **Folder:** **is** or **isn't**.
+- **Has attachment**, **Unread**, **Starred:** **Yes** or **No**.
+
+With more than one row, set **Match** to **All conditions** when every row must hold, or **Any condition** when one is enough. A rule with no conditions takes all mail.
+
+- **Several values:** In **From**, **To**, **Subject**, and **Attachment name**, separate values with commas to match any of them.
+- **To:** checks both the To and Cc recipients.
+- **Tag** and **Folder:** pick from the tags and folders you already have, so a typo can't make a rule that never matches.
+- **Body conditions:** a rule that checks **Body** or **Subject or body** waits until the message has been downloaded. If the body never downloads, or the message is encrypted and can't be opened, the rule doesn't act on it.
+
+For newsletters from a shop without its receipts, use **From** contains `shop.example` and **Subject** doesn't contain `receipt`, with **All conditions**.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-rule-conditions.webp"
+  darkSrc="/screenshots/blog/meron-061-rule-conditions-dark.webp"
+  alt="Rule editor set to match All conditions when Subject or body contains invoice and From doesn't contain example.test"
+  caption="Combine rows with All conditions or Any condition, including negative matches."
+  width={2560}
+  height={1600}
+/>
+
+### Patterns
+
+**matches pattern** treats the value as a single regular expression and ignores case. For example, `^order #\d{5}` matches a subject that starts with an order number. Commas are part of a pattern, not separators. Patterns use [Rust's regex syntax](https://docs.rs/regex/latest/regex/#syntax), which doesn't support lookaround or backreferences. Meron won't save a rule with an invalid pattern.
+
+### Text options
+
+- **Ignore accents:** compares text without accents and diacritics, so `lodz` finds "Łódź" and `strasse` finds "Straße". Works with **contains** and with patterns.
+- **Skip quoted text:** on **Body** and **Subject or body**, checks only what the sender wrote. Mail quoted from earlier in a reply is left out. A forwarded message keeps its quoted content.
+
+### Folders
+
+Rules for received mail run on mail arriving in any folder this device syncs, except Sent, Drafts, Trash, and Junk. Add a **Folder** condition to act on mail your provider files on its own, such as a mailing list folder.
+
+</PostSection>
+
+<PostSection>
+
+## Actions
+
+A rule can take several actions. Choose **Add action** to add another one.
+
+- **Add tags:** apply one or more tags. Tags sync to your mail server and work with Kanban board columns.
+- **Mark as read**
+- **Star**
+- **Copy to:** copy the message to another folder, including in another account.
+- **Move to:** move the message to Archive, Trash, or another folder, including in another account. A rule that moves mail to Trash does so without asking.
+- **Forward to:** forward the message to one or more addresses.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-rule-actions.webp"
+  darkSrc="/screenshots/blog/meron-062-rule-actions-dark.webp"
+  alt="Rule editor configured to copy incoming mail to a local Invoices folder when Subject or body contains invoice"
+  caption="Choose Add action to give a rule more than one step."
+  width={2560}
+  height={1600}
+/>
+
+### Local Folders
+
+<PlatformNote>Local Folders as a rule destination is available on desktop.</PlatformNote>
+
+On desktop, you can choose a folder under **Local Folders** for **Copy to** or **Move to**. **Copy to** keeps the original on the server. **Move to** saves the message on your computer first, then moves the server original to Trash.
+
+### Forwarding
+
+Meron sends a forward from the account the mail arrived in, with the original message attached. Forwarding only happens while Meron syncs on that device. To forward everything all the time, set up forwarding with your mail provider instead.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-forwarding-rule.webp"
+  darkSrc="/screenshots/blog/meron-060-forwarding-rule-dark.webp"
+  alt="Rule editor matching messages with Invoice in the subject and an attachment, with a billing address entered in Forward to"
+  caption="Forward matching mail with the original attached."
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## When to run
+
+Under **When to run**, choose when a rule for received mail acts. Every option except **Right away** takes an amount in minutes, hours, or days.
+
+<CardGrid columns={2}>
+
+<Card>
+
+<CardTitle>
+
+<Icon name="Sparkles" size={16} />Right away
+
+</CardTitle>
+
+Runs as new mail arrives.
+
+</Card>
+
+<Card>
+
+<CardTitle>
+
+<Icon name="Clock" size={16} />After it arrives
+
+</CardTitle>
+
+Waits the set time after new mail arrives.
+
+</Card>
+
+<Card accent>
+
+<CardTitle>
+
+<Icon name="Clock" size={16} />After it's read
+
+</CardTitle>
+
+Starts waiting when this device sees a message become read, even if you read it in another app. Marking it unread before the time is up cancels the wait.
+
+</Card>
+
+<Card>
+
+<CardTitle>
+
+<Icon name="Clock" size={16} />When it's older than
+
+</CardTitle>
+
+Acts once a message reaches the set age, based on the email's date. This includes older mail already in your Inbox.
+
+</Card>
+
+</CardGrid>
+
+For sign-in codes, match the sender or subject, choose **After it's read**, enter **5** minutes, and choose **Move to → Trash**. To archive newsletters after a month, choose **When it's older than**, enter **30** days, and choose **Move to → Archive**.
+
+Rules run during sync, so an action can happen a little after its time, or later if Meron is closed or offline.
+
+<BlogImage
+  src="/screenshots/blog/meron-0411-delayed-rules.png"
+  alt="Rule editor showing timing controls with After it's read set to 5 minutes and Move to Trash"
+  caption="Use After it's read to clear sign-in codes automatically."
+  width={1280}
+  height={820}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Rules for mail you send
+
+Set **Run on** to **Mail I send** to organize your outgoing mail. The rule runs when a message you sent appears in the account's Sent folder, whether you sent it from Meron or from another app.
+
+Use it to tag everything you send to a client, star important threads, or copy sent mail into a project folder.
+
+- Rules for sent mail always run right away.
+- The message stays in Sent, so these rules can't use **Move to** or **Mark as read**.
+- They can't check the message body or use a **Folder** condition.
+
+<BlogImage
+  src="/screenshots/blog/meron-052-sent-rules.png"
+  alt="Rule editor with Run on set to Mail I send, matching To @northstar.studio, adding tags, starring, and copying to Projects"
+  caption="Set Run on to Mail I send to tag, star, or copy outgoing mail."
+  width={1280}
+  height={820}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Run a rule on existing mail
+
+New and edited rules only act on mail from then on. To apply a rule to mail you already have, choose **Run on existing mail**. Meron tells you how many messages match before anything changes.
+
+- It covers mail stored on this device: the Inbox, plus any folders the rule's **Folder** conditions name. For a sent-mail rule, it covers Sent.
+- It runs right away, whatever the rule's **When to run** setting.
+- Mail whose body hasn't downloaded yet is skipped when the rule checks the body. Meron tells you how many messages were skipped.
+
+</PostSection>
+
+<PostSection>
+
+## Share and import rules
+
+Choose **Share rule** to copy a rule to the clipboard. On another device or installation, choose **Import rule** and paste it in.
+
+Imported rules are saved turned off. Review the accounts, conditions, and actions, then turn the rule on.
+
+To keep rules the same on all your devices, turn on **Rules** in **Settings → Sync**. Rules and their order sync between devices, but each forward is sent by only one device.
+
+</PostSection>
+
+<PostSection>
+
+## Manage rules with an AI assistant
+
+<PlatformNote>Available on desktop.</PlatformNote>
+
+AI assistants connected to Meron over MCP can manage your rules once you grant them the **Manage mail rules** permission. An assistant can list, create, edit, and delete rules. It can also test a rule against existing mail without changing anything.
+
+Rules an assistant creates start turned off unless it turns them on, and **When it's older than** rules can only be turned on in Meron. Running a rule on existing mail asks for your approval first.
+
+The permission also lets the assistant see your account names, email addresses, and folder names. A rule can move, copy, or forward mail from any account, so only grant it to assistants you trust.
+
+</PostSection>
+
+<PostSection>
+
+## Platform differences
+
+All of the features above are available on desktop, Android, and iOS, except:
+
+- **Local Folders** as a **Copy to** or **Move to** destination: desktop only.
+- Managing rules with an AI assistant over MCP: desktop only.
+
+</PostSection>

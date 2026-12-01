@@ -1,0 +1,102 @@
+import fs from "node:fs";
+import path from "node:path";
+import matter from "gray-matter";
+import { cache } from "react";
+import type { Metadata } from "next";
+import { Locale, defaultLocale } from "./i18n";
+
+export type DocPage = {
+  slug: string;
+  title: string;
+  summary: string;
+  section: string;
+  order: number;
+};
+
+export type DocSection = {
+  title: string;
+  pages: DocPage[];
+};
+
+const contentDirectory = path.join(process.cwd(), "content/docs");
+
+export function getDocSlugs(): string[] {
+  if (!fs.existsSync(contentDirectory)) return [];
+  return fs.readdirSync(contentDirectory, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(contentDirectory, entry.name, `${defaultLocale}.mdx`)))
+    .map((entry) => entry.name);
+}
+
+const readDoc = cache((slug: string, locale: Locale) => {
+  // Only read discovered docs; route parameters never become arbitrary file paths.
+  if (!getDocSlugs().includes(slug)) return undefined;
+  const translatedPath = path.join(contentDirectory, slug, `${locale}.mdx`);
+  const filename = fs.existsSync(translatedPath)
+    ? translatedPath
+    : path.join(contentDirectory, slug, `${defaultLocale}.mdx`);
+  const { data, content } = matter(fs.readFileSync(filename, "utf8"));
+  const required = ["title", "summary", "section"];
+  for (const key of required) {
+    if (typeof data[key] !== "string" || !data[key].trim()) {
+      throw new Error(`${filename}: frontmatter requires a nonempty ${key}`);
+    }
+  }
+  if (typeof data.order !== "number" || !Number.isFinite(data.order)) {
+    throw new Error(`${filename}: frontmatter requires a numeric order`);
+  }
+  if (data.slug !== undefined && data.slug !== slug) {
+    throw new Error(`${filename}: slug must match its directory name`);
+  }
+  const doc: DocPage = {
+    slug,
+    title: data.title,
+    summary: data.summary,
+    section: data.section,
+    order: data.order,
+  };
+  return { doc, source: content };
+});
+
+export function getDocSource(slug: string, locale: Locale = defaultLocale) {
+  return readDoc(slug, locale);
+}
+
+export function getDocPage(slug: string, locale: Locale = defaultLocale): DocPage | undefined {
+  return readDoc(slug, locale)?.doc;
+}
+
+export function getDocPages(locale: Locale = defaultLocale): readonly DocPage[] {
+  return getDocSlugs()
+    .map((slug) => readDoc(slug, locale)!.doc)
+    .sort((a, b) => a.section.localeCompare(b.section) || a.order - b.order || a.title.localeCompare(b.title));
+}
+
+export function getDocSections(locale: Locale = defaultLocale): readonly DocSection[] {
+  const groups = new Map<string, DocPage[]>();
+  for (const page of getDocPages(locale)) {
+    const existing = groups.get(page.section);
+    if (existing) {
+      existing.push(page);
+    } else {
+      groups.set(page.section, [page]);
+    }
+  }
+  return Array.from(groups.entries()).map(([title, pages]) => ({ title, pages }));
+}
+
+export function getDocMetadata(doc: DocPage, locale?: Locale): Metadata {
+  const url = `${locale ? `/${locale}` : ""}/docs/${doc.slug}`;
+  return {
+    title: `${doc.title}: Meron Docs`,
+    description: doc.summary,
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      title: doc.title,
+      description: doc.summary,
+      url: `https://meron.im${url}`,
+      type: "article",
+    },
+  };
+}

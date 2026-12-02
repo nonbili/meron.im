@@ -1,0 +1,120 @@
+---
+slug: "meron-0-6-3"
+version: "0.6.3"
+title: "Meron 0.6.3 şifreli cihaz eşitleme ve masaüstünde e-posta çevirisi getiriyor"
+publishedAt: "2026-12-02"
+readingTime: "3 dk okuma süresi"
+summary: "Hesaplarınızı, kurallarınızı ve ayarlarınızı uçtan uca şifreli eşitlemeyle başka bir cihaza taşıyın, masaüstünde e-postaları yerinde çevirin ve hangi klasörlerde arama yapılacağını seçin."
+highlights:
+  - "Hesapları, kuralları ve ayarları paylaşılan bir klasör veya WebDAV üzerinden eşitleyin"
+  - "Masaüstünde Meronpan ile iletileri yerinde çevirin"
+  - "Tek bir klasörde veya tüm klasörlerde arayın ve her sonucun nereden geldiğini görün"
+  - "Yinelenen bir etkinliğin yalnızca bir tekrarını yeniden planlayın"
+image: "/screenshots/blog/meron-063-device-sync.webp"
+releaseBadge: "Sürüm · v0.6.3"
+---
+
+<PostSection>
+
+Meron'u başka bir cihazda kurarken artık zaten kullandığınız hesaplar, kurallar ve tercihlerle başlayabilirsiniz. 0.6.3'te **cihaz eşitleme**, bu kurulumu uçtan uca şifrelemeyle cihazlarınız arasında taşır. Bu sürüm ayrıca e-posta çevirisini masaüstüne getiriyor ve nerede arama yapacağınız ile Takvim'de hangi tarihleri değiştireceğiniz üzerinde daha fazla kontrol sunuyor.
+
+</PostSection>
+
+<PostSection>
+
+## Meron kurulumunuzu başka bir cihaza taşıyın
+
+Bir eşitleme grubu oluşturmak için **Ayarlar → Eşitleme** bölümüne gidin. Masaüstünde, bilgisayarlarınız arasında zaten eşitlenen bir klasörü, örneğin Dropbox veya iCloud Drive'daki bir klasörü kullanabilirsiniz. Grupta bir Android telefon veya iPhone varsa WebDAV'ı seçin. Meron, eşitleme verilerinizi klasöre yazmadan veya sunucuya göndermeden önce şifreler.
+
+Grupta zaten bulunan bir cihazda **Cihaz ekle**'yi seçin. Yeni cihazda **Ayarlar → Eşitleme → Bir eşitleme grubuna katıl** bölümünü açın, ardından QR kodunu tarayın veya ilk cihazdaki katılım kodunu yapıştırın.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-device-sync.webp"
+  darkSrc="/screenshots/blog/meron-063-device-sync-dark.webp"
+  alt="Work MacBook ve Studio Laptop adlı iki eşitlenmiş cihazı ve Cihaz ekle düğmesini gösteren eşitleme ayarları"
+  width={2560}
+  height={1600}
+/>
+
+Her cihazın neyi eşitleyeceğini seçin:
+
+- **Hesaplar ve tercihler.** Posta, CalDAV, CardDAV ve RSS hesap ayarlarının yanı sıra imzaları, gönderen takma adlarını, renkleri, görünümü, Kanban panolarını, yerel takvim etkinlikleri ve görevleri ile yazıştığınız kişilerin OpenPGP anahtarlarını eşitleyin. **Yerel klasörler** içindeki postalar, onları kaydettiğiniz cihazda kalır.
+- **Posta kuralları.** Kurallar sırasıyla eşitlenir. Grup tek bir **İleten cihaz** kullanır, böylece eşleşen iletiler yalnızca bir kez iletilir.
+- **Parolalar ve özel anahtarlar.** Elle girilen parolaların ve kendi OpenPGP anahtarlarınızın eşitlenmesi varsayılan olarak kapalıdır ve cihaz bazında açılabilir. OAuth hesapları için yeni cihazda **Kurulumu tamamlamak için oturum açın** seçeneğini kullanarak her hesabı yeniden bağlayın.
+
+Gruptan bir cihazı kaldırırsanız Meron, gelecekteki güncellemelere yalnızca kalan cihazların erişebilmesi için şifreleme anahtarını yeniler.
+
+</PostSection>
+
+<PostSection>
+
+## Masaüstünde Meron'da çevrilmiş e-postaları okuyun
+
+[Meronpan](https://github.com/nonbili/meronpan/releases/latest)'ı yükleyip açın, ardından Meron'da bir e-postanın ileti menüsünden **Çevir**'i seçin. İlk seferde altı haneli eşleştirme kodunu iki uygulamada da onaylayın. Eşleştirdikten sonra çeviriyi iletinin içinde okuyabilir, **Orijinali göster** ile geri dönebilirsiniz.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-desktop-translation.webp"
+  darkSrc="/screenshots/blog/meron-063-desktop-translation-dark.webp"
+  alt="Meron'da İngilizceye çevrilmiş Japonca bir tasarım incelemesi e-postası ve iletinin altında Orijinali göster denetimi"
+  width={2560}
+  height={1600}
+/>
+
+Meronpan; Firefox Translations, Argos Translate veya macOS 26 ve sonrasında Apple Translation ile yerel olarak çeviri yapabilir. Claude Code veya Codex gibi yüklü bir kodlama ajanını da kullanabilir. Eşleştirmeyi kontrol etmek, bir ajan seçmek veya yerel bağlantı bağlantı noktasını değiştirmek için Meron'da **Ayarlar → İletiler → Çeviri** bölümünü açın.
+
+</PostSection>
+
+<PostSection>
+
+## Tek bir klasörde veya tüm klasörlerde arayın
+
+Bir iletiyi gönderdiğinizi hatırlıyorsanız Gönderilenler'i açın ve **Arama seçenekleri** içinde **Geçerli klasör**'ü seçin. Nereye kaydettiğinizden emin değilseniz tüm hesapta aramak için **Tüm klasörler**'e geçin. Geçerli klasörün dışındaki sonuçlarda kaynak klasörün adını gösteren bir etiket bulunur. Her iki kapsam da masaüstünde ve mobilde kullanılabilir.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-search-scope.webp"
+  darkSrc="/screenshots/blog/meron-063-search-scope-dark.webp"
+  alt="Arşiv'den Tüm klasörler seçiliyken design araması ve eşleşen ileti dizilerinde Inbox ve Sent etiketleri"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Yinelenen bir serideki tek bir toplantıyı taşıyın
+
+Gelecek haftaki tasarım incelemesinin saatinin değişmesi gerekiyorsa o tekrarı taşıyın ve **Bu etkinlik**'i seçin. Yinelenen bir etkinliği düzenlerken veya silerken de aynı seçenek görünür. Değişiklik tüm seri için geçerliyse **Tüm etkinlikler**'i seçin.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-recurring-event.webp"
+  darkSrc="/screenshots/blog/meron-063-recurring-event-dark.webp"
+  alt="Takvim'in hafta görünümünde Design review taşınırken Bu etkinlik ve Tüm etkinlikler seçeneklerini sunan yinelenen etkinlik istemi"
+  width={2560}
+  height={1600}
+/>
+
+Masaüstündeki **Hafta** görünümünde, yeni bir etkinliğin başlangıcını ve bitişini tek hareketle belirlemek için boş bir zaman aralığı üzerinde sürükleyin. Takvim ayrıca son kullandığınız görünümü hatırlar ve etkinlik oluştururken gizli takvimleri atlar.
+
+</PostSection>
+
+<PostSection>
+
+## Diğer iyileştirmeler
+
+- Posta kuralları artık düzenli ifadeleri, ek adlarını ve klasörleri eşleştirebilir. Aksanlı ve aksansız metni eşleştirmek için **Aksanları yok say**'ı, önceki yanıtları eşleşmenin dışında tutmak için **Alıntılanan metni atla**'yı kullanın. Masaüstü MCP istemcileri, onayınızla kuralları yönetip çalıştırabilir. [Posta kuralları kılavuzuna](/docs/mail-rules) bakın.
+- Masaüstü, bir eki veya `.eml` dosyasını kaydetmek için en son kullandığınız klasörü hatırlar. İlk kayıt İndirilenler klasöründe açılır.
+- Koyu modda okunmuş ileti dizileri soluklaştırılır, böylece okunmamış postalar öne çıkar.
+- Bir karakter bitişik kodlanmış sözcüklere bölündüğünde e-posta üst bilgileri artık doğru çözülür.
+
+Tam liste için [Tam değişiklik günlüğü](/changelog) sayfasına bakın.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.6.3'ü Edinin"
+  text="Masaüstü veya mobil için Meron'u indirin. Meron ücretsiz ve açık kaynaklıdır."
+  download="Meron'u İndir"
+  changelog="Değişiklik Günlüğünü Gör"
+  github="GitHub Sürümleri"
+/>

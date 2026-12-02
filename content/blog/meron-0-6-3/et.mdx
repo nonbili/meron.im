@@ -1,0 +1,120 @@
+---
+slug: "meron-0-6-3"
+version: "0.6.3"
+title: "Meron 0.6.3 toob krüpteeritud seadmete sünkroonimise ja e-kirjade tõlkimise töölauale"
+publishedAt: "2026-12-02"
+readingTime: "3 min lugemist"
+summary: "Vii oma kontod, reeglid ja seaded otspunktkrüpteeritud sünkroonimisega teise seadmesse, tõlgi e-kirju töölaual otse kirjas ja vali, millistest kaustadest otsida."
+highlights:
+  - "Sünkrooni kontosid, reegleid ja seadeid jagatud kausta või WebDAV-i kaudu"
+  - "Tõlgi kirju töölaual otse kirjas Meronpaniga"
+  - "Otsi ühest kaustast või kõigist ja näe, kust iga tulemus pärineb"
+  - "Muuda korduva sündmuse üht kordust"
+image: "/screenshots/blog/meron-063-device-sync.webp"
+releaseBadge: "Väljalase · v0.6.3"
+---
+
+<PostSection>
+
+Meroni seadistamist teises seadmes saab nüüd alustada kontode, reeglite ja eelistustega, mida juba kasutad. Versioonis 0.6.3 viib **seadmete sünkroonimine** selle seadistuse otspunktkrüpteeritult sinu seadmete vahel üle. See väljalase toob ka e-kirjade tõlkimise töölauale ning annab rohkem kontrolli selle üle, kust otsida ja milliseid kuupäevi kalendris muuta.
+
+</PostSection>
+
+<PostSection>
+
+## Vii oma Meroni seadistus teise seadmesse
+
+Ava **Seaded → Sünkroonimine**, et luua sünkroonimisrühm. Töölaual võid kasutada kausta, mis juba sünkroonitakse sinu arvutite vahel, näiteks kausta Dropboxis või iCloud Drive'is. Vali WebDAV, kui rühma kuulub Android-telefon või iPhone. Meron krüpteerib sünkroonimisandmed enne, kui need kausta kirjutatakse või serverisse saadetakse.
+
+Vali rühma juba kuuluvas seadmes **Lisa seade**. Ava uues seadmes **Seaded → Sünkroonimine → Liitu sünkroonimisrühmaga** ning skanni QR-kood või kleebi esimese seadme liitumiskood.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-device-sync.webp"
+  darkSrc="/screenshots/blog/meron-063-device-sync-dark.webp"
+  alt="Sünkroonimise seaded kahe sünkroonitud seadmega, Work MacBook ja Studio Laptop, ning nupuga Lisa seade"
+  width={2560}
+  height={1600}
+/>
+
+Vali, mida iga seade sünkroonib:
+
+- **Kontod ja eelistused.** Sünkrooni e-posti, CalDAV-, CardDAV- ja RSS-kontode seaded koos allkirjade, saatja aliaste, värvide, välimuse, Kanbani tahvlite, kohalike kalendrisündmuste ja ülesannete ning vestluspartnerite OpenPGP-võtmetega. Kirjad kaustas **Kohalikud kaustad** jäävad seadmesse, kuhu need salvestasid.
+- **E-posti reeglid.** Reeglid sünkroonitakse õiges järjekorras. Rühm kasutab ühte **edastavat seadet**, nii et sobivad kirjad edastatakse ainult üks kord.
+- **Paroolid ja privaatvõtmed.** Käsitsi sisestatud paroolide ja sinu enda OpenPGP-võtmete sünkroonimine on vaikimisi välja lülitatud ja selle saab sisse lülitada seadmepõhiselt. OAuth-kontode puhul vali uues seadmes **Seadistamise lõpetamiseks logi sisse**, et iga konto uuesti ühendada.
+
+Kui eemaldad seadme rühmast, vahetab Meron krüpteerimisvõtme, nii et edaspidised uuendused on kättesaadavad ainult ülejäänud seadmetele.
+
+</PostSection>
+
+<PostSection>
+
+## Loe tõlgitud e-kirju Meronis töölaual
+
+Paigalda ja ava [Meronpan](https://github.com/nonbili/meronpan/releases/latest), seejärel vali Meronis e-kirja menüüst **Tõlgi**. Esimesel korral kinnita kuuekohaline sidumiskood mõlemas rakenduses. Pärast sidumist näed tõlget otse kirjas ja saad valikuga **Näita originaali** tagasi lülituda.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-desktop-translation.webp"
+  darkSrc="/screenshots/blog/meron-063-desktop-translation-dark.webp"
+  alt="Jaapanikeelne disainiülevaate e-kiri, mis on Meronis inglise keelde tõlgitud, ja kirja all olev nupp Näita originaali"
+  width={2560}
+  height={1600}
+/>
+
+Meronpan saab tõlkida kohapeal Firefox Translationsi, Argos Translate'i või macOS 26 ja uuemates versioonides Apple Translationi abil. See võib kasutada ka paigaldatud programmeerimisagenti, näiteks Claude Code'i või Codexit. Ava Meronis **Seaded → Kirjad → Tõlge**, et kontrollida sidumist, valida agent või muuta kohaliku ühenduse porti.
+
+</PostSection>
+
+<PostSection>
+
+## Otsi ühest kaustast või kõigist kaustadest
+
+Kui mäletad, et saatsid kirja ise, ava Saadetud ja vali **Otsingu valikud** alt **Praegune kaust**. Kui sa pole kindel, kuhu selle salvestasid, lülitu valikule **Kõik kaustad**, et otsida kogu kontolt. Praegusest kaustast väljaspool olevatel tulemustel on lähtekausta nimega silt. Mõlemad otsinguulatused on saadaval töölaual ja mobiilis.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-search-scope.webp"
+  darkSrc="/screenshots/blog/meron-063-search-scope-dark.webp"
+  alt="Otsing sõnale design arhiivist, valitud on Kõik kaustad ning sobivatel lõimedel on sildid Inbox ja Sent"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Liiguta korduvast sarjast ainult üht koosolekut
+
+Kui järgmise nädala disainiülevaade vajab teist aega, liiguta seda kordust ja vali **See sündmus**. Sama valik kuvatakse ka korduva sündmuse muutmisel või kustutamisel. Vali **Kõik sündmused**, kui muudatus kehtib kogu sarja kohta.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-recurring-event.webp"
+  darkSrc="/screenshots/blog/meron-063-recurring-event-dark.webp"
+  alt="Korduva sündmuse küsimus kalendri nädalavaates pakub Design review liigutamisel valikuid See sündmus ja Kõik sündmused"
+  width={2560}
+  height={1600}
+/>
+
+Töölaua vaates **Nädal** lohista üle vaba ajavahemiku, et määrata uue sündmuse algus ja lõpp ühe liigutusega. Kalender jätab meelde ka viimati kasutatud vaate ja jätab sündmuste loomisel peidetud kalendrid vahele.
+
+</PostSection>
+
+<PostSection>
+
+## Muud täiustused
+
+- E-posti reeglid saavad nüüd kasutada regulaaravaldisi ning kontrollida manuste nimesid ja kaustu. Kasuta valikut **Eira diakriitikuid**, et sobitada teksti diakriitikutega ja ilma, või **Jäta tsiteeritud tekst vahele**, et varasemad vastused sobitamisest välja jätta. Töölaua MCP-kliendid saavad sinu nõusolekul reegleid hallata ja käivitada. Vaata [e-posti reeglite juhendit](/docs/mail-rules).
+- Töölauarakendus jätab meelde kausta, kuhu viimati manuse või `.eml`-faili salvestasid. Esimene salvestamine avaneb kaustas Allalaadimised.
+- Tumedas režiimis on loetud lõimed tuhmimad, et lugemata kirjad paremini silma paistaksid.
+- E-kirjade päised dekodeeritakse nüüd õigesti ka siis, kui märk on jagatud kõrvuti asetsevate kodeeritud sõnade vahel.
+
+Kogu loetelu leiad [täielikust muudatuste logist](/changelog).
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Hangi Meron 0.6.3"
+  text="Laadi alla Meron töölaua- või mobiiliseadmele. Meron on tasuta ja avatud lähtekoodiga."
+  download="Laadi alla Meron"
+  changelog="Vaata muudatuste logi"
+  github="GitHubi väljalasked"
+/>

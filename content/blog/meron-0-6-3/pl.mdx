@@ -1,0 +1,120 @@
+---
+slug: "meron-0-6-3"
+version: "0.6.3"
+title: "Meron 0.6.3 wprowadza szyfrowaną synchronizację urządzeń i tłumaczenie poczty na komputerze"
+publishedAt: "2026-12-02"
+readingTime: "3 min czytania"
+summary: "Przenieś konta, reguły i ustawienia na inne urządzenie dzięki synchronizacji szyfrowanej end-to-end, tłumacz wiadomości bezpośrednio na komputerze i wybieraj, w których folderach szukać."
+highlights:
+  - "Synchronizacja kont, reguł i ustawień przez udostępniony folder lub WebDAV"
+  - "Tłumaczenie wiadomości bezpośrednio na komputerze za pomocą Meronpan"
+  - "Wyszukiwanie w jednym lub we wszystkich folderach ze wskazaniem źródła każdego wyniku"
+  - "Zmiana terminu pojedynczego wystąpienia wydarzenia cyklicznego"
+image: "/screenshots/blog/meron-063-device-sync.webp"
+releaseBadge: "Wydanie · v0.6.3"
+---
+
+<PostSection>
+
+Konfigurację Meron na innym urządzeniu możesz teraz zacząć od kont, reguł i preferencji, których już używasz. W wersji 0.6.3 **synchronizacja urządzeń** przenosi tę konfigurację między urządzeniami z szyfrowaniem end-to-end. To wydanie wprowadza też tłumaczenie poczty na komputerze i daje więcej kontroli nad tym, gdzie szukasz i które daty zmieniasz w Kalendarzu.
+
+</PostSection>
+
+<PostSection>
+
+## Przenieś konfigurację Meron na inne urządzenie
+
+Przejdź do **Ustawienia → Synchronizacja**, aby utworzyć grupę synchronizacji. Na komputerze możesz użyć folderu, który już synchronizuje się między Twoimi komputerami, na przykład folderu w Dropbox lub iCloud Drive. Wybierz WebDAV, jeśli w grupie jest telefon z Androidem lub iPhone. Meron szyfruje dane synchronizacji, zanim zapisze je w folderze lub wyśle na serwer.
+
+Na urządzeniu, które już należy do grupy, wybierz **Dodaj urządzenie**. Na nowym urządzeniu otwórz **Ustawienia → Synchronizacja → Dołącz do grupy synchronizacji**, a następnie zeskanuj kod QR lub wklej kod dołączenia z pierwszego urządzenia.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-device-sync.webp"
+  darkSrc="/screenshots/blog/meron-063-device-sync-dark.webp"
+  alt="Ustawienia synchronizacji z dwoma zsynchronizowanymi urządzeniami, Work MacBook i Studio Laptop, oraz przyciskiem Dodaj urządzenie"
+  width={2560}
+  height={1600}
+/>
+
+Wybierz, co synchronizuje każde urządzenie:
+
+- **Konta i preferencje.** Synchronizuj ustawienia kont pocztowych, CalDAV, CardDAV i RSS, a także podpisy, aliasy nadawcy, kolory, wygląd, tablice Kanban, lokalne wydarzenia i zadania kalendarza oraz klucze OpenPGP Twoich rozmówców. Poczta w **Folderach lokalnych** pozostaje na urządzeniu, na którym ją zapisano.
+- **Reguły poczty.** Reguły są synchronizowane w ustalonej kolejności. Grupa korzysta z jednego **Urządzenia przekazującego**, dzięki czemu pasujące wiadomości są przekazywane tylko raz.
+- **Hasła i klucze prywatne.** Synchronizacja ręcznie wpisanych haseł i Twoich własnych kluczy OpenPGP jest domyślnie wyłączona i można ją włączyć dla każdego urządzenia osobno. W przypadku kont OAuth wybierz na nowym urządzeniu **Zaloguj się, aby dokończyć konfigurację**, aby ponownie połączyć każde konto.
+
+Jeśli usuniesz urządzenie z grupy, Meron wymieni klucz szyfrowania, aby przyszłe aktualizacje były dostępne tylko dla pozostałych urządzeń.
+
+</PostSection>
+
+<PostSection>
+
+## Czytaj przetłumaczoną pocztę w Meron na komputerze
+
+Zainstaluj i otwórz [Meronpan](https://github.com/nonbili/meronpan/releases/latest), a następnie w Meron wybierz **Przetłumacz** z menu wiadomości. Za pierwszym razem potwierdź sześciocyfrowy kod parowania w obu aplikacjach. Po sparowaniu możesz czytać tłumaczenie bezpośrednio w wiadomości i wybrać **Pokaż oryginał**, aby wrócić do oryginału.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-desktop-translation.webp"
+  darkSrc="/screenshots/blog/meron-063-desktop-translation-dark.webp"
+  alt="Japońska wiadomość dotycząca przeglądu projektu przetłumaczona na angielski w Meron, z przyciskiem Pokaż oryginał pod wiadomością"
+  width={2560}
+  height={1600}
+/>
+
+Meronpan może tłumaczyć lokalnie za pomocą Firefox Translations, Argos Translate lub Apple Translation w systemie macOS 26 i nowszym. Może też korzystać z zainstalowanego agenta programistycznego, takiego jak Claude Code czy Codex. W Meron otwórz **Ustawienia → Wiadomości → Tłumaczenie**, aby sprawdzić parowanie, wybrać agenta lub zmienić lokalny port połączenia.
+
+</PostSection>
+
+<PostSection>
+
+## Szukaj w jednym folderze lub we wszystkich
+
+Jeśli wiadomość na pewno była wysłana przez Ciebie, otwórz Wysłane i wybierz **Bieżący folder** w **Opcjach wyszukiwania**. Jeśli nie wiesz, gdzie ją zapisano, przełącz na **Wszystkie foldery**, aby przeszukać całe konto. Wyniki spoza bieżącego folderu mają etykietę z nazwą folderu źródłowego. Oba zakresy są dostępne na komputerze i na urządzeniach mobilnych.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-search-scope.webp"
+  darkSrc="/screenshots/blog/meron-063-search-scope-dark.webp"
+  alt="Wyszukiwanie design z Archiwum z wybraną opcją Wszystkie foldery i etykietami Inbox oraz Sent przy pasujących wątkach"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Przenieś jedno spotkanie z cyklu
+
+Jeśli przegląd projektu w przyszłym tygodniu wymaga innej godziny, przenieś to wystąpienie i wybierz **To wydarzenie**. Ten sam wybór pojawia się podczas edytowania lub usuwania wydarzenia cyklicznego. Wybierz **Wszystkie wydarzenia**, gdy zmiana dotyczy całego cyklu.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-recurring-event.webp"
+  darkSrc="/screenshots/blog/meron-063-recurring-event-dark.webp"
+  alt="Okno Wydarzenie cykliczne w widoku tygodnia Kalendarza oferuje To wydarzenie i Wszystkie wydarzenia podczas przenoszenia Design review"
+  width={2560}
+  height={1600}
+/>
+
+W widoku **Tydzień** na komputerze przeciągnij po wolnym przedziale czasu, aby jednym ruchem ustawić początek i koniec nowego wydarzenia. Kalendarz zapamiętuje też ostatnio używany widok i pomija ukryte kalendarze podczas tworzenia wydarzeń.
+
+</PostSection>
+
+<PostSection>
+
+## Inne ulepszenia
+
+- Reguły poczty mogą dopasowywać wyrażenia regularne, nazwy załączników i foldery. Użyj **Ignoruj znaki diakrytyczne**, aby dopasować tekst z polskimi znakami i bez nich, albo **Pomiń cytowany tekst**, aby wykluczyć wcześniejsze odpowiedzi z dopasowania. Klienci MCP na komputerze mogą za Twoją zgodą zarządzać regułami i je uruchamiać. Zobacz [przewodnik po regułach poczty](/docs/mail-rules).
+- Wersja na komputer zapamiętuje ostatni folder użyty do zapisania załącznika lub pliku `.eml`. Pierwszy zapis otwiera folder Pobrane.
+- W trybie ciemnym przeczytane wątki są przyciemnione, dzięki czemu nieprzeczytana poczta się wyróżnia.
+- Nagłówki wiadomości są teraz poprawnie dekodowane, gdy znak jest podzielony między sąsiednie zakodowane słowa.
+
+Pełną listę znajdziesz w sekcji [Pełna lista zmian](/changelog).
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Pobierz Meron 0.6.3"
+  text="Pobierz Meron na komputer lub telefon. Meron jest darmowy i otwartoźródłowy."
+  download="Pobierz Meron"
+  changelog="Zobacz listę zmian"
+  github="Wydania na GitHubie"
+/>

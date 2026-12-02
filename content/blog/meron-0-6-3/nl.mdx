@@ -1,0 +1,120 @@
+---
+slug: "meron-0-6-3"
+version: "0.6.3"
+title: "Meron 0.6.3 brengt versleutelde apparaatsynchronisatie en e-mailvertaling op desktop"
+publishedAt: "2026-12-02"
+readingTime: "3 min leestijd"
+summary: "Neem je accounts, regels en instellingen mee naar een ander apparaat met end-to-end versleutelde synchronisatie, vertaal e-mail ter plekke op desktop en kies in welke mappen je zoekt."
+highlights:
+  - "Synchroniseer accounts, regels en instellingen via een gedeelde map of WebDAV"
+  - "Vertaal berichten ter plekke op desktop met Meronpan"
+  - "Zoek in één map of in alle mappen en zie waar elk resultaat vandaan komt"
+  - "Verplaats één keer van een terugkerende afspraak"
+image: "/screenshots/blog/meron-063-device-sync.webp"
+releaseBadge: "Release · v0.6.3"
+---
+
+<PostSection>
+
+Meron instellen op een ander apparaat kan nu beginnen met de accounts, regels en voorkeuren die je al gebruikt. In 0.6.3 neemt **apparaatsynchronisatie** die configuratie mee naar je andere apparaten, met end-to-end versleuteling. Deze release brengt ook e-mailvertaling naar desktop en geeft je meer controle over waar je zoekt en welke data je in Agenda wijzigt.
+
+</PostSection>
+
+<PostSection>
+
+## Neem je Meron-configuratie mee naar een ander apparaat
+
+Ga naar **Instellingen → Synchronisatie** om een synchronisatiegroep te maken. Op desktop kun je een map gebruiken die al tussen je computers synchroniseert, zoals een map in Dropbox of iCloud Drive. Kies WebDAV als de groep een Android-telefoon of iPhone bevat. Meron versleutelt je synchronisatiegegevens voordat ze naar de map worden geschreven of naar de server worden verstuurd.
+
+Kies op een apparaat dat al in de groep zit **Apparaat toevoegen**. Open op het nieuwe apparaat **Instellingen → Synchronisatie → Deelnemen aan een synchronisatiegroep** en scan de QR-code of plak de deelnamecode van het eerste apparaat.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-device-sync.webp"
+  darkSrc="/screenshots/blog/meron-063-device-sync-dark.webp"
+  alt="Synchronisatie-instellingen met twee gesynchroniseerde apparaten, Work MacBook en Studio Laptop, en de knop Apparaat toevoegen"
+  width={2560}
+  height={1600}
+/>
+
+Kies per apparaat wat er wordt gesynchroniseerd:
+
+- **Accounts en voorkeuren.** Synchroniseer instellingen van mail-, CalDAV-, CardDAV- en RSS-accounts, samen met handtekeningen, verzendaliassen, kleuren, weergave, Kanban-borden, lokale agenda-afspraken en taken, en OpenPGP-sleutels van je contacten. Mail in **Lokale mappen** blijft op het apparaat waar je hem hebt opgeslagen.
+- **Mailregels.** Regels worden in volgorde gesynchroniseerd. De groep gebruikt één **Doorstuurapparaat**, zodat overeenkomende berichten maar één keer worden doorgestuurd.
+- **Wachtwoorden en privésleutels.** Het synchroniseren van handmatig ingevoerde wachtwoorden en je eigen OpenPGP-sleutels staat standaard uit en kan per apparaat worden ingeschakeld. Kies bij OAuth-accounts op het nieuwe apparaat **Log in om het instellen te voltooien** om elk account opnieuw te verbinden.
+
+Als je een apparaat uit de groep verwijdert, vervangt Meron de versleutelingssleutel zodat toekomstige updates alleen toegankelijk zijn voor de overgebleven apparaten.
+
+</PostSection>
+
+<PostSection>
+
+## Lees vertaalde e-mail in Meron op desktop
+
+Installeer en open [Meronpan](https://github.com/nonbili/meronpan/releases/latest) en kies vervolgens in Meron **Vertalen** in het berichtmenu van een e-mail. De eerste keer bevestig je de zescijferige koppelcode in beide apps. Na het koppelen lees je de vertaling in het bericht zelf en schakel je met **Origineel tonen** terug.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-desktop-translation.webp"
+  darkSrc="/screenshots/blog/meron-063-desktop-translation-dark.webp"
+  alt="Een Japanse e-mail over een designreview, in Meron vertaald naar het Engels, met de knop Origineel tonen onder het bericht"
+  width={2560}
+  height={1600}
+/>
+
+Meronpan kan lokaal vertalen met Firefox Translations, Argos Translate of Apple Translation op macOS 26 en later. Het kan ook een geïnstalleerde codeeragent gebruiken, zoals Claude Code of Codex. Open in Meron **Instellingen → Berichten → Vertaling** om de koppeling te controleren, een agent te kiezen of de lokale verbindingspoort te wijzigen.
+
+</PostSection>
+
+<PostSection>
+
+## Zoek in één map of in alle mappen
+
+Weet je nog dat je een bericht hebt verstuurd, open dan Verzonden en kies **Huidige map** in **Zoekopties**. Weet je niet zeker waar je het hebt opgeslagen, schakel dan over naar **Alle mappen** om het hele account te doorzoeken. Resultaten van buiten de huidige map tonen een label met de naam van de bronmap. Beide bereiken zijn beschikbaar op desktop en mobiel.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-search-scope.webp"
+  darkSrc="/screenshots/blog/meron-063-search-scope-dark.webp"
+  alt="Zoeken naar design vanuit Archief met Alle mappen geselecteerd en labels Inbox en Sent bij overeenkomende threads"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Verplaats één vergadering uit een reeks
+
+Moet de designreview van volgende week op een ander tijdstip, verplaats dan die ene keer en kies **Deze afspraak**. Dezelfde keuze verschijnt wanneer je een terugkerende afspraak bewerkt of verwijdert. Kies **Alle afspraken** als de wijziging voor de hele reeks geldt.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-recurring-event.webp"
+  darkSrc="/screenshots/blog/meron-063-recurring-event-dark.webp"
+  alt="De melding Terugkerende afspraak in de weekweergave van Agenda biedt Deze afspraak en Alle afspraken bij het verplaatsen van Design review"
+  width={2560}
+  height={1600}
+/>
+
+Sleep in de weergave **Week** op desktop over een vrij tijdvak om begin en einde van een nieuwe afspraak in één beweging in te stellen. Agenda onthoudt ook je laatste weergave en slaat verborgen agenda's over bij het maken van afspraken.
+
+</PostSection>
+
+<PostSection>
+
+## Meer verbeteringen
+
+- Mailregels kunnen reguliere expressies, bijlagenamen en mappen gebruiken. Met **Accenten negeren** komt tekst met en zonder accenten overeen, met **Geciteerde tekst overslaan** blijven eerdere antwoorden buiten de vergelijking. MCP-clients op desktop kunnen regels met jouw goedkeuring beheren en uitvoeren. Zie de [handleiding voor mailregels](/docs/mail-rules).
+- Desktop onthoudt de map waarin je het laatst een bijlage of `.eml`-bestand hebt opgeslagen. De eerste keer opent Downloads.
+- In de donkere modus worden gelezen threads gedimd, zodat ongelezen mail opvalt.
+- E-mailheaders worden nu correct gedecodeerd wanneer een teken over aangrenzende gecodeerde woorden is verdeeld.
+
+Bekijk de [volledige changelog](/changelog) voor de complete lijst.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Download Meron 0.6.3"
+  text="Download Meron voor desktop of mobiel. Meron is gratis en open source."
+  download="Meron downloaden"
+  changelog="Bekijk changelog"
+  github="GitHub-releases"
+/>

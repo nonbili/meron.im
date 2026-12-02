@@ -1,0 +1,120 @@
+---
+slug: "meron-0-6-3"
+version: "0.6.3"
+title: "Meron 0.6.3 trae sincronización cifrada entre dispositivos y traducción de correos en escritorio"
+publishedAt: "2026-12-02"
+readingTime: "Lectura de 3 min"
+summary: "Lleva tus cuentas, reglas y ajustes a otro dispositivo con sincronización cifrada de extremo a extremo, traduce correos en el propio mensaje en escritorio y elige en qué carpetas buscar."
+highlights:
+  - "Sincroniza cuentas, reglas y ajustes mediante una carpeta compartida o WebDAV"
+  - "Traduce mensajes en el propio mensaje en escritorio con Meronpan"
+  - "Busca en una carpeta o en todas y ve de dónde procede cada resultado"
+  - "Cambia una sola repetición de un evento periódico"
+image: "/screenshots/blog/meron-063-device-sync.webp"
+releaseBadge: "Lanzamiento · v0.6.3"
+---
+
+<PostSection>
+
+Configurar Meron en otro dispositivo ahora puede empezar con las cuentas, reglas y preferencias que ya usas. En la versión 0.6.3, la **sincronización entre dispositivos** lleva esa configuración de un dispositivo a otro con cifrado de extremo a extremo. Esta versión también trae la traducción de correos al escritorio y te da más control sobre dónde buscar y qué fechas cambiar en Calendario.
+
+</PostSection>
+
+<PostSection>
+
+## Lleva tu configuración de Meron a otro dispositivo
+
+Ve a **Ajustes → Sincronización** para crear un grupo de sincronización. En escritorio, puedes usar una carpeta que ya se sincronice entre tus ordenadores, como una de Dropbox o iCloud Drive. Elige WebDAV si el grupo incluye un teléfono Android o un iPhone. Meron cifra los datos de sincronización antes de escribirlos en la carpeta o enviarlos al servidor.
+
+En un dispositivo que ya forme parte del grupo, elige **Añadir un dispositivo**. En el nuevo dispositivo, abre **Ajustes → Sincronización → Unirse a un grupo de sincronización** y escanea el código QR o pega el código de acceso del primer dispositivo.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-device-sync.webp"
+  darkSrc="/screenshots/blog/meron-063-device-sync-dark.webp"
+  alt="Ajustes de sincronización con dos dispositivos sincronizados, Work MacBook y Studio Laptop, y el botón Añadir un dispositivo"
+  width={2560}
+  height={1600}
+/>
+
+Elige qué sincroniza cada dispositivo:
+
+- **Cuentas y preferencias.** Sincroniza los ajustes de las cuentas de correo, CalDAV, CardDAV y RSS, junto con firmas, alias de envío, colores, apariencia, tableros Kanban, eventos y tareas del calendario local y claves OpenPGP de tus contactos. El correo de **Carpetas locales** se queda en el dispositivo donde lo archivaste.
+- **Reglas de correo.** Las reglas se sincronizan en orden. El grupo usa un único **Dispositivo de reenvío**, de modo que los mensajes coincidentes se reenvían una sola vez.
+- **Contraseñas y claves privadas.** La sincronización de las contraseñas introducidas manualmente y de tus propias claves OpenPGP está desactivada de forma predeterminada y se puede activar en cada dispositivo. Para las cuentas OAuth, elige **Inicia sesión para terminar la configuración** en el nuevo dispositivo para volver a conectar cada cuenta.
+
+Si quitas un dispositivo del grupo, Meron renueva la clave de cifrado para que las futuras actualizaciones solo sean accesibles para los dispositivos restantes.
+
+</PostSection>
+
+<PostSection>
+
+## Lee correos traducidos en Meron para escritorio
+
+Instala y abre [Meronpan](https://github.com/nonbili/meronpan/releases/latest) y, en Meron, elige **Traducir** en el menú del mensaje de un correo. La primera vez, confirma el código de emparejamiento de seis dígitos en ambas aplicaciones. Una vez emparejadas, puedes leer la traducción dentro del mensaje y seleccionar **Mostrar original** para volver al texto original.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-desktop-translation.webp"
+  darkSrc="/screenshots/blog/meron-063-desktop-translation-dark.webp"
+  alt="Un correo en japonés sobre una revisión de diseño traducido al inglés en Meron, con el control Mostrar original debajo del mensaje"
+  width={2560}
+  height={1600}
+/>
+
+Meronpan puede traducir localmente con Firefox Translations, Argos Translate o Apple Translation en macOS 26 y posteriores. También puede usar un agente de programación instalado, como Claude Code o Codex. En Meron, abre **Ajustes → Mensajes → Traducción** para comprobar el emparejamiento, seleccionar un agente o cambiar el puerto de conexión local.
+
+</PostSection>
+
+<PostSection>
+
+## Busca en una carpeta o en todas
+
+Si recuerdas haber enviado un mensaje, abre Enviados y elige **Carpeta actual** en **Opciones de búsqueda**. Si no sabes dónde lo archivaste, cambia a **Todas las carpetas** para buscar en toda la cuenta. Los resultados que no están en la carpeta actual muestran una etiqueta con el nombre de su carpeta de origen. Ambos ámbitos están disponibles en escritorio y en móvil.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-search-scope.webp"
+  darkSrc="/screenshots/blog/meron-063-search-scope-dark.webp"
+  alt="Búsqueda de design desde Archivo con Todas las carpetas seleccionado y etiquetas Inbox y Sent en los hilos coincidentes"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Mueve una sola reunión de una serie
+
+Si la revisión de diseño de la próxima semana necesita otro horario, mueve esa repetición y elige **Este evento**. La misma opción aparece al editar o eliminar un evento periódico. Elige **Todos los eventos** cuando el cambio se aplique a toda la serie.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-recurring-event.webp"
+  darkSrc="/screenshots/blog/meron-063-recurring-event-dark.webp"
+  alt="El aviso de evento periódico en la vista Semana de Calendario ofrece Este evento y Todos los eventos al mover Design review"
+  width={2560}
+  height={1600}
+/>
+
+En la vista **Semana** de escritorio, arrastra sobre un intervalo libre para fijar el inicio y el fin de un evento nuevo en un solo gesto. Calendario también recuerda tu última vista y omite los calendarios ocultos al crear eventos.
+
+</PostSection>
+
+<PostSection>
+
+## Más mejoras
+
+- Las reglas de correo pueden usar expresiones regulares y comprobar nombres de adjuntos y carpetas. Usa **Ignorar acentos** para que coincidan textos con y sin tilde, u **Omitir texto citado** para dejar fuera las respuestas anteriores. Los clientes MCP de escritorio pueden gestionar y ejecutar reglas con tu aprobación. Consulta la [guía de reglas de correo](/docs/mail-rules).
+- En escritorio, Meron recuerda la última carpeta que usaste para guardar un adjunto o un archivo `.eml`. La primera vez se abre Descargas.
+- En modo oscuro, los hilos leídos se atenúan para que el correo no leído destaque.
+- Los encabezados de correo ahora se decodifican correctamente cuando un carácter se reparte entre palabras codificadas adyacentes.
+
+Consulta el [registro de cambios completo](/changelog) para ver la lista completa.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Obtén Meron 0.6.3"
+  text="Descarga Meron para escritorio o móvil. Meron es gratuito y de código abierto."
+  download="Descargar Meron"
+  changelog="Ver registro de cambios"
+  github="GitHub Releases"
+/>

@@ -1,0 +1,120 @@
+---
+slug: "meron-0-6-3"
+version: "0.6.3"
+title: "Meron 0.6.3 mang đến đồng bộ thiết bị được mã hóa và dịch email trên máy tính"
+publishedAt: "2026-12-02"
+readingTime: "3 phút đọc"
+summary: "Mang tài khoản, quy tắc và cài đặt sang thiết bị khác với tính năng đồng bộ mã hóa đầu cuối, dịch email ngay tại chỗ trên máy tính và chọn thư mục để tìm kiếm."
+highlights:
+  - "Đồng bộ tài khoản, quy tắc và cài đặt qua thư mục dùng chung hoặc WebDAV"
+  - "Dịch thư ngay tại chỗ trên máy tính với Meronpan"
+  - "Tìm trong một thư mục hoặc tất cả thư mục và biết mỗi kết quả đến từ đâu"
+  - "Đổi lịch một lần duy nhất của sự kiện lặp lại"
+image: "/screenshots/blog/meron-063-device-sync.webp"
+releaseBadge: "Phát hành · v0.6.3"
+---
+
+<PostSection>
+
+Giờ đây, khi thiết lập Meron trên một thiết bị khác, bạn có thể bắt đầu với các tài khoản, quy tắc và tùy chọn mà bạn đang dùng. Trong bản 0.6.3, **đồng bộ thiết bị** mang thiết lập đó sang các thiết bị khác với mã hóa đầu cuối. Bản phát hành này cũng đưa tính năng dịch email lên máy tính và giúp bạn kiểm soát tốt hơn nơi tìm kiếm cũng như những ngày cần thay đổi trong Lịch.
+
+</PostSection>
+
+<PostSection>
+
+## Mang thiết lập Meron sang thiết bị khác
+
+Vào **Thiết lập → Đồng bộ** để tạo một nhóm đồng bộ. Trên máy tính, bạn có thể dùng một thư mục vốn đã được đồng bộ giữa các máy tính của mình, chẳng hạn một thư mục trong Dropbox hoặc iCloud Drive. Hãy chọn WebDAV nếu nhóm có điện thoại Android hoặc iPhone. Meron mã hóa dữ liệu đồng bộ trước khi ghi vào thư mục hoặc gửi lên máy chủ.
+
+Trên một thiết bị đã ở trong nhóm, chọn **Thêm thiết bị**. Trên thiết bị mới, mở **Thiết lập → Đồng bộ → Tham gia nhóm đồng bộ**, rồi quét mã QR hoặc dán mã tham gia từ thiết bị đầu tiên.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-device-sync.webp"
+  darkSrc="/screenshots/blog/meron-063-device-sync-dark.webp"
+  alt="Cài đặt đồng bộ hiển thị hai thiết bị đã đồng bộ, Work MacBook và Studio Laptop, cùng nút Thêm thiết bị"
+  width={2560}
+  height={1600}
+/>
+
+Chọn những gì mỗi thiết bị sẽ đồng bộ:
+
+- **Tài khoản và tùy chọn.** Đồng bộ cài đặt tài khoản email, CalDAV, CardDAV và RSS, cùng với chữ ký, bí danh gửi, màu sắc, giao diện, bảng Kanban, sự kiện và công việc trong lịch cục bộ, và khóa OpenPGP của người liên lạc. Thư trong **Thư mục cục bộ** chỉ ở lại trên thiết bị mà bạn đã lưu.
+- **Quy tắc thư.** Các quy tắc được đồng bộ theo đúng thứ tự. Nhóm dùng một **Thiết bị chuyển tiếp** duy nhất để thư khớp quy tắc chỉ được chuyển tiếp một lần.
+- **Mật khẩu và khóa riêng tư.** Việc đồng bộ mật khẩu nhập thủ công và khóa OpenPGP của chính bạn bị tắt theo mặc định và có thể bật cho từng thiết bị. Với tài khoản OAuth, hãy chọn **Đăng nhập để hoàn tất thiết lập** trên thiết bị mới để kết nối lại từng tài khoản.
+
+Nếu bạn xóa một thiết bị khỏi nhóm, Meron sẽ đổi khóa mã hóa để các bản cập nhật sau này chỉ những thiết bị còn lại mới truy cập được.
+
+</PostSection>
+
+<PostSection>
+
+## Đọc email đã dịch trong Meron trên máy tính
+
+Cài đặt và mở [Meronpan](https://github.com/nonbili/meronpan/releases/latest), sau đó chọn **Dịch** từ menu thư của một email trong Meron. Lần đầu tiên, hãy xác nhận mã ghép nối gồm sáu chữ số trên cả hai ứng dụng. Sau khi ghép nối, bạn có thể đọc bản dịch ngay trong thư và chọn **Hiển thị bản gốc** để chuyển lại.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-desktop-translation.webp"
+  darkSrc="/screenshots/blog/meron-063-desktop-translation-dark.webp"
+  alt="Một email tiếng Nhật về buổi duyệt thiết kế được dịch sang tiếng Anh trong Meron, với nút Hiển thị bản gốc bên dưới thư"
+  width={2560}
+  height={1600}
+/>
+
+Meronpan có thể dịch cục bộ bằng Firefox Translations, Argos Translate hoặc Apple Translation trên macOS 26 trở lên. Ứng dụng cũng có thể dùng một tác tử lập trình đã cài đặt như Claude Code hoặc Codex. Trong Meron, mở **Thiết lập → Thư → Dịch** để kiểm tra ghép nối, chọn tác tử hoặc thay đổi cổng kết nối cục bộ.
+
+</PostSection>
+
+<PostSection>
+
+## Tìm trong một thư mục hoặc tất cả thư mục
+
+Nếu bạn nhớ là mình đã gửi một thư, hãy mở Đã gửi và chọn **Thư mục hiện tại** trong **Tùy chọn tìm kiếm**. Nếu không chắc đã lưu thư ở đâu, hãy chuyển sang **Tất cả thư mục** để tìm trong toàn bộ tài khoản. Kết quả nằm ngoài thư mục hiện tại sẽ có nhãn ghi tên thư mục nguồn. Cả hai phạm vi đều có trên máy tính và di động.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-search-scope.webp"
+  darkSrc="/screenshots/blog/meron-063-search-scope-dark.webp"
+  alt="Tìm design từ Lưu trữ với Tất cả thư mục được chọn và nhãn Inbox, Sent trên các chuỗi thư khớp"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Dời một cuộc họp trong chuỗi lặp lại
+
+Nếu buổi duyệt thiết kế tuần sau cần đổi giờ, hãy dời lần đó và chọn **Sự kiện này**. Lựa chọn tương tự cũng xuất hiện khi bạn sửa hoặc xóa một sự kiện lặp lại. Chọn **Tất cả sự kiện** khi thay đổi áp dụng cho cả chuỗi.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-recurring-event.webp"
+  darkSrc="/screenshots/blog/meron-063-recurring-event-dark.webp"
+  alt="Hộp thoại sự kiện lặp lại trong chế độ xem Tuần của Lịch đưa ra Sự kiện này và Tất cả sự kiện khi dời Design review"
+  width={2560}
+  height={1600}
+/>
+
+Trong chế độ xem **Tuần** trên máy tính, kéo qua một khoảng thời gian trống để đặt thời điểm bắt đầu và kết thúc của sự kiện mới chỉ bằng một thao tác. Lịch cũng ghi nhớ chế độ xem gần nhất của bạn và bỏ qua các lịch bị ẩn khi tạo sự kiện.
+
+</PostSection>
+
+<PostSection>
+
+## Các cải tiến khác
+
+- Quy tắc thư giờ có thể khớp biểu thức chính quy, tên tệp đính kèm và thư mục. Dùng **Bỏ qua dấu** để khớp cả văn bản có dấu và không dấu, hoặc **Bỏ qua văn bản trích dẫn** để loại các thư trả lời trước đó khỏi phần so khớp. Ứng dụng khách MCP trên máy tính có thể quản lý và chạy quy tắc khi được bạn chấp thuận. Xem [hướng dẫn quy tắc thư](/docs/mail-rules).
+- Bản máy tính ghi nhớ thư mục bạn dùng gần nhất để lưu tệp đính kèm hoặc tệp `.eml`. Lần lưu đầu tiên sẽ mở thư mục Tải xuống.
+- Chế độ tối làm mờ các chuỗi thư đã đọc để thư chưa đọc nổi bật hơn.
+- Tiêu đề email giờ được giải mã chính xác khi một ký tự bị tách qua các từ mã hóa liền kề.
+
+Xem [Nhật ký thay đổi đầy đủ](/changelog) để biết danh sách hoàn chỉnh.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Tải Meron 0.6.3"
+  text="Tải Meron cho máy tính hoặc di động. Meron hoàn toàn miễn phí và là mã nguồn mở."
+  download="Tải Meron"
+  changelog="Xem nhật ký thay đổi"
+  github="Bản phát hành GitHub"
+/>

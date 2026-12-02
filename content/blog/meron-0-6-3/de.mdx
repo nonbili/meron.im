@@ -1,0 +1,120 @@
+---
+slug: "meron-0-6-3"
+version: "0.6.3"
+title: "Meron 0.6.3 bringt Ende-zu-Ende-verschlüsselte Gerätesynchronisierung und E-Mail-Übersetzung auf dem Desktop"
+publishedAt: "2026-12-02"
+readingTime: "3 Min. Lesezeit"
+summary: "Übertragen Sie Konten, Regeln und Einstellungen mit Ende-zu-Ende-verschlüsselter Synchronisierung auf ein anderes Gerät, übersetzen Sie E-Mails direkt auf dem Desktop und wählen Sie, welche Ordner durchsucht werden."
+highlights:
+  - "Konten, Regeln und Einstellungen über einen gemeinsamen Ordner oder WebDAV synchronisieren"
+  - "Nachrichten auf dem Desktop mit Meronpan direkt übersetzen"
+  - "Einen Ordner oder alle Ordner durchsuchen und sehen, woher jedes Ergebnis stammt"
+  - "Einen einzelnen Termin einer Serie verschieben"
+image: "/screenshots/blog/meron-063-device-sync.webp"
+releaseBadge: "Release · v0.6.3"
+---
+
+<PostSection>
+
+Wenn Sie Meron auf einem weiteren Gerät einrichten, können Sie jetzt mit den Konten, Regeln und Einstellungen beginnen, die Sie bereits verwenden. In 0.6.3 überträgt die **Gerätesynchronisierung** diese Einrichtung Ende-zu-Ende-verschlüsselt zwischen Ihren Geräten. Außerdem bringt dieses Release die E-Mail-Übersetzung auf den Desktop und gibt Ihnen mehr Kontrolle darüber, wo Sie suchen und welche Termine Sie im Kalender ändern.
+
+</PostSection>
+
+<PostSection>
+
+## Ihre Meron-Einrichtung auf ein anderes Gerät mitnehmen
+
+Öffnen Sie **Einstellungen → Synchronisierung**, um eine Synchronisierungsgruppe zu erstellen. Auf dem Desktop können Sie einen Ordner verwenden, der bereits zwischen Ihren Computern synchronisiert wird, etwa einen Ordner in Dropbox oder iCloud Drive. Wählen Sie WebDAV, wenn zur Gruppe ein Android-Smartphone oder ein iPhone gehört. Meron verschlüsselt Ihre Synchronisierungsdaten, bevor sie in den Ordner geschrieben oder an den Server gesendet werden.
+
+Wählen Sie auf einem Gerät, das bereits zur Gruppe gehört, **Gerät hinzufügen**. Öffnen Sie auf dem neuen Gerät **Einstellungen → Synchronisierung → Einer Synchronisierungsgruppe beitreten** und scannen Sie den QR-Code oder fügen Sie den Beitrittscode vom ersten Gerät ein.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-device-sync.webp"
+  darkSrc="/screenshots/blog/meron-063-device-sync-dark.webp"
+  alt="Synchronisierungseinstellungen mit zwei synchronisierten Geräten, Work MacBook und Studio Laptop, und der Schaltfläche „Gerät hinzufügen“"
+  width={2560}
+  height={1600}
+/>
+
+Legen Sie für jedes Gerät fest, was synchronisiert wird:
+
+- **Konten und Einstellungen.** Synchronisieren Sie Einstellungen für E-Mail-, CalDAV-, CardDAV- und RSS-Konten sowie Signaturen, Absender-Aliasse, Farben, Darstellung, Kanban-Boards, lokale Kalendertermine und Aufgaben und OpenPGP-Schlüssel Ihrer Kontakte. E-Mails in **Lokale Ordner** bleiben auf dem Gerät, auf dem Sie sie abgelegt haben.
+- **E-Mail-Regeln.** Regeln werden in ihrer Reihenfolge synchronisiert. Die Gruppe nutzt ein einziges **Weiterleitungsgerät**, sodass passende Nachrichten nur einmal weitergeleitet werden.
+- **Passwörter und private Schlüssel.** Die Synchronisierung manuell eingegebener Passwörter und Ihrer eigenen OpenPGP-Schlüssel ist standardmäßig deaktiviert und lässt sich pro Gerät aktivieren. Wählen Sie bei OAuth-Konten auf dem neuen Gerät **Zum Abschließen anmelden**, um jedes Konto erneut zu verbinden.
+
+Wenn Sie ein Gerät aus der Gruppe entfernen, erneuert Meron den Verschlüsselungsschlüssel, damit künftige Änderungen nur für die verbleibenden Geräte zugänglich sind.
+
+</PostSection>
+
+<PostSection>
+
+## Übersetzte E-Mails in Meron auf dem Desktop lesen
+
+Installieren und öffnen Sie [Meronpan](https://github.com/nonbili/meronpan/releases/latest) und wählen Sie dann in Meron im Nachrichtenmenü einer E-Mail **Übersetzen**. Beim ersten Mal bestätigen Sie den sechsstelligen Kopplungscode in beiden Apps. Nach der Kopplung lesen Sie die Übersetzung direkt in der Nachricht und wechseln mit **Original anzeigen** zurück.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-desktop-translation.webp"
+  darkSrc="/screenshots/blog/meron-063-desktop-translation-dark.webp"
+  alt="Eine japanische E-Mail zu einem Design-Review, in Meron ins Englische übersetzt, mit der Schaltfläche „Original anzeigen“ unter der Nachricht"
+  width={2560}
+  height={1600}
+/>
+
+Meronpan kann lokal mit Firefox Translations, Argos Translate oder Apple Translation unter macOS 26 und neuer übersetzen. Es kann auch einen installierten Coding-Agenten wie Claude Code oder Codex verwenden. Öffnen Sie in Meron **Einstellungen → Nachrichten → Übersetzung**, um die Kopplung zu prüfen, einen Agenten auszuwählen oder den lokalen Verbindungsport zu ändern.
+
+</PostSection>
+
+<PostSection>
+
+## Einen Ordner oder alle Ordner durchsuchen
+
+Wenn Sie wissen, dass Sie eine Nachricht gesendet haben, öffnen Sie „Gesendet“ und wählen Sie in den **Suchoptionen** die Option **Aktueller Ordner**. Wenn Sie nicht sicher sind, wo Sie sie abgelegt haben, wechseln Sie zu **Alle Ordner**, um das ganze Konto zu durchsuchen. Ergebnisse außerhalb des aktuellen Ordners zeigen einen Chip mit dem Namen des Quellordners. Beide Bereiche sind auf Desktop und Mobilgeräten verfügbar.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-search-scope.webp"
+  darkSrc="/screenshots/blog/meron-063-search-scope-dark.webp"
+  alt="Suche nach design aus dem Archiv mit ausgewählter Option „Alle Ordner“ und Inbox- und Sent-Chips an den passenden Threads"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Einen einzelnen Termin einer Besprechungsserie verschieben
+
+Wenn das Design-Review nächste Woche zu einer anderen Uhrzeit stattfinden soll, verschieben Sie diesen Termin und wählen Sie **Dieser Termin**. Dieselbe Auswahl erscheint, wenn Sie einen Serientermin bearbeiten oder löschen. Wählen Sie **Alle Termine**, wenn die Änderung für die ganze Serie gilt.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-recurring-event.webp"
+  darkSrc="/screenshots/blog/meron-063-recurring-event-dark.webp"
+  alt="Die Abfrage zum Serientermin in der Wochenansicht des Kalenders bietet beim Verschieben von Design review „Dieser Termin“ und „Alle Termine“ an"
+  width={2560}
+  height={1600}
+/>
+
+Ziehen Sie in der Ansicht **Woche** auf dem Desktop über einen freien Zeitraum, um Beginn und Ende eines neuen Termins in einer Bewegung festzulegen. Der Kalender merkt sich außerdem Ihre zuletzt verwendete Ansicht und überspringt beim Erstellen von Terminen ausgeblendete Kalender.
+
+</PostSection>
+
+<PostSection>
+
+## Weitere Verbesserungen
+
+- E-Mail-Regeln können reguläre Ausdrücke, Anhangsnamen und Ordner abgleichen. Mit **Akzente ignorieren** passen Texte mit und ohne Akzente zusammen, mit **Zitierten Text überspringen** bleiben frühere Antworten beim Abgleich außen vor. MCP-Clients auf dem Desktop können Regeln mit Ihrer Zustimmung verwalten und ausführen. Siehe die [Anleitung zu E-Mail-Regeln](/docs/mail-rules).
+- Der Desktop merkt sich den Ordner, in dem Sie zuletzt einen Anhang oder eine `.eml`-Datei gespeichert haben. Beim ersten Speichern wird der Ordner „Downloads“ geöffnet.
+- Im dunklen Modus werden gelesene Threads abgedunkelt, damit ungelesene E-Mails hervorstechen.
+- E-Mail-Header werden jetzt korrekt dekodiert, wenn ein Zeichen auf benachbarte kodierte Wörter aufgeteilt ist.
+
+Alle Änderungen finden Sie in der [vollständigen Changelog](/changelog).
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.6.3 herunterladen"
+  text="Laden Sie Meron für Desktop oder Mobilgeräte herunter. Meron ist kostenlos und Open Source."
+  download="Meron herunterladen"
+  changelog="Changelog ansehen"
+  github="GitHub Releases"
+/>

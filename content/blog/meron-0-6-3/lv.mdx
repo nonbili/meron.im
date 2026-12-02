@@ -1,0 +1,120 @@
+---
+slug: "meron-0-6-3"
+version: "0.6.3"
+title: "Meron 0.6.3 ievieš šifrētu ierīču sinhronizāciju un e-pasta tulkošanu datorā"
+publishedAt: "2026-12-02"
+readingTime: "3 min lasīšanai"
+summary: "Pārnesiet kontus, kārtulas un iestatījumus uz citu ierīci ar pilnīgi šifrētu sinhronizāciju, tulkojiet e-pastus tieši datorā un izvēlieties, kurās mapēs meklēt."
+highlights:
+  - "Sinhronizējiet kontus, kārtulas un iestatījumus, izmantojot koplietotu mapi vai WebDAV"
+  - "Tulkojiet ziņojumus tieši datorā ar Meronpan"
+  - "Meklējiet vienā mapē vai visās un redziet, no kurienes ir katrs rezultāts"
+  - "Pārplānojiet vienu atkārtota notikuma reizi"
+image: "/screenshots/blog/meron-063-device-sync.webp"
+releaseBadge: "Laidiens · v0.6.3"
+---
+
+<PostSection>
+
+Iestatot Meron citā ierīcē, tagad varat sākt ar kontiem, kārtulām un preferencēm, ko jau izmantojat. Versijā 0.6.3 **ierīču sinhronizācija** pārnes šo iestatījumu starp ierīcēm ar pilnīgu šifrēšanu. Šis laidiens arī ievieš e-pasta tulkošanu datorā un sniedz vairāk iespēju izvēlēties, kur meklēt un kādus datumus mainīt kalendārā.
+
+</PostSection>
+
+<PostSection>
+
+## Pārnesiet savu Meron iestatījumu uz citu ierīci
+
+Atveriet **Iestatījumi → Sinhronizācija**, lai izveidotu sinhronizācijas grupu. Datorā varat izmantot mapi, kas jau tiek sinhronizēta starp jūsu datoriem, piemēram, mapi Dropbox vai iCloud Drive. Izvēlieties WebDAV, ja grupā ir Android tālrunis vai iPhone. Meron šifrē sinhronizācijas datus, pirms tos ieraksta mapē vai nosūta uz serveri.
+
+Ierīcē, kas jau ir grupā, izvēlieties **Pievienot ierīci**. Jaunajā ierīcē atveriet **Iestatījumi → Sinhronizācija → Pievienoties sinhronizācijas grupai** un noskenējiet QR kodu vai ielīmējiet pievienošanās kodu no pirmās ierīces.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-device-sync.webp"
+  darkSrc="/screenshots/blog/meron-063-device-sync-dark.webp"
+  alt="Sinhronizācijas iestatījumi ar divām sinhronizētām ierīcēm, Work MacBook un Studio Laptop, un pogu Pievienot ierīci"
+  width={2560}
+  height={1600}
+/>
+
+Izvēlieties, ko sinhronizē katra ierīce:
+
+- **Konti un preferences.** Sinhronizējiet e-pasta, CalDAV, CardDAV un RSS kontu iestatījumus, kā arī parakstus, sūtītāja aizstājvārdus, krāsas, izskatu, Kanban dēļus, lokālos kalendāra notikumus un uzdevumus un sarunu biedru OpenPGP atslēgas. Pasts mapē **Lokālās mapes** paliek ierīcē, kurā to saglabājāt.
+- **Pasta kārtulas.** Kārtulas tiek sinhronizētas to secībā. Grupa izmanto vienu **pārsūtīšanas ierīci**, tāpēc atbilstošie ziņojumi tiek pārsūtīti tikai vienu reizi.
+- **Paroles un privātās atslēgas.** Manuāli ievadītu paroļu un jūsu pašu OpenPGP atslēgu sinhronizācija pēc noklusējuma ir izslēgta, un to var ieslēgt katrai ierīcei atsevišķi. OAuth kontiem jaunajā ierīcē izvēlieties **Pierakstieties, lai pabeigtu iestatīšanu**, lai atkārtoti savienotu katru kontu.
+
+Ja noņemat ierīci no grupas, Meron nomaina šifrēšanas atslēgu, lai turpmākie atjauninājumi būtu pieejami tikai atlikušajām ierīcēm.
+
+</PostSection>
+
+<PostSection>
+
+## Lasiet tulkotus e-pastus Meron datora versijā
+
+Instalējiet un atveriet [Meronpan](https://github.com/nonbili/meronpan/releases/latest), pēc tam Meron e-pasta ziņojuma izvēlnē izvēlieties **Tulkot**. Pirmajā reizē apstipriniet sešciparu savienošanas kodu abās lietotnēs. Pēc savienošanas tulkojumu varat lasīt tieši ziņojumā, bet ar **Rādīt oriģinālu** atgriezties pie sākotnējā teksta.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-desktop-translation.webp"
+  darkSrc="/screenshots/blog/meron-063-desktop-translation-dark.webp"
+  alt="Japāņu valodā rakstīts dizaina pārskata e-pasts, kas Meron ir iztulkots angliski, ar vadīklu Rādīt oriģinālu zem ziņojuma"
+  width={2560}
+  height={1600}
+/>
+
+Meronpan var tulkot lokāli ar Firefox Translations, Argos Translate vai Apple Translation operētājsistēmā macOS 26 un jaunākā. Tas var izmantot arī instalētu programmēšanas aģentu, piemēram, Claude Code vai Codex. Meron atveriet **Iestatījumi → Ziņojumi → Tulkošana**, lai pārbaudītu savienojumu, izvēlētos aģentu vai mainītu lokālā savienojuma portu.
+
+</PostSection>
+
+<PostSection>
+
+## Meklējiet vienā mapē vai visās mapēs
+
+Ja atceraties, ka nosūtījāt ziņojumu, atveriet Nosūtītie un sadaļā **Meklēšanas opcijas** izvēlieties **Pašreizējā mape**. Ja nezināt, kur to saglabājāt, pārslēdzieties uz **Visas mapes**, lai meklētu visā kontā. Rezultātiem ārpus pašreizējās mapes ir birka ar avota mapes nosaukumu. Abi tvērumi ir pieejami datorā un mobilajās ierīcēs.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-search-scope.webp"
+  darkSrc="/screenshots/blog/meron-063-search-scope-dark.webp"
+  alt="Vārda design meklēšana no Arhīva ar atlasītu Visas mapes un birkām Inbox un Sent atbilstošajos pavedienos"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Pārvietojiet tikai vienu sapulci no atkārtotas sērijas
+
+Ja nākamās nedēļas dizaina pārskatam vajadzīgs cits laiks, pārvietojiet šo reizi un izvēlieties **Šis notikums**. Tāda pati izvēle parādās, rediģējot vai dzēšot atkārtotu notikumu. Izvēlieties **Visi notikumi**, ja izmaiņas attiecas uz visu sēriju.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-recurring-event.webp"
+  darkSrc="/screenshots/blog/meron-063-recurring-event-dark.webp"
+  alt="Atkārtota notikuma uzvedne kalendāra nedēļas skatā piedāvā Šis notikums un Visi notikumi, pārvietojot Design review"
+  width={2560}
+  height={1600}
+/>
+
+Datora skatā **Nedēļa** velciet pāri brīvam laika posmam, lai ar vienu kustību iestatītu jauna notikuma sākumu un beigas. Kalendārs arī atceras pēdējo izmantoto skatu un, veidojot notikumus, izlaiž paslēptos kalendārus.
+
+</PostSection>
+
+<PostSection>
+
+## Citi uzlabojumi
+
+- Pasta kārtulas tagad var izmantot regulārās izteiksmes un pārbaudīt pielikumu nosaukumus un mapes. Izmantojiet **Ignorēt diakritiskās zīmes**, lai teksts ar garumzīmēm un bez tām tiktu uzskatīts par atbilstošu, vai **Izlaist citēto tekstu**, lai iepriekšējās atbildes netiktu ņemtas vērā. Datora MCP klienti ar jūsu apstiprinājumu var pārvaldīt un palaist kārtulas. Skatiet [pasta kārtulu ceļvedi](/docs/mail-rules).
+- Datora versija atceras pēdējo mapi, kurā saglabājāt pielikumu vai `.eml` failu. Pirmā saglabāšana atveras mapē Lejupielādes.
+- Tumšajā režīmā izlasītie pavedieni ir blāvāki, lai nelasītais pasts izceltos.
+- E-pasta galvenes tagad tiek pareizi atkodētas, ja rakstzīme ir sadalīta starp blakus esošiem kodētiem vārdiem.
+
+Pilnu sarakstu skatiet sadaļā [Pilns izmaiņu žurnāls](/changelog).
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Iegūstiet Meron 0.6.3"
+  text="Lejupielādējiet Meron datoram vai mobilajai ierīcei. Meron ir bezmaksas un atvērtā koda programma."
+  download="Lejupielādēt Meron"
+  changelog="Skatīt izmaiņu žurnālu"
+  github="GitHub laidieni"
+/>

@@ -1,0 +1,120 @@
+---
+slug: "meron-0-6-3"
+version: "0.6.3"
+title: "Meron 0.6.3 でエンドツーエンド暗号化のデバイス同期とデスクトップ版のメール翻訳に対応"
+publishedAt: "2026-12-02"
+readingTime: "3分で読めます"
+summary: "エンドツーエンド暗号化された同期でアカウント・ルール・設定を別のデバイスに移行し、デスクトップ版でメールをその場で翻訳し、検索するフォルダーを選べます。"
+highlights:
+  - "共有フォルダーまたは WebDAV でアカウント・ルール・設定を同期"
+  - "デスクトップ版で Meronpan を使ってメッセージをその場で翻訳"
+  - "1つのフォルダーまたはすべてのフォルダーを検索し、各結果の場所を確認"
+  - "繰り返しの予定のうち1回だけを変更"
+image: "/screenshots/blog/meron-063-device-sync.webp"
+releaseBadge: "リリース · v0.6.3"
+---
+
+<PostSection>
+
+別のデバイスで Meron をセットアップするとき、普段使っているアカウント・ルール・設定から始められるようになりました。0.6.3 の<Strong>デバイス同期</Strong>は、その環境をエンドツーエンド暗号化でデバイス間に引き継ぎます。このリリースでは、デスクトップ版でのメール翻訳にも対応し、検索する場所やカレンダーで変更する日付をより細かく選べるようになりました。
+
+</PostSection>
+
+<PostSection>
+
+## Meron の環境を別のデバイスに引き継ぐ
+
+<Strong>設定 → 同期</Strong>で同期グループを作成します。デスクトップ版では、Dropbox や iCloud Drive 内のフォルダーなど、すでにコンピューター間で同期されているフォルダーを使えます。グループに Android スマートフォンや iPhone を含める場合は WebDAV を選んでください。Meron は同期データを暗号化してから、フォルダーに書き込んだりサーバーに送信したりします。
+
+グループに参加済みのデバイスで<Strong>デバイスを追加</Strong>を選びます。新しいデバイスで<Strong>設定 → 同期 → 同期グループに参加</Strong>を開き、最初のデバイスに表示された QR コードを読み取るか、参加コードを貼り付けます。
+
+<BlogImage
+  src="/screenshots/blog/meron-063-device-sync.webp"
+  darkSrc="/screenshots/blog/meron-063-device-sync-dark.webp"
+  alt="同期済みの2台のデバイス Work MacBook と Studio Laptop、および「デバイスを追加」ボタンが表示された同期設定"
+  width={2560}
+  height={1600}
+/>
+
+デバイスごとに同期する内容を選べます。
+
+- <Strong>アカウントと設定：</Strong>メール・CalDAV・CardDAV・RSS のアカウント設定に加え、署名、送信元エイリアス、色、外観、カンバンボード、ローカルのカレンダー予定とタスク、OpenPGP の相手の鍵を同期します。<Strong>ローカルフォルダ</Strong>内のメールは、保存したデバイスにのみ残ります。
+- <Strong>メールルール：</Strong>ルールは順序どおりに同期されます。グループでは<Strong>転送デバイス</Strong>を1台に決めるため、条件に一致したメッセージは1回だけ転送されます。
+- <Strong>パスワードと秘密鍵：</Strong>手動で入力したパスワードと自分の OpenPGP 鍵の同期は既定でオフになっており、デバイスごとに有効にできます。OAuth アカウントは、新しいデバイスで<Strong>サインインしてセットアップを完了</Strong>を選んで各アカウントに再接続します。
+
+グループからデバイスを削除すると、Meron は暗号鍵を更新し、以降の更新には残りのデバイスだけがアクセスできるようにします。
+
+</PostSection>
+
+<PostSection>
+
+## デスクトップ版の Meron で翻訳されたメールを読む
+
+[Meronpan](https://github.com/nonbili/meronpan/releases/latest) をインストールして起動し、Meron でメールのメッセージメニューから<Strong>翻訳</Strong>を選びます。初回は、両方のアプリで6桁のペアリングコードを確認します。ペアリング後は、メッセージ内で翻訳を読み、<Strong>元のメッセージを表示</Strong>を選ぶと元に戻せます。
+
+<BlogImage
+  src="/screenshots/blog/meron-063-desktop-translation.webp"
+  darkSrc="/screenshots/blog/meron-063-desktop-translation-dark.webp"
+  alt="Meron で英語に翻訳された日本語のデザインレビューのメール。メッセージの下に「元のメッセージを表示」がある"
+  width={2560}
+  height={1600}
+/>
+
+Meronpan は、Firefox Translations、Argos Translate、または macOS 26 以降の Apple Translation を使ってローカルで翻訳できます。Claude Code や Codex など、インストール済みのコーディングエージェントを使うこともできます。Meron の<Strong>設定 → メッセージ → 翻訳</Strong>で、ペアリングの確認、エージェントの選択、ローカル接続ポートの変更ができます。
+
+</PostSection>
+
+<PostSection>
+
+## 1つのフォルダーまたはすべてのフォルダーを検索する
+
+送信したことを覚えているメッセージなら、送信済みを開いて<Strong>検索オプション</Strong>で<Strong>現在のフォルダ</Strong>を選びます。どこに保存したかわからない場合は、<Strong>すべてのフォルダ</Strong>に切り替えてアカウント全体を検索します。現在のフォルダー以外の結果には、元のフォルダー名を示すチップが表示されます。どちらの範囲もデスクトップ版とモバイル版で利用できます。
+
+<BlogImage
+  src="/screenshots/blog/meron-063-search-scope.webp"
+  darkSrc="/screenshots/blog/meron-063-search-scope-dark.webp"
+  alt="アーカイブから「すべてのフォルダ」を選んで design を検索し、一致したスレッドに Inbox と Sent のチップが表示されている"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 繰り返しの会議を1回だけ移動する
+
+来週のデザインレビューだけ時間を変えたい場合は、その回を移動して<Strong>この予定</Strong>を選びます。繰り返しの予定を編集・削除するときにも同じ選択肢が表示されます。シリーズ全体に変更を適用する場合は<Strong>すべての予定</Strong>を選びます。
+
+<BlogImage
+  src="/screenshots/blog/meron-063-recurring-event.webp"
+  darkSrc="/screenshots/blog/meron-063-recurring-event-dark.webp"
+  alt="カレンダーの週表示で Design review を移動するときに表示される、「この予定」と「すべての予定」を選ぶ繰り返しの予定の確認"
+  width={2560}
+  height={1600}
+/>
+
+デスクトップ版の<Strong>週</Strong>表示では、空いている時間帯をドラッグするだけで、新しい予定の開始と終了を一度に設定できます。また、カレンダーは最後に使った表示を記憶し、予定を作成するときに非表示のカレンダーをスキップするようになりました。
+
+</PostSection>
+
+<PostSection>
+
+## その他の改善
+
+- メールルールで正規表現、添付ファイル名、フォルダーを条件にできるようになりました。<Strong>アクセントを無視</Strong>を使うとアクセント付きとアクセントなしの文字を区別せずに一致させられ、<Strong>引用テキストを除外</Strong>を使うと以前の返信を一致の対象から外せます。デスクトップの MCP クライアントは、承認を得たうえでルールを管理・実行できます。詳しくは[メールルールのガイド](/docs/mail-rules)をご覧ください。
+- デスクトップ版で、添付ファイルや `.eml` ファイルを最後に保存したフォルダーを記憶するようになりました。初回の保存はダウンロードフォルダーで開きます。
+- ダークモードでは既読スレッドが暗めに表示され、未読メールが目立つようになりました。
+- 1文字が隣り合うエンコードワードにまたがっている場合も、メールヘッダーを正しくデコードするようになりました。
+
+すべての変更点は[更新履歴](/changelog)をご覧ください。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.6.3 を入手"
+  text="デスクトップ版またはモバイル版の Meron をダウンロード。Meron は無料でオープンソースです。"
+  download="Meron をダウンロード"
+  changelog="更新履歴を見る"
+  github="GitHub リリース"
+/>

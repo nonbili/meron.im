@@ -1,0 +1,120 @@
+---
+slug: "meron-0-6-3"
+version: "0.6.3"
+title: "Meron 0.6.3 带来端到端加密的设备同步和桌面端邮件翻译"
+publishedAt: "2026-12-02"
+readingTime: "3 分钟阅读"
+summary: "通过端到端加密同步，把账户、规则和设置带到另一台设备；在桌面端就地翻译邮件；并自行选择要搜索的文件夹。"
+highlights:
+  - "通过共享文件夹或 WebDAV 同步账户、规则和设置"
+  - "在桌面端借助 Meronpan 就地翻译邮件"
+  - "搜索单个文件夹或所有文件夹，并看到每条结果的来源"
+  - "单独调整重复日程中的某一次"
+image: "/screenshots/blog/meron-063-device-sync.webp"
+releaseBadge: "发布 · v0.6.3"
+---
+
+<PostSection>
+
+现在，在另一台设备上设置 Meron 时，可以直接沿用你已有的账户、规则和偏好设置。0.6.3 中的<Strong>设备同步</Strong>会以端到端加密的方式，把这些设置带到其他设备上。此版本还为桌面端带来了邮件翻译，并让你更好地控制搜索范围，以及在日历中要修改哪些日期。
+
+</PostSection>
+
+<PostSection>
+
+## 把 Meron 的设置带到另一台设备
+
+前往<Strong>设置 → 同步</Strong>创建同步组。在桌面端，你可以使用一个已经在电脑之间同步的文件夹，例如 Dropbox 或 iCloud Drive 中的文件夹。如果同步组中包含 Android 手机或 iPhone，请选择 WebDAV。Meron 会先加密同步数据，再将其写入文件夹或发送到服务器。
+
+在已加入同步组的设备上，选择<Strong>添加设备</Strong>。在新设备上，打开<Strong>设置 → 同步 → 加入同步组</Strong>，然后扫描二维码，或粘贴第一台设备上的加入代码。
+
+<BlogImage
+  src="/screenshots/blog/meron-063-device-sync.webp"
+  darkSrc="/screenshots/blog/meron-063-device-sync-dark.webp"
+  alt="同步设置界面，显示两台已同步设备 Work MacBook 和 Studio Laptop，以及“添加设备”按钮"
+  width={2560}
+  height={1600}
+/>
+
+你可以为每台设备选择要同步的内容：
+
+- <Strong>账户和偏好设置：</Strong>同步邮件、CalDAV、CardDAV 和 RSS 账户设置，以及签名、发件别名、颜色、外观、看板、本地日历日程和任务，还有 OpenPGP 对方公钥。<Strong>本地文件夹</Strong>中的邮件只保留在你存放它的设备上。
+- <Strong>邮件规则：</Strong>规则会按顺序同步。同步组只使用一台<Strong>转发设备</Strong>，因此匹配的邮件只会被转发一次。
+- <Strong>密码和私钥：</Strong>手动输入的密码和你自己的 OpenPGP 密钥默认不同步，可以按设备开启。对于 OAuth 账户，请在新设备上选择<Strong>登录以完成设置</Strong>，重新连接每个账户。
+
+从同步组中移除设备后，Meron 会轮换加密密钥，确保之后的更新只有剩下的设备能够访问。
+
+</PostSection>
+
+<PostSection>
+
+## 在桌面端 Meron 中阅读翻译后的邮件
+
+安装并打开 [Meronpan](https://github.com/nonbili/meronpan/releases/latest)，然后在 Meron 中从邮件的消息菜单选择<Strong>翻译</Strong>。第一次使用时，需要在两个应用中确认六位配对码。配对完成后，你可以直接在邮件中阅读译文，选择<Strong>显示原始邮件</Strong>即可切换回原文。
+
+<BlogImage
+  src="/screenshots/blog/meron-063-desktop-translation.webp"
+  darkSrc="/screenshots/blog/meron-063-desktop-translation-dark.webp"
+  alt="Meron 中一封被翻译成英文的日文设计评审邮件，邮件下方有“显示原始邮件”控件"
+  width={2560}
+  height={1600}
+/>
+
+Meronpan 可以使用 Firefox Translations、Argos Translate，或 macOS 26 及更高版本上的 Apple Translation 在本地翻译，也可以使用已安装的编程智能体，例如 Claude Code 或 Codex。在 Meron 中打开<Strong>设置 → 邮件 → 翻译</Strong>，可以查看配对状态、选择智能体或更改本地连接端口。
+
+</PostSection>
+
+<PostSection>
+
+## 搜索单个文件夹或所有文件夹
+
+如果你记得某封邮件是自己发出的，可以打开已发送，并在<Strong>搜索选项</Strong>中选择<Strong>当前文件夹</Strong>。如果不确定把它放在了哪里，就切换到<Strong>所有文件夹</Strong>，在整个账户中搜索。来自当前文件夹以外的结果会显示一个标签，注明其所在的文件夹。这两种范围在桌面端和移动端都可用。
+
+<BlogImage
+  src="/screenshots/blog/meron-063-search-scope.webp"
+  darkSrc="/screenshots/blog/meron-063-search-scope-dark.webp"
+  alt="在归档中选择“所有文件夹”搜索 design，匹配的会话上显示 Inbox 和 Sent 标签"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 只移动重复会议中的一次
+
+如果下周的设计评审需要换个时间，移动那一次日程并选择<Strong>此日程</Strong>。编辑或删除重复日程时也会出现同样的选项。如果更改适用于整个系列，请选择<Strong>所有日程</Strong>。
+
+<BlogImage
+  src="/screenshots/blog/meron-063-recurring-event.webp"
+  darkSrc="/screenshots/blog/meron-063-recurring-event-dark.webp"
+  alt="在日历周视图中移动 Design review 时弹出的重复日程提示，提供“此日程”和“所有日程”两个选项"
+  width={2560}
+  height={1600}
+/>
+
+在桌面端的<Strong>周</Strong>视图中，在空闲时间段上拖动，即可一次设置新日程的开始和结束时间。日历还会记住你上次使用的视图，并在创建日程时跳过已隐藏的日历。
+
+</PostSection>
+
+<PostSection>
+
+## 更多改进
+
+- 邮件规则现在可以匹配正则表达式、附件名称和文件夹。使用<Strong>忽略重音符号</Strong>可同时匹配带重音和不带重音的文本，使用<Strong>跳过引用文本</Strong>可让之前的回复不参与匹配。桌面端的 MCP 客户端可以在获得批准后管理和运行规则。请参阅[邮件规则指南](/docs/mail-rules)。
+- 桌面端会记住你上次保存附件或 `.eml` 文件时使用的文件夹。首次保存时会打开“下载”文件夹。
+- 深色模式下，已读会话会变暗，让未读邮件更加醒目。
+- 当一个字符被拆分到相邻的编码字中时，邮件标头现在也能正确解码。
+
+完整列表请查看[完整更新日志](/changelog)。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="获取 Meron 0.6.3"
+  text="下载桌面端或移动端 Meron。Meron 是一款免费且开源的软件。"
+  download="下载 Meron"
+  changelog="查看更新日志"
+  github="GitHub Releases"
+/>

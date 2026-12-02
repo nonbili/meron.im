@@ -1,0 +1,120 @@
+---
+slug: "meron-0-6-3"
+version: "0.6.3"
+title: "Meron 0.6.3 menghadirkan sinkronisasi perangkat terenkripsi dan terjemahan email di desktop"
+publishedAt: "2026-12-02"
+readingTime: "3 mnt waktu baca"
+summary: "Bawa akun, aturan, dan pengaturan Anda ke perangkat lain dengan sinkronisasi terenkripsi ujung ke ujung, terjemahkan email langsung di desktop, dan pilih folder mana yang ingin dicari."
+highlights:
+  - "Sinkronkan akun, aturan, dan pengaturan melalui folder bersama atau WebDAV"
+  - "Terjemahkan pesan langsung di desktop dengan Meronpan"
+  - "Cari di satu folder atau semua folder dan lihat asal setiap hasil"
+  - "Jadwalkan ulang satu kejadian dari acara berulang"
+image: "/screenshots/blog/meron-063-device-sync.webp"
+releaseBadge: "Rilis · v0.6.3"
+---
+
+<PostSection>
+
+Menyiapkan Meron di perangkat lain kini bisa dimulai dengan akun, aturan, dan preferensi yang sudah Anda gunakan. Di versi 0.6.3, **sinkronisasi perangkat** membawa penyiapan tersebut antarperangkat dengan enkripsi ujung ke ujung. Rilis ini juga menghadirkan terjemahan email di desktop dan memberi Anda kendali lebih atas lokasi pencarian serta tanggal yang diubah di Kalender.
+
+</PostSection>
+
+<PostSection>
+
+## Bawa penyiapan Meron Anda ke perangkat lain
+
+Buka **Pengaturan → Sinkronisasi** untuk membuat grup sinkronisasi. Di desktop, Anda bisa menggunakan folder yang sudah tersinkron antarkomputer, seperti folder di Dropbox atau iCloud Drive. Pilih WebDAV jika grup mencakup ponsel Android atau iPhone. Meron mengenkripsi data sinkronisasi sebelum menuliskannya ke folder atau mengirimkannya ke server.
+
+Di perangkat yang sudah tergabung dalam grup, pilih **Tambahkan perangkat**. Di perangkat baru, buka **Pengaturan → Sinkronisasi → Gabung ke grup sinkronisasi**, lalu pindai kode QR atau tempel kode gabung dari perangkat pertama.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-device-sync.webp"
+  darkSrc="/screenshots/blog/meron-063-device-sync-dark.webp"
+  alt="Pengaturan sinkronisasi yang menampilkan dua perangkat tersinkron, Work MacBook dan Studio Laptop, serta tombol Tambahkan perangkat"
+  width={2560}
+  height={1600}
+/>
+
+Pilih apa yang disinkronkan oleh setiap perangkat:
+
+- **Akun dan preferensi.** Sinkronkan pengaturan akun email, CalDAV, CardDAV, dan RSS, beserta tanda tangan, alias pengirim, warna, tampilan, papan Kanban, acara dan tugas kalender lokal, serta kunci OpenPGP lawan bicara. Email di **Folder Lokal** tetap berada di perangkat tempat Anda menyimpannya.
+- **Aturan email.** Aturan disinkronkan sesuai urutannya. Grup menggunakan satu **Perangkat penerus** sehingga pesan yang cocok hanya diteruskan sekali.
+- **Kata sandi dan kunci pribadi.** Sinkronisasi kata sandi yang dimasukkan secara manual dan kunci OpenPGP milik Anda nonaktif secara default dan dapat diaktifkan per perangkat. Untuk akun OAuth, pilih **Masuk untuk menyelesaikan penyiapan** di perangkat baru untuk menghubungkan kembali setiap akun.
+
+Jika Anda menghapus perangkat dari grup, Meron mengganti kunci enkripsi agar pembaruan berikutnya hanya dapat diakses oleh perangkat yang tersisa.
+
+</PostSection>
+
+<PostSection>
+
+## Baca email terjemahan di Meron untuk desktop
+
+Pasang dan buka [Meronpan](https://github.com/nonbili/meronpan/releases/latest), lalu pilih **Terjemahkan** dari menu pesan email di Meron. Pada penggunaan pertama, konfirmasikan kode pemasangan enam digit di kedua aplikasi. Setelah terpasang, Anda dapat membaca terjemahan di dalam pesan dan memilih **Tampilkan asli** untuk kembali.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-desktop-translation.webp"
+  darkSrc="/screenshots/blog/meron-063-desktop-translation-dark.webp"
+  alt="Email tinjauan desain berbahasa Jepang yang diterjemahkan ke bahasa Inggris di Meron, dengan kontrol Tampilkan asli di bawah pesan"
+  width={2560}
+  height={1600}
+/>
+
+Meronpan dapat menerjemahkan secara lokal dengan Firefox Translations, Argos Translate, atau Apple Translation di macOS 26 dan yang lebih baru. Meronpan juga dapat menggunakan agen pemrograman yang terpasang, seperti Claude Code atau Codex. Di Meron, buka **Pengaturan → Pesan → Terjemahan** untuk memeriksa pemasangan, memilih agen, atau mengubah port koneksi lokal.
+
+</PostSection>
+
+<PostSection>
+
+## Cari di satu folder atau semua folder
+
+Jika Anda ingat pernah mengirim sebuah pesan, buka Terkirim dan pilih **Folder saat ini** di **Opsi pencarian**. Jika tidak yakin di mana Anda menyimpannya, beralihlah ke **Semua folder** untuk mencari di seluruh akun. Hasil dari luar folder saat ini menampilkan label berisi nama folder asalnya. Kedua cakupan tersedia di desktop dan seluler.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-search-scope.webp"
+  darkSrc="/screenshots/blog/meron-063-search-scope-dark.webp"
+  alt="Pencarian design dari Arsip dengan Semua folder dipilih dan label Inbox serta Sent pada utas yang cocok"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Pindahkan satu rapat dari rangkaian berulang
+
+Jika tinjauan desain minggu depan perlu waktu lain, pindahkan kejadian tersebut lalu pilih **Acara ini**. Pilihan yang sama muncul saat Anda mengedit atau menghapus acara berulang. Pilih **Semua acara** jika perubahan berlaku untuk seluruh rangkaian.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-recurring-event.webp"
+  darkSrc="/screenshots/blog/meron-063-recurring-event-dark.webp"
+  alt="Konfirmasi acara berulang di tampilan Minggu Kalender menawarkan Acara ini dan Semua acara saat memindahkan Design review"
+  width={2560}
+  height={1600}
+/>
+
+Di tampilan **Minggu** pada desktop, seret di atas rentang waktu kosong untuk menetapkan awal dan akhir acara baru dalam satu gerakan. Kalender juga mengingat tampilan terakhir Anda dan melewati kalender tersembunyi saat membuat acara.
+
+</PostSection>
+
+<PostSection>
+
+## Peningkatan lainnya
+
+- Aturan email kini dapat mencocokkan ekspresi reguler, nama lampiran, dan folder. Gunakan **Abaikan aksen** untuk mencocokkan teks beraksen maupun tanpa aksen, atau **Lewati teks kutipan** agar balasan sebelumnya tidak ikut dicocokkan. Klien MCP di desktop dapat mengelola dan menjalankan aturan dengan persetujuan Anda. Lihat [panduan aturan email](/docs/mail-rules).
+- Desktop mengingat folder terakhir yang Anda gunakan untuk menyimpan lampiran atau file `.eml`. Penyimpanan pertama terbuka di Unduhan.
+- Mode gelap meredupkan utas yang sudah dibaca sehingga email yang belum dibaca lebih menonjol.
+- Header email kini didekode dengan benar ketika satu karakter terpecah di antara encoded word yang berdampingan.
+
+Lihat [Catatan perubahan lengkap](/changelog) untuk daftar lengkapnya.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Dapatkan Meron 0.6.3"
+  text="Unduh Meron untuk desktop atau seluler. Meron gratis dan bersumber terbuka."
+  download="Unduh Meron"
+  changelog="Lihat catatan perubahan"
+  github="Rilis GitHub"
+/>

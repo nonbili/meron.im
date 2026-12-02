@@ -1,0 +1,120 @@
+---
+slug: "meron-0-6-3"
+version: "0.6.3"
+title: "Meron 0.6.3 帶來端對端加密的裝置同步與桌面版郵件翻譯"
+publishedAt: "2026-12-02"
+readingTime: "3 分鐘閱讀"
+summary: "透過端對端加密同步，把帳號、規則與設定帶到另一台裝置；在桌面版直接翻譯郵件；並自行選擇要搜尋的資料夾。"
+highlights:
+  - "透過共用資料夾或 WebDAV 同步帳號、規則與設定"
+  - "在桌面版搭配 Meronpan 直接翻譯郵件"
+  - "搜尋單一資料夾或所有資料夾，並看到每筆結果的來源"
+  - "單獨調整重複活動中的某一次"
+image: "/screenshots/blog/meron-063-device-sync.webp"
+releaseBadge: "發布 · v0.6.3"
+---
+
+<PostSection>
+
+現在，在另一台裝置上設定 Meron 時，可以直接沿用你已有的帳號、規則與偏好設定。0.6.3 的<Strong>裝置同步</Strong>會以端對端加密的方式，把這些設定帶到其他裝置。此版本也為桌面版帶來郵件翻譯，並讓你更能掌控搜尋範圍，以及在行事曆中要變更哪些日期。
+
+</PostSection>
+
+<PostSection>
+
+## 把 Meron 的設定帶到另一台裝置
+
+前往<Strong>設定 → 同步</Strong>建立同步群組。在桌面版上，你可以使用一個已經在電腦之間同步的資料夾，例如 Dropbox 或 iCloud Drive 中的資料夾。如果群組中包含 Android 手機或 iPhone，請選擇 WebDAV。Meron 會先加密同步資料，再寫入資料夾或傳送到伺服器。
+
+在已加入群組的裝置上，選擇<Strong>新增裝置</Strong>。在新裝置上，開啟<Strong>設定 → 同步 → 加入同步群組</Strong>，然後掃描 QR 碼，或貼上第一台裝置上的加入代碼。
+
+<BlogImage
+  src="/screenshots/blog/meron-063-device-sync.webp"
+  darkSrc="/screenshots/blog/meron-063-device-sync-dark.webp"
+  alt="同步設定畫面，顯示兩台已同步裝置 Work MacBook 與 Studio Laptop，以及「新增裝置」按鈕"
+  width={2560}
+  height={1600}
+/>
+
+你可以為每台裝置選擇要同步的內容：
+
+- <Strong>帳號與偏好設定：</Strong>同步郵件、CalDAV、CardDAV 與 RSS 帳號設定，以及簽名、寄件別名、顏色、外觀、看板、本機行事曆活動與任務，還有 OpenPGP 對方公鑰。<Strong>本機資料夾</Strong>中的郵件只會保留在你存放它的裝置上。
+- <Strong>郵件規則：</Strong>規則會依順序同步。群組只使用一台<Strong>轉寄裝置</Strong>，因此符合條件的郵件只會轉寄一次。
+- <Strong>密碼與私鑰：</Strong>手動輸入的密碼與你自己的 OpenPGP 金鑰預設不會同步，可依裝置開啟。若是 OAuth 帳號，請在新裝置上選擇<Strong>登入以完成設定</Strong>，重新連接每個帳號。
+
+從群組中移除裝置後，Meron 會輪換加密金鑰，確保之後的更新只有其餘裝置能存取。
+
+</PostSection>
+
+<PostSection>
+
+## 在桌面版 Meron 中閱讀翻譯後的郵件
+
+安裝並開啟 [Meronpan](https://github.com/nonbili/meronpan/releases/latest)，然後在 Meron 中從郵件的訊息選單選擇<Strong>翻譯</Strong>。第一次使用時，需要在兩個應用程式中確認六位數配對碼。配對完成後，你可以直接在郵件中閱讀譯文，選擇<Strong>顯示原始郵件</Strong>即可切換回原文。
+
+<BlogImage
+  src="/screenshots/blog/meron-063-desktop-translation.webp"
+  darkSrc="/screenshots/blog/meron-063-desktop-translation-dark.webp"
+  alt="Meron 中一封翻譯成英文的日文設計審查郵件，郵件下方有「顯示原始郵件」控制項"
+  width={2560}
+  height={1600}
+/>
+
+Meronpan 可以使用 Firefox Translations、Argos Translate，或 macOS 26 以上版本的 Apple Translation 在本機翻譯，也可以使用已安裝的程式設計代理，例如 Claude Code 或 Codex。在 Meron 中開啟<Strong>設定 → 郵件 → 翻譯</Strong>，可以檢查配對狀態、選擇代理或變更本機連線埠。
+
+</PostSection>
+
+<PostSection>
+
+## 搜尋單一資料夾或所有資料夾
+
+如果你記得某封郵件是自己寄出的，可以開啟寄件備份，並在<Strong>搜尋選項</Strong>中選擇<Strong>目前資料夾</Strong>。如果不確定把它放在哪裡，就切換到<Strong>所有資料夾</Strong>，在整個帳號中搜尋。來自目前資料夾以外的結果會顯示一個標籤，註明其所在的資料夾。這兩種範圍在桌面版與行動版都能使用。
+
+<BlogImage
+  src="/screenshots/blog/meron-063-search-scope.webp"
+  darkSrc="/screenshots/blog/meron-063-search-scope-dark.webp"
+  alt="在封存中選擇「所有資料夾」搜尋 design，符合的對話串上顯示 Inbox 與 Sent 標籤"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 只移動重複會議中的一次
+
+如果下週的設計審查需要換個時間，移動那一次活動並選擇<Strong>此活動</Strong>。編輯或刪除重複活動時也會出現同樣的選項。如果變更適用於整個系列，請選擇<Strong>所有活動</Strong>。
+
+<BlogImage
+  src="/screenshots/blog/meron-063-recurring-event.webp"
+  darkSrc="/screenshots/blog/meron-063-recurring-event-dark.webp"
+  alt="在行事曆週檢視中移動 Design review 時出現的重複活動提示，提供「此活動」與「所有活動」兩個選項"
+  width={2560}
+  height={1600}
+/>
+
+在桌面版的<Strong>週</Strong>檢視中，在空閒時段上拖曳，即可一次設定新活動的開始與結束時間。行事曆也會記住你上次使用的檢視，並在建立活動時略過已隱藏的行事曆。
+
+</PostSection>
+
+<PostSection>
+
+## 更多改進
+
+- 郵件規則現在可以比對規則運算式、附件名稱與資料夾。使用<Strong>忽略重音符號</Strong>可同時比對有重音與沒有重音的文字，使用<Strong>略過引用文字</Strong>可讓先前的回覆不參與比對。桌面版的 MCP 用戶端可在獲得核准後管理並執行規則。請參閱[郵件規則指南](/docs/mail-rules)。
+- 桌面版會記住你上次儲存附件或 `.eml` 檔案時使用的資料夾。第一次儲存時會開啟「下載」資料夾。
+- 深色模式下，已讀對話串會變暗，讓未讀郵件更加醒目。
+- 當一個字元被拆分到相鄰的編碼字中時，郵件標頭現在也能正確解碼。
+
+完整清單請查看[完整更新日誌](/changelog)。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="取得 Meron 0.6.3"
+  text="下載桌面版或行動版 Meron。Meron 是一款免費且開源的軟體。"
+  download="下載 Meron"
+  changelog="檢視更新日誌"
+  github="GitHub Releases"
+/>

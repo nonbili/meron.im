@@ -1,0 +1,120 @@
+---
+slug: "meron-0-6-3"
+version: "0.6.3"
+title: "Meron 0.6.3 apporte la synchronisation chiffrée entre appareils et la traduction des e-mails sur ordinateur"
+publishedAt: "2026-12-02"
+readingTime: "3 min de lecture"
+summary: "Transférez vos comptes, règles et paramètres vers un autre appareil grâce à une synchronisation chiffrée de bout en bout, traduisez vos e-mails sur place sur ordinateur et choisissez les dossiers à rechercher."
+highlights:
+  - "Synchronisez comptes, règles et paramètres via un dossier partagé ou WebDAV"
+  - "Traduisez les messages sur place sur ordinateur avec Meronpan"
+  - "Recherchez dans un dossier ou dans tous les dossiers et voyez d'où vient chaque résultat"
+  - "Déplacez une seule occurrence d'un événement récurrent"
+image: "/screenshots/blog/meron-063-device-sync.webp"
+releaseBadge: "Publication · v0.6.3"
+---
+
+<PostSection>
+
+Configurer Meron sur un autre appareil peut désormais commencer avec les comptes, les règles et les préférences que vous utilisez déjà. Dans la version 0.6.3, la **synchronisation des appareils** transfère cette configuration d'un appareil à l'autre avec un chiffrement de bout en bout. Cette version apporte aussi la traduction des e-mails sur ordinateur et vous permet de mieux choisir où chercher et quelles dates modifier dans le calendrier.
+
+</PostSection>
+
+<PostSection>
+
+## Emportez votre configuration Meron sur un autre appareil
+
+Ouvrez **Paramètres → Synchronisation** pour créer un groupe de synchronisation. Sur ordinateur, vous pouvez utiliser un dossier déjà synchronisé entre vos ordinateurs, par exemple un dossier dans Dropbox ou iCloud Drive. Choisissez WebDAV si le groupe comprend un téléphone Android ou un iPhone. Meron chiffre vos données de synchronisation avant de les écrire dans le dossier ou de les envoyer au serveur.
+
+Sur un appareil qui fait déjà partie du groupe, choisissez **Ajouter un appareil**. Sur le nouvel appareil, ouvrez **Paramètres → Synchronisation → Rejoindre un groupe de synchronisation**, puis scannez le code QR ou collez le code d'accès affiché sur le premier appareil.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-device-sync.webp"
+  darkSrc="/screenshots/blog/meron-063-device-sync-dark.webp"
+  alt="Paramètres de synchronisation affichant deux appareils synchronisés, Work MacBook et Studio Laptop, ainsi que le bouton Ajouter un appareil"
+  width={2560}
+  height={1600}
+/>
+
+Choisissez ce que chaque appareil synchronise :
+
+- **Comptes et préférences.** Synchronisez les paramètres des comptes de messagerie, CalDAV, CardDAV et RSS, ainsi que les signatures, les alias d'envoi, les couleurs, l'apparence, les tableaux Kanban, les événements et tâches du calendrier local et les clés OpenPGP de vos correspondants. Les e-mails des **Dossiers locaux** restent sur l'appareil où vous les avez classés.
+- **Règles de messagerie.** Les règles sont synchronisées dans leur ordre. Le groupe utilise un seul **Appareil de transfert**, afin que les messages correspondants ne soient transférés qu'une fois.
+- **Mots de passe et clés privées.** La synchronisation des mots de passe saisis manuellement et de vos propres clés OpenPGP est désactivée par défaut et peut être activée appareil par appareil. Pour les comptes OAuth, choisissez **Connectez-vous pour terminer la configuration** sur le nouvel appareil afin de reconnecter chaque compte.
+
+Si vous retirez un appareil du groupe, Meron renouvelle la clé de chiffrement pour que les mises à jour suivantes ne soient accessibles qu'aux appareils restants.
+
+</PostSection>
+
+<PostSection>
+
+## Lisez vos e-mails traduits dans Meron sur ordinateur
+
+Installez et ouvrez [Meronpan](https://github.com/nonbili/meronpan/releases/latest), puis choisissez **Traduire** dans le menu d'un message dans Meron. La première fois, confirmez le code d'appairage à six chiffres dans les deux applications. Une fois l'appairage effectué, vous lisez la traduction directement dans le message et pouvez revenir au texte d'origine avec **Afficher l'original**.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-desktop-translation.webp"
+  darkSrc="/screenshots/blog/meron-063-desktop-translation-dark.webp"
+  alt="Un e-mail de revue de design en japonais traduit en anglais dans Meron, avec la commande Afficher l'original sous le message"
+  width={2560}
+  height={1600}
+/>
+
+Meronpan peut traduire localement avec Firefox Translations, Argos Translate ou Apple Translation sous macOS 26 et versions ultérieures. Il peut aussi utiliser un agent de programmation installé, comme Claude Code ou Codex. Dans Meron, ouvrez **Paramètres → Messages → Traduction** pour vérifier l'appairage, choisir un agent ou modifier le port de connexion local.
+
+</PostSection>
+
+<PostSection>
+
+## Recherchez dans un dossier ou dans tous les dossiers
+
+Si vous vous souvenez d'avoir envoyé un message, ouvrez Envoyés et choisissez **Dossier actuel** dans les **Options de recherche**. Si vous ne savez plus où vous l'avez classé, passez à **Tous les dossiers** pour chercher dans tout le compte. Les résultats provenant d'un autre dossier affichent une pastille avec le nom de leur dossier d'origine. Les deux portées sont disponibles sur ordinateur et sur mobile.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-search-scope.webp"
+  darkSrc="/screenshots/blog/meron-063-search-scope-dark.webp"
+  alt="Recherche de design depuis Archives avec Tous les dossiers sélectionné et des pastilles Inbox et Sent sur les fils correspondants"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Déplacez une seule réunion d'une série
+
+Si la revue de design de la semaine prochaine doit changer d'horaire, déplacez cette occurrence et choisissez **Cet événement**. Le même choix apparaît lorsque vous modifiez ou supprimez un événement récurrent. Choisissez **Tous les événements** lorsque la modification s'applique à toute la série.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-recurring-event.webp"
+  darkSrc="/screenshots/blog/meron-063-recurring-event-dark.webp"
+  alt="La fenêtre Événement récurrent dans la vue Semaine du calendrier propose Cet événement et Tous les événements lors du déplacement de Design review"
+  width={2560}
+  height={1600}
+/>
+
+Dans la vue **Semaine** sur ordinateur, faites glisser le pointeur sur une plage horaire libre pour définir le début et la fin d'un nouvel événement en un seul geste. Le calendrier mémorise aussi votre dernière vue et ignore les calendriers masqués lors de la création d'événements.
+
+</PostSection>
+
+<PostSection>
+
+## Autres améliorations
+
+- Les règles de messagerie peuvent désormais utiliser des expressions régulières et cibler les noms de pièces jointes et les dossiers. Utilisez **Ignorer les accents** pour faire correspondre un texte avec ou sans accents, ou **Ignorer le texte cité** pour exclure les réponses précédentes. Les clients MCP sur ordinateur peuvent gérer et exécuter les règles avec votre approbation. Consultez le [guide des règles de messagerie](/docs/mail-rules).
+- Sur ordinateur, Meron mémorise le dernier dossier utilisé pour enregistrer une pièce jointe ou un fichier `.eml`. Le premier enregistrement s'ouvre dans Téléchargements.
+- En mode sombre, les fils lus sont atténués pour que les e-mails non lus ressortent.
+- Les en-têtes d'e-mail sont désormais décodés correctement lorsqu'un caractère est réparti sur plusieurs mots encodés adjacents.
+
+Consultez le [journal des modifications complet](/changelog) pour la liste détaillée.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Obtenir Meron 0.6.3"
+  text="Téléchargez Meron pour ordinateur ou mobile. Meron est gratuit et open source."
+  download="Télécharger Meron"
+  changelog="Voir le journal des modifications"
+  github="GitHub Releases"
+/>

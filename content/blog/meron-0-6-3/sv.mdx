@@ -1,0 +1,120 @@
+---
+slug: "meron-0-6-3"
+version: "0.6.3"
+title: "Meron 0.6.3 ger krypterad enhetssynkronisering och e-postöversättning på datorn"
+publishedAt: "2026-12-02"
+readingTime: "3 min läsning"
+summary: "Ta med dina konton, regler och inställningar till en annan enhet med end-to-end-krypterad synkronisering, översätt e-post direkt på datorn och välj vilka mappar du söker i."
+highlights:
+  - "Synkronisera konton, regler och inställningar via en delad mapp eller WebDAV"
+  - "Översätt meddelanden direkt på datorn med Meronpan"
+  - "Sök i en mapp eller i alla mappar och se var varje resultat kommer ifrån"
+  - "Flytta ett enskilt tillfälle av en återkommande händelse"
+image: "/screenshots/blog/meron-063-device-sync.webp"
+releaseBadge: "Utgåva · v0.6.3"
+---
+
+<PostSection>
+
+När du konfigurerar Meron på en annan enhet kan du nu börja med de konton, regler och inställningar du redan använder. I 0.6.3 för **enhetssynkronisering** över den konfigurationen mellan dina enheter med end-to-end-kryptering. Den här utgåvan ger också e-postöversättning på datorn och mer kontroll över var du söker och vilka datum du ändrar i Kalender.
+
+</PostSection>
+
+<PostSection>
+
+## Ta med din Meron-konfiguration till en annan enhet
+
+Gå till **Inställningar → Synkronisering** för att skapa en synkroniseringsgrupp. På datorn kan du använda en mapp som redan synkroniseras mellan dina datorer, till exempel en mapp i Dropbox eller iCloud Drive. Välj WebDAV om gruppen innehåller en Android-telefon eller en iPhone. Meron krypterar synkroniseringsdatan innan den skrivs till mappen eller skickas till servern.
+
+Välj **Lägg till en enhet** på en enhet som redan ingår i gruppen. Öppna **Inställningar → Synkronisering → Gå med i en synkroniseringsgrupp** på den nya enheten och skanna QR-koden eller klistra in anslutningskoden från den första enheten.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-device-sync.webp"
+  darkSrc="/screenshots/blog/meron-063-device-sync-dark.webp"
+  alt="Synkroniseringsinställningar som visar två synkroniserade enheter, Work MacBook och Studio Laptop, och knappen Lägg till en enhet"
+  width={2560}
+  height={1600}
+/>
+
+Välj vad varje enhet synkroniserar:
+
+- **Konton och inställningar.** Synkronisera inställningar för e-post-, CalDAV-, CardDAV- och RSS-konton, tillsammans med signaturer, avsändaralias, färger, utseende, Kanban-tavlor, lokala kalenderhändelser och uppgifter samt OpenPGP-nycklar för dina kontakter. E-post i **Lokala mappar** stannar på enheten där du sparade den.
+- **E-postregler.** Regler synkroniseras i ordning. Gruppen använder en enda **Vidarebefordringsenhet** så att matchande meddelanden bara vidarebefordras en gång.
+- **Lösenord och privata nycklar.** Synkronisering av manuellt angivna lösenord och dina egna OpenPGP-nycklar är avstängd som standard och kan slås på per enhet. För OAuth-konton väljer du **Logga in för att slutföra konfigurationen** på den nya enheten för att ansluta varje konto igen.
+
+Om du tar bort en enhet från gruppen byter Meron krypteringsnyckel så att framtida uppdateringar bara är åtkomliga för de återstående enheterna.
+
+</PostSection>
+
+<PostSection>
+
+## Läs översatt e-post i Meron på datorn
+
+Installera och öppna [Meronpan](https://github.com/nonbili/meronpan/releases/latest) och välj sedan **Översätt** i meddelandemenyn för ett e-postmeddelande i Meron. Första gången bekräftar du den sexsiffriga parkopplingskoden i båda apparna. När apparna är parkopplade läser du översättningen direkt i meddelandet och väljer **Visa original** för att växla tillbaka.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-desktop-translation.webp"
+  darkSrc="/screenshots/blog/meron-063-desktop-translation-dark.webp"
+  alt="Ett japanskt e-postmeddelande om en designgranskning översatt till engelska i Meron, med kontrollen Visa original under meddelandet"
+  width={2560}
+  height={1600}
+/>
+
+Meronpan kan översätta lokalt med Firefox Translations, Argos Translate eller Apple Translation på macOS 26 och senare. Det kan också använda en installerad kodagent som Claude Code eller Codex. Öppna **Inställningar → Meddelanden → Översättning** i Meron för att kontrollera parkopplingen, välja en agent eller ändra den lokala anslutningsporten.
+
+</PostSection>
+
+<PostSection>
+
+## Sök i en mapp eller i alla mappar
+
+Om du minns att du skickade ett meddelande öppnar du Skickat och väljer **Aktuell mapp** under **Sökalternativ**. Om du inte vet var du sparade det byter du till **Alla mappar** för att söka i hela kontot. Resultat utanför den aktuella mappen visar en etikett med namnet på källmappen. Båda omfången finns på datorn och i mobilen.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-search-scope.webp"
+  darkSrc="/screenshots/blog/meron-063-search-scope-dark.webp"
+  alt="Sökning efter design från Arkiv med Alla mappar valt och etiketterna Inbox och Sent på matchande trådar"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Flytta ett möte i en återkommande serie
+
+Om nästa veckas designgranskning behöver en annan tid flyttar du det tillfället och väljer **Den här händelsen**. Samma val visas när du redigerar eller tar bort en återkommande händelse. Välj **Alla händelser** när ändringen gäller hela serien.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-recurring-event.webp"
+  darkSrc="/screenshots/blog/meron-063-recurring-event-dark.webp"
+  alt="Frågan om återkommande händelse i Kalenderns veckovy erbjuder Den här händelsen och Alla händelser när Design review flyttas"
+  width={2560}
+  height={1600}
+/>
+
+I vyn **Vecka** på datorn drar du över ett ledigt tidsintervall för att ange start och slut för en ny händelse i en enda rörelse. Kalender kommer också ihåg din senaste vy och hoppar över dolda kalendrar när du skapar händelser.
+
+</PostSection>
+
+<PostSection>
+
+## Fler förbättringar
+
+- E-postregler kan matcha reguljära uttryck, bilagenamn och mappar. Använd **Ignorera accenter** för att matcha text med och utan accenter, eller **Hoppa över citerad text** för att utesluta tidigare svar från matchningen. MCP-klienter på datorn kan hantera och köra regler med ditt godkännande. Se [guiden för e-postregler](/docs/mail-rules).
+- Datorappen kommer ihåg den senaste mappen du använde för att spara en bilaga eller en `.eml`-fil. Första gången öppnas Hämtade filer.
+- I mörkt läge tonas lästa trådar ned så att oläst e-post syns tydligare.
+- E-posthuvuden avkodas nu korrekt när ett tecken är uppdelat över intilliggande kodade ord.
+
+Se den [fullständiga ändringsloggen](/changelog) för hela listan.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Skaffa Meron 0.6.3"
+  text="Ladda ner Meron för dator eller mobil. Meron är gratis och har öppen källkod."
+  download="Ladda ner Meron"
+  changelog="Visa ändringslogg"
+  github="GitHub Releases"
+/>

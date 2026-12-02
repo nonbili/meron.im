@@ -1,0 +1,120 @@
+---
+slug: "meron-0-6-3"
+version: "0.6.3"
+title: "Meron 0.6.3 brings encrypted device sync and desktop email translation"
+publishedAt: "2026-12-02"
+readingTime: "3 min read"
+summary: "Bring your accounts, rules, and settings to another device with end-to-end encrypted sync, translate email in place on desktop, and choose which folders to search."
+highlights:
+  - "Sync accounts, rules, and settings over a shared folder or WebDAV"
+  - "Translate messages in place on desktop with Meronpan"
+  - "Search one folder or all folders and see where each result came from"
+  - "Reschedule a single occurrence of a repeating event"
+image: "/screenshots/blog/meron-063-device-sync.webp"
+releaseBadge: "Release · v0.6.3"
+---
+
+<PostSection>
+
+Setting up Meron on another device can now start with the accounts, rules, and preferences you already use. In 0.6.3, **Device sync** carries that setup across devices with end-to-end encryption. This release also brings email translation to desktop and gives you more control over where you search and which dates you change in Calendar.
+
+</PostSection>
+
+<PostSection>
+
+## Bring your Meron setup to another device
+
+Go to **Settings → Sync** to create a sync group. On desktop, you can use a folder that already syncs between your computers, such as one in Dropbox or iCloud Drive. Choose WebDAV if the group includes an Android phone or an iPhone. Meron encrypts your sync data before writing it to the folder or sending it to the server.
+
+On a device already in the group, choose **Add a device**. On the new device, open **Settings → Sync → Join a sync group**, then scan the QR code or paste the join code from the first device.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-device-sync.webp"
+  darkSrc="/screenshots/blog/meron-063-device-sync-dark.webp"
+  alt="Sync settings showing two synced devices, Work MacBook and Studio Laptop, and the Add a device button"
+  width={2560}
+  height={1600}
+/>
+
+Choose what each device syncs:
+
+- **Accounts and preferences.** Sync mail, CalDAV, CardDAV, and RSS account settings, along with signatures, send-as aliases, colors, appearance, Kanban boards, local calendar events and tasks, and OpenPGP peer keys. Mail in **Local Folders** stays on the device where you filed it.
+- **Mail rules.** Rules sync in order. The group uses one **Forwarding device** so matching messages are forwarded once.
+- **Passwords and private keys.** Syncing manually entered passwords and your own OpenPGP keys is off by default and can be enabled per device. For OAuth accounts, choose **Sign in to finish setup** on the new device to reconnect each account.
+
+If you remove a device from the group, Meron rotates the encryption key to keep future updates accessible only to the remaining devices.
+
+</PostSection>
+
+<PostSection>
+
+## Read translated email in Meron on desktop
+
+Install and open [Meronpan](https://github.com/nonbili/meronpan/releases/latest), then choose **Translate** from an email’s message menu in Meron. The first time, confirm the six-digit pairing code in both apps. Once paired, you can read the translation in the message and select **Show original** to switch back.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-desktop-translation.webp"
+  darkSrc="/screenshots/blog/meron-063-desktop-translation-dark.webp"
+  alt="A Japanese design review email translated into English in Meron, with the Show original control below the message"
+  width={2560}
+  height={1600}
+/>
+
+Meronpan can translate locally with Firefox Translations, Argos Translate, or Apple Translation on macOS 26 and later. It can also use an installed coding agent such as Claude Code or Codex. In Meron, open **Settings → Messages → Translation** to check pairing, select an agent, or change the local connection port.
+
+</PostSection>
+
+<PostSection>
+
+## Search one folder or all folders
+
+If you remember sending a message, open Sent and choose **Current folder** in **Search options**. If you’re unsure where you filed it, switch to **All folders** to search across the account. Results from outside the current folder show a chip with the source folder name. Both scopes are available on desktop and mobile.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-search-scope.webp"
+  darkSrc="/screenshots/blog/meron-063-search-scope-dark.webp"
+  alt="Search for design from Archive with All folders selected and Inbox and Sent chips on matching threads"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Move one meeting in a repeating series
+
+If next week’s design review needs a different time, move that occurrence and choose **This event**. The same choice appears when you edit or delete a repeating event. Choose **All events** when the change applies to the series.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-recurring-event.webp"
+  darkSrc="/screenshots/blog/meron-063-recurring-event-dark.webp"
+  alt="The Repeating event prompt in Calendar Week view offers This event and All events when moving Design review"
+  width={2560}
+  height={1600}
+/>
+
+In desktop **Week** view, drag over an open time range to set a new event’s start and end in one gesture. Calendar also remembers your last view and skips hidden calendars when creating events.
+
+</PostSection>
+
+<PostSection>
+
+## More improvements
+
+- Mail rules can match regular expressions, attachment names, and folders. Use **Ignore accents** to match accented and unaccented text, or **Skip quoted text** to leave earlier replies out of a match. Desktop MCP clients can manage and run rules with approval. See the [Mail rules guide](/docs/mail-rules).
+- Desktop remembers the last folder you used to save an attachment or `.eml` file. The first save opens in Downloads.
+- Dark mode dims read threads so unread mail stands out.
+- Email headers now decode correctly when a character is split across adjacent encoded words.
+
+See the [full changelog](/changelog) for the complete list.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Get Meron 0.6.3"
+  text="Download Meron for desktop or mobile. Meron is free and open source."
+  download="Download Meron"
+  changelog="View changelog"
+  github="GitHub releases"
+/>

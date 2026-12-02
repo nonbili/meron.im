@@ -51,7 +51,7 @@ export async function DocsPage({ slug, locale = defaultLocale }: { slug: string;
               </p>
             </header>
 
-            <div className="space-y-12 text-[16px] leading-relaxed text-muted/95">
+            <div className="space-y-12 text-[16px] leading-relaxed text-muted/95 [&_strong]:font-semibold">
               <Content components={sharedMdxComponents} />
             </div>
           </article>

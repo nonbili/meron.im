@@ -2,6 +2,7 @@
   "nav.features": "功能",
   "nav.security": "安全性",
   "nav.themes": "主題",
+  "nav.docs": "文件",
   "nav.download": "下載",
   "footer.privacy": "隱私",
   "footer.terms": "條款",
@@ -118,5 +119,9 @@
   "privacy.retention.permissionsLink": "Google 帳戶權限",
   "privacy.changes.title": "變更與聯絡方式",
   "privacy.changes.body1": "我們會在本頁面發布本政策的更新並更新上述日期。如果我們變更使用 Google 使用者資料的方式，我們將通知受影響的使用者，並在以新方式使用資料前徵求其同意。",
-  "privacy.changes.body2": "如有隱私權問題或關於您與 Nonbili 分享的資料的請求，請聯繫 {emailLink}。"
+  "privacy.changes.body2": "如有隱私權問題或關於您與 Nonbili 分享的資料的請求，請聯繫 {emailLink}。",
+  "docs.eyebrow": "文件",
+  "docs.subtitle": "在桌面與行動裝置上充分利用 Meron 的參考指南。",
+  "docs.readGuide": "閱讀指南",
+  "docs.allDocs": "全部文件"
 }

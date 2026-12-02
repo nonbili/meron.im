@@ -2,6 +2,7 @@
   "nav.features": "Features",
   "nav.security": "Turvalisus",
   "nav.themes": "Themes",
+  "nav.docs": "Dokumendid",
   "nav.download": "Download",
   "footer.privacy": "Privacy",
   "footer.terms": "Terms",
@@ -118,5 +119,9 @@
   "privacy.retention.permissionsLink": "Google'i konto õigused",
   "privacy.changes.title": "Muudatused ja kontakt",
   "privacy.changes.body1": "Avaldame selle poliitika uuendused sellel lehel ja uuendame ülaltoodud kuupäeva. Kui muudame viisi, kuidas me Google'i kasutajaandmeid kasutame, teavitame mõjutatud kasutajaid ja küsime nende nõusolekut enne andmete uuel viisil kasutamist.",
-  "privacy.changes.body2": "Privaatsusküsimuste või Nonbiliga jagatud andmeid puudutavate taotluste korral võtke ühendust aadressil {emailLink}."
+  "privacy.changes.body2": "Privaatsusküsimuste või Nonbiliga jagatud andmeid puudutavate taotluste korral võtke ühendust aadressil {emailLink}.",
+  "docs.eyebrow": "Dokumentatsioon",
+  "docs.subtitle": "Juhendid, mis aitavad Meronist arvutis ja mobiilis maksimumi võtta.",
+  "docs.readGuide": "Loe juhendit",
+  "docs.allDocs": "Kõik dokumendid"
 }

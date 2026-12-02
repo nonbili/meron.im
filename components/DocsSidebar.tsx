@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BookOpen, ChevronDown } from "lucide-react";
 import { DocSection } from "@/lib/docs";
-import { Locale, localizePath } from "@/lib/i18n";
+import { Locale, getTranslations, localizePath } from "@/lib/i18n";
 
 function SidebarLinks({
   sections,
@@ -54,6 +54,9 @@ export function DocsSidebar({
   currentSlug: string;
   locale: Locale;
 }) {
+  const { t } = getTranslations(locale);
+  const docsLabel = t("docs.eyebrow");
+
   return (
     <>
       <div className="mb-8 lg:hidden">
@@ -61,7 +64,7 @@ export function DocsSidebar({
           <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-medium text-foreground [&::-webkit-details-marker]:hidden">
             <span className="inline-flex items-center gap-2">
               <BookOpen size={15} aria-hidden="true" className="text-accent" />
-              Documentation
+              {docsLabel}
             </span>
             <ChevronDown
               size={16}
@@ -70,7 +73,7 @@ export function DocsSidebar({
             />
           </summary>
           <nav
-            aria-label="Documentation"
+            aria-label={docsLabel}
             className="border-t border-border/60 px-3 py-3"
           >
             <SidebarLinks sections={sections} currentSlug={currentSlug} locale={locale} />
@@ -79,7 +82,7 @@ export function DocsSidebar({
       </div>
 
       <aside className="hidden w-60 shrink-0 lg:sticky lg:top-24 lg:block">
-        <nav aria-label="Documentation">
+        <nav aria-label={docsLabel}>
           <SidebarLinks sections={sections} currentSlug={currentSlug} locale={locale} />
         </nav>
       </aside>

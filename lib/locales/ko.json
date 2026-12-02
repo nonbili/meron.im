@@ -2,6 +2,7 @@
   "nav.features": "기능",
   "nav.security": "보안",
   "nav.themes": "테마",
+  "nav.docs": "문서",
   "nav.download": "다운로드",
   "footer.privacy": "개인정보 처리방침",
   "footer.terms": "이용약관",
@@ -118,5 +119,9 @@
   "privacy.retention.permissionsLink": "Google 계정 권한",
   "privacy.changes.title": "변경 사항 및 문의",
   "privacy.changes.body1": "당사는 이 페이지에 본 방침의 업데이트를 게시하고 위의 날짜를 업데이트합니다. Google 사용자 데이터를 사용하는 방식을 변경하는 경우, 새로운 방식으로 데이터를 사용하기 전에 영향을 받는 사용자에게 알리고 동의를 구하겠습니다.",
-  "privacy.changes.body2": "개인정보 보호 관련 질문이나 Nonbili와 공유한 데이터에 대한 요청은 {emailLink}(으)로 문의하세요."
+  "privacy.changes.body2": "개인정보 보호 관련 질문이나 Nonbili와 공유한 데이터에 대한 요청은 {emailLink}(으)로 문의하세요.",
+  "docs.eyebrow": "문서",
+  "docs.subtitle": "데스크톱과 모바일에서 Meron을 최대한 활용하기 위한 참고 가이드입니다.",
+  "docs.readGuide": "가이드 읽기",
+  "docs.allDocs": "모든 문서"
 }

@@ -1,0 +1,64 @@
+---
+title: "Valge või tühi aken Linuxis"
+summary: "Proovi WebKitGTK renderdamise ajutist lahendust, kui Meron avaneb valge või tühja aknana."
+section: "Tõrkeotsing"
+order: 1
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Kui Meron avaneb Linuxis, kuid aken jääb valgeks või tühjaks, proovi käivitada see nii, et WebKitGTK DMA-BUF renderdaja on keelatud. See võib aidata graafika ühilduvusprobleemide korral, sealhulgas mõne NVIDIA seadistuse puhul. Sama lahendus aitas ka käivitusvea korral Bazzite KDE-s. [Wailsi Linuxi tõrkeotsing](https://github.com/wailsapp/wails/blob/14b54b78469e4d2140e3aaabe1ad01d5507af93f/docs/mpress/content/guides/build/linux.md?plain=1#L212) · [Meroni käivitusaruanne](https://github.com/nonbili/meron/issues/179)
+
+## Proovi ühekordse käivitusega
+
+Sulge Meron täielikult, sealhulgas süsteemisalvest, kui see veel töötab. Ava terminal ja käivita oma paigaldusele vastav käsk.
+
+### Flatpak
+
+```sh
+flatpak run --env=WEBKIT_DISABLE_DMABUF_RENDERER=1 \
+  jp.nonbili.meron
+```
+
+### AppImage või arhiiv (tarball)
+
+Käivita käsk kaustast, kus asub sinu AppImage. Arhiivi puhul kasuta lahtipakitud Meroni käivitusfaili teed.
+
+```sh
+WEBKIT_DISABLE_DMABUF_RENDERER=1 \
+  ./meron-linux-amd64.AppImage
+```
+
+Kui aken on endiselt tühi, sulge Meron ja korda sama käsku väärtusega `WEBKIT_DISABLE_DMABUF_RENDERER=0`. See lubab WebKitGTK-l kasutada DMA-BUF-i seal, kus see on toetatud, isegi NVIDIA seadistustes, kus Wails selle vaikimisi keelab. Üks Meroni kasutaja teatas, et `0` aitas aeglase kasutajaliidese korral. [Wailsi Linuxi tõrkeotsing](https://docs-preview.wails.io/guides/build/linux/#blank-or-white-window-on-nvidia-gpu) · [Meroni jõudlusaruanne](https://github.com/nonbili/meron/issues/168#issuecomment-7072104845)
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Salvesta lahendus Flatpaki jaoks püsivalt
+
+Kui kasutajaliides ilmub pärast katsetamist, saad selle sätte Meroni jaoks salvestada, nii et see rakendub ka rakenduste käivitajast avamisel. Allolev näide salvestab väärtuse `1`. Kasuta väärtust `0`, kui just see töötas.
+
+```sh
+flatpak override --user \
+  --env=WEBKIT_DISABLE_DMABUF_RENDERER=1 \
+  jp.nonbili.meron
+```
+
+Pärast Meroni või Flatpaki käituskeskkonna uuendamist saad sätte eemaldada ja proovida uuesti tavapärast käivitamist.
+
+```sh
+flatpak override --user \
+  --unset-env=WEBKIT_DISABLE_DMABUF_RENDERER \
+  jp.nonbili.meron
+```
+
+</PostSection>
+
+<PostSection>
+
+## Kui aken on endiselt tühi
+
+Lisa oma Meroni versioon, paigaldusviis, Linuxi distributsioon, töölauakeskkond, kas kasutad Waylandi või X11, ning graafikakaart ja draiver. Märgi, kas aken jääb avatuks või sulgub, ning lisa asjakohased terminalivead ilma isikuandmeteta. [Teata Meroni veast](https://github.com/nonbili/meron/issues/new)
+
+</PostSection>

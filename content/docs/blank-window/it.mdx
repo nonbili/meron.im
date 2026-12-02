@@ -1,0 +1,64 @@
+---
+title: "Finestra bianca o vuota su Linux"
+summary: "Prova una soluzione alternativa per il rendering WebKitGTK se Meron si apre con una finestra bianca o vuota."
+section: "Risoluzione dei problemi"
+order: 1
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Se Meron si apre su Linux ma la finestra rimane bianca o vuota, prova ad avviarlo disabilitando il renderer DMA-BUF di WebKitGTK. Questo può risolvere problemi di compatibilità grafica, incluse alcune configurazioni NVIDIA. La stessa soluzione ha aiutato anche in caso di mancato avvio su Bazzite KDE. [Risoluzione dei problemi Linux di Wails](https://github.com/wailsapp/wails/blob/14b54b78469e4d2140e3aaabe1ad01d5507af93f/docs/mpress/content/guides/build/linux.md?plain=1#L212) · [Segnalazione di avvio di Meron](https://github.com/nonbili/meron/issues/179)
+
+## Provalo per un singolo avvio
+
+Chiudi completamente Meron, inclusa l'icona nell'area di notifica di sistema se è ancora in esecuzione. Apri un terminale ed esegui il comando adatto alla tua installazione.
+
+### Flatpak
+
+```sh
+flatpak run --env=WEBKIT_DISABLE_DMABUF_RENDERER=1 \
+  jp.nonbili.meron
+```
+
+### AppImage o archivio tar
+
+Esegui il comando dalla cartella che contiene il tuo AppImage. Per l'archivio tar, usa il percorso dell'eseguibile Meron estratto.
+
+```sh
+WEBKIT_DISABLE_DMABUF_RENDERER=1 \
+  ./meron-linux-amd64.AppImage
+```
+
+Se la finestra rimane vuota, chiudi Meron e ripeti lo stesso comando con `WEBKIT_DISABLE_DMABUF_RENDERER=0`. In questo modo WebKitGTK può usare DMA-BUF dove è supportato, anche sulle configurazioni NVIDIA in cui Wails lo disabilita per impostazione predefinita. Un utente di Meron ha segnalato che `0` ha migliorato anche un'interfaccia lenta. [Risoluzione dei problemi Linux di Wails](https://docs-preview.wails.io/guides/build/linux/#blank-or-white-window-on-nvidia-gpu) · [Segnalazione sulle prestazioni di Meron](https://github.com/nonbili/meron/issues/168#issuecomment-7072104845)
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Mantieni la soluzione per Flatpak
+
+Se l'interfaccia compare dopo il test, puoi salvare l'impostazione per Meron così che si applichi anche quando apri l'app dal launcher. L'esempio qui sotto salva `1`. Usa `0` se è quel valore ad aver funzionato.
+
+```sh
+flatpak override --user \
+  --env=WEBKIT_DISABLE_DMABUF_RENDERER=1 \
+  jp.nonbili.meron
+```
+
+Dopo un aggiornamento di Meron o del runtime Flatpak, puoi rimuovere l'impostazione e riprovare un avvio normale.
+
+```sh
+flatpak override --user \
+  --unset-env=WEBKIT_DISABLE_DMABUF_RENDERER \
+  jp.nonbili.meron
+```
+
+</PostSection>
+
+<PostSection>
+
+## Se la finestra rimane vuota
+
+Indica la versione di Meron, il metodo di installazione, la distribuzione Linux, l'ambiente desktop, se usi Wayland o X11 e la tua scheda grafica con il relativo driver. Specifica se la finestra rimane aperta o si chiude e includi eventuali errori pertinenti del terminale rimuovendo i dati personali. [Segnala un problema di Meron](https://github.com/nonbili/meron/issues/new)
+
+</PostSection>

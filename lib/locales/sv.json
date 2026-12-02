@@ -2,6 +2,7 @@
   "nav.features": "Features",
   "nav.security": "Säkerhet",
   "nav.themes": "Themes",
+  "nav.docs": "Dokumentation",
   "nav.download": "Download",
   "footer.privacy": "Privacy",
   "footer.terms": "Terms",
@@ -118,5 +119,9 @@
   "privacy.retention.permissionsLink": "Behörigheter för Google-konto",
   "privacy.changes.title": "Ändringar och kontakt",
   "privacy.changes.body1": "Vi publicerar uppdateringar av denna policy på den här sidan och uppdaterar datumet ovan. Om vi ändrar hur vi använder Google-användardata kommer vi att meddela berörda användare och be om deras samtycke innan vi använder data på det nya sättet.",
-  "privacy.changes.body2": "För integritetsfrågor eller förfrågningar om data som du har delat med Nonbili, kontakta {emailLink}."
+  "privacy.changes.body2": "För integritetsfrågor eller förfrågningar om data som du har delat med Nonbili, kontakta {emailLink}.",
+  "docs.eyebrow": "Dokumentation",
+  "docs.subtitle": "Referensguider för att få ut det mesta av Meron på dator och mobil.",
+  "docs.readGuide": "Läs guiden",
+  "docs.allDocs": "All dokumentation"
 }

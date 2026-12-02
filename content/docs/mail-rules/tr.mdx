@@ -1,0 +1,173 @@
+---
+title: "Posta kuralları"
+summary: "Gelen veya giden e-postalardaki eylemleri otomatikleştirin ve kuralları halihazırda sahip olduğunuz iletilere uygulayın."
+section: "Posta"
+order: 1
+---
+
+<PostSection>
+
+Posta kuralları, bir ileti belirlediğiniz koşullarla eşleştiğinde Meron'a ne yapacağını söyler. Bir kural gelen veya giden e-postalara, tüm hesaplarda ya da yalnızca seçtiğiniz hesaplarda uygulanabilir. Gelen e-postalar için kuralın hemen veya bir gecikmeden sonra çalışmasını sağlayabilirsiniz.
+
+Kurallar, Meron e-postaları senkronize ederken cihazınızda çalışır. Masaüstü, Android ve iOS'ta kullanılabilir.
+
+## Kural oluşturun
+
+1. **Ayarlar → Kurallar** bölümünü açın ve **Kural ekle** seçeneğini seçin.
+2. **Çalıştırma kapsamı** altında **Aldığım e-postalar** veya **Gönderdiklerim** seçeneğini belirleyin. Kuralı belirli hesaplarla sınırlamak için **Uygulandığı hesaplar** seçeneğini kullanın.
+3. **E-posta eşleştiğinde** altında, kuralın hangi iletilere uygulanacağını seçmek için **Koşul ekle** seçeneğini kullanın. Birden fazla koşul eklerseniz, tümünün mü yoksa herhangi birinin mi eşleşmesi gerektiğini seçmek için **Eşleşme** ayarını kullanın.
+4. Gelen e-postalar için zamanlamayı seçmek üzere **Ne zaman çalıştırılacak** ayarını kullanın.
+5. **Ardından** altında **Eylem ekle** seçeneğini seçin ve Meron'un ne yapacağını belirleyin. Kaydetmek için **Kural ekle** seçeneğini seçin.
+
+### Faturaları etiketlemek için örnek kural
+
+Gelen e-postalar için **Kimden** **içerir** `billing@studio.example` ve **Konu** **içerir** `Invoice` koşullarını ekleyin. **Eşleşme** ayarını **Tüm koşullar** olarak belirleyin, **Hemen** seçeneğini seçin ve `Invoices` etiketini uygulamak için **Etiket ekle** eylemini kullanın. Kuralı Gelen Kutusu'nda halihazırda bulunan faturalara uygulamak için [Mevcut e-postalarda çalıştır](#run-on-existing-mail) seçeneğini de kullanabilirsiniz.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-editor.webp"
+  darkSrc="/screenshots/docs/mail-rules-editor-dark.webp"
+  alt="Hem gönderen hem de konunun eşleşmesini gerektiren, Hemen seçili ve etiket olarak Invoices belirlenmiş fatura kuralı"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="run-on-existing-mail">
+
+## Mevcut e-postalarda çalıştır
+
+**Ayarlar → Kurallar** bölümünde etkin bir kuralın yanındaki **Mevcut e-postalarda çalıştır** seçeneğini seçin. Meron, herhangi bir eylem uygulamadan önce eşleşen iletileri sayar. Sayıyı gözden geçirin ve normalde bekleyen bir kural olsa bile hemen uygulamak için **Çalıştır** seçeneğini seçin.
+
+Meron bu cihazda halihazırda saklanan e-postaları kontrol eder. Gelen e-posta kuralları için Gelen Kutusu'nu ve **Klasör** koşullarında belirtilen klasörleri kontrol eder. Gönderilen e-posta kuralları için Gönderilenler klasörünü kontrol eder. Kural gövdeyi kontrol ediyorsa Meron, gövdesi henüz indirilmediği için kaç iletinin atlandığını bildirir.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-run-preview.webp"
+  darkSrc="/screenshots/docs/mail-rules-run-preview-dark.webp"
+  alt="Gelen Kutusu'nda eşleşen üç iletiyi ve Çalıştır düğmesini gösteren Mevcut e-postalarda çalıştır onayı"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Nelerin eşleşeceğini seçin
+
+Her koşul iletinin bir bölümünü kontrol eder. Birden fazla koşulda, her satırın eşleşmesini zorunlu kılmak için **Tüm koşullar** veya en az birinin eşleşmesi için **Herhangi bir koşul** seçeneğini seçin. Koşulları boş bırakmak kuralın kapsamındaki her iletiyle eşleşir.
+
+- **Kimden**, **Kime**, **Konu**, **Gövde**, **Konu veya gövde** ve **Ek adı** alanları **içerir**, **içermez**, **kalıpla eşleşir** ve **kalıpla eşleşmez** karşılaştırmalarını destekler. **Kimden** gönderenin adını ve adresini kontrol eder. **Kime** hem Kime hem de Bilgi (Cc) alanlarını kontrol eder.
+- **Etiket** ve **Klasör**, mevcut bir etiketi veya klasörü seçip **şudur** ya da **şu değildir** ile karşılaştırmanıza olanak tanır.
+- **Eki var**, **Okunmamış** ve **Yıldızlı** alanları **Evet** veya **Hayır** değerini alır.
+
+**Kimden**, **Kime**, **Konu** ve **Ek adı** alanlarında, değerlerden herhangi biriyle eşleşmek için değerleri virgülle ayırın. Örneğin **Konu** **içerir** `Invoice,Receipt`, bu kelimelerden herhangi birini içeren konularla eşleşir.
+
+`(A AND B) OR (C AND D)` gibi iç içe VE/VEYA mantığıyla e-postaları etiketlemek için her grup için bir kural oluşturun. Her iki kuralda da **Eşleşme** ayarını **Tüm koşullar** olarak belirleyin ve aynı hesapları, zamanlamayı ve etiketi kullanın. Örneğin, `billing@studio.example` adresinden gelen ve eki bulunan iletilere veya `orders@shop.example` adresinden gelen ve konusunda `Receipt` geçen iletilere **Receipts** etiketini uygulayın.
+
+Gelen e-posta kuralları, Gönderilenler, Taslaklar, Çöp Kutusu ve İstenmeyen dışında bu cihazın senkronize ettiği herhangi bir klasöre ulaşan e-postalarda çalışabilir. Sağlayıcınızın e-postaları yerleştirdiği bir klasörü hedeflemek için **Klasör** koşulunu kullanın.
+
+**Gövde** ve **Konu veya gövde** koşulları iletinin indirilmesini bekler. Meron, olumsuz karşılaştırmalarda bile gövdesi hiç indirilmeyen veya şifreli içeriği açılamayan iletileri atlar.
+
+### Kalıplar ve metin seçenekleri
+
+**kalıpla eşleşir** ve **kalıpla eşleşmez**, tüm değeri büyük/küçük harf duyarsız tek bir düzenli ifade olarak ele alır. Örneğin `^order #\d{5}`, “order #” ile başlayıp ardından beş rakam gelen bir konuyla eşleşir. Virgüller kalıbın birebir parçasıdır. Meron kaydettiğinizde kalıpları doğrular. Sözdizimi ve desteklenen özellikler için [Rust regex başvuru kılavuzuna](https://docs.rs/regex/latest/regex/#syntax) bakın.
+
+Metin karşılaştırmasında veya kalıpta “Łódź” gibi metinleri `lodz` ile eşleştirmek için **Aksanları yoksay** seçeneğini kullanın. **Gövde** ve **Konu veya gövde** için yanıtlarda alıntılanan önceki iletileri hariç tutmak üzere **Alıntılanan metni atla** seçeneğini kullanın. Meron, iletilen (yönlendirilen) e-postaların alıntılanan içeriğini korur.
+
+</PostSection>
+
+<PostSection>
+
+## Kuralın ne zaman çalışacağını seçin
+
+**Ne zaman çalıştırılacak** altında, gelen e-posta kuralının ne zaman devreye gireceğini seçin. Uygun yerlerde dakika, saat veya gün cinsinden bir gecikme ya da süre girin.
+
+- **Hemen**, yeni e-posta geldiğinde çalışır. Gövdeyi kontrol eden kurallar gövdenin indirilmesini bekler.
+- **Geldikten sonra**, bu cihaz yeni iletinin geldiğini gördüğünde beklemeyi başlatır.
+- **Okunduktan sonra**, bu cihaz iletinin okunmamış durumundan okunmuş durumuna geçtiğini gördüğünde (diğer uygulamalardan senkronize edilen değişiklikler dahil) beklemeyi başlatır. İletiyi okunmamış olarak işaretlemek beklemeyi iptal eder. Tekrar okumak yeni bir gecikme başlatır.
+- **Şundan eski olduğunda**, e-postadaki tarihi kullanır. Gelen Kutusu'nda halihazırda bulunan daha eski e-postaları da kapsayabilir.
+
+Oturum açma kodlarını temizlemek için **Konu** alanını **içerir** `Sign-in code` olarak ayarlayın. **Okunduktan sonra** seçeneğini seçin, bekleme süresini **5 dakika** yapın ve **Taşı → Çöp Kutusu** eylemini seçin. Belirli bir hizmetle sınırlamak isterseniz bir **Kimden** koşulu ekleyin.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-after-read.webp"
+  darkSrc="/screenshots/docs/mail-rules-after-read-dark.webp"
+  alt="Konusunda Sign-in code geçen iletileri okunduktan beş dakika sonra Çöp Kutusu'na taşımak üzere ayarlanmış kural"
+  width={2560}
+  height={1600}
+/>
+
+Bültenleri arşivlemek için göndereni veya posta listesi klasörünü eşleştirin, **Şundan eski olduğunda** seçeneğini seçin, süreyi **30 gün** yapın ve **Taşı → Arşiv** eylemini seçin.
+
+Meron kuralları senkronizasyon sırasında kontrol eder. Bir kuralın çalışma zamanı geldiğinde cihaz çevrimdışıysa veya uygulama kapalıysa kural daha sonraki bir senkronizasyonda çalışabilir. İlk posta kutusu indirmesi, mevcut e-postalar için geliş veya okuma zamanlayıcılarını başlatmaz.
+
+</PostSection>
+
+<PostSection>
+
+## Ne olacağını seçin
+
+Her kural için en az bir eylem gerekir. Bir faturayı etiketleyip bir klasöre kopyalamak gibi eylemleri birleştirmek için **Eylem ekle** seçeneğini kullanın.
+
+- **Etiket ekle** bir veya daha fazla etiket uygular. Etiketler posta sunucunuzla senkronize olur ve Kanban panosu sütunlarıyla birlikte çalışır.
+- **Okundu olarak işaretle** ve **Yıldızla** iletiyi bulunduğu klasörde günceller.
+- **Kopyala**, başka hesaplardaki klasörler dahil başka bir klasöre bir kopya ekler.
+- **Taşı**, iletiyi Arşiv'e, Çöp Kutusu'na veya başka hesaplardaki klasörler dahil başka bir klasöre taşır. Çöp Kutusu'na otomatik taşıma işlemleri onay istemi olmadan gerçekleşir.
+- **Yönlendir**, orijinal iletiyi ek olarak bir veya daha fazla adrese gönderir.
+
+Meron yönlendirmeyi iletiyi alan hesaptan yapar ve yönlendirmeyi senkronizasyon sırasında gönderir. Meron kapalıyken bile çalışan yönlendirmeler için posta sağlayıcınızın yönlendirme ayarlarını kullanın.
+
+Masaüstünde **Kopyala** veya **Taşı** için **Yerel Klasörler** altından bir klasör seçebilirsiniz. Kopyalama, orijinal iletiyi sunucuda tutar. Taşıma ise önce bilgisayarınıza bir kopya kaydeder, ardından sunucudaki orijinali Çöp Kutusu'na taşır.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-rule-actions.webp"
+  darkSrc="/screenshots/blog/meron-062-rule-actions-dark.webp"
+  alt="Konu veya gövde invoice içerdiğinde e-postaları yerel Invoices klasörüne kopyalamak üzere ayarlanmış masaüstü kural düzenleyici"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Gönderdiğiniz e-postaları düzenleyin
+
+Giden e-postaları etiketlemek, yıldızlamak veya kopyalamak için **Çalıştırma kapsamı** altında **Gönderdiklerim** seçeneğini seçin. Bu kurallar başlık ve ileti durumu koşullarını kullanır. Örneğin, bir müşterinin adresini **Kime** ile eşleştirip orijinallerini Gönderilenler'de tutarken iletilerinizi bir proje klasörüne kopyalayabilirsiniz.
+
+Gönderilen e-posta kuralları, başka bir uygulamadan gönderilenler dahil olmak üzere Gönderilenler'de yeni iletiler göründüğünde hemen çalışır. Bir kuralı Gönderilenler'de halihazırda saklanan iletilere uygulamak için **Mevcut e-postalarda çalıştır** seçeneğini kullanın.
+
+</PostSection>
+
+<PostSection>
+
+## Kuralları yeniden sıralayın, duraklatın veya paylaşın
+
+**Ayarlar → Kurallar** bölümünde kuralları sürükleyerek sıralayın veya **Yukarı taşı** ve **Aşağı taşı** seçeneklerini kullanın. Meron kuralları yukarıdan aşağıya doğru değerlendirir. Birden fazla kural birlikte çalışıp aynı iletiyi taşımaya çalıştığında, iletinin nereye gideceğine ilk taşıma karar verir. Bir kuralı duraklatmak için **Kural açık** anahtarını kullanın ve tamamlanan çalıştırmalar veya hatalar için **Son etkinlikler** bölümünü kontrol edin.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-list.webp"
+  darkSrc="/screenshots/docs/mail-rules-list-dark.webp"
+  alt="Fatura kuralının oturum açma kodu kuralının üstünde yer aldığı ve Son etkinlikler bölümünde üç fatura kaydının göründüğü kurallar listesi"
+  width={2560}
+  height={1600}
+/>
+
+Bir kuralı paylaşmak için düzenlemek üzere açın ve panoya kopyalamak için **Kuralı paylaş** seçeneğini seçin. Diğer kurulumda **Kuralı içe aktar** seçeneğini seçin, yapıştırın ve kaydetmeden önce hesapları, koşulları ve eylemleri gözden geçirin. İçe aktarılan kurallar kapalı olarak başlar. Kural hazır olduğunda **Kural açık** anahtarını açın.
+
+Kuralları ve sıralamalarını cihazlarınız arasında senkronize tutmak için **Ayarlar → Senkronizasyon** bölümünde **Kurallar** seçeneğini etkinleştirin. Kural senkronizasyonu etkinken Meron yönlendirmeleri göndermek için tek bir cihaz kullanır.
+
+</PostSection>
+
+<PostSection>
+
+## Kuralları bir yapay zeka asistanıyla yönetin
+
+Masaüstünde MCP üzerinden Meron'a bağlı asistanlar, **Posta kurallarını yönet** izniyle kuralları listeleyebilir, oluşturabilir, düzenleyebilir, silebilir ve test edebilir. Test etme, kuralı uygulamadan cihazda saklanan eşleşen e-postaları sayar. Bir kuralı mevcut eşleşmelere uygulamak Meron'da onayınızı gerektirir.
+
+Bir asistan tarafından oluşturulan yeni kurallar varsayılan olarak kapalı başlar. **Şundan eski olduğunda** kurallarını, senkronizasyon sırasında daha eski e-postalarda çalışmadan önce gözden geçirebileceğiniz Meron içinde etkinleştirin.
+
+Bu izni yalnızca tüm hesaplarınızdaki e-postalar konusunda güvendiğiniz asistanlara verin. Bu izin, bir asistanın hesap ve klasör ayrıntılarını görmesine ve e-postaları otomatik olarak kopyalayan, taşıyan veya yönlendiren kurallar oluşturmasına olanak tanır.
+
+</PostSection>

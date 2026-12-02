@@ -2,6 +2,7 @@
   "nav.features": "Functies",
   "nav.security": "Beveiliging",
   "nav.themes": "Thema's",
+  "nav.docs": "Docs",
   "nav.download": "Downloaden",
   "footer.privacy": "Privacy",
   "footer.terms": "Voorwaarden",
@@ -118,5 +119,9 @@
   "privacy.retention.permissionsLink": "Machtigingen van uw Google-account",
   "privacy.changes.title": "Wijzigingen en contact",
   "privacy.changes.body1": "Wij publiceren updates van dit beleid op deze pagina en werken de bovenstaande datum bij. Als wij veranderen hoe wij Google-gebruikersgegevens gebruiken, stellen wij getroffen gebruikers op de hoogte en vragen wij hun toestemming voordat wij de gegevens op de nieuwe manier gebruiken.",
-  "privacy.changes.body2": "Voor privacyvragen of verzoeken over gegevens die u met Nonbili hebt gedeeld, kunt u contact opnemen via {emailLink}."
+  "privacy.changes.body2": "Voor privacyvragen of verzoeken over gegevens die u met Nonbili hebt gedeeld, kunt u contact opnemen via {emailLink}.",
+  "docs.eyebrow": "Documentatie",
+  "docs.subtitle": "Naslaggidsen om het meeste uit Meron te halen op desktop en mobiel.",
+  "docs.readGuide": "Lees gids",
+  "docs.allDocs": "Alle documentatie"
 }

@@ -2,11 +2,12 @@ import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
-import { Locale, defaultLocale, localizePath } from "@/lib/i18n";
+import { Locale, defaultLocale, getTranslations, localizePath } from "@/lib/i18n";
 import { getDocSections } from "@/lib/docs";
 
 export function DocsIndex({ locale = defaultLocale }: { locale?: Locale }) {
   const sections = getDocSections(locale);
+  const { t } = getTranslations(locale);
 
   return (
     <>
@@ -19,13 +20,13 @@ export function DocsIndex({ locale = defaultLocale }: { locale?: Locale }) {
           <header className="mx-auto mb-14 max-w-2xl text-center">
             <div className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-accent/15 bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">
               <BookOpen size={13} aria-hidden="true" />
-              <span>Documentation</span>
+              <span>{t("docs.eyebrow")}</span>
             </div>
             <h1 className="text-balance text-4xl font-extrabold tracking-tight sm:text-5xl">
-              Docs
+              {t("nav.docs")}
             </h1>
             <p className="mx-auto mt-5 max-w-xl text-pretty text-[17px] leading-relaxed text-muted">
-              Reference guides for getting the most out of Meron on desktop and mobile.
+              {t("docs.subtitle")}
             </p>
           </header>
 
@@ -57,7 +58,7 @@ export function DocsIndex({ locale = defaultLocale }: { locale?: Locale }) {
                           </p>
                         </div>
                         <div className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
-                          Read guide
+                          {t("docs.readGuide")}
                           <ArrowRight
                             size={15}
                             aria-hidden="true"

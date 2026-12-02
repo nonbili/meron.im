@@ -1,0 +1,173 @@
+---
+title: "Mailregels"
+summary: "Automatiseer acties voor binnenkomende of uitgaande mail en pas regels toe op berichten die je al hebt."
+section: "Mail"
+order: 1
+---
+
+<PostSection>
+
+Mailregels vertellen Meron wat er moet gebeuren wanneer een bericht voldoet aan voorwaarden die jij instelt. Een regel kan gelden voor binnenkomende of uitgaande mail, voor alle accounts of alleen voor de accounts die je kiest. Voor binnenkomende mail kun je een regel direct of na een vertraging laten uitvoeren.
+
+Regels draaien op je apparaat terwijl Meron mail synchroniseert. Ze zijn beschikbaar op desktop, Android en iOS.
+
+## Een regel maken
+
+1. Open **Instellingen → Regels** en kies **Regel toevoegen**.
+2. Kies onder **Uitvoeren op** voor **Mail die ik ontvang** of **Mail die ik verzend**. Gebruik **Geldt voor** om de regel te beperken tot specifieke accounts.
+3. Gebruik onder **Wanneer mail voldoet aan** de optie **Voorwaarde toevoegen** om te kiezen voor welke berichten de regel geldt. Als je meerdere voorwaarden toevoegt, gebruik je **Overeenkomst** om te kiezen of ze allemaal of minstens één moeten overeenkomen.
+4. Voor binnenkomende mail gebruik je **Wanneer uitvoeren** om de timing te kiezen.
+5. Kies onder **Dan** voor **Actie toevoegen** en selecteer wat Meron moet doen. Kies **Regel toevoegen** om op te slaan.
+
+### Voorbeeldregel voor het taggen van facturen
+
+Voeg voor binnenkomende mail **Van** **bevat** `billing@studio.example` en **Onderwerp** **bevat** `Invoice` toe. Zet **Overeenkomst** op **Alle voorwaarden**, kies **Direct** en gebruik **Tags toevoegen** om de tag `Invoices` toe te passen. Je kunt de regel ook toepassen op facturen die al in je Inbox staan met [Uitvoeren op bestaande mail](#run-on-existing-mail).
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-editor.webp"
+  darkSrc="/screenshots/docs/mail-rules-editor-dark.webp"
+  alt="Factuurregel waarbij zowel afzender als onderwerp moet overeenkomen, met Direct geselecteerd en Invoices als tag"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="run-on-existing-mail">
+
+## Uitvoeren op bestaande mail
+
+Kies in **Instellingen → Regels** voor **Uitvoeren op bestaande mail** naast een ingeschakelde regel. Meron telt de overeenkomende berichten voordat er acties worden uitgevoerd. Controleer het aantal en kies **Uitvoeren** om de regel direct toe te passen, zelfs als deze normaal gesproken wacht.
+
+Meron controleert mail die al op dit apparaat is opgeslagen. Voor een regel voor ontvangen mail controleert het de Inbox en alle mappen die in de **Map**-voorwaarden worden genoemd. Voor een regel voor verzonden mail controleert het Verzonden. Als de regel de berichttekst controleert, meldt Meron hoeveel berichten er zijn overgeslagen omdat hun berichttekst nog niet was gedownload.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-run-preview.webp"
+  darkSrc="/screenshots/docs/mail-rules-run-preview-dark.webp"
+  alt="Bevestiging voor Uitvoeren op bestaande mail met drie overeenkomende berichten in de Inbox en een knop Uitvoeren"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Kiezen wat overeenkomt
+
+Elke voorwaarde controleert één onderdeel van het bericht. Bij meerdere voorwaarden kies je **Alle voorwaarden** om elke rij te vereisen of **Een van de voorwaarden** om er minstens één te laten overeenkomen. Als je de voorwaarden leeg laat, voldoet elk bericht binnen het bereik van de regel.
+
+- **Van**, **Aan**, **Onderwerp**, **Berichttekst**, **Onderwerp of berichttekst** en **Naam bijlage** ondersteunen **bevat**, **bevat niet**, **komt overeen met patroon** en **komt niet overeen met patroon**. **Van** controleert de naam en het adres van de afzender. **Aan** controleert zowel Aan als Cc.
+- Met **Tag** en **Map** kies je een bestaande tag of map en vergelijk je met **is** of **is niet**.
+- **Heeft bijlage**, **Ongelezen** en **Met ster** gebruiken **Ja** of **Nee**.
+
+In **Van**, **Aan**, **Onderwerp** en **Naam bijlage** kun je waarden scheiden met komma’s om met een van die waarden overeen te komen. Zo komt **Onderwerp** **bevat** `Invoice,Receipt` overeen met een onderwerp dat een van beide woorden bevat.
+
+Om mail te taggen met geneste EN/OF-logica zoals `(A AND B) OR (C AND D)`, maak je één regel per groep. Zet **Overeenkomst** in beide regels op **Alle voorwaarden** en gebruik dezelfde accounts, timing en tag. Pas bijvoorbeeld **Receipts** toe op berichten van `billing@studio.example` met een bijlage, of op berichten van `orders@shop.example` met `Receipt` in het onderwerp.
+
+Regels voor ontvangen mail kunnen werken op mail die binnenkomt in elke map die dit apparaat synchroniseert, behalve Verzonden, Concepten, Prullenbak en Spam. Gebruik **Map** om een map te kiezen waar je provider mail in plaatst.
+
+**Berichttekst** en **Onderwerp of berichttekst** wachten tot het bericht is gedownload. Meron slaat berichten over waarvan de berichttekst nooit wordt gedownload of waarvan de versleutelde inhoud niet kan worden geopend, ook bij negatieve vergelijkingen.
+
+### Patronen en tekstopties
+
+**komt overeen met patroon** en **komt niet overeen met patroon** behandelen de volledige waarde als één hoofdletterongevoelige reguliere expressie. Zo komt `^order #\d{5}` overeen met een onderwerp dat begint met “order #” gevolgd door vijf cijfers. Komma’s maken letterlijk deel uit van een patroon. Meron valideert patronen wanneer je opslaat. Zie de [Rust regex-referentie](https://docs.rs/regex/latest/regex/#syntax) voor de syntaxis en ondersteunde functies.
+
+Gebruik **Accenten negeren** om tekst zoals “Łódź” te laten overeenkomen met `lodz` in een tekstvergelijking of patroon. Gebruik voor **Berichttekst** en **Onderwerp of berichttekst** de optie **Geciteerde tekst overslaan** om eerdere geciteerde berichten in antwoorden buiten beschouwing te laten. Meron behoudt de geciteerde inhoud van doorgestuurde berichten.
+
+</PostSection>
+
+<PostSection>
+
+## Kiezen wanneer een regel wordt uitgevoerd
+
+Kies onder **Wanneer uitvoeren** wanneer een regel voor ontvangen mail actief wordt. Vul waar van toepassing een vertraging of leeftijd in minuten, uren of dagen in.
+
+- **Direct** wordt uitgevoerd wanneer nieuwe mail binnenkomt. Regels die de berichttekst controleren wachten tot deze is gedownload.
+- **Na binnenkomst** start de wachttijd zodra dit apparaat het nieuwe bericht ziet binnenkomen.
+- **Na het lezen** start de wachttijd zodra dit apparaat ziet dat het bericht van ongelezen naar gelezen verandert, inclusief wijzigingen die vanuit andere apps zijn gesynchroniseerd. Als je het weer als ongelezen markeert, vervalt de wachttijd. Opnieuw lezen start een nieuwe vertraging.
+- **Wanneer ouder dan** gebruikt de datum op de e-mail. Hieronder kan ook oudere mail vallen die al in je Inbox staat.
+
+Om inlogcodes op te ruimen, stel je **Onderwerp** in op **bevat** `Sign-in code`. Kies **Na het lezen**, stel de wachttijd in op **5 minuten** en kies **Verplaatsen naar → Prullenbak**. Voeg een **Van**-voorwaarde toe als je dit wilt beperken tot een specifieke dienst.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-after-read.webp"
+  darkSrc="/screenshots/docs/mail-rules-after-read-dark.webp"
+  alt="Regel ingesteld om berichten met Sign-in code in het onderwerp vijf minuten na het lezen naar de Prullenbak te verplaatsen"
+  width={2560}
+  height={1600}
+/>
+
+Om nieuwsbrieven te archiveren, kies je de afzender of de map van de mailinglijst, kies je **Wanneer ouder dan**, stel je de leeftijd in op **30 dagen** en kies je **Verplaatsen naar → Archief**.
+
+Meron controleert regels tijdens het synchroniseren. Als het apparaat offline is of de app is gesloten wanneer een regel moet draaien, kan deze bij een latere synchronisatie worden uitgevoerd. De eerste download van een postvak start geen aankomst- of leestimers voor bestaande mail.
+
+</PostSection>
+
+<PostSection>
+
+## Kiezen wat er gebeurt
+
+Elke regel heeft minstens één actie nodig. Kies **Actie toevoegen** om acties te combineren, zoals een factuur taggen en naar een map kopiëren.
+
+- **Tags toevoegen** past een of meer tags toe. Tags synchroniseren met je mailserver en werken samen met kolommen op het Kanban-bord.
+- **Markeren als gelezen** en **Ster toevoegen** werken het bericht in de huidige map bij.
+- **Kopiëren naar** voegt een kopie toe aan een andere map, inclusief mappen in andere accounts.
+- **Verplaatsen naar** verplaatst het bericht naar Archief, Prullenbak of een andere map, inclusief mappen in andere accounts. Automatische verplaatsingen naar de Prullenbak gebeuren zonder bevestigingsvenster.
+- **Doorsturen naar** stuurt het oorspronkelijke bericht als bijlage naar een of meer adressen.
+
+Meron stuurt door vanaf het account dat het bericht heeft ontvangen en verzendt de doorsturing tijdens het synchroniseren. Gebruik voor doorsturingen die ook werken wanneer Meron is gesloten de doorstuurinstellingen van je mailprovider.
+
+Op desktop kun je een map onder **Lokale mappen** selecteren voor **Kopiëren naar** of **Verplaatsen naar**. Bij kopiëren blijft het origineel op de server staan. Bij verplaatsen wordt eerst een kopie op je computer opgeslagen en gaat het origineel op de server daarna naar de Prullenbak.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-rule-actions.webp"
+  darkSrc="/screenshots/blog/meron-062-rule-actions-dark.webp"
+  alt="Desktop-regeleditor ingesteld om mail met invoice in het onderwerp of de berichttekst te kopiëren naar een lokale map Invoices"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Mail ordenen die je verzendt
+
+Kies onder **Uitvoeren op** voor **Mail die ik verzend** om uitgaande mail te taggen, van een ster te voorzien of te kopiëren. Deze regels gebruiken header- en berichtstatusvoorwaarden. Zo kun je het adres van een klant selecteren met **Aan** en je berichten naar een projectmap kopiëren terwijl de originelen in Verzonden blijven staan.
+
+Regels voor verzonden mail worden direct uitgevoerd zodra nieuwe berichten in Verzonden verschijnen, inclusief berichten die vanuit een andere app zijn verzonden. Gebruik **Uitvoeren op bestaande mail** om een regel toe te passen op berichten die al in Verzonden zijn opgeslagen.
+
+</PostSection>
+
+<PostSection>
+
+## Regels herordenen, pauzeren of delen
+
+Sleep in **Instellingen → Regels** regels in de gewenste volgorde of gebruik **Omhoog** en **Omlaag**. Meron beoordeelt regels van boven naar beneden. Wanneer meerdere regels tegelijk draaien en hetzelfde bericht proberen te verplaatsen, bepaalt de eerste verplaatsing waar het terechtkomt. Gebruik de schakelaar **Regel aan** om een regel te pauzeren en bekijk **Recente activiteit** voor voltooide uitvoeringen of fouten.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-list.webp"
+  darkSrc="/screenshots/docs/mail-rules-list-dark.webp"
+  alt="Regellijst met de factuurregel boven de regel voor inlogcodes, en drie factuurvermeldingen in Recente activiteit"
+  width={2560}
+  height={1600}
+/>
+
+Om een regel te delen, open je deze om te bewerken en kies je **Regel delen** om hem naar het klembord te kopiëren. Kies op de andere installatie **Regel importeren**, plak hem en controleer de accounts, voorwaarden en acties voordat je opslaat. Geïmporteerde regels staan standaard uit. Zet **Regel aan** zodra de regel klaar is.
+
+Om regels en hun volgorde gesynchroniseerd te houden op al je apparaten, schakel je **Regels** in via **Instellingen → Synchronisatie**. Meron gebruikt één apparaat om doorsturingen te verzenden wanneer regelsynchronisatie is ingeschakeld.
+
+</PostSection>
+
+<PostSection>
+
+## Regels beheren met een AI-assistent
+
+Op desktop kunnen assistenten die via MCP met Meron zijn verbonden regels weergeven, maken, bewerken, verwijderen en testen met de machtiging **Mailregels beheren**. Testen telt overeenkomende mail die op het apparaat is opgeslagen zonder de regel toe te passen. Het toepassen van een regel op bestaande overeenkomsten vereist jouw goedkeuring in Meron.
+
+Nieuwe regels die door een assistent worden gemaakt staan standaard uit. Schakel regels met **Wanneer ouder dan** in binnen Meron, zodat je ze kunt controleren voordat ze tijdens het synchroniseren op oudere mail werken.
+
+Geef deze machtiging alleen aan assistenten die je vertrouwt met mail in al je accounts. Hiermee kan een assistent account- en mapgegevens bekijken en regels instellen die mail automatisch kopiëren, verplaatsen of doorsturen.
+
+</PostSection>

@@ -1,0 +1,173 @@
+---
+title: "E-Mail-Regeln"
+summary: "Automatisieren Sie Aktionen für eingehende oder ausgehende E-Mails und wenden Sie Regeln auf bereits vorhandene Nachrichten an."
+section: "E-Mail"
+order: 1
+---
+
+<PostSection>
+
+Mit E-Mail-Regeln legen Sie fest, was Meron tun soll, wenn eine Nachricht bestimmten Bedingungen entspricht. Eine Regel kann für eingehende oder ausgehende E-Mails gelten – entweder für alle Konten oder nur für ausgewählte Konten. Bei eingehenden E-Mails kann die Regel sofort oder nach einer Verzögerung ausgeführt werden.
+
+Regeln laufen auf Ihrem Gerät, während Meron E-Mails synchronisiert. Sie sind auf Desktop, Android und iOS verfügbar.
+
+## Eine Regel erstellen
+
+1. Öffnen Sie **Einstellungen → Regeln** und wählen Sie **Regel hinzufügen**.
+2. Wählen Sie unter **Ausführen für** entweder **Eingehende E-Mails** oder **Gesendete E-Mails**. Mit **Gilt für** schränken Sie die Regel auf bestimmte Konten ein.
+3. Wählen Sie unter **Wenn E-Mail zutrifft** die Option **Bedingung hinzufügen**, um festzulegen, für welche Nachrichten die Regel gilt. Wenn Sie mehrere Bedingungen hinzufügen, bestimmen Sie über **Übereinstimmung**, ob alle oder mindestens eine davon erfüllt sein müssen.
+4. Wählen Sie bei eingehenden E-Mails unter **Wann ausführen** den Zeitpunkt.
+5. Wählen Sie unter **Dann** die Option **Aktion hinzufügen** und legen Sie fest, was Meron tun soll. Speichern Sie mit **Regel hinzufügen**.
+
+### Beispielregel zum Taggen von Rechnungen
+
+Fügen Sie für eingehende E-Mails **Von** **enthält** `billing@studio.example` und **Betreff** **enthält** `Invoice` hinzu. Stellen Sie **Übereinstimmung** auf **Alle Bedingungen**, wählen Sie **Sofort** und nutzen Sie **Tags hinzufügen**, um das Tag `Invoices` zuzuweisen. Sie können die Regel über [Auf vorhandene E-Mails anwenden](#run-on-existing-mail) auch auf Rechnungen anwenden, die bereits im Posteingang liegen.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-editor.webp"
+  darkSrc="/screenshots/docs/mail-rules-editor-dark.webp"
+  alt="Rechnungsregel, die sowohl Absender als auch Betreff prüft, mit ausgewählter Option Sofort und dem Tag Invoices"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="run-on-existing-mail">
+
+## Auf vorhandene E-Mails anwenden
+
+Wählen Sie unter **Einstellungen → Regeln** neben einer aktivierten Regel **Auf vorhandene E-Mails anwenden**. Meron zählt zunächst die passenden Nachrichten, bevor Aktionen ausgeführt werden. Prüfen Sie die Anzahl und wählen Sie **Ausführen**, um die Regel sofort anzuwenden – auch wenn sie normalerweise wartet.
+
+Meron prüft E-Mails, die bereits auf diesem Gerät gespeichert sind. Bei einer Regel für eingehende E-Mails werden der Posteingang sowie alle in **Ordner**-Bedingungen genannten Ordner geprüft. Bei einer Regel für gesendete E-Mails wird der Ordner „Gesendet“ geprüft. Prüft die Regel den Nachrichtentext, zeigt Meron an, wie viele Nachrichten übersprungen wurden, weil ihr Inhalt noch nicht heruntergeladen wurde.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-run-preview.webp"
+  darkSrc="/screenshots/docs/mail-rules-run-preview-dark.webp"
+  alt="Bestätigung für Auf vorhandene E-Mails anwenden mit drei passenden Nachrichten im Posteingang und der Schaltfläche Ausführen"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Bedingungen festlegen
+
+Jede Bedingung prüft einen Teil der Nachricht. Bei mehreren Bedingungen wählen Sie **Alle Bedingungen**, damit jede Zeile zutreffen muss, oder **Beliebige Bedingung**, damit mindestens eine genügt. Bleiben die Bedingungen leer, gilt die Regel für jede Nachricht in ihrem Geltungsbereich.
+
+- **Von**, **An**, **Betreff**, **Nachrichtentext**, **Betreff oder Text** und **Anhangsname** unterstützen **enthält**, **enthält nicht**, **entspricht Muster** und **entspricht nicht Muster**. **Von** prüft Name und Adresse des Absenders. **An** prüft sowohl An als auch Cc.
+- Mit **Tag** und **Ordner** wählen Sie ein vorhandenes Tag oder einen vorhandenen Ordner und vergleichen mit **ist** oder **ist nicht**.
+- **Hat Anhang**, **Ungelesen** und **Mit Stern markiert** akzeptieren **Ja** oder **Nein**.
+
+In **Von**, **An**, **Betreff** und **Anhangsname** können Sie mehrere Werte durch Kommas trennen, um einen beliebigen davon abzugleichen. Zum Beispiel trifft **Betreff** **enthält** `Invoice,Receipt` auf Betreffzeilen zu, die eines der beiden Wörter enthalten.
+
+Um E-Mails mit verschachtelter UND/ODER-Logik wie `(A AND B) OR (C AND D)` zu taggen, erstellen Sie eine Regel pro Gruppe. Stellen Sie in beiden Regeln **Übereinstimmung** auf **Alle Bedingungen** und verwenden Sie dieselben Konten, denselben Zeitpunkt und dasselbe Tag. So weisen Sie beispielsweise das Tag **Receipts** Nachrichten von `billing@studio.example` mit Anhang sowie Nachrichten von `orders@shop.example` mit `Receipt` im Betreff zu.
+
+Regeln für eingehende E-Mails können auf Nachrichten wirken, die in beliebigen auf diesem Gerät synchronisierten Ordnern ankommen – außer Gesendet, Entwürfe, Papierkorb und Spam. Verwenden Sie **Ordner**, um gezielt einen Ordner anzusprechen, in den Ihr Anbieter E-Mails einsortiert.
+
+**Nachrichtentext** und **Betreff oder Text** warten, bis die Nachricht heruntergeladen wurde. Meron überspringt Nachrichten, deren Text nie heruntergeladen wird oder deren verschlüsselten Inhalt die App nicht öffnen kann – auch bei negativen Vergleichen.
+
+### Muster und Textoptionen
+
+**entspricht Muster** und **entspricht nicht Muster** behandeln den gesamten Wert als einen regulären Ausdruck ohne Berücksichtigung der Groß-/Kleinschreibung. Zum Beispiel passt `^order #\d{5}` auf einen Betreff, der mit „order #“ gefolgt von fünf Ziffern beginnt. Kommas sind dabei wörtliche Bestandteile des Musters. Meron prüft Muster beim Speichern. Syntax und unterstützte Funktionen finden Sie in der [Rust-Regex-Referenz](https://docs.rs/regex/latest/regex/#syntax).
+
+Nutzen Sie **Akzente ignorieren**, um Text wie „Łódź“ bei einem Textvergleich oder Muster mit `lodz` abzugleichen. Für **Nachrichtentext** und **Betreff oder Text** blendet **Zitierten Text überspringen** frühere Nachrichten aus, die in Antworten zitiert werden. Zitierte Inhalte in Weiterleitungen behält Meron bei.
+
+</PostSection>
+
+<PostSection>
+
+## Zeitpunkt für die Ausführung wählen
+
+Unter **Wann ausführen** legen Sie fest, wann eine Regel für eingehende E-Mails greift. Geben Sie bei Bedarf eine Verzögerung oder ein Alter in Minuten, Stunden oder Tagen an.
+
+- **Sofort** wird ausgeführt, sobald neue E-Mails eintreffen. Regeln, die den Text prüfen, warten auf dessen Download.
+- **Nach Eingang** startet die Wartezeit, sobald dieses Gerät das Eintreffen der neuen Nachricht erkennt.
+- **Nach dem Lesen** startet die Wartezeit, sobald dieses Gerät erkennt, dass die Nachricht von ungelesen zu gelesen wechselt – einschließlich Änderungen, die von anderen Apps synchronisiert wurden. Das erneute Markieren als ungelesen bricht die Wartezeit ab. Erneutes Lesen startet eine neue Verzögerung.
+- **Wenn älter als** verwendet das Datum der E-Mail. Das kann auch ältere Nachrichten einschließen, die bereits in Ihrem Posteingang liegen.
+
+Um Anmeldecodes aufzuräumen, stellen Sie **Betreff** auf **enthält** `Sign-in code`. Wählen Sie **Nach dem Lesen**, setzen Sie die Wartezeit auf **5 Minuten** und wählen Sie **Verschieben nach → Papierkorb**. Fügen Sie eine **Von**-Bedingung hinzu, wenn Sie die Regel auf einen bestimmten Dienst beschränken möchten.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-after-read.webp"
+  darkSrc="/screenshots/docs/mail-rules-after-read-dark.webp"
+  alt="Regel, die Nachrichten mit Sign-in code im Betreff fünf Minuten nach dem Lesen in den Papierkorb verschiebt"
+  width={2560}
+  height={1600}
+/>
+
+Um Newsletter zu archivieren, filtern Sie nach Absender oder Mailinglisten-Ordner, wählen **Wenn älter als**, stellen das Alter auf **30 Tage** ein und wählen **Verschieben nach → Archiv**.
+
+Meron prüft Regeln während der Synchronisierung. Ist das Gerät offline oder die App geschlossen, wenn eine Regel fällig ist, kann sie bei einer späteren Synchronisierung ausgeführt werden. Der erste Abruf eines Postfachs startet keine Eingangs- oder Lesetimer für bereits vorhandene E-Mails.
+
+</PostSection>
+
+<PostSection>
+
+## Aktionen festlegen
+
+Jede Regel benötigt mindestens eine Aktion. Wählen Sie **Aktion hinzufügen**, um mehrere Aktionen zu kombinieren – etwa eine Rechnung zu taggen und in einen Ordner zu kopieren.
+
+- **Tags hinzufügen** weist ein oder mehrere Tags zu. Tags werden mit Ihrem Mailserver synchronisiert und funktionieren mit Kanban-Board-Spalten.
+- **Als gelesen markieren** und **Mit Stern markieren** aktualisieren die Nachricht in ihrem aktuellen Ordner.
+- **Kopieren nach** legt eine Kopie in einem anderen Ordner ab, auch in Ordnern anderer Konten.
+- **Verschieben nach** verschiebt die Nachricht nach Archiv, Papierkorb oder in einen anderen Ordner, einschließlich Ordnern anderer Konten. Automatisches Verschieben in den Papierkorb erfolgt ohne Rückfrage.
+- **Weiterleiten an** sendet die Originalnachricht als Anhang an eine oder mehrere Adressen.
+
+Meron leitet über das Konto weiter, das die Nachricht empfangen hat, und versendet die Weiterleitung während der Synchronisierung. Für Weiterleitungen, die auch bei geschlossenem Meron laufen, verwenden Sie die Weiterleitungseinstellungen Ihres E-Mail-Anbieters.
+
+Auf dem Desktop können Sie für **Kopieren nach** oder **Verschieben nach** einen Ordner unter **Lokale Ordner** auswählen. Beim Kopieren bleibt das Original auf dem Server erhalten. Beim Verschieben speichert Meron zuerst eine Kopie auf Ihrem Computer und verschiebt danach das Serveroriginal in den Papierkorb.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-rule-actions.webp"
+  darkSrc="/screenshots/blog/meron-062-rule-actions-dark.webp"
+  alt="Desktop-Regeleditor, der E-Mails mit invoice im Betreff oder Nachrichtentext in einen lokalen Ordner Invoices kopiert"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Gesendete E-Mails organisieren
+
+Wählen Sie unter **Ausführen für** die Option **Gesendete E-Mails**, um ausgehende Nachrichten zu taggen, mit einem Stern zu markieren oder zu kopieren. Diese Regeln nutzen Header- und Nachrichtenstatus-Bedingungen. Beispielsweise können Sie die Adresse eines Kunden über **An** abgleichen und Ihre Nachrichten in einen Projektordner kopieren, während die Originale in Gesendet bleiben.
+
+Regeln für gesendete E-Mails laufen sofort, sobald neue Nachrichten in Gesendet erscheinen – auch wenn sie über eine andere App gesendet wurden. Verwenden Sie **Auf vorhandene E-Mails anwenden**, um eine Regel auf bereits in Gesendet gespeicherte Nachrichten anzuwenden.
+
+</PostSection>
+
+<PostSection>
+
+## Regeln neu ordnen, pausieren oder teilen
+
+Unter **Einstellungen → Regeln** ziehen Sie Regeln in die gewünschte Reihenfolge oder nutzen **Nach oben** und **Nach unten**. Meron wertet Regeln von oben nach unten aus. Wenn mehrere Regeln gleichzeitig greifen und dieselbe Nachricht verschieben möchten, entscheidet die erste Verschiebung über das Ziel. Mit dem Schalter **Regel aktiv** pausieren Sie eine Regel, und unter **Letzte Aktivitäten** sehen Sie abgeschlossene Durchläufe oder Fehler.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-list.webp"
+  darkSrc="/screenshots/docs/mail-rules-list-dark.webp"
+  alt="Regelliste mit der Rechnungsregel über der Anmeldecode-Regel und drei Rechnungseinträgen unter Letzte Aktivitäten"
+  width={2560}
+  height={1600}
+/>
+
+Um eine Regel zu teilen, öffnen Sie sie zum Bearbeiten und wählen **Regel teilen**, um sie in die Zwischenablage zu kopieren. Wählen Sie auf der anderen Installation **Regel importieren**, fügen Sie die Regel ein und prüfen Sie Konten, Bedingungen und Aktionen vor dem Speichern. Importierte Regeln sind zunächst ausgeschaltet. Aktivieren Sie **Regel aktiv**, sobald die Regel bereit ist.
+
+Um Regeln und ihre Reihenfolge zwischen Ihren Geräten synchron zu halten, aktivieren Sie **Regeln** unter **Einstellungen → Synchronisierung**. Bei aktivierter Regelsynchronisierung nutzt Meron ein einzelnes Gerät zum Versenden von Weiterleitungen.
+
+</PostSection>
+
+<PostSection>
+
+## Regeln mit einem KI-Assistenten verwalten
+
+Auf dem Desktop können über MCP mit Meron verbundene Assistenten mit der Berechtigung **E-Mail-Regeln verwalten** Regeln auflisten, erstellen, bearbeiten, löschen und testen. Beim Testen werden passende auf dem Gerät gespeicherte Nachrichten gezählt, ohne die Regel auszuführen. Das Anwenden einer Regel auf vorhandene Treffer erfordert Ihre Bestätigung in Meron.
+
+Neue Regeln, die ein Assistent erstellt, sind standardmäßig ausgeschaltet. Aktivieren Sie Regeln vom Typ **Wenn älter als** in Meron, damit Sie sie prüfen können, bevor sie bei der Synchronisierung auf ältere E-Mails wirken.
+
+Erteilen Sie diese Berechtigung nur Assistenten, denen Sie den Zugriff auf E-Mails über alle Ihre Konten hinweg anvertrauen. Sie erlaubt dem Assistenten, Konto- und Ordnerdetails einzusehen sowie Regeln einzurichten, die E-Mails automatisch kopieren, verschieben oder weiterleiten.
+
+</PostSection>

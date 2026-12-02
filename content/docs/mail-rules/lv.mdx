@@ -1,0 +1,173 @@
+---
+title: "Pasta kārtulas"
+summary: "Automatizējiet darbības ienākošajam vai izejošajam pastam un lietojiet kārtulas jau esošajiem ziņojumiem."
+section: "Pasts"
+order: 1
+---
+
+<PostSection>
+
+Pasta kārtulas norāda Meron, ko darīt, kad ziņojums atbilst jūsu iestatītajiem nosacījumiem. Kārtula var attiekties uz ienākošo vai izejošo pastu visos kontos vai tikai jūsu izvēlētajos kontos. Ienākošajam pastam varat iestatīt, lai kārtula darbojas nekavējoties vai pēc aizkaves.
+
+Kārtulas darbojas jūsu ierīcē, kamēr Meron sinhronizē pastu. Tās ir pieejamas datorā, Android un iOS ierīcēs.
+
+## Kārtulas izveide
+
+1. Atveriet **Iestatījumi → Kārtulas** un izvēlieties **Pievienot kārtulu**.
+2. Sadaļā **Palaist** izvēlieties **Saņemtais pasts** vai **Nosūtītais pasts**. Izmantojiet **Attiecas uz**, lai ierobežotu kārtulu konkrētiem kontiem.
+3. Sadaļā **Kad pasts atbilst** izmantojiet **Pievienot nosacījumu**, lai noteiktu, uz kuriem ziņojumiem kārtula attiecas. Ja pievienojat vairākus nosacījumus, izmantojiet **Atbilstība**, lai izvēlētos, vai jāatbilst visiem nosacījumiem vai jebkuram no tiem.
+4. Ienākošajam pastam izmantojiet **Kad palaist**, lai izvēlētos izpildes laiku.
+5. Sadaļā **Tad** izvēlieties **Pievienot darbību** un norādiet, kas Meron jādara. Izvēlieties **Pievienot kārtulu**, lai saglabātu.
+
+### Piemēra kārtula rēķinu atzīmēšanai ar birku
+
+Ienākošajam pastam pievienojiet **No** **satur** `billing@studio.example` un **Temats** **satur** `Invoice`. Iestatiet **Atbilstība** uz **Visi nosacījumi**, izvēlieties **Nekavējoties** un izmantojiet **Pievienot birkas**, lai piešķirtu birku `Invoices`. Kārtulu varat lietot arī rēķiniem, kas jau atrodas Iesūtnē, izmantojot [Palaist esošajam pastam](#run-on-existing-mail).
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-editor.webp"
+  darkSrc="/screenshots/docs/mail-rules-editor-dark.webp"
+  alt="Rēķinu kārtula, kurai nepieciešama gan sūtītāja, gan temata atbilstība, ar atlasītu Nekavējoties un birku Invoices"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="run-on-existing-mail">
+
+## Palaist esošajam pastam
+
+Sadaļā **Iestatījumi → Kārtulas** blakus ieslēgtai kārtulai izvēlieties **Palaist esošajam pastam**. Pirms jebkādu darbību veikšanas Meron saskaita atbilstošos ziņojumus. Pārskatiet skaitu un izvēlieties **Palaist**, lai kārtulu lietotu nekavējoties, pat ja parasti tā paredz gaidīšanu.
+
+Meron pārbauda pastu, kas jau ir saglabāts šajā ierīcē. Saņemtā pasta kārtulai tas pārbauda Iesūtni un visas mapes, kas norādītas tās **Mape** nosacījumos. Nosūtītā pasta kārtulai tas pārbauda mapi Nosūtītie. Ja kārtula pārbauda saturu, Meron parāda, cik ziņojumu tika izlaisti, jo to saturs vēl nebija lejupielādēts.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-run-preview.webp"
+  darkSrc="/screenshots/docs/mail-rules-run-preview-dark.webp"
+  alt="Apstiprinājuma logs Palaist esošajam pastam ar trim atbilstošiem Iesūtnes ziņojumiem un pogu Palaist"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Izvēlieties, kam jāatbilst
+
+Katrs nosacījums pārbauda vienu ziņojuma daļu. Ja ir vairāki nosacījumi, izvēlieties **Visi nosacījumi**, lai pieprasītu visu rindu atbilstību, vai **Jebkurš nosacījums**, lai pietiktu ar vismaz vienu. Ja nosacījumus atstājat tukšus, atbildīs katrs ziņojums kārtulas tvērumā.
+
+- **No**, **Kam**, **Temats**, **Saturs**, **Temats vai saturs** un **Pielikuma nosaukums** atbalsta **satur**, **nesatur**, **atbilst šablonam** un **neatbilst šablonam**. **No** pārbauda sūtītāja vārdu un adresi. **Kam** pārbauda gan Kam, gan kopijas (Cc) laukus.
+- **Birka** un **Mape** ļauj izvēlēties esošu birku vai mapi un salīdzināt ar **ir** vai **nav**.
+- **Ir pielikums**, **Nelasīts** un **Ar zvaigznīti** pieņem **Jā** vai **Nē**.
+
+Laukos **No**, **Kam**, **Temats** un **Pielikuma nosaukums** atdaliet vērtības ar komatiem, lai atbilstu jebkurai no tām. Piemēram, **Temats** **satur** `Invoice,Receipt` atbilst tematam, kas satur jebkuru no abiem vārdiem.
+
+Lai atzīmētu pastu ar birkām, izmantojot ligzdotu UN/VAI loģiku, piemēram, `(A AND B) OR (C AND D)`, izveidojiet pa vienai kārtulai katrai grupai. Abās kārtulās iestatiet **Atbilstība** uz **Visi nosacījumi** un izmantojiet tos pašus kontus, laiku un birku. Piemēram, piešķiriet birku **Receipts** ziņojumiem no `billing@studio.example`, kuriem ir pielikums, vai ziņojumiem no `orders@shop.example`, kuru tematā ir `Receipt`.
+
+Saņemtā pasta kārtulas var darboties ar pastu, kas pienāk jebkurā šajā ierīcē sinhronizētā mapē, izņemot Nosūtītie, Melnraksti, Miskaste un Surogātpasts. Izmantojiet **Mape**, lai atlasītu mapi, kurā jūsu pasta pakalpojumu sniedzējs ievieto ziņojumus.
+
+**Saturs** un **Temats vai saturs** gaida ziņojuma lejupielādi. Meron izlaiž ziņojumus, kuru saturs tā arī netiek lejupielādēts vai kuru šifrēto saturu nevar atvērt, arī negatīvos salīdzinājumos.
+
+### Šabloni un teksta opcijas
+
+**atbilst šablonam** un **neatbilst šablonam** visu vērtību apstrādā kā vienu reģistrnejutīgu regulāro izteiksmi. Piemēram, `^order #\d{5}` atbilst tematam, kas sākas ar “order #”, kam seko pieci cipari. Komati ir šablona burtiska daļa. Saglabājot Meron pārbauda šablonu pareizību. Sintaksi un atbalstītās iespējas skatiet [Rust regulāro izteiksmju uzziņā](https://docs.rs/regex/latest/regex/#syntax).
+
+Izmantojiet **Ignorēt diakritiskās zīmes**, lai teksta salīdzinājumā vai šablonā tādu tekstu kā “Łódź” salīdzinātu ar `lodz`. Laukos **Saturs** un **Temats vai saturs** izmantojiet **Izlaist citēto tekstu**, lai neiekļautu atbildēs citētos iepriekšējos ziņojumus. Pārsūtītajos ziņojumos Meron saglabā citēto saturu.
+
+</PostSection>
+
+<PostSection>
+
+## Izvēlieties, kad kārtula darbojas
+
+Sadaļā **Kad palaist** izvēlieties, kad saņemtā pasta kārtula stājas spēkā. Ja nepieciešams, ievadiet aizkavi vai vecumu minūtēs, stundās vai dienās.
+
+- **Nekavējoties** darbojas, kad pienāk jauns pasts. Kārtulas, kas pārbauda saturu, gaida tā lejupielādi.
+- **Pēc saņemšanas** sāk gaidīšanu brīdī, kad šī ierīce pamana jaunā ziņojuma saņemšanu.
+- **Pēc izlasīšanas** sāk gaidīšanu brīdī, kad šī ierīce redz, ka ziņojums no nelasīta kļūst par lasītu, tostarp pēc izmaiņām, kas sinhronizētas no citām lietotnēm. Atzīmējot to kā nelasītu, gaidīšana tiek atcelta. Lasot vēlreiz, sākas jauna aizkave.
+- **Kad vecāks par** izmanto e-pasta datumu. Tas var ietvert arī vecāku pastu, kas jau atrodas Iesūtnē.
+
+Lai iztīrītu pierakstīšanās kodus, iestatiet **Temats** uz **satur** `Sign-in code`. Izvēlieties **Pēc izlasīšanas**, iestatiet gaidīšanu uz **5 minūtes** un izvēlieties **Pārvietot uz → Miskaste**. Pievienojiet nosacījumu **No**, ja vēlaties to ierobežot ar konkrētu pakalpojumu.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-after-read.webp"
+  darkSrc="/screenshots/docs/mail-rules-after-read-dark.webp"
+  alt="Kārtula, kas iestatīta pārvietot ziņojumus ar Sign-in code tematā uz Miskasti piecas minūtes pēc izlasīšanas"
+  width={2560}
+  height={1600}
+/>
+
+Lai arhivētu jaunumus, norādiet sūtītāju vai adresātu saraksta mapi, izvēlieties **Kad vecāks par**, iestatiet vecumu uz **30 dienas** un izvēlieties **Pārvietot uz → Arhīvs**.
+
+Meron pārbauda kārtulas sinhronizācijas laikā. Ja brīdī, kad kārtulai jānostrādā, ierīce ir bezsaistē vai lietotne ir aizvērta, tā var nostrādāt nākamajā sinhronizācijā. Sākotnējā pastkastes lejupielāde nesāk saņemšanas vai izlasīšanas taimerus esošajam pastam.
+
+</PostSection>
+
+<PostSection>
+
+## Izvēlieties, kas notiek
+
+Katrai kārtulai nepieciešama vismaz viena darbība. Izvēlieties **Pievienot darbību**, lai apvienotu vairākas darbības, piemēram, pievienotu rēķinam birku un nokopētu to mapē.
+
+- **Pievienot birkas** piešķir vienu vai vairākas birkas. Birkas sinhronizējas ar jūsu pasta serveri un darbojas kopā ar Kanban tāfeles kolonnām.
+- **Atzīmēt kā lasītu** un **Pievienot zvaigznīti** atjaunina ziņojumu tā pašreizējā mapē.
+- **Kopēt uz** pievieno kopiju citā mapē, tostarp citu kontu mapēs.
+- **Pārvietot uz** pārvieto ziņojumu uz Arhīvu, Miskasti vai citu mapi, tostarp citu kontu mapēm. Automātiska pārvietošana uz Miskasti notiek bez apstiprinājuma pieprasījuma.
+- **Pārsūtīt uz** nosūta sākotnējo ziņojumu kā pielikumu vienai vai vairākām adresēm.
+
+Meron pārsūta no konta, kas saņēma ziņojumu, un nosūta pārsūtījumu sinhronizācijas laikā. Lai pārsūtīšana darbotos arī tad, kad Meron ir aizvērts, izmantojiet pasta pakalpojumu sniedzēja pārsūtīšanas iestatījumus.
+
+Datorā darbībai **Kopēt uz** vai **Pārvietot uz** varat izvēlēties mapi sadaļā **Vietējās mapes**. Kopēšana saglabā oriģinālu serverī. Pārvietošana vispirms saglabā kopiju jūsu datorā un pēc tam pārvieto servera oriģinālu uz Miskasti.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-rule-actions.webp"
+  darkSrc="/screenshots/blog/meron-062-rule-actions-dark.webp"
+  alt="Datora kārtulu redaktors, kas iestatīts kopēt pastu ar invoice tematā vai saturā uz vietējo mapi Invoices"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Sakārtojiet nosūtīto pastu
+
+Sadaļā **Palaist** izvēlieties **Nosūtītais pasts**, lai izejošajam pastam pievienotu birkas, zvaigznīti vai nokopētu to. Šīs kārtulas izmanto galvenes un ziņojuma stāvokļa nosacījumus. Piemēram, salīdziniet klienta adresi laukā **Kam** un kopējiet ziņojumus projekta mapē, oriģinālus saglabājot mapē Nosūtītie.
+
+Nosūtītā pasta kārtulas darbojas nekavējoties, kad mapē Nosūtītie parādās jauni ziņojumi, tostarp no citas lietotnes nosūtītie. Izmantojiet **Palaist esošajam pastam**, lai kārtulu lietotu ziņojumiem, kas jau glabājas mapē Nosūtītie.
+
+</PostSection>
+
+<PostSection>
+
+## Mainiet kārtulu secību, pauzējiet vai kopīgojiet tās
+
+Sadaļā **Iestatījumi → Kārtulas** velciet kārtulas vajadzīgajā secībā vai izmantojiet **Pārvietot uz augšu** un **Pārvietot uz leju**. Meron izvērtē kārtulas no augšas uz leju. Ja vienlaikus nostrādā vairākas kārtulas un mēģina pārvietot to pašu ziņojumu, galamērķi nosaka pirmā pārvietošana. Izmantojiet slēdzi **Kārtula ieslēgta**, lai kārtulu apturētu, un sadaļā **Nesenās darbības** pārbaudiet pabeigtās izpildes vai kļūdas.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-list.webp"
+  darkSrc="/screenshots/docs/mail-rules-list-dark.webp"
+  alt="Kārtulu saraksts ar rēķinu kārtulu virs pierakstīšanās koda kārtulas un trim rēķinu ierakstiem sadaļā Nesenās darbības"
+  width={2560}
+  height={1600}
+/>
+
+Lai kopīgotu kārtulu, atveriet to rediģēšanai un izvēlieties **Kopīgot kārtulu**, lai to nokopētu starpliktuvē. Citā instalācijā izvēlieties **Importēt kārtulu**, ielīmējiet to un pirms saglabāšanas pārskatiet kontus, nosacījumus un darbības. Importētās kārtulas sākotnēji ir izslēgtas. Kad kārtula ir gatava, ieslēdziet **Kārtula ieslēgta**.
+
+Lai kārtulas un to secība būtu sinhronizētas visās jūsu ierīcēs, ieslēdziet **Kārtulas** sadaļā **Iestatījumi → Sinhronizācija**. Kad kārtulu sinhronizācija ir ieslēgta, Meron pārsūtīšanai izmanto tikai vienu ierīci.
+
+</PostSection>
+
+<PostSection>
+
+## Pārvaldiet kārtulas ar MI asistentu
+
+Datorā asistenti, kas savienoti ar Meron, izmantojot MCP, ar atļauju **Pārvaldīt pasta kārtulas** var uzskaitīt, izveidot, rediģēt, dzēst un pārbaudīt kārtulas. Pārbaude saskaita ierīcē saglabātos atbilstošos ziņojumus, nelietojot kārtulu. Lai kārtulu lietotu esošajiem atbilstošajiem ziņojumiem, nepieciešams jūsu apstiprinājums lietotnē Meron.
+
+Jaunas asistenta izveidotas kārtulas pēc noklusējuma ir izslēgtas. Kārtulas ar nosacījumu **Kad vecāks par** ieslēdziet lietotnē Meron, kur varat tās pārskatīt, pirms tās sinhronizācijas laikā iedarbojas uz vecāku pastu.
+
+Piešķiriet šo atļauju tikai tiem asistentiem, kuriem uzticat pastu visos savos kontos. Tā ļauj asistentam skatīt kontu un mapju informāciju un iestatīt kārtulas, kas automātiski kopē, pārvieto vai pārsūta pastu.
+
+</PostSection>

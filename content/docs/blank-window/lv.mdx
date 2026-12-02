@@ -1,0 +1,64 @@
+---
+title: "Balts vai tukšs logs operētājsistēmā Linux"
+summary: "Izmēģiniet WebKitGTK attēlošanas risinājumu, ja Meron atveras ar baltu vai tukšu logu."
+section: "Problēmu novēršana"
+order: 1
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Ja Meron operētājsistēmā Linux atveras, bet logs paliek balts vai tukšs, mēģiniet to palaist ar atspējotu WebKitGTK DMA-BUF renderētāju. Tas var palīdzēt grafikas saderības problēmu gadījumā, tostarp dažās NVIDIA konfigurācijās. Tas pats risinājums palīdzēja arī pret palaišanas kļūdu sistēmā Bazzite KDE. [Wails Linux problēmu novēršana](https://github.com/wailsapp/wails/blob/14b54b78469e4d2140e3aaabe1ad01d5507af93f/docs/mpress/content/guides/build/linux.md?plain=1#L212) · [Meron palaišanas ziņojums](https://github.com/nonbili/meron/issues/179)
+
+## Izmēģiniet vienai palaišanai
+
+Pilnībā aizveriet Meron, tostarp no sistēmas teknes, ja lietotne joprojām darbojas fonā. Atveriet termināli un palaidiet komandu, kas atbilst jūsu instalācijai.
+
+### Flatpak
+
+```sh
+flatpak run --env=WEBKIT_DISABLE_DMABUF_RENDERER=1 \
+  jp.nonbili.meron
+```
+
+### AppImage vai tar arhīvs
+
+Palaidiet komandu mapē, kurā atrodas jūsu AppImage fails. Tar arhīva gadījumā norādiet ceļu uz atpakoto Meron izpildāmo failu.
+
+```sh
+WEBKIT_DISABLE_DMABUF_RENDERER=1 \
+  ./meron-linux-amd64.AppImage
+```
+
+Ja logs joprojām ir tukšs, aizveriet Meron un atkārtojiet to pašu komandu ar `WEBKIT_DISABLE_DMABUF_RENDERER=0`. Tas ļauj WebKitGTK izmantot DMA-BUF tur, kur tas tiek atbalstīts, arī NVIDIA konfigurācijās, kur Wails to pēc noklusējuma atspējo. Kāds Meron lietotājs ziņoja, ka `0` palīdzēja arī pret lēnu saskarni. [Wails Linux problēmu novēršana](https://docs-preview.wails.io/guides/build/linux/#blank-or-white-window-on-nvidia-gpu) · [Meron veiktspējas ziņojums](https://github.com/nonbili/meron/issues/168#issuecomment-7072104845)
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Saglabājiet risinājumu Flatpak versijai
+
+Ja pēc pārbaudes saskarne parādās, varat saglabāt šo iestatījumu lietotnei Meron, lai tas darbotos arī tad, kad atverat lietotni no palaidēja. Tālāk redzamais piemērs saglabā vērtību `1`. Izmantojiet `0`, ja darbojās tā.
+
+```sh
+flatpak override --user \
+  --env=WEBKIT_DISABLE_DMABUF_RENDERER=1 \
+  jp.nonbili.meron
+```
+
+Pēc Meron vai Flatpak izpildlaika atjauninājuma varat notīrīt šo iestatījumu un vēlreiz izmēģināt parastu palaišanu.
+
+```sh
+flatpak override --user \
+  --unset-env=WEBKIT_DISABLE_DMABUF_RENDERER \
+  jp.nonbili.meron
+```
+
+</PostSection>
+
+<PostSection>
+
+## Ja logs joprojām ir tukšs
+
+Norādiet savu Meron versiju, instalēšanas veidu, Linux distribūciju, darbvirsmas vidi, vai izmantojat Wayland vai X11, kā arī grafikas karti un draiveri. Uzrakstiet, vai logs paliek atvērts vai aizveras, un pievienojiet būtiskās termināļa kļūdas bez personiskās informācijas. [Ziņot par Meron problēmu](https://github.com/nonbili/meron/issues/new)
+
+</PostSection>

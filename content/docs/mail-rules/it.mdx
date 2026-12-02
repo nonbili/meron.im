@@ -1,0 +1,173 @@
+---
+title: "Regole di posta"
+summary: "Automatizza azioni sulla posta in arrivo o in uscita e applica regole ai messaggi che hai già."
+section: "Posta"
+order: 1
+---
+
+<PostSection>
+
+Le regole di posta indicano a Meron cosa fare quando un messaggio corrisponde alle condizioni che imposti. Una regola può applicarsi alla posta in arrivo o in uscita, su tutti gli account o solo sugli account che scegli. Per la posta in arrivo, puoi far agire la regola subito o dopo un ritardo.
+
+Le regole vengono eseguite sul tuo dispositivo mentre Meron sincronizza la posta. Sono disponibili su desktop, Android e iOS.
+
+## Crea una regola
+
+1. Apri **Impostazioni → Regole** e scegli **Aggiungi regola**.
+2. Sotto **Esegui su**, scegli **Posta che ricevo** o **Posta che invio**. Usa **Si applica a** per limitare la regola ad account specifici.
+3. Sotto **Quando la posta corrisponde**, usa **Aggiungi condizione** per scegliere a quali messaggi applicare la regola. Se aggiungi più condizioni, usa **Corrispondenza** per scegliere se devono corrispondere tutte o almeno una.
+4. Per la posta in arrivo, usa **Quando eseguire** per scegliere la tempistica.
+5. Sotto **Allora**, scegli **Aggiungi azione** e seleziona cosa deve fare Meron. Scegli **Aggiungi regola** per salvare.
+
+### Esempio di regola per taggare le fatture
+
+Per la posta in arrivo, aggiungi **Da** **contiene** `billing@studio.example` e **Oggetto** **contiene** `Invoice`. Imposta **Corrispondenza** su **Tutte le condizioni**, scegli **Subito** e usa **Aggiungi tag** per applicare il tag `Invoices`. Puoi anche applicare la regola alle fatture già presenti nella Posta in arrivo con [Esegui sulla posta esistente](#run-on-existing-mail).
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-editor.webp"
+  darkSrc="/screenshots/docs/mail-rules-editor-dark.webp"
+  alt="Regola per fatture che richiede la corrispondenza di mittente e oggetto, con Subito selezionato e Invoices come tag"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="run-on-existing-mail">
+
+## Esegui sulla posta esistente
+
+In **Impostazioni → Regole**, scegli **Esegui sulla posta esistente** accanto a una regola attiva. Meron conta i messaggi corrispondenti prima di applicare qualsiasi azione. Controlla il conteggio e scegli **Esegui** per applicare subito la regola, anche se normalmente prevede un'attesa.
+
+Meron controlla la posta già archiviata su questo dispositivo. Per una regola sulla posta ricevuta, controlla la Posta in arrivo e le cartelle indicate nelle sue condizioni **Cartella**. Per una regola sulla posta inviata, controlla Posta inviata. Se la regola controlla il corpo del messaggio, Meron segnala quanti messaggi sono stati saltati perché il corpo non era ancora stato scaricato.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-run-preview.webp"
+  darkSrc="/screenshots/docs/mail-rules-run-preview-dark.webp"
+  alt="Conferma di Esegui sulla posta esistente che mostra tre messaggi corrispondenti nella Posta in arrivo e un pulsante Esegui"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Scegli cosa corrisponde
+
+Ogni condizione controlla una parte del messaggio. Con più condizioni, scegli **Tutte le condizioni** per richiedere che ogni riga corrisponda oppure **Qualsiasi condizione** per farne corrispondere almeno una. Lasciare le condizioni vuote corrisponde a ogni messaggio nell'ambito della regola.
+
+- **Da**, **A**, **Oggetto**, **Corpo**, **Oggetto o corpo** e **Nome allegato** supportano **contiene**, **non contiene**, **corrisponde al pattern** e **non corrisponde al pattern**. **Da** controlla il nome e l'indirizzo del mittente. **A** controlla sia A che Cc.
+- **Tag** e **Cartella** ti consentono di scegliere un tag o una cartella esistente e confrontarlo con **è** o **non è**.
+- **Ha allegati**, **Non letto** e **Con stella** accettano **Sì** o **No**.
+
+In **Da**, **A**, **Oggetto** e **Nome allegato**, separa i valori con virgole per trovare una corrispondenza con uno qualsiasi di essi. Ad esempio, **Oggetto** **contiene** `Invoice,Receipt` corrisponde a un oggetto che contiene l'una o l'altra parola.
+
+Per taggare la posta usando logica AND/OR annidata come `(A AND B) OR (C AND D)`, crea una regola per ciascun gruppo. Imposta **Corrispondenza** su **Tutte le condizioni** in entrambe le regole e usa gli stessi account, la stessa tempistica e lo stesso tag. Ad esempio, applica **Receipts** ai messaggi da `billing@studio.example` che hanno un allegato, oppure ai messaggi da `orders@shop.example` con `Receipt` nell'oggetto.
+
+Le regole sulla posta ricevuta possono agire sui messaggi in arrivo in qualsiasi cartella sincronizzata da questo dispositivo, tranne Posta inviata, Bozze, Cestino e Posta indesiderata. Usa **Cartella** per puntare a una cartella in cui il tuo provider smista la posta.
+
+**Corpo** e **Oggetto o corpo** attendono il download del messaggio. Meron salta i messaggi il cui corpo non viene mai scaricato o il cui contenuto crittografato non può aprire, anche per i confronti negativi.
+
+### Pattern e opzioni di testo
+
+**corrisponde al pattern** e **non corrisponde al pattern** trattano l'intero valore come una singola espressione regolare senza distinzione tra maiuscole e minuscole. Ad esempio, `^order #\d{5}` corrisponde a un oggetto che inizia con “order #” seguito da cinque cifre. Le virgole fanno parte letteralmente del pattern. Meron convalida i pattern al momento del salvataggio. Per sintassi e funzionalità supportate, consulta il [riferimento regex di Rust](https://docs.rs/regex/latest/regex/#syntax).
+
+Usa **Ignora accenti** per far corrispondere testi come “Łódź” con `lodz` in un confronto di testo o pattern. Per **Corpo** e **Oggetto o corpo**, usa **Salta testo citato** per escludere i messaggi precedenti citati nelle risposte. Meron mantiene il contenuto citato negli inoltri.
+
+</PostSection>
+
+<PostSection>
+
+## Scegli quando eseguire una regola
+
+Sotto **Quando eseguire**, scegli quando entra in azione una regola sulla posta ricevuta. Inserisci un ritardo o un'età in minuti, ore o giorni dove previsto.
+
+- **Subito** viene eseguita all'arrivo di nuova posta. Le regole che controllano il corpo attendono che venga scaricato.
+- **Dopo l'arrivo** avvia l'attesa quando questo dispositivo rileva l'arrivo del nuovo messaggio.
+- **Dopo la lettura** avvia l'attesa quando questo dispositivo vede il messaggio passare da non letto a letto, incluse le modifiche sincronizzate da altre app. Segnarlo come non letto annulla l'attesa. Leggerlo di nuovo avvia un nuovo ritardo.
+- **Quando è più vecchio di** usa la data dell'email. Può includere posta meno recente già presente nella Posta in arrivo.
+
+Per ripulire i codici di accesso, imposta **Oggetto** su **contiene** `Sign-in code`. Scegli **Dopo la lettura**, imposta l'attesa su **5 minuti** e scegli **Sposta in → Cestino**. Aggiungi una condizione **Da** se vuoi limitare la regola a un servizio specifico.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-after-read.webp"
+  darkSrc="/screenshots/docs/mail-rules-after-read-dark.webp"
+  alt="Regola impostata per spostare nel Cestino i messaggi con Sign-in code nell'oggetto cinque minuti dopo la lettura"
+  width={2560}
+  height={1600}
+/>
+
+Per archiviare le newsletter, trova una corrispondenza per mittente o cartella della mailing list, scegli **Quando è più vecchio di**, imposta l'età su **30 giorni** e scegli **Sposta in → Archivio**.
+
+Meron controlla le regole durante la sincronizzazione. Se il dispositivo è offline o l'app è chiusa quando una regola giunge a scadenza, può agire in una sincronizzazione successiva. Il download iniziale della casella di posta non avvia timer di arrivo o di lettura per la posta esistente.
+
+</PostSection>
+
+<PostSection>
+
+## Scegli cosa succede
+
+Ogni regola richiede almeno un'azione. Scegli **Aggiungi azione** per combinare più azioni, come taggare una fattura e copiarla in una cartella.
+
+- **Aggiungi tag** applica uno o più tag. I tag si sincronizzano con il server di posta e funzionano con le colonne della bacheca Kanban.
+- **Segna come letto** e **Aggiungi stella** aggiornano il messaggio nella cartella corrente.
+- **Copia in** aggiunge una copia in un'altra cartella, incluse cartelle di altri account.
+- **Sposta in** sposta il messaggio in Archivio, Cestino o un'altra cartella, incluse cartelle di altri account. Gli spostamenti automatici nel Cestino avvengono senza richiesta di conferma.
+- **Inoltra a** invia il messaggio originale come allegato a uno o più indirizzi.
+
+Meron inoltra dall'account che ha ricevuto il messaggio e invia l'inoltro durante la sincronizzazione. Per un inoltro attivo anche quando Meron è chiuso, usa le impostazioni di inoltro del tuo provider di posta.
+
+Su desktop, puoi selezionare una cartella sotto **Cartelle locali** per **Copia in** o **Sposta in**. La copia mantiene l'originale sul server. Lo spostamento salva prima una copia sul computer e poi sposta l'originale sul server nel Cestino.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-rule-actions.webp"
+  darkSrc="/screenshots/blog/meron-062-rule-actions-dark.webp"
+  alt="Editor delle regole desktop impostato per copiare la posta contenente invoice nell'oggetto o nel corpo in una cartella locale Invoices"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Organizza la posta che invii
+
+Sotto **Esegui su**, scegli **Posta che invio** per taggare, aggiungere una stella o copiare la posta in uscita. Queste regole usano condizioni basate sulle intestazioni e sullo stato del messaggio. Ad esempio, trova l'indirizzo di un cliente con **A** e copia i tuoi messaggi in una cartella di progetto mantenendo gli originali in Posta inviata.
+
+Le regole sulla posta inviata vengono eseguite subito quando nuovi messaggi compaiono in Posta inviata, inclusi i messaggi inviati da un'altra app. Usa **Esegui sulla posta esistente** per applicare una regola ai messaggi già archiviati in Posta inviata.
+
+</PostSection>
+
+<PostSection>
+
+## Riordina, metti in pausa o condividi le regole
+
+In **Impostazioni → Regole**, trascina le regole per ordinarle oppure usa **Sposta su** e **Sposta giù**. Meron valuta le regole dall'alto verso il basso. Quando più regole vengono eseguite insieme e provano a spostare lo stesso messaggio, il primo spostamento decide la destinazione. Usa l'interruttore **Regola attiva** per mettere in pausa una regola e controlla **Attività recente** per vedere le esecuzioni completate o eventuali errori.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-list.webp"
+  darkSrc="/screenshots/docs/mail-rules-list-dark.webp"
+  alt="Elenco delle regole che mostra la regola per fatture sopra la regola per codici di accesso, con tre voci relative alle fatture in Attività recente"
+  width={2560}
+  height={1600}
+/>
+
+Per condividere una regola, aprila in modifica e scegli **Condividi regola** per copiarla negli appunti. Sull'altra installazione, scegli **Importa regola**, incollala e controlla account, condizioni e azioni prima di salvare. Le regole importate iniziano disattivate. Attiva **Regola attiva** quando la regola è pronta.
+
+Per mantenere sincronizzati le regole e il loro ordine tra i tuoi dispositivi, abilita **Regole** in **Impostazioni → Sincronizzazione**. Meron usa un solo dispositivo per inviare gli inoltri quando la sincronizzazione delle regole è attiva.
+
+</PostSection>
+
+<PostSection>
+
+## Gestisci le regole con un assistente IA
+
+Su desktop, gli assistenti collegati a Meron tramite MCP possono elencare, creare, modificare, eliminare e testare regole con il permesso **Gestisci regole di posta**. Il test conta i messaggi corrispondenti archiviati sul dispositivo senza applicare la regola. Applicare una regola alle corrispondenze esistenti richiede la tua approvazione in Meron.
+
+Le nuove regole create da un assistente iniziano disattivate per impostazione predefinita. Attiva le regole **Quando è più vecchio di** in Meron, dove puoi controllarle prima che agiscano sulla posta più vecchia durante la sincronizzazione.
+
+Concedi questo permesso solo agli assistenti di cui ti fidi per la posta di tutti i tuoi account. Consente a un assistente di vedere i dettagli di account e cartelle e di impostare regole che copiano, spostano o inoltrano la posta automaticamente.
+
+</PostSection>

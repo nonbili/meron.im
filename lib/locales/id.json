@@ -2,6 +2,7 @@
   "nav.features": "Fitur",
   "nav.security": "Keamanan",
   "nav.themes": "Tema",
+  "nav.docs": "Dokumentasi",
   "nav.download": "Unduh",
   "footer.privacy": "Privasi",
   "footer.terms": "Ketentuan",
@@ -118,5 +119,9 @@
   "privacy.retention.permissionsLink": "Izin Akun Google",
   "privacy.changes.title": "Perubahan dan kontak",
   "privacy.changes.body1": "Kami memublikasikan pembaruan kebijakan ini di halaman ini dan memperbarui tanggal di atas. Jika kami mengubah cara kami menggunakan data pengguna Google, kami akan memberi tahu pengguna yang terdampak dan meminta persetujuan mereka sebelum menggunakan data dengan cara baru tersebut.",
-  "privacy.changes.body2": "Untuk pertanyaan privasi atau permintaan tentang data yang telah Anda bagikan dengan Nonbili, hubungi {emailLink}."
+  "privacy.changes.body2": "Untuk pertanyaan privasi atau permintaan tentang data yang telah Anda bagikan dengan Nonbili, hubungi {emailLink}.",
+  "docs.eyebrow": "Dokumentasi",
+  "docs.subtitle": "Panduan referensi untuk memaksimalkan Meron di desktop dan perangkat seluler.",
+  "docs.readGuide": "Baca panduan",
+  "docs.allDocs": "Semua dokumentasi"
 }

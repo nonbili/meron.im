@@ -1,0 +1,173 @@
+---
+title: "Reguły poczty"
+summary: "Automatyzuj działania dla poczty przychodzącej lub wychodzącej i stosuj reguły do wiadomości, które już masz."
+section: "Poczta"
+order: 1
+---
+
+<PostSection>
+
+Reguły poczty określają, co Meron ma zrobić, gdy wiadomość spełnia ustawione przez Ciebie warunki. Reguła może dotyczyć poczty przychodzącej lub wychodzącej, wszystkich kont albo tylko wybranych. W przypadku poczty przychodzącej reguła może zadziałać od razu lub po opóźnieniu.
+
+Reguły działają na Twoim urządzeniu podczas synchronizacji poczty przez Meron. Są dostępne na komputerze, Androidzie i iOS.
+
+## Tworzenie reguły
+
+1. Otwórz **Ustawienia → Reguły** i wybierz **Dodaj regułę**.
+2. W sekcji **Uruchom dla** wybierz **Poczta, którą odbieram** lub **Poczta, którą wysyłam**. Użyj opcji **Dotyczy**, aby ograniczyć regułę do wybranych kont.
+3. W sekcji **Gdy poczta spełnia** użyj **Dodaj warunek**, aby wskazać wiadomości objęte regułą. Jeśli dodasz kilka warunków, użyj opcji **Dopasowanie**, aby wybrać, czy muszą być spełnione wszystkie, czy dowolny z nich.
+4. Dla poczty przychodzącej użyj **Kiedy uruchomić**, aby ustawić moment działania.
+5. W sekcji **Następnie** wybierz **Dodaj akcję** i wskaż, co Meron ma zrobić. Wybierz **Dodaj regułę**, aby zapisać.
+
+### Przykładowa reguła do tagowania faktur
+
+Dla poczty przychodzącej dodaj warunek **Od** **zawiera** `billing@studio.example` oraz **Temat** **zawiera** `Invoice`. Ustaw **Dopasowanie** na **Wszystkie warunki**, wybierz **Od razu** i użyj **Dodaj tagi**, aby nadać tag `Invoices`. Możesz też zastosować regułę do faktur, które są już w Skrzynce odbiorczej, korzystając z opcji [Uruchom dla istniejącej poczty](#run-on-existing-mail).
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-editor.webp"
+  darkSrc="/screenshots/docs/mail-rules-editor-dark.webp"
+  alt="Reguła dla faktur wymagająca dopasowania nadawcy i tematu, z wybraną opcją Od razu oraz tagiem Invoices"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="run-on-existing-mail">
+
+## Uruchom dla istniejącej poczty
+
+W sekcji **Ustawienia → Reguły** wybierz **Uruchom dla istniejącej poczty** obok włączonej reguły. Meron policzy pasujące wiadomości przed wykonaniem jakichkolwiek akcji. Sprawdź wynik i wybierz **Uruchom**, aby zastosować regułę od razu, nawet jeśli zwykle działa z opóźnieniem.
+
+Meron sprawdza pocztę zapisaną już na tym urządzeniu. Dla reguły poczty przychodzącej sprawdza Skrzynkę odbiorczą oraz wszystkie foldery wskazane w jej warunkach **Folder**. Dla reguły poczty wysłanej sprawdza folder Wysłane. Jeśli reguła sprawdza treść, Meron informuje, ile wiadomości pominięto, ponieważ ich treść nie została jeszcze pobrana.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-run-preview.webp"
+  darkSrc="/screenshots/docs/mail-rules-run-preview-dark.webp"
+  alt="Potwierdzenie opcji Uruchom dla istniejącej poczty pokazujące trzy pasujące wiadomości w Skrzynce odbiorczej i przycisk Uruchom"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Wybór warunków dopasowania
+
+Każdy warunek sprawdza jedną część wiadomości. Przy wielu warunkach wybierz **Wszystkie warunki**, aby wymagać spełnienia każdego wiersza, lub **Dowolny warunek**, aby wystarczyło dopasowanie przynajmniej jednego. Pozostawienie warunków pustych dopasowuje każdą wiadomość w zakresie reguły.
+
+- **Od**, **Do**, **Temat**, **Treść**, **Temat lub treść** oraz **Nazwa załącznika** obsługują opcje **zawiera**, **nie zawiera**, **pasuje do wzorca** i **nie pasuje do wzorca**. **Od** sprawdza nazwę i adres nadawcy. **Do** sprawdza zarówno pole Do, jak i DW.
+- **Tag** i **Folder** pozwalają wybrać istniejący tag lub folder i porównać go za pomocą **jest** albo **nie jest**.
+- **Ma załącznik**, **Nieprzeczytane** i **Oznaczone gwiazdką** przyjmują wartość **Tak** lub **Nie**.
+
+W polach **Od**, **Do**, **Temat** i **Nazwa załącznika** rozdzielaj wartości przecinkami, aby dopasować dowolną z nich. Na przykład **Temat** **zawiera** `Invoice,Receipt` dopasuje temat zawierający którekolwiek z tych słów.
+
+Aby tagować pocztę przy użyciu zagnieżdżonej logiki ORAZ/LUB, np. `(A AND B) OR (C AND D)`, utwórz jedną regułę dla każdej grupy. W obu regułach ustaw **Dopasowanie** na **Wszystkie warunki** i wybierz te same konta, moment uruchomienia oraz tag. Możesz na przykład nadawać tag **Receipts** wiadomościom od `billing@studio.example` z załącznikiem albo wiadomościom od `orders@shop.example` zawierającym `Receipt` w temacie.
+
+Reguły poczty przychodzącej mogą działać na wiadomościach trafiających do dowolnego folderu synchronizowanego na tym urządzeniu, z wyjątkiem folderów Wysłane, Wersje robocze, Kosz i Spam. Użyj warunku **Folder**, aby wskazać folder, do którego dostawca poczty sortuje wiadomości.
+
+Warunki **Treść** oraz **Temat lub treść** czekają na pobranie wiadomości. Meron pomija wiadomości, których treść nigdy nie zostanie pobrana albo których zaszyfrowanej zawartości nie może otworzyć, nawet przy porównaniach przeczących.
+
+### Wzorce i opcje tekstu
+
+Opcje **pasuje do wzorca** i **nie pasuje do wzorca** traktują całą wartość jako jedno wyrażenie regularne bez rozróżniania wielkości liter. Na przykład `^order #\d{5}` dopasuje temat zaczynający się od „order #”, po którym następuje pięć cyfr. Przecinki są traktowane dosłownie jako część wzorca. Meron sprawdza poprawność wzorców podczas zapisywania. Składnię i obsługiwane funkcje znajdziesz w [dokumentacji Rust regex](https://docs.rs/regex/latest/regex/#syntax).
+
+Użyj opcji **Ignoruj znaki diakrytyczne**, aby dopasować tekst taki jak „Łódź” do `lodz` w porównaniu tekstowym lub wzorcu. W przypadku pól **Treść** oraz **Temat lub treść** użyj opcji **Pomiń cytowany tekst**, aby wykluczyć wcześniejsze wiadomości cytowane w odpowiedziach. Meron zachowuje cytowaną treść wiadomości przekazywanych dalej.
+
+</PostSection>
+
+<PostSection>
+
+## Wybór momentu uruchomienia reguły
+
+W sekcji **Kiedy uruchomić** wybierz, kiedy reguła dla poczty przychodzącej ma zadziałać. W razie potrzeby wpisz opóźnienie lub wiek wiadomości w minutach, godzinach albo dniach.
+
+- **Od razu** uruchamia się po nadejściu nowej wiadomości. Reguły sprawdzające treść czekają na jej pobranie.
+- **Po otrzymaniu** rozpoczyna odliczanie, gdy to urządzenie wykryje nadejście nowej wiadomości.
+- **Po przeczytaniu** rozpoczyna odliczanie, gdy to urządzenie wykryje zmianę statusu wiadomości z nieprzeczytanej na przeczytaną, w tym zmiany zsynchronizowane z innych aplikacji. Oznaczenie jako nieprzeczytanej anuluje odliczanie. Ponowne przeczytanie rozpoczyna nowy czas oczekiwania.
+- **Gdy starsza niż** korzysta z daty wiadomości e-mail. Może objąć również starszą pocztę znajdującą się już w Skrzynce odbiorczej.
+
+Aby usuwać kody logowania, ustaw **Temat** na **zawiera** `Sign-in code`. Wybierz **Po przeczytaniu**, ustaw czas oczekiwania na **5 minut** i wybierz **Przenieś do → Kosz**. Dodaj warunek **Od**, jeśli chcesz ograniczyć regułę do konkretnej usługi.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-after-read.webp"
+  darkSrc="/screenshots/docs/mail-rules-after-read-dark.webp"
+  alt="Reguła skonfigurowana do przenoszenia wiadomości zawierających Sign-in code w temacie do Kosza pięć minut po przeczytaniu"
+  width={2560}
+  height={1600}
+/>
+
+Aby archiwizować newslettery, dopasuj nadawcę lub folder listy mailingowej, wybierz **Gdy starsza niż**, ustaw wiek na **30 dni** i wybierz **Przenieś do → Archiwum**.
+
+Meron sprawdza reguły podczas synchronizacji. Jeśli urządzenie jest offline lub aplikacja jest zamknięta w chwili, gdy reguła powinna zadziałać, może zostać wykonana podczas późniejszej synchronizacji. Początkowe pobieranie skrzynki pocztowej nie uruchamia liczników otrzymania ani przeczytania dla istniejących wiadomości.
+
+</PostSection>
+
+<PostSection>
+
+## Wybór akcji
+
+Każda reguła wymaga co najmniej jednej akcji. Wybierz **Dodaj akcję**, aby łączyć działania, na przykład otagować fakturę i skopiować ją do folderu.
+
+- **Dodaj tagi** nadaje jeden lub więcej tagów. Tagi synchronizują się z serwerem poczty i współpracują z kolumnami tablicy Kanban.
+- **Oznacz jako przeczytane** i **Oznacz gwiazdką** aktualizują wiadomość w jej bieżącym folderze.
+- **Kopiuj do** dodaje kopię do innego folderu, w tym folderów na innych kontach.
+- **Przenieś do** przenosi wiadomość do Archiwum, Kosza lub innego folderu, w tym folderów na innych kontach. Automatyczne przenoszenie do Kosza odbywa się bez monitu o potwierdzenie.
+- **Przekaż dalej do** wysyła oryginalną wiadomość jako załącznik na jeden lub więcej adresów.
+
+Meron przekazuje wiadomość z konta, które ją odebrało, i wysyła ją podczas synchronizacji. Jeśli chcesz, aby przekazywanie działało również wtedy, gdy Meron jest zamknięty, użyj ustawień przekazywania u swojego dostawcy poczty.
+
+Na komputerze możesz wybrać folder w sekcji **Foldery lokalne** dla akcji **Kopiuj do** lub **Przenieś do**. Kopiowanie zachowuje oryginał na serwerze. Przenoszenie najpierw zapisuje kopię na komputerze, a następnie przenosi oryginał z serwera do Kosza.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-rule-actions.webp"
+  darkSrc="/screenshots/blog/meron-062-rule-actions-dark.webp"
+  alt="Edytor reguł na komputerze skonfigurowany do kopiowania poczty zawierającej invoice w temacie lub treści do lokalnego folderu Invoices"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Porządkowanie wysyłanej poczty
+
+W sekcji **Uruchom dla** wybierz **Poczta, którą wysyłam**, aby tagować, oznaczać gwiazdką lub kopiować wychodzące wiadomości. Takie reguły korzystają z warunków nagłówków i stanu wiadomości. Możesz na przykład dopasować adres klienta w polu **Do** i skopiować swoje wiadomości do folderu projektu, zachowując oryginały w folderze Wysłane.
+
+Reguły dla poczty wysłanej działają od razu, gdy nowe wiadomości pojawią się w folderze Wysłane, w tym wiadomości wysłane z innej aplikacji. Użyj **Uruchom dla istniejącej poczty**, aby zastosować regułę do wiadomości zapisanych już w folderze Wysłane.
+
+</PostSection>
+
+<PostSection>
+
+## Zmiana kolejności, wstrzymywanie i udostępnianie reguł
+
+W sekcji **Ustawienia → Reguły** przeciągnij reguły w odpowiednią kolejność lub użyj przycisków **Przenieś w górę** i **Przenieś w dół**. Meron ocenia reguły od góry do dołu. Gdy kilka reguł zadziała jednocześnie i próbuje przenieść tę samą wiadomość, o miejscu docelowym decyduje pierwsze przeniesienie. Użyj przełącznika **Reguła włączona**, aby wstrzymać regułę, i sprawdzaj sekcję **Ostatnia aktywność**, aby zobaczyć zakończone uruchomienia lub błędy.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-list.webp"
+  darkSrc="/screenshots/docs/mail-rules-list-dark.webp"
+  alt="Lista reguł z regułą dla faktur nad regułą dla kodów logowania oraz trzema wpisami faktur w sekcji Ostatnia aktywność"
+  width={2560}
+  height={1600}
+/>
+
+Aby udostępnić regułę, otwórz ją do edycji i wybierz **Udostępnij regułę**, aby skopiować ją do schowka. Na innej instalacji wybierz **Importuj regułę**, wklej ją i przed zapisaniem sprawdź konta, warunki oraz akcje. Zaimportowane reguły są początkowo wyłączone. Włącz przełącznik **Reguła włączona**, gdy reguła będzie gotowa.
+
+Aby utrzymywać reguły i ich kolejność w synchronizacji między urządzeniami, włącz **Reguły** w **Ustawienia → Synchronizacja**. Gdy synchronizacja reguł jest włączona, Meron używa jednego urządzenia do wysyłania przekierowań.
+
+</PostSection>
+
+<PostSection>
+
+## Zarządzanie regułami z asystentem AI
+
+Na komputerze asystenci połączeni z Meron przez MCP mogą wyświetlać, tworzyć, edytować, usuwać i testować reguły dzięki uprawnieniu **Zarządzaj regułami poczty**. Testowanie zlicza pasujące wiadomości zapisane na urządzeniu bez stosowania reguły. Zastosowanie reguły do istniejących dopasowań wymaga Twojego zatwierdzenia w Meron.
+
+Nowe reguły utworzone przez asystenta są domyślnie wyłączone. Reguły z warunkiem **Gdy starsza niż** włączaj w Meron, gdzie możesz je przejrzeć, zanim podczas synchronizacji zadziałają na starszej poczcie.
+
+Przyznawaj to uprawnienie tylko asystentom, którym ufasz w zakresie poczty na wszystkich swoich kontach. Pozwala ono asystentowi zobaczyć szczegóły kont i folderów oraz skonfigurować reguły automatycznie kopiujące, przenoszące lub przekazujące pocztę dalej.
+
+</PostSection>

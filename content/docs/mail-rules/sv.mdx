@@ -1,0 +1,173 @@
+---
+title: "E-postregler"
+summary: "Automatisera åtgärder för inkommande eller utgående e-post och tillämpa regler på meddelanden du redan har."
+section: "E-post"
+order: 1
+---
+
+<PostSection>
+
+E-postregler talar om för Meron vad som ska hända när ett meddelande uppfyller villkor du anger. En regel kan gälla inkommande eller utgående e-post, för alla konton eller bara de konton du väljer. För inkommande e-post kan du låta regeln agera direkt eller efter en fördröjning.
+
+Regler körs på din enhet medan Meron synkroniserar e-post. De finns på datorn, Android och iOS.
+
+## Skapa en regel
+
+1. Öppna **Inställningar → Regler** och välj **Lägg till regel**.
+2. Under **Kör på** väljer du **E-post jag tar emot** eller **E-post jag skickar**. Använd **Gäller för** för att begränsa regeln till specifika konton.
+3. Under **När e-post matchar** använder du **Lägg till villkor** för att välja vilka meddelanden regeln gäller. Om du lägger till flera villkor använder du **Matcha** för att välja om alla eller något av dem måste matcha.
+4. För inkommande e-post använder du **När den ska köras** för att välja tidpunkt.
+5. Under **Gör sedan** väljer du **Lägg till åtgärd** och vad Meron ska göra. Välj **Lägg till regel** för att spara.
+
+### Exempelregel för att tagga fakturor
+
+För inkommande e-post lägger du till **Från** **innehåller** `billing@studio.example` och **Ämne** **innehåller** `Invoice`. Ställ in **Matcha** på **Alla villkor**, välj **Direkt** och använd **Lägg till taggar** för att lägga på taggen `Invoices`. Du kan också tillämpa regeln på fakturor som redan finns i Inkorgen med [Kör på befintlig e-post](#run-on-existing-mail).
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-editor.webp"
+  darkSrc="/screenshots/docs/mail-rules-editor-dark.webp"
+  alt="Fakturaregel som kräver att både avsändare och ämne matchar, med Direkt valt och Invoices som tagg"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="run-on-existing-mail">
+
+## Kör på befintlig e-post
+
+I **Inställningar → Regler** väljer du **Kör på befintlig e-post** bredvid en aktiverad regel. Meron räknar matchande meddelanden innan några åtgärder utförs. Granska antalet och välj **Kör** för att tillämpa regeln direkt, även om den normalt väntar.
+
+Meron kontrollerar e-post som redan är lagrad på den här enheten. För en regel för mottagen e-post kontrolleras Inkorgen och eventuella mappar som anges i dess **Mapp**-villkor. För en regel för skickad e-post kontrolleras Skickat. Om regeln kontrollerar meddelandetexten rapporterar Meron hur många meddelanden som hoppades över eftersom deras text ännu inte hade laddats ner.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-run-preview.webp"
+  darkSrc="/screenshots/docs/mail-rules-run-preview-dark.webp"
+  alt="Bekräftelse för Kör på befintlig e-post som visar tre matchande meddelanden i Inkorgen och en Kör-knapp"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Välj vad som matchar
+
+Varje villkor kontrollerar en del av meddelandet. Med flera villkor väljer du **Alla villkor** för att kräva att varje rad matchar eller **Något villkor** för att minst ett ska matcha. Om villkoren lämnas tomma matchas varje meddelande inom regelns omfattning.
+
+- **Från**, **Till**, **Ämne**, **Meddelandetext**, **Ämne eller meddelandetext** och **Bilagans namn** stöder **innehåller**, **innehåller inte**, **matchar mönster** och **matchar inte mönster**. **Från** kontrollerar avsändarens namn och adress. **Till** kontrollerar både Till och Kopia.
+- Med **Tagg** och **Mapp** kan du välja en befintlig tagg eller mapp och jämföra med **är** eller **är inte**.
+- **Har bilaga**, **Oläst** och **Stjärnmärkt** tar **Ja** eller **Nej**.
+
+I **Från**, **Till**, **Ämne** och **Bilagans namn** kan du separera värden med kommatecken för att matcha vilket som helst av dem. Till exempel matchar **Ämne** **innehåller** `Invoice,Receipt` ett ämne som innehåller något av orden.
+
+För att tagga e-post med kapslad OCH/ELLER-logik som `(A AND B) OR (C AND D)` skapar du en regel per grupp. Ställ in **Matcha** på **Alla villkor** i båda reglerna och använd samma konton, tidpunkt och tagg. Tillämpa till exempel **Receipts** på meddelanden från `billing@studio.example` som har en bilaga, eller på meddelanden från `orders@shop.example` med `Receipt` i ämnet.
+
+Regler för mottagen e-post kan agera på e-post som kommer in i vilken mapp som helst som den här enheten synkroniserar, utom Skickat, Utkast, Papperskorgen och Skräppost. Använd **Mapp** för att rikta in regeln på en mapp som din leverantör sorterar e-post i.
+
+**Meddelandetext** och **Ämne eller meddelandetext** väntar på att meddelandet ska laddas ner. Meron hoppar över meddelanden vars text aldrig laddas ner eller vars krypterade innehåll inte kan öppnas, även vid negativa jämförelser.
+
+### Mönster och textalternativ
+
+**matchar mönster** och **matchar inte mönster** behandlar hela värdet som ett skiftlägesokänsligt reguljärt uttryck. Till exempel matchar `^order #\d{5}` ett ämne som börjar med ”order #” följt av fem siffror. Kommatecken är bokstavliga delar av ett mönster. Meron validerar mönster när du sparar. För syntax och funktioner som stöds, se [Rusts regex-referens](https://docs.rs/regex/latest/regex/#syntax).
+
+Använd **Ignorera accenter** för att matcha text som ”Łódź” med `lodz` i en textjämförelse eller ett mönster. För **Meddelandetext** och **Ämne eller meddelandetext** använder du **Hoppa över citerad text** för att utesluta tidigare meddelanden som citeras i svar. Meron behåller det citerade innehållet i vidarebefordrade meddelanden.
+
+</PostSection>
+
+<PostSection>
+
+## Välj när en regel körs
+
+Under **När den ska köras** väljer du när en regel för mottagen e-post ska agera. Ange en fördröjning eller ålder i minuter, timmar eller dagar där det är tillämpligt.
+
+- **Direkt** körs när ny e-post kommer in. Regler som kontrollerar meddelandetexten väntar tills den har laddats ner.
+- **Efter att det kommit in** startar väntetiden när den här enheten ser det nya meddelandet komma in.
+- **Efter att det lästs** startar väntetiden när den här enheten ser meddelandet ändras från oläst till läst, inklusive ändringar som synkroniserats från andra appar. Om du markerar det som oläst avbryts väntetiden. Om du läser det igen startar en ny fördröjning.
+- **När det är äldre än** använder datumet på e-postmeddelandet. Det kan omfatta äldre e-post som redan finns i Inkorgen.
+
+För att rensa inloggningskoder ställer du in **Ämne** på **innehåller** `Sign-in code`. Välj **Efter att det lästs**, ställ in väntetiden på **5 minuter** och välj **Flytta till → Papperskorgen**. Lägg till ett **Från**-villkor om du vill begränsa regeln till en specifik tjänst.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-after-read.webp"
+  darkSrc="/screenshots/docs/mail-rules-after-read-dark.webp"
+  alt="Regel inställd på att flytta meddelanden med Sign-in code i ämnet till Papperskorgen fem minuter efter att de lästs"
+  width={2560}
+  height={1600}
+/>
+
+För att arkivera nyhetsbrev matchar du avsändaren eller mappen för e-postlistan, väljer **När det är äldre än**, ställer in åldern på **30 dagar** och väljer **Flytta till → Arkiv**.
+
+Meron kontrollerar regler under synkronisering. Om enheten är offline eller appen är stängd när en regel ska köras kan den utföras vid en senare synkronisering. Den första hämtningen av brevlådan startar inte ankomst- eller lästimers för befintlig e-post.
+
+</PostSection>
+
+<PostSection>
+
+## Välj vad som händer
+
+Varje regel behöver minst en åtgärd. Välj **Lägg till åtgärd** för att kombinera åtgärder, till exempel att tagga en faktura och kopiera den till en mapp.
+
+- **Lägg till taggar** lägger till en eller flera taggar. Taggar synkroniseras till din e-postserver och fungerar tillsammans med kolumner på Kanban-tavlan.
+- **Markera som läst** och **Stjärnmärk** uppdaterar meddelandet i dess nuvarande mapp.
+- **Kopiera till** lägger till en kopia i en annan mapp, inklusive mappar i andra konton.
+- **Flytta till** flyttar meddelandet till Arkiv, Papperskorgen eller en annan mapp, inklusive mappar i andra konton. Automatiska flyttar till Papperskorgen sker utan bekräftelsefråga.
+- **Vidarebefordra till** skickar det ursprungliga meddelandet som en bilaga till en eller flera adresser.
+
+Meron vidarebefordrar från kontot som tog emot meddelandet och skickar vidarebefordran under synkronisering. För vidarebefordran som körs även när Meron är stängt använder du vidarebefordringsinställningarna hos din e-postleverantör.
+
+På datorn kan du välja en mapp under **Lokala mappar** för **Kopiera till** eller **Flytta till**. Kopiering behåller originalet på servern. Flytt sparar först en kopia på din dator och flyttar sedan originalet på servern till Papperskorgen.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-rule-actions.webp"
+  darkSrc="/screenshots/blog/meron-062-rule-actions-dark.webp"
+  alt="Regelredigeraren på datorn inställd på att kopiera e-post med invoice i ämnet eller meddelandetexten till en lokal mapp som heter Invoices"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Organisera e-post du skickar
+
+Under **Kör på** väljer du **E-post jag skickar** för att tagga, stjärnmärka eller kopiera utgående e-post. Dessa regler använder villkor för meddelandehuvuden och meddelandestatus. Du kan till exempel matcha en kunds adress med **Till** och kopiera dina meddelanden till en projektmapp medan originalen ligger kvar i Skickat.
+
+Regler för skickad e-post körs direkt när nya meddelanden dyker upp i Skickat, inklusive meddelanden som skickats från en annan app. Använd **Kör på befintlig e-post** för att tillämpa en regel på meddelanden som redan är lagrade i Skickat.
+
+</PostSection>
+
+<PostSection>
+
+## Ändra ordning, pausa eller dela regler
+
+I **Inställningar → Regler** drar du regler i rätt ordning eller använder **Flytta upp** och **Flytta ner**. Meron utvärderar regler uppifrån och ner. När flera regler körs samtidigt och försöker flytta samma meddelande avgör den första flytten var det hamnar. Använd reglaget **Regel på** för att pausa en regel och kontrollera **Senaste aktivitet** för slutförda körningar eller fel.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-list.webp"
+  darkSrc="/screenshots/docs/mail-rules-list-dark.webp"
+  alt="Regellista som visar fakturaregeln ovanför regeln för inloggningskoder, med tre fakturaposter under Senaste aktivitet"
+  width={2560}
+  height={1600}
+/>
+
+För att dela en regel öppnar du den för redigering och väljer **Dela regel** för att kopiera den till urklipp. På den andra installationen väljer du **Importera regel**, klistrar in den och granskar konton, villkor och åtgärder innan du sparar. Importerade regler börjar avstängda. Slå på **Regel på** när regeln är klar.
+
+För att hålla regler och deras ordning synkroniserade mellan dina enheter aktiverar du **Regler** i **Inställningar → Synkronisering**. Meron använder en enhet för att skicka vidarebefordringar när regelsynkronisering är aktiverad.
+
+</PostSection>
+
+<PostSection>
+
+## Hantera regler med en AI-assistent
+
+På datorn kan assistenter som är anslutna till Meron via MCP lista, skapa, redigera, ta bort och testa regler med behörigheten **Hantera e-postregler**. Testning räknar matchande e-post som lagras på enheten utan att tillämpa regeln. Att tillämpa en regel på befintliga träffar kräver ditt godkännande i Meron.
+
+Nya regler som skapas av en assistent börjar avstängda som standard. Aktivera regler med **När det är äldre än** i Meron, där du kan granska dem innan de agerar på äldre e-post under synkronisering.
+
+Ge bara den här behörigheten till assistenter som du litar på med e-post i alla dina konton. Den låter en assistent se konto- och mappinformation och konfigurera regler som kopierar, flyttar eller vidarebefordrar e-post automatiskt.
+
+</PostSection>

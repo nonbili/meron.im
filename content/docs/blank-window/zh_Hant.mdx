@@ -1,0 +1,64 @@
+---
+title: "Linux 上出現白畫面或空白視窗"
+summary: "如果 Meron 開啟後呈現白畫面或空白視窗，請嘗試 WebKitGTK 算繪替代方案。"
+section: "疑難排解"
+order: 1
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+如果 Meron 在 Linux 上開啟後視窗持續維持白畫面或空白，請嘗試停用 WebKitGTK 的 DMA-BUF 算繪器再啟動。這有助於解決圖形相容性問題，包括部分 NVIDIA 環境。相同的替代方案也曾解決 Bazzite KDE 上的啟動失敗問題。[Wails Linux 疑難排解](https://github.com/wailsapp/wails/blob/14b54b78469e4d2140e3aaabe1ad01d5507af93f/docs/mpress/content/guides/build/linux.md?plain=1#L212) · [Meron 啟動問題回報](https://github.com/nonbili/meron/issues/179)
+
+## 單次啟動測試
+
+完全結束 Meron；若仍在執行，也請從系統匣中關閉。開啟終端機並依你的安裝方式執行對應指令。
+
+### Flatpak
+
+```sh
+flatpak run --env=WEBKIT_DISABLE_DMABUF_RENDERER=1 \
+  jp.nonbili.meron
+```
+
+### AppImage 或 tarball
+
+在包含 AppImage 的目錄中執行此指令。若使用 tarball，請改用解壓縮後的 Meron 執行檔路徑。
+
+```sh
+WEBKIT_DISABLE_DMABUF_RENDERER=1 \
+  ./meron-linux-amd64.AppImage
+```
+
+如果視窗仍然空白，請結束 Meron 並改用 `WEBKIT_DISABLE_DMABUF_RENDERER=0` 重新執行相同指令。這能讓 WebKitGTK 在支援的環境中使用 DMA-BUF，即使是在 Wails 預設停用的 NVIDIA 配置上亦然。曾有 Meron 使用者回報 `0` 也改善了介面卡頓問題。[Wails Linux 疑難排解](https://docs-preview.wails.io/guides/build/linux/#blank-or-white-window-on-nvidia-gpu) · [Meron 效能問題回報](https://github.com/nonbili/meron/issues/168#issuecomment-7072104845)
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## 為 Flatpak 保留替代設定
+
+若測試後介面正常顯示，你可以為 Meron 儲存這項設定，使從應用程式啟動器開啟時也能套用。以下範例儲存 `1`；若有效的值為 `0`，請改用 `0`。
+
+```sh
+flatpak override --user \
+  --env=WEBKIT_DISABLE_DMABUF_RENDERER=1 \
+  jp.nonbili.meron
+```
+
+在 Meron 或 Flatpak 執行階段更新後，你可以清除該設定並再次嘗試正常啟動。
+
+```sh
+flatpak override --user \
+  --unset-env=WEBKIT_DISABLE_DMABUF_RENDERER \
+  jp.nonbili.meron
+```
+
+</PostSection>
+
+<PostSection>
+
+## 如果視窗仍然空白
+
+請附上你的 Meron 版本、安裝方式、Linux 發行版、桌面環境、使用 Wayland 或 X11，以及顯示卡與驅動程式資訊。請說明視窗是保持開啟或自動關閉，並在移除個人資訊後提供相關的終端機錯誤訊息。[回報 Meron 問題](https://github.com/nonbili/meron/issues/new)
+
+</PostSection>

@@ -1,0 +1,64 @@
+---
+title: "Linux'ta beyaz veya boş pencere"
+summary: "Meron beyaz veya boş bir pencereyle açılıyorsa bir WebKitGTK işleme geçici çözümünü deneyin."
+section: "Sorun giderme"
+order: 1
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Meron Linux'ta açılıyor ancak pencere beyaz veya boş kalıyorsa, WebKitGTK'nin DMA-BUF işleyicisini devre dışı bırakarak başlatmayı deneyin. Bu yöntem, bazı NVIDIA kurulumları dahil grafik uyumluluğu sorunlarında yardımcı olabilir. Aynı geçici çözüm Bazzite KDE'deki bir başlatma hatasında da işe yaradı. [Wails Linux sorun giderme](https://github.com/wailsapp/wails/blob/14b54b78469e4d2140e3aaabe1ad01d5507af93f/docs/mpress/content/guides/build/linux.md?plain=1#L212) · [Meron başlatma raporu](https://github.com/nonbili/meron/issues/179)
+
+## Tek bir başlatma için deneyin
+
+Meron'dan tamamen çıkın; hâlâ çalışıyorsa sistem tepsisinden de kapatın. Bir terminal açın ve kurulumunuza uygun komutu çalıştırın.
+
+### Flatpak
+
+```sh
+flatpak run --env=WEBKIT_DISABLE_DMABUF_RENDERER=1 \
+  jp.nonbili.meron
+```
+
+### AppImage veya tarball
+
+Komutu AppImage dosyanızın bulunduğu dizinden çalıştırın. Tarball için ayıklanan Meron yürütülebilir dosyasının yolunu kullanın.
+
+```sh
+WEBKIT_DISABLE_DMABUF_RENDERER=1 \
+  ./meron-linux-amd64.AppImage
+```
+
+Pencere hâlâ boşsa Meron'dan çıkın ve aynı komutu `WEBKIT_DISABLE_DMABUF_RENDERER=0` ile tekrarlayın. Bu, Wails'in varsayılan olarak devre dışı bıraktığı NVIDIA kurulumlarında bile WebKitGTK'nin desteklenen yerlerde DMA-BUF kullanmasına izin verir. Bir Meron kullanıcısı `0` değerinin yavaş bir arayüzde de yardımcı olduğunu bildirdi. [Wails Linux sorun giderme](https://docs-preview.wails.io/guides/build/linux/#blank-or-white-window-on-nvidia-gpu) · [Meron performans raporu](https://github.com/nonbili/meron/issues/168#issuecomment-7072104845)
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Flatpak için geçici çözümü kalıcı yapın
+
+Testten sonra arayüz görünüyorsa, uygulamayı başlatıcınızdan açtığınızda da geçerli olması için bu ayarı Meron için kaydedebilirsiniz. Aşağıdaki örnek `1` değerini kaydeder. İşe yarayan değer `0` olduysa `0` kullanın.
+
+```sh
+flatpak override --user \
+  --env=WEBKIT_DISABLE_DMABUF_RENDERER=1 \
+  jp.nonbili.meron
+```
+
+Bir Meron veya Flatpak çalışma zamanı güncellemesinden sonra ayarı temizleyip normal başlatmayı yeniden deneyebilirsiniz.
+
+```sh
+flatpak override --user \
+  --unset-env=WEBKIT_DISABLE_DMABUF_RENDERER \
+  jp.nonbili.meron
+```
+
+</PostSection>
+
+<PostSection>
+
+## Pencere hâlâ boşsa
+
+Meron sürümünüzü, kurulum yönteminizi, Linux dağıtımınızı, masaüstü ortamınızı, Wayland mi yoksa X11 mi kullandığınızı ve ekran kartınız ile sürücünüzü paylaşın. Pencerenin açık mı kaldığını yoksa kapandığını belirtin ve kişisel bilgileri çıkararak ilgili terminal hatalarını ekleyin. [Meron sorunu bildir](https://github.com/nonbili/meron/issues/new)
+
+</PostSection>

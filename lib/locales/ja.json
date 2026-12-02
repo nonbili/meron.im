@@ -2,6 +2,7 @@
   "nav.features": "機能",
   "nav.security": "セキュリティ",
   "nav.themes": "テーマ",
+  "nav.docs": "ドキュメント",
   "nav.download": "ダウンロード",
   "footer.privacy": "プライバシー",
   "footer.terms": "利用規約",
@@ -118,5 +119,9 @@
   "privacy.retention.permissionsLink": "Googleアカウントの権限",
   "privacy.changes.title": "変更とお問い合わせ",
   "privacy.changes.body1": "本ポリシーの更新はこのページに公開し、上記の日付を更新します。Googleユーザーデータの使用方法を変更する場合は、影響を受けるユーザーに通知し、新しい方法でデータを使用する前に同意を求めます。",
-  "privacy.changes.body2": "プライバシーに関するご質問や、Nonbiliと共有したデータに関するご要望は、{emailLink}までお問い合わせください。"
+  "privacy.changes.body2": "プライバシーに関するご質問や、Nonbiliと共有したデータに関するご要望は、{emailLink}までお問い合わせください。",
+  "docs.eyebrow": "ドキュメント",
+  "docs.subtitle": "デスクトップとモバイルで Meron を最大限に活用するためのリファレンスガイドです。",
+  "docs.readGuide": "ガイドを読む",
+  "docs.allDocs": "すべてのドキュメント"
 }

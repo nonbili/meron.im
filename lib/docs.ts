@@ -3,7 +3,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { cache } from "react";
 import type { Metadata } from "next";
-import { Locale, defaultLocale } from "./i18n";
+import { Locale, defaultLocale, getTranslations } from "./i18n";
 
 export type DocPage = {
   slug: string;
@@ -86,8 +86,9 @@ export function getDocSections(locale: Locale = defaultLocale): readonly DocSect
 
 export function getDocMetadata(doc: DocPage, locale?: Locale): Metadata {
   const url = `${locale ? `/${locale}` : ""}/docs/${doc.slug}`;
+  const { t } = getTranslations(locale ?? defaultLocale);
   return {
-    title: `${doc.title}: Meron Docs`,
+    title: `${doc.title}: Meron ${t("nav.docs")}`,
     description: doc.summary,
     alternates: {
       canonical: url,

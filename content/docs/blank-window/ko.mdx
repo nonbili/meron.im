@@ -1,0 +1,64 @@
+---
+title: "Linux에서 창이 하얗거나 비어 있는 경우"
+summary: "Meron을 열었을 때 창이 하얗거나 비어 있다면 WebKitGTK 렌더링 해결 방법을 시도해 보세요."
+section: "문제 해결"
+order: 1
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Linux에서 Meron이 열리지만 창이 하얗거나 비어 있는 상태로 유지된다면, WebKitGTK의 DMA-BUF 렌더러를 비활성화한 상태로 실행해 보세요. 일부 NVIDIA 구성을 포함한 그래픽 호환성 문제 해결에 도움이 될 수 있습니다. 이 해결 방법은 Bazzite KDE에서의 시작 실패 문제에도 효과가 있었습니다. [Wails Linux 문제 해결](https://github.com/wailsapp/wails/blob/14b54b78469e4d2140e3aaabe1ad01d5507af93f/docs/mpress/content/guides/build/linux.md?plain=1#L212) · [Meron 시작 문제 보고](https://github.com/nonbili/meron/issues/179)
+
+## 한 번만 실행해 보기
+
+Meron이 여전히 실행 중이라면 시스템 트레이에서도 완전히 종료하세요. 터미널을 열고 설치 방식에 맞는 명령을 실행합니다.
+
+### Flatpak
+
+```sh
+flatpak run --env=WEBKIT_DISABLE_DMABUF_RENDERER=1 \
+  jp.nonbili.meron
+```
+
+### AppImage 또는 tarball
+
+AppImage가 있는 디렉터리에서 명령을 실행하세요. tarball의 경우 압축을 푼 Meron 실행 파일의 경로를 사용하세요.
+
+```sh
+WEBKIT_DISABLE_DMABUF_RENDERER=1 \
+  ./meron-linux-amd64.AppImage
+```
+
+창이 여전히 비어 있다면 Meron을 종료하고 `WEBKIT_DISABLE_DMABUF_RENDERER=0`으로 같은 명령을 다시 실행하세요. 이렇게 하면 Wails가 기본적으로 비활성화하는 NVIDIA 환경을 포함해 지원되는 환경에서 WebKitGTK가 DMA-BUF를 사용할 수 있습니다. 한 Meron 사용자는 `0`을 지정했을 때 느린 인터페이스 문제도 개선되었다고 보고했습니다. [Wails Linux 문제 해결](https://docs-preview.wails.io/guides/build/linux/#blank-or-white-window-on-nvidia-gpu) · [Meron 성능 보고](https://github.com/nonbili/meron/issues/168#issuecomment-7072104845)
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Flatpak에 해결 방법 유지하기
+
+테스트 후 인터페이스가 정상적으로 표시된다면, 런처에서 앱을 열 때도 적용되도록 Meron 설정을 저장할 수 있습니다. 아래 예시는 `1`을 저장합니다. `0`으로 해결되었다면 `0`을 사용하세요.
+
+```sh
+flatpak override --user \
+  --env=WEBKIT_DISABLE_DMABUF_RENDERER=1 \
+  jp.nonbili.meron
+```
+
+Meron이나 Flatpak 런타임이 업데이트된 후에는 설정을 해제하고 일반 실행을 다시 시도해 볼 수 있습니다.
+
+```sh
+flatpak override --user \
+  --unset-env=WEBKIT_DISABLE_DMABUF_RENDERER \
+  jp.nonbili.meron
+```
+
+</PostSection>
+
+<PostSection>
+
+## 창이 계속 비어 있는 경우
+
+Meron 버전, 설치 방식, Linux 배포판, 데스크톱 환경, Wayland 또는 X11 사용 여부, 그래픽 카드와 드라이버 정보를 함께 알려주세요. 창이 열린 채로 유지되는지 아니면 닫히는지 적어 주시고, 개인 정보를 제거한 관련 터미널 오류 로그도 첨부해 주세요. [Meron 문제 보고](https://github.com/nonbili/meron/issues/new)
+
+</PostSection>

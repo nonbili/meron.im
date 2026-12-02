@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { DocsIndex } from "@/components/DocsIndex";
-import { Locale, locales } from "@/lib/i18n";
+import { Locale, getTranslations, locales } from "@/lib/i18n";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -11,11 +11,11 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const params = await props.params;
   const locale = (params.locale as Locale) || "en";
+  const { t } = getTranslations(locale);
 
   return {
-    title: "Docs: Meron",
-    description:
-      "Reference guides for getting the most out of Meron on desktop and mobile.",
+    title: `${t("nav.docs")}: Meron`,
+    description: t("docs.subtitle"),
     alternates: {
       canonical: `/${locale}/docs`,
     },

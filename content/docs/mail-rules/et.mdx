@@ -1,0 +1,173 @@
+---
+title: "E-posti reeglid"
+summary: "Automatiseeri toiminguid saabuvate või väljaminevate kirjadega ja rakenda reegleid juba olemasolevatele kirjadele."
+section: "E-post"
+order: 1
+---
+
+<PostSection>
+
+E-posti reeglid ütlevad Meronile, mida teha, kui kiri vastab sinu määratud tingimustele. Reegel võib kehtida saabuvatele või väljaminevatele kirjadele, kõigile kontodele või ainult valitud kontodele. Saabuvate kirjade puhul saad lasta reeglil toimida kohe või viivitusega.
+
+Reeglid töötavad sinu seadmes samal ajal, kui Meron kirju sünkroonib. Need on saadaval töölaual, Androidis ja iOS-is.
+
+## Loo reegel
+
+1. Ava **Seaded → Reeglid** ja vali **Lisa reegel**.
+2. Jaotises **Käivita kirjadele** vali **Saabuvad kirjad** või **Saadetud kirjad**. Kasuta valikut **Kehtib kontodele**, et piirata reegel kindlate kontodega.
+3. Jaotises **Kui kiri vastab** kasuta nuppu **Lisa tingimus**, et määrata, millistele kirjadele reegel kehtib. Kui lisad mitu tingimust, vali jaotises **Vastavus**, kas peavad vastama kõik või mõni neist.
+4. Saabuvate kirjade puhul vali jaotises **Millal käivitada** ajastus.
+5. Jaotises **Siis** vali **Lisa toiming** ja määra, mida Meron peaks tegema. Salvestamiseks vali **Lisa reegel**.
+
+### Näidisreegel arvete sildistamiseks
+
+Saabuvate kirjade jaoks lisa **Saatja** **sisaldab** `billing@studio.example` ja **Teema** **sisaldab** `Invoice`. Määra **Vastavus** väärtusele **Kõik tingimused**, vali **Kohe** ja kasuta toimingut **Lisa sildid**, et lisada silt `Invoices`. Saad reeglit rakendada ka juba postkastis olevatele arvetele valikuga [Käivita olemasolevatel kirjadel](#run-on-existing-mail).
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-editor.webp"
+  darkSrc="/screenshots/docs/mail-rules-editor-dark.webp"
+  alt="Arvereegel, mis nõuab nii saatja kui ka teema vastavust, valitud ajastusega Kohe ja sildiga Invoices"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="run-on-existing-mail">
+
+## Käivita olemasolevatel kirjadel
+
+Jaotises **Seaded → Reeglid** vali lubatud reegli kõrval **Käivita olemasolevatel kirjadel**. Meron loeb enne toimingute tegemist vastavad kirjad kokku. Vaata arv üle ja vali **Käivita**, et rakendada reegel kohe, isegi kui see tavaliselt ootab.
+
+Meron kontrollib kirju, mis on juba selles seadmes salvestatud. Saabuvate kirjade reegli puhul kontrollib see Postkasti ja kõiki **Kaust** tingimustes nimetatud kaustu. Saadetud kirjade reegli puhul kontrollib see kausta Saadetud. Kui reegel kontrollib kirja sisu, teatab Meron, mitu kirja jäeti vahele, sest nende sisu polnud veel alla laaditud.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-run-preview.webp"
+  darkSrc="/screenshots/docs/mail-rules-run-preview-dark.webp"
+  alt="Kinnitusdialoog Käivita olemasolevatel kirjadel, mis näitab kolme vastavat kirja Postkastis ja nuppu Käivita"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Vali, millele reegel vastab
+
+Iga tingimus kontrollib ühte kirja osa. Mitme tingimuse korral vali **Kõik tingimused**, et iga rida peab vastama, või **Mõni tingimus**, et piisab vähemalt ühest. Tingimuste tühjaks jätmine vastab igale kirjale reegli ulatuses.
+
+- **Saatja**, **Saaja**, **Teema**, **Sisu**, **Teema või sisu** ja **Manuse nimi** toetavad valikuid **sisaldab**, **ei sisalda**, **vastab mustrile** ja **ei vasta mustrile**. **Saatja** kontrollib saatja nime ja aadressi. **Saaja** kontrollib nii Saaja (To) kui ka Koopia (Cc) välja.
+- **Silt** ja **Kaust** võimaldavad valida olemasoleva sildi või kausta ja võrrelda seda valikutega **on** või **ei ole**.
+- **Sisaldab manust**, **Lugemata** ja **Tärniga** võtavad väärtuseks **Jah** või **Ei**.
+
+Väljadel **Saatja**, **Saaja**, **Teema** ja **Manuse nimi** eralda väärtused komadega, et sobitada ükskõik milline neist. Näiteks **Teema** **sisaldab** `Invoice,Receipt` vastab teemale, mis sisaldab kumbagi sõna.
+
+Kirjade sildistamiseks pesastatud AND/OR-loogikaga, näiteks `(A AND B) OR (C AND D)`, loo iga rühma jaoks eraldi reegel. Määra mõlemas reeglis **Vastavus** väärtusele **Kõik tingimused** ning kasuta samu kontosid, ajastust ja silti. Näiteks lisa silt **Receipts** kirjadele aadressilt `billing@studio.example`, millel on manus, või kirjadele aadressilt `orders@shop.example`, mille teemas on `Receipt`.
+
+Saabuvate kirjade reeglid saavad toimida kirjadele, mis saabuvad mis tahes selles seadmes sünkroonitud kausta, välja arvatud Saadetud, Mustandid, Prügikast ja Rämpspost. Kasuta tingimust **Kaust**, et sihtida kausta, kuhu sinu teenusepakkuja kirju sorteerib.
+
+**Sisu** ja **Teema või sisu** ootavad kirja allalaadimist. Meron jätab vahele kirjad, mille sisu ei laadita kunagi alla või mille krüpteeritud sisu ei saa avada, seda isegi eitavate võrdluste puhul.
+
+### Mustrid ja tekstivalikud
+
+**vastab mustrile** ja **ei vasta mustrile** käsitlevad kogu väärtust ühe tõstutundetu regulaaravaldisena. Näiteks `^order #\d{5}` vastab teemale, mis algab tekstiga „order #“, millele järgneb viis numbrit. Komad on mustri sõnasõnalised osad. Meron kontrollib mustrite õigsust salvestamisel. Süntaksi ja toetatud võimaluste kohta vaata [Rusti regulaaravaldiste juhendit](https://docs.rs/regex/latest/regex/#syntax).
+
+Kasuta valikut **Eira rõhumärke**, et tekstivõrdluses või mustris vastaks näiteks „Łódź“ väärtusele `lodz`. Väljade **Sisu** ja **Teema või sisu** puhul kasuta valikut **Jäta tsiteeritud tekst vahele**, et jätta välja vastustes tsiteeritud varasemad kirjad. Edastatud kirjade tsiteeritud sisu jätab Meron alles.
+
+</PostSection>
+
+<PostSection>
+
+## Vali, millal reegel käivitub
+
+Jaotises **Millal käivitada** vali, millal saabuvate kirjade reegel toimib. Vajadusel sisesta viivitus või vanus minutites, tundides või päevades.
+
+- **Kohe** käivitub uue kirja saabumisel. Sisu kontrollivad reeglid ootavad selle allalaadimist.
+- **Pärast saabumist** käivitab ooteaja hetkel, kui see seade näeb uue kirja saabumist.
+- **Pärast lugemist** käivitab ooteaja hetkel, kui see seade näeb kirja muutumist lugemata olekust loetuks, sealhulgas teistest rakendustest sünkroonitud muudatusi. Kirja uuesti lugematuks märkimine tühistab ooteaja. Uuesti lugemine käivitab uue viivituse.
+- **Kui kiri on vanem kui** kasutab e-kirja kuupäeva. See võib hõlmata ka vanemaid kirju, mis on juba sinu Postkastis.
+
+Sisselogimiskoodide koristamiseks määra **Teema** väärtusele **sisaldab** `Sign-in code`. Vali **Pärast lugemist**, määra ooteajaks **5 minutit** ja vali **Teisalda kausta → Prügikast**. Lisa tingimus **Saatja**, kui soovid selle piirata konkreetse teenusega.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-after-read.webp"
+  darkSrc="/screenshots/docs/mail-rules-after-read-dark.webp"
+  alt="Reegel, mis teisaldab teemaga Sign-in code kirjad Prügikasti viis minutit pärast nende lugemist"
+  width={2560}
+  height={1600}
+/>
+
+Uudiskirjade arhiveerimiseks sobita saatja või meililisti kaust, vali **Kui kiri on vanem kui**, määra vanuseks **30 päeva** ja vali **Teisalda kausta → Arhiiv**.
+
+Meron kontrollib reegleid sünkroonimise ajal. Kui seade on võrguühenduseta või rakendus on suletud hetkel, mil reegel peaks käivituma, saab see toimida hilisemal sünkroonimisel. Postkasti esmane allalaadimine ei käivita olemasolevatele kirjadele saabumis- ega lugemistaimereid.
+
+</PostSection>
+
+<PostSection>
+
+## Vali, mis juhtub
+
+Iga reegel vajab vähemalt ühte toimingut. Vali **Lisa toiming**, et ühendada mitu toimingut, näiteks arve sildistamine ja kausta kopeerimine.
+
+- **Lisa sildid** lisab ühe või mitu silti. Sildid sünkroonitakse sinu meiliserveriga ja töötavad Kanbani tahvli veergudega.
+- **Märgi loetuks** ja **Tähista tärniga** uuendavad kirja selle praeguses kaustas.
+- **Kopeeri kausta** lisab koopia teise kausta, sealhulgas teiste kontode kaustadesse.
+- **Teisalda kausta** liigutab kirja Arhiivi, Prügikasti või teise kausta, sealhulgas teiste kontode kaustadesse. Automaatne teisaldamine Prügikasti toimub ilma kinnitusküsimuseta.
+- **Edasta aadressile** saadab algse kirja manusena ühele või mitmele aadressile.
+
+Meron edastab kirja kontolt, mis selle vastu võttis, ja saadab edastuse sünkroonimise ajal. Edastamiseks, mis töötab ka siis, kui Meron on suletud, kasuta oma meiliteenuse pakkuja edastusseadeid.
+
+Töölaual saad toimingute **Kopeeri kausta** või **Teisalda kausta** jaoks valida kausta jaotisest **Kohalikud kaustad**. Kopeerimine jätab originaali serverisse. Teisaldamine salvestab esmalt koopia sinu arvutisse ja liigutab seejärel serveris oleva originaali Prügikasti.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-rule-actions.webp"
+  darkSrc="/screenshots/blog/meron-062-rule-actions-dark.webp"
+  alt="Töölaua reeglite redaktor, mis on seadistatud kopeerima kirju, mille teema või sisu sisaldab sõna invoice, kohalikku kausta Invoices"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Korrasta saadetud kirju
+
+Jaotises **Käivita kirjadele** vali **Saadetud kirjad**, et väljaminevaid kirju sildistada, tärniga tähistada või kopeerida. Need reeglid kasutavad päise- ja kirjaoleku tingimusi. Näiteks sobita kliendi aadress väljaga **Saaja** ja kopeeri oma kirjad projektikausta, hoides originaalid kaustas Saadetud.
+
+Saadetud kirjade reeglid käivituvad kohe, kui kausta Saadetud ilmuvad uued kirjad, sealhulgas teisest rakendusest saadetud kirjad. Kasuta valikut **Käivita olemasolevatel kirjadel**, et rakendada reegel juba kaustas Saadetud olevatele kirjadele.
+
+</PostSection>
+
+<PostSection>
+
+## Järjesta, peata või jaga reegleid
+
+Jaotises **Seaded → Reeglid** lohista reeglid soovitud järjekorda või kasuta valikuid **Liiguta üles** ja **Liiguta alla**. Meron hindab reegleid ülalt alla. Kui mitu reeglit käivituvad koos ja püüavad sama kirja teisaldada, otsustab esimene teisaldamine, kuhu kiri läheb. Kasuta lülitit **Reegel sees** reegli peatamiseks ja vaata jaotisest **Viimane tegevus** lõpetatud käivitusi või vigu.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-list.webp"
+  darkSrc="/screenshots/docs/mail-rules-list-dark.webp"
+  alt="Reeglite loend, kus arvereegel on sisselogimiskoodi reegli kohal ja jaotises Viimane tegevus on kolm arvekirjet"
+  width={2560}
+  height={1600}
+/>
+
+Reegli jagamiseks ava see muutmiseks ja vali **Jaga reeglit**, et kopeerida see lõikelauale. Teises paigalduses vali **Impordi reegel**, kleebi see ning vaata kontod, tingimused ja toimingud enne salvestamist üle. Imporditud reeglid on algul välja lülitatud. Lülita **Reegel sees** sisse, kui reegel on valmis.
+
+Reeglite ja nende järjekorra sünkroonimiseks oma seadmete vahel luba **Reeglid** jaotises **Seaded → Sünkroonimine**. Kui reeglite sünkroonimine on lubatud, kasutab Meron edastuste saatmiseks ühte seadet.
+
+</PostSection>
+
+<PostSection>
+
+## Halda reegleid AI-abilisega
+
+Töölaual saavad MCP kaudu Meroniga ühendatud abilised loaga **Halda e-posti reegleid** reegleid loetleda, luua, muuta, kustutada ja testida. Testimine loendab seadmesse salvestatud vastavaid kirju ilma reeglit rakendamata. Reegli rakendamine olemasolevatele vastetele nõuab sinu kinnitust Meronis.
+
+Abilise loodud uued reeglid on vaikimisi välja lülitatud. Luba reeglid tüübiga **Kui kiri on vanem kui** Meronis, kus saad need enne sünkroonimisel vanematele kirjadele rakendumist üle vaadata.
+
+Anna see luba ainult abilistele, keda usaldad kõigi oma kontode e-kirjadega. See võimaldab abilisel näha kontode ja kaustade üksikasju ning seadistada reegleid, mis kopeerivad, teisaldavad või edastavad kirju automaatselt.
+
+</PostSection>

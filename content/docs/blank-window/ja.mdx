@@ -1,0 +1,64 @@
+---
+title: "Linux でウィンドウが真っ白または空白になる"
+summary: "Meron を開いたときにウィンドウが真っ白または空白になる場合は、WebKitGTK の描画回避策をお試しください。"
+section: "トラブルシューティング"
+order: 1
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Linux で Meron が起動するもののウィンドウが真っ白または空白のままになる場合は、WebKitGTK の DMA-BUF レンダラーを無効にして起動してみてください。一部の NVIDIA 環境を含むグラフィック互換性の問題が解消することがあります。この回避策は Bazzite KDE での起動失敗にも効果がありました。[Wails Linux トラブルシューティング](https://github.com/wailsapp/wails/blob/14b54b78469e4d2140e3aaabe1ad01d5507af93f/docs/mpress/content/guides/build/linux.md?plain=1#L212) · [Meron 起動レポート](https://github.com/nonbili/meron/issues/179)
+
+## 1回だけ試す
+
+Meron を完全に終了してください（バックグラウンドで動作している場合はシステムトレイからも終了します）。端末を開き、お使いのインストール方法に合わせて以下のコマンドを実行します。
+
+### Flatpak
+
+```sh
+flatpak run --env=WEBKIT_DISABLE_DMABUF_RENDERER=1 \
+  jp.nonbili.meron
+```
+
+### AppImage または tarball
+
+AppImage が置いてあるディレクトリからコマンドを実行します。tarball の場合は、展開した Meron 実行ファイルへのパスを指定してください。
+
+```sh
+WEBKIT_DISABLE_DMABUF_RENDERER=1 \
+  ./meron-linux-amd64.AppImage
+```
+
+それでもウィンドウが空白のままの場合は、Meron を終了し、`WEBKIT_DISABLE_DMABUF_RENDERER=0` にして同じコマンドをもう一度実行してみてください。これにより、Wails がデフォルトで無効にする NVIDIA 環境を含め、対応している環境で WebKitGTK が DMA-BUF を使用できるようになります。Meron のユーザーからは、`0` を指定することでインターフェースの動作が重い問題が改善したとの報告もあります。[Wails Linux トラブルシューティング](https://docs-preview.wails.io/guides/build/linux/#blank-or-white-window-on-nvidia-gpu) · [Meron パフォーマンスレポート](https://github.com/nonbili/meron/issues/168#issuecomment-7072104845)
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Flatpak で回避策を保持する
+
+テスト後にインターフェースが表示された場合は、ランチャーからアプリを開いたときにも適用されるよう、Meron に設定を保存できます。以下の例では `1` を保存しています。`0` でうまくいった場合は `0` を指定してください。
+
+```sh
+flatpak override --user \
+  --env=WEBKIT_DISABLE_DMABUF_RENDERER=1 \
+  jp.nonbili.meron
+```
+
+Meron や Flatpak ランタイムのアップデート後は、設定を解除して通常の起動をもう一度試せます。
+
+```sh
+flatpak override --user \
+  --unset-env=WEBKIT_DISABLE_DMABUF_RENDERER \
+  jp.nonbili.meron
+```
+
+</PostSection>
+
+<PostSection>
+
+## ウィンドウがまだ空白のままの場合
+
+Meron のバージョン、インストール方法、Linux ディストリビューション、デスクトップ環境、Wayland と X11 のどちらを使用しているか、グラフィックカードとドライバーの情報を添えてご報告ください。ウィンドウが開いたままになるか閉じてしまうかを明記し、個人情報を除いた関連する端末エラーも含めてください。[Meron の問題を報告](https://github.com/nonbili/meron/issues/new)
+
+</PostSection>

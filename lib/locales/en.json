@@ -119,5 +119,9 @@
   "privacy.changes.body1": "We publish updates to this policy on this page and update the date above. If we change how we use Google user data, we will notify affected users and ask for their consent before using the data in the new way.",
   "privacy.changes.body2": "For privacy questions or requests about data you have shared with Nonbili, contact {emailLink}.",
   "terms.title": "Terms of Service",
-  "terms.lastUpdated": "Last updated: June 14, 2026"
+  "terms.lastUpdated": "Last updated: June 14, 2026",
+  "docs.eyebrow": "Documentation",
+  "docs.subtitle": "Reference guides for getting the most out of Meron on desktop and mobile.",
+  "docs.readGuide": "Read guide",
+  "docs.allDocs": "All docs"
 }

@@ -2,6 +2,7 @@
   "nav.features": "Features",
   "nav.security": "Drošība",
   "nav.themes": "Themes",
+  "nav.docs": "Dokumentācija",
   "nav.download": "Download",
   "footer.privacy": "Privacy",
   "footer.terms": "Terms",
@@ -118,5 +119,9 @@
   "privacy.retention.permissionsLink": "Google konta atļaujas",
   "privacy.changes.title": "Izmaiņas un saziņa",
   "privacy.changes.body1": "Mēs publicējam šīs politikas atjauninājumus šajā lapā un atjauninām iepriekš norādīto datumu. Ja mainīsim Google lietotāja datu izmantošanas veidu, mēs informēsim skartos lietotājus un lūgsim viņu piekrišanu pirms datu izmantošanas jaunajā veidā.",
-  "privacy.changes.body2": "Privātuma jautājumos vai ar pieprasījumiem par datiem, ko esat kopīgojis ar Nonbili, sazinieties ar mums: {emailLink}."
+  "privacy.changes.body2": "Privātuma jautājumos vai ar pieprasījumiem par datiem, ko esat kopīgojis ar Nonbili, sazinieties ar mums: {emailLink}.",
+  "docs.eyebrow": "Dokumentācija",
+  "docs.subtitle": "Rokasgrāmatas, lai pilnvērtīgi izmantotu Meron datorā un mobilajās ierīcēs.",
+  "docs.readGuide": "Lasīt rokasgrāmatu",
+  "docs.allDocs": "Visa dokumentācija"
 }

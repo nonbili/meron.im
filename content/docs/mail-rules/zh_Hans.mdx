@@ -1,0 +1,173 @@
+---
+title: "邮件规则"
+summary: "自动处理收发邮件，并将规则应用到已有的邮件中。"
+section: "邮件"
+order: 1
+---
+
+<PostSection>
+
+邮件规则用于在邮件符合你设定的条件时，告诉 Meron 应执行哪些操作。规则可以作用于收到的邮件或发送的邮件，并覆盖所有账户或仅限你选择的账户。对于收到的邮件，你可以让规则立即生效，或在延迟一段时间后执行。
+
+规则会在 Meron 同步邮件时于你的设备上运行，支持桌面端、Android 和 iOS。
+
+## 创建规则
+
+1. 打开<Strong>设置 → 规则</Strong>，然后选择<Strong>添加规则</Strong>。
+2. 在<Strong>运行范围</Strong>下，选择<Strong>我收到的邮件</Strong>或<Strong>我发送的邮件</Strong>。使用<Strong>适用范围</Strong>可将规则限制在特定账户。
+3. 在<Strong>当邮件匹配</Strong>下，使用<Strong>添加条件</Strong>选择规则适用的邮件。如果添加了多个条件，使用<Strong>匹配</Strong>选择必须满足全部条件还是满足任一条件。
+4. 对于收到的邮件，使用<Strong>运行时间</Strong>选择触发时机。
+5. 在<Strong>然后</Strong>下，选择<Strong>添加操作</Strong>并指定 Meron 应执行的操作。选择<Strong>添加规则</Strong>保存。
+
+### 为发票打标签的规则示例
+
+对于收到的邮件，添加<Strong>发件人</Strong> <Strong>包含</Strong> `billing@studio.example` 和<Strong>主题</Strong> <Strong>包含</Strong> `Invoice`。将<Strong>匹配</Strong>设为<Strong>所有条件</Strong>，选择<Strong>立即</Strong>，并使用<Strong>添加标签</Strong>应用 `Invoices` 标签。你也可以通过[对现有邮件运行](#run-on-existing-mail)将该规则应用到收件箱中已有的发票邮件。
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-editor.webp"
+  darkSrc="/screenshots/docs/mail-rules-editor-dark.webp"
+  alt="要求同时匹配发件人和主题的发票规则，已选择立即执行并添加 Invoices 标签"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="run-on-existing-mail">
+
+## 对现有邮件运行
+
+在<Strong>设置 → 规则</Strong>中，选择已启用规则旁的<Strong>对现有邮件运行</Strong>。Meron 会在执行任何操作前先统计匹配的邮件数量。确认数量后选择<Strong>运行</Strong>即可立即应用规则，即使该规则平时需要等待触发。
+
+Meron 会检查当前设备上已存储的邮件。对于收件规则，它会检查收件箱以及<Strong>文件夹</Strong>条件中指定的文件夹；对于发件规则，它会检查已发送文件夹。如果规则包含正文检查，Meron 会告知有多少封邮件因正文尚未下载而被跳过。
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-run-preview.webp"
+  darkSrc="/screenshots/docs/mail-rules-run-preview-dark.webp"
+  alt="对现有邮件运行的确认弹窗，显示收件箱中有三封匹配邮件及运行按钮"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 选择匹配条件
+
+每条条件用于检查邮件的一个部分。包含多条条件时，选择<Strong>所有条件</Strong>要求每一行都满足，或选择<Strong>任一条件</Strong>满足至少一行即可。留空条件则会匹配规则范围内的所有邮件。
+
+- <Strong>发件人</Strong>、<Strong>收件人</Strong>、<Strong>主题</Strong>、<Strong>正文</Strong>、<Strong>主题或正文</Strong>和<Strong>附件名称</Strong>支持<Strong>包含</Strong>、<Strong>不包含</Strong>、<Strong>匹配模式</Strong>和<Strong>不匹配模式</Strong>。<Strong>发件人</Strong>会检查发件人姓名和地址；<Strong>收件人</Strong>会同时检查收件人（To）和抄送（Cc）。
+- <Strong>标签</Strong>和<Strong>文件夹</Strong>允许你选择已有标签或文件夹，并使用<Strong>是</Strong>或<Strong>不是</Strong>进行比较。
+- <Strong>有附件</Strong>、<Strong>未读</Strong>和<Strong>已加星标</Strong>接受<Strong>是</Strong>或<Strong>否</Strong>。
+
+在<Strong>发件人</Strong>、<Strong>收件人</Strong>、<Strong>主题</Strong>和<Strong>附件名称</Strong>中，可以用英文逗号分隔多个值以匹配其中任意一个。例如，<Strong>主题</Strong> <Strong>包含</Strong> `Invoice,Receipt` 会匹配主题中包含这两个词之一的邮件。
+
+若需使用类似 `(A AND B) OR (C AND D)` 的嵌套与/或逻辑为邮件打标签，请为每组条件各创建一条规则。在两条规则中都将<Strong>匹配</Strong>设为<Strong>所有条件</Strong>，并使用相同的账户、运行时间和标签。例如，为来自 `billing@studio.example` 且带附件的邮件，或来自 `orders@shop.example` 且主题含 `Receipt` 的邮件添加<Strong>Receipts</Strong>标签。
+
+收件规则可以作用于此设备同步的任何文件夹中的新邮件，但已发送、草稿箱、废纸篓和垃圾邮件除外。你可以使用<Strong>文件夹</Strong>来指定邮件服务商自动归类的文件夹。
+
+<Strong>正文</Strong>和<Strong>主题或正文</Strong>会等待邮件正文下载完成。即使是在否定比较中，Meron 也会跳过正文始终未下载或加密内容无法打开的邮件。
+
+### 模式与文本选项
+
+<Strong>匹配模式</Strong>和<Strong>不匹配模式</Strong>会将整个值视为一个不区分大小写的正则表达式。例如，`^order #\d{5}` 会匹配以“order #”开头并紧跟五位数字的主题。逗号在模式中按字面字符处理。保存时 Meron 会校验模式是否有效。有关语法和支持的特性，请参阅 [Rust 正则表达式参考](https://docs.rs/regex/latest/regex/#syntax)。
+
+在文本比较或模式中启用<Strong>忽略重音符号</Strong>，即可用 `lodz` 匹配“Łódź”这类文本。对于<Strong>正文</Strong>和<Strong>主题或正文</Strong>，启用<Strong>跳过引用文本</Strong>可排除回复中引用的较早邮件内容。Meron 会保留转发邮件中的引用内容。
+
+</PostSection>
+
+<PostSection>
+
+## 选择规则运行时间
+
+在<Strong>运行时间</Strong>下，选择收件规则何时生效，并按需以分钟、小时或天为单位输入延迟或时长。
+
+- <Strong>立即</Strong>会在新邮件到达时运行。检查正文的规则会等待正文下载完成。
+- <Strong>收到后</Strong>会在本设备检测到新邮件到达时开始计时等待。
+- <Strong>阅读后</Strong>会在本设备检测到邮件从未读变为已读时开始计时等待，包括从其他应用同步过来的已读状态。重新标为未读会取消等待；再次阅读则会重新计时。
+- <Strong>早于</Strong>使用邮件本身的日期，可能会涵盖收件箱中已有的较早邮件。
+
+要自动清理登录验证码，可将<Strong>主题</Strong>设为<Strong>包含</Strong> `Sign-in code`，选择<Strong>阅读后</Strong>，等待时间设为<Strong>5 分钟</Strong>，并选择<Strong>移动到 → 废纸篓</Strong>。如果只想针对特定服务，可再添加一条<Strong>发件人</Strong>条件。
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-after-read.webp"
+  darkSrc="/screenshots/docs/mail-rules-after-read-dark.webp"
+  alt="将主题包含 Sign-in code 的邮件在阅读 5 分钟后移至废纸篓的规则设置"
+  width={2560}
+  height={1600}
+/>
+
+要归档订阅通讯，可匹配发件人或邮件列表文件夹，选择<Strong>早于</Strong>，时长设为<Strong>30 天</Strong>，并选择<Strong>移动到 → 归档</Strong>。
+
+Meron 在同步期间检查规则。如果规则到期时设备处于离线状态或应用已关闭，它会在之后的同步中执行。初次下载邮箱时，不会为已有邮件启动收到或阅读计时器。
+
+</PostSection>
+
+<PostSection>
+
+## 选择执行操作
+
+每条规则至少需要一项操作。选择<Strong>添加操作</Strong>可组合多项操作，例如为发票打标签的同时复制到指定文件夹。
+
+- <Strong>添加标签</Strong>可应用一个或多个标签。标签会同步到你的邮件服务器，并与看板列配合使用。
+- <Strong>标记为已读</Strong>和<Strong>加星标</Strong>会在邮件当前所在的文件夹中更新状态。
+- <Strong>复制到</Strong>会将副本添加到另一个文件夹，包括其他账户中的文件夹。
+- <Strong>移动到</Strong>会将邮件移动到归档、废纸篓或其他文件夹（包括其他账户中的文件夹）。自动移至废纸篓时不会弹出确认提示。
+- <Strong>转发到</Strong>会将原始邮件作为附件发送给一个或多个地址。
+
+Meron 会通过收到该邮件的账户进行转发，并在同步期间发送。如果你希望在 Meron 关闭时也能自动转发，请使用邮件服务商的转发设置。
+
+在桌面端，你可以选择<Strong>本地文件夹</Strong>下的文件夹作为<Strong>复制到</Strong>或<Strong>移动到</Strong>的目标。复制会保留服务器上的原件；移动会先在电脑上保存副本，再将服务器上的原件移至废纸篓。
+
+<BlogImage
+  src="/screenshots/blog/meron-062-rule-actions.webp"
+  darkSrc="/screenshots/blog/meron-062-rule-actions-dark.webp"
+  alt="已配置好的桌面端规则编辑器：将主题或正文包含 invoice 的邮件复制到本地 Invoices 文件夹"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 整理已发送邮件
+
+在<Strong>运行范围</Strong>下选择<Strong>我发送的邮件</Strong>，即可为发出的邮件打标签、加星标或复制副本。这类规则使用邮件头和邮件状态条件。例如，通过<Strong>收件人</Strong>匹配客户地址，在保留已发送原件的同时将邮件复制到项目文件夹。
+
+发件规则会在已发送文件夹出现新邮件时立即运行，包括通过其他应用发送的邮件。使用<Strong>对现有邮件运行</Strong>可将规则应用到已发送文件夹中已有的邮件。
+
+</PostSection>
+
+<PostSection>
+
+## 调整顺序、暂停或分享规则
+
+在<Strong>设置 → 规则</Strong>中，拖动规则即可调整顺序，或使用<Strong>上移</Strong>和<Strong>下移</Strong>。Meron 会按从上到下的顺序评估规则。当多条规则同时触发并试图移动同一封邮件时，由第一条移动操作决定邮件去向。使用<Strong>启用规则</Strong>开关可暂停规则，并在<Strong>最近活动</Strong>中查看已完成的运行记录或错误。
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-list.webp"
+  darkSrc="/screenshots/docs/mail-rules-list-dark.webp"
+  alt="规则列表显示发票规则位于登录验证码规则上方，最近活动中有三条发票处理记录"
+  width={2560}
+  height={1600}
+/>
+
+要分享规则，请打开规则进行编辑并选择<Strong>分享规则</Strong>将其复制到剪贴板。在另一台设备上选择<Strong>导入规则</Strong>并粘贴，保存前请先检查账户、条件和操作。导入的规则默认处于关闭状态，准备就绪后打开<Strong>启用规则</Strong>即可。
+
+要在多台设备间同步规则及其顺序，请在<Strong>设置 → 同步</Strong>中启用<Strong>规则</Strong>。启用规则同步后，Meron 只会通过一台设备发送转发邮件。
+
+</PostSection>
+
+<PostSection>
+
+## 使用 AI 助手管理规则
+
+在桌面端，通过 MCP 连接到 Meron 的助手在获得<Strong>管理邮件规则</Strong>权限后，可以列出、创建、编辑、删除和测试规则。测试仅统计设备上已存储的匹配邮件数量，不会实际应用规则。将规则应用到现有匹配邮件需要你在 Meron 中批准。
+
+由助手新建的规则默认处于关闭状态。请在 Meron 中启用<Strong>早于</Strong>规则，以便在同步期间作用于较早邮件前先进行检查。
+
+请仅将此权限授予你在所有邮件账户上完全信任的助手。该权限允许助手查看账户和文件夹详情，并创建自动复制、移动或转发邮件的规则。
+
+</PostSection>

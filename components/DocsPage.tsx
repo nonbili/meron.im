@@ -7,13 +7,14 @@ import { DocsSidebar } from "./DocsSidebar";
 import { sharedMdxComponents } from "./MdxComponents";
 import { compileMdx } from "@/lib/mdx";
 import { getDocSections, getDocSource } from "@/lib/docs";
-import { Locale, defaultLocale, localizePath } from "@/lib/i18n";
+import { Locale, defaultLocale, getTranslations, localizePath } from "@/lib/i18n";
 
 export async function DocsPage({ slug, locale = defaultLocale }: { slug: string; locale?: Locale }) {
   const document = getDocSource(slug, locale);
   if (!document) notFound();
   const { doc, source } = document;
   const sections = getDocSections(locale);
+  const { t } = getTranslations(locale);
   const Content = await compileMdx(source);
 
   return (
@@ -33,7 +34,7 @@ export async function DocsPage({ slug, locale = defaultLocale }: { slug: string;
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-foreground"
               >
                 <ArrowLeft size={15} aria-hidden="true" />
-                All docs
+                {t("docs.allDocs")}
               </Link>
             </div>
 
@@ -51,7 +52,7 @@ export async function DocsPage({ slug, locale = defaultLocale }: { slug: string;
               </p>
             </header>
 
-            <div className="space-y-12 text-[16px] leading-relaxed text-muted/95 [&_strong]:font-semibold">
+            <div className="space-y-12 text-[16px] leading-relaxed text-muted/95">
               <Content components={sharedMdxComponents} />
             </div>
           </article>

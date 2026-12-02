@@ -2,6 +2,7 @@
   "nav.features": "Tính năng",
   "nav.security": "Bảo mật",
   "nav.themes": "Giao diện",
+  "nav.docs": "Tài liệu",
   "nav.download": "Tải về",
   "footer.privacy": "Bảo mật",
   "footer.terms": "Điều khoản",
@@ -118,5 +119,9 @@
   "privacy.retention.permissionsLink": "Quyền của Tài khoản Google",
   "privacy.changes.title": "Thay đổi và liên hệ",
   "privacy.changes.body1": "Chúng tôi công bố các bản cập nhật cho chính sách này trên trang này và cập nhật ngày ở trên. Nếu chúng tôi thay đổi cách sử dụng dữ liệu người dùng Google, chúng tôi sẽ thông báo cho những người dùng bị ảnh hưởng và xin sự đồng ý của họ trước khi sử dụng dữ liệu theo cách mới.",
-  "privacy.changes.body2": "Đối với các câu hỏi về quyền riêng tư hoặc yêu cầu về dữ liệu bạn đã chia sẻ với Nonbili, hãy liên hệ {emailLink}."
+  "privacy.changes.body2": "Đối với các câu hỏi về quyền riêng tư hoặc yêu cầu về dữ liệu bạn đã chia sẻ với Nonbili, hãy liên hệ {emailLink}.",
+  "docs.eyebrow": "Tài liệu",
+  "docs.subtitle": "Hướng dẫn tham khảo giúp bạn khai thác tối đa Meron trên máy tính và thiết bị di động.",
+  "docs.readGuide": "Đọc hướng dẫn",
+  "docs.allDocs": "Tất cả tài liệu"
 }

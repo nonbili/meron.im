@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { DocsIndex } from "@/components/DocsIndex";
+import { defaultLocale, getTranslations } from "@/lib/i18n";
+
+const { t } = getTranslations(defaultLocale);
 
 export const metadata: Metadata = {
-  title: "Docs: Meron",
-  description:
-    "Reference guides for getting the most out of Meron on desktop and mobile.",
+  title: `${t("nav.docs")}: Meron`,
+  description: t("docs.subtitle"),
   alternates: {
     canonical: "/docs",
   },

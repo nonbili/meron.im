@@ -1,0 +1,173 @@
+---
+title: "郵件規則"
+summary: "自動處理收發郵件，並將規則套用到你已有的郵件。"
+section: "郵件"
+order: 1
+---
+
+<PostSection>
+
+郵件規則會在郵件符合你設定的條件時，指示 Meron 該執行哪些操作。規則可套用於收到或寄出的郵件，並涵蓋所有帳號或僅限你選擇的帳號。針對收到的郵件，你可以讓規則立即執行，或於延遲一段時間後再執行。
+
+規則會在 Meron 同步郵件時於你的裝置上執行，支援桌面版、Android 與 iOS。
+
+## 建立規則
+
+1. 開啟<Strong>設定 → 規則</Strong>，然後選擇<Strong>新增規則</Strong>。
+2. 在<Strong>執行範圍</Strong>下，選擇<Strong>我收到的郵件</Strong>或<Strong>我寄出的郵件</Strong>。使用<Strong>套用至</Strong>可將規則限制於特定帳號。
+3. 在<Strong>當郵件符合</Strong>下，使用<Strong>新增條件</Strong>選擇規則套用的郵件。若新增多個條件，請使用<Strong>符合</Strong>決定需符合所有條件或任一條件。
+4. 針對收到的郵件，使用<Strong>執行時機</Strong>選擇觸發時間。
+5. 在<Strong>接著</Strong>下，選擇<Strong>新增操作</Strong>並指定 Meron 應執行的操作。選擇<Strong>新增規則</Strong>以儲存。
+
+### 為發票加上標籤的規則範例
+
+針對收到的郵件，新增<Strong>寄件者</Strong> <Strong>包含</Strong> `billing@studio.example` 與<Strong>主旨</Strong> <Strong>包含</Strong> `Invoice`。將<Strong>符合</Strong>設為<Strong>所有條件</Strong>，選擇<Strong>立即</Strong>，並使用<Strong>新增標籤</Strong>套用 `Invoices` 標籤。你也可以透過[對現有郵件執行](#run-on-existing-mail)將規則套用到收件匣中已有的發票郵件。
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-editor.webp"
+  darkSrc="/screenshots/docs/mail-rules-editor-dark.webp"
+  alt="要求同時符合寄件者與主旨的發票規則，已選擇立即執行並以 Invoices 作為標籤"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="run-on-existing-mail">
+
+## 對現有郵件執行
+
+在<Strong>設定 → 規則</Strong>中，選擇已啟用規則旁的<Strong>對現有郵件執行</Strong>。Meron 會在執行任何操作前先統計符合的郵件數量。檢視數量後選擇<Strong>執行</Strong>即可立即套用規則，即使該規則平時需要等待觸發。
+
+Meron 會檢查已儲存在這台裝置上的郵件。針對收件規則，它會檢查收件匣與<Strong>資料夾</Strong>條件中指定的資料夾；針對寄件規則，它會檢查寄件備份。如果規則會檢查內文，Meron 會回報有多少封郵件因內文尚未下載而被略過。
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-run-preview.webp"
+  darkSrc="/screenshots/docs/mail-rules-run-preview-dark.webp"
+  alt="對現有郵件執行的確認視窗，顯示收件匣中有三封符合條件的郵件與執行按鈕"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 選擇符合條件
+
+每個條件會檢查郵件的其中一部分。設定多個條件時，選擇<Strong>所有條件</Strong>要求每一列皆須符合，或選擇<Strong>任一條件</Strong>只要符合至少一列即可。若留空條件，則會符合規則範圍內的所有郵件。
+
+- <Strong>寄件者</Strong>、<Strong>收件者</Strong>、<Strong>主旨</Strong>、<Strong>內文</Strong>、<Strong>主旨或內文</Strong>與<Strong>附件名稱</Strong>支援<Strong>包含</Strong>、<Strong>不包含</Strong>、<Strong>符合模式</Strong>與<Strong>不符合模式</Strong>。<Strong>寄件者</Strong>會檢查寄件者名稱與地址；<Strong>收件者</Strong>會同時檢查收件者（To）與副本（Cc）。
+- <Strong>標籤</Strong>與<Strong>資料夾</Strong>可讓你挑選現有標籤或資料夾，並以<Strong>是</Strong>或<Strong>不是</Strong>進行比對。
+- <Strong>有附件</Strong>、<Strong>未讀</Strong>與<Strong>已加星號</Strong>接受<Strong>是</Strong>或<Strong>否</Strong>。
+
+在<Strong>寄件者</Strong>、<Strong>收件者</Strong>、<Strong>主旨</Strong>與<Strong>附件名稱</Strong>中，可用半形逗號分隔多個值以符合其中任一項。例如，<Strong>主旨</Strong> <Strong>包含</Strong> `Invoice,Receipt` 會符合主旨中含有這兩個詞之一的任何郵件。
+
+若要使用如 `(A AND B) OR (C AND D)` 的巢狀 AND/OR 邏輯為郵件加上標籤，請為每組條件各建立一條規則。在兩條規則中皆將<Strong>符合</Strong>設為<Strong>所有條件</Strong>，並使用相同的帳號、執行時機與標籤。例如，將<Strong>Receipts</Strong>套用於來自 `billing@studio.example` 且含有附件的郵件，或來自 `orders@shop.example` 且主旨含 `Receipt` 的郵件。
+
+收件規則可作用於這台裝置同步的任何資料夾中收到的郵件，但寄件備份、草稿、垃圾桶與垃圾郵件除外。使用<Strong>資料夾</Strong>可指定郵件供應商自動歸類郵件的資料夾。
+
+<Strong>內文</Strong>與<Strong>主旨或內文</Strong>會等待郵件下載完成。即使是否定比對，Meron 也會略過內文始終未下載或加密內容無法開啟的郵件。
+
+### 模式與文字選項
+
+<Strong>符合模式</Strong>與<Strong>不符合模式</Strong>會將整個值視為一個不區分大小寫的規則運算式。例如，`^order #\d{5}` 會符合以「order #」開頭並接著五個數字的主旨。逗號會被視為模式中的字面字元。儲存時 Meron 會驗證模式是否有效。語法與支援功能請參閱 [Rust 規則運算式參考](https://docs.rs/regex/latest/regex/#syntax)。
+
+在文字比對或模式中使用<Strong>忽略重音符號</Strong>，即可用 `lodz` 比對「Łódź」等文字。針對<Strong>內文</Strong>與<Strong>主旨或內文</Strong>，使用<Strong>略過引用文字</Strong>可排除回覆中引用的較早郵件內容。Meron 會保留轉寄郵件的引用內容。
+
+</PostSection>
+
+<PostSection>
+
+## 選擇規則執行時機
+
+在<Strong>執行時機</Strong>下，選擇收件規則何時觸發，並依需要以分鐘、小時或天為單位輸入延遲或時間長度。
+
+- <Strong>立即</Strong>會在收到新郵件時執行。檢查內文的規則會等待內文下載完成。
+- <Strong>收到後</Strong>會在這台裝置偵測到新郵件送達時開始計時等待。
+- <Strong>閱讀後</Strong>會在這台裝置偵測到郵件從未讀變為已讀時開始計時等待，包含從其他應用程式同步的變更。重新標示為未讀會取消等待；再次閱讀則會重新計時。
+- <Strong>早於</Strong>會使用郵件上的日期，可能涵蓋收件匣中既有的較舊郵件。
+
+若要清理登入驗證碼，請將<Strong>主旨</Strong>設為<Strong>包含</Strong> `Sign-in code`，選擇<Strong>閱讀後</Strong>，將等待時間設為<Strong>5 分鐘</Strong>，並選擇<Strong>移動到 → 垃圾桶</Strong>。若想限制於特定服務，可再新增<Strong>寄件者</Strong>條件。
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-after-read.webp"
+  darkSrc="/screenshots/docs/mail-rules-after-read-dark.webp"
+  alt="設定將主旨包含 Sign-in code 的郵件於閱讀五分鐘後移至垃圾桶的規則"
+  width={2560}
+  height={1600}
+/>
+
+若要封存電子報，請比對寄件者或郵寄清單資料夾，選擇<Strong>早於</Strong>，將時間設為<Strong>30 天</Strong>，並選擇<Strong>移動到 → 封存</Strong>。
+
+Meron 會在同步期間檢查規則。如果規則到期時裝置離線或應用程式已關閉，它會在之後的同步中執行。初次下載信箱時，不會為現有郵件啟動收到或閱讀計時器。
+
+</PostSection>
+
+<PostSection>
+
+## 選擇執行的操作
+
+每條規則至少需要一項操作。選擇<Strong>新增操作</Strong>可組合多項操作，例如為發票加上標籤並複製到指定資料夾。
+
+- <Strong>新增標籤</Strong>可套用一個或多個標籤。標籤會同步至你的郵件伺服器，並與看板欄位搭配運作。
+- <Strong>標示為已讀</Strong>與<Strong>加上星號</Strong>會在其目前所在的資料夾中更新郵件狀態。
+- <Strong>複製到</Strong>會將副本加入另一個資料夾，包括其他帳號中的資料夾。
+- <Strong>移動到</Strong>會將郵件移至封存、垃圾桶或其他資料夾（包括其他帳號中的資料夾）。自動移至垃圾桶時不會顯示確認提示。
+- <Strong>轉寄至</Strong>會將原始郵件作為附件寄送給一個或多個地址。
+
+Meron 會從收到該郵件的帳號進行轉寄，並於同步期間寄出。若需要即使在 Meron 關閉時仍能運作的轉寄，請使用郵件供應商的轉寄設定。
+
+在桌面版上，你可以選擇<Strong>本機資料夾</Strong>下的資料夾作為<Strong>複製到</Strong>或<Strong>移動到</Strong>的目的地。複製會保留伺服器上的原件；移動則會先在電腦上儲存副本，再將伺服器上的原件移至垃圾桶。
+
+<BlogImage
+  src="/screenshots/blog/meron-062-rule-actions.webp"
+  darkSrc="/screenshots/blog/meron-062-rule-actions-dark.webp"
+  alt="已設定將主旨或內文包含 invoice 的郵件複製到本機 Invoices 資料夾的桌面版規則編輯器"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 整理你寄出的郵件
+
+在<Strong>執行範圍</Strong>下選擇<Strong>我寄出的郵件</Strong>，即可為寄出的郵件加上標籤、加星號或複製副本。這類規則使用標頭與郵件狀態條件。例如，透過<Strong>收件者</Strong>比對客戶地址，在將原件保留於寄件備份的同時，將郵件複製到專案資料夾。
+
+寄件規則會在新郵件出現在寄件備份時立即執行，包括透過其他應用程式寄出的郵件。使用<Strong>對現有郵件執行</Strong>可將規則套用到已儲存在寄件備份中的郵件。
+
+</PostSection>
+
+<PostSection>
+
+## 調整順序、暫停或分享規則
+
+在<Strong>設定 → 規則</Strong>中，拖曳規則以調整順序，或使用<Strong>上移</Strong>與<Strong>下移</Strong>。Meron 會由上而下評估規則。當多條規則同時執行並嘗試移動同一封郵件時，會由第一個移動操作決定郵件的去向。使用<Strong>啟用規則</Strong>開關可暫停規則，並檢視<Strong>最近活動</Strong>以查看已完成的執行紀錄或錯誤。
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-list.webp"
+  darkSrc="/screenshots/docs/mail-rules-list-dark.webp"
+  alt="規則清單顯示發票規則位於登入驗證碼規則上方，最近活動中列出三筆發票紀錄"
+  width={2560}
+  height={1600}
+/>
+
+若要分享規則，請開啟規則進行編輯並選擇<Strong>分享規則</Strong>將其複製到剪貼簿。在另一台裝置上選擇<Strong>匯入規則</Strong>、貼上內容，並在儲存前檢視帳號、條件與操作。匯入的規則預設為關閉狀態，準備好時再開啟<Strong>啟用規則</Strong>。
+
+若要在多台裝置間保持規則與其順序同步，請在<Strong>設定 → 同步</Strong>中啟用<Strong>規則</Strong>。啟用規則同步時，Meron 只會使用單一裝置寄送轉寄郵件。
+
+</PostSection>
+
+<PostSection>
+
+## 透過 AI 助理管理規則
+
+在桌面版上，透過 MCP 連線至 Meron 的助理在取得<Strong>管理郵件規則</Strong>權限後，可列出、建立、編輯、刪除與測試規則。測試僅會統計裝置上已儲存的符合郵件數量，不會套用規則。將規則套用到現有符合郵件需要你在 Meron 中核准。
+
+由助理新建的規則預設為關閉。請在 Meron 中啟用<Strong>早於</Strong>規則，方便你在同步期間作用於較舊郵件前先檢視內容。
+
+請僅將此權限授予你在所有帳號的郵件上完全信任的助理。此權限會讓助理檢視帳號與資料夾詳細資料，並設定自動複製、移動或轉寄郵件的規則。
+
+</PostSection>

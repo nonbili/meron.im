@@ -2,6 +2,7 @@
   "nav.features": "Özellikler",
   "nav.security": "Güvenlik",
   "nav.themes": "Temalar",
+  "nav.docs": "Belgeler",
   "nav.download": "İndir",
   "footer.privacy": "Gizlilik",
   "footer.terms": "Koşullar",
@@ -118,5 +119,9 @@
   "privacy.retention.permissionsLink": "Google Hesabı izinleri",
   "privacy.changes.title": "Değişiklikler ve iletişim",
   "privacy.changes.body1": "Bu politikadaki güncellemeleri bu sayfada yayınlar ve yukarıdaki tarihi güncelleriz. Google kullanıcı verilerini nasıl kullandığımızı değiştirirsek, etkilenen kullanıcıları bilgilendirir ve verileri yeni şekilde kullanmadan önce onaylarını isteriz.",
-  "privacy.changes.body2": "Gizlilikle ilgili sorularınız veya Nonbili ile paylaştığınız verilere ilişkin talepleriniz için {emailLink} adresiyle iletişime geçin."
+  "privacy.changes.body2": "Gizlilikle ilgili sorularınız veya Nonbili ile paylaştığınız verilere ilişkin talepleriniz için {emailLink} adresiyle iletişime geçin.",
+  "docs.eyebrow": "Belgeler",
+  "docs.subtitle": "Meron'dan masaüstü ve mobilde en iyi şekilde yararlanmak için başvuru kılavuzları.",
+  "docs.readGuide": "Kılavuzu oku",
+  "docs.allDocs": "Tüm belgeler"
 }

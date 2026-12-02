@@ -2,6 +2,7 @@
   "nav.features": "Recursos",
   "nav.security": "Segurança",
   "nav.themes": "Temas",
+  "nav.docs": "Documentação",
   "nav.download": "Baixar",
   "footer.privacy": "Privacidade",
   "footer.terms": "Termos",
@@ -118,5 +119,9 @@
   "privacy.retention.permissionsLink": "Permissões da Conta Google",
   "privacy.changes.title": "Alterações e contato",
   "privacy.changes.body1": "Publicamos atualizações desta política nesta página e atualizamos a data acima. Se alterarmos a forma como usamos os dados de usuário do Google, notificaremos os usuários afetados e pediremos seu consentimento antes de usar os dados da nova maneira.",
-  "privacy.changes.body2": "Para dúvidas sobre privacidade ou solicitações sobre dados que você compartilhou com a Nonbili, entre em contato pelo e-mail {emailLink}."
+  "privacy.changes.body2": "Para dúvidas sobre privacidade ou solicitações sobre dados que você compartilhou com a Nonbili, entre em contato pelo e-mail {emailLink}.",
+  "docs.eyebrow": "Documentação",
+  "docs.subtitle": "Guias de referência para aproveitar ao máximo o Meron no computador e no celular.",
+  "docs.readGuide": "Ler guia",
+  "docs.allDocs": "Toda a documentação"
 }

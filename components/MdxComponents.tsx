@@ -72,8 +72,12 @@ export function KeyboardShortcuts({ title, items, or, note }: {
   );
 }
 
+function Strong(props: ComponentProps<"strong">) {
+  return <strong className="font-semibold text-foreground" {...props} />;
+}
+
 export const sharedMdxComponents = {
-  Strong: (props: ComponentProps<"strong">) => <strong className="text-foreground" {...props} />,
+  Strong,
   Em: (props: ComponentProps<"em">) => <em {...props} />,
   Badge,
   BlogImage,
@@ -88,7 +92,7 @@ export const sharedMdxComponents = {
   PostSection: (props: ComponentProps<"section">) => <section className="space-y-4" {...props} />,
   h2: (props: ComponentProps<"h2">) => <h2 className="text-2xl font-bold tracking-tight text-foreground" {...props} />,
   h3: (props: ComponentProps<"h3">) => <h3 className="text-xl font-bold text-foreground" {...props} />,
-  strong: (props: ComponentProps<"strong">) => <strong className="text-foreground" {...props} />,
+  strong: Strong,
   ul: (props: ComponentProps<"ul">) => <ul className="list-disc space-y-2 pl-6" {...props} />,
   ol: (props: ComponentProps<"ol">) => <ol className="list-decimal space-y-2 pl-6" {...props} />,
   a: (props: ComponentProps<"a">) => <a className="text-accent underline underline-offset-4 hover:text-foreground" {...props} />,

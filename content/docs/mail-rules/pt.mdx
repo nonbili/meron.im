@@ -1,0 +1,173 @@
+---
+title: "Regras de correio"
+summary: "Automatize ações no correio recebido ou enviado e aplique regras às mensagens que já tem."
+section: "Correio"
+order: 1
+---
+
+<PostSection>
+
+As regras de correio indicam ao Meron o que fazer quando uma mensagem cumpre as condições que definir. Uma regra pode aplicar-se a correio recebido ou enviado, em todas as contas ou apenas nas contas que escolher. Para correio recebido, pode fazer com que a regra atue imediatamente ou após um atraso.
+
+As regras são executadas no seu dispositivo enquanto o Meron sincroniza o correio. Estão disponíveis no computador, Android e iOS.
+
+## Criar uma regra
+
+1. Abra **Configurações → Regras** e escolha **Adicionar regra**.
+2. Em **Executar em**, escolha **Correio que recebo** ou **Correio que envio**. Utilize **Aplica-se a** para limitar a regra a contas específicas.
+3. Em **Quando o correio corresponder a**, utilize **Adicionar condição** para escolher a que mensagens a regra se aplica. Se adicionar várias condições, utilize **Correspondência** para escolher se todas ou qualquer uma delas tem de corresponder.
+4. Para correio recebido, utilize **Quando executar** para escolher o momento.
+5. Em **Então**, escolha **Adicionar ação** e selecione o que o Meron deve fazer. Escolha **Adicionar regra** para guardar.
+
+### Regra de exemplo para etiquetar faturas
+
+Para correio recebido, adicione **De** **contém** `billing@studio.example` e **Assunto** **contém** `Invoice`. Defina **Correspondência** como **Todas as condições**, escolha **Imediatamente** e utilize **Adicionar etiquetas** para aplicar a etiqueta `Invoices`. Também pode aplicar a regra às faturas que já estão na Caixa de entrada com [Executar no correio existente](#run-on-existing-mail).
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-editor.webp"
+  darkSrc="/screenshots/docs/mail-rules-editor-dark.webp"
+  alt="Regra de faturas que exige correspondência no remetente e no assunto, com Imediatamente selecionado e Invoices como etiqueta"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="run-on-existing-mail">
+
+## Executar no correio existente
+
+Em **Configurações → Regras**, escolha **Executar no correio existente** junto a uma regra ativada. O Meron conta as mensagens correspondentes antes de aplicar quaisquer ações. Reveja a contagem e escolha **Executar** para aplicar a regra imediatamente, mesmo que normalmente aguarde.
+
+O Meron verifica o correio já guardado neste dispositivo. Para uma regra de correio recebido, verifica a Caixa de entrada e quaisquer pastas indicadas nas respetivas condições **Pasta**. Para uma regra de correio enviado, verifica Enviadas. Se a regra verificar o corpo, o Meron indica quantas mensagens foram ignoradas porque o respetivo corpo ainda não tinha sido descarregado.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-run-preview.webp"
+  darkSrc="/screenshots/docs/mail-rules-run-preview-dark.webp"
+  alt="Confirmação de Executar no correio existente a mostrar três mensagens correspondentes na Caixa de entrada e um botão Executar"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Escolher o que corresponde
+
+Cada condição verifica uma parte da mensagem. Com várias condições, escolha **Todas as condições** para exigir todas as linhas ou **Qualquer condição** para corresponder pelo menos a uma. Deixar as condições vazias faz corresponder todas as mensagens no âmbito da regra.
+
+- **De**, **Para**, **Assunto**, **Corpo**, **Assunto ou corpo** e **Nome do anexo** suportam **contém**, **não contém**, **corresponde ao padrão** e **não corresponde ao padrão**. **De** verifica o nome e o endereço do remetente. **Para** verifica tanto Para como Cc.
+- **Etiqueta** e **Pasta** permitem escolher uma etiqueta ou pasta existente e compará-la com **é** ou **não é**.
+- **Tem anexo**, **Não lida** e **Com estrela** aceitam **Sim** ou **Não**.
+
+Em **De**, **Para**, **Assunto** e **Nome do anexo**, separe valores com vírgulas para corresponder a qualquer um deles. Por exemplo, **Assunto** **contém** `Invoice,Receipt` corresponde a um assunto que contenha qualquer uma das palavras.
+
+Para etiquetar correio usando lógica E/OU aninhada, como `(A AND B) OR (C AND D)`, crie uma regra por grupo. Defina **Correspondência** como **Todas as condições** em ambas as regras e utilize as mesmas contas, temporização e etiqueta. Por exemplo, aplique **Receipts** a mensagens de `billing@studio.example` que tenham um anexo, ou a mensagens de `orders@shop.example` com `Receipt` no assunto.
+
+As regras de correio recebido podem atuar sobre correio que chegue a qualquer pasta sincronizada por este dispositivo, exceto Enviadas, Rascunhos, Lixo e Spam. Utilize **Pasta** para visar uma pasta onde o seu fornecedor arquiva correio.
+
+**Corpo** e **Assunto ou corpo** aguardam que a mensagem seja descarregada. O Meron ignora mensagens cujo corpo nunca é descarregado ou cujo conteúdo encriptado não consegue abrir, mesmo em comparações negativas.
+
+### Padrões e opções de texto
+
+**corresponde ao padrão** e **não corresponde ao padrão** tratam o valor inteiro como uma expressão regular insensível a maiúsculas e minúsculas. Por exemplo, `^order #\d{5}` corresponde a um assunto que comece por “order #” seguido de cinco dígitos. As vírgulas fazem parte literal de um padrão. O Meron valida os padrões quando guarda. Para a sintaxe e funcionalidades suportadas, consulte a [referência de regex do Rust](https://docs.rs/regex/latest/regex/#syntax).
+
+Utilize **Ignorar acentos** para fazer corresponder texto como “Łódź” com `lodz` numa comparação de texto ou padrão. Para **Corpo** e **Assunto ou corpo**, utilize **Ignorar texto citado** para excluir mensagens anteriores citadas em respostas. O Meron mantém o conteúdo citado de reencaminhamentos.
+
+</PostSection>
+
+<PostSection>
+
+## Escolher quando uma regra é executada
+
+Em **Quando executar**, escolha quando uma regra de correio recebido atua. Introduza um atraso ou idade em minutos, horas ou dias, quando aplicável.
+
+- **Imediatamente** é executada quando chega correio novo. As regras que verificam o corpo aguardam que seja descarregado.
+- **Após chegar** inicia a espera quando este dispositivo vê a nova mensagem chegar.
+- **Após ser lida** inicia a espera quando este dispositivo vê a mensagem passar de não lida para lida, incluindo alterações sincronizadas a partir de outras aplicações. Marcá-la como não lida cancela a espera. Lê-la novamente inicia um novo atraso.
+- **Quando tiver mais de** utiliza a data do e-mail. Pode incluir correio mais antigo que já esteja na Caixa de entrada.
+
+Para limpar códigos de início de sessão, defina **Assunto** como **contém** `Sign-in code`. Escolha **Após ser lida**, defina a espera para **5 minutos** e escolha **Mover para → Lixo**. Adicione uma condição **De** se quiser limitar a um serviço específico.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-after-read.webp"
+  darkSrc="/screenshots/docs/mail-rules-after-read-dark.webp"
+  alt="Regra configurada para mover mensagens com Sign-in code no assunto para o Lixo cinco minutos após serem lidas"
+  width={2560}
+  height={1600}
+/>
+
+Para arquivar boletins informativos, faça corresponder o remetente ou a pasta da lista de correio, escolha **Quando tiver mais de**, defina a idade para **30 dias** e escolha **Mover para → Arquivo**.
+
+O Meron verifica as regras durante a sincronização. Se o dispositivo estiver offline ou a aplicação estiver fechada quando uma regra deveria atuar, pode ser executada numa sincronização posterior. A transferência inicial da caixa de correio não inicia temporizadores de chegada nem de leitura para correio existente.
+
+</PostSection>
+
+<PostSection>
+
+## Escolher o que acontece
+
+Cada regra precisa de pelo menos uma ação. Escolha **Adicionar ação** para combinar ações, como etiquetar uma fatura e copiá-la para uma pasta.
+
+- **Adicionar etiquetas** aplica uma ou mais etiquetas. As etiquetas sincronizam com o servidor de correio e funcionam com as colunas do quadro Kanban.
+- **Marcar como lida** e **Marcar com estrela** atualizam a mensagem na pasta atual.
+- **Copiar para** adiciona uma cópia a outra pasta, incluindo pastas noutras contas.
+- **Mover para** move a mensagem para Arquivo, Lixo ou outra pasta, incluindo pastas noutras contas. As movimentações automáticas para o Lixo acontecem sem pedido de confirmação.
+- **Reencaminhar para** envia a mensagem original como anexo para um ou mais endereços.
+
+O Meron reencaminha a partir da conta que recebeu a mensagem e envia o reencaminhamento durante a sincronização. Para reencaminhamentos que funcionem mesmo quando o Meron está fechado, utilize as definições de reencaminhamento do seu fornecedor de correio.
+
+No computador, pode selecionar uma pasta em **Pastas locais** para **Copiar para** ou **Mover para**. Copiar mantém o original no servidor. Mover guarda primeiro uma cópia no computador e depois move o original do servidor para o Lixo.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-rule-actions.webp"
+  darkSrc="/screenshots/blog/meron-062-rule-actions-dark.webp"
+  alt="Editor de regras no computador configurado para copiar correio com invoice no assunto ou no corpo para uma pasta local Invoices"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Organizar o correio que envia
+
+Em **Executar em**, escolha **Correio que envio** para etiquetar, marcar com estrela ou copiar correio enviado. Estas regras utilizam condições de cabeçalho e estado da mensagem. Por exemplo, faça corresponder o endereço de um cliente com **Para** e copie as suas mensagens para uma pasta de projeto mantendo os originais em Enviadas.
+
+As regras de correio enviado são executadas imediatamente quando aparecem novas mensagens em Enviadas, incluindo mensagens enviadas a partir de outra aplicação. Utilize **Executar no correio existente** para aplicar uma regra a mensagens já guardadas em Enviadas.
+
+</PostSection>
+
+<PostSection>
+
+## Reordenar, pausar ou partilhar regras
+
+Em **Configurações → Regras**, arraste as regras para as ordenar ou utilize **Mover para cima** e **Mover para baixo**. O Meron avalia as regras de cima para baixo. Quando várias regras são executadas em conjunto e tentam mover a mesma mensagem, a primeira movimentação decide para onde vai. Utilize o interruptor **Regra ativa** para pausar uma regra e consulte **Atividade recente** para ver execuções concluídas ou erros.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-list.webp"
+  darkSrc="/screenshots/docs/mail-rules-list-dark.webp"
+  alt="Lista de regras a mostrar a regra de faturas acima da regra de códigos de início de sessão, com três entradas de faturas em Atividade recente"
+  width={2560}
+  height={1600}
+/>
+
+Para partilhar uma regra, abra-a para edição e escolha **Partilhar regra** para a copiar para a área de transferência. Na outra instalação, escolha **Importar regra**, cole-a e reveja as contas, condições e ações antes de guardar. As regras importadas começam desativadas. Ative **Regra ativa** quando a regra estiver pronta.
+
+Para manter as regras e a respetiva ordem sincronizadas entre os seus dispositivos, ative **Regras** em **Configurações → Sincronização**. O Meron utiliza um único dispositivo para enviar reencaminhamentos quando a sincronização de regras está ativada.
+
+</PostSection>
+
+<PostSection>
+
+## Gerir regras com um assistente de IA
+
+No computador, os assistentes ligados ao Meron através de MCP podem listar, criar, editar, eliminar e testar regras com a permissão **Gerir regras de correio**. Testar conta o correio correspondente guardado no dispositivo sem aplicar a regra. Aplicar uma regra a correspondências existentes requer a sua aprovação no Meron.
+
+As novas regras criadas por um assistente começam desativadas por predefinição. Ative as regras **Quando tiver mais de** no Meron, onde pode revê-las antes de atuarem sobre correio mais antigo durante a sincronização.
+
+Conceda esta permissão apenas a assistentes em quem confie para aceder ao correio em todas as suas contas. Permite que um assistente veja detalhes de contas e pastas e configure regras que copiam, movem ou reencaminham correio automaticamente.
+
+</PostSection>

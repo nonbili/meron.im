@@ -2,6 +2,7 @@
   "nav.features": "Funzionalità",
   "nav.security": "Sicurezza",
   "nav.themes": "Temi",
+  "nav.docs": "Documentazione",
   "nav.download": "Scarica",
   "footer.privacy": "Privacy",
   "footer.terms": "Termini",
@@ -118,5 +119,9 @@
   "privacy.retention.permissionsLink": "Autorizzazioni dell'Account Google",
   "privacy.changes.title": "Modifiche e contatti",
   "privacy.changes.body1": "Pubblichiamo gli aggiornamenti di questa informativa su questa pagina e aggiorniamo la data sopra indicata. Se modifichiamo il modo in cui utilizziamo i dati utente di Google, informeremo gli utenti interessati e chiederemo il loro consenso prima di utilizzare i dati nel nuovo modo.",
-  "privacy.changes.body2": "Per domande sulla privacy o richieste sui dati condivisi con Nonbili, contatta {emailLink}."
+  "privacy.changes.body2": "Per domande sulla privacy o richieste sui dati condivisi con Nonbili, contatta {emailLink}.",
+  "docs.eyebrow": "Documentazione",
+  "docs.subtitle": "Guide di riferimento per ottenere il massimo da Meron su desktop e dispositivi mobili.",
+  "docs.readGuide": "Leggi la guida",
+  "docs.allDocs": "Tutta la documentazione"
 }

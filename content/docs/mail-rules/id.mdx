@@ -1,0 +1,173 @@
+---
+title: "Aturan email"
+summary: "Otomatiskan tindakan untuk email masuk atau keluar dan terapkan aturan pada pesan yang sudah ada."
+section: "Email"
+order: 1
+---
+
+<PostSection>
+
+Aturan email memberi tahu Meron apa yang harus dilakukan ketika sebuah pesan cocok dengan kondisi yang Anda tetapkan. Sebuah aturan dapat berlaku untuk email masuk atau keluar, di semua akun atau hanya akun yang Anda pilih. Untuk email masuk, Anda dapat mengatur aturan agar langsung bekerja atau berjalan setelah penundaan.
+
+Aturan dijalankan di perangkat Anda saat Meron menyinkronkan email. Fitur ini tersedia di desktop, Android, dan iOS.
+
+## Membuat aturan
+
+1. Buka **Pengaturan → Aturan** lalu pilih **Tambahkan aturan**.
+2. Di bawah **Jalankan pada**, pilih **Email yang saya terima** atau **Email yang saya kirim**. Gunakan **Berlaku untuk** untuk membatasi aturan pada akun tertentu.
+3. Di bawah **Saat email cocok**, gunakan **Tambahkan kondisi** untuk memilih pesan mana yang dikenai aturan. Jika Anda menambahkan beberapa kondisi, gunakan **Cocokkan** untuk memilih apakah semua kondisi atau salah satunya harus terpenuhi.
+4. Untuk email masuk, gunakan **Kapan dijalankan** untuk menentukan waktunya.
+5. Di bawah **Lalu**, pilih **Tambahkan tindakan** dan tentukan apa yang harus dilakukan Meron. Pilih **Tambahkan aturan** untuk menyimpan.
+
+### Contoh aturan untuk memberi tag faktur
+
+Untuk email masuk, tambahkan **Dari** **berisi** `billing@studio.example` dan **Subjek** **berisi** `Invoice`. Atur **Cocokkan** ke **Semua kondisi**, pilih **Segera**, lalu gunakan **Tambahkan tag** untuk menerapkan tag `Invoices`. Anda juga dapat menerapkan aturan ke faktur yang sudah ada di Kotak Masuk dengan [Jalankan pada email yang ada](#run-on-existing-mail).
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-editor.webp"
+  darkSrc="/screenshots/docs/mail-rules-editor-dark.webp"
+  alt="Aturan faktur yang mensyaratkan pengirim dan subjek cocok, dengan Segera dipilih dan Invoices sebagai tag"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="run-on-existing-mail">
+
+## Jalankan pada email yang ada
+
+Di **Pengaturan → Aturan**, pilih **Jalankan pada email yang ada** di sebelah aturan yang aktif. Meron menghitung pesan yang cocok sebelum menerapkan tindakan apa pun. Tinjau jumlahnya lalu pilih **Jalankan** untuk langsung menerapkan aturan, meskipun aturan tersebut biasanya menunggu.
+
+Meron memeriksa email yang sudah tersimpan di perangkat ini. Untuk aturan email masuk, Meron memeriksa Kotak Masuk dan folder mana pun yang disebutkan dalam kondisi **Folder**. Untuk aturan email terkirim, Meron memeriksa Terkirim. Jika aturan memeriksa isi pesan, Meron melaporkan berapa banyak pesan yang dilewati karena isinya belum diunduh.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-run-preview.webp"
+  darkSrc="/screenshots/docs/mail-rules-run-preview-dark.webp"
+  alt="Konfirmasi Jalankan pada email yang ada yang menampilkan tiga pesan Kotak Masuk yang cocok dan tombol Jalankan"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Memilih kriteria pencocokan
+
+Setiap kondisi memeriksa satu bagian dari pesan. Jika ada beberapa kondisi, pilih **Semua kondisi** agar setiap baris harus terpenuhi, atau **Salah satu kondisi** agar minimal satu baris cocok. Membiarkan kondisi kosong akan mencocokkan setiap pesan dalam cakupan aturan.
+
+- **Dari**, **Kepada**, **Subjek**, **Isi**, **Subjek atau isi**, dan **Nama lampiran** mendukung **berisi**, **tidak berisi**, **cocok dengan pola**, dan **tidak cocok dengan pola**. **Dari** memeriksa nama dan alamat pengirim. **Kepada** memeriksa kolom Kepada dan Cc.
+- **Tag** dan **Folder** memungkinkan Anda memilih tag atau folder yang sudah ada lalu membandingkannya dengan **adalah** atau **bukan**.
+- **Memiliki lampiran**, **Belum dibaca**, dan **Berbintang** menggunakan **Ya** atau **Tidak**.
+
+Pada **Dari**, **Kepada**, **Subjek**, dan **Nama lampiran**, pisahkan nilai dengan koma untuk mencocokkan salah satunya. Misalnya, **Subjek** **berisi** `Invoice,Receipt` akan mencocokkan subjek yang berisi salah satu kata tersebut.
+
+Untuk memberi tag pada email dengan logika DAN/ATAU bertingkat seperti `(A AND B) OR (C AND D)`, buat satu aturan untuk setiap kelompok. Atur **Cocokkan** ke **Semua kondisi** di kedua aturan serta gunakan akun, waktu, dan tag yang sama. Misalnya, terapkan **Receipts** pada pesan dari `billing@studio.example` yang memiliki lampiran, atau pada pesan dari `orders@shop.example` dengan `Receipt` di subjeknya.
+
+Aturan email masuk dapat bekerja pada email yang masuk ke folder mana pun yang disinkronkan perangkat ini, kecuali Terkirim, Draf, Sampah, dan Spam. Gunakan **Folder** untuk menargetkan folder tempat penyedia email Anda memasukkan pesan.
+
+**Isi** dan **Subjek atau isi** menunggu hingga pesan selesai diunduh. Meron melewati pesan yang isinya tidak pernah terunduh atau konten terenkripsinya tidak dapat dibuka, termasuk untuk perbandingan negatif.
+
+### Pola dan opsi teks
+
+**cocok dengan pola** dan **tidak cocok dengan pola** memperlakukan seluruh nilai sebagai satu ekspresi reguler yang tidak peka huruf besar/kecil. Misalnya, `^order #\d{5}` mencocokkan subjek yang diawali “order #” diikuti lima digit. Koma dianggap sebagai bagian harfiah dari pola. Meron memvalidasi pola saat Anda menyimpan. Untuk sintaks dan fitur yang didukung, lihat [referensi regex Rust](https://docs.rs/regex/latest/regex/#syntax).
+
+Gunakan **Abaikan aksen** untuk mencocokkan teks seperti “Łódź” dengan `lodz` dalam perbandingan teks atau pola. Untuk **Isi** dan **Subjek atau isi**, gunakan **Lewati teks kutipan** agar pesan sebelumnya yang dikutip dalam balasan tidak ikut diperiksa. Meron tetap mempertahankan konten kutipan pada pesan yang diteruskan.
+
+</PostSection>
+
+<PostSection>
+
+## Memilih kapan aturan berjalan
+
+Di bawah **Kapan dijalankan**, pilih kapan aturan email masuk bertindak. Masukkan penundaan atau usia dalam menit, jam, atau hari jika berlaku.
+
+- **Segera** berjalan saat email baru tiba. Aturan yang memeriksa isi pesan akan menunggu hingga isi diunduh.
+- **Setelah tiba** memulai hitungan tunggu saat perangkat ini melihat pesan baru tiba.
+- **Setelah dibaca** memulai hitungan tunggu saat perangkat ini melihat status pesan berubah dari belum dibaca menjadi dibaca, termasuk perubahan yang disinkronkan dari aplikasi lain. Menandainya kembali sebagai belum dibaca akan membatalkan penundaan. Membacanya lagi akan memulai penundaan baru.
+- **Saat lebih lama dari** menggunakan tanggal pada email. Ini dapat mencakup email lama yang sudah ada di Kotak Masuk Anda.
+
+Untuk membersihkan kode masuk, atur **Subjek** ke **berisi** `Sign-in code`. Pilih **Setelah dibaca**, atur waktu tunggu ke **5 menit**, lalu pilih **Pindahkan ke → Sampah**. Tambahkan kondisi **Dari** jika Anda ingin membatasinya pada layanan tertentu.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-after-read.webp"
+  darkSrc="/screenshots/docs/mail-rules-after-read-dark.webp"
+  alt="Aturan yang diatur untuk memindahkan pesan dengan Sign-in code di subjek ke Sampah lima menit setelah dibaca"
+  width={2560}
+  height={1600}
+/>
+
+Untuk mengarsipkan buletin, cocokkan pengirim atau folder milis, pilih **Saat lebih lama dari**, atur usia ke **30 hari**, lalu pilih **Pindahkan ke → Arsip**.
+
+Meron memeriksa aturan selama sinkronisasi. Jika perangkat sedang offline atau aplikasi tertutup saat aturan jatuh tempo, aturan dapat berjalan pada sinkronisasi berikutnya. Pengunduhan awal kotak surat tidak memulai pengatur waktu tiba atau dibaca untuk email yang sudah ada.
+
+</PostSection>
+
+<PostSection>
+
+## Memilih tindakan yang terjadi
+
+Setiap aturan memerlukan minimal satu tindakan. Pilih **Tambahkan tindakan** untuk menggabungkan beberapa tindakan, seperti memberi tag pada faktur sekaligus menyalinnya ke folder.
+
+- **Tambahkan tag** menerapkan satu atau beberapa tag. Tag disinkronkan ke server email Anda dan bekerja dengan kolom papan Kanban.
+- **Tandai sebagai dibaca** dan **Bintangi** memperbarui pesan di foldernya saat ini.
+- **Salin ke** menambahkan salinan ke folder lain, termasuk folder di akun lain.
+- **Pindahkan ke** memindahkan pesan ke Arsip, Sampah, atau folder lain, termasuk folder di akun lain. Pemindahan otomatis ke Sampah berlangsung tanpa dialog konfirmasi.
+- **Teruskan ke** mengirim pesan asli sebagai lampiran ke satu atau beberapa alamat.
+
+Meron meneruskan pesan dari akun yang menerima pesan tersebut dan mengirimkannya saat sinkronisasi. Untuk penerusan yang tetap berjalan meski Meron tertutup, gunakan pengaturan penerusan milik penyedia email Anda.
+
+Di desktop, Anda dapat memilih folder di bawah **Folder Lokal** untuk **Salin ke** atau **Pindahkan ke**. Menyalin akan mempertahankan pesan asli di server. Memindahkan akan menyimpan salinan di komputer Anda terlebih dahulu, lalu memindahkan pesan asli di server ke Sampah.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-rule-actions.webp"
+  darkSrc="/screenshots/blog/meron-062-rule-actions-dark.webp"
+  alt="Editor aturan desktop yang diatur untuk menyalin email berisi invoice di subjek atau isi ke folder lokal Invoices"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Mengatur email yang Anda kirim
+
+Di bawah **Jalankan pada**, pilih **Email yang saya kirim** untuk memberi tag, membintangi, atau menyalin email keluar. Aturan ini menggunakan kondisi header dan status pesan. Misalnya, cocokkan alamat klien dengan **Kepada** lalu salin pesan Anda ke folder proyek sambil tetap menyimpan aslinya di Terkirim.
+
+Aturan email terkirim langsung berjalan saat pesan baru muncul di Terkirim, termasuk pesan yang dikirim dari aplikasi lain. Gunakan **Jalankan pada email yang ada** untuk menerapkan aturan pada pesan yang sudah tersimpan di Terkirim.
+
+</PostSection>
+
+<PostSection>
+
+## Mengurutkan ulang, menjeda, atau membagikan aturan
+
+Di **Pengaturan → Aturan**, seret aturan untuk mengatur urutannya atau gunakan **Pindah ke atas** dan **Pindah ke bawah**. Meron mengevaluasi aturan dari atas ke bawah. Jika beberapa aturan berjalan bersamaan dan mencoba memindahkan pesan yang sama, pemindahan pertama menentukan tujuannya. Gunakan tombol **Aturan aktif** untuk menjeda aturan, dan periksa **Aktivitas terbaru** untuk melihat eksekusi yang selesai atau kesalahan.
+
+<BlogImage
+  src="/screenshots/docs/mail-rules-list.webp"
+  darkSrc="/screenshots/docs/mail-rules-list-dark.webp"
+  alt="Daftar aturan yang menampilkan aturan faktur di atas aturan kode masuk, dengan tiga entri faktur di Aktivitas terbaru"
+  width={2560}
+  height={1600}
+/>
+
+Untuk membagikan aturan, buka aturan tersebut untuk diedit lalu pilih **Bagikan aturan** agar disalin ke papan klip. Di instalasi lain, pilih **Impor aturan**, tempelkan, lalu tinjau akun, kondisi, dan tindakannya sebelum menyimpan. Aturan yang diimpor dimulai dalam keadaan nonaktif. Aktifkan **Aturan aktif** saat aturan sudah siap.
+
+Untuk menjaga aturan beserta urutannya tetap tersinkronisasi di semua perangkat Anda, aktifkan **Aturan** di **Pengaturan → Sinkronisasi**. Meron menggunakan satu perangkat untuk mengirim penerusan saat sinkronisasi aturan diaktifkan.
+
+</PostSection>
+
+<PostSection>
+
+## Mengelola aturan dengan asisten AI
+
+Di desktop, asisten yang terhubung ke Meron melalui MCP dapat melihat daftar, membuat, mengedit, menghapus, dan menguji aturan dengan izin **Kelola aturan email**. Pengujian menghitung email yang cocok yang tersimpan di perangkat tanpa menerapkan aturan. Menerapkan aturan pada pesan yang cocok memerlukan persetujuan Anda di Meron.
+
+Aturan baru yang dibuat oleh asisten dimulai dalam keadaan nonaktif secara default. Aktifkan aturan **Saat lebih lama dari** di Meron, tempat Anda dapat meninjaunya sebelum aturan bertindak pada email lama saat sinkronisasi.
+
+Berikan izin ini hanya kepada asisten yang Anda percaya untuk mengelola email di semua akun Anda. Izin ini memungkinkan asisten melihat detail akun dan folder serta menyiapkan aturan yang menyalin, memindahkan, atau meneruskan email secara otomatis.
+
+</PostSection>

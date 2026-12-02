@@ -2,6 +2,7 @@
   "nav.features": "Features",
   "nav.security": "الأمان",
   "nav.themes": "Themes",
+  "nav.docs": "المستندات",
   "nav.download": "Download",
   "footer.privacy": "Privacy",
   "footer.terms": "Terms",
@@ -118,5 +119,9 @@
   "privacy.retention.permissionsLink": "أذونات حساب Google",
   "privacy.changes.title": "التغييرات والتواصل",
   "privacy.changes.body1": "ننشر التحديثات على هذه السياسة في هذه الصفحة ونحدّث التاريخ أعلاه. إذا غيّرنا كيفية استخدامنا لبيانات مستخدمي Google، فسنُخطر المستخدمين المتأثرين ونطلب موافقتهم قبل استخدام البيانات بالطريقة الجديدة.",
-  "privacy.changes.body2": "للاستفسارات المتعلقة بالخصوصية أو الطلبات الخاصة بالبيانات التي شاركتها مع Nonbili، تواصل عبر {emailLink}."
+  "privacy.changes.body2": "للاستفسارات المتعلقة بالخصوصية أو الطلبات الخاصة بالبيانات التي شاركتها مع Nonbili، تواصل عبر {emailLink}.",
+  "docs.eyebrow": "التوثيق",
+  "docs.subtitle": "أدلة مرجعية لتحقيق أقصى استفادة من Meron على سطح المكتب والأجهزة المحمولة.",
+  "docs.readGuide": "اقرأ الدليل",
+  "docs.allDocs": "جميع المستندات"
 }

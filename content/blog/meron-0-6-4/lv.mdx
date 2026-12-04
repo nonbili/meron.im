@@ -1,0 +1,107 @@
+---
+slug: "meron-0-6-4"
+version: "0.6.4"
+title: "Meron 0.6.4 ļauj mainīt kalendāra notikumu ilgumu un atlikt pasta atzīmēšanu kā izlasītu"
+publishedAt: "2026-12-04"
+readingTime: "3 min lasīšanai"
+summary: "Mainiet notikumu ilgumu datora Kalendārā, izvēlieties, kad atvērtās sarunas tiek uzskatītas par izlasītām, un iestatiet katra vilkšanas žesta darbību mobilajā ierīcē. Varat arī kompilēt Meron darbībai pārlūkprogrammā."
+highlights:
+  - "Mainiet notikumu ilgumu datora Nedēļas skatā un rādiet nedēļu numurus"
+  - "Pievienojiet ienākošos uzaicinājumus kalendāram pirms atbildēšanas"
+  - "Izvēlieties, kad pasts tiek atzīmēts kā izlasīts, un pielāgojiet vilkšanas žestus mobilajā ierīcē"
+  - "Kompilējiet viena lietotāja Meron versiju, kas atveras pārlūkprogrammā"
+image: "/screenshots/blog/meron-064-calendar-week.webp"
+releaseBadge: "Laidiens · v0.6.4"
+---
+
+<PostSection>
+
+Ja sapulce ieilgst ilgāk nekā plānots, tagad to varat pagarināt tieši datora Kalendārā. Meron 0.6.4 arī ļauj pārskatīt sarunu, pirms tā tiek atzīmēta kā izlasīta, izvēlēties vilkšanas žestu darbības mobilajā ierīcē un pārvietot adresātus starp laukiem, nepārrakstot viņu adreses.
+
+</PostSection>
+
+<PostSection>
+
+## Mainiet notikumu ilgumu tieši Kalendārā
+
+Datora skatā **Nedēļa** velciet notikuma augšējo malu, lai mainītu tā sākuma laiku, vai apakšējo malu, lai mainītu beigu laiku. Pārvietojot visu notikumu, tā priekšskatījums tagad parāda, cik daudz laika tas aizņems jaunajā laika posmā. Pirms atkārtotas sērijas ilguma maiņas Meron lūdz apstiprinājumu.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-064-calendar-week-dark.webp"
+  alt="Kalendāra Nedēļas skats ar apzīmējumu W49 un ceturtdien no 10:00 līdz 11:30 ieplānotu Design review"
+  width={2560}
+  height={1600}
+/>
+
+Sadaļā **Iestatījumi → Kalendāri un uzdevumi** ieslēdziet **Rādīt nedēļu numurus**, lai redzētu ISO nedēļu numurus Mēneša, Nedēļas un mini kalendāros. Iespējojiet **Automātiski pievienot uzaicinājumus kalendāram**, lai ienākošie uzaicinājumi parādītos jūsu lokālajā kalendārā uzreiz pēc saņemšanas. Tie parādās ar statusu **Vēl nav atbildēts**, un Meron gaida jūsu atbildi.
+
+</PostSection>
+
+<PostSection>
+
+## Pārskatiet iesūtni, uzreiz nenoņemot nelasīto ziņojumu statusu
+
+Datorā un mobilajā ierīcē atveriet **Iestatījumi → Ziņojumi → Atzīmēt kā izlasītu pēc**. Izvēlieties **Nekavējoties**, 1, 2, 3 vai 5 sekunžu aizkavi vai **Nekad**, ja vēlaties sarunas atzīmēt kā izlasītas pats.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-mark-as-read.webp"
+  darkSrc="/screenshots/blog/meron-064-mark-as-read-dark.webp"
+  alt="Ziņojumu iestatījumi ar atvērtu izvēlni Atzīmēt kā izlasītu pēc un atlasītām 3 sekundēm"
+  width={2560}
+  height={1600}
+/>
+
+Mobilajā ierīcē opcijām **Vilkt pa labi** un **Vilkt pa kreisi** sadaļā **Iestatījumi → Ziņojumi** katrai ir sava darbība. Iestatiet katru virzienu uz **Arhivēt**, **Dzēst** vai **Nedarīt neko**. Lai pasta sarakstā priekšskatījumiem atvēlētu vairāk vietas, ieslēdziet **Rādīt priekšskatījumu atsevišķā rindā** sadaļā **Iestatījumi → Vispārīgi**. Tādējādi sūtītājam, tēmai un priekšskatījumam katram ir sava rinda.
+
+Pārslēgšanās starp HTML un vienkāršo tekstu mobilajā ierīcē tagad attiecas uz atvērto sarunu. Varat arī izslēgt **Vilkt, lai aizvērtu** sadaļā **Iestatījumi → Ziņojumi**, lai saruna paliktu atvērta, velkot pāri augšējai vai apakšējai malai.
+
+</PostSection>
+
+<PostSection>
+
+## Pārvietojiet adresātus starp Kam, Kopija un Slēptā kopija
+
+Ja vēlējāties kādu pievienot kopijā, nevis adresēt ziņojumu tieši viņam, velciet adresāta birku no **Kam** uz **Kopija**. Datorā un mobilajā ierīcē varat pārvietot birkas starp **Kam**, **Kopija** un **Slēptā kopija** vai mainīt to secību viena lauka ietvaros.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-composer-recipients.webp"
+  darkSrc="/screenshots/blog/meron-064-composer-recipients-dark.webp"
+  alt="Melnraksts Design review notes ar Jordan Lee laukā Cc un redzamiem laukiem To un Bcc"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Palaidiet Meron pārlūkprogrammā
+
+Kompilējiet tīmekļa versiju no Meron pirmkoda ar `bun run build:web`. Palaidiet `desktop/build/bin/meron-web` un atveriet `http://localhost:8080`. Izmantojiet `WAILS_SERVER_HOST` un `WAILS_SERVER_PORT`, lai mainītu klausīšanās adresi. Tīmekļa versija glabā kontus un pastu atsevišķā profilā, tāpēc varat to lietot līdzās datora lietotnei.
+
+Tīmekļa versija ir paredzēta vienam lietotājam. Tai nav iebūvētas pierakstīšanās, tāpēc turiet to uz localhost vai aiz starpniekservera, kas pieprasa autentifikāciju. Pārlūkprogrammas režīmā nav pieejama sistēmas teknes integrācija, darbvirsmas paziņojumi un sistēmas failu dialoglodziņi.
+
+</PostSection>
+
+<PostSection>
+
+## Citi uzlabojumi
+
+- **Ungāru valoda** ir pieejama datorā un mobilajās ierīcēs. Datora Kalendāra Nedēļas skata etiķetes tagad ir iztulkotas visās atbalstītajās valodās.
+- **WebDAV sinhronizācija** var izmantot lietotnes starpniekserveri vai pieslēgties tieši, ar atsevišķu izvēli katrai ierīcei sadaļā **Iestatījumi → Sinhronizācija**.
+- **Mobilais pasts** tagad pārbauda jaunus ziņojumus visos kontos un pareizi atšķir sūtītāja aizstājvārdus no konta primārās adreses.
+- **macOS** sadaļā **Iestatījumi → Vispārīgi** ir pieejama **Paziņojumi** atļauju vadīkla, un lietotne atkārtoti izveido savienojumu pēc ilgstošas ekrāna bloķēšanas, ekrānsaudzētāja sesijas vai lietotāja maiņas.
+- **Pasta priekšskatījumi** var papildināt trūkstošo tekstu no kešatmiņā saglabātā ziņojumu satura. Meron tagad pēc pierakstīšanās nosūta IMAP komandu `ID` serveriem, kuriem tā nepieciešama, un datora attālā satura vadīkla parāda, kad saturs ir atļauts vai kad nav ko ielādēt.
+
+Pilnu sarakstu skatiet sadaļā [Pilns izmaiņu žurnāls](/changelog).
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Iegūstiet Meron 0.6.4"
+  text="Lejupielādējiet Meron datoram vai mobilajai ierīcei. Meron ir bezmaksas un atvērtā koda programma."
+  download="Lejupielādēt Meron"
+  changelog="Skatīt izmaiņu žurnālu"
+  github="GitHub laidieni"
+/>

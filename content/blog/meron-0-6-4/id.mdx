@@ -1,0 +1,107 @@
+---
+slug: "meron-0-6-4"
+version: "0.6.4"
+title: "Meron 0.6.4 memungkinkan Anda mengubah ukuran acara kalender dan menunda penandaan email sebagai telah dibaca"
+publishedAt: "2026-12-04"
+readingTime: "3 mnt waktu baca"
+summary: "Ubah ukuran acara di Kalender desktop, pilih kapan percakapan yang dibuka dianggap telah dibaca, dan atur tindakan setiap usapan di seluler. Anda juga dapat membangun Meron untuk dijalankan di browser."
+highlights:
+  - "Ubah ukuran acara di tampilan Minggu desktop dan tampilkan nomor minggu"
+  - "Tambahkan undangan masuk ke kalender sebelum Anda mengirim RSVP"
+  - "Pilih kapan email ditandai telah dibaca dan sesuaikan usapan di seluler"
+  - "Bangun versi pengguna tunggal Meron yang terbuka di browser"
+image: "/screenshots/blog/meron-064-calendar-week.webp"
+releaseBadge: "Rilis · v0.6.4"
+---
+
+<PostSection>
+
+Saat rapat berlangsung lebih lama dari rencana, kini Anda dapat memperpanjangnya langsung di Kalender desktop. Meron 0.6.4 juga memungkinkan Anda membaca sekilas percakapan sebelum ditandai telah dibaca, memilih tindakan usapan di seluler, dan memindahkan penerima antarbidang tanpa mengetik ulang alamat mereka.
+
+</PostSection>
+
+<PostSection>
+
+## Ubah ukuran acara langsung di Kalender
+
+Di tampilan **Minggu** pada desktop, seret tepi atas acara untuk mengubah waktu mulainya atau tepi bawah untuk mengubah waktu selesainya. Jika Anda memindahkan seluruh acara, pratinjaunya kini menampilkan durasi yang akan ditempati di slot baru. Meron meminta konfirmasi sebelum mengubah ukuran rangkaian acara berulang.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-064-calendar-week-dark.webp"
+  alt="Tampilan Minggu Kalender berlabel W49, dengan Design review dijadwalkan pukul 10:00 hingga 11:30 pada hari Kamis"
+  width={2560}
+  height={1600}
+/>
+
+Di **Pengaturan → Kalender & tugas**, aktifkan **Tampilkan nomor minggu** untuk melihat nomor minggu ISO di tampilan Bulan, Minggu, dan kalender mini. Aktifkan **Tambahkan undangan ke kalender secara otomatis** untuk melihat undangan masuk di kalender lokal Anda segera setelah tiba. Undangan tersebut muncul sebagai **Belum dijawab**, dan Meron menunggu Anda mengirim RSVP.
+
+</PostSection>
+
+<PostSection>
+
+## Baca sekilas kotak masuk tanpa langsung menghapus status belum dibaca
+
+Di desktop dan seluler, buka **Pengaturan → Pesan → Tandai telah dibaca setelah**. Pilih **Segera**, jeda 1, 2, 3, atau 5 detik, atau **Tidak pernah** jika Anda lebih suka menandai percakapan sebagai telah dibaca secara manual.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-mark-as-read.webp"
+  darkSrc="/screenshots/blog/meron-064-mark-as-read-dark.webp"
+  alt="Pengaturan Pesan dengan menu Tandai telah dibaca setelah terbuka dan 3 detik dipilih"
+  width={2560}
+  height={1600}
+/>
+
+Di seluler, **Usap ke kanan** dan **Usap ke kiri** di **Pengaturan → Pesan** masing-masing memiliki tindakannya sendiri. Atur tiap arah ke **Arsipkan**, **Hapus**, atau **Jangan lakukan apa pun**. Untuk memberi ruang lebih bagi pratinjau di daftar email, aktifkan **Tampilkan pratinjau di baris tersendiri** di **Pengaturan → Umum**. Pengirim, subjek, dan pratinjau kemudian masing-masing mendapat baris sendiri.
+
+Beralih antara HTML dan teks biasa kini berlaku pada percakapan yang sedang terbuka di seluler. Anda juga dapat menonaktifkan **Tarik untuk menutup** di **Pengaturan → Pesan** agar percakapan tetap terbuka saat Anda menarik melewati ujung atas atau bawah.
+
+</PostSection>
+
+<PostSection>
+
+## Pindahkan penerima antara Kepada, Cc, dan Bcc
+
+Jika Anda bermaksud menembuskan seseorang alih-alih mengirim langsung kepadanya, seret chip penerimanya dari **Kepada** ke **Cc**. Anda dapat memindahkan chip antara **Kepada**, **Cc**, dan **Bcc** atau mengatur ulang urutannya di dalam satu bidang di desktop dan seluler.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-composer-recipients.webp"
+  darkSrc="/screenshots/blog/meron-064-composer-recipients-dark.webp"
+  alt="Draf Design review notes dengan Jordan Lee di Cc serta bidang To dan Bcc terlihat"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Jalankan Meron di browser
+
+Bangun versi web dari salinan kode sumber Meron dengan `bun run build:web`. Jalankan `desktop/build/bin/meron-web` dan buka `http://localhost:8080`. Gunakan `WAILS_SERVER_HOST` dan `WAILS_SERVER_PORT` untuk mengubah alamat pendengaran. Versi web menyimpan akun dan emailnya di profil terpisah, sehingga Anda dapat menjalankannya berdampingan dengan aplikasi desktop.
+
+Versi web ditujukan untuk satu orang. Versi ini tidak memiliki fitur masuk bawaan, jadi tetap jalankan di localhost atau letakkan di belakang proxy yang memerlukan autentikasi. Integrasi baki sistem, notifikasi desktop, dan dialog file asli tidak tersedia dalam mode browser.
+
+</PostSection>
+
+<PostSection>
+
+## Peningkatan lainnya
+
+- **Bahasa Hungaria** tersedia di desktop dan seluler. Label tampilan Minggu di Kalender desktop kini diterjemahkan di semua bahasa yang didukung.
+- **Sinkronisasi WebDAV** dapat menggunakan proxy aplikasi atau terhubung langsung, dengan pilihan terpisah untuk setiap perangkat di **Pengaturan → Sinkronisasi**.
+- **Email seluler** kini memeriksa pesan baru di setiap akun dan membedakan dengan benar antara alias pengirim dan alamat utama akun.
+- **macOS** memiliki kontrol izin **Notifikasi** di **Pengaturan → Umum** dan terhubung kembali setelah layar terkunci lama, sesi screensaver, atau pergantian pengguna.
+- **Pratinjau email** dapat melengkapi teks yang hilang dari isi pesan yang tersimpan di cache. Meron kini mengirim perintah IMAP `ID` setelah masuk untuk server yang memerlukannya, dan kontrol konten jarak jauh di desktop memberi tahu Anda saat konten diizinkan atau saat tidak ada konten untuk dimuat.
+
+Lihat [Catatan perubahan lengkap](/changelog) untuk daftar lengkapnya.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Dapatkan Meron 0.6.4"
+  text="Unduh Meron untuk desktop atau seluler. Meron gratis dan bersumber terbuka."
+  download="Unduh Meron"
+  changelog="Lihat catatan perubahan"
+  github="Rilis GitHub"
+/>

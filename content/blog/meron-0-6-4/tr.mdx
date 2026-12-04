@@ -1,0 +1,107 @@
+---
+slug: "meron-0-6-4"
+version: "0.6.4"
+title: "Meron 0.6.4 ile takvim etkinliklerini yeniden boyutlandırın ve okundu işaretini geciktirin"
+publishedAt: "2026-12-04"
+readingTime: "3 dk okuma süresi"
+summary: "Masaüstü Takvim'de etkinliklerin süresini değiştirin, açılan ileti dizilerinin ne zaman okundu sayılacağını seçin ve mobilde her kaydırma hareketinin ne yapacağını ayarlayın. Ayrıca Meron'u tarayıcıda çalışacak şekilde derleyebilirsiniz."
+highlights:
+  - "Masaüstü Hafta görünümünde etkinlikleri yeniden boyutlandırın ve hafta numaralarını gösterin"
+  - "Gelen davetleri yanıtlamadan önce takvime ekleyin"
+  - "Postaların ne zaman okundu olarak işaretleneceğini seçin ve mobil kaydırma hareketlerini özelleştirin"
+  - "Meron'un tarayıcıda açılan tek kullanıcılı sürümünü derleyin"
+image: "/screenshots/blog/meron-064-calendar-week.webp"
+releaseBadge: "Sürüm · v0.6.4"
+---
+
+<PostSection>
+
+Bir toplantı planlanandan uzun sürdüğünde, artık süresini doğrudan masaüstü Takvim'de uzatabilirsiniz. Meron 0.6.4 ayrıca bir ileti dizisine okundu olarak işaretlenmeden önce göz atmanıza, mobilde kaydırma hareketinin ne yapacağını seçmenize ve alıcıları adreslerini yeniden yazmadan alanlar arasında taşımanıza olanak tanır.
+
+</PostSection>
+
+<PostSection>
+
+## Etkinlikleri doğrudan Takvim'de yeniden boyutlandırın
+
+Masaüstü **Hafta** görünümünde, başlangıç saatini değiştirmek için bir etkinliğin üst kenarını, bitiş saatini değiştirmek için alt kenarını sürükleyin. Etkinliğin tamamını taşıdığınızda önizleme artık yeni zaman aralığında ne kadar yer kaplayacağını gösterir. Meron, yinelenen bir seriyi yeniden boyutlandırmadan önce onay ister.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-064-calendar-week-dark.webp"
+  alt="W49 etiketli Takvim Hafta görünümü ve Perşembe günü 10:00–11:30 arasına planlanmış Design review etkinliği"
+  width={2560}
+  height={1600}
+/>
+
+Ay, Hafta ve mini takvimlerde ISO hafta numaralarını görmek için **Ayarlar → Takvimler ve görevler** bölümünde **Hafta numaralarını göster** seçeneğini açın. Gelen davetlerin ulaştıkları anda yerel takviminizde görünmesi için **Davetleri takvime otomatik olarak ekle** seçeneğini etkinleştirin. Bu davetler **Henüz yanıtlanmadı** olarak görünür ve Meron yanıt vermenizi bekler.
+
+</PostSection>
+
+<PostSection>
+
+## Okunmamış iletileri hemen temizlemeden gelen kutunuza göz atın
+
+Masaüstünde ve mobilde **Ayarlar → İletiler → Şu süreden sonra okundu olarak işaretle** bölümünü açın. **Hemen**, 1, 2, 3 veya 5 saniyelik bir gecikme ya da ileti dizilerini kendiniz okundu olarak işaretlemeyi tercih ediyorsanız **Hiçbir zaman** seçeneğini belirleyin.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-mark-as-read.webp"
+  darkSrc="/screenshots/blog/meron-064-mark-as-read-dark.webp"
+  alt="Şu süreden sonra okundu olarak işaretle menüsü açık ve 3 saniye seçili İletiler ayarları"
+  width={2560}
+  height={1600}
+/>
+
+Mobilde **Ayarlar → İletiler** altındaki **Sağa kaydır** ve **Sola kaydır** seçeneklerinin her biri kendi eylemine sahiptir. Her iki yönü **Arşivle**, **Sil** veya **Hiçbir şey yapma** olarak ayarlayabilirsiniz. Posta listesinde önizlemelere daha fazla yer açmak için **Ayarlar → Genel** bölümünde **Önizlemeyi ayrı satırda göster** seçeneğini açın. Böylece gönderen, konu ve önizleme kendi satırlarında görünür.
+
+HTML ve düz metin arasında geçiş yapmak artık mobilde açık olan ileti dizisine de uygulanır. İleti dizisinin başına veya sonuna gelip çektiğinizde açık kalmasını istiyorsanız **Ayarlar → İletiler** bölümünde **Kapatmak için çek** seçeneğini kapatabilirsiniz.
+
+</PostSection>
+
+<PostSection>
+
+## Alıcıları Kime, Bilgi ve Gizli arasında taşıyın
+
+Bir kişiyi doğrudan alıcı yapmak yerine bilgi olarak eklemek istediyseniz, alıcı etiketini **Kime** alanından **Bilgi** alanına sürükleyin. Masaüstünde ve mobilde etiketleri **Kime**, **Bilgi** ve **Gizli** alanları arasında taşıyabilir veya aynı alan içinde yeniden sıralayabilirsiniz.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-composer-recipients.webp"
+  darkSrc="/screenshots/blog/meron-064-composer-recipients-dark.webp"
+  alt="Bilgi alanında Jordan Lee bulunan ve Kime ile Gizli alanlarının göründüğü Design review notes taslağı"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Meron'u tarayıcıda çalıştırın
+
+Meron kaynak kodundan web sürümünü `bun run build:web` komutuyla derleyin. `desktop/build/bin/meron-web` dosyasını çalıştırın ve `http://localhost:8080` adresini açın. Dinleme adresini değiştirmek için `WAILS_SERVER_HOST` ve `WAILS_SERVER_PORT` değişkenlerini kullanın. Web sürümü hesaplarını ve postalarını ayrı bir profilde tutar, bu nedenle masaüstü uygulamasıyla yan yana çalıştırabilirsiniz.
+
+Web sürümü tek kişi içindir. Yerleşik bir oturum açma mekanizması olmadığından localhost üzerinde tutun veya kimlik doğrulaması gerektiren bir vekil sunucunun arkasına yerleştirin. Sistem tepsisi entegrasyonu, masaüstü bildirimleri ve yerel dosya iletişim kutuları tarayıcı modunda kullanılamaz.
+
+</PostSection>
+
+<PostSection>
+
+## Diğer iyileştirmeler
+
+- **Macarca** artık masaüstünde ve mobilde kullanılabilir. Masaüstü Takvim'in Hafta görünümü etiketleri desteklenen tüm dillere çevrildi.
+- **WebDAV eşitleme**, **Ayarlar → Eşitleme** bölümünde her cihaz için ayrı bir seçimle uygulama vekil sunucusunu kullanabilir veya doğrudan bağlanabilir.
+- **Mobil posta** artık her hesaptaki yeni iletileri denetler ve gönderen takma adlarını hesabın birincil adresinden doğru biçimde ayırt eder.
+- **macOS**, **Ayarlar → Genel** bölümünde bir **Bildirimler** izni denetimine sahiptir ve uzun bir ekran kilidi, ekran koruyucu oturumu veya kullanıcı değişikliği sonrasında yeniden bağlanır.
+- **Posta önizlemeleri**, önbelleğe alınmış ileti gövdelerinden eksik metni doldurabilir. Meron artık bunu gerektiren sunucular için oturum açtıktan sonra IMAP `ID` komutunu gönderir ve masaüstü uzak içerik denetimi, içeriğe izin verildiğinde veya yüklenecek içerik olmadığında bunu size bildirir.
+
+Tam liste için [tam değişiklik günlüğüne](/changelog) bakın.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.6.4'ü Edinin"
+  text="Masaüstü veya mobil için Meron'u indirin. Meron ücretsiz ve açık kaynaklıdır."
+  download="Meron'u İndir"
+  changelog="Değişiklik Günlüğünü Gör"
+  github="GitHub Sürümleri"
+/>

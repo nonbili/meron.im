@@ -1,0 +1,107 @@
+---
+slug: "meron-0-6-4"
+version: "0.6.4"
+title: "Met Meron 0.6.4 kun je agenda-afspraken van duur wijzigen en het als gelezen markeren uitstellen"
+publishedAt: "2026-12-04"
+readingTime: "3 min leestijd"
+summary: "Pas de duur van afspraken aan in Agenda op desktop, kies wanneer geopende gesprekken als gelezen tellen en stel in wat elke veegbeweging op mobiel doet. Je kunt Meron ook bouwen om in een browser te draaien."
+highlights:
+  - "Pas de duur van afspraken aan in de weekweergave op desktop en toon weeknummers"
+  - "Voeg binnenkomende uitnodigingen toe aan de agenda voordat je reageert"
+  - "Kies wanneer mail als gelezen wordt gemarkeerd en pas veegbewegingen op mobiel aan"
+  - "Bouw een versie van Meron voor één gebruiker die in een browser opent"
+image: "/screenshots/blog/meron-064-calendar-week.webp"
+releaseBadge: "Release · v0.6.4"
+---
+
+<PostSection>
+
+Wanneer een vergadering langer duurt dan gepland, kun je deze nu rechtstreeks verlengen in Agenda op desktop. Met Meron 0.6.4 kun je ook een gesprek vluchtig doornemen voordat het als gelezen wordt gemarkeerd, kiezen wat een veegbeweging op mobiel doet en ontvangers tussen velden verplaatsen zonder hun adres opnieuw te typen.
+
+</PostSection>
+
+<PostSection>
+
+## Pas de duur van afspraken direct in Agenda aan
+
+Sleep in de weergave **Week** op desktop de bovenrand van een afspraak om de begintijd aan te passen of de onderrand om de eindtijd te wijzigen. Als je de hele afspraak verplaatst, toont de voorvertoning nu hoeveel tijd deze in het nieuwe tijdvak inneemt. Meron vraagt om bevestiging voordat een terugkerende reeks van duur wordt gewijzigd.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-064-calendar-week-dark.webp"
+  alt="Weekweergave van Agenda met label W49 en Design review ingepland van 10:00 tot 11:30 op donderdag"
+  width={2560}
+  height={1600}
+/>
+
+Schakel in **Instellingen → Agenda's en taken** de optie **Weeknummers tonen** in om ISO-weeknummers te zien in de maand-, week- en mini-agenda's. Zet **Uitnodigingen automatisch aan agenda toevoegen** aan om binnenkomende uitnodigingen direct in je lokale agenda te zien zodra ze binnenkomen. Ze verschijnen als **Nog niet beantwoord** en Meron wacht tot jij reageert.
+
+</PostSection>
+
+<PostSection>
+
+## Scan je inbox zonder ongelezen berichten direct weg te werken
+
+Open op desktop en mobiel **Instellingen → Berichten → Markeren als gelezen na**. Kies **Direct**, een vertraging van 1, 2, 3 of 5 seconden, of **Nooit** als je gesprekken liever zelf als gelezen markeert.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-mark-as-read.webp"
+  darkSrc="/screenshots/blog/meron-064-mark-as-read-dark.webp"
+  alt="Berichteninstellingen met het menu Markeren als gelezen na geopend en 3 seconden geselecteerd"
+  width={2560}
+  height={1600}
+/>
+
+Op mobiel hebben **Naar rechts vegen** en **Naar links vegen** in **Instellingen → Berichten** elk hun eigen actie. Stel elke richting in op **Archiveren**, **Verwijderen** of **Niets doen**. Om voorvertoningen meer ruimte te geven in de maillijst, schakel je **Voorvertoning op eigen regel tonen** in onder **Instellingen → Algemeen**. Afzender, onderwerp en voorvertoning krijgen dan elk hun eigen regel.
+
+Schakelen tussen HTML en platte tekst geldt nu ook voor het geopende gesprek op mobiel. Je kunt bovendien **Trekken om te sluiten** uitschakelen in **Instellingen → Berichten** om het gesprek open te houden wanneer je voorbij het begin of einde trekt.
+
+</PostSection>
+
+<PostSection>
+
+## Verplaats ontvangers tussen Aan, Cc en Bcc
+
+Wilde je iemand een kopie sturen in plaats van het bericht direct aan die persoon te richten, sleep dan het ontvangerslabel van **Aan** naar **Cc**. Op desktop en mobiel kun je labels verplaatsen tussen **Aan**, **Cc** en **Bcc** of hun volgorde binnen een veld aanpassen.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-composer-recipients.webp"
+  darkSrc="/screenshots/blog/meron-064-composer-recipients-dark.webp"
+  alt="Concept van Design review notes met Jordan Lee in Cc en de velden Aan en Bcc zichtbaar"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Draai Meron in een browser
+
+Bouw de webversie vanuit de broncode van Meron met `bun run build:web`. Start `desktop/build/bin/meron-web` en open `http://localhost:8080`. Gebruik `WAILS_SERVER_HOST` en `WAILS_SERVER_PORT` om het luisteradres te wijzigen. De webversie bewaart accounts en mail in een apart profiel, zodat je haar naast de desktopapp kunt gebruiken.
+
+De webversie is bedoeld voor één persoon. Ze heeft geen ingebouwde aanmelding, dus houd haar op localhost of plaats haar achter een proxy die authenticatie vereist. Systeemvakintegratie, bureaubladmeldingen en native bestandsdialogen zijn in browsermodus niet beschikbaar.
+
+</PostSection>
+
+<PostSection>
+
+## Meer verbeteringen
+
+- **Hongaars** is beschikbaar op desktop en mobiel. De labels in de weekweergave van Agenda op desktop zijn nu in alle ondersteunde talen vertaald.
+- **WebDAV-synchronisatie** kan de app-proxy gebruiken of rechtstreeks verbinden, met een afzonderlijke keuze per apparaat in **Instellingen → Synchronisatie**.
+- **Mobiele mail** controleert nu in elk account op nieuwe berichten en maakt correct onderscheid tussen verzendaliassen en het primaire adres van een account.
+- **macOS** heeft een machtigingsinstelling voor **Meldingen** in **Instellingen → Algemeen** en maakt opnieuw verbinding na een lange schermvergrendeling, schermbeveiliging of gebruikerswissel.
+- **Mailvoorvertoningen** kunnen ontbrekende tekst aanvullen vanuit gecachete berichtteksten. Meron stuurt nu na het inloggen het IMAP-commando `ID` voor servers die dat vereisen, en de desktopregeling voor externe inhoud geeft aan wanneer inhoud is toegestaan of wanneer er niets te laden valt.
+
+Bekijk de [volledige changelog](/changelog) voor de complete lijst.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Download Meron 0.6.4"
+  text="Download Meron voor desktop of mobiel. Meron is gratis en open source."
+  download="Meron downloaden"
+  changelog="Bekijk changelog"
+  github="GitHub-releases"
+/>

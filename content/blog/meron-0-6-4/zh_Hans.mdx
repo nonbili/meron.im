@@ -1,0 +1,107 @@
+---
+slug: "meron-0-6-4"
+version: "0.6.4"
+title: "Meron 0.6.4 支持调整日历日程时长和延迟标记邮件为已读"
+publishedAt: "2026-12-04"
+readingTime: "3 分钟阅读"
+summary: "在桌面端日历中拖动调整日程时长，自定义打开会话后何时标记为已读，并设置移动端左右滑动的动作。你还可以自行构建在浏览器中运行的 Meron。"
+highlights:
+  - "在桌面端周视图中调整日程时长，并显示周数"
+  - "在回复邀请前先将收到的日程邀请添加到日历"
+  - "自定义邮件标记为已读的时机，并自由配置移动端滑动手势"
+  - "构建可在浏览器中打开的单用户版 Meron"
+image: "/screenshots/blog/meron-064-calendar-week.webp"
+releaseBadge: "发布 · v0.6.4"
+---
+
+<PostSection>
+
+当会议比原计划更长时，现在可以直接在桌面端日历中延长它。Meron 0.6.4 还支持在会话被标记为已读前先快速浏览、自定义移动端的滑动操作，以及直接在不同栏位之间拖动收件人而无需重新输入地址。
+
+</PostSection>
+
+<PostSection>
+
+## 直接在日历中调整日程时长
+
+在桌面端<Strong>周</Strong>视图中，拖动日程的上边缘可更改开始时间，拖动下边缘可更改结束时间。移动整个日程时，预览现在会显示它在新时段中占用的时长。调整重复日程系列的时长前，Meron 会先向你确认。
+
+<BlogImage
+  src="/screenshots/blog/meron-064-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-064-calendar-week-dark.webp"
+  alt="标有 W49 的日历周视图，周四 10:00 至 11:30 安排了 Design review"
+  width={2560}
+  height={1600}
+/>
+
+在<Strong>设置 → 日历与任务</Strong>中开启<Strong>显示周数</Strong>，即可在月视图、周视图和迷你日历中查看 ISO 周数。开启<Strong>自动将邀请添加到日历</Strong>后，收到的日程邀请一抵达就会显示在本地日历上。它们会标为<Strong>尚未回复</Strong>，等待你决定是否参加。
+
+</PostSection>
+
+<PostSection>
+
+## 浏览收件箱，不必立刻清除未读状态
+
+在桌面端和移动端打开<Strong>设置 → 邮件 → 标记为已读的延迟</Strong>。你可以选择<Strong>立即</Strong>、延迟 1、2、3 或 5 秒，或者选择<Strong>从不</Strong>，按自己的节奏手动将邮件标记为已读。
+
+<BlogImage
+  src="/screenshots/blog/meron-064-mark-as-read.webp"
+  darkSrc="/screenshots/blog/meron-064-mark-as-read-dark.webp"
+  alt="邮件设置界面，“标记为已读的延迟”菜单处于打开状态并选中了 3 秒"
+  width={2560}
+  height={1600}
+/>
+
+在移动端，<Strong>设置 → 邮件</Strong>中的<Strong>向右滑动</Strong>和<Strong>向左滑动</Strong>各自拥有独立操作。你可以将任一方向设为<Strong>归档</Strong>、<Strong>删除</Strong>或<Strong>无操作</Strong>。如果想在邮件列表中给预览留出更多空间，可在<Strong>设置 → 通用</Strong>中开启<Strong>预览单独占一行</Strong>，让发件人、主题和预览各自独占一行。
+
+在移动端切换 HTML 和纯文本现在会直接应用到当前打开的会话。你也可以在<Strong>设置 → 邮件</Strong>中关闭<Strong>下拉或上拉关闭</Strong>，这样滑到会话顶部或底部继续拉动时，会话仍会保持打开。
+
+</PostSection>
+
+<PostSection>
+
+## 在收件人、抄送和密送之间移动收件人
+
+如果原本想把某人设为抄送而不是直接发送给他，只需将其收件人标签从<Strong>收件人</Strong>拖到<Strong>抄送</Strong>。无论在桌面端还是移动端，你都可以在<Strong>收件人</Strong>、<Strong>抄送</Strong>和<Strong>密送</Strong>之间移动标签，或在同一个栏位内调整顺序。
+
+<BlogImage
+  src="/screenshots/blog/meron-064-composer-recipients.webp"
+  darkSrc="/screenshots/blog/meron-064-composer-recipients-dark.webp"
+  alt="Design review notes 草稿界面，Jordan Lee 位于抄送栏，同时可见收件人和密送栏"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 在浏览器中运行 Meron
+
+在 Meron 源码目录中运行 `bun run build:web` 即可构建网页版。启动 `desktop/build/bin/meron-web` 并打开 `http://localhost:8080`。可以通过 `WAILS_SERVER_HOST` 和 `WAILS_SERVER_PORT` 修改监听地址。网页版会将账户和邮件保存在独立的配置文件中，因此可以与桌面应用同时运行。
+
+网页版面向单人使用，没有内置登录功能，请仅在 localhost 上运行，或将其放在需要身份验证的代理之后。浏览器模式下不支持系统托盘集成、桌面通知和原生文件对话框。
+
+</PostSection>
+
+<PostSection>
+
+## 更多改进
+
+- 桌面端和移动端新增<Strong>匈牙利语</Strong>支持。桌面端日历周视图中的标签现已翻译为所有受支持的语言。
+- <Strong>WebDAV 同步</Strong>可使用应用代理或直接连接，并可在<Strong>设置 → 同步</Strong>中为每台设备单独配置。
+- <Strong>移动端邮件</Strong>现在会检查每个账户中的新邮件，并正确区分发件别名与账户的主地址。
+- <Strong>macOS</Strong> 在<Strong>设置 → 通用</Strong>中新增了<Strong>通知</Strong>权限控制，并在长时间锁屏、屏保或切换用户后自动重新连接。
+- <Strong>邮件预览</Strong>现在可从已缓存的邮件正文中补全缺失的摘要文本。对于需要的服务器，Meron 会在登录后发送 IMAP `ID` 命令；桌面端的远程内容控件也会提示内容已允许加载或当前没有可加载的内容。
+
+完整列表请查看[完整更新日志](/changelog)。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="获取 Meron 0.6.4"
+  text="下载桌面端或移动端 Meron。Meron 是一款免费且开源的软件。"
+  download="下载 Meron"
+  changelog="查看更新日志"
+  github="GitHub Releases"
+/>

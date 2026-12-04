@@ -1,0 +1,107 @@
+---
+slug: "meron-0-6-4"
+version: "0.6.4"
+title: "Meron 0.6.4 lubab muuta kalendrisündmuste kestust ja viivitada kirjade loetuks märkimisega"
+publishedAt: "2026-12-04"
+readingTime: "3 min lugemist"
+summary: "Muuda sündmuste kestust töölaua Kalendris, vali, millal avatud vestlused loetuks märgitakse, ja määra, mida iga viibe mobiilis teeb. Meroni saab nüüd ehitada ka brauseris töötamiseks."
+highlights:
+  - "Muuda sündmuste kestust töölaua nädalavaates ja kuva nädalanumbreid"
+  - "Lisa saabuvad kutsed kalendrisse enne vastamist"
+  - "Vali, millal kirjad loetuks märgitakse, ja kohanda mobiili viipeid"
+  - "Ehita Meroni ühe kasutaja versioon, mis avaneb brauseris"
+image: "/screenshots/blog/meron-064-calendar-week.webp"
+releaseBadge: "Väljalase · v0.6.4"
+---
+
+<PostSection>
+
+Kui koosolek venib plaanitust pikemaks, saad seda nüüd pikendada otse töölaua Kalendris. Meron 0.6.4 lubab sul ka vestlusele pilgu peale visata enne selle loetuks märkimist, valida mobiilis iga viipe tegevuse ning tõsta saajaid väljade vahel ilma aadresse uuesti tippimata.
+
+</PostSection>
+
+<PostSection>
+
+## Muuda sündmuste kestust otse Kalendris
+
+Töölaua vaates **Nädal** lohista sündmuse ülemist serva algusaja muutmiseks või alumist serva lõpuaja muutmiseks. Kui liigutad kogu sündmust, näitab eelvaade nüüd, kui palju aega see uues ajavahemikus võtab. Korduva sarja kestuse muutmisel küsib Meron kinnitust.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-064-calendar-week-dark.webp"
+  alt="Kalendri nädalavaade tähisega W49, kus Design review on planeeritud neljapäeval kella 10:00-st 11:30-ni"
+  width={2560}
+  height={1600}
+/>
+
+Ava **Seaded → Kalendrid ja ülesanded** ja lülita sisse **Kuva nädalanumbrid**, et näha ISO nädalanumbreid kuu-, nädala- ja minikalendris. Lülita sisse **Lisa kutsed kalendrisse automaatselt**, et näha saabuvaid kutseid oma kohalikus kalendris kohe nende saabumisel. Need kuvatakse olekuga **Pole veel vastatud** ja Meron ootab sinu vastust.
+
+</PostSection>
+
+<PostSection>
+
+## Sirvi postkasti ilma lugemata kirju kohe loetuks märkimata
+
+Ava töölaual ja mobiilis **Seaded → Kirjad → Märgi loetuks pärast**. Vali **Kohe**, 1-, 2-, 3- või 5-sekundiline viivitus või **Mitte kunagi**, kui eelistad vestlusi ise loetuks märkida.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-mark-as-read.webp"
+  darkSrc="/screenshots/blog/meron-064-mark-as-read-dark.webp"
+  alt="Kirjade seaded avatud menüüga Märgi loetuks pärast, kus on valitud 3 sekundit"
+  width={2560}
+  height={1600}
+/>
+
+Mobiilis on valikutel **Viibe paremale** ja **Viibe vasakule** asukohas **Seaded → Kirjad** kummalgi oma tegevus. Määra kummagi suuna tegevuseks **Arhiveeri**, **Kustuta** või **Ära tee midagi**. Et anda kirjade loendis eelvaadetele rohkem ruumi, lülita sisse **Kuva eelvaade omaette real** asukohas **Seaded → Üldine**. Siis saavad saatja, teema ja eelvaade igaüks oma rea.
+
+HTML-i ja lihtteksti vahel lülitamine rakendub mobiilis nüüd kohe avatud vestlusele. Samuti saad asukohas **Seaded → Kirjad** välja lülitada valiku **Tõmba sulgemiseks**, et vestlus jääks avatuks, kui kerid kummastki otsast üle.
+
+</PostSection>
+
+<PostSection>
+
+## Tõsta saajaid väljade Saaja, Koopia ja Pimekoopia vahel
+
+Kui soovisid kedagi lisada koopiasse, mitte kirja otse talle adresseerida, lohista tema saaja silt väljalt **Saaja** väljale **Koopia**. Silte saab lohistada väljade **Saaja**, **Koopia** ja **Pimekoopia** vahel või ümber järjestada sama välja sees nii töölaual kui ka mobiilis.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-composer-recipients.webp"
+  darkSrc="/screenshots/blog/meron-064-composer-recipients-dark.webp"
+  alt="Disainiülevaate märkmete mustand, kus Jordan Lee on väljal Koopia ning nähtavad on ka väljad Saaja ja Pimekoopia"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Käivita Meron brauseris
+
+Ehita veebiversioon Meroni lähtekoodist käsuga `bun run build:web`. Käivita `desktop/build/bin/meron-web` ja ava `http://localhost:8080`. Kuulamisaadressi muutmiseks kasuta muutujaid `WAILS_SERVER_HOST` ja `WAILS_SERVER_PORT`. Veebiversioon hoiab oma kontosid ja kirju eraldi profiilis, nii et saad seda kasutada kõrvuti töölauarakendusega.
+
+Veebiversioon on mõeldud ühele inimesele. Sellel puudub sisseehitatud sisselogimine, seega hoia seda localhostis või pane see autentimist nõudva puhverserveri taha. Süsteemisalve tugi, töölauateavitused ja süsteemsed failidialoogid pole brauserirežiimis saadaval.
+
+</PostSection>
+
+<PostSection>
+
+## Muud täiustused
+
+- **Ungari keel** on saadaval töölaual ja mobiilis. Töölaua Kalendri nädalavaate sildid on nüüd tõlgitud kõigisse toetatud keeltesse.
+- **WebDAV-i sünkroonimine** saab kasutada rakenduse puhverserverit või luua otseühenduse, eraldi valikuga iga seadme jaoks asukohas **Seaded → Sünkroonimine**.
+- **Mobiili e-post** kontrollib nüüd uusi kirju kõigilt kontodelt ning eristab õigesti saatja aliaseid konto põhiaadressist.
+- **macOS** sai asukohas **Seaded → Üldine** **Teavituste** õiguste juhtimise ning taastab ühenduse pärast pikka ekraanilukku, ekraanisäästjat või kasutaja vahetamist.
+- **Kirjade eelvaated** saavad täita puuduva teksti vahemällu salvestatud kirjade sisust. Meron saadab nüüd pärast sisselogimist IMAP-i käsu `ID` serveritele, mis seda vajavad, ning töölaua välise sisu juhtelement annab teada, kui sisu on lubatud või kui midagi pole laadida.
+
+Kogu loetelu leiad [täielikust muudatuste logist](/changelog).
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Hangi Meron 0.6.4"
+  text="Laadi alla Meron töölaua- või mobiiliseadmele. Meron on tasuta ja avatud lähtekoodiga."
+  download="Laadi alla Meron"
+  changelog="Vaata muudatuste logi"
+  github="GitHubi väljalasked"
+/>

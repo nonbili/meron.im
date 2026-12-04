@@ -1,0 +1,107 @@
+---
+slug: "meron-0-6-4"
+version: "0.6.4"
+title: "Meron 0.6.4 pozwala zmieniać czas trwania wydarzeń w kalendarzu i opóźniać oznaczanie poczty jako przeczytanej"
+publishedAt: "2026-12-04"
+readingTime: "3 min czytania"
+summary: "Zmieniaj długość wydarzeń w Kalendarzu na komputerze, wybieraj, kiedy otwarte rozmowy są oznaczane jako przeczytane, i dostosuj gesty przesunięcia na telefonie. Możesz też zbudować Meron do działania w przeglądarce."
+highlights:
+  - "Zmiana długości wydarzeń w widoku tygodnia na komputerze i wyświetlanie numerów tygodni"
+  - "Dodawanie przychodzących zaproszeń do kalendarza jeszcze przed udzieleniem odpowiedzi"
+  - "Wybór momentu oznaczania poczty jako przeczytanej oraz konfiguracja gestów na urządzeniach mobilnych"
+  - "Budowanie jednoosobowej wersji Meron uruchamianej w przeglądarce"
+image: "/screenshots/blog/meron-064-calendar-week.webp"
+releaseBadge: "Wydanie · v0.6.4"
+---
+
+<PostSection>
+
+Gdy spotkanie przedłuża się ponad plan, możesz je teraz wydłużyć bezpośrednio w Kalendarzu na komputerze. Meron 0.6.4 pozwala też przejrzeć rozmowę, zanim zostanie oznaczona jako przeczytana, wybrać działanie gestów przesunięcia na telefonie oraz przenosić odbiorców między polami bez ponownego wpisywania adresów.
+
+</PostSection>
+
+<PostSection>
+
+## Zmieniaj czas trwania wydarzeń bezpośrednio w Kalendarzu
+
+W widoku **Tydzień** na komputerze przeciągnij górną krawędź wydarzenia, aby zmienić godzinę rozpoczęcia, lub dolną krawędź, aby zmienić godzinę zakończenia. Podczas przenoszenia całego wydarzenia podgląd pokazuje teraz, ile czasu zajmie ono w nowym przedziale. Przed zmianą długości serii cyklicznej Meron prosi o potwierdzenie.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-064-calendar-week-dark.webp"
+  alt="Widok tygodnia w Kalendarzu oznaczony W49 z wydarzeniem Design review zaplanowanym w czwartek od 10:00 do 11:30"
+  width={2560}
+  height={1600}
+/>
+
+W sekcji **Ustawienia → Kalendarze i zadania** włącz opcję **Pokaż numery tygodni**, aby widzieć numery tygodni ISO w widoku miesiąca, tygodnia oraz w minikalendarzu. Włącz **Automatycznie dodawaj zaproszenia do kalendarza**, aby przychodzące zaproszenia od razu pojawiały się w lokalnym kalendarzu. Wyświetlają się ze statusem **Jeszcze bez odpowiedzi**, a Meron czeka na Twoją decyzję.
+
+</PostSection>
+
+<PostSection>
+
+## Przeglądaj skrzynkę bez natychmiastowego oznaczania wiadomości jako przeczytanych
+
+Na komputerze i urządzeniach mobilnych otwórz **Ustawienia → Wiadomości → Oznacz jako przeczytane po**. Wybierz **Natychmiast**, opóźnienie 1, 2, 3 lub 5 sekund albo **Nigdy**, jeśli wolisz samodzielnie oznaczać rozmowy jako przeczytane.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-mark-as-read.webp"
+  darkSrc="/screenshots/blog/meron-064-mark-as-read-dark.webp"
+  alt="Ustawienia wiadomości z otwartym menu Oznacz jako przeczytane po i wybraną opcją 3 sekundy"
+  width={2560}
+  height={1600}
+/>
+
+Na urządzeniach mobilnych gesty **Przesunięcie w prawo** i **Przesunięcie w lewo** w **Ustawienia → Wiadomości** mają teraz osobne akcje. Dla każdego kierunku możesz ustawić **Archiwizuj**, **Usuń** lub **Nic nie rób**. Aby dać podglądom więcej miejsca na liście wiadomości, włącz **Pokaż podgląd w osobnej linii** w **Ustawienia → Ogólne**. Nadawca, temat i podgląd zajmą wtedy osobne wiersze.
+
+Przełączanie między HTML a zwykłym tekstem działa teraz również w otwartej rozmowie na telefonie. Możesz też wyłączyć opcję **Pociągnij, aby zamknąć** w **Ustawienia → Wiadomości**, aby rozmowa nie zamykała się po przeciągnięciu poza górną lub dolną krawędź.
+
+</PostSection>
+
+<PostSection>
+
+## Przenoś odbiorców między polami Do, DW i UDW
+
+Jeśli chcesz wysłać komuś kopię wiadomości zamiast adresować ją bezpośrednio, przeciągnij jego plakietkę z pola **Do** do **DW**. Na komputerze i urządzeniach mobilnych możesz przenosić odbiorców między polami **Do**, **DW** i **UDW** oraz zmieniać ich kolejność w obrębie jednego pola.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-composer-recipients.webp"
+  darkSrc="/screenshots/blog/meron-064-composer-recipients-dark.webp"
+  alt="Wersja robocza Design review notes z Jordan Lee w polu DW oraz widocznymi polami Do i UDW"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Uruchom Meron w przeglądarce
+
+Zbuduj wersję przeglądarkową ze źródeł Meron poleceniem `bun run build:web`. Uruchom `desktop/build/bin/meron-web` i otwórz `http://localhost:8080`. Zmienne `WAILS_SERVER_HOST` oraz `WAILS_SERVER_PORT` pozwalają zmienić adres nasłuchiwania. Wersja webowa przechowuje konta i pocztę w osobnym profilu, więc możesz uruchamiać ją równolegle z aplikacją na komputer.
+
+Wersja przeglądarkowa jest przeznaczona dla jednej osoby. Nie ma wbudowanego logowania, dlatego trzymaj ją na localhost albo za serwerem proxy wymagającym uwierzytelniania. Integracja z zasobnikiem systemowym, powiadomienia systemowe oraz natywne okna wyboru plików nie są dostępne w trybie przeglądarkowym.
+
+</PostSection>
+
+<PostSection>
+
+## Inne ulepszenia
+
+- **Język węgierski** jest dostępny na komputerze i urządzeniach mobilnych. Etykiety widoku tygodnia w Kalendarzu na komputerze są teraz przetłumaczone na wszystkie obsługiwane języki.
+- **Synchronizacja WebDAV** może korzystać z proxy aplikacji lub łączyć się bezpośrednio, z osobnym ustawieniem dla każdego urządzenia w **Ustawienia → Synchronizacja**.
+- **Poczta na urządzeniach mobilnych** sprawdza teraz nowe wiadomości na wszystkich kontach i poprawnie odróżnia aliasy nadawcy od głównego adresu konta.
+- **macOS** zyskał kontrolkę uprawnień **Powiadomienia** w **Ustawienia → Ogólne** oraz ponowne nawiązywanie połączenia po długiej blokadzie ekranu, wygaszaczu lub przełączeniu użytkownika.
+- **Podglądy wiadomości** potrafią uzupełniać brakujący tekst z zapisanej lokalnie treści. Meron wysyła teraz po zalogowaniu polecenie IMAP `ID` na serwerach, które tego wymagają, a kontrolka zdalnej zawartości na komputerze informuje, gdy zawartość jest dozwolona lub gdy nie ma nic do załadowania.
+
+Pełną listę znajdziesz w sekcji [Pełna lista zmian](/changelog).
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Pobierz Meron 0.6.4"
+  text="Pobierz Meron na komputer lub telefon. Meron jest darmowy i otwartoźródłowy."
+  download="Pobierz Meron"
+  changelog="Zobacz listę zmian"
+  github="Wydania na GitHubie"
+/>

@@ -1,0 +1,107 @@
+---
+slug: "meron-0-6-4"
+version: "0.6.4"
+title: "O Meron 0.6.4 permite redimensionar eventos no calendário e atrasar a marcação de e-mails como lidos"
+publishedAt: "2026-12-04"
+readingTime: "Leitura de 3 min"
+summary: "Redimensione eventos no Calendário para desktop, escolha quando conversas abertas contam como lidas e defina o que cada gesto de deslizar faz no celular. Você também pode compilar o Meron para rodar no navegador."
+highlights:
+  - "Redimensione eventos na visualização Semana no desktop e exiba os números das semanas"
+  - "Adicione convites recebidos ao calendário antes de responder"
+  - "Escolha quando os e-mails são marcados como lidos e personalize os gestos no celular"
+  - "Compile uma versão de usuário único do Meron que abre no navegador"
+image: "/screenshots/blog/meron-064-calendar-week.webp"
+releaseBadge: "Lançamento · v0.6.4"
+---
+
+<PostSection>
+
+Quando uma reunião passa do horário previsto, agora você pode estendê-la diretamente no Calendário para desktop. O Meron 0.6.4 também permite dar uma olhada rápida em uma conversa antes de marcá-la como lida, escolher o que cada gesto de deslizar faz no celular e mover destinatários entre campos sem digitar os endereços novamente.
+
+</PostSection>
+
+<PostSection>
+
+## Redimensione eventos diretamente no Calendário
+
+Na visualização **Semana** do desktop, arraste a borda superior de um evento para alterar o horário de início ou a borda inferior para mudar o horário de término. Ao mover o evento inteiro, a prévia agora mostra quanto tempo ele vai ocupar no novo horário. O Meron pede confirmação antes de redimensionar uma série recorrente.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-064-calendar-week-dark.webp"
+  alt="Visualização Semana do Calendário com o rótulo W49 e o evento Design review agendado das 10:00 às 11:30 na quinta-feira"
+  width={2560}
+  height={1600}
+/>
+
+Em **Configurações → Calendários e tarefas**, ative **Mostrar números das semanas** para ver os números de semana ISO nas visualizações Mês, Semana e minicalendários. Ative **Adicionar convites ao calendário automaticamente** para ver os convites recebidos no seu calendário local assim que chegam. Eles aparecem como **Ainda não respondido**, e o Meron aguarda sua resposta.
+
+</PostSection>
+
+<PostSection>
+
+## Passe o olho na caixa de entrada sem limpar as mensagens não lidas na hora
+
+No desktop e no celular, abra **Configurações → Mensagens → Marcar como lida após**. Escolha **Imediatamente**, um atraso de 1, 2, 3 ou 5 segundos, ou **Nunca** se preferir marcar as conversas como lidas por conta própria.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-mark-as-read.webp"
+  darkSrc="/screenshots/blog/meron-064-mark-as-read-dark.webp"
+  alt="Configurações de Mensagens com o menu Marcar como lida após aberto e 3 segundos selecionado"
+  width={2560}
+  height={1600}
+/>
+
+No celular, **Deslizar para a direita** e **Deslizar para a esquerda** em **Configurações → Mensagens** têm cada um a sua própria ação. Configure cada direção como **Arquivar**, **Excluir** ou **Não fazer nada**. Para dar mais espaço às prévias na lista de e-mails, ative **Mostrar prévia em sua própria linha** em **Configurações → Geral**. O remetente, o assunto e a prévia passam a ocupar linhas separadas.
+
+Alternar entre HTML e texto simples agora se aplica à conversa aberta no celular. Você também pode desativar **Puxar para fechar** em **Configurações → Mensagens** para manter a conversa aberta ao puxar além do topo ou do fim.
+
+</PostSection>
+
+<PostSection>
+
+## Mova destinatários entre Para, Cc e Cco
+
+Se você queria colocar alguém em cópia em vez de enviar a mensagem diretamente para essa pessoa, arraste o chip do destinatário de **Para** para **Cc**. É possível mover chips entre **Para**, **Cc** e **Cco** ou reordená-los dentro de um mesmo campo no desktop e no celular.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-composer-recipients.webp"
+  darkSrc="/screenshots/blog/meron-064-composer-recipients-dark.webp"
+  alt="Rascunho de Design review notes com Jordan Lee em Cc e os campos Para e Cco visíveis"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Rode o Meron no navegador
+
+Compile a versão web a partir do código-fonte do Meron com `bun run build:web`. Execute `desktop/build/bin/meron-web` e abra `http://localhost:8080`. Use `WAILS_SERVER_HOST` e `WAILS_SERVER_PORT` para alterar o endereço de escuta. A versão web mantém suas contas e e-mails em um perfil separado, permitindo rodá-la junto com o app para desktop.
+
+A versão web é para uma única pessoa. Ela não tem login integrado, portanto mantenha-a em localhost ou atrás de um proxy que exija autenticação. A integração com a bandeja do sistema, notificações do desktop e caixas de diálogo nativas de arquivos não estão disponíveis no modo navegador.
+
+</PostSection>
+
+<PostSection>
+
+## Mais melhorias
+
+- **Húngaro** está disponível no desktop e no celular. Os rótulos da visualização Semana do Calendário no desktop agora estão traduzidos em todos os idiomas suportados.
+- A **sincronização WebDAV** pode usar o proxy do app ou se conectar diretamente, com escolha separada por dispositivo em **Configurações → Sincronização**.
+- O **e-mail no celular** agora verifica novas mensagens em todas as contas e diferencia corretamente aliases de envio do endereço principal da conta.
+- O **macOS** tem um controle de permissão de **Notificações** em **Configurações → Geral** e se reconecta após um bloqueio de tela prolongado, proteção de tela ou troca de usuário.
+- As **prévias de e-mail** podem preencher texto ausente a partir do corpo das mensagens em cache. O Meron agora envia o comando IMAP `ID` após o login para servidores que exigem isso, e o controle de conteúdo remoto no desktop informa quando o conteúdo é permitido ou quando não há nada para carregar.
+
+Veja o [histórico completo de versões](/changelog) para a lista completa.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Obtenha o Meron 0.6.4"
+  text="Baixe o Meron para desktop ou celular. O Meron é gratuito e de código aberto."
+  download="Baixar Meron"
+  changelog="Ver histórico de versões"
+  github="GitHub Releases"
+/>

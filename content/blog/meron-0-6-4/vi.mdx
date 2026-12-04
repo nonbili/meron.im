@@ -1,0 +1,107 @@
+---
+slug: "meron-0-6-4"
+version: "0.6.4"
+title: "Meron 0.6.4 cho phép đổi thời lượng sự kiện lịch và trì hoãn đánh dấu thư đã đọc"
+publishedAt: "2026-12-04"
+readingTime: "3 phút đọc"
+summary: "Kéo đổi thời lượng sự kiện trong Lịch trên máy tính, chọn thời điểm cuộc trò chuyện đã mở được tính là đã đọc và đặt hành động cho từng thao tác vuốt trên di động. Bạn cũng có thể biên dịch Meron để chạy trong trình duyệt."
+highlights:
+  - "Đổi thời lượng sự kiện trong chế độ xem Tuần trên máy tính và hiển thị số tuần"
+  - "Thêm lời mời đến vào lịch trước khi bạn phản hồi"
+  - "Chọn thời điểm đánh dấu thư đã đọc và tùy chỉnh thao tác vuốt trên di động"
+  - "Biên dịch phiên bản Meron một người dùng mở trong trình duyệt"
+image: "/screenshots/blog/meron-064-calendar-week.webp"
+releaseBadge: "Phát hành · v0.6.4"
+---
+
+<PostSection>
+
+Khi một cuộc họp kéo dài hơn dự kiến, giờ đây bạn có thể kéo dài trực tiếp trong Lịch trên máy tính. Meron 0.6.4 cũng cho phép bạn lướt qua một cuộc trò chuyện trước khi nó bị đánh dấu là đã đọc, chọn hành động cho thao tác vuốt trên di động và di chuyển người nhận giữa các trường mà không cần gõ lại địa chỉ.
+
+</PostSection>
+
+<PostSection>
+
+## Đổi thời lượng sự kiện trực tiếp trong Lịch
+
+Trong chế độ xem **Tuần** trên máy tính, kéo cạnh trên của sự kiện để đổi giờ bắt đầu hoặc cạnh dưới để đổi giờ kết thúc. Nếu bạn di chuyển cả sự kiện, bản xem trước giờ đây cho thấy nó sẽ chiếm bao nhiêu thời gian ở khung giờ mới. Meron sẽ hỏi xác nhận trước khi đổi thời lượng của một chuỗi lặp lại.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-064-calendar-week-dark.webp"
+  alt="Chế độ xem Tuần của Lịch có nhãn W49, với Design review được lên lịch từ 10:00 đến 11:30 vào thứ Năm"
+  width={2560}
+  height={1600}
+/>
+
+Trong **Thiết lập → Lịch & công việc**, bật **Hiển thị số tuần** để xem số tuần theo chuẩn ISO trong chế độ xem Tháng, Tuần và các lịch thu nhỏ. Bật **Tự động thêm lời mời vào lịch** để thấy các lời mời đến ngay trên lịch cục bộ khi chúng tới. Chúng sẽ hiển thị là **Chưa phản hồi**, và Meron chờ bạn trả lời.
+
+</PostSection>
+
+<PostSection>
+
+## Lướt hộp thư đến mà không xóa ngay trạng thái chưa đọc
+
+Trên máy tính và di động, mở **Thiết lập → Thư → Đánh dấu đã đọc sau**. Chọn **Ngay lập tức**, độ trễ 1, 2, 3 hoặc 5 giây, hoặc **Không bao giờ** nếu bạn muốn tự tay đánh dấu cuộc trò chuyện là đã đọc.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-mark-as-read.webp"
+  darkSrc="/screenshots/blog/meron-064-mark-as-read-dark.webp"
+  alt="Cài đặt Thư với menu Đánh dấu đã đọc sau đang mở và tùy chọn 3 giây được chọn"
+  width={2560}
+  height={1600}
+/>
+
+Trên di động, **Vuốt sang phải** và **Vuốt sang trái** trong **Thiết lập → Thư** mỗi hướng đều có hành động riêng. Đặt mỗi hướng thành **Lưu trữ**, **Xóa** hoặc **Không làm gì**. Để phần xem trước có thêm không gian trong danh sách thư, hãy bật **Hiển thị xem trước trên dòng riêng** trong **Thiết lập → Chung**. Khi đó người gửi, tiêu đề và đoạn xem trước mỗi phần sẽ có dòng riêng.
+
+Việc chuyển đổi giữa HTML và văn bản thuần giờ áp dụng cho cuộc trò chuyện đang mở trên di động. Bạn cũng có thể tắt **Kéo để đóng** trong **Thiết lập → Thư** để giữ cuộc trò chuyện luôn mở khi kéo quá hai đầu.
+
+</PostSection>
+
+<PostSection>
+
+## Di chuyển người nhận giữa Đến, Cc và Bcc
+
+Nếu bạn muốn gửi bản sao cho ai đó thay vì gửi trực tiếp cho họ, hãy kéo thẻ người nhận của họ từ **Đến** sang **Cc**. Bạn có thể di chuyển thẻ giữa **Đến**, **Cc** và **Bcc** hoặc sắp xếp lại thứ tự trong cùng một trường trên máy tính và di động.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-composer-recipients.webp"
+  darkSrc="/screenshots/blog/meron-064-composer-recipients-dark.webp"
+  alt="Bản nháp Design review notes với Jordan Lee ở trường Cc và các trường Đến, Bcc đang hiển thị"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Chạy Meron trong trình duyệt
+
+Biên dịch phiên bản web từ mã nguồn Meron bằng lệnh `bun run build:web`. Chạy `desktop/build/bin/meron-web` và mở `http://localhost:8080`. Dùng `WAILS_SERVER_HOST` và `WAILS_SERVER_PORT` để đổi địa chỉ lắng nghe. Phiên bản web lưu tài khoản và thư trong một hồ sơ riêng, nên bạn có thể chạy song song với ứng dụng máy tính.
+
+Phiên bản web dành cho một người dùng. Nó không có cơ chế đăng nhập tích hợp, vì vậy hãy giữ trên localhost hoặc đặt sau một proxy yêu cầu xác thực. Tích hợp khay hệ thống, thông báo máy tính và hộp thoại tệp gốc sẽ không khả dụng ở chế độ trình duyệt.
+
+</PostSection>
+
+<PostSection>
+
+## Các cải tiến khác
+
+- **Tiếng Hungary** đã có mặt trên máy tính và di động. Nhãn chế độ xem Tuần của Lịch trên máy tính giờ đã được dịch sang tất cả các ngôn ngữ được hỗ trợ.
+- **Đồng bộ WebDAV** có thể dùng proxy của ứng dụng hoặc kết nối trực tiếp, với lựa chọn riêng cho từng thiết bị trong **Thiết lập → Đồng bộ**.
+- **Thư trên di động** giờ kiểm tra thư mới ở mọi tài khoản và phân biệt chính xác bí danh gửi với địa chỉ chính của tài khoản.
+- **macOS** có nút điều khiển quyền **Thông báo** trong **Thiết lập → Chung** và tự kết nối lại sau khi khóa màn hình lâu, chạy trình bảo vệ màn hình hoặc chuyển đổi người dùng.
+- **Bản xem trước thư** có thể điền văn bản bị thiếu từ nội dung thư đã lưu đệm. Meron giờ gửi lệnh IMAP `ID` sau khi đăng nhập cho các máy chủ cần lệnh này, và nút điều khiển nội dung từ xa trên máy tính cho biết khi nào nội dung đã được cho phép hoặc khi nào không có gì để tải.
+
+Xem [nhật ký thay đổi đầy đủ](/changelog) để biết danh sách hoàn chỉnh.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Tải Meron 0.6.4"
+  text="Tải Meron cho máy tính hoặc di động. Meron hoàn toàn miễn phí và là mã nguồn mở."
+  download="Tải Meron"
+  changelog="Xem nhật ký thay đổi"
+  github="Bản phát hành GitHub"
+/>

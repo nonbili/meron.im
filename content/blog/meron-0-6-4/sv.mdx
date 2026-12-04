@@ -1,0 +1,107 @@
+---
+slug: "meron-0-6-4"
+version: "0.6.4"
+title: "Meron 0.6.4 låter dig ändra längd på kalenderhändelser och fördröja markering av e-post som läst"
+publishedAt: "2026-12-04"
+readingTime: "3 min läsning"
+summary: "Ändra längd på händelser i Kalender på datorn, välj när öppnade konversationer räknas som lästa och bestäm vad varje svepning gör i mobilen. Du kan också bygga Meron för att köra i en webbläsare."
+highlights:
+  - "Ändra längd på händelser i veckovyn på datorn och visa veckonummer"
+  - "Lägg till inkommande inbjudningar i kalendern innan du svarar"
+  - "Välj när e-post markeras som läst och anpassa svepningar i mobilen"
+  - "Bygg en enanvändarversion av Meron som öppnas i en webbläsare"
+image: "/screenshots/blog/meron-064-calendar-week.webp"
+releaseBadge: "Utgåva · v0.6.4"
+---
+
+<PostSection>
+
+När ett möte drar ut på tiden kan du nu förlänga det direkt i Kalender på datorn. Meron 0.6.4 låter dig också skumma igenom en konversation innan den markeras som läst, välja vad en svepning gör i mobilen och flytta mottagare mellan fält utan att skriva om deras adresser.
+
+</PostSection>
+
+<PostSection>
+
+## Ändra längd på händelser direkt i Kalender
+
+I vyn **Vecka** på datorn drar du i överkanten av en händelse för att ändra starttiden eller i nederkanten för att ändra sluttiden. När du flyttar hela händelsen visar förhandsgranskningen nu hur mycket tid den tar upp i det nya tidsintervallet. Meron ber om bekräftelse innan en återkommande serie ändras i längd.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-064-calendar-week-dark.webp"
+  alt="Kalenderns veckovy märkt W49 med Design review inbokat 10:00 till 11:30 på torsdag"
+  width={2560}
+  height={1600}
+/>
+
+I **Inställningar → Kalendrar och uppgifter** kan du slå på **Visa veckonummer** för att se ISO-veckonummer i månads-, vecko- och minikalendrar. Aktivera **Lägg till inbjudningar i kalendern automatiskt** för att se inkommande inbjudningar i din lokala kalender så fort de kommer in. De visas som **Inte besvarad än** och Meron väntar på ditt svar.
+
+</PostSection>
+
+<PostSection>
+
+## Skumma inkorgen utan att olästa meddelanden försvinner direkt
+
+På datorn och i mobilen öppnar du **Inställningar → Meddelanden → Markera som läst efter**. Välj **Omedelbart**, en fördröjning på 1, 2, 3 eller 5 sekunder, eller **Aldrig** om du föredrar att markera konversationer som lästa själv.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-mark-as-read.webp"
+  darkSrc="/screenshots/blog/meron-064-mark-as-read-dark.webp"
+  alt="Meddelandeinställningar med menyn Markera som läst efter öppen och 3 sekunder valt"
+  width={2560}
+  height={1600}
+/>
+
+I mobilen har **Svep höger** och **Svep vänster** under **Inställningar → Meddelanden** varsin egen åtgärd. Ställ in respektive riktning på **Arkivera**, **Ta bort** eller **Gör inget**. För att ge förhandsgranskningar mer utrymme i e-postlistan slår du på **Visa förhandsgranskning på egen rad** i **Inställningar → Allmänt**. Avsändare, ämne och förhandsgranskning får då varsin rad.
+
+Växling mellan HTML och oformaterad text gäller nu den öppna konversationen i mobilen. Du kan också stänga av **Dra för att stänga** i **Inställningar → Meddelanden** så att konversationen hålls öppen när du drar förbi början eller slutet.
+
+</PostSection>
+
+<PostSection>
+
+## Flytta mottagare mellan Till, Kopia och Dold kopia
+
+Om du menade att skicka en kopia till någon i stället för att adressera meddelandet direkt drar du mottagaretiketten från **Till** till **Kopia**. Du kan flytta mottagare mellan **Till**, **Kopia** och **Dold kopia** eller ändra ordningen inom ett fält på både dator och mobil.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-composer-recipients.webp"
+  darkSrc="/screenshots/blog/meron-064-composer-recipients-dark.webp"
+  alt="Utkastet Design review notes med Jordan Lee i Kopia och fälten Till och Dold kopia synliga"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Kör Meron i en webbläsare
+
+Bygg webbversionen från Merons källkod med `bun run build:web`. Kör `desktop/build/bin/meron-web` och öppna `http://localhost:8080`. Använd `WAILS_SERVER_HOST` och `WAILS_SERVER_PORT` för att ändra lyssningsadressen. Webbversionen lagrar konton och e-post i en separat profil, så du kan köra den parallellt med datorappen.
+
+Webbversionen är avsedd för en enda användare. Den har ingen inbyggd inloggning, så håll den på localhost eller bakom en proxy som kräver autentisering. Integrering med systemfältet, skrivbordsaviseringar och inbyggda fildialoger är inte tillgängliga i webbläsarläge.
+
+</PostSection>
+
+<PostSection>
+
+## Fler förbättringar
+
+- **Ungerska** finns på dator och mobil. Etiketterna i datorappens veckovy i Kalender är nu översatta till alla språk som stöds.
+- **WebDAV-synkronisering** kan använda appens proxy eller ansluta direkt, med ett separat val för varje enhet i **Inställningar → Synkronisering**.
+- **Mobil e-post** kontrollerar nu nya meddelanden i alla konton och skiljer korrekt på avsändaralias och ett kontos primära adress.
+- **macOS** har en behörighetskontroll för **Aviseringar** i **Inställningar → Allmänt** och återansluter efter en lång skärmlåsning, skärmsläckare eller användarbyte.
+- **E-postförhandsgranskningar** kan fylla i saknad text från cachade meddelandetexter. Meron skickar nu IMAP-kommandot `ID` efter inloggning för servrar som kräver det, och datorns kontroll för fjärrinnehåll visar när innehåll är tillåtet eller när det inte finns något att ladda.
+
+Se den [fullständiga ändringsloggen](/changelog) för hela listan.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Skaffa Meron 0.6.4"
+  text="Ladda ner Meron för dator eller mobil. Meron är gratis och har öppen källkod."
+  download="Ladda ner Meron"
+  changelog="Visa ändringslogg"
+  github="GitHub Releases"
+/>

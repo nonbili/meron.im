@@ -1,0 +1,107 @@
+---
+slug: "meron-0-6-4"
+version: "0.6.4"
+title: "Meron 0.6.4 でカレンダーの予定の長さ変更と既読にするまでの遅延に対応"
+publishedAt: "2026-12-04"
+readingTime: "3分で読めます"
+summary: "デスクトップ版カレンダーで予定の長さを変更し、開いたスレッドを既読にするタイミングを選び、モバイル版のスワイプ操作を設定できます。ブラウザで動作する Meron をビルドすることも可能です。"
+highlights:
+  - "デスクトップ版の週表示で予定の長さを変更し、週番号を表示"
+  - "返信する前に届いた招待をカレンダーへ追加"
+  - "メールを既読にするタイミングを選び、モバイルのスワイプ操作をカスタマイズ"
+  - "ブラウザで開けるシングルユーザー版の Meron をビルド"
+image: "/screenshots/blog/meron-064-calendar-week.webp"
+releaseBadge: "リリース · v0.6.4"
+---
+
+<PostSection>
+
+会議が予定より長引いたとき、デスクトップ版のカレンダー上でそのまま時間を延ばせるようになりました。Meron 0.6.4 では、既読になる前にスレッドをざっと確認したり、モバイルでのスワイプ操作を選んだり、アドレスを打ち直さずに宛先を別の欄へ移動したりすることもできます。
+
+</PostSection>
+
+<PostSection>
+
+## カレンダーで予定の長さを直接変更する
+
+デスクトップ版の<Strong>週</Strong>表示で、予定の上端をドラッグして開始時刻を、下端をドラッグして終了時刻を変更できます。予定全体を移動すると、移動先の時間帯でどれだけの長さになるかがプレビュー表示されます。繰り返しの予定のサイズを変更するときは、事前に確認ダイアログが表示されます。
+
+<BlogImage
+  src="/screenshots/blog/meron-064-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-064-calendar-week-dark.webp"
+  alt="W49 と表示されたカレンダーの週表示。木曜日の 10:00 から 11:30 に Design review が予定されている"
+  width={2560}
+  height={1600}
+/>
+
+<Strong>設定 → カレンダーとタスク</Strong>で<Strong>週番号を表示</Strong>をオンにすると、月表示・週表示・ミニカレンダーに ISO 週番号が表示されます。<Strong>招待を自動的にカレンダーに追加</Strong>を有効にすると、届いた招待がローカルカレンダーにすぐ表示されます。状態は<Strong>未回答</Strong>となり、返信するまで待機します。
+
+</PostSection>
+
+<PostSection>
+
+## 未読をすぐに消さずに受信トレイを確認する
+
+デスクトップ版とモバイル版で<Strong>設定 → メッセージ → 既読にするまでの時間</Strong>を開きます。<Strong>すぐに</Strong>、1・2・3・5秒の遅延、または自分で既読にしたい場合は<Strong>しない</Strong>を選べます。
+
+<BlogImage
+  src="/screenshots/blog/meron-064-mark-as-read.webp"
+  darkSrc="/screenshots/blog/meron-064-mark-as-read-dark.webp"
+  alt="「既読にするまでの時間」メニューが開かれ、3秒が選択されているメッセージ設定"
+  width={2560}
+  height={1600}
+/>
+
+モバイル版では、<Strong>設定 → メッセージ</Strong>の<Strong>右にスワイプ</Strong>と<Strong>左にスワイプ</Strong>にそれぞれ別の操作を割り当てられます。どちらの方向も<Strong>アーカイブ</Strong>、<Strong>削除</Strong>、または<Strong>何もしない</Strong>に設定できます。メール一覧のプレビューを広く表示したい場合は、<Strong>設定 → 一般</Strong>で<Strong>プレビューを独立した行に表示</Strong>をオンにしてください。差出人・件名・プレビューがそれぞれ別の行に表示されます。
+
+モバイル版で HTML とプレーンテキストを切り替えると、開いているスレッドにすぐ反映されるようになりました。また、<Strong>設定 → メッセージ</Strong>で<Strong>引っ張って閉じる</Strong>をオフにすると、上下の端を超えて引っ張ってもスレッドが閉じなくなります。
+
+</PostSection>
+
+<PostSection>
+
+## 宛先を To・Cc・Bcc の間で移動する
+
+直接の宛先ではなく Cc に入れたかった場合、宛先チップを<Strong>To</Strong>から<Strong>Cc</Strong>へドラッグできます。デスクトップ版とモバイル版のどちらでも、<Strong>To</Strong>・<Strong>Cc</Strong>・<Strong>Bcc</Strong> の間でチップを移動したり、同じ欄の中で並べ替えたりできます。
+
+<BlogImage
+  src="/screenshots/blog/meron-064-composer-recipients.webp"
+  darkSrc="/screenshots/blog/meron-064-composer-recipients-dark.webp"
+  alt="Cc に Jordan Lee が入り、To と Bcc の欄が表示されている Design review notes の下書き"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## ブラウザで Meron を実行する
+
+Meron のソースコードから `bun run build:web` で Web 版をビルドできます。`desktop/build/bin/meron-web` を実行して `http://localhost:8080` を開いてください。待ち受けアドレスを変更するには `WAILS_SERVER_HOST` と `WAILS_SERVER_PORT` を使います。Web 版はアカウントとメールを別のプロファイルに保存するため、デスクトップアプリと並行して実行できます。
+
+Web 版は個人利用向けです。組み込みのサインイン機能はないため、localhost で運用するか、認証を必要とするプロキシの背後に配置してください。ブラウザモードでは、システムトレイ連携、デスクトップ通知、ネイティブのファイルダイアログは利用できません。
+
+</PostSection>
+
+<PostSection>
+
+## その他の改善
+
+- <Strong>ハンガリー語</Strong>がデスクトップ版とモバイル版で利用できるようになりました。デスクトップ版カレンダーの週表示のラベルも、対応しているすべての言語に翻訳されています。
+- <Strong>WebDAV 同期</Strong>で、アプリのプロキシを使うか直接接続するかを<Strong>設定 → 同期</Strong>からデバイスごとに選べるようになりました。
+- <Strong>モバイル版のメール</Strong>で、すべてのアカウントの新着メッセージを確認するようになり、送信元エイリアスとアカウントのメインアドレスを正しく区別するようになりました。
+- <Strong>macOS</Strong> の<Strong>設定 → 一般</Strong>に<Strong>通知</Strong>の権限コントロールを追加し、長時間の画面ロック、スクリーンセーバー、ユーザー切り替えのあとにも自動で再接続するようになりました。
+- <Strong>メールのプレビュー</Strong>で、不足している本文をキャッシュ済みのメッセージ本文から補完できるようになりました。Meron はログイン後に必要なサーバーへ IMAP の `ID` コマンドを送信し、デスクトップ版のリモートコンテンツコントロールでは、コンテンツが許可されている状態や読み込むコンテンツがない状態も表示されます。
+
+すべての変更点は[更新履歴](/changelog)をご覧ください。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.6.4 を入手"
+  text="デスクトップ版またはモバイル版の Meron をダウンロード。Meron は無料でオープンソースです。"
+  download="Meron をダウンロード"
+  changelog="更新履歴を見る"
+  github="GitHub リリース"
+/>

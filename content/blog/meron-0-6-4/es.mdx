@@ -1,0 +1,107 @@
+---
+slug: "meron-0-6-4"
+version: "0.6.4"
+title: "Meron 0.6.4 permite cambiar la duración de eventos del calendario y retrasar el marcado de correos como leídos"
+publishedAt: "2026-12-04"
+readingTime: "Lectura de 3 min"
+summary: "Cambia la duración de los eventos en Calendario de escritorio, elige cuándo se marcan como leídas las conversaciones abiertas y configura qué hace cada deslizamiento en móvil. También puedes compilar Meron para ejecutarlo en un navegador."
+highlights:
+  - "Cambia la duración de eventos en la vista Semana de escritorio y muestra números de semana"
+  - "Añade las invitaciones entrantes al calendario antes de responder"
+  - "Elige cuándo se marca el correo como leído y personaliza los deslizamientos en móvil"
+  - "Compila una versión para un solo usuario de Meron que se abre en un navegador"
+image: "/screenshots/blog/meron-064-calendar-week.webp"
+releaseBadge: "Lanzamiento · v0.6.4"
+---
+
+<PostSection>
+
+Cuando una reunión se alarga más de lo previsto, ahora puedes ampliarla directamente en Calendario de escritorio. Meron 0.6.4 también te permite echar un vistazo a una conversación antes de que se marque como leída, elegir qué hace un deslizamiento en móvil y mover destinatarios entre campos sin volver a escribir sus direcciones.
+
+</PostSection>
+
+<PostSection>
+
+## Cambia la duración de los eventos directamente en Calendario
+
+En la vista **Semana** de escritorio, arrastra el borde superior de un evento para cambiar cuándo empieza o el borde inferior para cambiar cuándo termina. Si mueves el evento completo, su vista previa muestra ahora cuánto tiempo ocupará en la nueva franja. Meron pide confirmación antes de cambiar la duración de una serie periódica.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-064-calendar-week-dark.webp"
+  alt="Vista Semana de Calendario con la etiqueta W49 y Design review programado de 10:00 a 11:30 el jueves"
+  width={2560}
+  height={1600}
+/>
+
+En **Ajustes → Calendarios y tareas**, activa **Mostrar números de semana** para ver los números de semana ISO en las vistas de Mes, Semana y en los minicalendarios. Activa **Añadir invitaciones al calendario automáticamente** para ver las invitaciones entrantes en tu calendario local en cuanto llegan. Aparecen como **Sin respuesta todavía**, y Meron espera a que respondas.
+
+</PostSection>
+
+<PostSection>
+
+## Revisa tu bandeja de entrada sin marcar los mensajes como leídos al instante
+
+En escritorio y móvil, abre **Ajustes → Mensajes → Marcar como leído después de**. Elige **Inmediatamente**, un retraso de 1, 2, 3 o 5 segundos, o **Nunca** si prefieres marcar las conversaciones como leídas por tu cuenta.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-mark-as-read.webp"
+  darkSrc="/screenshots/blog/meron-064-mark-as-read-dark.webp"
+  alt="Ajustes de Mensajes con el menú Marcar como leído después de abierto y 3 segundos seleccionado"
+  width={2560}
+  height={1600}
+/>
+
+En móvil, **Deslizar a la derecha** y **Deslizar a la izquierda** en **Ajustes → Mensajes** tienen ahora su propia acción. Configura cada dirección como **Archivar**, **Eliminar** o **No hacer nada**. Para dar más espacio a las vistas previas en la lista de correo, activa **Mostrar vista previa en su propia línea** en **Ajustes → General**. Así, el remitente, el asunto y la vista previa ocupan cada uno su propia línea.
+
+Cambiar entre HTML y texto sin formato ahora se aplica a la conversación abierta en móvil. También puedes desactivar **Tirar para cerrar** en **Ajustes → Mensajes** para mantener abierta la conversación cuando tiras más allá de cualquiera de los extremos.
+
+</PostSection>
+
+<PostSection>
+
+## Mueve destinatarios entre Para, CC y CCO
+
+Si querías poner a alguien en copia en lugar de dirigirle el mensaje directamente, arrastra su etiqueta de destinatario de **Para** a **CC**. Puedes mover etiquetas entre **Para**, **CC** y **CCO** o reordenarlas dentro de un mismo campo en escritorio y móvil.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-composer-recipients.webp"
+  darkSrc="/screenshots/blog/meron-064-composer-recipients-dark.webp"
+  alt="Borrador de notas de revisión de diseño con Jordan Lee en CC y los campos Para y CCO visibles"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Ejecuta Meron en un navegador
+
+Compila la versión web desde el código fuente de Meron con `bun run build:web`. Ejecuta `desktop/build/bin/meron-web` y abre `http://localhost:8080`. Usa `WAILS_SERVER_HOST` y `WAILS_SERVER_PORT` para cambiar la dirección de escucha. La versión web guarda sus cuentas y correos en un perfil independiente, así que puedes ejecutarla junto con la aplicación de escritorio.
+
+La versión web es para una sola persona. No incluye inicio de sesión integrado, así que mantenla en localhost o colócala detrás de un proxy que requiera autenticación. La integración con la bandeja del sistema, las notificaciones de escritorio y los cuadros de diálogo nativos de archivos no están disponibles en modo navegador.
+
+</PostSection>
+
+<PostSection>
+
+## Más mejoras
+
+- El **húngaro** está disponible en escritorio y móvil. Las etiquetas de la vista Semana del Calendario de escritorio ahora están traducidas a todos los idiomas compatibles.
+- La **sincronización WebDAV** puede usar el proxy de la aplicación o conectarse directamente, con una opción independiente para cada dispositivo en **Ajustes → Sincronización**.
+- El **correo en móvil** ahora comprueba si hay mensajes nuevos en todas las cuentas y distingue correctamente los alias de envío de la dirección principal de una cuenta.
+- **macOS** incorpora un control de permisos de **Notificaciones** en **Ajustes → General** y se vuelve a conectar tras un bloqueo de pantalla prolongado, un salvapantallas o un cambio de usuario.
+- Las **vistas previas de correo** pueden completar el texto que falta a partir de los cuerpos de mensaje en caché. Meron ahora envía el comando IMAP `ID` tras iniciar sesión en servidores que lo necesitan, y el control de contenido remoto de escritorio indica cuándo el contenido está permitido o cuándo no hay nada que cargar.
+
+Consulta el [registro de cambios completo](/changelog) para ver la lista completa.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Obtén Meron 0.6.4"
+  text="Descarga Meron para escritorio o móvil. Meron es gratuito y de código abierto."
+  download="Descargar Meron"
+  changelog="Ver registro de cambios"
+  github="GitHub Releases"
+/>

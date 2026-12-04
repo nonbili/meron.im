@@ -1,0 +1,107 @@
+---
+slug: "meron-0-6-4"
+version: "0.6.4"
+title: "Meron 0.6.4 ti permette di ridimensionare gli eventi del calendario e ritardare il contrassegno dei messaggi come letti"
+publishedAt: "2026-12-04"
+readingTime: "3 min di lettura"
+summary: "Ridimensiona gli eventi nel Calendario su desktop, scegli quando le conversazioni aperte risultano lette e imposta l'azione di ogni scorrimento su mobile. Puoi anche compilare Meron per eseguirlo nel browser."
+highlights:
+  - "Ridimensiona gli eventi nella vista Settimana su desktop e mostra i numeri delle settimane"
+  - "Aggiungi gli inviti in arrivo al calendario prima di rispondere"
+  - "Scegli quando la posta viene contrassegnata come letta e personalizza gli scorrimenti su mobile"
+  - "Compila una versione monoutente di Meron da aprire nel browser"
+image: "/screenshots/blog/meron-064-calendar-week.webp"
+releaseBadge: "Rilascio · v0.6.4"
+---
+
+<PostSection>
+
+Quando una riunione dura più del previsto, ora puoi estenderla direttamente nel Calendario su desktop. Meron 0.6.4 ti consente anche di dare un'occhiata a una conversazione prima che venga contrassegnata come letta, scegliere cosa fa uno scorrimento su mobile e spostare i destinatari da un campo all'altro senza riscriverne l'indirizzo.
+
+</PostSection>
+
+<PostSection>
+
+## Ridimensiona gli eventi direttamente nel Calendario
+
+Nella vista **Settimana** su desktop, trascina il bordo superiore di un evento per modificarne l'inizio o il bordo inferiore per cambiarne la fine. Se sposti l'intero evento, l'anteprima ora mostra quanto tempo occuperà nella nuova fascia oraria. Meron chiede conferma prima di ridimensionare una serie ricorrente.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-064-calendar-week-dark.webp"
+  alt="Vista Settimana del Calendario con etichetta W49 e Design review programmato dalle 10:00 alle 11:30 di giovedì"
+  width={2560}
+  height={1600}
+/>
+
+In **Impostazioni → Calendari e attività**, attiva **Mostra numeri delle settimane** per visualizzare i numeri di settimana ISO nelle viste Mese, Settimana e nei mini calendari. Attiva **Aggiungi automaticamente gli inviti al calendario** per vedere gli inviti in arrivo nel tuo calendario locale appena arrivano. Compaiono come **Non ancora risposto**, e Meron attende la tua risposta.
+
+</PostSection>
+
+<PostSection>
+
+## Scorri la posta in arrivo senza azzerare subito i messaggi non letti
+
+Su desktop e mobile, apri **Impostazioni → Messaggi → Contrassegna come letto dopo**. Scegli **Immediatamente**, un ritardo di 1, 2, 3 o 5 secondi, oppure **Mai** se preferisci contrassegnare manualmente le conversazioni come lette.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-mark-as-read.webp"
+  darkSrc="/screenshots/blog/meron-064-mark-as-read-dark.webp"
+  alt="Impostazioni Messaggi con il menu Contrassegna come letto dopo aperto e 3 secondi selezionato"
+  width={2560}
+  height={1600}
+/>
+
+Su mobile, **Scorri a destra** e **Scorri a sinistra** in **Impostazioni → Messaggi** hanno ciascuno una propria azione. Imposta ogni direzione su **Archivia**, **Elimina** o **Non fare nulla**. Per dare più spazio alle anteprime nell'elenco dei messaggi, attiva **Mostra anteprima su una riga dedicata** in **Impostazioni → Generali**. Mittente, oggetto e anteprima avranno così una riga ciascuno.
+
+Il passaggio tra HTML e testo semplice ora si applica alla conversazione aperta su mobile. Puoi anche disattivare **Trascina per chiudere** in **Impostazioni → Messaggi** per mantenere aperta la conversazione quando trascini oltre una delle estremità.
+
+</PostSection>
+
+<PostSection>
+
+## Sposta i destinatari tra A, Cc e Ccn
+
+Se volevi mettere qualcuno in copia invece di indirizzargli direttamente il messaggio, trascina il suo chip destinatario da **A** a **Cc**. Puoi spostare i chip tra **A**, **Cc** e **Ccn** o riordinarli all'interno di un campo su desktop e mobile.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-composer-recipients.webp"
+  darkSrc="/screenshots/blog/meron-064-composer-recipients-dark.webp"
+  alt="Bozza Design review notes con Jordan Lee in Cc e i campi To e Bcc visibili"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Esegui Meron nel browser
+
+Compila la versione web dal codice sorgente di Meron con `bun run build:web`. Esegui `desktop/build/bin/meron-web` e apri `http://localhost:8080`. Usa `WAILS_SERVER_HOST` e `WAILS_SERVER_PORT` per cambiare l'indirizzo di ascolto. La versione web conserva account e posta in un profilo separato, così puoi eseguirla insieme all'app desktop.
+
+La versione web è pensata per una sola persona. Non dispone di accesso integrato, quindi mantienila su localhost o mettila dietro un proxy che richieda autenticazione. L'integrazione con l'area di notifica, le notifiche desktop e le finestre di dialogo native dei file non sono disponibili in modalità browser.
+
+</PostSection>
+
+<PostSection>
+
+## Altri miglioramenti
+
+- L'**ungherese** è disponibile su desktop e mobile. Le etichette della vista Settimana del Calendario su desktop sono ora tradotte in tutte le lingue supportate.
+- La **sincronizzazione WebDAV** può usare il proxy dell'app o connettersi direttamente, con una scelta separata per ogni dispositivo in **Impostazioni → Sincronizzazione**.
+- La **posta su mobile** ora controlla i nuovi messaggi in ogni account e distingue correttamente gli alias di invio dall'indirizzo principale dell'account.
+- **macOS** dispone di un controllo per i permessi di **Notifiche** in **Impostazioni → Generali** e si riconnette dopo un lungo blocco dello schermo, una sessione di salvaschermo o un cambio utente.
+- Le **anteprime della posta** possono completare il testo mancante dai corpi dei messaggi in cache. Meron ora invia il comando IMAP `ID` dopo l'accesso per i server che lo richiedono, e il controllo dei contenuti remoti su desktop ti indica quando il contenuto è consentito o quando non c'è nulla da caricare.
+
+Consulta il [changelog completo](/changelog) per l'elenco completo.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Scarica Meron 0.6.4"
+  text="Scarica Meron per desktop o mobile. Meron è gratuito e open source."
+  download="Scarica Meron"
+  changelog="Vedi il changelog"
+  github="GitHub Releases"
+/>

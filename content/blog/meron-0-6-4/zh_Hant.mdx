@@ -1,0 +1,107 @@
+---
+slug: "meron-0-6-4"
+version: "0.6.4"
+title: "Meron 0.6.4 支援調整行事曆活動長度與延遲標記郵件為已讀"
+publishedAt: "2026-12-04"
+readingTime: "3 分鐘閱讀"
+summary: "在桌面版行事曆中拖曳調整活動長度、自訂開啟對話串後何時標記為已讀，並設定行動版左右滑動的動作。你也可以自行建置在瀏覽器中執行的 Meron。"
+highlights:
+  - "在桌面版週檢視中調整活動長度，並顯示週數"
+  - "在回覆邀請前先將收到的活動邀請加入行事曆"
+  - "自訂郵件標記為已讀的時機，並自由設定行動版滑動手勢"
+  - "建置可在瀏覽器中開啟的單一使用者版 Meron"
+image: "/screenshots/blog/meron-064-calendar-week.webp"
+releaseBadge: "發布 · v0.6.4"
+---
+
+<PostSection>
+
+當會議比原定時間更長時，現在可以直接在桌面版行事曆中延長它。Meron 0.6.4 也讓你在對話串被標記為已讀前先快速瀏覽、自訂行動版的滑動動作，並直接在不同欄位間移動收件者，不必重新輸入地址。
+
+</PostSection>
+
+<PostSection>
+
+## 直接在行事曆中調整活動長度
+
+在桌面版<Strong>週</Strong>檢視中，拖曳活動的上緣可變更開始時間，拖曳下緣可變更結束時間。移動整個活動時，預覽現在會顯示它在新時段所佔用的時間。調整重複活動系列的長度前，Meron 會先向你確認。
+
+<BlogImage
+  src="/screenshots/blog/meron-064-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-064-calendar-week-dark.webp"
+  alt="標有 W49 的行事曆週檢視，週四 10:00 至 11:30 安排了 Design review"
+  width={2560}
+  height={1600}
+/>
+
+在<Strong>設定 → 行事曆與任務</Strong>中開啟<Strong>顯示週數</Strong>，即可在月檢視、週檢視與迷你行事曆中查看 ISO 週數。啟用<Strong>自動將邀請加入行事曆</Strong>後，收到的活動邀請一抵達就會出現在本機行事曆上。它們會標示為<Strong>尚未回覆</Strong>，等待你回覆是否參加。
+
+</PostSection>
+
+<PostSection>
+
+## 瀏覽收件匣，不必立刻清除未讀狀態
+
+在桌面版與行動版開啟<Strong>設定 → 郵件 → 標記為已讀的延遲</Strong>。你可以選擇<Strong>立即</Strong>、延遲 1、2、3 或 5 秒，或是選擇<Strong>永不</Strong>，改由自己手動將對話串標記為已讀。
+
+<BlogImage
+  src="/screenshots/blog/meron-064-mark-as-read.webp"
+  darkSrc="/screenshots/blog/meron-064-mark-as-read-dark.webp"
+  alt="郵件設定畫面，「標記為已讀的延遲」選單處於開啟狀態並選取了 3 秒"
+  width={2560}
+  height={1600}
+/>
+
+在行動版，<Strong>設定 → 郵件</Strong>中的<Strong>向右滑動</Strong>與<Strong>向左滑動</Strong>各自擁有獨立動作。你可以將任一方向設為<Strong>封存</Strong>、<Strong>刪除</Strong>或<Strong>不執行動作</Strong>。如果想在郵件清單中給預覽更多空間，可在<Strong>設定 → 一般</Strong>中開啟<Strong>預覽獨立成行</Strong>，讓寄件者、主旨與預覽各自佔據一行。
+
+在行動版切換 HTML 與純文字現在會套用到目前開啟的對話串。你也可以在<Strong>設定 → 郵件</Strong>中關閉<Strong>拉動以關閉</Strong>，讓你在滑到對話串頂端或底端繼續拉動時，對話串仍保持開啟。
+
+</PostSection>
+
+<PostSection>
+
+## 在收件者、副本與密件副本之間移動收件者
+
+如果原本想把某人加到副本而不是直接寄給他，只要將他的收件者標籤從<Strong>收件者</Strong>拖曳到<Strong>副本</Strong>。無論在桌面版或行動版，你都可以在<Strong>收件者</Strong>、<Strong>副本</Strong>與<Strong>密件副本</Strong>之間移動標籤，或在同一個欄位內重新排序。
+
+<BlogImage
+  src="/screenshots/blog/meron-064-composer-recipients.webp"
+  darkSrc="/screenshots/blog/meron-064-composer-recipients-dark.webp"
+  alt="Design review notes 草稿畫面，Jordan Lee 位於副本欄，同時可見收件者與密件副本欄"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 在瀏覽器中執行 Meron
+
+在 Meron 原始碼目錄中執行 `bun run build:web` 即可建置網頁版。執行 `desktop/build/bin/meron-web` 並開啟 `http://localhost:8080`。使用 `WAILS_SERVER_HOST` 與 `WAILS_SERVER_PORT` 可變更監聽位址。網頁版會將帳號與郵件儲存在獨立的設定檔中，因此可以與桌面版應用程式同時執行。
+
+網頁版專為單一使用者設計，沒有內建登入機制，請僅在 localhost 上執行，或將其放在需要驗證的代理伺服器之後。瀏覽器模式下無法使用系統匣整合、桌面通知與原生檔案對話方塊。
+
+</PostSection>
+
+<PostSection>
+
+## 更多改進
+
+- 桌面版與行動版新增<Strong>匈牙利文</Strong>支援。桌面版行事曆週檢視中的標籤現已翻譯為所有支援的語言。
+- <Strong>WebDAV 同步</Strong>可使用應用程式代理或直接連線，並可在<Strong>設定 → 同步</Strong>中為每台裝置分別選擇。
+- <Strong>行動版郵件</Strong>現在會檢查每個帳號的新郵件，並正確區分寄件別名與帳號的主要地址。
+- <Strong>macOS</Strong> 在<Strong>設定 → 一般</Strong>中新增了<Strong>通知</Strong>權限控制，並在長時間鎖定螢幕、螢幕保護程式或切換使用者後重新連線。
+- <Strong>郵件預覽</Strong>現在可從已快取的郵件內文補上缺少的摘要文字。對於需要的伺服器，Meron 會在登入後傳送 IMAP `ID` 指令；桌面版的遠端內容控制項也會提示內容已允許載入或目前沒有可載入的內容。
+
+完整清單請查看[完整更新日誌](/changelog)。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="取得 Meron 0.6.4"
+  text="下載桌面版或行動版 Meron。Meron 是一款免費且開源的軟體。"
+  download="下載 Meron"
+  changelog="檢視更新日誌"
+  github="GitHub Releases"
+/>

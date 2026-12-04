@@ -1,0 +1,107 @@
+---
+slug: "meron-0-6-4"
+version: "0.6.4"
+title: "Meron 0.6.4 permet de redimensionner les événements du calendrier et de différer le marquage des e-mails comme lus"
+publishedAt: "2026-12-04"
+readingTime: "3 min de lecture"
+summary: "Redimensionnez les événements dans le Calendrier sur ordinateur, choisissez quand les conversations ouvertes sont marquées comme lues et définissez l'action de chaque balayage sur mobile. Vous pouvez aussi compiler Meron pour l'exécuter dans un navigateur."
+highlights:
+  - "Redimensionnez les événements dans la vue Semaine sur ordinateur et affichez les numéros de semaine"
+  - "Ajoutez les invitations reçues au calendrier avant de répondre"
+  - "Choisissez quand un e-mail est marqué comme lu et personnalisez les balayages sur mobile"
+  - "Compilez une version mono-utilisateur de Meron qui s'ouvre dans un navigateur"
+image: "/screenshots/blog/meron-064-calendar-week.webp"
+releaseBadge: "Publication · v0.6.4"
+---
+
+<PostSection>
+
+Lorsqu'une réunion dure plus longtemps que prévu, vous pouvez désormais la prolonger directement dans le Calendrier sur ordinateur. Meron 0.6.4 vous permet aussi de parcourir une conversation avant qu'elle ne soit marquée comme lue, de choisir l'action d'un balayage sur mobile et de déplacer des destinataires d'un champ à l'autre sans ressaisir leur adresse.
+
+</PostSection>
+
+<PostSection>
+
+## Redimensionnez les événements directement dans le Calendrier
+
+Dans la vue **Semaine** sur ordinateur, faites glisser le bord supérieur d'un événement pour modifier son heure de début ou le bord inférieur pour changer son heure de fin. Si vous déplacez tout l'événement, son aperçu indique désormais la durée qu'il occupera dans le nouveau créneau. Meron demande confirmation avant de redimensionner une série récurrente.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-064-calendar-week-dark.webp"
+  alt="Vue Semaine du calendrier portant l'étiquette W49, avec Design review programmé de 10:00 à 11:30 le jeudi"
+  width={2560}
+  height={1600}
+/>
+
+Dans **Paramètres → Calendriers et tâches**, activez **Afficher les numéros de semaine** pour voir les numéros de semaine ISO dans les vues Mois, Semaine et les mini-calendriers. Activez **Ajouter automatiquement les invitations au calendrier** pour voir les invitations entrantes dans votre calendrier local dès leur arrivée. Elles apparaissent comme **Pas encore répondu**, et Meron attend votre réponse.
+
+</PostSection>
+
+<PostSection>
+
+## Parcourez votre boîte de réception sans effacer aussitôt les messages non lus
+
+Sur ordinateur et sur mobile, ouvrez **Paramètres → Messages → Marquer comme lu après**. Choisissez **Immédiatement**, un délai de 1, 2, 3 ou 5 secondes, ou **Jamais** si vous préférez marquer vous-même les conversations comme lues.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-mark-as-read.webp"
+  darkSrc="/screenshots/blog/meron-064-mark-as-read-dark.webp"
+  alt="Paramètres des messages avec le menu Marquer comme lu après ouvert et 3 secondes sélectionné"
+  width={2560}
+  height={1600}
+/>
+
+Sur mobile, **Balayer vers la droite** et **Balayer vers la gauche** dans **Paramètres → Messages** disposent chacun de leur propre action. Associez chaque direction à **Archiver**, **Supprimer** ou **Ne rien faire**. Pour donner plus d'espace aux aperçus dans la liste des messages, activez **Afficher l'aperçu sur sa propre ligne** dans **Paramètres → Général**. L'expéditeur, l'objet et l'aperçu disposent alors chacun de leur propre ligne.
+
+Le passage entre HTML et texte brut s'applique désormais à la conversation ouverte sur mobile. Vous pouvez aussi désactiver **Tirer pour fermer** dans **Paramètres → Messages** afin de garder la conversation ouverte lorsque vous tirez au-delà d'une extrémité.
+
+</PostSection>
+
+<PostSection>
+
+## Déplacez les destinataires entre À, Cc et Cci
+
+Si vous souhaitiez mettre quelqu'un en copie plutôt que de lui adresser directement le message, faites glisser sa pastille de destinataire de **À** vers **Cc**. Vous pouvez déplacer les pastilles entre **À**, **Cc** et **Cci** ou les réorganiser au sein d'un même champ sur ordinateur et sur mobile.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-composer-recipients.webp"
+  darkSrc="/screenshots/blog/meron-064-composer-recipients-dark.webp"
+  alt="Brouillon Design review notes avec Jordan Lee dans Cc et les champs To et Bcc visibles"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Exécutez Meron dans un navigateur
+
+Compilez la version web depuis le dépôt source de Meron avec `bun run build:web`. Lancez `desktop/build/bin/meron-web` et ouvrez `http://localhost:8080`. Utilisez `WAILS_SERVER_HOST` et `WAILS_SERVER_PORT` pour modifier l'adresse d'écoute. La version web conserve ses comptes et ses e-mails dans un profil distinct, ce qui vous permet de l'utiliser en parallèle de l'application de bureau.
+
+La version web est conçue pour une seule personne. Elle ne dispose pas d'authentification intégrée : gardez-la sur localhost ou placez-la derrière un proxy exigeant une authentification. L'intégration à la barre d'état système, les notifications de bureau et les boîtes de dialogue de fichiers natives ne sont pas disponibles dans le navigateur.
+
+</PostSection>
+
+<PostSection>
+
+## Autres améliorations
+
+- Le **hongrois** est disponible sur ordinateur et sur mobile. Les libellés de la vue Semaine du Calendrier sur ordinateur sont désormais traduits dans toutes les langues prises en charge.
+- La **synchronisation WebDAV** peut passer par le proxy de l'application ou se connecter directement, avec un réglage distinct par appareil dans **Paramètres → Synchronisation**.
+- La **messagerie mobile** vérifie désormais les nouveaux messages sur chaque compte et distingue correctement les alias d'envoi de l'adresse principale d'un compte.
+- **macOS** dispose d'un réglage d'autorisation **Notifications** dans **Paramètres → Général** et se reconnecte après un long verrouillage d'écran, un écran de veille ou un changement d'utilisateur.
+- Les **aperçus d'e-mails** peuvent compléter le texte manquant à partir des corps de messages en cache. Meron envoie désormais la commande IMAP `ID` après la connexion pour les serveurs qui l'exigent, et le contrôle du contenu distant sur ordinateur indique lorsque le contenu est autorisé ou qu'il n'y a rien à charger.
+
+Consultez le [journal des modifications complet](/changelog) pour la liste détaillée.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Obtenir Meron 0.6.4"
+  text="Téléchargez Meron pour ordinateur ou mobile. Meron est gratuit et open source."
+  download="Télécharger Meron"
+  changelog="Voir le journal des modifications"
+  github="GitHub Releases"
+/>

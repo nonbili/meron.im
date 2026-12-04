@@ -1,0 +1,107 @@
+---
+slug: "meron-0-6-4"
+version: "0.6.4"
+title: "Mit Meron 0.6.4 lassen sich Kalendertermine in der Größe ändern und E-Mails verzögert als gelesen markieren"
+publishedAt: "2026-12-04"
+readingTime: "3 Min. Lesezeit"
+summary: "Ändern Sie die Dauer von Terminen im Desktop-Kalender, legen Sie fest, wann geöffnete Konversationen als gelesen gelten, und bestimmen Sie die Wischgesten auf Mobilgeräten. Außerdem können Sie Meron für den Browser bauen."
+highlights:
+  - "Termine in der Desktop-Wochenansicht in der Größe ändern und Kalenderwochen anzeigen"
+  - "Eingehende Einladungen vor der Antwort zum Kalender hinzufügen"
+  - "Festlegen, wann E-Mails als gelesen markiert werden, und mobile Wischgesten anpassen"
+  - "Eine Einzelbenutzer-Version von Meron bauen, die im Browser läuft"
+image: "/screenshots/blog/meron-064-calendar-week.webp"
+releaseBadge: "Release · v0.6.4"
+---
+
+<PostSection>
+
+Wenn eine Besprechung länger dauert als geplant, können Sie sie jetzt direkt im Desktop-Kalender verlängern. Mit Meron 0.6.4 können Sie außerdem eine Konversation überfliegen, bevor sie als gelesen markiert wird, auf Mobilgeräten festlegen, was eine Wischgeste auslöst, und Empfänger zwischen Feldern verschieben, ohne ihre Adressen neu einzutippen.
+
+</PostSection>
+
+<PostSection>
+
+## Termine direkt im Kalender in der Größe ändern
+
+Ziehen Sie in der Desktop-Ansicht **Woche** am oberen Rand eines Termins, um den Beginn zu ändern, oder am unteren Rand, um das Ende anzupassen. Wenn Sie den gesamten Termin verschieben, zeigt die Vorschau nun an, wie viel Zeit er im neuen Zeitfenster einnimmt. Vor dem Ändern der Dauer einer Terminserie fragt Meron zur Bestätigung nach.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-064-calendar-week-dark.webp"
+  alt="Wochenansicht des Kalenders mit der Bezeichnung W49 und dem Termin Design review am Donnerstag von 10:00 bis 11:30 Uhr"
+  width={2560}
+  height={1600}
+/>
+
+Aktivieren Sie unter **Einstellungen → Kalender & Aufgaben** die Option **Kalenderwochen anzeigen**, um ISO-Kalenderwochen in der Monats-, Wochen- und Mini-Kalenderansicht einzublenden. Mit **Einladungen automatisch zum Kalender hinzufügen** erscheinen eingehende Einladungen direkt bei Eingang in Ihrem lokalen Kalender. Sie werden als **Noch nicht beantwortet** angezeigt, und Meron wartet auf Ihre Zu- oder Absage.
+
+</PostSection>
+
+<PostSection>
+
+## Posteingang überfliegen, ohne ungelesene Nachrichten sofort zu markieren
+
+Öffnen Sie auf Desktop und Mobilgeräten **Einstellungen → Nachrichten → Als gelesen markieren nach**. Wählen Sie **Sofort**, eine Verzögerung von 1, 2, 3 oder 5 Sekunden oder **Nie**, wenn Sie Konversationen lieber selbst als gelesen markieren möchten.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-mark-as-read.webp"
+  darkSrc="/screenshots/blog/meron-064-mark-as-read-dark.webp"
+  alt="Nachrichteneinstellungen mit geöffnetem Menü „Als gelesen markieren nach“ und ausgewählter Option „3 Sekunden“"
+  width={2560}
+  height={1600}
+/>
+
+Auf Mobilgeräten haben **Nach rechts wischen** und **Nach links wischen** unter **Einstellungen → Nachrichten** nun jeweils eine eigene Aktion. Belegen Sie jede Richtung mit **Archivieren**, **Löschen** oder **Nichts tun**. Für mehr Platz bei Vorschauen in der E-Mail-Liste aktivieren Sie **Vorschau in eigener Zeile anzeigen** unter **Einstellungen → Allgemein**. Absender, Betreff und Vorschau erhalten dann jeweils eine eigene Zeile.
+
+Der Wechsel zwischen HTML und Klartext gilt auf Mobilgeräten jetzt direkt für die geöffnete Konversation. Außerdem können Sie unter **Einstellungen → Nachrichten** die Option **Ziehen zum Schließen** deaktivieren, damit die Konversation geöffnet bleibt, wenn Sie über eines der Enden hinausziehen.
+
+</PostSection>
+
+<PostSection>
+
+## Empfänger zwischen An, Cc und Bcc verschieben
+
+Wenn Sie jemanden eigentlich in Kopie setzen wollten, statt die Nachricht direkt an diese Person zu richten, ziehen Sie den Empfänger-Chip einfach von **An** nach **Cc**. Sie können Chips auf Desktop und Mobilgeräten zwischen **An**, **Cc** und **Bcc** verschieben oder innerhalb eines Felds neu anordnen.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-composer-recipients.webp"
+  darkSrc="/screenshots/blog/meron-064-composer-recipients-dark.webp"
+  alt="Entwurf für Design-Review-Notizen mit Jordan Lee im Feld Cc und sichtbaren Feldern An und Bcc"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Meron im Browser ausführen
+
+Bauen Sie die Web-Version aus dem Meron-Quellcode mit `bun run build:web`. Starten Sie `desktop/build/bin/meron-web` und öffnen Sie `http://localhost:8080`. Mit `WAILS_SERVER_HOST` und `WAILS_SERVER_PORT` können Sie die Listen-Adresse ändern. Die Web-Version speichert ihre Konten und E-Mails in einem eigenen Profil, sodass Sie sie parallel zur Desktop-App betreiben können.
+
+Die Web-Version ist für eine einzelne Person gedacht. Sie besitzt keine integrierte Anmeldung – lassen Sie sie daher auf localhost laufen oder stellen Sie sie hinter einen Proxy mit Authentifizierung. Systemtray-Integration, Desktop-Benachrichtigungen und native Dateidialoge stehen im Browser-Modus nicht zur Verfügung.
+
+</PostSection>
+
+<PostSection>
+
+## Weitere Verbesserungen
+
+- **Ungarisch** ist auf Desktop und Mobilgeräten verfügbar. Die Beschriftungen der Wochenansicht im Desktop-Kalender sind jetzt in allen unterstützten Sprachen übersetzt.
+- Die **WebDAV-Synchronisierung** kann den App-Proxy nutzen oder sich direkt verbinden, mit einer eigenen Einstellung pro Gerät unter **Einstellungen → Synchronisierung**.
+- **Mobile E-Mail** prüft jetzt in jedem Konto auf neue Nachrichten und unterscheidet Absender-Aliasse korrekt von der primären Adresse eines Kontos.
+- Unter **macOS** gibt es jetzt eine Berechtigungssteuerung für **Benachrichtigungen** unter **Einstellungen → Allgemein**, und die Verbindung wird nach langer Bildschirmsperre, Bildschirmschoner oder Benutzerwechsel automatisch wiederhergestellt.
+- **E-Mail-Vorschauen** können fehlenden Text aus zwischengespeicherten Nachrichtentexten ergänzen. Meron sendet nach der Anmeldung jetzt den IMAP-Befehl `ID` für Server, die ihn erwarten, und die Steuerung für externe Inhalte auf dem Desktop zeigt an, wann Inhalte erlaubt sind oder wenn es nichts zu laden gibt.
+
+Alle Änderungen finden Sie in der [vollständigen Changelog](/changelog).
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.6.4 herunterladen"
+  text="Laden Sie Meron für Desktop oder Mobilgeräte herunter. Meron ist kostenlos und Open Source."
+  download="Meron herunterladen"
+  changelog="Changelog ansehen"
+  github="GitHub Releases"
+/>

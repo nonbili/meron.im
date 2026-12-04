@@ -1,0 +1,107 @@
+---
+slug: "meron-0-6-4"
+version: "0.6.4"
+title: "Meron 0.6.4 lets you resize calendar events and delay marking mail as read"
+publishedAt: "2026-12-04"
+readingTime: "3 min read"
+summary: "Resize events in desktop Calendar, choose when opened conversations count as read, and set what each swipe does on mobile. You can also build Meron to run in a browser."
+highlights:
+  - "Resize events in desktop Week view and show week numbers"
+  - "Add incoming invitations to the calendar before you RSVP"
+  - "Choose when mail is marked as read and customize mobile swipes"
+  - "Build a single-user version of Meron that opens in a browser"
+image: "/screenshots/blog/meron-064-calendar-week.webp"
+releaseBadge: "Release · v0.6.4"
+---
+
+<PostSection>
+
+When a meeting runs longer than planned, you can now extend it directly in desktop Calendar. Meron 0.6.4 also lets you skim a conversation before it’s marked as read, choose what a swipe does on mobile, and move recipients between fields without retyping their addresses.
+
+</PostSection>
+
+<PostSection>
+
+## Resize events directly in Calendar
+
+In desktop **Week** view, drag the top edge of an event to change when it starts or the bottom edge to change when it ends. If you move the whole event, its preview now shows how much time it will take up in the new slot. Meron asks for confirmation before resizing a repeating series.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-064-calendar-week-dark.webp"
+  alt="Calendar Week view labeled W49, with Design review scheduled from 10:00 to 11:30 on Thursday"
+  width={2560}
+  height={1600}
+/>
+
+In **Settings → Calendars & tasks**, turn on **Show week numbers** to see ISO week numbers in Month, Week, and mini calendars. Enable **Add invitations to the calendar automatically** to see incoming invitations on your local calendar as they arrive. They appear as **Not answered yet**, and Meron waits for you to RSVP.
+
+</PostSection>
+
+<PostSection>
+
+## Skim your inbox without clearing unread messages right away
+
+On desktop and mobile, open **Settings → Messages → Mark as read after**. Choose **Immediately**, a delay of 1, 2, 3, or 5 seconds, or **Never** if you prefer to mark conversations as read yourself.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-mark-as-read.webp"
+  darkSrc="/screenshots/blog/meron-064-mark-as-read-dark.webp"
+  alt="Messages settings with the Mark as read after menu open and 3 seconds selected"
+  width={2560}
+  height={1600}
+/>
+
+On mobile, **Swipe right** and **Swipe left** in **Settings → Messages** each have their own action. Set either direction to **Archive**, **Delete**, or **Do nothing**. To give previews more room in the mail list, turn on **Show preview on its own line** in **Settings → General**. The sender, subject, and preview then each get their own line.
+
+Switching between HTML and plain text now applies to the open conversation on mobile. You can also turn off **Pull to close** in **Settings → Messages** to keep the conversation open when you pull past either end.
+
+</PostSection>
+
+<PostSection>
+
+## Move recipients between To, Cc, and Bcc
+
+If you meant to copy someone instead of addressing the message to them, drag their recipient chip from **To** to **Cc**. You can move chips among **To**, **Cc**, and **Bcc** or reorder them within a field on desktop and mobile.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-composer-recipients.webp"
+  darkSrc="/screenshots/blog/meron-064-composer-recipients-dark.webp"
+  alt="Design review notes draft with Jordan Lee in Cc and the To and Bcc fields visible"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Run Meron in a browser
+
+Build the web version from the Meron source checkout with `bun run build:web`. Run `desktop/build/bin/meron-web` and open `http://localhost:8080`. Use `WAILS_SERVER_HOST` and `WAILS_SERVER_PORT` to change the listening address. The web version keeps its accounts and mail in a separate profile, so you can run it alongside the desktop app.
+
+The web version is for one person. It has no built-in sign-in, so keep it on localhost or put it behind a proxy that requires authentication. System tray integration, desktop notifications, and native file dialogs are unavailable in browser mode.
+
+</PostSection>
+
+<PostSection>
+
+## More improvements
+
+- **Hungarian** is available on desktop and mobile. Desktop Calendar’s Week view labels are now translated across all supported languages.
+- **WebDAV sync** can use the app proxy or connect directly, with a separate choice for each device in **Settings → Sync**.
+- **Mobile mail** now checks for new messages in every account and correctly distinguishes send-as aliases from an account’s primary address.
+- **macOS** has a **Notifications** permission control in **Settings → General** and reconnects after a long screen lock, screensaver session, or user switch.
+- **Mail previews** can fill in missing text from cached message bodies. Meron now sends the IMAP `ID` command after login for servers that need it, and the desktop remote content control tells you when content is allowed or when there’s none to load.
+
+See the [full changelog](/changelog) for the complete list.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Get Meron 0.6.4"
+  text="Download Meron for desktop or mobile. Meron is free and open source."
+  download="Download Meron"
+  changelog="View changelog"
+  github="GitHub releases"
+/>

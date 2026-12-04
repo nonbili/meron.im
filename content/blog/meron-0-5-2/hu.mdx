@@ -1,0 +1,122 @@
+---
+slug: "meron-0-5-2"
+version: "0.5.2"
+title: "Meron 0.5.2: Szabályok elküldött levelekhez és indítás a háttérben"
+publishedAt: "2026-11-13"
+readingTime: "3 perc olvasás"
+summary: "Címkézd, csillagozd és másold automatikusan az elküldött üzeneteidet — akár másik levelezőprogramból küldted őket. Indítsd a Meront a háttérben asztali gépen, pontosabb válaszcím-választással és egyértelműbb titkosítási üzenetekkel."
+highlights:
+  - "Levelezési szabályok az általad küldött üzenetekre asztali gépen és mobilon"
+  - "Indítás a háttérben (--background) és parancssori súgó (-h / --help) asztali gépen"
+  - "Automatikus válaszcím-választás, ha egyetlen fiók domainje egyezik"
+  - "Egyértelműbb titkosítási üzenetek és figyelmeztetések a kulcsból hiányzó aliasokra"
+  - "A honosított Kuka mappák jobb felismerése és az elküldött piszkozatok eltakarítása"
+  - "Erősebb védelem a tárolt leveleknek és egy Android-beszélgetés összeomlásának javítása"
+image: "/screenshots/blog/meron-052-sent-rules.png"
+releaseBadge: "Kiadás · v0.5.2"
+---
+
+<PostSection>
+
+A Meron 0.5.2 lehetővé teszi, hogy automatikusan címkézd, csillagozd és másold az általad küldött üzeneteket — még akkor is, ha egy másik levelezőprogramból küldted őket. Asztali gépen a háttérben is elindíthatod a Meront, így a főablak rejtve marad, miközben a levelek szinkronizálása folyamatosan fut.
+
+Ez a kiadás javítja azt is, hogyan választja ki a Meron a válaszcímedet, egyértelműbbé teszi a titkosítási párbeszédablakokat, valamint hibákat javít a piszkozatok, a Kuka mappák és az Android-beszélgetések terén.
+
+<PlatformNote>Az elküldött levelekre vonatkozó szabályok, a válaszcím-egyeztetés és az OpenPGP-fejlesztések asztali gépen és mobilon is elérhetők. A háttérben történő indítás asztali funkció.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="ListFilter">Szabályok</Badge>
+
+## Automatizáld, amit elküldesz
+
+A levelezési szabályok korábban csak a bejövő leveleket figyelték. A **Beállítások → Szabályok** menüpontban mostantól a **Futtatás ezen** beállítást **Általam küldött levelek** értékre állíthatod, hogy a kimenő üzeneteidet is rendszerezd.
+
+Az elküldött levelekre vonatkozó szabály azonnal lefut, amint egy általad küldött üzenet megjelenik a fiókod **Elküldött** mappájában — függetlenül attól, hogy a Meronból vagy másik levelezőprogramból küldted. Használhatod például arra, hogy:
+
+- Címkéket adj mindenhez, amit egy ügyfélnek vagy csapatnak küldesz
+- Automatikusan megcsillagozd a fontos kimenő szálakat
+- Átmásold az elküldött üzeneteket egy külön projektmappába
+
+Az elküldött levelekre vonatkozó szabályok mindig azonnal lefutnak, és az eredeti üzenetet az **Elküldött** mappában hagyják, ezért az **Áthelyezés ide** és a **Megjelölés olvasottként** műveletek nem érhetők el náluk. Ha egy új szabályt régebbi üzenetekre is alkalmazni szeretnél, a **Futtatás meglévő leveleken** a Beérkezett helyett a gyorsítótárazott **Elküldött** mappádat vizsgálja át.
+
+<BlogImage
+  src="/screenshots/blog/meron-052-sent-rules.png"
+  alt="Szabályszerkesztő a Beállításokban, ahol a Futtatás ezen beállítás Általam küldött levelek értéken áll, a Címzett @northstar.studio feltételre illeszkedve hozzáadja a client és follow-up címkéket, csillagozza, majd átmásolja a Projects mappába"
+  caption="Állítsd a Futtatás ezen opciót Általam küldött levelek értékre a kimenő üzenetek címkézéséhez, csillagozásához vagy másolásához."
+  width={1280}
+  height={820}
+/>
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="Terminal">Asztali CLI</Badge>
+
+## Indítás a háttérben
+
+Asztali gépen mostantól a `--background` kapcsolóval is elindíthatod a Meront, így a főablak rejtve marad, miközben a levelek szinkronizálása fut. Az ablakot bármikor megnyithatod a tálcaikonról vagy a Meron normál elindításával. A `mailto:` hivatkozások átadása a megszokott módon továbbra is látható levélíró ablakot nyit meg.
+
+A `-h` vagy `--help` kapcsolóval kilistázhatod a támogatott parancssori opciókat, majd a program kilép.
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="Sparkles">Levélírás és identitások</Badge>
+
+## Válaszolj a megfelelő címről
+
+Amikor egy üzenetre válaszolsz, a Meron már eddig is kiválasztotta az egyező fiókaliasod, ha a levelet közvetlenül arra küldték.
+
+Ha nincs pontos címegyezés, a Meron mostantól megkeresi azt az egyetlen beállított identitást, amelynek a domainje megegyezik az üzenet egyik címzettjével. Ha az egyezés egyértelmű, a Meron azt a címet használja a válaszodhoz. Ellenkező esetben az elsődleges címedet választja.
+
+Mobilon ez a kiadás javítja a címzettjavaslatokat, valamint a Backspace billentyű működését a címzettek szerkesztésekor.
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="ShieldCheck">OpenPGP</Badge>
+
+## Tudd meg, mely címeket tartalmazza a titkosítási kulcsod
+
+Amikor egy névjegy megoszt egy OpenPGP-kulcsot, a Meron párbeszédablaka mostantól megnevezi a fogadó fiókodat, és elmagyarázza, hogy az elfogadással bekapcsolod a titkosítást annál a fióknál, így titkosított leveleket küldhetsz.
+
+Ha a fiókod több aliast használ, a Meron jelzi, amikor egy új kulcs mindegyik címet tartalmazni fogja. Bárki, aki megkapja a kulcsot, láthatja a benne szereplő címeket.
+
+A fiókbeállítások arra is figyelmeztetnek, ha egy meglévő kulcsból hiányzik néhány aliasod.
+
+<BlogImage
+  src="/screenshots/blog/meron-052-alias-coverage.png"
+  alt="Elena Mail Lab fiókbeállításai a Titkosított e-mail szakasszal, figyelmeztetéssel, hogy az OpenPGP-kulcs nem tartalmazza a fiók billing és press aliasait"
+  caption="A fiókbeállítások figyelmeztetnek, ha egy meglévő OpenPGP-kulcs nem fedi le a fiók összes aliasát."
+  width={1280}
+  height={820}
+/>
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="HardDrive">Megbízhatóság</Badge>
+
+## Biztonságosabb tárolás, tisztább piszkozatok és stabilabb Android
+
+- **Kuka mappák:** A Meron mostantól felismeri a honosított Kuka mappaneveket akkor is, ha a levelezőszervered nem jelöli meg kifejezetten a mappa szerepét.
+- **Piszkozatok eltakarítása:** Javítottunk egy esetet, amikor egy piszkozat az üzenet elküldése után is a Piszkozatok között maradhatott.
+- **Tárolt levelek:** Védelmet adtunk hozzá, amely megakadályozza egy meglévő helyi levelezési adatbázis titkosítási kulcsának felülírását, valamint javítottuk a kulcs-helyreállítást.
+- **Android-beszélgetések:** Javítottunk egy összeomlást az üzenetek megjelenítése, az átmenetek és a lehúzásos frissítés során.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Szerezd be a Meron 0.5.2-t"
+  text="Frissíts a Meron 0.5.2-re az elküldött levelekre vonatkozó szabályokért, az asztali háttérindításért, valamint a gördülékenyebb válaszokért és szinkronizálásért. A Meron ingyenes és nyílt forráskódú."
+  download="Meron letöltése"
+  changelog="Változásnapló megtekintése"
+  github="GitHub-kiadások"
+/>

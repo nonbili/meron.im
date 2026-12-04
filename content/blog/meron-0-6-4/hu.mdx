@@ -1,0 +1,107 @@
+---
+slug: "meron-0-6-4"
+version: "0.6.4"
+title: "A Meron 0.6.4 lehetővé teszi a naptáresemények átméretezését és az olvasottnak jelölés késleltetését"
+publishedAt: "2026-12-04"
+readingTime: "3 perc olvasás"
+summary: "Méretezz át eseményeket az asztali Naptárban, válaszd ki, mikor számítsanak olvasottnak a megnyitott beszélgetések, és állítsd be a csúsztatási műveleteket mobilon. A Meront böngészőben futó változatként is lefordíthatod."
+highlights:
+  - "Események átméretezése az asztali Hét nézetben és hétszámok megjelenítése"
+  - "Bejövő meghívók hozzáadása a naptárhoz még a válaszadás előtt"
+  - "A levelek olvasottnak jelölésének időzítése és a mobil csúsztatások testreszabása"
+  - "Egyfelhasználós, böngészőben megnyitható Meron-változat fordítása"
+image: "/screenshots/blog/meron-064-calendar-week.webp"
+releaseBadge: "Kiadás · v0.6.4"
+---
+
+<PostSection>
+
+Ha egy megbeszélés hosszabbra nyúlik a tervezettnél, mostantól közvetlenül az asztali Naptárban meghosszabbíthatod. A Meron 0.6.4 emellett lehetővé teszi, hogy átfuss egy beszélgetést, mielőtt olvasottnak jelölődne, kiválaszd, mit tegyenek a csúsztatások mobilon, és címzetteket helyezz át a mezők között anélkül, hogy újra begépelnéd a címeiket.
+
+</PostSection>
+
+<PostSection>
+
+## Események közvetlen átméretezése a Naptárban
+
+Az asztali **Hét** nézetben húzd az esemény felső szélét a kezdési időpont, vagy az alsó szélét a befejezési időpont módosításához. Ha a teljes eseményt áthelyezed, az előnézet mostantól megmutatja, mennyi időt fog elfoglalni az új idősávban. Ismétlődő sorozat átméretezése előtt a Meron megerősítést kér.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-064-calendar-week-dark.webp"
+  alt="A Naptár Hét nézete W49 jelöléssel, ahol a Design review esemény csütörtök 10:00 és 11:30 között szerepel"
+  width={2560}
+  height={1600}
+/>
+
+A **Beállítások → Naptárak és feladatok** menüpontban kapcsold be a **Hétszámok megjelenítése** opciót, hogy az ISO hétszámok megjelenjenek a Hónap, a Hét és a mininaptár nézetekben. Engedélyezd a **Meghívók automatikus hozzáadása a naptárhoz** beállítást, hogy a bejövő meghívók már érkezéskor láthatók legyenek a helyi naptáradban. Ezek **Még nem válaszoltál** állapottal jelennek meg, és a Meron megvárja a válaszodat.
+
+</PostSection>
+
+<PostSection>
+
+## Fuss át a Beérkezett üzeneteken anélkül, hogy azonnal eltűnne az olvasatlan jelölés
+
+Asztali gépen és mobilon nyisd meg a **Beállítások → Üzenetek → Megjelölés olvasottként ennyi idő után** menüpontot. Válaszd az **Azonnal** opciót, egy 1, 2, 3 vagy 5 másodperces késleltetést, vagy a **Soha** lehetőséget, ha inkább magad jelölöd olvasottnak a beszélgetéseket.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-mark-as-read.webp"
+  darkSrc="/screenshots/blog/meron-064-mark-as-read-dark.webp"
+  alt="Az Üzenetek beállításai nyitott Megjelölés olvasottként ennyi idő után menüvel, 3 másodpercre állítva"
+  width={2560}
+  height={1600}
+/>
+
+Mobilon a **Beállítások → Üzenetek** alatt a **Csúsztatás jobbra** és a **Csúsztatás balra** külön műveletet kaphat. Mindkét irányhoz beállíthatod az **Archiválás**, a **Törlés** vagy a **Ne történjen semmi** opciót. Ha több helyet szeretnél az előnézeteknek a levéllistában, kapcsold be az **Előnézet megjelenítése külön sorban** lehetőséget a **Beállítások → Általános** menüben. Így a feladó, a tárgy és az előnézet külön sorba kerül.
+
+A HTML és sima szöveg közötti váltás mobilon mostantól a megnyitott beszélgetésre vonatkozik. A **Beállítások → Üzenetek** menüben kikapcsolhatod a **Húzás a bezáráshoz** opciót is, hogy a beszélgetés nyitva maradjon, amikor bármelyik végén túl húzod.
+
+</PostSection>
+
+<PostSection>
+
+## Címzettek áthelyezése a Címzett, Másolat és Titkos másolat mezők között
+
+Ha valakit véletlenül fő címzettként vettél fel másolat helyett, egyszerűen húzd át a címzettcímkéjét a **Címzett** mezőből a **Másolat** mezőbe. Asztali gépen és mobilon is szabadon mozgathatod a címkéket a **Címzett**, **Másolat** és **Titkos másolat** mezők között, vagy átrendezheted őket egy mezőn belül.
+
+<BlogImage
+  src="/screenshots/blog/meron-064-composer-recipients.webp"
+  darkSrc="/screenshots/blog/meron-064-composer-recipients-dark.webp"
+  alt="Design review notes piszkozat Jordan Lee címzettel a Másolat mezőben, látható Címzett és Titkos másolat mezőkkel"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Futtasd a Meront böngészőben
+
+A webes változatot a Meron forráskódjából fordíthatod le a `bun run build:web` paranccsal. Futtasd a `desktop/build/bin/meron-web` binárist, majd nyisd meg a `http://localhost:8080` címet. A figyelési cím módosításához használd a `WAILS_SERVER_HOST` és `WAILS_SERVER_PORT` környezeti változókat. A webes változat külön profilban tárolja a fiókjait és leveleit, így az asztali alkalmazás mellett párhuzamosan is futtathatod.
+
+A webes változat egyetlen felhasználó számára készült. Nincs benne beépített bejelentkezés, ezért tartsd localhoston, vagy helyezd hitelesítést igénylő proxy mögé. A rendszertálca-integráció, az asztali értesítések és a natív fájlkezelő párbeszédablakok böngészős módban nem érhetők el.
+
+</PostSection>
+
+<PostSection>
+
+## További fejlesztések
+
+- A **magyar nyelv** elérhető asztali gépen és mobilon is. Az asztali Naptár Hét nézetének feliratai mostantól minden támogatott nyelven le vannak fordítva.
+- A **WebDAV-szinkronizálás** használhatja az alkalmazás proxyját vagy csatlakozhat közvetlenül is, eszközönként külön beállíthatóan a **Beállítások → Szinkronizálás** menüben.
+- A **mobil levelezés** mostantól minden fiókban ellenőrzi az új üzeneteket, és helyesen különbözteti meg a küldési álneveket a fiók elsődleges címétől.
+- **macOS-en** az **Értesítések** jogosultságvezérlő elérhető a **Beállítások → Általános** menüben, és az alkalmazás hosszú képernyőzár, képernyővédő vagy felhasználóváltás után is újracsatlakozik.
+- A **levélelőnézetek** ki tudják egészíteni a hiányzó szöveget a gyorsítótárazott üzenettörzsekből. A Meron bejelentkezés után elküldi az IMAP `ID` parancsot az ezt igénylő szervereknek, az asztali távoli tartalom vezérlő pedig jelzi, ha a tartalom engedélyezett, vagy ha nincs mit betölteni.
+
+A teljes listáért nézd meg a [teljes változásnaplót](/changelog).
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Szerezd be a Meron 0.6.4-et"
+  text="Töltsd le a Meront asztali gépre vagy mobilra. A Meron ingyenes és nyílt forráskódú."
+  download="Meron letöltése"
+  changelog="Változásnapló megtekintése"
+  github="GitHub-kiadások"
+/>

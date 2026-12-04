@@ -1,0 +1,89 @@
+---
+slug: "meron-0-6-1"
+version: "0.6.1"
+title: "A Meron 0.6.1 kétirányú naptár-, névjegy- és feladatszinkronizálást hoz mobilra"
+publishedAt: "2026-11-25"
+readingTime: "3 perc olvasás"
+summary: "Szerkessz eseményeket, névjegyeket és feladatokat a telefonodon, és szinkronizáld vissza a módosításokat a szolgáltatódhoz. Asztali gépen rögzítheted a beszélgetési műveleteket, és létrehozhatsz minden vagy bármely feltételre illeszkedő levelezési szabályokat."
+highlights:
+  - "Kétirányú naptár-, névjegy- és feladatszinkronizálás mobilon"
+  - "Műveletek rögzítése az asztali beszélgetési eszköztárra"
+  - "Minden vagy bármely szabályfeltétel egyeztetése, az üzenetszöveget is beleértve"
+  - "A Beérkezett üzenetek olvasatlan számlálója a Windows tálcán"
+image: "/screenshots/blog/meron-061-conversation-toolbar.webp"
+releaseBadge: "Kiadás · v0.6.1"
+---
+
+<PostSection>
+
+Tegyél át egy megbeszélést, frissíts egy névjegyet vagy pipálj ki egy feladatot a telefonodon. A Meron 0.6.1 elhozza Androidra és iOS-re a 0.6.0-ban asztali gépen bevezetett kétirányú szinkronizálást. A módosítások visszakerülnek a csatlakoztatott szolgáltatásba, a máshol végzett változtatások pedig megjelennek a telefonodon.
+
+Asztali gépen kiválaszthatod, mely műveletek jelenjenek meg a beszélgetés tetején, és olyan szabályokat írhatsz, amelyek az üzenetek tartalmát is vizsgálják.
+
+</PostSection>
+
+<PostSection>
+
+## Csatlakoztasd a naptáraidat, névjegyeidet és feladataidat mobilon
+
+Nyisd meg a **Beállítások → Naptárak és feladatok** menüpontot a Google Naptár vagy egy CalDAV-szerver csatlakoztatásához. Szinkronizálhatsz feladatlistákat CalDAV-ról, vagy bekapcsolhatod a Google Tasks szolgáltatást a Google Naptár fiókodon. Névjegyekhez nyisd meg a címjegyzék menüt a **Névjegyek** nézetben, és válaszd a **Címjegyzékek kezelése…** lehetőséget CardDAV vagy Google Névjegyek csatlakoztatásához.
+
+A Naptárban kiválaszthatod, mely naptárak jelenjenek meg, és egyéni ismétlődéseket is beállíthatsz az eseményekhez, például minden hónap utolsó péntekére. Emellett `.ics` fájlokat is importálhatsz és exportálhatsz.
+
+</PostSection>
+
+<PostSection>
+
+## Tedd a leggyakrabban használt műveleteket a beszélgetés fölé
+
+Az asztali beszélgetési eszköztár mostantól az üzenetek felett lebeg, a tárgy pedig az üzenetlistában látható. Nyisd meg a **Beállítások → Üzenetek → Beszélgetés teteje** menüpontot, és válaszd ki, mely műveleteket szeretnéd rögzíteni. Rögzítheted például a **Megjelölés spamként** gombot, a többit pedig a **⋯** menüből érheted el.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-conversation-toolbar.webp"
+  darkSrc="/screenshots/blog/meron-061-conversation-toolbar-dark.webp"
+  alt="A Studio Beérkezett üzenetek mappája a novemberi számláról szóló beszélgetéssel, az üzenet feletti lebegő eszköztáron rögzített Megjelölés spamként gombbal"
+  width={2560}
+  height={1600}
+/>
+
+Egy üzenet fejléceinek vagy nyers forrásának megtekintéséhez válaszd az **Eredeti megjelenítése** lehetőséget az üzenet menüjéből. A forrás külön ablakban nyílik meg, ahol a **Mentés .eml fájlként** gombbal pontos másolatot menthetsz belőle.
+
+</PostSection>
+
+<PostSection>
+
+## Minden vagy bármely feltétel egyeztetése egy szabályban
+
+Asztali gépen soronként egy feltétel hozzáadásával építhetsz fel egy szabályt. Bejövő számlák címkézéséhez például állítsd a szabályt **Minden feltétel** módra, keress az `invoice` szóra a **Tárgy vagy üzenettörzs** mezőben, és a **Feladó** mezőnél a **nem tartalmazza** feltétellel zárd ki a tesztdomainedet. Használd a **Bármely feltétel** lehetőséget, ha egyetlen egyezés is elegendő.
+
+<BlogImage
+  src="/screenshots/blog/meron-061-rule-conditions.webp"
+  darkSrc="/screenshots/blog/meron-061-rule-conditions-dark.webp"
+  alt="Szabályszerkesztő minden feltétel egyeztetésére állítva, amely hozzáadja a Billing címkét, ha a tárgy vagy az üzenettörzs tartalmazza az invoice szót, a feladó címe pedig nem tartalmazza az example.test domaint"
+  width={2560}
+  height={1600}
+/>
+
+A szabályok címkékre is illeszkedhetnek, vagy önmagában az **Üzenettörzs** mezőt is ellenőrizhetik. A Meron megvárja az üzenetszöveg letöltését, mielőtt kiértékelné az üzenettörzsre vonatkozó feltételt. A **Feladó**, **Címzett** és **Tárgy** mezőkben egyetlen sorban több, vesszővel elválasztott értéket is megadhatsz.
+
+</PostSection>
+
+<PostSection>
+
+## További fejlesztések
+
+- **Asztali Beérkezett üzenetek.** Kapcsold be az **Előnézet megjelenítése külön sorban** beállítást a **Beállítások → Általános** menüben, hogy a feladó, a tárgy és az előnézet külön sorba kerüljön. Nyomd meg a <Key>Backspace</Key> (macOS-en <Key>⌫</Key>) billentyűt a kijelölt beszélgetés törléséhez. Windows rendszeren a tálcaikon képes megjeleníteni a Beérkezett üzenetek olvasatlan számlálóját.
+- **Levélírás.** Amikor egy hivatkozás a saját URL-jét jeleníti meg, a szöveg szerkesztése a célcímet is frissíti. Nyomd meg kétszer az <Key>Enter</Key> billentyűt az idézetből való kilépéshez. macOS-en ismét csatolhatsz fájlokat a levélíróba húzással. OpenPGP esetén bekapcsolva tarthatod az aláírást kikapcsolt titkosítás mellett akkor is, ha a címzetteknek van kulcsuk.
+- **Levélolvasás.** A széles, rögzített szélességű e-mailek vízszintesen görgethetők, a sima szöveges hivatkozások pedig a záró írásjelek nélkül nyílnak meg. Mobilon több hivatkozás nyílik meg megfelelően, és a feladók profilképei élesebbek. Kapcsold ki a **Húzás felfelé a bezáráshoz** opciót, hogy a beszélgetés nyitva maradjon, ha a végén túl görgetsz.
+
+A fiókbeállítással, az Android-görgetéssel és az iOS-stabilitással kapcsolatos javításokért nézd meg a [teljes változásnaplót](/changelog).
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Szerezd be a Meron 0.6.1-et"
+  text="Töltsd le a Meront asztali gépre vagy mobilra. A Meron ingyenes és nyílt forráskódú."
+  download="Meron letöltése"
+  changelog="Változásnapló megtekintése"
+  github="GitHub-kiadások"
+/>

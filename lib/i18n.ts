@@ -5,6 +5,7 @@ import en from "./locales/en.json";
 import es from "./locales/es.json";
 import et from "./locales/et.json";
 import fr from "./locales/fr.json";
+import hu from "./locales/hu.json";
 import id from "./locales/id.json";
 import it from "./locales/it.json";
 import ja from "./locales/ja.json";
@@ -23,7 +24,7 @@ import zh_Hans from "./locales/zh_Hans.json";
 import zh_Hant from "./locales/zh_Hant.json";
 
 export const locales = [
-  "ar", "de", "el", "en", "es", "et", "fr", "id", "it", "ja", "ko",
+  "ar", "de", "el", "en", "es", "et", "fr", "hu", "id", "it", "ja", "ko",
   "lv", "nl", "pl", "pt", "pt_BR", "ru", "sv", "tr", "uk", "vi", "zh_Hans", "zh_Hant"
 ] as const;
 
@@ -39,6 +40,7 @@ export const localeNames: Record<Locale, string> = {
   es: "Español",
   et: "Eesti",
   fr: "Français",
+  hu: "Magyar",
   id: "Bahasa Indonesia",
   it: "Italiano",
   ja: "日本語",
@@ -58,7 +60,7 @@ export const localeNames: Record<Locale, string> = {
 };
 
 const dictionaries: Record<Locale, Record<string, string>> = {
-  ar, de, el, en, es, et, fr, id, it, ja, ko,
+  ar, de, el, en, es, et, fr, hu, id, it, ja, ko,
   lv, nl, pl, pt, pt_BR, ru, sv, tr, uk, vi, zh_Hans, zh_Hant
 };
 

@@ -1,0 +1,112 @@
+---
+slug: "meron-0-6-0"
+version: "0.6.0"
+title: "A Meron 0.6.0 kétirányú szinkronizálást hoz a naptárakhoz, névjegyekhez és feladatokhoz"
+publishedAt: "2026-11-22"
+readingTime: "3 perc olvasás"
+summary: "Szerkessz eseményeket, névjegyeket és feladatokat a Meronban asztali gépen, és szinkronizáld vissza a módosításokat a szolgáltatódhoz. Asztali gépen és mobilon továbbíts szabályoknak megfelelő leveleket, és válaszd ki, mi jelenjen meg a beszélgetések alján."
+highlights:
+  - "Naptárak szinkronizálása CalDAV-val vagy Google Naptárral"
+  - "Címjegyzékek szerkesztése CardDAV-ból vagy Google Névjegyekből"
+  - "CalDAV-feladatlisták és Google Tasks szinkronizálása"
+  - "Megfelelő levelek továbbítása szabályokkal és testreszabható beszélgetés-lábléc"
+image: "/screenshots/blog/meron-060-calendar-sync.webp"
+releaseBadge: "Kiadás · v0.6.0"
+---
+
+<PostSection>
+
+Tegyél át egy megbeszélést, frissíts egy telefonszámot vagy pipálj ki egy feladatot a Meronban. Az asztali kétirányú szinkronizálással ezek a módosítások visszakerülnek a csatlakoztatott szolgáltatásba, a máshol végzett változtatások pedig megjelennek a Meronban.
+
+A 0.6.0-s verzió mobilon is elérhető. Asztali gépen és mobilon egyaránt megérkezett a szabályoknak megfelelő levelek automatikus továbbítása, valamint új beállítások a beszélgetések aljához.
+
+</PostSection>
+
+<PostSection>
+
+## Állítsd be a használni kívánt naptárakat
+
+Asztali gépen nyisd meg a **Beállítások → Naptárak és feladatok** menüpontot egy CalDAV-szerver csatlakoztatásához vagy a Google Naptárba való bejelentkezéshez. A Meron a meglévő levelezési fiókok alapján automatikusan felismerheti a CalDAV-beállításokat. Válaszd ki, mely naptárakat szeretnéd szinkronizálni, majd a naptárlistában jelenítsd meg vagy rejtsd el őket, és adj nekik külön színt. Naptárakat is létrehozhatsz, átnevezhetsz vagy törölhetsz, és megadhatod, milyen gyakran szinkronizáljon a Meron.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-calendar-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-calendar-sync-dark.webp"
+  alt="Naptár havi nézet a bal oldalon felsorolt Stúdió és Személyes naptárakkal, amelyek eseményei kékkel és zölddel vannak jelölve"
+  width={2560}
+  height={1600}
+/>
+
+Esemény szerkesztésekor az időválasztóval állíthatod be a kezdést és a befejezést, vagy egyéni ismétlődési ütemezést is megadhatsz, például minden hónap utolsó péntekére. Emellett `.ics` fájlokat is importálhatsz és exportálhatsz egy egész naptár, egyetlen esemény vagy egy ismétlődő sorozat áthelyezéséhez.
+
+</PostSection>
+
+<PostSection>
+
+## Szerkessz névjegyeket a szinkronizált címjegyzékeidben
+
+Kattints a címre az asztali Névjegyek nézetben, és válaszd a **Címjegyzékek kezelése…** opciót a CardDAV vagy a Google Névjegyek csatlakoztatásához. Ugyanebből a menüből válthatsz a címjegyzékek, az **Összes névjegy** és a leveleidből származó **Egyéb névjegyek** között. Ha már csatlakoztattad a Google Naptárat, a Naptár és a Névjegyek közös Google-bejelentkezést használnak.
+
+Ha hozzáadsz vagy szerkesztesz egy névjegyet, a Meron visszamenti a módosításokat a címjegyzékbe. A szinkronizált névjegyekhez Markdown-jegyzetet fűzhetsz, vagy privát jegyzetet menthetsz az eszközödre.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-contacts-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-contacts-sync-dark.webp"
+  alt="Névjegyek panel egy Stúdió címtárbeli névjeggyel és egy formázott jegyzettel, amely projektrészletek listáját tartalmazza"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Alakíts át egy e-mailt olyan feladattá, amelyet máshol is elvégezhetsz
+
+Csatlakoztass CalDAV-feladatlistákat vagy a Google Tasks szolgáltatást a **Beállítások → Naptárak és feladatok** menüpontban. A Google Tasks a Google Naptár fiókkártyájáról kezelhető. Ha egy e-mail teendőt igényel, add hozzá egy szinkronizált feladatlistához. Állíts be határidőt az asztali gépeden, és pipáld ki egy másik, ugyanahhoz a szolgáltatáshoz csatlakoztatott eszközről.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-tasks-sync.webp"
+  darkSrc="/screenshots/blog/meron-060-tasks-sync-dark.webp"
+  alt="Stúdió feladatlista egy levelezési beszélgetés mellett, határidőkkel és egy feladattal a kibontott Kész szakaszban"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Továbbíts megfelelő leveleket szabályokkal
+
+Adj hozzá **Továbbítás ide** műveletet egy levelezési szabályhoz. Például szűrd ki egy beszállító üzeneteit, és továbbítsd őket egy közös rendelési postafiókba. A Meron arról a fiókról küldi el a továbbítást, amelyik az üzenetet fogadta, az eredeti levél csatolásával. A szabály akkor fut le, amikor a Meron szinkronizálja a leveleket az asztali vagy mobil eszközödön.
+
+<BlogImage
+  src="/screenshots/blog/meron-060-forwarding-rule.webp"
+  darkSrc="/screenshots/blog/meron-060-forwarding-rule-dark.webp"
+  alt="Szabályszerkesztő, amely a tárgyban Invoice szót és mellékletet tartalmazó üzenetekre illeszkedik, a Továbbítás ide mezőben megadott számlázási címmel"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Több lehetőség a levelek olvasásához és válogatásához
+
+- **Beszélgetés lábléce.** A **Beállítások → Üzenetek → Beszélgetés alja** menüpontban választhatsz gyors válasz mezőt, műveletgombok sorát vagy üres láblécet. Az üzenetműveleteket továbbra is eléred a fejlécben.
+- **Spam és olvasatlan levelek.** Válaszd a **Megjelölés spamként** opciót az asztali szálmenüből vagy a mobil beszélgetésmenüből. Asztali gépen jobb gombbal az egyesített beérkező mappára kattintva az összes üzenetet olvasottként jelölheted meg.
+- **Távoli tartalmak és avatarok.** Az üzenet fejlécében lévő gombbal megjelenítheted a blokkolt tartalmakat, vagy engedélyezheted őket az adott feladó számára. A Meron asztali gépen és Androidon helyben is elmenti a feladók avatarjait.
+- **Levélíró-javítások.** A <Key>⌘Enter</Key> vagy <Key>Ctrl+Enter</Key> billentyűkombinációval történő küldés már nem szúr be felesleges sortörést. Ez a kiadás javítja a duplikált beillesztett képeket és a beillesztett hivatkozásokat is.
+
+A tárhelyre, csomagolásra és egyéb platformokra vonatkozó javításokat lásd a [teljes változásnaplóban](/changelog).
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Szerezd be a Meron 0.6.0-t"
+  text="Töltsd le a Meront asztali gépre vagy mobilra. A Meron ingyenes és nyílt forráskódú."
+  download="Meron letöltése"
+  changelog="Változásnapló megtekintése"
+  github="GitHub-kiadások"
+/>

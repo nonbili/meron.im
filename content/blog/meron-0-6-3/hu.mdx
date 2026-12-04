@@ -1,0 +1,120 @@
+---
+slug: "meron-0-6-3"
+version: "0.6.3"
+title: "A Meron 0.6.3 titkosított eszközszinkronizálást és asztali e-mail-fordítást hoz"
+publishedAt: "2026-12-02"
+readingTime: "3 perc olvasás"
+summary: "Vidd át a fiókjaidat, szabályaidat és beállításaidat egy másik eszközre végponttól végpontig titkosított szinkronizálással, fordíts e-maileket helyben asztali gépen, és válaszd ki, mely mappákban keress."
+highlights:
+  - "Fiókok, szabályok és beállítások szinkronizálása megosztott mappán vagy WebDAV-on keresztül"
+  - "Üzenetek helyben történő fordítása asztali gépen a Meronpan segítségével"
+  - "Keresés egy mappában vagy az összes mappában, a találatok forrásának megjelenítésével"
+  - "Ismétlődő esemény egyetlen alkalmának átütemezése"
+image: "/screenshots/blog/meron-063-device-sync.webp"
+releaseBadge: "Kiadás · v0.6.3"
+---
+
+<PostSection>
+
+Ha egy másik eszközön állítod be a Meront, mostantól azonnal a már használt fiókjaiddal, szabályaiddal és beállításaiddal indulhatsz. A 0.6.3-as kiadásban az **Eszközszinkronizálás** végponttól végpontig tartó titkosítással viszi át ezt a konfigurációt az eszközeid között. Emellett elhozza az e-mail-fordítást asztali gépre, és nagyobb irányítást ad a keresés hatóköre és a Naptárban módosított időpontok felett.
+
+</PostSection>
+
+<PostSection>
+
+## Vidd át a Meron-beállításaidat egy másik eszközre
+
+Nyisd meg a **Beállítások → Szinkronizálás** menüpontot egy szinkronizálási csoport létrehozásához. Asztali gépen használhatsz egy már a számítógépeid között szinkronizálódó mappát, például a Dropboxban vagy az iCloud Drive-ban. Válaszd a WebDAV-ot, ha a csoportban Android-telefon vagy iPhone is szerepel. A Meron titkosítja a szinkronizálási adatokat, mielőtt a mappába írná vagy a szerverre küldené azokat.
+
+Egy a csoportban már benne lévő eszközön válaszd az **Eszköz hozzáadása** lehetőséget. Az új eszközön nyisd meg a **Beállítások → Szinkronizálás → Csatlakozás szinkronizálási csoporthoz** menüpontot, majd olvasd be a QR-kódot, vagy illeszd be az első eszközről kapott csatlakozási kódot.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-device-sync.webp"
+  darkSrc="/screenshots/blog/meron-063-device-sync-dark.webp"
+  alt="Szinkronizálási beállítások két szinkronizált eszközzel, Work MacBook és Studio Laptop néven, valamint az Eszköz hozzáadása gombbal"
+  width={2560}
+  height={1600}
+/>
+
+Válaszd ki, mit szinkronizáljon az egyes eszközökön:
+
+- **Fiókok és beállítások.** Szinkronizáld a levelezési, CalDAV-, CardDAV- és RSS-fiókbeállításokat, az aláírásokkal, küldési álnevekkel, színekkel, megjelenéssel, Kanban táblákkal, helyi naptáreseményekkel és feladatokkal, valamint a partnerek OpenPGP-kulcsaival együtt. A **Helyi mappákban** lévő levelek azon az eszközön maradnak, amelyen eltároltad őket.
+- **Levelezési szabályok.** A szabályok sorrendben szinkronizálódnak. A csoport egyetlen **Továbbító eszközt** használ, így az egyező üzenetek csak egyszer kerülnek továbbításra.
+- **Jelszavak és privát kulcsok.** A kézzel megadott jelszavak és a saját OpenPGP-kulcsok szinkronizálása alapértelmezés szerint ki van kapcsolva, és eszközönként külön engedélyezhető. OAuth-fiókok esetén válaszd a **Bejelentkezés a beállítás befejezéséhez** lehetőséget az új eszközön az egyes fiókok újracsatlakoztatásához.
+
+Ha eltávolítasz egy eszközt a csoportból, a Meron lecseréli a titkosítási kulcsot, hogy a jövőbeli frissítésekhez csak a megmaradt eszközök férhessenek hozzá.
+
+</PostSection>
+
+<PostSection>
+
+## Olvass lefordított e-maileket a Meronban asztali gépen
+
+Telepítsd és nyisd meg a [Meronpan](https://github.com/nonbili/meronpan/releases/latest) alkalmazást, majd válaszd a **Fordítás** lehetőséget egy e-mail üzenetmenüjéből a Meronban. Első alkalommal erősítsd meg a hatjegyű párosítási kódot mindkét alkalmazásban. A párosítás után közvetlenül az üzenetben olvashatod a fordítást, az **Eredeti megjelenítése** gombbal pedig visszaválthatsz.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-desktop-translation.webp"
+  darkSrc="/screenshots/blog/meron-063-desktop-translation-dark.webp"
+  alt="Egy japán nyelvű dizájn-áttekintésről szóló e-mail angolra fordítva a Meronban, az üzenet alatti Eredeti megjelenítése gombbal"
+  width={2560}
+  height={1600}
+/>
+
+A Meronpan helyben képes fordítani a Firefox Translations, az Argos Translate vagy macOS 26 és újabb rendszereken az Apple Translation segítségével. Emellett telepített kódoló ügynököt, például Claude Code-ot vagy Codexet is használhat. A Meronban nyisd meg a **Beállítások → Üzenetek → Fordítás** menüpontot a párosítás ellenőrzéséhez, ügynök kiválasztásához vagy a helyi kapcsolati port módosításához.
+
+</PostSection>
+
+<PostSection>
+
+## Keress egy mappában vagy az összes mappában
+
+Ha emlékszel, hogy te küldtél el egy üzenetet, nyisd meg az Elküldött mappát, és válaszd az **Aktuális mappa** opciót a **Keresési beállítások** között. Ha nem vagy biztos benne, hová raktad, válts az **Összes mappa** lehetőségre a teljes fiókban való kereséshez. Az aktuális mappán kívülről érkező találatokon egy címke mutatja a forrásmappa nevét. Mindkét hatókör elérhető asztali gépen és mobilon is.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-search-scope.webp"
+  darkSrc="/screenshots/blog/meron-063-search-scope-dark.webp"
+  alt="Keresés a design szóra az Archívum mappából az Összes mappa opcióval, Beérkezett és Elküldött forráscímkékkel a találatokon"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Mozgass egyetlen alkalmat egy ismétlődő sorozatban
+
+Ha a jövő heti dizájn-áttekintéshez másik időpontra van szükség, mozgasd át azt az egy alkalmat, és válaszd az **Ez az esemény** lehetőséget. Ugyanez a választás jelenik meg ismétlődő esemény szerkesztésekor vagy törlésekor is. Válaszd az **Összes esemény** opciót, ha a módosítás a teljes sorozatra vonatkozik.
+
+<BlogImage
+  src="/screenshots/blog/meron-063-recurring-event.webp"
+  darkSrc="/screenshots/blog/meron-063-recurring-event-dark.webp"
+  alt="Az Ismétlődő esemény párbeszédablak a Naptár Hét nézetében, amely az Ez az esemény és az Összes esemény lehetőséget kínálja a Design review áthelyezésekor"
+  width={2560}
+  height={1600}
+/>
+
+Az asztali **Hét** nézetben egy szabad idősáv felett húzva egyetlen mozdulattal megadhatod egy új esemény kezdő és záró időpontját. A Naptár emellett megjegyzi a legutóbb használt nézetet, és esemény létrehozásakor kihagyja a rejtett naptárakat.
+
+</PostSection>
+
+<PostSection>
+
+## További fejlesztések
+
+- A levelezési szabályok illeszkedhetnek reguláris kifejezésekre, mellékletnevekre és mappákra. Az **Ékezetek figyelmen kívül hagyása** opcióval ékezetes és ékezet nélküli szövegre is egyezést találhatsz, az **Idézett szöveg kihagyása** pedig kizárja a korábbi válaszokat az egyezésből. Az asztali MCP-kliensek jóváhagyással kezelhetik és futtathatják a szabályokat. Lásd a [Levelezési szabályok útmutatóját](/docs/mail-rules).
+- Az asztali alkalmazás megjegyzi a legutóbb használt mappát melléklet vagy `.eml` fájl mentésekor. Az első mentés a Letöltések mappában nyílik meg.
+- Sötét módban az olvasott beszélgetések halványabbak, így az olvasatlan levelek jobban kiemelkednek.
+- Az e-mail-fejlécek mostantól akkor is helyesen dekódolódnak, ha egy karakter két szomszédos kódolt szó között törik meg.
+
+A teljes listáért nézd meg a [teljes változásnaplót](/changelog).
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Szerezd be a Meron 0.6.3-at"
+  text="Töltsd le a Meront asztali gépre vagy mobilra. A Meron ingyenes és nyílt forráskódú."
+  download="Meron letöltése"
+  changelog="Változásnapló megtekintése"
+  github="GitHub-kiadások"
+/>

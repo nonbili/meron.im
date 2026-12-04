@@ -1,0 +1,108 @@
+---
+slug: "meron-0-6-2"
+version: "0.6.2"
+title: "A Meron 0.6.2 heti naptárnézetet és eszközön futó e-mail-fordítást hoz"
+publishedAt: "2026-11-29"
+readingTime: "3 perc olvasás"
+summary: "Ütemezz át eseményeket húzással az asztali Naptárban, fordíts le e-maileket a telefonodon, és válaszolj egy konkrét részletre bármelyik eszközödön."
+highlights:
+  - "Lásd át a hetedet egy pillantással, és ütemezd át az eseményeket húzással asztali gépen"
+  - "Fordíts le e-maileket a telefonodon, a nyelvi csomagok telepítése után akár offline is"
+  - "Idézz kijelölt szöveget a válaszokban asztali gépen, Androidon és iOS-en"
+  - "Oszd meg és importálj levelezési szabályokat, valamint archiválj leveleket a Helyi mappákba asztali gépen"
+image: "/screenshots/blog/meron-062-calendar-week.webp"
+releaseBadge: "Kiadás · v0.6.2"
+---
+
+<PostSection>
+
+Tegyél át egy megbeszélést egyszerűen egy szabad idősávba húzva. Olvass el egy idegen nyelvű e-mailt a telefonodon. Válaszolj pontosan arra az egy mondatra, amely választ igényel. A Meron 0.6.2 asztali heti nézetet, mobilon helyben futó fordítást, valamint mindkét platformon **Idézés a válaszban** funkciót ad hozzá.
+
+</PostSection>
+
+<PostSection>
+
+## Lásd át a hetedet és mozgasd a megbeszéléseket a naptárban
+
+Asztali gépen válaszd a **Hét** nézetet a Naptárban, hogy napra és órára bontva lásd az időbeosztásodat. Ha a csütörtök délután jobb időpont a dizájn-áttekintésnek, egyszerűen húzd át az eseményt a megfelelő helyre a rácson.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-calendar-week.webp"
+  darkSrc="/screenshots/blog/meron-062-calendar-week-dark.webp"
+  alt="Az asztali Naptár Hét nézete, ahol a Design review esemény csütörtök 14:00-ra van ütemezve"
+  width={2560}
+  height={1600}
+/>
+
+Asztali gépen és mobilon a **Beállítások → Naptárak és feladatok → Elfogadott meghívók hozzáadása ide** opcióval kiválaszthatod, melyik szinkronizált naptárba kerüljenek a megbeszélések elfogadáskor. A **Beállítások → Levelezési fiókok** alatt minden levelezési fiókhoz eltérő célhelyet is beállíthatsz. A szinkronizált meghívók összekapcsolva maradnak az eredeti e-maillel, az elutasított megbeszélések pedig rejtve maradnak a szinkronizált naptárakban.
+
+</PostSection>
+
+<PostSection>
+
+## Fordíts le e-maileket a telefonodon
+
+Nyisd meg az üzenet menüjét, és koppints a **Fordítás** elemre. A telefonod helyben lefordítja az e-mailt. A Meron szükség szerint letölti a nyelvi csomagokat, és a csomagok telepítése után offline is fordíthatsz. Koppints az **Eredeti megjelenítése** gombra a visszaváltáshoz, vagy válassz másik nyelvet.
+
+Az eszközön futó fordítás iOS-en, valamint a Google Playről és a GitHub-kiadásokból származó Android-verziókban érhető el.
+
+A mobil beszélgetési eszköztár mostantól szintén testreszabható. A **Beállítások → Üzenetek → Beszélgetés teteje** menüpontban rögzítheted a leggyakrabban használt műveleteket. Emellett a felső sávból kereshetsz a megnyitott beszélgetésen belül is.
+
+</PostSection>
+
+<PostSection>
+
+## Válaszolj egy konkrét részletre
+
+Amikor egy e-mail több kérdést is felvet, jelöld ki azt, amelyikre válaszolni szeretnél. Válaszd az **Idézés a válaszban** lehetőséget asztali gépen a jobb gombbal megnyíló menüből, vagy Androidon és iOS-en a szövegkijelölő menüből. A Meron olyan választ nyit meg, amely csak a kijelölt részletet idézi.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-quote-in-reply.webp"
+  darkSrc="/screenshots/blog/meron-062-quote-in-reply-dark.webp"
+  alt="Két kérdést tartalmazó e-mail és egy válaszpiszkozat, amely csak a dizájn-áttekintés csütörtökre áthelyezéséről szóló kérdést idézi"
+  width={2560}
+  height={1600}
+/>
+
+Asztali gépen a gyors válaszok akkor is megőrzik a piszkozataikat, amikor másik beszélgetéslapra váltasz. A levélíró megtartja a fókuszt az eszköztár használatakor, valamint a formázott és sima szöveg közötti váltáskor is.
+
+</PostSection>
+
+<PostSection>
+
+## Szabályok megosztása és levelek helyi archiválása
+
+Az asztali és mobil szabályszerkesztő megmutatja az egyes szabályokhoz beállított műveleteket. A **Művelet hozzáadása** gombbal újabb lépést adhatsz hozzá. Egy szabály megosztásához válaszd a **Szabály megosztása** lehetőséget, amely JSON formátumban a vágólapra másolja azt. Illeszd be ezt a JSON-t a **Szabály importálása** mezőbe egy másik telepítésen. Az importált szabályok kikapcsolva indulnak, így bekapcsolás előtt átnézheted a fiókokat, a feltételeket és a műveleteket.
+
+Asztali gépen a **Helyi mappák** alatti bármelyik mappát kiválaszthatod **Másolás ide** vagy **Áthelyezés ide** célhelyként. Egy szabály például bemásolhatja az „invoice” szót tartalmazó üzeneteket egy helyi Invoices mappába. Ha az **Áthelyezés ide** lehetőséget választod, a Meron ellenőrzi a helyi másolatot, mielőtt a szerveren lévő példányt a Kukába helyezné. Az asztali MCP-kliensek a **Levelezési szabályok kezelése** jogosultsággal szintén szerkeszthetik a szabályokat.
+
+<BlogImage
+  src="/screenshots/blog/meron-062-rule-actions.webp"
+  darkSrc="/screenshots/blog/meron-062-rule-actions-dark.webp"
+  alt="Szabályszerkesztő beállítva a bejövő levelek másolására a helyi Invoices mappába, ha a tárgy vagy az üzenettörzs tartalmazza az invoice szót"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## További fejlesztések
+
+- **Keresés a Beérkezett üzenetekben.** A Beérkezett mappából indított keresés mostantól a teljes fiókra kiterjed a Kuka és a Spam kivételével. A Meron egyetlen találatot jelenít meg, ha egy üzenet több mappában vagy címke alatt is megtalálható.
+- **Olvasás és mellékletek.** Az olvasott és olvasatlan beszélgetések könnyebben megkülönböztethetők, az előformázott e-mail-szöveg pedig sortörést kap. Asztali gépen egy mellékletet kihúzhatsz az üzenetből, a részletek panelről vagy a galériából, és bedobhatod egy mappába vagy másik alkalmazásba.
+- **Kanban.** Tartsd lenyomva a <Key>Ctrl</Key> (macOS-en <Key>Option</Key>) billentyűt egy kártya húzása közben asztali gépen, hogy átmásold egy másik oszlopba.
+- **Küldés.** A Meron több időt ad a lassú SMTP-szervereknek a válaszadásra, és a szabályalapú továbbításokat csak egyszer küldi el.
+
+A [teljes változásnapló](/changelog) tartalmazza a macOS-es <Key>Backspace</Key> törléssel, a vágólapról történő képbeillesztéssel és a mobil mappaszinkronizálással kapcsolatos javításokat is.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Szerezd be a Meron 0.6.2-t"
+  text="Töltsd le a Meront asztali gépre vagy mobilra. A Meron ingyenes és nyílt forráskódú."
+  download="Meron letöltése"
+  changelog="Változásnapló megtekintése"
+  github="GitHub-kiadások"
+/>

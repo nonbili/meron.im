@@ -1,0 +1,115 @@
+---
+slug: "meron-0-5-3"
+version: "0.5.3"
+title: "Meron 0.5.3: Keresés a beállításokban, egyéni ikonok és egyszerűbb bejelentkezés"
+publishedAt: "2026-11-16"
+readingTime: "3 perc olvasás"
+summary: "Ugorj közvetlenül egy beállításra a parancspalettáról, válassz színt az asztali alkalmazásikonodnak, és másold a bejelentkezési kódokat egy kattintással az üzenetekből és értesítésekből. Plusz egyéni hírcsatornanevek és javítások asztali gépen és mobilon."
+highlights:
+  - "Egyes beállítások keresése az asztali parancspalettáról"
+  - "Választható asztali alkalmazásikon-szín és új rendszerikon-változatok mobilon"
+  - "Bejelentkezési kódok másolása közvetlenül az üzenetekből és értesítésekből"
+  - "RSS-hírcsatornák átnevezése és feliratkozás a Kanban oszlopokból"
+  - "Üzenet vagy beszélgetés bezárása az alján túlhúzással mobilon"
+  - "Javítások a Linux-indításhoz, az Android-képekhez és a levelek szinkronizálásához"
+image: "/screenshots/blog/meron-053-settings-search.webp"
+releaseBadge: "Kiadás · v0.5.3"
+---
+
+<PostSection>
+
+Egy beállítás módosításának gyorsnak kell lennie akkor is, ha nem emlékszel, pontosan hol található. A Meron 0.5.3-ban az asztali parancspaletta közvetlenül az egyes beállításokhoz visz. Ez a kiadás egyéni alkalmazásikon-színeket, egykattintásos bejelentkezésikód-másolást, valamint néhány hasznos újítást hoz a hírcsatornákhoz és a mobil navigációhoz is.
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="Search">Keresés a beállításokban</Badge>
+
+## Találd meg a beállítást keresgélés nélkül
+
+Nyisd meg a parancspalettát, és kezdd el begépelni egy beállítás nevét. A találatok között mostantól megjelennek az általános, fiók- és táblabeállítások egyes opciói is. Válassz ki egyet, és a **Beállítások** azonnal annál az opciónál nyílik meg.
+
+Amikor a keresőmező üres, a paletta megtartja a tömör műveletlistáját. A beállítások gépelés közben jelennek meg, így könnyen elérhetők anélkül, hogy zsúfolttá tennék a menüt.
+
+<BlogImage
+  src="/screenshots/blog/meron-053-settings-search.webp"
+  darkSrc="/screenshots/blog/meron-053-settings-search-dark.webp"
+  alt="A parancspaletta az aláírás szóra keres egy fiktív beérkező mappa felett, megjelenítve a Beállítások: Aláírás, Beállítások: Személyes › Aláírás és Beállítások: Stúdió › Aláírás találatokat"
+  caption="Írd be egy beállítás nevét a parancspalettába, hogy azonnal az általános vagy fiókbeállításokhoz ugorj."
+  width={1278}
+  height={798}
+/>
+
+<PlatformNote>A beállítások közötti keresés asztali gépen érhető el.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="AppWindow">Megjelenés</Badge>
+
+## Válassz színt az alkalmazásikonodnak
+
+Asztali gépen a **Beállítások → Megjelenés → Ikonszín** menüpontban választhatsz előre megadott vagy egyéni színt. macOS-en és Windowson az új szín a Dockon vagy a tálcán jelenik meg, amíg a Meron fut. Linuxon az alkalmazásindító és a dock ikonját is frissíti.
+
+A mobil ikonok is jobban illeszkednek a kezdőképernyődhöz: sötét és színezett változatok érkeztek iOS-re, valamint témázott monokróm és éjszakai ikonok Androidra.
+
+<BlogImage
+  src="/screenshots/blog/meron-053-icon-color.webp"
+  darkSrc="/screenshots/blog/meron-053-icon-color-dark.webp"
+  alt="A Beállítások Megjelenés szakasza bekapcsolt Egyéni alkalmazásikon-szín opcióval és megnyitott Ikonszín-választóval, lila színnel kijelölve"
+  caption="Válassz előre beállított vagy egyéni színt az asztali alkalmazásikonhoz a Beállítások → Megjelenés alatt."
+  width={1278}
+  height={798}
+/>
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="ShieldCheck">Bejelentkezési kódok</Badge>
+
+## Másold a kódot, és térj vissza a bejelentkezéshez
+
+Amikor egy megerősítő e-mail egyszer használatos kódot tartalmaz, a Meron egy **Kód másolása** kártyát jelenít meg az üzenet törzse felett. Egyetlen kattintással kimásolhatod ahelyett, hogy magadnak kellene kijelölnöd a számjegyeket.
+
+Az új levélről szóló értesítések is tartalmaznak egy **Kód másolása** műveletet, az asztali értesítések pedig magát a kódot is kiírják a szövegükben. A kódfelismerés asztali gépen és mobilon is elérhető; a **Beállítások → Adatvédelem → Egyszer használatos kódok felismerése** alatt kapcsolhatod ki.
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="Columns3">Hírcsatornák és Kanban</Badge>
+
+## Adj értelmes neveket a hírcsatornáidnak
+
+Mostantól átnevezheted az RSS-hírcsatornákat a hírcsatornalista szerkesztésekor asztali gépen és mobilon egyaránt. Hagyd üresen a nevet, ha a hírcsatorna eredeti címét szeretnéd használni.
+
+Az asztali Kanban táblán az RSS-oszlopok fejlécében megjelent egy **+** gomb, amellyel újabb hírcsatornára iratkozhatsz fel az adott fiók alatt. A kártyák is gyorsabban reagálnak a bal és jobb kattintásokra.
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="HardDrive">További fejlesztések</Badge>
+
+## Apró javítások a mindennapi használathoz
+
+- **Mobil navigáció:** Húzd fel az üzenet vagy beszélgetés alján túl a bezárásához.
+- **Android:** Javítottuk a nagyon nagy képek megtekintésekor jelentkező összeomlásokat, és javítottuk az olvasó stabilitását.
+- **Linux:** Javult a kulcstartó feloldása indításkor, az értesítésekre kattintás a megfelelő munkaterületen marad, és javítottuk az AppImage indítóintegrációját.
+- **Levelek szinkronizálása:** Javítottuk az asztali indítási késéseket, valamint egy olyan esetet, amikor új levél maradhatott ki egy IMAP IDLE kapcsolat újraindulásakor.
+- **Válaszok és biztonság:** Javítottuk a képméreteket a gyors válaszokban, és frissítettük a HTML-tisztítót egy biztonsági értesítés miatt.
+
+A további részleteket a [teljes változásnaplóban](/changelog) találod.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Szerezd be a Meron 0.5.3-at"
+  text="A Meron ingyenes és nyílt forráskódú. Frissíts, hogy kipróbáld a beállítások közötti keresést, az egyéni ikonszíneket és a bejelentkezési kódok egyszerűbb másolását."
+  download="Meron letöltése"
+  changelog="Változásnapló megtekintése"
+  github="GitHub-kiadások"
+/>

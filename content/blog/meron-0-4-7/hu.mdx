@@ -1,0 +1,103 @@
+---
+slug: "meron-0-4-7"
+version: "0.4.7"
+title: "Meron 0.4.7: Alakítsd a mentett kereséseket Kanban oszlopokká"
+publishedAt: "2026-10-22"
+readingTime: "4 perc olvasás"
+summary: "Építsd a tábládat a valóban fontos levelek köré: alakítsd a Gmail-stílusú kereséseket élő Kanban oszlopokká. Emellett helyi naptár, beágyazott meghívóválaszok és fiókok közötti beszélgetés-áthelyezés is érkezik."
+highlights: ["Mentett keresés Kanban oszlopok és Gmail-stílusú keresési operátorok","Helyi naptár eseményekkel, elfogadott meghívókkal és határidős feladatokkal","Interaktív naptármeghívó-kártyák Elfogadás, Talán és Elutasítás gombokkal","Fiókok közötti beszélgetés-áthelyezés és legutóbbi mappa gyorsparancsok","Beágyazott képek mentése és másolása üzenetekből és a galériából"]
+image: "/screenshots/kanban-board.png"
+releaseBadge: "Kiadás · v0.4.7"
+platformsSubtitle: "Asztali 0.4.7 · iOS és Android 0.4.6"
+---
+
+<PostSection>
+
+Olvasatlan levelek a legfontosabb ügyfelektől. Az elmúlt hónap számlái. Csillagozott beszélgetések, amelyek válaszra várnak. A mentett keresés oszlopokkal mindegyiknek saját helyet adhatsz a Kanban tábládon. Ments el egy keresést egyszer, és az oszlop automatikusan frissül, ahogy a leveleid változnak.
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="Columns3">Kanban és keresés</Badge>
+
+## Alakíts át egy keresést élő oszloppá
+
+Egy mappa egyetlen helyet ad a beszélgetésnek. A mentett keresésekkel többféleképpen is láthatod ugyanazt a levelezést: feladó, dátum, olvasottsági állapot vagy a munkafolyamatodhoz illő bármilyen kombináció alapján.
+
+Indíts egy keresést az ismerős **Gmail-stílusú operátorokkal** vagy a vizuális keresésszerkesztővel, majd válaszd a *Keresés mentése oszlopként* lehetőséget. A találatok egy élő oszlopban jelennek meg, amelynek fejléce alatt bármikor szerkesztheted a lekérdezést.
+
+<Card>
+
+<CardTitle>
+
+<Icon name="Search" size={16} />Támogatott keresési operátorok
+
+</CardTitle>
+
+<CodeList>
+
+`from:alice` `to:team@example.com` `subject:"Q4 Roadmap"` `is:unread` `is:read` `is:starred` `after:2026-10-01` `before:2026-11-01` `from:(alice OR bob)`
+
+</CodeList>
+
+</Card>
+
+- **Állíts össze keresést operátorok gépelése nélkül:** Nyisd meg a keresési beállításokat, és szűrj feladó, címzett, tárgy, kulcsszavak, dátumtartomány vagy céloszlop szerint.
+- **Szűkítsd a táblát a mentett keresések elvesztése nélkül:** A teljes táblára kiterjedő keresés egy újabb szűrőt ad hozzá minden mentett keresés oszlophoz, miközben az eredeti lekérdezés érintetlen marad.
+
+<BlogImage src="/screenshots/blog/meron-047-saved-search.png" alt="Keresési beállítások felugró ablaka szűrőmezőkkel és a keresés Kanban oszlopként való mentésének lehetőségével" caption="Állíts össze egy keresést, majd mentsd el oszlopként a tábládra." width={1280} height={820} />
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="CalendarDays">Naptár és meghívók</Badge>
+
+## Helyi elsőbbségű naptár és interaktív meghívókártyák
+
+A naptármeghívók mostantól kártyákként jelennek meg a beszélgetésen belül, a helyi időzónád szerinti kezdési időponttal, helyszínnel, szervezővel és a résztvevők válaszaival. A beszélgetés elhagyása nélkül reagálhatsz minden meghívóra.
+
+<BlogImage src="/screenshots/blog/meron-047-invite-card.png" alt="A beszélgetésnézetben megjelenő naptármeghívó-kártya Elfogadás, Talán és Elutasítás gombokkal" caption="Tekintsd meg az esemény részleteit, és válaszolj közvetlenül a beszélgetésben." width={1280} height={820} />
+
+- **Elfogadás, Talán vagy Elutasítás helyben:** A válaszod elmegy a szervezőnek, és a Meron is rögzíti.
+- **Automatikus szervezői frissítések:** A Meron alkalmazza a beérkező időpont-módosításokat és lemondásokat, beleértve az egyes ismétlődő megbeszélések változásait is.
+- **Havi helyi naptár:** Kapcsold be a Naptárat a Beállításokban, hogy egy helyen lásd a személyes eseményeidet, az elfogadott meghívókat és a feladatok határidejét. Hozz létre egész napos, pontos időpontú vagy ismétlődő eseményeket, és ugorj vissza egy meghívott eseményből közvetlenül az eredeti e-mail beszélgetéshez.
+
+A naptárad az eszközödön tárolódik, és bekerül a Meron titkosított biztonsági mentéseibe is.
+
+<BlogImage src="/screenshots/blog/meron-047-calendar-view.png" alt="Havi naptárnézet a Meronban ütemezett eseményekkel és feladatokkal" caption="Személyes események, elfogadott meghívók és feladathatáridők egyetlen nézetben." width={1280} height={820} />
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="ArrowRightLeft">Beszélgetések rendszerezése</Badge>
+
+## Fiókok közötti áthelyezés és legutóbbi mappa gyorsparancsok
+
+Szeretnél áttenni egy beszélgetést egy másik fiókba? Mostantól **különböző e-mail-fiókok között is áthelyezhetsz beszélgetéseket** asztali gépen és mobilon egyaránt — akár úgy, hogy áthúzol egy kártyát a Kanban tábla fiókoszlopai között, akár a beszélgetés menüjének *Áthelyezés ide…* pontjával.
+
+A Meron átmásolja az üzeneteket a célhelyre, és ellenőrzi az átvitelt, mielőtt az eredeti példányokat a Kukába helyezné.
+
+Az *Áthelyezés ide* és *Másolás ide* menük tetején mostantól **legutóbbi célmappa gyorsparancsok** jelennek meg, így gyorsabban eléred a leggyakrabban használt mappáidat.
+
+<BlogImage src="/screenshots/blog/meron-047-cross-account-move.png" alt="Beszélgetés helyi menüje az Áthelyezés ide… művelettel és a célmappa-választási lehetőségekkel" caption="Helyezz át beszélgetéseket másik fiókba, vagy válassz a legutóbbi célmappák közül." width={1280} height={820} />
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="ImageIcon">Média és finomítások</Badge>
+
+## Beágyazott képek mentése és másolása, valamint asztali finomítások
+
+Az asztali alkalmazás több mindennapi fejlesztést is kapott:
+
+- **Beágyazott képek mentése és másolása:** Kattints jobb gombbal egy üzenetben lévő képre, vagy nyisd meg a médiagalériában, hogy elmentsd vagy a vágólapra másold.
+- **Letisztultabb menük és felugró elemek:** A menük és párbeszédablakok egységesebb billentyűzetfókuszt és bezárást kaptak, tisztább almenü-kiemeléssel és kevesebb villódzással.
+- **Érthetőbb hibaüzenetek és több fordítás:** Az áthelyezési és másolási hibák részletesebben jelzik a hiba okát. A mobilalkalmazás fordításai is bővültek mind a 19 támogatott nyelven.
+
+</PostSection>
+
+<ReleaseCTA heading="Próbáld ki a Meron 0.4.7-et" text="A Meron ingyenes, nyílt forráskódú és helyi elsőbbségű macOS, Windows, Linux, iOS és Android rendszereken. Töltsd le a legújabb verziót, vagy böngészd a teljes kiadási megjegyzéseket." download="Meron letöltése" changelog="Változásnapló megtekintése" github="GitHub-kiadások" />

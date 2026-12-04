@@ -1,0 +1,110 @@
+---
+slug: "meron-0-4-10"
+version: "0.4.10"
+title: "Meron 0.4.10: Címkék és szabályok a Beérkezett üzeneteidhez"
+publishedAt: "2026-11-02"
+readingTime: "3 perc olvasás"
+summary: "Adj minden beérkező levélnek következő lépést. A címkék, a Kanban oszlopok és a levelezési szabályok átlátható munkafolyamattá alakítják a mindennapi üzeneteket."
+highlights: ["Helyben tárolt és IMAP-kulcsszóként szinkronizált levélcímkék","Kanban címkeoszlopok húzással történő címkézéshez és átcímkézéshez","Levelezési szabályok címkézéshez, olvasottként jelöléshez, csillagozáshoz, másoláshoz vagy fiókok közötti áthelyezéshez","Szabályok futtatása meglévő Beérkezett üzeneteken, legutóbbi tevékenységnaplóval","has:attachment és tag: keresési operátorok, valamint MCP címkeeszközök"]
+image: "/screenshots/blog/meron-0410-kanban-tags.png"
+releaseBadge: "Kiadás · v0.4.10"
+---
+
+<PostSection>
+
+Megérkezik egy számla. Egy szabály hozzáadja az `invoice` és `todo` címkéket, és a beszélgetés megjelenik a Teendő oszlopban a Kanban tábládon, miközben a Beérkezett mappádban is megmarad. Amikor készen áll a jóváhagyásra, húzd át az Ellenőrzés oszlopba. A Meron lecseréli a `todo` címkét `review` címkére, te pedig egy pillantással látod, mi igényel figyelmet. Így állíthatod be ezt a munkafolyamatot a Meron 0.4.10-ben.
+
+<PlatformNote>A címkék, a szabályok és a mellékletkeresés az asztali 0.4.10, valamint az iOS és Android 0.4.8 verziókban érhetők el. Az MCP címkeeszközök asztali gépen állnak rendelkezésre.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="Tag">Címkék és Kanban</Badge>
+
+## Adj minden beszélgetésnek következő lépést
+
+Kezdd azzal, hogy a beszélgetés fejlécéből vagy menüjéből hozzáadod a `todo` és az `invoice` címkét. A címkék szabványos IMAP-kulcsszavakként szinkronizálódnak a levelezőszervereddel, így minden eszközödön követik az üzeneteidet. A Helyi mappákban és az exportált biztonsági mentésekben is megmaradnak.
+
+<BlogImage src="/screenshots/blog/meron-0410-kanban-tags.png" alt="Meron Kanban tábla a Beérkezett, tag:todo és tag:review oszlopokkal, színes címkékkel a beszélgetéskártyákon és olvasatlan jelvénnyel a tábla ikonján az oldalsó sávban" caption="Beérkezett, Teendő és Ellenőrzés együtt egyetlen táblán." width={1280} height={820} />
+
+- **Húzd át a címkézéshez és átcímkézéshez a táblán:** Mentsd el a `tag:todo` és a `tag:review` kereséseket Kanban oszlopként. Húzz át egy kártyát a Beérkezett oszlopból címke hozzáadásához, vagy az oszlopok között az egyik munkafolyamat-címke másikra cseréléséhez. A többi címke — például az `invoice` — megmarad a beszélgetésen.
+- **Címkék kapcsolgatása helyben:** A Címkék almenüben több címkét is ki- vagy bekapcsolhatsz anélkül, hogy minden alkalommal újra meg kellene nyitnod.
+- **Címke átnevezése vagy törlése mindenhol:** A Beállítások → Üzenetek → Címkék alatt átnevezhetsz vagy eltávolíthatsz egy címkét az eszközödön tárolt összes levélből, miközben a szabályaid és a Kanban tábla oszlopai is egyszerre frissülnek.
+
+<BlogImage src="/screenshots/blog/meron-0410-tag-menu.png" alt="Beszélgetés helyi menüje nyitott Címkék almenüvel, bepipált címkékkel és Címke hozzáadása művelettel" caption="Kapcsolj több címkét közvetlenül a beszélgetés menüjéből, vagy kattints bármelyik címkére egy kártyán a szűréshez." width={1280} height={820} />
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="ListFilter">Levelezési szabályok</Badge>
+
+## Hagyd, hogy a következő számla magától rendszereződjön
+
+Az első lépés automatizálásához hozz létre egy szabályt, amely a „számla” (vagy „invoice”) szót tartalmazó tárgyra illeszkedik, és hozzáadja az `invoice` és `todo` címkéket. A szabály az újonnan beérkező üzeneteken fut le, így a következő illeszkedő számla már készen vár a tábládon.
+
+Nyisd meg a **Beállítások → Szabályok** menüpontot a fiókok, feltételek és műveletek kiválasztásához. Szűrhetsz feladó, címzett, tárgy, kulcsszavak vagy mellékletek alapján. Az üres feltételek minden új levélre illeszkednek.
+
+<BlogImage src="/screenshots/blog/meron-0410-rules.png" alt="Meron Beállítások a Szabályok listájával, húzófogantyúkkal, fiókavatarokkal, szabályösszefoglalókkal, Futtatás gombokkal és a Legutóbbi tevékenységek naplóval" caption="Futtass egy szabályt a már meglévő Beérkezett üzeneteken, majd nézd meg a Legutóbbi tevékenységek között, mi történt." width={1280} height={820} />
+
+- **Több művelet egyetlen szabályban:** A címkézés mellett egy szabály olvasottnak jelölheti, megcsillagozhatja, átmásolhatja vagy másik mappába helyezheti a leveleket — akár fiókok között vagy asztali gépen a Helyi mappákba is.
+- **Prioritás átrendezése húzással:** A szabályok fentről lefelé futnak. Az első olyan szabály, amely áthelyez egy üzenetet, meghatározza annak célhelyét. A szabályok sorrendjét a húzófogantyúkkal vagy a Fel és Le nyílbillentyűkkel módosíthatod.
+- **Futtatás meglévő leveleken és tevékenységnapló:** Kattints a Futtatás gombra bármelyik szabálynál, hogy a már a Beérkezett mappádban lévő üzenetekre is alkalmazd, majd ellenőrizd a szabályok alatti Legutóbbi tevékenységek listában, hogy mi és mikor futott le.
+
+<BlogImage src="/screenshots/blog/meron-0410-rule-editor.png" alt="Meron szabályszerkesztő a fiók hatókörével, Feladó, Tárgy és Van melléklet feltételekkel, valamint Címkék hozzáadása, Megjelölés olvasottként, Másolás ide és Áthelyezés ide műveletekkel" caption="Válaszd ki a szabályszerkesztőben, mely üzenetek illeszkedjenek, és mi történjen velük." width={1280} height={820} />
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="Search">Keresés és MCP</Badge>
+
+## Találd meg a munkafolyamatod mögötti leveleket
+
+Keress a `tag:invoice has:attachment` kifejezésre, hogy minden mellékletes számlát megtalálj, függetlenül attól, hol tart a munkafolyamatban. Adj hozzá feladóra vagy olvasatlan állapotra vonatkozó szűrőket a találatok további szűkítéséhez.
+
+<CardGrid>
+
+<Card>
+
+<CardTitle>
+
+<Icon name="Search" size={16} />Keresési példák
+
+</CardTitle>
+
+<CodeList>
+
+`tag:todo` `tag:review` `tag:invoice has:attachment` `tag:invoice AND is:unread`
+
+</CodeList>
+
+</Card>
+
+<Card>
+
+<CardTitle>
+
+<Icon name="Terminal" size={16} />Új MCP-eszközök asztali gépen
+
+</CardTitle>
+
+<CodeList>
+
+`list_tags` `tag_messages`
+
+</CodeList>
+
+</Card>
+
+</CardGrid>
+
+- **Címkejavaslatok és mellékletszűrő:** A Keresési beállítások címkejavaslatokat és egy Van melléklet jelölőnégyzetet is tartalmaz, ha inkább űrlappal állítanád össze a szűrőt. A kapott keresést elmentheted élő Kanban oszlopként, hogy mindig kéznél legyen.
+- **Címkeeszközök MCP-kliensekhez:** Asztali gépen az üzenetrendszerezési hozzáféréssel rendelkező helyi MCP-kliensek meghívhatják a list\_tags és tag\_messages eszközöket a használt címkék lekérdezéséhez, illetve címkék hozzáadásához vagy eltávolításához a beszélgetéseken.
+
+</PostSection>
+
+Ez a kiadás emellett Kanban olvasatlan jelvényeket, levélíró-gyorsbillentyűket és eszközök közötti értesítés-takarítást is tartalmaz. [Változásnapló megtekintése](/changelog)
+
+<ReleaseCTA heading="Próbáld ki a Meron 0.4.10-et" text="Töltsd le a legújabb verziót, hogy elkezdhesd a beérkező üzeneteid címkézését és automatizálását. A Meron ingyenes és nyílt forráskódú, macOS, Windows, Linux, iOS és Android alkalmazásokkal." download="Meron letöltése" changelog="Változásnapló megtekintése" github="GitHub-kiadások" />

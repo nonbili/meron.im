@@ -1,0 +1,175 @@
+---
+slug: "meron-0-5-0"
+version: "0.5.0"
+title: "Meron 0.5.0: OpenPGP-titkosítás, leválasztott ablakok és önálló EML-olvasó"
+publishedAt: "2026-11-09"
+readingTime: "4 perc olvasás"
+summary: "Küldj és fogadj végponttól végpontig titkosított leveleket OpenPGP és Autocrypt segítségével, nyisd meg a beszélgetéseket és piszkozatokat külön ablakokban, és nézd meg a mentett EML-fájlokat közvetlenül az asztali gépeden."
+highlights: ["OpenPGP e-mail-titkosítás Autocrypt kulcscserével","Külön ablakok a beszélgetésekhez és piszkozatokhoz","Önálló EML-fájlolvasó melléklet-támogatással","Új üzenet ablak megnyitása a rendszertálcáról","Beszélgetéslapok, amelyek váltáskor megőrzik a görgetési pozíciódat","Hivatkozás párbeszédablak a levélíróban linkek beszúrásához és szerkesztéséhez","Kanban oszlop összes üzenetének megjelölése olvasottként","PolicyKit hitelesítés a Linux asztali frissítésekhez"]
+image: "/screenshots/blog/meron-050-openpgp.png"
+releaseBadge: "Kiadás · v0.5.0"
+---
+
+<PostSection>
+
+A Meron 0.5.0 elhozza az OpenPGP e-mail-titkosítást, a külön ablakokat a beszélgetésekhez és piszkozatokhoz, valamint egy olvasót a mentett `.eml` fájlokhoz. Tartsd a referencia-e-mailt a piszkozatod mellett, nyiss új levélírót a rendszertálcáról, és válts a lapok között anélkül, hogy elveszítenéd, hol tartottál.
+
+<PlatformNote>Az alábbi funkciók az asztali 0.5.0 verzióban érhetők el. A PolicyKit hitelesítés a Linux-frissítésekre vonatkozik.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="Lock">Biztonság és adatvédelem</Badge>
+
+## Végponttól végpontig tartó OpenPGP-titkosítás Autocrypt támogatással
+
+Küldj és fogadj végponttól végpontig titkosított e-maileket OpenPGP segítségével. Az Autocrypt az e-mail-fejléceken keresztül osztja meg a nyilvános kulcsokat, hogy a kompatibilis kliensek egyszerűen válthassanak titkosított üzeneteket.
+
+Kezdd a **Beállítások → Titkosított e-mail** menüpontban. Hozz létre egy új kulcspárt a fiókodhoz, vagy importáld a meglévő titkos kulcsaidat GnuPG-ből, Thunderbirdből vagy OpenKeychainből.
+
+<BlogImage
+  src="/screenshots/blog/meron-050-openpgp.png"
+  alt="Meron Beállítások a Titkosított e-mail beállításokkal, az Autocrypt levélírási kapcsolóval, a névjegyek kulcskezelésével és kulcskereső szerverekkel, köztük a WKD-vel és a keys.openpgp.org-gal"
+  caption="Kezeld az OpenPGP-kulcsokat, az Autocrypt alapértelmezéseket és a kulcskeresést a Beállítások → Titkosított e-mail menüpontban."
+  width={1280}
+  height={820}
+/>
+
+<CardGrid columns={3}>
+
+<Card accent>
+
+<CardTitle>
+
+<Icon name="Lock" size={16} />Autocrypt kulcscsere
+
+</CardTitle>
+
+Megosztja a nyilvános kulcsodat az e-mail-fejlécekben, és eltárolja a kompatibilis klienst használó névjegyeidtől kapott kulcsokat.
+
+</Card>
+
+<Card>
+
+<CardTitle>
+
+<Icon name="Search" size={16} />Kulcskeresés
+
+</CardTitle>
+
+Keresd meg egy névjegy nyilvános kulcsát a Web Key Directory (WKD) vagy egy kulcsszerver, például a keys.openpgp.org segítségével.
+
+</Card>
+
+<Card>
+
+<CardTitle>
+
+<Icon name="ShieldCheck" size={16} />Titkosított tárolás
+
+</CardTitle>
+
+A kulcsok és a visszafejtett üzenetek titkosított SQLCipher adatbázisban tárolódnak. A visszafejtett mellékletek külön munkamenetmappát használnak, amely a Meron bezárásakor törlődik.
+
+</Card>
+
+</CardGrid>
+
+- **Titkosítás bekapcsolása a levélíróban:** Amint a Meron rendelkezik minden címzett kulcsával, küldhetsz titkosított üzenetet. A lakat kapcsolóval üzenetenként ki- és bekapcsolhatod a titkosítást, vagy alapértelmezettként is beállíthatod, ha elérhetők a kulcsok. A titkosított beszélgetésekre küldött válaszok automatikusan titkosítva mennek el.
+- **Aláírások és kulcsállapot ellenőrzése:** Az üzenetjelvények megmutatják, hogy egy beérkező levél titkosított vagy aláírt-e. A kulcsállapot-címkék között szerepel az Ellenőrzött, Ismert, Kulcs megváltozott és Visszavont állapot. Hasonlítsd össze a névjegy ujjlenyomatát az érintettel, mielőtt ellenőrzöttnek jelölöd a kulcsát.
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="AppWindow">Többablakos munkavégzés</Badge>
+
+## Rendezd szét a beszélgetéseket és piszkozatokat a képernyőkön
+
+Tartsd egy korábbi e-mailt a készülő ajánlatod mellett, vagy helyezz át egy beszélgetést egy második monitorra. A beszélgetések és piszkozatok mostantól külön asztali ablakokban is megnyithatók.
+
+<BlogImage
+  src="/screenshots/blog/meron-050-tabs-window.png"
+  alt="Meron asztali alkalmazás böngészőszerű beszélgetéslapokkal és egy levélíró lapon megnyitott helyi menüvel, amelyen a Lap áthelyezése új ablakba lehetőség van kijelölve"
+  caption="Kattints jobb gombbal bármelyik beszélgetés- vagy piszkozatlapra, hogy saját, önálló ablakba válaszd le."
+  width={1280}
+  height={820}
+/>
+
+<CardGrid>
+
+<Card>
+
+<CardTitle>
+
+<Icon name="AppWindow" size={16} />Beszélgetések megnyitása új ablakban
+
+</CardTitle>
+
+Kattints jobb gombbal egy beszélgetésre a Beérkezett mappában vagy a Kanban táblán, és válaszd a **Megnyitás új ablakban** lehetőséget.
+
+</Card>
+
+<Card>
+
+<CardTitle>
+
+<Icon name="ArrowRightLeft" size={16} />Lapok áthelyezése ablakokba
+
+</CardTitle>
+
+Kattints jobb gombbal bármelyik lapra a beszélgetési lapsávon, és válaszd a **Lap áthelyezése új ablakba** pontot a főablakból való leválasztáshoz.
+
+</Card>
+
+</CardGrid>
+
+- **Levélírás a rendszertálcáról:** Kattints a Meron rendszertálca-ikonjára, és válaszd az **Új üzenet** lehetőséget, hogy a Beérkezett üzenetek megnyitása nélkül indíts levélírót.
+- **Megőrzi a helyedet minden lapon:** Válts a beszélgetések között anélkül, hogy elveszítenéd a görgetési pozíciódat, a szövegkijelölést vagy a félbehagyott szöveget.
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="FileText">EML-olvasó</Badge>
+
+## Nyiss meg mentett e-maileket importálás nélkül
+
+Kattints duplán egy mentett `.eml` fájlra, hogy egy külön olvasóablakban nyíljon meg. Olvasd el a formázott üzenetet, nézd meg a mellékleteket, és ellenőrizd a fejléceket anélkül, hogy bármelyik fiókodhoz hozzáadnád a levelet.
+
+<BlogImage
+  src="/screenshots/blog/meron-050-eml-reader.png"
+  alt="Meron önálló EML-olvasó ablak formázott negyedéves teljesítményjelentéssel, feladó-metaadatokkal, dátummal, HTML/Egyszerű szöveg kapcsolókkal és letölthető mellékletkártyákkal"
+  caption="Nézd meg a lemezre mentett .eml fájlokat közvetlenül, teljes HTML-formázással, fejlécekkel és mellékletekkel."
+  width={1280}
+  height={820}
+/>
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="Sparkles">Levélíró és platform</Badge>
+
+## Hivatkozás ablak, tábla-gyorsműveletek és rendszerfinomítások
+
+A levélíró, a táblák és az asztali frissítések is kaptak néhány fejlesztést:
+
+<BlogImage
+  src="/screenshots/blog/meron-050-link-dialog.png"
+  alt="Meron levélíró a formázó eszköztárral és az új Hivatkozás beszúrása ablakkal, URL-mezővel és Mentés gombbal"
+  caption="Szúrj be és szerkessz hivatkozásokat az új levélíró link párbeszédablakkal (⌘K / Ctrl+K)."
+  width={1280}
+  height={820}
+/>
+
+- **Levélíró hivatkozás ablak:** Nyomd meg a <kbd>⌘K</kbd> (vagy <kbd>Ctrl+K</kbd>) billentyűkombinációt, vagy kattints a link ikonra a formázó eszköztáron egyéni megjelenítési szöveggel és cél-URL-lel ellátott hivatkozások beszúrásához vagy szerkesztéséhez.
+- **Táblaoszlop megjelölése olvasottként:** Kattints jobb gombbal egy Kanban tábla oszlopfejlécére, hogy az oszlop összes üzenetét olvasottként jelöld meg.
+- **Egységes piszkozatmenük:** A szerkesztés és elvetés műveletek mostantól egységes menüt használnak az üzenetbuborékokban, a beszélgetéssorokban és a levélíróban.
+- **PolicyKit Linuxon:** Hagyd jóvá az asztali frissítések telepítését egy PolicyKit-ablakban anélkül, hogy magát a Meront rendszergazdai jogosultsággal kellene futtatnod.
+- **Biztonsági javítások:** Ez a kiadás szigorítja, hogyan kezeli a Meron az e-mail-hivatkozásokat, a gyorsítótárazott mellékleteket és az e-mail-tartalomból érkező asztali futtatókörnyezeti hozzáféréseket.
+
+</PostSection>
+
+<ReleaseCTA heading="Próbáld ki a Meron 0.5.0-t" text="Töltsd le a Meron 0.5.0-t, hogy OpenPGP-vel védd a levelezésedet, több ablakban dolgozhass, és helyi EML-fájlokat nyithass meg. A Meron ingyenes és nyílt forráskódú." download="Meron letöltése" changelog="Változásnapló megtekintése" github="GitHub-kiadások" />

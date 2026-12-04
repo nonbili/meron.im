@@ -1,0 +1,85 @@
+---
+slug: "meron-0-4-8"
+version: "0.4.8"
+title: "Meron 0.4.8: Csinálj helyet a leveleidnek a Helyi mappákkal"
+publishedAt: "2026-10-28"
+readingTime: "3 perc olvasás"
+summary: "Költöztesd le a régi leveleket a szerverről, készíts biztonsági mentést az archívumodról, és tartsd a közelgő eseményeket és feladatokat a beérkező üzeneteid mellett."
+highlights: ["Helyi mappák a számítógépeden jelszóval titkosított archívum-biztonsági mentésekkel","Mappák létrehozása és átnevezése a szerveren és a Helyi mappákban","Naptár oldalsáv mininaptárral és 7 napos napirenddel","Naptár- és feladatemlékeztetők opcionális feladathatáridő-időpontokkal","Üzenetek lapozása billentyűzetről (Space / Shift+Space) és léptetés beszélgetések között (Alt+nyíl)"]
+image: "/screenshots/blog/meron-048-calendar-panel.png"
+releaseBadge: "Kiadás · v0.4.8"
+platformsSubtitle: "Helyi mappák, naptár oldalsáv és olvasási gyorsbillentyűk: asztali 0.4.8. Mappakezelés és emlékeztetők: iOS és Android 0.4.7-en is elérhető."
+---
+
+<PostSection>
+
+Egy betelt postafiók nem jelenti azt, hogy törölnöd kellene a megőrizni kívánt leveleket. A Meron 0.4.8 asztali verziója bevezeti a Helyi mappákat, így a nyugtákat, lezárt projekteket és régi beszélgetéseket átmozgathatod a saját számítógépedre. Az új naptár oldalsáv pedig olvasás közben is szem előtt tartja a közelgő teendőket.
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="HardDrive">Helyi mappák</Badge>
+
+## Tartsd a leveleket a számítógépeden, a szerveren kívül
+
+Szabadíts fel tárhelyet az IMAP-postafiókodban, vagy mentsd le a leveleidet egy fiók megszüntetése előtt. A Helyi mappák offline archívumot biztosítanak a számítógépeden, amelyet a Meronban ugyanúgy böngészhetsz és kereshetsz.
+
+A **Helyi mappák** a Beállítások → Helyi mappák menüpontban adhatók hozzá. Alapértelmezés szerint egy Archívum mappával indul, és a levelezőfiókjaid mellett jelenik meg a navigációs sávban, a Kanban táblán és a keresésben. Az itt tárolt levelek ezen a számítógépen maradnak.
+
+- **Áthelyezés vagy másolás bármelyik fiókból:** Húzd át a kártyákat egy helyi mappa oszlopára a Kanban táblán, vagy használd az Áthelyezés ide… és Másolás ide… menüpontokat bármelyik beszélgetésnél. Áthelyezéskor a Meron ellenőrzi, hogy minden üzenet biztonságosan lemezre került-e, mielőtt a szerveren lévő példányokat a Kukába helyezné.
+- **Rendszerezd a helyi archívumodat:** Hozz létre, nevezz át és ágyazz egymásba mappákat a Helyi mappákon belül, hogy úgy tagold az offline archívumodat, ahogy neked kényelmes.
+- **Jelszóval titkosított archívum-biztonsági mentések:** Miután eltávolítod a szerverről a másolatokat, a helyi archívumod lehet az egyetlen példány ezekből a levelekből. A Beállítások → Helyi mappák alatt exportálhatsz biztonsági mentést, amelyet a számítógépedtől külön helyen is megőrizhetsz. Az exportált mentés jelmondattal titkosított, és egy másik számítógépen is visszaállítható a Meronban.
+
+<BlogImage src="/screenshots/blog/meron-048-local-folders.png" alt="A Meron Beállítások képernyője a Helyi mappák tárhelyhasználatával, valamint a Biztonsági mentés exportálása és visszaállítása gombokkal" caption="A Beállítások → Helyi mappák megjeleníti a helyi archívum tárhelyhasználatát, és lehetővé teszi jelmondattal titkosított archívum-pillanatképek exportálását vagy visszaállítását." width={1280} height={820} />
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="FolderTree">Archívum rendszerezése</Badge>
+
+## Tedd a régi leveleket oda, ahol meg is találod őket
+
+Hozz létre mappát minden projekthez, ügyfélhez vagy évhez anélkül, hogy elhagynád a Meront. Az asztali 0.4.8 támogatja a mappák létrehozását és átnevezését az IMAP-szerveren és a Helyi mappákban is; az iOS és Android 0.4.7 ugyanezeket a vezérlőket hozza el a szervermappákhoz.
+
+- **Mappák létrehozása bárhol:** Hozz létre mappákat és beágyazott almappákat a postafiók és a Kanban oszlopok menüjéből.
+- **Mappák átnevezése helyben:** A Kanban oszlopok és a legutóbbi célmappa gyorsparancsok automatikusan követik az új mappanevet.
+- **Gyors célhely-választás:** Az Áthelyezés ide… és Másolás ide… menük fiókonként csoportosítják a célmappákat, a legutóbbiakat pedig felül tartják. Asztali gépen a Helyi mappák a többi fiókod mellett jelennek meg.
+
+<BlogImage src="/screenshots/blog/meron-048-move-picker.png" alt="Beszélgetés helyi menüje a tetején a legutóbbi célmappákkal és fiókonként csoportosított Áthelyezés ide almenükkel, megnyitott Helyi mappákkal" caption="Az Áthelyezés ide és Másolás ide menük felül tartják a legutóbbi célhelyeket, és minden fiókot — köztük a Helyi mappákat is — átlátható almenükbe rendeznek." width={1280} height={820} />
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="BellRing">Naptár és emlékeztetők</Badge>
+
+## Tartsd a közelgő teendőket a beérkező üzeneteid mellett
+
+Annak ellenőrzése, hogy szabad vagy-e csütörtökön, ne szakítson ki az éppen olvasott levélből. Asztali gépen a Naptár mostantól a Feladatok mellett kapott helyet a jobb oldali oldalsávban.
+
+Böngéssz egy kompakt havi nézetet és egy gördülő 7 napos napirendet az eseményeiddel és határidős feladataiddal közvetlenül a Beérkezett üzenetek vagy a Kanban tábla mellett. Ha távolabbra terveznél, egy kattintással megnyithatod a teljes havi naptárat. Az esemény- és feladatemlékeztetők az asztali 0.4.8-ban és a mobil 0.4.7-ben is elérhetők.
+
+<BlogImage src="/screenshots/blog/meron-048-calendar-panel.png" alt="Meron Kanban tábla az új jobb oldali Naptár oldalsáv mellett, mininaptárral és 7 napos napirenddel" caption="A Naptár oldalsáv a Kanban tábla vagy a postafiók mellé dokkolható, mininaptárral és az eseményeket, illetve határidős feladatokat mutató 7 napos napirenddel." width={1280} height={820} />
+
+- **Testreszabható esemény-emlékeztetők:** Állíts be alapértelmezett emlékeztetőket az időponthoz kötött és az egész napos eseményekhez a Beállításokban, vagy adj meg eseményenként akár két külön értesítést.
+- **Feladathatáridő-időpontok:** Adj meg opcionális időpontot a feladat határideje mellé, hogy pontosan akkor kapj emlékeztetőt, amikor esedékes. A csak dátummal rendelkező feladatok helyi idő szerint reggel 9:00-kor emlékeztetnek.
+
+<BlogImage src="/screenshots/blog/meron-048-event-alerts.png" alt="Esemény részletei ablak kattintható megbeszélés-linkkel és másolás gombbal, beállítható Emlékeztető és Második emlékeztető legördülő listákkal, valamint napirendi jegyzetekkel" caption="Állíts be akár két emlékeztetőt eseményenként, nyisd meg vagy másold a megbeszélés hivatkozását egyetlen kattintással, és ugorj vissza közvetlenül a forrás meghívó e-mailhez." width={1280} height={820} />
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="Keyboard">Olvasási gyorsbillentyűk</Badge>
+
+## Folytasd az olvasást billentyűzetről
+
+Asztali gépen a Space vagy a Shift+Space billentyűkkel lapozhatsz végig egy hosszú üzeneten, majd anélkül léphetsz a következő beszélgetésre, hogy az egérhez nyúlnál.
+
+<KeyboardShortcuts title="Olvasási gyorsbillentyűk asztali gépen" items={[{"label":"Üzenet görgetése egy oldallal lefelé","keys":["Space"]},{"label":"Üzenet görgetése egy oldallal felfelé","keys":["Shift + Space"]},{"label":"Következő beszélgetés","keys":["J","Alt + ↓"]},{"label":"Előző beszélgetés","keys":["K","Alt + ↑"]}]} or="vagy" note="Az Alt+↓ és Alt+↑ akkor is működik, ha egy üzenet fókuszban van." />
+
+</PostSection>
+
+<ReleaseCTA heading="Próbáld ki a Meron 0.4.8-at" text="Töltsd le a legújabb verziót, és kezdd el az archívumod építését. A Meron ingyenes és nyílt forráskódú, macOS, Windows, Linux, iOS és Android alkalmazásokkal. A teljes változásnapló tartalmazza a többi asztali és mobil frissítést is." download="Meron letöltése" changelog="Változásnapló megtekintése" github="GitHub-kiadások" />

@@ -1,0 +1,90 @@
+---
+slug: "meron-0-5-5"
+version: "0.5.5"
+title: "A Meron 0.5.4 és 0.5.5 fiókszíneket hoz az egyesített beérkező mappába"
+publishedAt: "2026-11-19"
+readingTime: "2 perc olvasás"
+summary: "Különböztesd meg a fiókjaidat szín alapján, rejtsd el az avatarokat a tömörebb beérkező mappáért, és kattints jobb gombbal a kijelölt szálakra a csoportos műveletekhez."
+highlights:
+  - "Fiókok színkódolása az egyesített beérkező mappában és listaavatarok elrejtése"
+  - "Jobb kattintás a kijelölt szálakra a csoportos műveletekhez asztali gépen"
+  - "Hivatkozások megnyitása naptáresemények és feladatok jegyzeteiből"
+  - "HTML e-mailek olvasása összecsukható idézett válaszokkal és sortörő URL-ekkel"
+image: "/screenshots/blog/meron-055-account-colors.webp"
+releaseBadge: "Kiadás · v0.5.4 és v0.5.5"
+---
+
+<PostSection>
+
+Amikor a munkahelyi és a személyes leveleid ugyanabban a beérkező mappában jelennek meg, egy kis szín már megnyitás előtt elárulja, melyik fiókhoz tartozik egy szál. Ez a kiadás fiókszínsávokat és a listaavatarok elrejtésének lehetőségét hozza el. Emellett csoportos műveleteket ad az asztali jobb kattintásos menühöz, és könnyebben olvashatóvá teszi a hosszú e-mail-válaszokat.
+
+Ugyanez a funkciófrissítés **mobilon 0.5.4**, **asztali gépen 0.5.5** verzióként jelenik meg. Az asztali kiadás egy Linux Snap csomagolási javítást is tartalmaz.
+
+</PostSection>
+
+<PostSection>
+
+## Különböztesd meg a fiókjaidat egy pillantással
+
+Nyisd meg a **Beállítások → Levelezési fiókok** menüpontot, válassz ki egy fiókot, és állítsd be a **Szín** opciót. Választhatsz előre megadott vagy egyéni színt is. Az egyesített beérkező mappában és más, több fiókot egyesítő listákban egy színes sáv jelzi minden szál fiókját.
+
+A tömörebb sorokért kapcsold ki az **Avatarok megjelenítése az üzenetlistákban** opciót a **Beállítások → Megjelenés** alatt. A fiókszínsávok továbbra is láthatók maradnak. Mindkét beállítás elérhető asztali gépen és mobilon is.
+
+<BlogImage
+  src="/screenshots/blog/meron-055-account-colors.webp"
+  darkSrc="/screenshots/blog/meron-055-account-colors-dark.webp"
+  alt="Egyesített beérkező mappa elrejtett avatarokkal, kék és lila sávokkal a Személyes és a Stúdió fiók szálai mellett"
+  width={2550}
+  height={1590}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Jobb kattintással több szálon is műveletet végezhetsz
+
+Asztali gépen jelöld ki a szálakat, amelyekkel dolgozni szeretnél, majd kattints jobb gombbal az egyikre a csoportos műveletek menüjének megnyitásához. Ha kijelölt szálakat helyezel át, a Meron egyetlen kötegben hajtja végre az áthelyezést.
+
+Asztali gépen és Androidon a csoportos műveletek megkülönböztetik az **Áthelyezés a Kukába** és a **Végleges törlés** opciókat. Asztali gépen a Meron azt is megmagyarázza, ha egy törlés sikertelen volt.
+
+<BlogImage
+  src="/screenshots/blog/meron-055-bulk-menu.webp"
+  darkSrc="/screenshots/blog/meron-055-bulk-menu-dark.webp"
+  alt="Asztali egyesített beérkező mappa három kijelölt szállal és nyitott csoportos műveletek menüvel, amely az archiválás, áthelyezés és Áthelyezés a Kukába műveleteket mutatja"
+  width={2550}
+  height={1590}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Olvasd a választ, és nyiss meg hivatkozásokat a jegyzeteidből
+
+A Meron mostantól összecsukja a `>` jellel kezdődő idézett sorokat a HTML-levelekben, beleértve a GitHub-értesítések válaszait is. Amikor egy hivatkozás szövege egy hosszú URL, az URL képes több sorba törni az üzenetpanelen belül.
+
+A naptáresemények és feladatok jegyzeteiben lévő hivatkozások mostantól kattinthatók asztali gépen és mobilon is. Közvetlenül a jegyzetből megnyithatsz egy megbeszélés napirendjét vagy egy hivatkozási linket.
+
+</PostSection>
+
+<PostSection>
+
+## További fejlesztések
+
+- **Asztali listák és táblák.** A kártyák gyorsabban reagálnak a bal és jobb kattintásokra a nagy Kanban táblákon. A rövid szál- és Kanban-oszlopok automatikusan további szálakat töltenek be, ha túl kevés a tartalom a görgetéshez.
+- **Archiválás és csúsztatások.** Ha az Archívumban lévő beszélgetés még tartalmaz nem archivált üzeneteket, az újbóli archiválás a fennmaradó üzeneteket is elrendezi. Mobilon megbízhatóbban működik a csúsztatással történő archiválás és törlés. A törölt üzenetek eltűnnek a beszélgetésből, az üres szál pedig automatikusan bezáródik.
+- **Piszkozatok és mappák.** A Meron meg tudja nyitni azokat a titkosított piszkozatokat is, amelyek visszafejtése csak a listában való megjelenésük után fejeződik be. Megbízhatóbban kezeli a Kuka és a Piszkozatok mappákat akkor is, ha a mappanevek és a szerver szerepkörei eltérnek.
+- **Linux alkalmazásindító.** A Meron képes lecserélni egy meglévő, csak olvasható asztali indítófájlt.
+
+A részleteket lásd a [teljes változásnaplóban](/changelog).
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Szerezd be a legújabb Meront"
+  text="Töltsd le a Meron 0.5.5-öt asztali gépre vagy a 0.5.4-et mobilra."
+  download="Meron letöltése"
+  changelog="Változásnapló megtekintése"
+  github="GitHub-kiadások"
+/>

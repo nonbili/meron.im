@@ -1,0 +1,136 @@
+---
+slug: "meron-0-4-11"
+version: "0.4.11"
+title: "Meron 0.4.11: Névjegyzék, Markdown-jegyzetek és késleltetett szabályok"
+publishedAt: "2026-11-05"
+readingTime: "4 perc olvasás"
+summary: "Vezess jegyzeteket a névjegyeidről, folytasd a beszélgetéseket újraindítás után, és hagyd, hogy a késleltetett szabályok eltakarítsák a már szükségtelen leveleket."
+highlights: ["Névjegyek panel kitűzött személyekkel, privát Markdown-jegyzetekkel és beszélgetési előzményekkel","Böngészőszerű beszélgetéslapok húzással átrendezhető sorrenddel és munkamenet-visszaállítással","Késleltetett szabályok, amelyek elolvasás után vagy a levél meghatározott kora felett futnak le","Táblázatoszlopok és szóközzel elválasztott listák közvetlen beillesztése a címzettmezőkbe","Válasz mindenkinek az A gyorsbillentyűvel és résztvevők hozzáadása gyors válaszból","Teljes orosz lokalizáció asztali gépen, iOS-en és Androidon"]
+image: "/screenshots/blog/meron-0411-contacts-panel.png"
+releaseBadge: "Kiadás · v0.4.11"
+---
+
+<PostSection>
+
+Mielőtt válaszolnál egy ügyfélnek, nézd át a legutóbbi hívás jegyzeteit, és keresd vissza a korábbi beszélgetéseiteket — mindezt az új Névjegyek panelről. A Meron 0.4.11 kitűzött névjegyeket és privát Markdown-jegyzeteket ad hozzá, újraindítás után visszaállítja a lapjaidat, és lehetővé teszi, hogy a szabályok elolvasás után eltakarítsák az üzeneteket.
+
+<PlatformNote>A Markdown-jegyzetekkel ellátott Névjegyek panel, a böngészőszerű lapok és a késleltetett szabályok az asztali 0.4.11 verzióban érhetők el. A névjegyzék, a távoli képek gyorsítótárazása és az orosz lokalizáció Androidon és iOS-en is elérhető.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="Users">Névjegyek és jegyzetek</Badge>
+
+## Tartsd egy helyen a jegyzeteidet és a korábbi beszélgetéseket
+
+Nyisd meg a Névjegyek panelt az oldalsávban, keress név alapján, vagy rendezd a címjegyzékedet gyakoriság, legutóbbi kapcsolatfelvétel vagy ábécérend szerint.
+
+<BlogImage src="/screenshots/blog/meron-0411-contacts-panel.png" alt="Meron asztali alkalmazás a Névjegyek oldalsávval, kiválasztva Sarah Jenkins névjegyét, privát Markdown-jegyzetekkel és mappacímkékkel ellátott beszélgetési előzményekkel" caption="Nézd át a jegyzeteidet és a korábbi beszélgetéseket, mielőtt megírod a választ." width={1280} height={820} />
+
+- **Gyakori névjegyek kitűzése:** Tartsd a lista tetején azokat, akikkel a legtöbbet dolgozol együtt.
+- **Privát Markdown-jegyzetek:** Jegyezd fel az egyes névjegyekhez a megbeszélések tanulságait, telefonszámokat vagy közös megállapodásokat. A jegyzetek támogatják a Markdownt Írás és Előnézet fülekkel, az eszközödön maradnak, és letiltják a távoli képeket.
+- **Korábbi beszélgetések megtalálása:** Válassz ki egy névjegyet a közös levelezéseitek böngészéséhez. A mappacímkék jelzik, mely beszélgetések vannak a Beérkezett, Elküldött vagy Archívum mappában; a Spam és a Kuka ki van zárva.
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="LayoutList">Lapok és munkamenetek</Badge>
+
+## Folytasd ott, ahol abbahagytad
+
+Indítsd újra a Meront, és térj vissza közvetlenül a megnyitott beszélgetéseidhez. A beszélgetések és a piszkozatok közös lapsávot használnak, így könnyedén válthatsz az olvasás és az írás között.
+
+<BlogImage src="/screenshots/blog/meron-0411-tabs-session.png" alt="Meron beszélgetésnézet egyenlő szélességű böngészőlapokkal a fejlécben, aktív beszélgetésekkel és piszkozatokkal" caption="Tartsd együtt a beszélgetéseket és a piszkozatokat a lapsávon." width={1280} height={820} />
+
+- **Lapok átrendezése húzással:** Húzd át a beszélgetéseket és piszkozatokat a lapsávon, hogy az összetartozó témák egymás mellett maradjanak.
+- **Lapok visszaállítása újraindítás után:** A Meron alkalmazás- vagy rendszer-újraindítás után visszaállítja a nyitott lapjaidat és az aktív beszélgetést.
+- **Piszkozatok megőrzése lap bezárásakor:** A levélíró lapok bezárásakor vagy a Meronból való kilépéskor az írásod automatikusan a Piszkozatok mappába mentődik.
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="Clock">Beérkező automatizálás</Badge>
+
+## Takarítsd el az üzeneteket elolvasás után
+
+Egy hitelesítő kód csak néhány percig hasznos; egy hírlevelet talán egy hónapig érdemes megőrizni. A késleltetett szabályok időzítéssel egészítik ki a 0.4.10-ben bevezetett levelezési szabályokat.
+
+Nyisd meg a **Beállítások → Szabályok** menüpontot, és válaszd ki az illeszkedő üzeneteket, a műveletet és a futtatás időzítését.
+
+<CardGrid columns={3}>
+
+<Card>
+
+<CardTitle>
+
+<Icon name="Sparkles" size={16} />Azonnal
+
+</CardTitle>
+
+Azonnal lefut, amint új üzenet érkezik a Beérkezett mappádba.
+
+</Card>
+
+<Card accent>
+
+<CardTitle>
+
+<Icon name="Clock" size={16} />Elolvasás után
+
+</CardTitle>
+
+Elolvasáskor időzítőt indít (pl. 5 perc). Az olvasatlannak jelölés törli az időzítést.
+
+</Card>
+
+<Card>
+
+<CardTitle>
+
+<Icon name="Clock" size={16} />Ha régebbi, mint
+
+</CardTitle>
+
+Az üzenet korát vizsgálja (pl. 30 nap) a régebbi levelek automatikus archiválásához.
+
+</Card>
+
+</CardGrid>
+
+<BlogImage src="/screenshots/blog/meron-0411-delayed-rules.png" alt="Meron szabályszerkesztő a feltételekkel, az Elolvasás után 5 percre állított futtatási időzítéssel és az Áthelyezés a Kukába művelettel" caption="Állíts be elolvasás után futó szabályokat a 2FA-kódok vagy egyszeri értesítések automatikus kukába helyezéséhez." width={1280} height={820} />
+
+- **Futtatás elolvasás után:** Hitelesítő e-maileknél szűrj a tárgyra, állítsd az Elolvasás után értéket 5 percre, és válaszd az Áthelyezés a Kukába műveletet. Ha olvasatlannak jelölöd az üzenetet, az időzítő leáll.
+- **Futtatás meghatározott kor felett:** Hírleveleknél vagy rendelési visszaigazolásoknál állítsd a Ha régebbi, mint értéket 30 napra, és válaszd az Áthelyezés az Archívumba műveletet. Az életkort percekben, órákban vagy napokban is megadhatod.
+- **Szabályaid áttekintése:** A szerkesztő külön oldalt kapott. A szabálylistából manuálisan is futtathatod a szabályokat, a tevékenységnaplóban pedig ellenőrizheted, mi futott le.
+
+<BlogImage src="/screenshots/blog/meron-0411-rules-list.png" alt="Meron Beállítások az aktív szabályokkal, késleltetett időzítési leírásokkal, manuális futtatás gombokkal és legutóbbi tevékenységnaplóval" caption="Aktív szabályok a Beállítások → Szabályok menüpontban késleltetett időzítőkkel és tevékenységnaplóval." width={1280} height={820} />
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="Table">Levélíró és gyorsbillentyűk</Badge>
+
+## Címzettlista beillesztése és válasz mindenkinek az A billentyűvel
+
+Másolj címeket egy táblázatból a Címzett, Másolat vagy Titkos másolat mezőkbe, vagy válaszolj egy csoportnak közvetlenül billentyűzetről.
+
+- **Címek beillesztése táblázatból:** Illessz be sorokat vagy oszlopokat Google Táblázatokból, Excelből vagy CSV-fájlból. A Meron a beillesztett címeket különálló címzettekké alakítja, és a szóközzel elválasztott listákat is felismeri.
+- **Nyomd meg az A billentyűt a Válasz mindenkinek funkcióhoz:** Beszélgetés olvasása közben az A billentyűvel nyithatod meg a Válasz mindenkinek ablakot. A beágyazott Gyors válasz levélíróból is adhatsz hozzá új címzetteket.
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="Languages">Finomítások és nyelvek</Badge>
+
+## További újdonságok ebben a kiadásban
+
+Az orosz nyelv mostantól elérhető asztali gépen, iOS-en és Androidon is. Ez a kiadás emellett javítja az Esc billentyű kezelését a kép-előnézetekben és a Kanban válaszokban, a panel szélére helyezi az egyszerű szöveges levélíró görgetősávját, valamint javítja az SVG-megjelenítést és az RSS-képek gyorsítótárazását.
+
+</PostSection>
+
+<ReleaseCTA heading="Próbáld ki a Meron 0.4.11-et" text="Töltsd le a Meron 0.4.11-et, hogy névjegyjegyzeteket vezethess, visszaállíthasd a lapjaidat, és ütemezhesd a beérkező üzenetek rendbetételét. A Meron ingyenes és nyílt forráskódú." download="Meron letöltése" changelog="Változásnapló megtekintése" github="GitHub-kiadások" />

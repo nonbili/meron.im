@@ -1,0 +1,135 @@
+---
+slug: "meron-0-5-1"
+version: "0.5.1"
+title: "Meron 0.5.1: Olvasatlanok egy pillantással, aláírás titkosítás nélkül"
+publishedAt: "2026-11-12"
+readingTime: "3 perc olvasás"
+summary: "Olvasatlan üzenetek száma a macOS Dockon, OpenPGP-aláírás titkosítatlan levelekhez és külön kapcsoló az e-mail-aláíráshoz. A Meron 0.5.1 mélyebb sötét témákat és testreszabható Android-értesítési műveleteket is hoz."
+highlights: ["Olvasatlan beérkezett üzenetek száma a macOS Dock ikonon","Titkosítatlan levelek aláírása OpenPGP-aláíró alkulcsokkal","OpenKeychain kulcsmentések importálása","E-mail-aláírás ki- és bekapcsolása minden egyes válaszhoz vagy piszkozathoz","Automatikus kattintható hivatkozások a sima URL-ekből","Lágyabb árnyékok és rétegezett felületek az asztali sötét témákban","Választható Android-értesítési műveletek, köztük a Törlés","Holland, ukrán és indonéz fordítás"]
+image: "/screenshots/blog/meron-051-account-signing.png"
+releaseBadge: "Kiadás · v0.5.1"
+---
+
+<PostSection>
+
+A Meron 0.5.1 néhány új módot kínál arra, hogy megszakítás nélkül intézd a leveleidet: nézd meg az olvasatlan üzenetek számát a macOS Dockon, írj alá egy e-mailt akkor is, ha nem tudod titkosítani, és hagyd el a szokásos aláírásodat egy rövid válaszból.
+
+<PlatformNote>A Dock-jelvény macOS-funkció. Az aláírási vezérlők és a sötét téma frissítése asztali fejlesztések; az értesítési műveletek beállításai Androidra vonatkoznak. A három új nyelv asztali gépen és mobilon is elérhető.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="AppWindow">macOS</Badge>
+
+## Olvasatlan levelek ellenőrzése a Dockról
+
+A Meron macOS Dock ikonja mostantól mutatja a beérkezett olvasatlan üzenetek számát. Akkor is láthatod, hogy vár-e rád levél, amikor épp egy másik alkalmazásban dolgozol.
+
+<div className="max-w-md">
+
+<BlogImage
+  src="/screenshots/blog/meron-051-dock-badge.png"
+  alt="A Meron macOS Dock ikonja, amely a Mail Lab teszt postafiókok olvasatlan üzeneteinek számát mutatja"
+  caption="A Dock-jelvény a beérkezett mappáid olvasatlan üzeneteit számolja."
+  width={230}
+  height={58}
+/>
+
+</div>
+
+Ha a szám nem látszik, ellenőrizd a **Rendszerbeállítások → Értesítések → Meron** menüpontot, és engedélyezd az alkalmazásikon-jelvényeket.
+
+A macOS alkalmazásikon is pontosabban illeszkedik a Dock ikonrácsába, az ablakvezérlők körül pedig több hely lett.
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="ShieldCheck">OpenPGP</Badge>
+
+## Üzenet aláírása titkosítás nélkül
+
+Egy névjegynek nem kell titkosítási kulccsal rendelkeznie ahhoz, hogy aláírt üzenetet küldhess neki. A Meron mostantól OpenPGP-aláírást is csatolhat a titkosítatlan levelekhez, így a kompatibilis levelezőprogramok ellenőrizhetik az aláírást, miközben az üzenet visszafejtés nélkül is olvasható marad.
+
+Nyisd meg a **Beállítások** részt, válaszd ki a küldő fiókodat a **Levelezési fiókok** alatt, majd keresd meg a **Titkosított e-mail** szakaszt. Miután létrehoztál vagy importáltál egy kulcsot és engedélyezted, kapcsold be a **Titkosítatlan levelek aláírása** opciót.
+
+<BlogImage
+  src="/screenshots/blog/meron-051-account-signing.png"
+  alt="Elena Mail Lab fiókja kiválasztva a Beállításokban, bekapcsolt Végponttól végpontig tartó titkosítás és Titkosítatlan levelek aláírása opcióval a fiók kulcsának ujjlenyomata felett"
+  caption="A Titkosítatlan levelek aláírása egy fiókszintű beállítás, a saját OpenPGP-kulcsod mellett."
+  width={1280}
+  height={820}
+/>
+
+A levélíró külön vezérlőt kínál a titkosításhoz és az aláíráshoz. Itt a tesztcímzettnek nincs titkosítási kulcsa, a kimenő piszkozat mégis alá van írva a feladó kulcsával.
+
+<BlogImage
+  src="/screenshots/blog/meron-051-signed-composer.png"
+  alt="Piszkozat Mail Lab fiókok között nyitott titkosítási lakattal és bekapcsolt aláírási vezérlővel, amelynek buboréksúgója: A kulcsoddal aláírva"
+  caption="A titkosítás ki van kapcsolva, az OpenPGP-aláírás be van kapcsolva. Az aláírási vezérlővel ezt ehhez a piszkozathoz bármikor módosíthatod."
+  width={870}
+  height={600}
+/>
+
+A Meron már támogatja a dedikált aláíró alkulcsokat és az OpenKeychain-mentések importálását is, így továbbra is használhatod a meglévő OpenPGP-identitásodat.
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="Sparkles">Levélírás</Badge>
+
+## Hagyd el az aláírást egy rövid válaszból
+
+Az e-mail-aláírásod mostantól saját kapcsolót kapott a gyors válaszban és a teljes levélíróban is. Kapcsold ki egy rövid üzenethez, vagy vissza egy hivatalosabb levélhez anélkül, hogy módosítanád a Beállításokban elmentett aláírásodat.
+
+Gyors válasz esetén a mentett aláírás nem jelenik meg a beviteli mezőben; a kapcsoló határozza meg, hogy a Meron hozzáadja-e küldéskor. A teljes levélíróban a kikapcsolása eltávolítja az aláírást a piszkozatból, ahogy az alábbi képen is látható.
+
+<BlogImage
+  src="/screenshots/blog/meron-051-signature-toggle.png"
+  alt="A Meron levélírója Elena mentett aláírása nélkül, az aláíráskapcsolóval, amely azt mutatja: Nincs aláírás. Kattints a hozzáadáshoz; az üzenet továbbra is tartalmaz egy kattintható URL-t"
+  caption="Az aláírás el lett távolítva ebből a piszkozatból; a mentett sablon továbbra is elérhető a kapcsolóról."
+  width={870}
+  height={625}
+/>
+
+Ez független az OpenPGP-aláírástól: az egyik az írott elköszönésed, a másik pedig kriptográfiai aláírás.
+
+A sima webcímek is automatikusan kattintható hivatkozásokká válnak az elküldött gyors válaszokban, a teljes levélíróban és az olvasóban. A piszkozatokban látható `https://meron.im` hivatkozás egyszerű URL-ként indult.
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="Columns3">Asztali finomítások</Badge>
+
+## Nagyobb mélység a sötét témákban
+
+Az asztali sötét témák mostantól rétegezett felületekkel és lágy árnyékokkal választják el egymástól a kártyákat, menüket és paneleket. A Kanban tábla melletti levélíró megnyitása már nem tolja el oldalra a táblát, az olvasóból pedig eltűnt az opálos sáv.
+
+Amikor új levél érkezik egy épp olvasott szálba, a Meron nyitva hagyja az aktuális üzenetet, hogy nyugodtan befejezhesd az olvasását.
+
+</PostSection>
+
+<PostSection>
+
+<Badge icon="BellRing">Android és nyelvek</Badge>
+
+## Válaszd ki az értesítési műveleteidet
+
+Az Android új levélről szóló értesítései kaptak egy **Törlés** gombot. A **Beállítások → Értesítések** alatt megadhatod, mely műveletgombok jelenjenek meg, így közvetlenül az értesítési sávról kezelheted a bejövő leveleket.
+
+A mobil világos témákban a levélsorok fehérek maradnak, és félkövér szöveg jelzi az olvasatlan üzeneteket. A Névjegyeknél a levelezőpartner vagy a fiók profilképe is megjelenik, ha elérhető.
+
+A Meron mostantól **holland**, **ukrán** és **indonéz** nyelven is elérhető, a meglévő nyelvek hiányzó fordításait pedig pótoltuk.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Szerezd be a Meron 0.5.1-et"
+  text="Töltsd le a legújabb kiadást a Dock-jelvényért, a rugalmasabb OpenPGP-aláírásért és az új válaszvezérlőkért. A Meron ingyenes és nyílt forráskódú."
+  download="Meron letöltése"
+  changelog="Változásnapló megtekintése"
+  github="GitHub-kiadások"
+/>

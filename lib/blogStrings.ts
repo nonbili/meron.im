@@ -139,6 +139,12 @@ export const BLOG_INDEX_STRINGS: Record<Locale, BlogIndexStrings> = {
     readPost: "Читати допис",
     allPosts: "Усі дописи",
   },
+  hu: {
+    title: "Blog",
+    description: "Kiadási megjegyzések, részletes elemzések és újdonságok egy nyugodtabb, helyi elsőbbségű levelezőprogram fejlesztéséből.",
+    readPost: "Bejegyzés olvasása",
+    allPosts: "Összes bejegyzés",
+  },
 };
 
 

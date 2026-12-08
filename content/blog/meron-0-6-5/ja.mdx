@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-5"
+version: "0.6.5"
+title: "Meron 0.6.5：デバイス内に保存できるアドレス帳を追加"
+publishedAt: "2026-12-08"
+readingTime: "3分で読めます"
+summary: "vCard で連絡先をインポート・エクスポートし、宛先の候補に表示する相手を選び、デスクトップではショートカットでリンクを追加できます。モバイルではアプリの文字サイズを調整し、メッセージの元のソースを表示できます。"
+highlights:
+  - "デスクトップとモバイルで使えるローカルのアドレス帳"
+  - "入力中に Meron が候補に出すアドレスを選択"
+  - "デスクトップの作成画面で URL を貼り付けて選択テキストをリンク化"
+  - "モバイルで文字サイズを調整し、元のメッセージを表示"
+image: "/screenshots/blog/meron-065-local-address-book.webp"
+releaseBadge: "リリース · v0.6.5"
+---
+
+<PostSection>
+
+## デバイス内にアドレス帳を持つ
+
+メールプロバイダーが連絡先の同期に対応していなくても、Meron に直接連絡先を保存できるようになりました。デスクトップやモバイルで連絡先を保存するときに<Strong>ローカルのアドレス帳</Strong>を選んでください。アドレス帳はそのデバイスに保存され、Meron のバックアップにも含まれます。
+
+連絡先ファイルがすでにある場合は、<Strong>連絡先 → アドレス帳を管理… → vCard をインポート…</Strong>を開いて Meron に取り込めます。<Strong>vCard をエクスポート…</Strong>を使えば、ほかの連絡先アプリで開ける `.vcf` ファイルを保存できます。
+
+<BlogImage
+  src="/screenshots/blog/meron-065-local-address-book.webp"
+  darkSrc="/screenshots/blog/meron-065-local-address-book-dark.webp"
+  alt="4 件の連絡先を含むローカルのアドレス帳と、vCard のインポート・エクスポートボタンが表示されたアドレス帳パネル"
+  width={2560}
+  height={1600}
+/>
+
+<Strong>メール内のみ</Strong>を開くと、Meron がメールからアドレスを把握している人を探せます。そこから相手をアドレス帳に保存したり、連絡先メモをローカルのアドレス帳に移したりできます。各連絡先の会話リストも、メッセージを移動または削除するとすぐに更新されます。
+
+</PostSection>
+
+<PostSection>
+
+## 宛先入力時に表示される相手を選ぶ
+
+名前を入力したときに表示されるアドレスが多すぎる場合は、デスクトップまたはモバイルで<Strong>設定 → 作成画面 → 宛先の候補</Strong>を開きます。保存済みの連絡先は常に候補になります。この設定で、ほかにどのアドレスを表示するかを決められます。
+
+- <Strong>すべてのメール</Strong>：受信メールと送信メールのアドレスを含めます。
+- <Strong>メールを送ったことがある人</Strong>：自分がメールを送ったアドレスだけを追加します。
+- <Strong>アドレス帳のみ</Strong>：候補を保存済みの連絡先と自分のアドレスに限定します。
+
+<BlogImage
+  src="/screenshots/blog/meron-065-recipient-suggestions.webp"
+  darkSrc="/screenshots/blog/meron-065-recipient-suggestions-dark.webp"
+  alt="作成画面の設定で「宛先の候補」メニューが開き、3 つの選択肢が表示され、「メールを送ったことがある人」が選択されている"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 選択したテキストをリンクにする
+
+デスクトップの作成画面やクイック返信で「review agenda」などの語句を選択して URL を貼り付けると、ワンステップでリンクにできます。リンクダイアログを開いて<Strong>テキスト</Strong>と<Strong>リンクURL</Strong>の欄を自分で編集するには、macOS では <Key>⌘K</Key>、Windows と Linux では <Key>Ctrl+K</Key> を押します。何も選択せずにダイアログを開き、両方の欄を入力して新しいリンクを挿入することもできます。
+
+<BlogImage
+  src="/screenshots/blog/meron-065-composer-link.webp"
+  darkSrc="/screenshots/blog/meron-065-composer-link-dark.webp"
+  alt="Design review notes の下書きのリンクダイアログ。テキスト欄に review agenda、リンクURL欄にサンプルの URL が入力されている"
+  width={2560}
+  height={1600}
+/>
+
+URL をテキストとして貼り付けるには <Key>⌘⇧V</Key> または <Key>Ctrl+Shift+V</Key> を使います。プレーンテキストの下書きでは、リンクのショートカットや貼り付けによるリンク化で、ラベルの後に括弧付きの URL が挿入されます。
+
+</PostSection>
+
+<PostSection>
+
+## モバイルで文字を大きくし、メッセージのヘッダーを確認する
+
+Android と iOS では、<Strong>設定 → 一般 → 文字サイズ</Strong>を開くと、Meron 全体の文字をデバイスで設定されたサイズの 80% から 130% の範囲で調整できます。<Strong>設定 → メッセージ → メッセージの文字サイズ</Strong>では、メッセージ本文のサイズを個別に調整できます。
+
+メッセージの生のヘッダーを調べたり認証結果を確認したりするには、メッセージメニューを開いて<Strong>元のメッセージを表示</Strong>を選びます。<Strong>.eml として保存</Strong>をタップすると、元のメッセージファイルを書き出せます。
+
+</PostSection>
+
+<PostSection>
+
+## その他の改善
+
+- <Strong>言語</Strong>：タイ語がデスクトップとモバイルで利用できるようになり、ハンガリー語の翻訳も更新されました。
+- <Strong>Linux</Strong>：デスクトップ版は GTK 4 と WebKitGTK 6.0 を使用するようになりました。Dock が Meron の各エディションのウィンドウを正しいランチャーに対応付けられるようになり、Snap パッケージも更新されました。
+- <Strong>プロキシ設定</Strong>：Meron Sync を使用しているとき、各デバイスはそれぞれのプロキシ設定を保持します。
+- <Strong>デスクトップと Web</Strong>：デスクトップの会話ツールバーがすりガラス風のスタイルになり、Web 版はブラウザー経由でファイルを選択・保存できるようになりました。デスクトップの添付ファイルはファイルとして受け渡されるようになりました。
+- <Strong>デスクトップの MCP</Strong>：新しい `open_message` ツールにより、接続したエージェントがスレッドやメッセージをメインウィンドウまたは別の閲覧ウィンドウで前面に表示できます。
+- <Strong>メールの互換性</Strong>：Mailvelope で Meron の暗号化メッセージを確実に読めるようになり、引用されたスタイルシートが返信や転送に影響しなくなり、カンマを含む名前が宛先欄で分割されなくなりました。
+
+すべての変更点は[更新履歴](/changelog)をご覧ください。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.6.5 を入手"
+  text="デスクトップ版またはモバイル版の Meron をダウンロード。Meron は無料でオープンソースです。"
+  download="Meron をダウンロード"
+  changelog="更新履歴を見る"
+  github="GitHub リリース"
+/>

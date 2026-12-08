@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-5"
+version: "0.6.5"
+title: "Meron 0.6.5 menambahkan buku alamat yang tetap ada di perangkat Anda"
+publishedAt: "2026-12-08"
+readingTime: "3 mnt waktu baca"
+summary: "Impor dan ekspor kontak dengan vCard, pilih siapa yang muncul dalam saran penerima, dan tambahkan tautan dengan pintasan di desktop. Di seluler, sesuaikan ukuran teks aplikasi dan lihat sumber asli pesan."
+highlights:
+  - "Buku alamat lokal di desktop dan seluler"
+  - "Pilih alamat yang disarankan Meron saat Anda mengetik"
+  - "Jadikan teks terpilih sebagai tautan dengan menempelkan URL di penulis pesan desktop"
+  - "Sesuaikan ukuran teks dan buka Tampilkan asli di seluler"
+image: "/screenshots/blog/meron-065-local-address-book.webp"
+releaseBadge: "Rilis · v0.6.5"
+---
+
+<PostSection>
+
+## Buku alamat di perangkat Anda
+
+Kini Anda dapat menyimpan kontak langsung di Meron, meskipun penyedia email Anda tidak menawarkan sinkronisasi kontak. Pilih **Buku alamat lokal** saat menyimpan kontak di desktop atau seluler. Buku alamat tetap berada di perangkat tersebut dan disertakan dalam cadangan Meron.
+
+Jika Anda sudah memiliki file kontak, buka **Kontak → Kelola buku alamat… → Impor vCard…** untuk memasukkannya ke Meron. Gunakan **Ekspor vCard…** untuk menyimpan file `.vcf` yang dapat Anda buka di aplikasi kontak lain.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-local-address-book.webp"
+  darkSrc="/screenshots/blog/meron-065-local-address-book-dark.webp"
+  alt="Panel buku alamat yang menampilkan buku alamat lokal berisi empat kontak serta tombol untuk mengimpor dan mengekspor vCard"
+  width={2560}
+  height={1600}
+/>
+
+Buka **Hanya di email Anda** untuk menemukan orang yang alamatnya diketahui Meron dari email Anda. Dari sana, Anda dapat menyimpan seseorang ke buku alamat atau memindahkan catatan kontaknya ke buku alamat lokal. Daftar percakapan setiap kontak juga langsung diperbarui begitu Anda memindahkan atau menghapus pesan.
+
+</PostSection>
+
+<PostSection>
+
+## Pilih siapa yang muncul saat Anda menulis alamat penerima
+
+Jika mengetik nama memunculkan terlalu banyak alamat, buka **Pengaturan → Penulis pesan → Sarankan penerima dari** di desktop atau seluler. Kontak yang tersimpan selalu dapat disarankan. Gunakan pengaturan ini untuk menentukan alamat lain mana yang boleh muncul.
+
+- **Semua email Anda** mencakup alamat dari email masuk dan keluar.
+- **Orang yang pernah Anda kirimi email** hanya menambahkan alamat yang pernah Anda kirimi email.
+- **Hanya buku alamat** membatasi saran pada kontak tersimpan dan alamat Anda sendiri.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-recipient-suggestions.webp"
+  darkSrc="/screenshots/blog/meron-065-recipient-suggestions-dark.webp"
+  alt="Pengaturan penulis pesan dengan menu Sarankan penerima dari terbuka, ketiga opsi terlihat, dan Orang yang pernah Anda kirimi email dipilih"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Jadikan teks terpilih sebagai tautan
+
+Di penulis pesan desktop atau balasan cepat, sorot kata seperti “review agenda” dan tempel URL untuk menautkannya dalam satu langkah. Untuk membuka dialog tautan dan mengedit kolom **Teks** dan **URL tautan** sendiri, tekan <Key>⌘K</Key> di macOS atau <Key>Ctrl+K</Key> di Windows dan Linux. Anda juga dapat membuka dialog tanpa memilih teks dan mengisi kedua kolom untuk menyisipkan tautan baru.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-composer-link.webp"
+  darkSrc="/screenshots/blog/meron-065-composer-link-dark.webp"
+  alt="Dialog tautan di draf Design review notes dengan review agenda di kolom Teks dan contoh URL di kolom URL tautan"
+  width={2560}
+  height={1600}
+/>
+
+Gunakan <Key>⌘⇧V</Key> atau <Key>Ctrl+Shift+V</Key> untuk menempelkan URL sebagai teks. Di draf teks biasa, pintasan tautan dan tempel-sebagai-tautan menyisipkan label diikuti URL dalam tanda kurung.
+
+</PostSection>
+
+<PostSection>
+
+## Perbesar teks dan lihat header pesan di seluler
+
+Di Android dan iOS, buka **Pengaturan → Umum → Ukuran teks** untuk mengubah skala teks di seluruh Meron dari 80% hingga 130% ukuran yang diatur di perangkat Anda. **Pengaturan → Pesan → Ukuran teks pesan** menyesuaikan isi pesan secara terpisah.
+
+Untuk melihat header mentah pesan atau memeriksa hasil autentikasinya, buka menu pesan dan pilih **Tampilkan asli**. Ketuk **Simpan sebagai .eml** untuk mengekspor file pesan asli.
+
+</PostSection>
+
+<PostSection>
+
+## Peningkatan lainnya
+
+- **Bahasa.** Bahasa Thai kini tersedia di desktop dan seluler, dan terjemahan bahasa Hungaria telah diperbarui.
+- **Linux.** Build desktop kini menggunakan GTK 4 dan WebKitGTK 6.0. Dock dapat mencocokkan jendela dengan peluncur yang tepat untuk setiap edisi Meron, dan paket Snap telah diperbarui.
+- **Pengaturan proxy.** Setiap perangkat mempertahankan pengaturan proxy-nya sendiri saat Anda menggunakan Meron Sync.
+- **Desktop dan web.** Bilah alat percakapan desktop kini menggunakan gaya kaca buram, dan versi web dapat memilih serta menyimpan file melalui browser. Lampiran desktop kini diteruskan sebagai file.
+- **MCP desktop.** Alat baru `open_message` memungkinkan agen yang terhubung menampilkan utas atau pesan di depan pada jendela utama atau jendela pembaca terpisah.
+- **Kompatibilitas email.** Mailvelope dapat membaca pesan terenkripsi Meron dengan andal, stylesheet yang dikutip tidak lagi memengaruhi balasan dan penerusan, dan nama yang mengandung koma tetap utuh di kolom penerima.
+
+Lihat [catatan perubahan lengkap](/changelog) untuk semua perubahan.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Dapatkan Meron 0.6.5"
+  text="Unduh Meron untuk desktop atau seluler. Meron gratis dan bersumber terbuka."
+  download="Unduh Meron"
+  changelog="Lihat catatan perubahan"
+  github="Rilis GitHub"
+/>

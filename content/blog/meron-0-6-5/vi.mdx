@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-5"
+version: "0.6.5"
+title: "Meron 0.6.5 bổ sung sổ địa chỉ lưu ngay trên thiết bị của bạn"
+publishedAt: "2026-12-08"
+readingTime: "3 phút đọc"
+summary: "Nhập và xuất danh bạ bằng vCard, chọn ai xuất hiện trong gợi ý người nhận và thêm liên kết bằng phím tắt trên máy tính. Trên di động, điều chỉnh cỡ chữ của ứng dụng và xem mã nguồn gốc của thư."
+highlights:
+  - "Sổ địa chỉ cục bộ trên máy tính và di động"
+  - "Chọn những địa chỉ Meron gợi ý khi bạn nhập"
+  - "Biến văn bản đã chọn thành liên kết bằng cách dán URL trong trình soạn thư trên máy tính"
+  - "Điều chỉnh cỡ chữ và mở Hiển thị bản gốc trên di động"
+image: "/screenshots/blog/meron-065-local-address-book.webp"
+releaseBadge: "Phát hành · v0.6.5"
+---
+
+<PostSection>
+
+## Sổ địa chỉ trên thiết bị của bạn
+
+Giờ đây bạn có thể lưu liên hệ ngay trong Meron, kể cả khi nhà cung cấp email không hỗ trợ đồng bộ danh bạ. Chọn **Sổ địa chỉ cục bộ** khi lưu liên hệ trên máy tính hoặc di động. Sổ địa chỉ nằm trên thiết bị đó và được đưa vào bản sao lưu của Meron.
+
+Nếu bạn đã có tệp danh bạ, hãy mở **Danh bạ → Quản lý sổ địa chỉ… → Nhập vCard…** để đưa vào Meron. Dùng **Xuất vCard…** để lưu tệp `.vcf` mà bạn có thể mở trong ứng dụng danh bạ khác.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-local-address-book.webp"
+  darkSrc="/screenshots/blog/meron-065-local-address-book-dark.webp"
+  alt="Bảng sổ địa chỉ hiển thị sổ địa chỉ cục bộ có bốn liên hệ cùng các nút nhập và xuất vCard"
+  width={2560}
+  height={1600}
+/>
+
+Mở **Chỉ trong thư của bạn** để tìm những người mà Meron biết địa chỉ qua email của bạn. Từ đó, bạn có thể lưu ai đó vào sổ địa chỉ hoặc chuyển ghi chú liên hệ của họ sang sổ địa chỉ cục bộ. Danh sách cuộc trò chuyện của từng liên hệ cũng cập nhật ngay khi bạn di chuyển hoặc xóa thư.
+
+</PostSection>
+
+<PostSection>
+
+## Chọn ai xuất hiện khi bạn nhập người nhận
+
+Nếu gõ một cái tên mà hiện ra quá nhiều địa chỉ, hãy mở **Thiết lập → Soạn thư → Gợi ý người nhận từ** trên máy tính hoặc di động. Các liên hệ đã lưu luôn được gợi ý. Dùng thiết lập này để quyết định những địa chỉ nào khác có thể xuất hiện.
+
+- **Tất cả thư của bạn** bao gồm địa chỉ từ thư đến và thư đi.
+- **Những người bạn đã gửi thư** chỉ thêm các địa chỉ bạn từng gửi thư.
+- **Chỉ sổ địa chỉ** giới hạn gợi ý trong các liên hệ đã lưu và địa chỉ của chính bạn.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-recipient-suggestions.webp"
+  darkSrc="/screenshots/blog/meron-065-recipient-suggestions-dark.webp"
+  alt="Thiết lập soạn thư với menu Gợi ý người nhận từ đang mở, hiển thị cả ba tùy chọn và Những người bạn đã gửi thư được chọn"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Biến văn bản đã chọn thành liên kết
+
+Trong trình soạn thư hoặc trả lời nhanh trên máy tính, bôi đen các từ như “review agenda” rồi dán URL để tạo liên kết chỉ trong một bước. Để mở hộp thoại liên kết và tự chỉnh các trường **Văn bản** và **URL liên kết**, nhấn <Key>⌘K</Key> trên macOS hoặc <Key>Ctrl+K</Key> trên Windows và Linux. Bạn cũng có thể mở hộp thoại khi không chọn gì và điền cả hai trường để chèn liên kết mới.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-composer-link.webp"
+  darkSrc="/screenshots/blog/meron-065-composer-link-dark.webp"
+  alt="Hộp thoại liên kết trong bản nháp Design review notes với review agenda ở trường Văn bản và một URL mẫu ở trường URL liên kết"
+  width={2560}
+  height={1600}
+/>
+
+Dùng <Key>⌘⇧V</Key> hoặc <Key>Ctrl+Shift+V</Key> để dán URL dưới dạng văn bản. Trong bản nháp văn bản thuần, phím tắt liên kết và dán để tạo liên kết sẽ chèn nhãn, theo sau là URL trong ngoặc đơn.
+
+</PostSection>
+
+<PostSection>
+
+## Phóng to chữ và xem tiêu đề thư trên di động
+
+Trên Android và iOS, mở **Thiết lập → Chung → Cỡ chữ** để điều chỉnh chữ trong toàn bộ Meron từ 80% đến 130% kích thước đặt trên thiết bị. **Thiết lập → Thư → Cỡ chữ tin nhắn** điều chỉnh riêng phần nội dung thư.
+
+Để tra cứu tiêu đề thô của thư hoặc kiểm tra kết quả xác thực, mở menu thư và chọn **Hiển thị bản gốc**. Chạm **Lưu dưới dạng .eml** để xuất tệp thư gốc.
+
+</PostSection>
+
+<PostSection>
+
+## Các cải tiến khác
+
+- **Ngôn ngữ.** Tiếng Thái hiện đã có trên máy tính và di động, và bản dịch tiếng Hungary đã được cập nhật.
+- **Linux.** Bản dựng cho máy tính giờ dùng GTK 4 và WebKitGTK 6.0. Dock có thể ghép cửa sổ với đúng trình khởi chạy cho từng phiên bản Meron, và gói Snap đã được cập nhật.
+- **Thiết lập proxy.** Mỗi thiết bị giữ thiết lập proxy riêng khi bạn dùng Meron Sync.
+- **Máy tính và web.** Thanh công cụ cuộc trò chuyện trên máy tính giờ có kiểu kính mờ, và bản web có thể chọn và lưu tệp qua trình duyệt. Tệp đính kèm trên máy tính giờ được chuyển dưới dạng tệp.
+- **MCP trên máy tính.** Công cụ mới `open_message` cho phép các tác tử đã kết nối đưa một chuỗi thư hoặc thư lên trước trong cửa sổ chính hoặc cửa sổ đọc riêng.
+- **Tương thích email.** Mailvelope đọc thư mã hóa của Meron ổn định, bảng định kiểu được trích dẫn không còn ảnh hưởng đến thư trả lời và chuyển tiếp, và tên có dấu phẩy được giữ nguyên trong các trường người nhận.
+
+Xem [nhật ký thay đổi đầy đủ](/changelog) để biết mọi thay đổi.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Tải Meron 0.6.5"
+  text="Tải Meron cho máy tính hoặc di động. Meron hoàn toàn miễn phí và là mã nguồn mở."
+  download="Tải Meron"
+  changelog="Xem nhật ký thay đổi"
+  github="Bản phát hành GitHub"
+/>

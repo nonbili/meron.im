@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-5"
+version: "0.6.5"
+title: "Meron 0.6.5 bringt ein Adressbuch, das auf Ihrem Gerät bleibt"
+publishedAt: "2026-12-08"
+readingTime: "3 Min. Lesezeit"
+summary: "Importieren und exportieren Sie Kontakte als vCard, legen Sie fest, wer in Empfängervorschlägen erscheint, und fügen Sie auf dem Desktop Links per Tastenkürzel ein. Auf Mobilgeräten können Sie die Textgröße der App anpassen und den Originalquelltext einer Nachricht ansehen."
+highlights:
+  - "Ein lokales Adressbuch auf Desktop und Mobilgeräten"
+  - "Festlegen, welche Adressen Meron beim Tippen vorschlägt"
+  - "Markierten Text im Desktop-Editor durch Einfügen einer URL verlinken"
+  - "Textgröße der App anpassen und Original anzeigen auf Mobilgeräten"
+image: "/screenshots/blog/meron-065-local-address-book.webp"
+releaseBadge: "Release · v0.6.5"
+---
+
+<PostSection>
+
+## Ein Adressbuch auf Ihrem Gerät
+
+Sie können Kontakte jetzt direkt in Meron speichern, auch wenn Ihr E-Mail-Anbieter keine Kontaktsynchronisierung anbietet. Wählen Sie beim Speichern eines Kontakts auf dem Desktop oder Mobilgerät **Lokales Adressbuch**. Das Adressbuch bleibt auf diesem Gerät und ist in Meron-Backups enthalten.
+
+Wenn Sie bereits eine Kontaktdatei haben, öffnen Sie **Kontakte → Adressbücher verwalten… → vCard importieren…**, um sie in Meron zu übernehmen. Mit **vCard exportieren…** speichern Sie eine `.vcf`-Datei, die Sie in einer anderen Kontakte-App öffnen können.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-local-address-book.webp"
+  darkSrc="/screenshots/blog/meron-065-local-address-book-dark.webp"
+  alt="Adressbuchbereich mit einem lokalen Adressbuch mit vier Kontakten und Schaltflächen zum Importieren und Exportieren von vCards"
+  width={2560}
+  height={1600}
+/>
+
+Öffnen Sie **Nur in deinen E-Mails**, um Personen zu finden, deren Adressen Meron aus Ihren E-Mails kennt. Von dort aus können Sie jemanden in einem Adressbuch speichern oder seine Kontaktnotizen in Ihr lokales Adressbuch verschieben. Die Unterhaltungsliste jedes Kontakts aktualisiert sich außerdem sofort, wenn Sie eine Nachricht verschieben oder löschen.
+
+</PostSection>
+
+<PostSection>
+
+## Festlegen, wer beim Adressieren vorgeschlagen wird
+
+Wenn beim Eintippen eines Namens zu viele Adressen erscheinen, öffnen Sie auf dem Desktop oder Mobilgerät **Einstellungen → Verfassen → Empfänger vorschlagen aus**. Ihre gespeicherten Kontakte kommen immer in Frage. Mit dieser Einstellung legen Sie fest, welche weiteren Adressen erscheinen dürfen.
+
+- **Allen deinen E-Mails** umfasst Adressen aus eingehenden und ausgehenden E-Mails.
+- **Personen, denen du geschrieben hast** fügt nur Adressen hinzu, an die Sie E-Mails gesendet haben.
+- **Nur Adressbüchern** beschränkt die Vorschläge auf gespeicherte Kontakte und Ihre eigenen Adressen.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-recipient-suggestions.webp"
+  darkSrc="/screenshots/blog/meron-065-recipient-suggestions-dark.webp"
+  alt="Einstellungen zum Verfassen mit geöffnetem Menü „Empfänger vorschlagen aus“, allen drei Optionen sichtbar und „Personen, denen du geschrieben hast“ ausgewählt"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Markierten Text in einen Link verwandeln
+
+Markieren Sie im Desktop-Editor oder in der Schnellantwort Wörter wie „review agenda“ und fügen Sie die URL ein, um sie in einem Schritt zu verlinken. Um den Link-Dialog zu öffnen und die Felder **Text** und **Link-URL** selbst zu bearbeiten, drücken Sie <Key>⌘K</Key> unter macOS oder <Key>Ctrl+K</Key> unter Windows und Linux. Sie können den Dialog auch ohne Auswahl öffnen und beide Felder ausfüllen, um einen neuen Link einzufügen.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-composer-link.webp"
+  darkSrc="/screenshots/blog/meron-065-composer-link-dark.webp"
+  alt="Link-Dialog im Entwurf „Design review notes“ mit „review agenda“ im Feld Text und einer Beispiel-URL im Feld Link-URL"
+  width={2560}
+  height={1600}
+/>
+
+Mit <Key>⌘⇧V</Key> oder <Key>Ctrl+Shift+V</Key> fügen Sie die URL als Text ein. In Nur-Text-Entwürfen fügen das Link-Tastenkürzel und das Verlinken per Einfügen die Beschriftung gefolgt von der URL in Klammern ein.
+
+</PostSection>
+
+<PostSection>
+
+## Text vergrößern und Nachrichtenkopfzeilen auf Mobilgeräten ansehen
+
+Öffnen Sie unter Android und iOS **Einstellungen → Generell → Textgröße**, um den Text in ganz Meron auf 80 % bis 130 % der auf Ihrem Gerät eingestellten Größe zu skalieren. **Einstellungen → Nachrichten → Textgröße für Nachrichten** passt den Nachrichtentext separat an.
+
+Um die Rohkopfzeilen einer Nachricht nachzuschlagen oder ihre Authentifizierungsergebnisse zu prüfen, öffnen Sie das Nachrichtenmenü und wählen **Original anzeigen**. Tippen Sie auf **Als .eml speichern**, um die Originalnachricht als Datei zu exportieren.
+
+</PostSection>
+
+<PostSection>
+
+## Weitere Verbesserungen
+
+- **Sprachen.** Thailändisch ist jetzt auf Desktop und Mobilgeräten verfügbar, und die ungarischen Übersetzungen wurden aktualisiert.
+- **Linux.** Desktop-Builds verwenden jetzt GTK 4 und WebKitGTK 6.0. Docks können Fenster dem richtigen Starter jeder Meron-Edition zuordnen, und die Snap-Paketierung wurde aktualisiert.
+- **Proxy-Einstellungen.** Jedes Gerät behält seine eigenen Proxy-Einstellungen, wenn Sie Meron Sync verwenden.
+- **Desktop und Web.** Die Unterhaltungs-Symbolleiste auf dem Desktop nutzt jetzt einen Milchglas-Stil, und die Web-Version kann Dateien über den Browser auswählen und speichern. Desktop-Anhänge werden jetzt als Dateien weitergegeben.
+- **Desktop-MCP.** Mit dem neuen Werkzeug `open_message` können verbundene Agenten einen Thread oder eine Nachricht im Hauptfenster oder in einem separaten Lesefenster in den Vordergrund holen.
+- **Mail-Kompatibilität.** Mailvelope kann die verschlüsselten Nachrichten von Meron zuverlässig lesen, zitierte Stylesheets wirken sich nicht mehr auf Antworten und Weiterleitungen aus, und Namen mit Kommas bleiben in Empfängerfeldern zusammen.
+
+Alle Änderungen finden Sie im [vollständigen Changelog](/changelog).
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.6.5 herunterladen"
+  text="Laden Sie Meron für Desktop oder Mobilgeräte herunter. Meron ist kostenlos und Open Source."
+  download="Meron herunterladen"
+  changelog="Changelog ansehen"
+  github="GitHub Releases"
+/>

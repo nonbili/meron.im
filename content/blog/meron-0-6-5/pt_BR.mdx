@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-5"
+version: "0.6.5"
+title: "Meron 0.6.5 adiciona um catálogo de endereços que fica no seu dispositivo"
+publishedAt: "2026-12-08"
+readingTime: "Leitura de 3 min"
+summary: "Importe e exporte contatos em vCard, escolha quem aparece nas sugestões de destinatários e adicione links com um atalho no desktop. No celular, ajuste o tamanho do texto do app e veja o código-fonte original de uma mensagem."
+highlights:
+  - "Um catálogo de endereços local no desktop e no celular"
+  - "Escolha quais endereços o Meron sugere enquanto você digita"
+  - "Transforme o texto selecionado em link colando uma URL no compositor do desktop"
+  - "Ajuste o tamanho do texto e abra Mostrar original no celular"
+image: "/screenshots/blog/meron-065-local-address-book.webp"
+releaseBadge: "Lançamento · v0.6.5"
+---
+
+<PostSection>
+
+## Um catálogo de endereços no seu dispositivo
+
+Agora você pode salvar contatos diretamente no Meron, mesmo que seu provedor de e-mail não ofereça sincronização de contatos. Escolha **Catálogo de endereços local** ao salvar um contato no desktop ou no celular. O catálogo fica nesse dispositivo e é incluído nos backups do Meron.
+
+Se você já tem um arquivo de contatos, abra **Contatos → Gerenciar catálogos de endereços… → Importar vCard…** para trazê-lo ao Meron. Use **Exportar vCard…** para salvar um arquivo `.vcf` que pode ser aberto em outro app de contatos.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-local-address-book.webp"
+  darkSrc="/screenshots/blog/meron-065-local-address-book-dark.webp"
+  alt="Painel de catálogos de endereços mostrando um catálogo local com quatro contatos e botões para importar e exportar vCards"
+  width={2560}
+  height={1600}
+/>
+
+Abra **Somente no seu e-mail** para encontrar pessoas cujos endereços o Meron conhece pelos seus e-mails. A partir daí, você pode salvar alguém em um catálogo de endereços ou mover as notas desse contato para o seu catálogo local. A lista de conversas de cada contato também é atualizada assim que você move ou exclui uma mensagem.
+
+</PostSection>
+
+<PostSection>
+
+## Escolha quem aparece quando você endereça uma mensagem
+
+Se digitar um nome mostra endereços demais, abra **Configurações → Compositor → Sugerir destinatários de** no desktop ou no celular. Seus contatos salvos sempre podem ser sugeridos. Use essa configuração para decidir quais outros endereços podem aparecer.
+
+- **Todo o seu e-mail** inclui endereços de e-mails recebidos e enviados.
+- **Pessoas para quem você escreveu** adiciona apenas endereços para os quais você enviou e-mail.
+- **Somente catálogos de endereços** limita as sugestões aos contatos salvos e aos seus próprios endereços.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-recipient-suggestions.webp"
+  darkSrc="/screenshots/blog/meron-065-recipient-suggestions-dark.webp"
+  alt="Configurações do compositor com o menu Sugerir destinatários de aberto, as três opções visíveis e Pessoas para quem você escreveu selecionada"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Transforme o texto selecionado em um link
+
+No compositor do desktop ou na resposta rápida, selecione palavras como “review agenda” e cole a URL para criar o link em uma etapa. Para abrir a caixa de link e editar você mesmo os campos **Texto** e **URL do link**, pressione <Key>⌘K</Key> no macOS ou <Key>Ctrl+K</Key> no Windows e Linux. Você também pode abrir a caixa sem seleção e preencher os dois campos para inserir um novo link.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-composer-link.webp"
+  darkSrc="/screenshots/blog/meron-065-composer-link-dark.webp"
+  alt="Caixa de link no rascunho Design review notes com review agenda no campo Texto e uma URL de exemplo no campo URL do link"
+  width={2560}
+  height={1600}
+/>
+
+Use <Key>⌘⇧V</Key> ou <Key>Ctrl+Shift+V</Key> para colar a URL como texto. Em rascunhos de texto simples, o atalho de link e colar para criar link inserem o rótulo seguido da URL entre parênteses.
+
+</PostSection>
+
+<PostSection>
+
+## Aumente o texto e veja os cabeçalhos das mensagens no celular
+
+No Android e no iOS, abra **Configurações → Geral → Tamanho do texto** para ajustar o texto de todo o Meron entre 80% e 130% do tamanho definido no dispositivo. **Configurações → Mensagens → Tamanho do texto das mensagens** ajusta o corpo das mensagens separadamente.
+
+Para consultar os cabeçalhos brutos de uma mensagem ou verificar os resultados de autenticação, abra o menu da mensagem e escolha **Mostrar original**. Toque em **Salvar como .eml** para exportar o arquivo da mensagem original.
+
+</PostSection>
+
+<PostSection>
+
+## Mais melhorias
+
+- **Idiomas.** O tailandês agora está disponível no desktop e no celular, e as traduções para húngaro foram atualizadas.
+- **Linux.** As versões para desktop agora usam GTK 4 e WebKitGTK 6.0. As docks conseguem associar as janelas ao lançador correto de cada edição do Meron, e o pacote Snap foi atualizado.
+- **Configurações de proxy.** Cada dispositivo mantém suas próprias configurações de proxy quando você usa o Meron Sync.
+- **Desktop e web.** A barra de ferramentas da conversa no desktop agora usa um estilo de vidro fosco, e a versão web pode escolher e salvar arquivos pelo navegador. Os anexos no desktop agora são repassados como arquivos.
+- **MCP no desktop.** A nova ferramenta `open_message` permite que agentes conectados tragam para a frente uma conversa ou mensagem na janela principal ou em uma janela de leitura separada.
+- **Compatibilidade de e-mail.** O Mailvelope lê de forma confiável as mensagens criptografadas do Meron, folhas de estilo citadas não afetam mais respostas e encaminhamentos, e nomes com vírgulas ficam juntos nos campos de destinatários.
+
+Veja o [histórico de versões completo](/changelog) para todas as mudanças.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Obtenha o Meron 0.6.5"
+  text="Baixe o Meron para desktop ou celular. O Meron é gratuito e de código aberto."
+  download="Baixar Meron"
+  changelog="Ver histórico de versões"
+  github="GitHub Releases"
+/>

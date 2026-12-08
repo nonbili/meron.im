@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-5"
+version: "0.6.5"
+title: "Meron 0.6.5 voegt een adresboek toe dat op je apparaat blijft"
+publishedAt: "2026-12-08"
+readingTime: "3 min leestijd"
+summary: "Importeer en exporteer contacten met vCard, kies wie er in ontvangersuggesties verschijnt en voeg links toe met een sneltoets op desktop. Op mobiel pas je de tekstgrootte van de app aan en bekijk je de originele bron van een bericht."
+highlights:
+  - "Een lokaal adresboek op desktop en mobiel"
+  - "Kies welke adressen Meron voorstelt terwijl je typt"
+  - "Maak van geselecteerde tekst een link door een URL te plakken in de desktopopsteller"
+  - "Pas de tekstgrootte aan en open Origineel tonen op mobiel"
+image: "/screenshots/blog/meron-065-local-address-book.webp"
+releaseBadge: "Release · v0.6.5"
+---
+
+<PostSection>
+
+## Een adresboek op je apparaat
+
+Je kunt contacten nu direct in Meron opslaan, ook als je e-mailprovider geen contactsynchronisatie biedt. Kies **Lokaal adresboek** wanneer je een contact opslaat op desktop of mobiel. Het adresboek blijft op dat apparaat en wordt meegenomen in Meron-back-ups.
+
+Heb je al een contactenbestand, open dan **Contacten → Adresboeken beheren… → vCard importeren…** om het in Meron te zetten. Gebruik **vCard exporteren…** om een `.vcf`-bestand op te slaan dat je in een andere contacten-app kunt openen.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-local-address-book.webp"
+  darkSrc="/screenshots/blog/meron-065-local-address-book-dark.webp"
+  alt="Paneel met adresboeken met een lokaal adresboek van vier contacten en knoppen om vCards te importeren en exporteren"
+  width={2560}
+  height={1600}
+/>
+
+Open **Alleen in je e-mail** om mensen te vinden van wie Meron het adres kent uit je e-mail. Van daaruit kun je iemand in een adresboek opslaan of hun contactnotities naar je lokale adresboek verplaatsen. De gesprekslijst van elk contact wordt ook meteen bijgewerkt wanneer je een bericht verplaatst of verwijdert.
+
+</PostSection>
+
+<PostSection>
+
+## Kies wie verschijnt als je een bericht adresseert
+
+Als het typen van een naam te veel adressen oplevert, open dan **Instellingen → Opsteller → Ontvangers voorstellen uit** op desktop of mobiel. Je opgeslagen contacten komen altijd in aanmerking. Met deze instelling bepaal je welke andere adressen mogen verschijnen.
+
+- **Al je e-mail** bevat adressen uit inkomende en uitgaande e-mail.
+- **Mensen aan wie je hebt geschreven** voegt alleen adressen toe waarnaar je e-mail hebt gestuurd.
+- **Alleen adresboeken** beperkt suggesties tot opgeslagen contacten en je eigen adressen.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-recipient-suggestions.webp"
+  darkSrc="/screenshots/blog/meron-065-recipient-suggestions-dark.webp"
+  alt="Instellingen van de opsteller met het menu Ontvangers voorstellen uit geopend, alle drie de opties zichtbaar en Mensen aan wie je hebt geschreven geselecteerd"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Maak van geselecteerde tekst een link
+
+Selecteer in de desktopopsteller of snel antwoord woorden zoals ‘review agenda’ en plak de URL om ze in één stap te koppelen. Om het linkvenster te openen en de velden **Tekst** en **Link-URL** zelf te bewerken, druk je op <Key>⌘K</Key> op macOS of <Key>Ctrl+K</Key> op Windows en Linux. Je kunt het venster ook zonder selectie openen en beide velden invullen om een nieuwe link in te voegen.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-composer-link.webp"
+  darkSrc="/screenshots/blog/meron-065-composer-link-dark.webp"
+  alt="Linkvenster in het concept Design review notes met review agenda in het veld Tekst en een voorbeeld-URL in het veld Link-URL"
+  width={2560}
+  height={1600}
+/>
+
+Gebruik <Key>⌘⇧V</Key> of <Key>Ctrl+Shift+V</Key> om de URL als tekst te plakken. In concepten met platte tekst voegen de linksneltoets en plakken-als-link het label in, gevolgd door de URL tussen haakjes.
+
+</PostSection>
+
+<PostSection>
+
+## Vergroot tekst en bekijk berichtheaders op mobiel
+
+Open op Android en iOS **Instellingen → Algemeen → Tekstgrootte** om tekst in heel Meron te schalen van 80% tot 130% van de grootte die op je apparaat is ingesteld. **Instellingen → Berichten → Tekstgrootte van berichten** past de berichttekst apart aan.
+
+Om de ruwe headers van een bericht op te zoeken of de authenticatieresultaten te controleren, open je het berichtmenu en kies je **Origineel tonen**. Tik op **Opslaan als .eml** om het originele berichtbestand te exporteren.
+
+</PostSection>
+
+<PostSection>
+
+## Meer verbeteringen
+
+- **Talen.** Thai is nu beschikbaar op desktop en mobiel, en de Hongaarse vertalingen zijn bijgewerkt.
+- **Linux.** Desktopbuilds gebruiken nu GTK 4 en WebKitGTK 6.0. Docks kunnen vensters koppelen aan de juiste starter voor elke Meron-editie, en de Snap-verpakking is bijgewerkt.
+- **Proxy-instellingen.** Elk apparaat behoudt zijn eigen proxy-instellingen wanneer je Meron Sync gebruikt.
+- **Desktop en web.** De gesprekswerkbalk op desktop gebruikt nu een matglasstijl, en de webversie kan bestanden kiezen en opslaan via de browser. Bijlagen op desktop worden nu als bestanden doorgegeven.
+- **Desktop-MCP.** Met de nieuwe tool `open_message` kunnen verbonden agents een gesprek of bericht naar voren halen in het hoofdvenster of in een apart leesvenster.
+- **E-mailcompatibiliteit.** Mailvelope kan de versleutelde berichten van Meron betrouwbaar lezen, geciteerde stylesheets hebben geen invloed meer op antwoorden en doorgestuurde berichten, en namen met komma's blijven bij elkaar in ontvangervelden.
+
+Bekijk de [volledige changelog](/changelog) voor alle wijzigingen.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Download Meron 0.6.5"
+  text="Download Meron voor desktop of mobiel. Meron is gratis en open source."
+  download="Meron downloaden"
+  changelog="Bekijk changelog"
+  github="GitHub-releases"
+/>

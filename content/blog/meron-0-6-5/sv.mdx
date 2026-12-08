@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-5"
+version: "0.6.5"
+title: "Meron 0.6.5 lägger till en adressbok som stannar på din enhet"
+publishedAt: "2026-12-08"
+readingTime: "3 min läsning"
+summary: "Importera och exportera kontakter med vCard, välj vem som visas i mottagarförslag och lägg till länkar med ett kortkommando på datorn. På mobilen kan du justera appens textstorlek och visa ett meddelandes originalkälla."
+highlights:
+  - "En lokal adressbok på dator och mobil"
+  - "Välj vilka adresser Meron föreslår medan du skriver"
+  - "Länka markerad text genom att klistra in en URL i skrivfönstret på datorn"
+  - "Justera textstorleken och öppna Visa original på mobilen"
+image: "/screenshots/blog/meron-065-local-address-book.webp"
+releaseBadge: "Utgåva · v0.6.5"
+---
+
+<PostSection>
+
+## En adressbok på din enhet
+
+Nu kan du spara kontakter direkt i Meron, även om din e-postleverantör inte erbjuder kontaktsynkronisering. Välj **Lokal adressbok** när du sparar en kontakt på dator eller mobil. Adressboken stannar på den enheten och ingår i Merons säkerhetskopior.
+
+Om du redan har en kontaktfil öppnar du **Kontakter → Hantera adressböcker… → Importera vCard…** för att ta in den i Meron. Använd **Exportera vCard…** för att spara en `.vcf`-fil som du kan öppna i en annan kontaktapp.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-local-address-book.webp"
+  darkSrc="/screenshots/blog/meron-065-local-address-book-dark.webp"
+  alt="Panelen för adressböcker med en lokal adressbok med fyra kontakter och knappar för att importera och exportera vCards"
+  width={2560}
+  height={1600}
+/>
+
+Öppna **Endast i din e-post** för att hitta personer vars adresser Meron känner till från din e-post. Därifrån kan du spara någon i en adressbok eller flytta deras kontaktanteckningar till din lokala adressbok. Konversationslistan för varje kontakt uppdateras också så fort du flyttar eller raderar ett meddelande.
+
+</PostSection>
+
+<PostSection>
+
+## Välj vem som visas när du adresserar ett meddelande
+
+Om det dyker upp för många adresser när du skriver ett namn öppnar du **Inställningar → Skrivfönster → Föreslå mottagare från** på dator eller mobil. Dina sparade kontakter kan alltid föreslås. Med den här inställningen bestämmer du vilka andra adresser som får visas.
+
+- **All din e-post** inkluderar adresser från inkommande och utgående e-post.
+- **Personer du har skrivit till** lägger bara till adresser du har skickat e-post till.
+- **Endast adressböcker** begränsar förslagen till sparade kontakter och dina egna adresser.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-recipient-suggestions.webp"
+  darkSrc="/screenshots/blog/meron-065-recipient-suggestions-dark.webp"
+  alt="Inställningar för skrivfönstret med menyn Föreslå mottagare från öppen, alla tre alternativen synliga och Personer du har skrivit till valt"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Gör markerad text till en länk
+
+Markera ord som ”review agenda” i skrivfönstret eller snabbsvaret på datorn och klistra in URL:en för att länka dem i ett steg. För att öppna länkdialogen och själv redigera fälten **Text** och **Länkadress** trycker du på <Key>⌘K</Key> på macOS eller <Key>Ctrl+K</Key> på Windows och Linux. Du kan också öppna dialogen utan markering och fylla i båda fälten för att infoga en ny länk.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-composer-link.webp"
+  darkSrc="/screenshots/blog/meron-065-composer-link-dark.webp"
+  alt="Länkdialog i utkastet Design review notes med review agenda i fältet Text och en exempel-URL i fältet Länkadress"
+  width={2560}
+  height={1600}
+/>
+
+Använd <Key>⌘⇧V</Key> eller <Key>Ctrl+Shift+V</Key> för att klistra in URL:en som text. I utkast med oformaterad text infogar länkkortkommandot och klistra-in-som-länk etiketten följd av URL:en inom parentes.
+
+</PostSection>
+
+<PostSection>
+
+## Förstora texten och titta på meddelandehuvuden på mobilen
+
+På Android och iOS öppnar du **Inställningar → Allmänt → Textstorlek** för att skala texten i hela Meron från 80 % till 130 % av storleken som är inställd på enheten. **Inställningar → Meddelanden → Textstorlek för meddelanden** justerar meddelandetexten separat.
+
+För att slå upp ett meddelandes råa huvuden eller kontrollera dess autentiseringsresultat öppnar du meddelandemenyn och väljer **Visa original**. Tryck på **Spara som .eml** för att exportera originalmeddelandet som fil.
+
+</PostSection>
+
+<PostSection>
+
+## Fler förbättringar
+
+- **Språk.** Thai finns nu på dator och mobil, och de ungerska översättningarna har uppdaterats.
+- **Linux.** Datorversionerna använder nu GTK 4 och WebKitGTK 6.0. Dockor kan koppla fönster till rätt startare för varje Meron-utgåva, och Snap-paketet har uppdaterats.
+- **Proxyinställningar.** Varje enhet behåller sina egna proxyinställningar när du använder Meron Sync.
+- **Dator och webb.** Konversationens verktygsfält på datorn har nu en frostat glas-stil, och webbversionen kan välja och spara filer via webbläsaren. Bilagor på datorn skickas nu vidare som filer.
+- **MCP på datorn.** Det nya verktyget `open_message` låter anslutna agenter ta fram en tråd eller ett meddelande i huvudfönstret eller i ett separat läsfönster.
+- **E-postkompatibilitet.** Mailvelope kan läsa Merons krypterade meddelanden pålitligt, citerade stilmallar påverkar inte längre svar och vidarebefordringar, och namn som innehåller kommatecken hålls ihop i mottagarfälten.
+
+Se den [fullständiga ändringsloggen](/changelog) för alla ändringar.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Skaffa Meron 0.6.5"
+  text="Ladda ner Meron för dator eller mobil. Meron är gratis och har öppen källkod."
+  download="Ladda ner Meron"
+  changelog="Visa ändringslogg"
+  github="GitHub Releases"
+/>

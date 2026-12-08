@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-5"
+version: "0.6.5"
+title: "A Meron 0.6.5 olyan névjegyzéket hoz, amely az eszközödön marad"
+publishedAt: "2026-12-08"
+readingTime: "3 perc olvasás"
+summary: "Importálj és exportálj névjegyeket vCard formátumban, döntsd el, ki jelenjen meg a címzettjavaslatokban, és adj hozzá hivatkozásokat billentyűparanccsal asztali gépen. Mobilon módosíthatod az alkalmazás szövegméretét, és megtekintheted egy üzenet eredeti forrását."
+highlights:
+  - "Helyi névjegyzék asztali gépen és mobilon"
+  - "Döntsd el, mely címeket javasolja a Meron gépelés közben"
+  - "A kijelölt szöveg hivatkozássá alakítása egy URL beillesztésével az asztali levélszerkesztőben"
+  - "Szövegméret módosítása és az Eredeti megjelenítése mobilon"
+image: "/screenshots/blog/meron-065-local-address-book.webp"
+releaseBadge: "Kiadás · v0.6.5"
+---
+
+<PostSection>
+
+## Névjegyzék az eszközödön
+
+Mostantól közvetlenül a Meronban is mentheted a névjegyeket, akkor is, ha a levelezési szolgáltatód nem kínál névjegy-szinkronizálást. Névjegy mentésekor asztali gépen vagy mobilon válaszd a **Helyi névjegyzék** lehetőséget. A névjegyzék az adott eszközön marad, és bekerül a Meron biztonsági mentéseibe.
+
+Ha már van névjegyfájlod, nyisd meg a **Névjegyek → Névjegyzékek kezelése… → vCard-fájl importálása…** menüpontot, hogy behozd a Meronba. A **vCard-fájl exportálása…** paranccsal egy `.vcf` fájlt menthetsz, amelyet más névjegykezelő alkalmazásban is megnyithatsz.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-local-address-book.webp"
+  darkSrc="/screenshots/blog/meron-065-local-address-book-dark.webp"
+  alt="Névjegyzékek panel egy négy névjegyet tartalmazó helyi névjegyzékkel, valamint vCard importálására és exportálására szolgáló gombokkal"
+  width={2560}
+  height={1600}
+/>
+
+Nyisd meg a **Csak a saját levelekben** nézetet azoknak a személyeknek a megkereséséhez, akiknek a címét a Meron a leveleidből ismeri. Innen elmentheted őket egy névjegyzékbe, vagy áthelyezheted a névjegyjegyzeteiket a helyi névjegyzékedbe. Az egyes névjegyekhez tartozó beszélgetéslista is azonnal frissül, amikor áthelyezel vagy törölsz egy üzenetet.
+
+</PostSection>
+
+<PostSection>
+
+## Döntsd el, ki jelenjen meg címzéskor
+
+Ha egy név begépelésekor túl sok cím jelenik meg, nyisd meg asztali gépen vagy mobilon a **Beállítások → Levélszerkesztő → Névjegyjavaslatok forrása** beállítást. A mentett névjegyek mindig javasolhatók. Ezzel a beállítással döntheted el, milyen további címek jelenhetnek meg.
+
+- **Összes saját levél** a bejövő és kimenő levelek címeit is tartalmazza.
+- **Emberek, akiknek már írt** csak azokat a címeket adja hozzá, amelyekre már küldtél levelet.
+- **Csak névjegyzék** a javaslatokat a mentett névjegyekre és a saját címeidre korlátozza.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-recipient-suggestions.webp"
+  darkSrc="/screenshots/blog/meron-065-recipient-suggestions-dark.webp"
+  alt="Levélszerkesztő-beállítások megnyitott Névjegyjavaslatok forrása menüvel, mindhárom lehetőség látható, és az Emberek, akiknek már írt van kiválasztva"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## A kijelölt szöveg hivatkozássá alakítása
+
+Az asztali levélszerkesztőben vagy a gyors válaszban jelöld ki például a „review agenda” szavakat, és illeszd be az URL-t, hogy egy lépésben hivatkozássá alakítsd őket. A hivatkozás párbeszédablak megnyitásához és a **Szöveg** és **Hivatkozás webcíme** mezők szerkesztéséhez nyomd meg macOS-en a <Key>⌘K</Key>, Windowson és Linuxon a <Key>Ctrl+K</Key> billentyűket. A párbeszédablakot kijelölés nélkül is megnyithatod, és mindkét mező kitöltésével új hivatkozást szúrhatsz be.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-composer-link.webp"
+  darkSrc="/screenshots/blog/meron-065-composer-link-dark.webp"
+  alt="Hivatkozás párbeszédablak a Design review notes piszkozatban, a Szöveg mezőben review agenda, a Hivatkozás webcíme mezőben egy példa URL"
+  width={2560}
+  height={1600}
+/>
+
+Az URL szövegként való beillesztéséhez használd a <Key>⌘⇧V</Key> vagy a <Key>Ctrl+Shift+V</Key> billentyűket. Egyszerű szöveges piszkozatokban a hivatkozás billentyűparancsa és a beillesztéssel létrehozott hivatkozás a címkét, majd zárójelben az URL-t szúrja be.
+
+</PostSection>
+
+<PostSection>
+
+## Nagyobb szöveg és üzenetfejlécek mobilon
+
+Androidon és iOS-en nyisd meg a **Beállítások → Általános → Szövegméret** beállítást, hogy a Meron teljes szövegét az eszközön beállított méret 80%-a és 130%-a között méretezd. A **Beállítások → Üzenetek → Üzenet szövegének mérete** külön állítja az üzenetek törzsét.
+
+Egy üzenet nyers fejléceinek megtekintéséhez vagy a hitelesítési eredmények ellenőrzéséhez nyisd meg az üzenet menüjét, és válaszd az **Eredeti megjelenítése** lehetőséget. Koppints a **Mentés .eml formátumban** gombra az eredeti üzenetfájl exportálásához.
+
+</PostSection>
+
+<PostSection>
+
+## További fejlesztések
+
+- **Nyelvek.** A thai nyelv mostantól elérhető asztali gépen és mobilon, a magyar fordítások pedig frissültek.
+- **Linux.** Az asztali változatok mostantól GTK 4-et és WebKitGTK 6.0-t használnak. A dokkok minden Meron-kiadásnál a megfelelő indítóhoz tudják rendelni az ablakokat, és a Snap-csomag is frissült.
+- **Proxybeállítások.** A Meron Sync használatakor minden eszköz megtartja a saját proxybeállításait.
+- **Asztali és webes változat.** Az asztali beszélgetés-eszköztár mostantól matt üveg stílusú, a webes változat pedig a böngészőn keresztül tud fájlokat kiválasztani és menteni. Az asztali mellékletek mostantól fájlként kerülnek átadásra.
+- **Asztali MCP.** Az új `open_message` eszközzel a csatlakoztatott ügynökök előtérbe hozhatnak egy beszélgetést vagy üzenetet a főablakban vagy egy külön olvasóablakban.
+- **Levelezési kompatibilitás.** A Mailvelope megbízhatóan olvassa a Meron titkosított üzeneteit, az idézett stíluslapok már nem befolyásolják a válaszokat és továbbításokat, a vesszőt tartalmazó nevek pedig egyben maradnak a címzettmezőkben.
+
+Az összes változásért lásd a [teljes változásnaplót](/changelog).
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Szerezd be a Meron 0.6.5-öt"
+  text="Töltsd le a Meront asztali gépre vagy mobilra. A Meron ingyenes és nyílt forráskódú."
+  download="Meron letöltése"
+  changelog="Változásnapló megtekintése"
+  github="GitHub-kiadások"
+/>

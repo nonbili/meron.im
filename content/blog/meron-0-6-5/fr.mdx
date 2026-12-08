@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-5"
+version: "0.6.5"
+title: "Meron 0.6.5 ajoute un carnet d’adresses qui reste sur votre appareil"
+publishedAt: "2026-12-08"
+readingTime: "3 min de lecture"
+summary: "Importez et exportez vos contacts au format vCard, choisissez qui apparaît dans les suggestions de destinataires et ajoutez des liens avec un raccourci sur ordinateur. Sur mobile, ajustez la taille du texte de l’application et affichez la source d’origine d’un message."
+highlights:
+  - "Un carnet d’adresses local sur ordinateur et mobile"
+  - "Choisissez les adresses que Meron suggère pendant la saisie"
+  - "Transformez du texte sélectionné en lien en collant une URL dans l’éditeur sur ordinateur"
+  - "Ajustez la taille du texte et ouvrez Afficher l’original sur mobile"
+image: "/screenshots/blog/meron-065-local-address-book.webp"
+releaseBadge: "Publication · v0.6.5"
+---
+
+<PostSection>
+
+## Un carnet d’adresses sur votre appareil
+
+Vous pouvez désormais enregistrer des contacts directement dans Meron, même si votre fournisseur de messagerie ne propose pas la synchronisation des contacts. Choisissez **Carnet d’adresses local** lorsque vous enregistrez un contact sur ordinateur ou mobile. Le carnet d’adresses reste sur cet appareil et est inclus dans les sauvegardes de Meron.
+
+Si vous avez déjà un fichier de contacts, ouvrez **Contacts → Gérer les carnets d’adresses… → Importer une vCard…** pour l’importer dans Meron. Utilisez **Exporter en vCard…** pour enregistrer un fichier `.vcf` que vous pourrez ouvrir dans une autre application de contacts.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-local-address-book.webp"
+  darkSrc="/screenshots/blog/meron-065-local-address-book-dark.webp"
+  alt="Panneau des carnets d’adresses affichant un carnet d’adresses local de quatre contacts et des boutons pour importer et exporter des vCards"
+  width={2560}
+  height={1600}
+/>
+
+Ouvrez **Uniquement dans vos e-mails** pour retrouver les personnes dont Meron connaît l’adresse grâce à vos e-mails. De là, vous pouvez enregistrer quelqu’un dans un carnet d’adresses ou déplacer ses notes de contact vers votre carnet d’adresses local. La liste des conversations de chaque contact se met aussi à jour dès que vous déplacez ou supprimez un message.
+
+</PostSection>
+
+<PostSection>
+
+## Choisissez qui apparaît lorsque vous adressez un message
+
+Si la saisie d’un nom fait apparaître trop d’adresses, ouvrez **Paramètres → Éditeur de message → Suggérer des destinataires depuis** sur ordinateur ou mobile. Vos contacts enregistrés sont toujours proposés. Ce réglage permet de décider quelles autres adresses peuvent apparaître.
+
+- **Tous vos e-mails** inclut les adresses des e-mails reçus et envoyés.
+- **Personnes à qui vous avez écrit** ajoute uniquement les adresses auxquelles vous avez envoyé un e-mail.
+- **Carnets d’adresses uniquement** limite les suggestions aux contacts enregistrés et à vos propres adresses.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-recipient-suggestions.webp"
+  darkSrc="/screenshots/blog/meron-065-recipient-suggestions-dark.webp"
+  alt="Réglages de l’éditeur avec le menu Suggérer des destinataires depuis ouvert, les trois options visibles et Personnes à qui vous avez écrit sélectionné"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Transformez du texte sélectionné en lien
+
+Dans l’éditeur de message ou la réponse rapide sur ordinateur, sélectionnez des mots comme « review agenda » et collez l’URL pour créer le lien en une seule étape. Pour ouvrir la boîte de dialogue de lien et modifier vous-même les champs **Texte** et **URL du lien**, appuyez sur <Key>⌘K</Key> sous macOS ou <Key>Ctrl+K</Key> sous Windows et Linux. Vous pouvez aussi ouvrir la boîte de dialogue sans sélection et remplir les deux champs pour insérer un nouveau lien.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-composer-link.webp"
+  darkSrc="/screenshots/blog/meron-065-composer-link-dark.webp"
+  alt="Boîte de dialogue de lien dans le brouillon Design review notes, avec review agenda dans le champ Texte et une URL d’exemple dans le champ URL du lien"
+  width={2560}
+  height={1600}
+/>
+
+Utilisez <Key>⌘⇧V</Key> ou <Key>Ctrl+Shift+V</Key> pour coller l’URL sous forme de texte. Dans les brouillons en texte brut, le raccourci de lien et le collage en lien insèrent le libellé suivi de l’URL entre parenthèses.
+
+</PostSection>
+
+<PostSection>
+
+## Agrandissez le texte et consultez les en-têtes des messages sur mobile
+
+Sur Android et iOS, ouvrez **Paramètres → Général → Taille du texte** pour ajuster le texte de tout Meron entre 80 % et 130 % de la taille définie sur votre appareil. **Paramètres → Messages → Taille du texte des messages** règle séparément le corps des messages.
+
+Pour consulter les en-têtes bruts d’un message ou vérifier ses résultats d’authentification, ouvrez le menu du message et choisissez **Afficher l'original**. Touchez **Enregistrer en .eml** pour exporter le fichier du message d’origine.
+
+</PostSection>
+
+<PostSection>
+
+## Autres améliorations
+
+- **Langues.** Le thaï est désormais disponible sur ordinateur et mobile, et les traductions hongroises ont été mises à jour.
+- **Linux.** Les versions de bureau utilisent désormais GTK 4 et WebKitGTK 6.0. Les docks peuvent associer les fenêtres au bon lanceur pour chaque édition de Meron, et le paquet Snap a été mis à jour.
+- **Paramètres de proxy.** Chaque appareil conserve ses propres paramètres de proxy lorsque vous utilisez Meron Sync.
+- **Ordinateur et web.** La barre d’outils des conversations sur ordinateur adopte un style de verre dépoli, et la version web peut choisir et enregistrer des fichiers via le navigateur. Les pièces jointes sur ordinateur sont désormais transmises sous forme de fichiers.
+- **MCP sur ordinateur.** Le nouvel outil `open_message` permet aux agents connectés d’afficher un fil ou un message au premier plan dans la fenêtre principale ou dans une fenêtre de lecture séparée.
+- **Compatibilité de la messagerie.** Mailvelope lit de manière fiable les messages chiffrés de Meron, les feuilles de style citées n’affectent plus les réponses et transferts, et les noms contenant des virgules restent groupés dans les champs de destinataires.
+
+Consultez le [journal des modifications complet](/changelog) pour tous les changements.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Obtenir Meron 0.6.5"
+  text="Téléchargez Meron pour ordinateur ou mobile. Meron est gratuit et open source."
+  download="Télécharger Meron"
+  changelog="Voir le journal des modifications"
+  github="GitHub Releases"
+/>

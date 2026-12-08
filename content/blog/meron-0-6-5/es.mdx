@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-5"
+version: "0.6.5"
+title: "Meron 0.6.5 añade una libreta de direcciones que se queda en tu dispositivo"
+publishedAt: "2026-12-08"
+readingTime: "Lectura de 3 min"
+summary: "Importa y exporta contactos con vCard, elige quién aparece en las sugerencias de destinatarios y añade enlaces con un atajo en escritorio. En móvil, ajusta el tamaño del texto de la app y consulta el código fuente original de un mensaje."
+highlights:
+  - "Una libreta de direcciones local en escritorio y móvil"
+  - "Elige qué direcciones sugiere Meron mientras escribes"
+  - "Enlaza el texto seleccionado pegando una URL en el redactor de escritorio"
+  - "Ajusta el tamaño del texto y abre Mostrar original en móvil"
+image: "/screenshots/blog/meron-065-local-address-book.webp"
+releaseBadge: "Lanzamiento · v0.6.5"
+---
+
+<PostSection>
+
+## Una libreta de direcciones en tu dispositivo
+
+Ahora puedes guardar contactos directamente en Meron, aunque tu proveedor de correo no ofrezca sincronización de contactos. Elige **Libreta de direcciones local** al guardar un contacto en escritorio o móvil. La libreta se queda en ese dispositivo y se incluye en las copias de seguridad de Meron.
+
+Si ya tienes un archivo de contactos, abre **Contactos → Gestionar libretas de direcciones… → Importar vCard…** para traerlo a Meron. Usa **Exportar vCard…** para guardar un archivo `.vcf` que puedes abrir en otra app de contactos.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-local-address-book.webp"
+  darkSrc="/screenshots/blog/meron-065-local-address-book-dark.webp"
+  alt="Panel de libretas de direcciones con una libreta local de cuatro contactos y botones para importar y exportar vCards"
+  width={2560}
+  height={1600}
+/>
+
+Abre **Solo en tu correo** para encontrar a las personas cuyas direcciones conoce Meron por tus correos. Desde ahí puedes guardar a alguien en una libreta de direcciones o mover sus notas de contacto a tu libreta local. La lista de conversaciones de cada contacto también se actualiza en cuanto mueves o eliminas un mensaje.
+
+</PostSection>
+
+<PostSection>
+
+## Elige quién aparece al escribir los destinatarios
+
+Si al escribir un nombre aparecen demasiadas direcciones, abre **Ajustes → Redactor → Sugerir destinatarios de** en escritorio o móvil. Tus contactos guardados siempre se pueden sugerir. Usa este ajuste para decidir qué otras direcciones pueden aparecer.
+
+- **Todo tu correo** incluye direcciones del correo entrante y saliente.
+- **Personas a las que has escrito** añade solo las direcciones a las que has enviado correo.
+- **Solo libretas de direcciones** limita las sugerencias a los contactos guardados y a tus propias direcciones.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-recipient-suggestions.webp"
+  darkSrc="/screenshots/blog/meron-065-recipient-suggestions-dark.webp"
+  alt="Ajustes del redactor con el menú Sugerir destinatarios de abierto, las tres opciones visibles y Personas a las que has escrito seleccionada"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Convierte el texto seleccionado en un enlace
+
+En el redactor de escritorio o en la respuesta rápida, selecciona palabras como «review agenda» y pega la URL para enlazarlas en un solo paso. Para abrir el cuadro de enlace y editar tú mismo los campos **Texto** y **URL del enlace**, pulsa <Key>⌘K</Key> en macOS o <Key>Ctrl+K</Key> en Windows y Linux. También puedes abrir el cuadro sin selección y rellenar ambos campos para insertar un enlace nuevo.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-composer-link.webp"
+  darkSrc="/screenshots/blog/meron-065-composer-link-dark.webp"
+  alt="Cuadro de enlace en el borrador Design review notes con review agenda en el campo Texto y una URL de ejemplo en el campo URL del enlace"
+  width={2560}
+  height={1600}
+/>
+
+Usa <Key>⌘⇧V</Key> o <Key>Ctrl+Shift+V</Key> para pegar la URL como texto. En los borradores de texto sin formato, el atajo de enlace y pegar para enlazar insertan la etiqueta seguida de la URL entre paréntesis.
+
+</PostSection>
+
+<PostSection>
+
+## Agranda el texto y consulta los encabezados de los mensajes en móvil
+
+En Android e iOS, abre **Ajustes → General → Tamaño del texto** para escalar el texto de todo Meron entre el 80 % y el 130 % del tamaño configurado en tu dispositivo. **Ajustes → Mensajes → Tamaño del texto de los mensajes** ajusta el cuerpo de los mensajes por separado.
+
+Para consultar los encabezados sin procesar de un mensaje o comprobar sus resultados de autenticación, abre el menú del mensaje y elige **Mostrar original**. Toca **Guardar como .eml** para exportar el archivo del mensaje original.
+
+</PostSection>
+
+<PostSection>
+
+## Más mejoras
+
+- **Idiomas.** El tailandés ya está disponible en escritorio y móvil, y se han actualizado las traducciones al húngaro.
+- **Linux.** Las compilaciones de escritorio usan ahora GTK 4 y WebKitGTK 6.0. Los docks pueden asociar las ventanas al lanzador correcto de cada edición de Meron, y se ha actualizado el paquete Snap.
+- **Ajustes de proxy.** Cada dispositivo conserva sus propios ajustes de proxy cuando usas Meron Sync.
+- **Escritorio y web.** La barra de herramientas de la conversación en escritorio usa ahora un estilo de vidrio esmerilado, y la versión web puede elegir y guardar archivos a través del navegador. Los adjuntos en escritorio ahora se transfieren como archivos.
+- **MCP en escritorio.** La nueva herramienta `open_message` permite a los agentes conectados traer al frente un hilo o mensaje en la ventana principal o en una ventana de lectura independiente.
+- **Compatibilidad del correo.** Mailvelope puede leer de forma fiable los mensajes cifrados de Meron, las hojas de estilo citadas ya no afectan a las respuestas y reenvíos, y los nombres con comas se mantienen juntos en los campos de destinatarios.
+
+Consulta el [registro de cambios completo](/changelog) para ver todos los cambios.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Obtén Meron 0.6.5"
+  text="Descarga Meron para escritorio o móvil. Meron es gratuito y de código abierto."
+  download="Descargar Meron"
+  changelog="Ver registro de cambios"
+  github="GitHub Releases"
+/>

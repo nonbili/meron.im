@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-5"
+version: "0.6.5"
+title: "Meron 0.6.5 lisab aadressiraamatu, mis jääb sinu seadmesse"
+publishedAt: "2026-12-08"
+readingTime: "3 min lugemist"
+summary: "Impordi ja ekspordi kontakte vCardina, vali, kes ilmub saajate soovitustesse, ja lisa töölaual linke kiirklahviga. Mobiilis saad muuta rakenduse teksti suurust ja vaadata kirja algset lähteteksti."
+highlights:
+  - "Kohalik aadressiraamat töölaual ja mobiilis"
+  - "Vali, milliseid aadresse Meron trükkimise ajal soovitab"
+  - "Muuda valitud tekst lingiks, kleepides töölaua koostajasse URL-i"
+  - "Muuda teksti suurust ja ava mobiilis Näita originaali"
+image: "/screenshots/blog/meron-065-local-address-book.webp"
+releaseBadge: "Väljalase · v0.6.5"
+---
+
+<PostSection>
+
+## Aadressiraamat sinu seadmes
+
+Nüüd saad kontakte salvestada otse Meronisse, isegi kui sinu e-posti teenusepakkuja kontaktide sünkroonimist ei paku. Vali kontakti salvestamisel töölaual või mobiilis **Kohalik aadressiraamat**. Aadressiraamat jääb sellesse seadmesse ja on Meroni varukoopiates kaasas.
+
+Kui sul on juba kontaktide fail, ava **Kontaktid → Halda aadressiraamatuid… → Impordi vCard…**, et see Meronisse tuua. Kasuta **Ekspordi vCard…**, et salvestada `.vcf`-fail, mida saad avada mõnes teises kontaktirakenduses.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-local-address-book.webp"
+  darkSrc="/screenshots/blog/meron-065-local-address-book-dark.webp"
+  alt="Aadressiraamatute paneel, kus on nelja kontaktiga kohalik aadressiraamat ning nupud vCardide importimiseks ja eksportimiseks"
+  width={2560}
+  height={1600}
+/>
+
+Ava **Ainult sinu kirjas**, et leida inimesi, kelle aadresse Meron sinu kirjadest teab. Sealt saad kellegi aadressiraamatusse salvestada või tema kontaktimärkmed oma kohalikku aadressiraamatusse teisaldada. Iga kontakti vestluste loend uueneb kohe, kui kirja teisaldad või kustutad.
+
+</PostSection>
+
+<PostSection>
+
+## Vali, kes ilmub kirja adresseerimisel
+
+Kui nime trükkimisel ilmub liiga palju aadresse, ava töölaual või mobiilis **Seaded → Koostaja → Soovita saajaid allikast**. Salvestatud kontaktid on alati soovitatavad. Selle seadega otsustad, millised muud aadressid võivad ilmuda.
+
+- **Kõik sinu e-kirjad** hõlmab aadresse sissetulevatest ja väljaminevatest kirjadest.
+- **Inimesed, kellele oled kirjutanud** lisab ainult aadressid, kuhu oled kirju saatnud.
+- **Ainult aadressiraamatud** piirab soovitused salvestatud kontaktide ja sinu enda aadressidega.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-recipient-suggestions.webp"
+  darkSrc="/screenshots/blog/meron-065-recipient-suggestions-dark.webp"
+  alt="Koostaja seaded avatud menüüga Soovita saajaid allikast, nähtaval kõik kolm valikut ja valitud Inimesed, kellele oled kirjutanud"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Muuda valitud tekst lingiks
+
+Märgi töölaua koostajas või kiirvastuses sõnad, näiteks „review agenda”, ja kleebi URL, et need ühe sammuga linkida. Lingidialoogi avamiseks ning väljade **Tekst** ja **Lingi URL** ise muutmiseks vajuta macOS-is <Key>⌘K</Key> või Windowsis ja Linuxis <Key>Ctrl+K</Key>. Dialoogi saab avada ka ilma valikuta ja täita mõlemad väljad, et lisada uus link.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-composer-link.webp"
+  darkSrc="/screenshots/blog/meron-065-composer-link-dark.webp"
+  alt="Lingidialoog mustandis Design review notes, väljal Tekst on review agenda ja väljal Lingi URL näidis-URL"
+  width={2560}
+  height={1600}
+/>
+
+Kasuta URL-i tekstina kleepimiseks <Key>⌘⇧V</Key> või <Key>Ctrl+Shift+V</Key>. Lihtteksti mustandites lisavad lingi kiirklahv ja lingina kleepimine sildi ning selle järel URL-i sulgudes.
+
+</PostSection>
+
+<PostSection>
+
+## Suurenda teksti ja vaata mobiilis kirjade päiseid
+
+Androidis ja iOS-is ava **Seaded → Üldine → Teksti suurus**, et skaleerida kogu Meroni teksti 80%-st 130%-ni seadmes määratud suurusest. **Seaded → Kirjad → Sõnumite teksti suurus** muudab kirjade sisu eraldi.
+
+Kirja toorpäiste vaatamiseks või autentimistulemuste kontrollimiseks ava kirja menüü ja vali **Näita originaali**. Puuduta **Salvesta .eml-failina**, et eksportida algne kirjafail.
+
+</PostSection>
+
+<PostSection>
+
+## Veel täiustusi
+
+- **Keeled.** Tai keel on nüüd saadaval töölaual ja mobiilis ning ungari keele tõlkeid on uuendatud.
+- **Linux.** Töölauaversioonid kasutavad nüüd GTK 4 ja WebKitGTK 6.0. Dokid oskavad aknaid siduda iga Meroni väljaande õige käivitajaga ning Snapi pakett on uuendatud.
+- **Puhverserveri seaded.** Meron Synci kasutamisel säilitab iga seade oma puhverserveri seaded.
+- **Töölaud ja veeb.** Töölaua vestluse tööriistariba kasutab nüüd härmatisklaasi stiili ning veebiversioon saab faile brauseri kaudu valida ja salvestada. Töölaua manused antakse nüüd edasi failidena.
+- **Töölaua MCP.** Uus tööriist `open_message` võimaldab ühendatud agentidel tuua lõime või kirja esile põhiaknas või eraldi lugemisaknas.
+- **E-posti ühilduvus.** Mailvelope loeb Meroni krüpteeritud kirju usaldusväärselt, tsiteeritud stiililehed ei mõjuta enam vastuseid ega edastusi ning komasid sisaldavad nimed püsivad saajaväljadel koos.
+
+Kõik muudatused leiad [täielikust muudatuste logist](/changelog).
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Hangi Meron 0.6.5"
+  text="Laadi alla Meron töölaua- või mobiiliseadmele. Meron on tasuta ja avatud lähtekoodiga."
+  download="Laadi alla Meron"
+  changelog="Vaata muudatuste logi"
+  github="GitHubi väljalasked"
+/>

@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-5"
+version: "0.6.5"
+title: "Meron 0.6.5 dodaje książkę adresową, która zostaje na Twoim urządzeniu"
+publishedAt: "2026-12-08"
+readingTime: "3 min czytania"
+summary: "Importuj i eksportuj kontakty w formacie vCard, wybierz, kto pojawia się w podpowiedziach odbiorców, i dodawaj linki skrótem na komputerze. Na telefonie dostosuj rozmiar tekstu aplikacji i wyświetl oryginalne źródło wiadomości."
+highlights:
+  - "Lokalna książka adresowa na komputerze i telefonie"
+  - "Wybierz, które adresy Meron podpowiada podczas pisania"
+  - "Zamień zaznaczony tekst w link, wklejając adres URL w edytorze na komputerze"
+  - "Dostosuj rozmiar tekstu i otwórz Pokaż oryginał na telefonie"
+image: "/screenshots/blog/meron-065-local-address-book.webp"
+releaseBadge: "Wydanie · v0.6.5"
+---
+
+<PostSection>
+
+## Książka adresowa na Twoim urządzeniu
+
+Możesz teraz zapisywać kontakty bezpośrednio w Meron, nawet jeśli Twój dostawca poczty nie oferuje synchronizacji kontaktów. Podczas zapisywania kontaktu na komputerze lub telefonie wybierz **Lokalna książka adresowa**. Książka adresowa pozostaje na tym urządzeniu i jest uwzględniana w kopiach zapasowych Meron.
+
+Jeśli masz już plik z kontaktami, otwórz **Kontakty → Zarządzaj książkami adresowymi… → Importuj vCard…**, aby przenieść go do Meron. Użyj **Eksportuj vCard…**, aby zapisać plik `.vcf`, który otworzysz w innej aplikacji do kontaktów.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-local-address-book.webp"
+  darkSrc="/screenshots/blog/meron-065-local-address-book-dark.webp"
+  alt="Panel książek adresowych z lokalną książką adresową zawierającą cztery kontakty oraz przyciskami importu i eksportu vCard"
+  width={2560}
+  height={1600}
+/>
+
+Otwórz **Tylko w poczcie**, aby znaleźć osoby, których adresy Meron zna z Twojej poczty. Stamtąd możesz zapisać kogoś w książce adresowej lub przenieść jego notatki kontaktowe do lokalnej książki adresowej. Lista rozmów każdego kontaktu aktualizuje się też od razu po przeniesieniu lub usunięciu wiadomości.
+
+</PostSection>
+
+<PostSection>
+
+## Wybierz, kto pojawia się przy adresowaniu wiadomości
+
+Jeśli po wpisaniu imienia pojawia się zbyt wiele adresów, otwórz **Ustawienia → Tworzenie wiadomości → Podpowiadaj odbiorców z** na komputerze lub telefonie. Zapisane kontakty są zawsze uwzględniane. To ustawienie decyduje, jakie inne adresy mogą się pojawiać.
+
+- **Całej poczty** obejmuje adresy z poczty przychodzącej i wychodzącej.
+- **Osoby, do których wysłano wiadomości** dodaje tylko adresy, na które wysłano wiadomości.
+- **Tylko książek adresowych** ogranicza podpowiedzi do zapisanych kontaktów i Twoich własnych adresów.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-recipient-suggestions.webp"
+  darkSrc="/screenshots/blog/meron-065-recipient-suggestions-dark.webp"
+  alt="Ustawienia tworzenia wiadomości z otwartym menu Podpowiadaj odbiorców z, widocznymi trzema opcjami i zaznaczoną opcją Osoby, do których wysłano wiadomości"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Zamień zaznaczony tekst w link
+
+W edytorze na komputerze lub w szybkiej odpowiedzi zaznacz słowa, np. „review agenda”, i wklej adres URL, aby utworzyć link w jednym kroku. Aby otworzyć okno linku i samodzielnie edytować pola **Tekst** i **Adres URL linku**, naciśnij <Key>⌘K</Key> w macOS lub <Key>Ctrl+K</Key> w Windows i Linuksie. Możesz też otworzyć okno bez zaznaczenia i wypełnić oba pola, aby wstawić nowy link.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-composer-link.webp"
+  darkSrc="/screenshots/blog/meron-065-composer-link-dark.webp"
+  alt="Okno linku w wersji roboczej Design review notes z tekstem review agenda w polu Tekst i przykładowym adresem URL w polu Adres URL linku"
+  width={2560}
+  height={1600}
+/>
+
+Użyj <Key>⌘⇧V</Key> lub <Key>Ctrl+Shift+V</Key>, aby wkleić adres URL jako tekst. W wersjach roboczych w zwykłym tekście skrót linku i wklejanie jako link wstawiają etykietę, a po niej adres URL w nawiasach.
+
+</PostSection>
+
+<PostSection>
+
+## Powiększ tekst i sprawdzaj nagłówki wiadomości na telefonie
+
+Na Androidzie i iOS otwórz **Ustawienia → Ogólne → Rozmiar tekstu**, aby skalować tekst w całym Meron od 80% do 130% rozmiaru ustawionego na urządzeniu. **Ustawienia → Wiadomości → Rozmiar tekstu wiadomości** osobno dostosowuje treść wiadomości.
+
+Aby sprawdzić surowe nagłówki wiadomości lub wyniki uwierzytelniania, otwórz menu wiadomości i wybierz **Pokaż oryginał**. Stuknij **Zapisz jako .eml**, aby wyeksportować plik oryginalnej wiadomości.
+
+</PostSection>
+
+<PostSection>
+
+## Inne ulepszenia
+
+- **Języki.** Tajski jest teraz dostępny na komputerze i telefonie, a tłumaczenia węgierskie zostały zaktualizowane.
+- **Linux.** Wersje na komputer używają teraz GTK 4 i WebKitGTK 6.0. Doki mogą przypisywać okna do właściwego programu uruchamiającego dla każdej edycji Meron, a pakiet Snap został zaktualizowany.
+- **Ustawienia proxy.** Każde urządzenie zachowuje własne ustawienia proxy podczas korzystania z Meron Sync.
+- **Komputer i web.** Pasek narzędzi rozmowy na komputerze ma teraz styl matowego szkła, a wersja webowa może wybierać i zapisywać pliki przez przeglądarkę. Załączniki na komputerze są teraz przekazywane jako pliki.
+- **MCP na komputerze.** Nowe narzędzie `open_message` pozwala połączonym agentom wyświetlić wątek lub wiadomość na pierwszym planie w oknie głównym lub w osobnym oknie czytnika.
+- **Zgodność poczty.** Mailvelope niezawodnie odczytuje zaszyfrowane wiadomości Meron, cytowane arkusze stylów nie wpływają już na odpowiedzi i przekazania, a nazwy zawierające przecinki pozostają razem w polach odbiorców.
+
+Wszystkie zmiany znajdziesz na [pełnej liście zmian](/changelog).
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Pobierz Meron 0.6.5"
+  text="Pobierz Meron na komputer lub telefon. Meron jest darmowy i otwartoźródłowy."
+  download="Pobierz Meron"
+  changelog="Zobacz listę zmian"
+  github="Wydania na GitHubie"
+/>

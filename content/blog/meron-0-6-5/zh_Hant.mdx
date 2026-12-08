@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-5"
+version: "0.6.5"
+title: "Meron 0.6.5 新增儲存在裝置上的通訊錄"
+publishedAt: "2026-12-08"
+readingTime: "3 分鐘閱讀"
+summary: "透過 vCard 匯入與匯出聯絡人，選擇哪些人出現在收件人建議中，並在桌面版用快捷鍵加入連結。在行動版，可以調整 App 文字大小，並檢視郵件的原始原始碼。"
+highlights:
+  - "桌面版與行動版皆可使用本機通訊錄"
+  - "選擇 Meron 在輸入時建議哪些地址"
+  - "在桌面版編輯器中貼上 URL，將選取的文字變成連結"
+  - "在行動版調整文字大小並開啟顯示原始郵件"
+image: "/screenshots/blog/meron-065-local-address-book.webp"
+releaseBadge: "發布 · v0.6.5"
+---
+
+<PostSection>
+
+## 在裝置上保存通訊錄
+
+現在即使你的郵件服務供應商不提供聯絡人同步，也可以直接在 Meron 中儲存聯絡人。在桌面版或行動版儲存聯絡人時，選擇<Strong>本機通訊錄</Strong>即可。通訊錄會保留在該裝置上，並包含在 Meron 的備份中。
+
+如果你已有聯絡人檔案，開啟<Strong>聯絡人 → 管理通訊錄… → 匯入 vCard…</Strong>即可將其匯入 Meron。使用<Strong>匯出 vCard…</Strong>可以儲存一個 `.vcf` 檔案，以便在其他聯絡人 App 中開啟。
+
+<BlogImage
+  src="/screenshots/blog/meron-065-local-address-book.webp"
+  darkSrc="/screenshots/blog/meron-065-local-address-book-dark.webp"
+  alt="通訊錄面板顯示包含四位聯絡人的本機通訊錄，以及匯入和匯出 vCard 的按鈕"
+  width={2560}
+  height={1600}
+/>
+
+開啟<Strong>僅在郵件中</Strong>，可以找到 Meron 從你的郵件中得知地址的人。在這裡，你可以把某人儲存到通訊錄，或把其聯絡人備註移到本機通訊錄。每位聯絡人的對話清單也會在你移動或刪除郵件後立即更新。
+
+</PostSection>
+
+<PostSection>
+
+## 選擇填寫收件人時出現哪些人
+
+如果輸入姓名時出現的地址太多，可以在桌面版或行動版開啟<Strong>設定 → 編輯器 → 收件人建議來源</Strong>。已儲存的聯絡人一律會被建議。透過此設定可以決定還有哪些地址可以出現。
+
+- <Strong>所有郵件</Strong>：包含收件與寄件中的地址。
+- <Strong>你寫過信的人</Strong>：只加入你寄過郵件的地址。
+- <Strong>僅通訊錄</Strong>：只建議已儲存的聯絡人和你自己的地址。
+
+<BlogImage
+  src="/screenshots/blog/meron-065-recipient-suggestions.webp"
+  darkSrc="/screenshots/blog/meron-065-recipient-suggestions-dark.webp"
+  alt="編輯器設定中開啟了「收件人建議來源」選單，三個選項皆可見，並已選取「你寫過信的人」"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 將選取的文字變成連結
+
+在桌面版編輯器或快速回覆中，選取「review agenda」等文字並貼上 URL，即可一步建立連結。如需開啟連結對話框並自行編輯<Strong>文字</Strong>和<Strong>連結網址</Strong>欄位，請在 macOS 上按 <Key>⌘K</Key>，在 Windows 和 Linux 上按 <Key>Ctrl+K</Key>。你也可以在未選取文字時開啟對話框，填寫兩個欄位來插入新連結。
+
+<BlogImage
+  src="/screenshots/blog/meron-065-composer-link.webp"
+  darkSrc="/screenshots/blog/meron-065-composer-link-dark.webp"
+  alt="Design review notes 草稿中的連結對話框，文字欄位為 review agenda，連結網址欄位為範例 URL"
+  width={2560}
+  height={1600}
+/>
+
+使用 <Key>⌘⇧V</Key> 或 <Key>Ctrl+Shift+V</Key> 可將 URL 以文字形式貼上。在純文字草稿中，連結快捷鍵和貼上成連結會插入標籤，後面接著括號中的 URL。
+
+</PostSection>
+
+<PostSection>
+
+## 在行動版放大文字並檢視郵件標頭
+
+在 Android 和 iOS 上，開啟<Strong>設定 → 一般 → 文字大小</Strong>，可將整個 Meron 的文字縮放為裝置設定大小的 80% 到 130%。<Strong>設定 → 郵件 → 郵件文字大小</Strong>可單獨調整郵件內文。
+
+如需查看郵件的原始標頭或檢查驗證結果，請開啟郵件選單並選擇<Strong>顯示原始郵件</Strong>。點按<Strong>另存為 .eml</Strong>可匯出原始郵件檔案。
+
+</PostSection>
+
+<PostSection>
+
+## 更多改進
+
+- <Strong>語言</Strong>：桌面版和行動版現已支援泰文，匈牙利文翻譯也已更新。
+- <Strong>Linux</Strong>：桌面版現使用 GTK 4 和 WebKitGTK 6.0。Dock 可以將視窗與各個 Meron 版本的正確啟動器對應，Snap 套件也已更新。
+- <Strong>代理伺服器設定</Strong>：使用 Meron Sync 時，每台裝置會保留各自的代理伺服器設定。
+- <Strong>桌面版和網頁版</Strong>：桌面版對話工具列現採用毛玻璃風格，網頁版可以透過瀏覽器選擇和儲存檔案。桌面版附件現以檔案形式傳遞。
+- <Strong>桌面版 MCP</Strong>：新的 `open_message` 工具讓已連線的代理可以在主視窗或獨立閱讀視窗中將對話或郵件帶到前景。
+- <Strong>郵件相容性</Strong>：Mailvelope 能可靠地讀取 Meron 的加密郵件，被引用的樣式表不再影響回覆和轉寄，包含逗號的姓名在收件人欄位中也不再被拆開。
+
+查看[完整更新日誌](/changelog)了解所有變更。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="取得 Meron 0.6.5"
+  text="下載桌面版或行動版 Meron。Meron 是一款免費且開源的軟體。"
+  download="下載 Meron"
+  changelog="檢視更新日誌"
+  github="GitHub Releases"
+/>

@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-5"
+version: "0.6.5"
+title: "O Meron 0.6.5 adiciona um livro de endereços que fica no seu dispositivo"
+publishedAt: "2026-12-08"
+readingTime: "3 min de leitura"
+summary: "Importe e exporte contactos em vCard, escolha quem aparece nas sugestões de destinatários e adicione ligações com um atalho no computador. No telemóvel, ajuste o tamanho do texto da aplicação e veja a fonte original de uma mensagem."
+highlights:
+  - "Um livro de endereços local no computador e no telemóvel"
+  - "Escolha que endereços o Meron sugere enquanto escreve"
+  - "Transforme texto selecionado numa ligação colando um URL no editor do computador"
+  - "Ajuste o tamanho do texto e abra Mostrar original no telemóvel"
+image: "/screenshots/blog/meron-065-local-address-book.webp"
+releaseBadge: "Lançamento · v0.6.5"
+---
+
+<PostSection>
+
+## Um livro de endereços no seu dispositivo
+
+Agora pode guardar contactos diretamente no Meron, mesmo que o seu fornecedor de email não ofereça sincronização de contactos. Escolha **Livro de endereços local** ao guardar um contacto no computador ou no telemóvel. O livro de endereços fica nesse dispositivo e é incluído nas cópias de segurança do Meron.
+
+Se já tem um ficheiro de contactos, abra **Contactos → Gerir livros de endereços… → Importar vCard…** para o trazer para o Meron. Use **Exportar vCard…** para gravar um ficheiro `.vcf` que pode abrir noutra aplicação de contactos.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-local-address-book.webp"
+  darkSrc="/screenshots/blog/meron-065-local-address-book-dark.webp"
+  alt="Painel de livros de endereços com um livro de endereços local de quatro contactos e botões para importar e exportar vCards"
+  width={2560}
+  height={1600}
+/>
+
+Abra **Apenas no seu e-mail** para encontrar as pessoas cujos endereços o Meron conhece dos seus emails. A partir daí, pode guardar alguém num livro de endereços ou mover as notas desse contacto para o seu livro de endereços local. A lista de conversas de cada contacto também é atualizada assim que move ou elimina uma mensagem.
+
+</PostSection>
+
+<PostSection>
+
+## Escolha quem aparece quando endereça uma mensagem
+
+Se ao escrever um nome aparecem demasiados endereços, abra **Configurações → Editor → Sugerir destinatários de** no computador ou no telemóvel. Os contactos guardados são sempre incluídos. Use esta definição para decidir que outros endereços podem aparecer.
+
+- **Todo o seu email** inclui endereços de emails recebidos e enviados.
+- **Pessoas a quem escreveu** adiciona apenas endereços para os quais enviou email.
+- **Apenas livros de endereços** limita as sugestões aos contactos guardados e aos seus próprios endereços.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-recipient-suggestions.webp"
+  darkSrc="/screenshots/blog/meron-065-recipient-suggestions-dark.webp"
+  alt="Definições do editor com o menu Sugerir destinatários de aberto, as três opções visíveis e Pessoas a quem escreveu selecionada"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Transforme texto selecionado numa ligação
+
+No editor do computador ou na resposta rápida, selecione palavras como “review agenda” e cole o URL para criar a ligação num só passo. Para abrir a caixa de ligação e editar os campos **Texto** e **URL da ligação**, prima <Key>⌘K</Key> no macOS ou <Key>Ctrl+K</Key> no Windows e Linux. Também pode abrir a caixa sem seleção e preencher os dois campos para inserir uma nova ligação.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-composer-link.webp"
+  darkSrc="/screenshots/blog/meron-065-composer-link-dark.webp"
+  alt="Caixa de ligação no rascunho Design review notes com review agenda no campo Texto e um URL de exemplo no campo URL da ligação"
+  width={2560}
+  height={1600}
+/>
+
+Use <Key>⌘⇧V</Key> ou <Key>Ctrl+Shift+V</Key> para colar o URL como texto. Em rascunhos de texto simples, o atalho de ligação e colar para ligar inserem o rótulo seguido do URL entre parênteses.
+
+</PostSection>
+
+<PostSection>
+
+## Aumente o texto e consulte os cabeçalhos das mensagens no telemóvel
+
+No Android e no iOS, abra **Configurações → Geral → Tamanho do texto** para ajustar o texto de todo o Meron entre 80% e 130% do tamanho definido no dispositivo. **Configurações → Mensagens → Tamanho do texto das mensagens** ajusta o corpo das mensagens em separado.
+
+Para consultar os cabeçalhos brutos de uma mensagem ou verificar os resultados de autenticação, abra o menu da mensagem e escolha **Mostrar original**. Toque em **Gravar como .eml** para exportar o ficheiro da mensagem original.
+
+</PostSection>
+
+<PostSection>
+
+## Mais melhorias
+
+- **Idiomas.** O tailandês está agora disponível no computador e no telemóvel, e as traduções para húngaro foram atualizadas.
+- **Linux.** As versões para computador usam agora GTK 4 e WebKitGTK 6.0. As docks conseguem associar as janelas ao lançador correto de cada edição do Meron, e o pacote Snap foi atualizado.
+- **Definições de proxy.** Cada dispositivo mantém as suas próprias definições de proxy quando usa o Meron Sync.
+- **Computador e web.** A barra de ferramentas da conversa no computador usa agora um estilo de vidro fosco, e a versão web pode escolher e gravar ficheiros através do navegador. Os anexos no computador passam agora como ficheiros.
+- **MCP no computador.** A nova ferramenta `open_message` permite que agentes ligados tragam para a frente uma conversa ou mensagem na janela principal ou numa janela de leitura separada.
+- **Compatibilidade de email.** O Mailvelope lê de forma fiável as mensagens encriptadas do Meron, as folhas de estilo citadas já não afetam respostas e reencaminhamentos, e os nomes com vírgulas mantêm-se juntos nos campos de destinatários.
+
+Consulte o [histórico de versões completo](/changelog) para ver todas as alterações.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Obtenha o Meron 0.6.5"
+  text="Descarregue o Meron para computador ou telemóvel. O Meron é gratuito e de código aberto."
+  download="Descarregar Meron"
+  changelog="Ver histórico de versões"
+  github="GitHub Releases"
+/>

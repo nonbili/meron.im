@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-5"
+version: "0.6.5"
+title: "Meron 0.6.5 aggiunge una rubrica che resta sul tuo dispositivo"
+publishedAt: "2026-12-08"
+readingTime: "3 min di lettura"
+summary: "Importa ed esporta contatti in vCard, scegli chi compare nei suggerimenti dei destinatari e aggiungi link con una scorciatoia su desktop. Su mobile, regola la dimensione del testo dell’app e visualizza il sorgente originale di un messaggio."
+highlights:
+  - "Una rubrica locale su desktop e mobile"
+  - "Scegli quali indirizzi Meron suggerisce mentre scrivi"
+  - "Trasforma il testo selezionato in link incollando un URL nel compositore desktop"
+  - "Regola la dimensione del testo e apri Mostra originale su mobile"
+image: "/screenshots/blog/meron-065-local-address-book.webp"
+releaseBadge: "Rilascio · v0.6.5"
+---
+
+<PostSection>
+
+## Una rubrica sul tuo dispositivo
+
+Ora puoi salvare i contatti direttamente in Meron, anche se il tuo provider di posta non offre la sincronizzazione dei contatti. Scegli **Rubrica locale** quando salvi un contatto su desktop o mobile. La rubrica resta su quel dispositivo ed è inclusa nei backup di Meron.
+
+Se hai già un file di contatti, apri **Contatti → Gestisci rubriche… → Importa vCard…** per portarlo in Meron. Usa **Esporta vCard…** per salvare un file `.vcf` da aprire in un’altra app di contatti.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-local-address-book.webp"
+  darkSrc="/screenshots/blog/meron-065-local-address-book-dark.webp"
+  alt="Pannello delle rubriche con una rubrica locale di quattro contatti e pulsanti per importare ed esportare vCard"
+  width={2560}
+  height={1600}
+/>
+
+Apri **Solo nella tua posta** per trovare le persone di cui Meron conosce l’indirizzo dalle tue email. Da lì puoi salvare qualcuno in una rubrica o spostare le sue note di contatto nella tua rubrica locale. Anche l’elenco delle conversazioni di ogni contatto si aggiorna non appena sposti o elimini un messaggio.
+
+</PostSection>
+
+<PostSection>
+
+## Scegli chi compare quando indirizzi un messaggio
+
+Se digitando un nome compaiono troppi indirizzi, apri **Impostazioni → Compositore → Suggerisci destinatari da** su desktop o mobile. I contatti salvati sono sempre inclusi. Usa questa impostazione per decidere quali altri indirizzi possono comparire.
+
+- **Tutta la tua posta** include gli indirizzi della posta in arrivo e in uscita.
+- **Persone a cui hai scritto** aggiunge solo gli indirizzi a cui hai inviato email.
+- **Solo rubriche** limita i suggerimenti ai contatti salvati e ai tuoi indirizzi.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-recipient-suggestions.webp"
+  darkSrc="/screenshots/blog/meron-065-recipient-suggestions-dark.webp"
+  alt="Impostazioni del compositore con il menu Suggerisci destinatari da aperto, tutte e tre le opzioni visibili e Persone a cui hai scritto selezionata"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Trasforma il testo selezionato in un link
+
+Nel compositore desktop o nella risposta rapida, evidenzia parole come “review agenda” e incolla l’URL per collegarle in un solo passaggio. Per aprire la finestra del link e modificare tu stesso i campi **Testo** e **URL del collegamento**, premi <Key>⌘K</Key> su macOS o <Key>Ctrl+K</Key> su Windows e Linux. Puoi anche aprire la finestra senza selezione e compilare entrambi i campi per inserire un nuovo link.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-composer-link.webp"
+  darkSrc="/screenshots/blog/meron-065-composer-link-dark.webp"
+  alt="Finestra del link nella bozza Design review notes con review agenda nel campo Testo e un URL di esempio nel campo URL del collegamento"
+  width={2560}
+  height={1600}
+/>
+
+Usa <Key>⌘⇧V</Key> o <Key>Ctrl+Shift+V</Key> per incollare l’URL come testo. Nelle bozze in testo semplice, la scorciatoia del link e l’incolla-per-collegare inseriscono l’etichetta seguita dall’URL tra parentesi.
+
+</PostSection>
+
+<PostSection>
+
+## Ingrandisci il testo e consulta le intestazioni dei messaggi su mobile
+
+Su Android e iOS, apri **Impostazioni → Generale → Dimensione del testo** per scalare il testo di tutto Meron dall’80% al 130% della dimensione impostata sul dispositivo. **Impostazioni → Messaggi → Dimensione del testo dei messaggi** regola separatamente il corpo dei messaggi.
+
+Per consultare le intestazioni grezze di un messaggio o verificarne i risultati di autenticazione, apri il menu del messaggio e scegli **Mostra originale**. Tocca **Salva come .eml** per esportare il file del messaggio originale.
+
+</PostSection>
+
+<PostSection>
+
+## Altri miglioramenti
+
+- **Lingue.** Il thailandese è ora disponibile su desktop e mobile, e le traduzioni in ungherese sono state aggiornate.
+- **Linux.** Le build desktop usano ora GTK 4 e WebKitGTK 6.0. Le dock possono associare le finestre al launcher corretto per ogni edizione di Meron, e il pacchetto Snap è stato aggiornato.
+- **Impostazioni proxy.** Ogni dispositivo mantiene le proprie impostazioni proxy quando usi Meron Sync.
+- **Desktop e web.** La barra degli strumenti della conversazione su desktop ha ora uno stile a vetro smerigliato, e la versione web può scegliere e salvare file tramite il browser. Gli allegati su desktop vengono ora trasferiti come file.
+- **MCP su desktop.** Il nuovo strumento `open_message` permette agli agenti connessi di portare in primo piano un thread o un messaggio nella finestra principale o in una finestra di lettura separata.
+- **Compatibilità della posta.** Mailvelope legge in modo affidabile i messaggi cifrati di Meron, i fogli di stile citati non influiscono più su risposte e inoltri, e i nomi contenenti virgole restano uniti nei campi dei destinatari.
+
+Consulta il [changelog completo](/changelog) per tutte le modifiche.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Scarica Meron 0.6.5"
+  text="Scarica Meron per desktop o mobile. Meron è gratuito e open source."
+  download="Scarica Meron"
+  changelog="Vedi il changelog"
+  github="GitHub Releases"
+/>

@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-5"
+version: "0.6.5"
+title: "Meron 0.6.5 adds an address book that stays on your device"
+publishedAt: "2026-12-08"
+readingTime: "3 min read"
+summary: "Import and export contacts with vCard, choose who appears in recipient suggestions, and add links with a shortcut on desktop. On mobile, adjust app text size and view a message’s original source."
+highlights:
+  - "Keep a local address book on desktop and mobile"
+  - "Choose which addresses Meron suggests as you type"
+  - "Link selected text by pasting a URL in the desktop composer"
+  - "Adjust app text size and open Show original on mobile"
+image: "/screenshots/blog/meron-065-local-address-book.webp"
+releaseBadge: "Release · v0.6.5"
+---
+
+<PostSection>
+
+## Keep an address book on your device
+
+You can now save contacts right in Meron, even if your email provider doesn’t offer contact sync. Choose **Local address book** when saving a contact on desktop or mobile. The address book stays on that device and is included in Meron backups.
+
+If you already have a contacts file, open **Contacts → Manage address books… → Import vCard…** to bring it into Meron. Use **Export vCard…** to save a `.vcf` file you can open in another contacts app.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-local-address-book.webp"
+  darkSrc="/screenshots/blog/meron-065-local-address-book-dark.webp"
+  alt="Address books panel showing a Local address book with four contacts and buttons to import and export vCards"
+  width={2560}
+  height={1600}
+/>
+
+Open **Only in your mail** to find people whose addresses Meron knows from email. From there, you can save someone to an address book or move their contact notes into your local address book. The conversation list for each contact also updates as soon as you move or delete a message.
+
+</PostSection>
+
+<PostSection>
+
+## Choose who comes up when you address a message
+
+If typing a name brings up too many addresses, open **Settings → Composer → Suggest recipients from** on desktop or mobile. Your saved contacts are always eligible. Use this setting to decide which other addresses can appear.
+
+- **All your mail** includes addresses from incoming and outgoing mail.
+- **People you’ve written to** adds only addresses you’ve sent mail to.
+- **Address books only** limits suggestions to saved contacts and your own addresses.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-recipient-suggestions.webp"
+  darkSrc="/screenshots/blog/meron-065-recipient-suggestions-dark.webp"
+  alt="Composer settings with the Suggest recipients from menu open, all three options visible, and People you’ve written to selected"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Turn selected text into a link
+
+In the desktop composer or quick reply, highlight words such as “review agenda” and paste the URL to link them in one step. To open the link dialog and edit the **Text** and **Link URL** fields yourself, press <Key>⌘K</Key> on macOS or <Key>Ctrl+K</Key> on Windows and Linux. You can also open the dialog with no selection and enter both fields to insert a new link.
+
+<BlogImage
+  src="/screenshots/blog/meron-065-composer-link.webp"
+  darkSrc="/screenshots/blog/meron-065-composer-link-dark.webp"
+  alt="Link dialog in the Design review notes draft with review agenda in the Text field and an example URL in the Link URL field"
+  width={2560}
+  height={1600}
+/>
+
+Use <Key>⌘⇧V</Key> or <Key>Ctrl+Shift+V</Key> to paste the URL as text. In plain-text drafts, the link shortcut and paste-to-link insert the label followed by the URL in parentheses.
+
+</PostSection>
+
+<PostSection>
+
+## Enlarge text and look at message headers on mobile
+
+On Android and iOS, open **Settings → General → Text size** to scale text throughout Meron from 80% to 130% of the size set by your device. **Settings → Messages → Message text size** adjusts message bodies separately.
+
+To look up a message’s raw headers or check its authentication results, open the message menu and choose **Show original**. Tap **Save as .eml** to export the original message file.
+
+</PostSection>
+
+<PostSection>
+
+## More improvements
+
+- **Languages.** Thai is now available on desktop and mobile, and Hungarian translations have been updated.
+- **Linux.** Desktop builds now use GTK 4 and WebKitGTK 6.0. Docks can match windows to the correct launcher for each Meron edition, and Snap packaging has been updated.
+- **Proxy settings.** Each device keeps its own proxy settings when you use Meron Sync.
+- **Desktop and web.** The desktop conversation toolbar now uses a frosted glass style, and the web build can pick and save files through the browser. Desktop attachments now pass through as files.
+- **Desktop MCP.** The new `open_message` tool lets connected agents bring a thread or message forward in the main window or a separate reader window.
+- **Mail compatibility.** Mailvelope can read Meron’s encrypted messages reliably, quoted stylesheets no longer affect replies and forwards, and names containing commas stay together in recipient fields.
+
+See the [full changelog](/changelog) for all the changes.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Get Meron 0.6.5"
+  text="Download Meron for desktop or mobile. Meron is free and open source."
+  download="Download Meron"
+  changelog="View changelog"
+  github="GitHub releases"
+/>

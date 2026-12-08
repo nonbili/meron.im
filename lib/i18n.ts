@@ -17,6 +17,7 @@ import pt from "./locales/pt.json";
 import pt_BR from "./locales/pt_BR.json";
 import ru from "./locales/ru.json";
 import sv from "./locales/sv.json";
+import th from "./locales/th.json";
 import tr from "./locales/tr.json";
 import uk from "./locales/uk.json";
 import vi from "./locales/vi.json";
@@ -25,7 +26,7 @@ import zh_Hant from "./locales/zh_Hant.json";
 
 export const locales = [
   "ar", "de", "el", "en", "es", "et", "fr", "hu", "id", "it", "ja", "ko",
-  "lv", "nl", "pl", "pt", "pt_BR", "ru", "sv", "tr", "uk", "vi", "zh_Hans", "zh_Hant"
+  "lv", "nl", "pl", "pt", "pt_BR", "ru", "sv", "th", "tr", "uk", "vi", "zh_Hans", "zh_Hant"
 ] as const;
 
 export type Locale = (typeof locales)[number];
@@ -52,6 +53,7 @@ export const localeNames: Record<Locale, string> = {
   pt_BR: "Português (Brasil)",
   ru: "Русский",
   sv: "Svenska",
+  th: "ไทย",
   tr: "Türkçe",
   uk: "Українська",
   vi: "Tiếng Việt",
@@ -61,7 +63,7 @@ export const localeNames: Record<Locale, string> = {
 
 const dictionaries: Record<Locale, Record<string, string>> = {
   ar, de, el, en, es, et, fr, hu, id, it, ja, ko,
-  lv, nl, pl, pt, pt_BR, ru, sv, tr, uk, vi, zh_Hans, zh_Hant
+  lv, nl, pl, pt, pt_BR, ru, sv, th, tr, uk, vi, zh_Hans, zh_Hant
 };
 
 export function getTranslations(locale: Locale) {

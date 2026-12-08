@@ -31,9 +31,9 @@ export const DOWNLOADS: Record<"macOS" | "Windows" | "Linux" | "Mobile", readonl
     { label: "Tarball (.tar.gz)", file: "meron-linux-amd64.tar.gz" },
   ],
   Mobile: [
+    { label: "App Store", url: "https://apps.apple.com/us/app/meron-mail/id6782740236" },
     { label: "Google Play", url: "https://play.google.com/store/apps/details?id=jp.nonbili.meron" },
     { label: "F-Droid", url: "https://f-droid.org/packages/jp.nonbili.meron/" },
-    { label: "App Store", url: "https://apps.apple.com/us/app/meron-mail/id6782740236" },
   ],
 };
 

@@ -17,7 +17,7 @@ export async function generateMetadata(
   const { t } = getTranslations(locale);
   return {
     title: `${t("terms.title")}: Meron`,
-    description: "Terms of Service for Meron. Read our conditions of use, software license details, and disclaimer policies.",
+    description: "The terms for using Meron, including its license and warranty disclaimer.",
   };
 }
 

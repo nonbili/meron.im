@@ -27,7 +27,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         <section id="features" className="mx-auto max-w-6xl px-5 py-24">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-semibold uppercase tracking-wider text-accent">
-              {t("features.eyebrow")}
+              {t("nav.features")}
             </p>
             <h2 className="mt-4 text-balance text-3xl font-bold tracking-tight text-foreground md:text-4xl">
               {t("features.title")}

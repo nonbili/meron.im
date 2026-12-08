@@ -12,7 +12,7 @@ const inter = Inter({
 const siteUrl = "https://meron.im";
 const title = "Meron: The one-in-a-melon open source and cross-platform email client";
 const description =
-  "The one-in-a-melon open source and cross-platform email client. Calm and local-first, with a chat-style unified inbox, Kanban board with saved searches and tags, inbox & sent-mail rules, local calendar, OpenPGP encryption, and beautiful themes on macOS, Windows, Linux, iOS, and Android.";
+  "A free, open source email client for macOS, Windows, Linux, iOS, and Android. Read mail as conversations, sort it on a Kanban board, automate it with rules, and encrypt it with OpenPGP. Your mail stays on your device.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

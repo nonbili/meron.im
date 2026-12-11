@@ -1,0 +1,90 @@
+---
+title: "Exchange-fiókok DavMaillel"
+summary: "Használj olyan Exchange-fiókot is, amely csak a webes Outlookot kínálja, a DavMail helyi IMAP- és SMTP-átjáróként való futtatásával."
+section: "Fiókok"
+order: 1
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+A Meron IMAP-on és SMTP-n keresztül kapcsolódik a levelezéshez. Sok szervezet úgy üzemelteti a Microsoft Exchange-et, hogy az IMAP és az SMTP ki van kapcsolva vagy le van tiltva, és csak a webes Outlook (OWA) és az Exchange Web Services (EWS) érhető el HTTPS-en keresztül. A [DavMail](https://davmail.sourceforge.net/) ezt a hiányt pótolja. A számítógépeden fut, EWS-en keresztül kommunikál az Exchange-dzsel, és a saját gépeden IMAP-ot és SMTP-t kínál, amelyhez a Meron kapcsolódhat.
+
+```text
+Meron  ──IMAP/SMTP (this computer)──▶  DavMail  ──EWS over HTTPS──▶  Exchange
+```
+
+Ezt a beállítást egy helyben üzemeltetett Exchange-kiszolgálóval teszteltük, amely minden IMAP- és SMTP-portot letilt.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## A DavMail telepítése
+
+A legtöbb Linux-disztribúció csomagként kínálja a DavMailt, például `apt install davmail` vagy `dnf install davmail`. Windowsra és macOS-re töltsd le a [DavMail webhelyéről](https://davmail.sourceforge.net/download.html).
+
+## A DavMail beállítása
+
+Ments el egy ehhez hasonló `davmail.properties` fájlt, és a `mail.example.org` helyére írd a szervezeted Exchange-kiszolgálóját:
+
+```properties
+davmail.server=true
+davmail.mode=EWS
+# The EWS endpoint. The /owa/ address also works, but its form-based
+# sign-in is less reliable.
+davmail.url=https://mail.example.org/EWS/Exchange.asmx
+
+# Ports only this computer can reach
+davmail.imapPort=1143
+davmail.smtpPort=1025
+davmail.allowRemote=false
+davmail.bindAddress=127.0.0.1
+
+# Approximate message sizes make folder lists much faster over EWS.
+davmail.imapAlwaysApproxMsgSize=true
+# Lets Meron receive new mail right away instead of checking periodically.
+davmail.imapIdleDelay=1
+```
+
+Indítsd el a `davmail /path/to/davmail.properties` paranccsal. Ha folyamatosan futtatni szeretnéd, indítsd szolgáltatásként. Linuxon jól működik egy systemd felhasználói egység ezzel: `ExecStart=/usr/bin/davmail %h/.davmail.properties`.
+
+</PostSection>
+
+<PostSection>
+
+## A fiók hozzáadása a Meronban
+
+Adj hozzá egy levelezőfiókot, és add meg kézzel a kiszolgáló beállításait, mert a Meron nem tudja felismerni a számítógépeden futó átjárót.
+
+- **Bejövő (IMAP):** kiszolgáló `127.0.0.1`, port `1143`, titkosítás **Nincs**.
+- **Kimenő (SMTP):** kiszolgáló `127.0.0.1`, port `1025`, titkosítás **Nincs**.
+- **Felhasználónév:** az e-mail-címed, vagy `DOMAIN\user`, ha így jelentkezel be a webes Outlookba. Mindkét kiszolgálónál ugyanazt használd.
+- **Jelszó:** az Exchange-jelszavad, mindkét kiszolgálóhoz.
+
+A titkosítás nélküli kapcsolat itt biztonságos. Ezek a kapcsolatok soha nem hagyják el a számítógépedet, a DavMail pedig HTTPS-en keresztül kapcsolódik az Exchange-hez. A DavMail továbbítja a jelszavadat az Exchange-nek, és csak a Meron tárolja.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Hibaelhárítás
+
+### A levelek lassan érkeznek, vagy a Meron „Nem sikerült csatlakozni… újrapróbálkozás” üzenetet mutat
+
+A DavMail a fejlécek megjelenítéséhez minden üzenetet teljes egészében letölt az Exchange-ből, ezért egy nagy mappa szinkronizálása sokkal tovább tart, mint közvetlen IMAP-kapcsolattal. Ez túllépheti azt a 30 másodpercet, amelyet a Meron alapértelmezés szerint mappánként enged, és a naplóban ez látható: `sync <folder>: timed out after 30s`.
+
+Adj több időt mappánként a `MERON_SYNC_TIMEOUT` környezeti változóval, másodpercben megadva. Például állítsd be a `MERON_SYNC_TIMEOUT=300` értéket a Meron indítása előtt. A Flatpakhoz:
+
+```sh
+flatpak override --user jp.nonbili.meron --env=MERON_SYNC_TIMEOUT=300
+```
+
+### A bejelentkezés a Meronban sikertelen, de a webes Outlookban működik
+
+Próbáld meg a felhasználónevet `DOMAIN\user` formában, és ellenőrizd, hogy a `davmail.url` végződése `/EWS/Exchange.asmx`, nem pedig `/owa/`. A DavMail naplója, amelyet a `davmail.logFilePath` beállítással adhatsz meg, megmutatja, hogyan válaszolt az Exchange.
+
+### Naptárak és névjegyek
+
+Ez a beállítás csak a levelezésre vonatkozik. A DavMail az Exchange-naptárakat és -névjegyeket is ki tudja szolgálni, de a Meron ezeket nem a DavMailen keresztül használja.
+
+</PostSection>

@@ -51,7 +51,7 @@ O Meron verifica os e-mails já armazenados neste dispositivo. Para uma regra de
 
 </PostSection>
 
-<PostSection>
+<PostSection id="choose-what-matches">
 
 ## Escolher o que corresponde
 
@@ -67,13 +67,15 @@ Para etiquetar e-mails usando lógica E/OU aninhada, como `(A AND B) OR (C AND D
 
 As regras de e-mails recebidos podem atuar em mensagens que chegam a qualquer pasta sincronizada por este dispositivo, exceto Enviados, Rascunhos, Lixeira e Spam. Use **Pasta** para selecionar uma pasta onde seu provedor arquiva e-mails.
 
-**Corpo** e **Assunto ou corpo** aguardam o download da mensagem. O Meron ignora mensagens cujo corpo nunca é baixado ou cujo conteúdo criptografado não consegue abrir, mesmo em comparações negativas.
+**Corpo** e **Assunto ou corpo** aguardam o download da mensagem. A sincronização baixa os corpos que essas regras estão aguardando, então **Imediatamente** significa assim que o corpo chegar. Quando uma regra **Imediatamente** verifica o corpo, as outras regras **Imediatamente** dessa conta também o aguardam, para que continuem sendo executadas juntas e na ordem definida. O Meron ignora mensagens cujo corpo nunca é baixado ou cujo conteúdo criptografado não consegue abrir, mesmo em comparações negativas. Regras de e-mails enviados não podem verificar o corpo.
 
 ### Padrões e opções de texto
 
-**corresponde ao padrão** e **não corresponde ao padrão** tratam o valor inteiro como uma expressão regular sem distinção entre maiúsculas e minúsculas. Por exemplo, `^order #\d{5}` corresponde a um assunto que comece com “order #” seguido de cinco dígitos. Vírgulas são partes literais de um padrão. O Meron valida os padrões quando você salva. Para sintaxe e recursos compatíveis, consulte a [referência de regex do Rust](https://docs.rs/regex/latest/regex/#syntax).
+**corresponde ao padrão** e **não corresponde ao padrão** tratam o valor inteiro como uma expressão regular sem distinção entre maiúsculas e minúsculas. Por exemplo, `^order #\d{5}` corresponde a um assunto que comece com “order #” seguido de cinco dígitos. Vírgulas são partes literais de um padrão. **De** é verificado em relação ao nome do remetente, ao endereço dele e aos dois juntos no formato `Name <address>`. **Para** verifica cada destinatário em Para e Cc da mesma forma, e **Nome do anexo** verifica o nome de arquivo de cada anexo. O Meron valida os padrões quando você salva. Os padrões não são compatíveis com lookaround nem com referências anteriores (backreferences). Para sintaxe e recursos compatíveis, consulte a [referência de regex do Rust](https://docs.rs/regex/latest/regex/#syntax).
 
-Use **Ignorar acentos** para corresponder textos como “Łódź” com `lodz` em uma comparação de texto ou padrão. Para **Corpo** e **Assunto ou corpo**, use **Ignorar texto citado** para excluir mensagens anteriores citadas em respostas. O Meron mantém o conteúdo citado de encaminhamentos.
+Use **Ignorar acentos** para corresponder textos como “Łódź” com `lodz`, ou “Straße” com `strasse`, em uma comparação de texto ou padrão. Para **Corpo** e **Assunto ou corpo**, use **Ignorar texto citado** para verificar apenas o que o remetente escreveu, deixando de fora mensagens anteriores citadas em respostas e linhas citadas com `>` em respostas intercaladas. O Meron mantém o conteúdo citado de encaminhamentos, já que é isso que eles repassam.
+
+Uma regra salva antes de as condições virarem linhas mantém qualquer pesquisa que o Meron não consegue dividir em linhas como uma única linha **Pesquisa**, que funciona como a caixa de pesquisa nos cabeçalhos.
 
 </PostSection>
 
@@ -86,7 +88,7 @@ Em **Quando executar**, escolha quando uma regra de e-mails recebidos atua. Info
 - **Imediatamente** é executada quando chega um novo e-mail. Regras que verificam o corpo aguardam o download.
 - **Após chegar** inicia a espera quando este dispositivo vê a nova mensagem chegar.
 - **Após ser lida** inicia a espera quando este dispositivo vê a mensagem mudar de não lida para lida, incluindo alterações sincronizadas de outros aplicativos. Marcá-la como não lida cancela a espera. Lê-la novamente inicia um novo atraso.
-- **Quando tiver mais de** usa a data do e-mail. Isso pode incluir e-mails mais antigos que já estão na Caixa de entrada.
+- **Quando tiver mais de** usa a data do e-mail. Isso pode incluir e-mails mais antigos que já estão na Caixa de entrada. E-mails sem uma data legível são ignorados.
 
 Para limpar códigos de login, defina **Assunto** como **contém** `Sign-in code`. Escolha **Após ser lida**, defina a espera como **5 minutos** e escolha **Mover para → Lixeira**. Adicione uma condição **De** se quiser limitar a um serviço específico.
 
@@ -100,7 +102,9 @@ Para limpar códigos de login, defina **Assunto** como **contém** `Sign-in code
 
 Para arquivar newsletters, faça corresponder o remetente ou a pasta da lista de e-mails, escolha **Quando tiver mais de**, defina a idade como **30 dias** e escolha **Mover para → Arquivo**.
 
-O Meron verifica as regras durante a sincronização. Se o dispositivo estiver offline ou o aplicativo estiver fechado quando uma regra deveria atuar, ela pode ser executada em uma sincronização posterior. O download inicial da caixa de correio não inicia temporizadores de chegada nem de leitura para e-mails existentes.
+O Meron verifica as regras durante a sincronização. Se o dispositivo estiver offline ou o aplicativo estiver fechado quando uma regra deveria atuar, ela pode ser executada em uma sincronização posterior. Os temporizadores são mantidos após reiniciar. O download inicial da caixa de correio não inicia temporizadores de chegada nem de leitura para e-mails existentes.
+
+As condições e as contas são verificadas quando a regra deve atuar, então editar ou desativar uma regra antes disso altera o que ela faz. Regras de chegada e de leitura só contam eventos posteriores à criação da regra, à sua reativação, à adição de contas a ela ou à alteração da sua temporização. Cada regra com atraso atua no máximo uma vez por mensagem. Depois que uma ação entra na fila, se ela falhar, o Meron tenta novamente em sincronizações posteriores, até cinco vezes, e mostra as falhas em **Atividade recente**.
 
 </PostSection>
 
@@ -113,12 +117,12 @@ Cada regra precisa de pelo menos uma ação. Escolha **Adicionar ação** para c
 - **Adicionar etiquetas** aplica uma ou mais etiquetas. As etiquetas são sincronizadas com o servidor de e-mail e funcionam com as colunas do quadro Kanban.
 - **Marcar como lida** e **Marcar com estrela** atualizam a mensagem na pasta atual.
 - **Copiar para** adiciona uma cópia em outra pasta, incluindo pastas em outras contas.
-- **Mover para** move a mensagem para Arquivo, Lixeira ou outra pasta, incluindo pastas em outras contas. Movimentações automáticas para a Lixeira acontecem sem pedido de confirmação.
+- **Mover para** move a mensagem para Arquivo, Lixeira ou outra pasta, incluindo pastas em outras contas. Mover para outra conta copia a mensagem para lá e depois move o original para a Lixeira. Movimentações automáticas para a Lixeira acontecem sem pedido de confirmação.
 - **Encaminhar para** envia a mensagem original como anexo para um ou mais endereços.
 
 O Meron encaminha a partir da conta que recebeu a mensagem e envia o encaminhamento durante a sincronização. Para encaminhamentos que funcionem mesmo quando o Meron estiver fechado, use as configurações de encaminhamento do seu provedor de e-mail.
 
-No desktop, você pode selecionar uma pasta em **Pastas locais** para **Copiar para** ou **Mover para**. Copiar mantém o original no servidor. Mover salva uma cópia no seu computador primeiro e depois move o original do servidor para a Lixeira.
+No desktop, você pode selecionar uma pasta em **Pastas locais** para **Copiar para** ou **Mover para**, para e-mails recebidos ou enviados. Copiar mantém o original no servidor. Mover salva uma cópia no seu computador e a verifica primeiro, e depois move o original do servidor para a Lixeira. Depois que a Lixeira do servidor é esvaziada, a mensagem continua neste computador e em todos os backups das Pastas locais que você fizer.
 
 <BlogImage
   src="/screenshots/blog/meron-062-rule-actions.webp"
@@ -130,13 +134,29 @@ No desktop, você pode selecionar uma pasta em **Pastas locais** para **Copiar p
 
 </PostSection>
 
-<PostSection>
+<PostSection id="sent-mail">
 
 ## Organizar os e-mails que você envia
 
-Em **Executar em**, escolha **E-mails que envio** para etiquetar, marcar com estrela ou copiar e-mails enviados. Essas regras usam condições de cabeçalho e status da mensagem. Por exemplo, faça corresponder o endereço de um cliente com **Para** e copie suas mensagens para uma pasta de projeto mantendo os originais em Enviados.
+Em **Executar em**, escolha **E-mails que envio** para etiquetar, marcar com estrela, copiar ou mover e-mails enviados. Essas regras usam condições de cabeçalho e status da mensagem. Por exemplo, faça corresponder o endereço de um cliente com **Para** e copie suas mensagens para uma pasta de projeto mantendo os originais em Enviados. Regras de e-mails enviados não podem marcar mensagens como lidas nem encaminhá-las.
 
-As regras de e-mails enviados são executadas imediatamente quando novas mensagens aparecem em Enviados, incluindo mensagens enviadas de outro aplicativo. Use **Executar em e-mails existentes** para aplicar uma regra a mensagens já armazenadas em Enviados.
+As regras de e-mails enviados são executadas imediatamente quando novas mensagens aparecem em Enviados, incluindo mensagens enviadas de outro aplicativo. E-mails que já estavam em Enviados quando a pasta foi baixada pela primeira vez não contam como recém-enviados. Use **Executar nos e-mails existentes** para aplicar uma regra a mensagens já armazenadas em Enviados. Regras de e-mails recebidos nunca são executadas em Enviados, e regras de e-mails enviados nunca são executadas em nenhum outro lugar.
+
+### Mover e-mails enviados para outra conta
+
+Se uma conta tiver pouco espaço de armazenamento, uma regra de e-mails enviados pode mover o que você envia para uma pasta em outra conta, como a pasta Enviados de uma conta de arquivo, ou para uma pasta em **Pastas locais** no desktop. Ela não pode mover e-mails enviados dentro da própria conta, nem para Arquivo ou Lixeira.
+
+Ao mover para outra conta de e-mail, defina **Aplica-se a** como **Contas selecionadas** e escolha apenas as contas de onde você quer mover, deixando de fora a conta de destino. O Meron não ativa regras que moveriam e-mails enviados de volta para uma conta de onde vieram, como de uma conta para outra e de volta.
+
+O Meron nunca exclui o original definitivamente. Em vez disso, ele:
+
+1. Copia a mensagem inteira como foi enviada, para que os cabeçalhos Message-ID, In-Reply-To e References, o conteúdo e os anexos fiquem inalterados e ela continue na mesma conversa.
+2. Lê a cópia de volta no destino. Se a cópia ou essa verificação falhar, o original continua em Enviados, o erro aparece em **Atividade recente** e o Meron tenta novamente em sincronizações posteriores.
+3. Move o original para a Lixeira dessa conta. A limpeza da Lixeira feita pelo seu provedor, ou esvaziar a Lixeira você mesmo, libera o espaço.
+
+Antes de cada tentativa, o Meron procura uma cópia que já esteja no destino, para que uma conexão perdida ou uma reinicialização não crie uma duplicata. Mensagens sem Message-ID não podem ser verificadas dessa forma, então o Meron não as move e registra isso em **Atividade recente**.
+
+A regra só vê e-mails que aparecem em Enviados, então seu provedor ou o Meron precisa salvar uma cópia lá quando você envia.
 
 </PostSection>
 

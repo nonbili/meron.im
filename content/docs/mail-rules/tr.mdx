@@ -51,7 +51,7 @@ Meron bu cihazda halihazırda saklanan e-postaları kontrol eder. Gelen e-posta 
 
 </PostSection>
 
-<PostSection>
+<PostSection id="choose-what-matches">
 
 ## Nelerin eşleşeceğini seçin
 
@@ -67,13 +67,15 @@ Her koşul iletinin bir bölümünü kontrol eder. Birden fazla koşulda, her sa
 
 Gelen e-posta kuralları, Gönderilenler, Taslaklar, Çöp Kutusu ve İstenmeyen dışında bu cihazın senkronize ettiği herhangi bir klasöre ulaşan e-postalarda çalışabilir. Sağlayıcınızın e-postaları yerleştirdiği bir klasörü hedeflemek için **Klasör** koşulunu kullanın.
 
-**Gövde** ve **Konu veya gövde** koşulları iletinin indirilmesini bekler. Meron, olumsuz karşılaştırmalarda bile gövdesi hiç indirilmeyen veya şifreli içeriği açılamayan iletileri atlar.
+**Gövde** ve **Konu veya gövde** koşulları iletinin indirilmesini bekler. Senkronizasyon, bu kuralların beklediği gövdeleri indirir; bu nedenle **Hemen**, gövde gelir gelmez anlamına gelir. Bir **Hemen** kuralı gövdeyi kontrol ettiğinde, o hesaptaki diğer **Hemen** kuralları da onu bekler; böylece yine birlikte ve sırayla çalışırlar. Meron, olumsuz karşılaştırmalarda bile gövdesi hiç indirilmeyen veya şifreli içeriği açılamayan iletileri atlar. Gönderilen e-posta kuralları gövdeyi kontrol edemez.
 
 ### Kalıplar ve metin seçenekleri
 
-**kalıpla eşleşir** ve **kalıpla eşleşmez**, tüm değeri büyük/küçük harf duyarsız tek bir düzenli ifade olarak ele alır. Örneğin `^order #\d{5}`, “order #” ile başlayıp ardından beş rakam gelen bir konuyla eşleşir. Virgüller kalıbın birebir parçasıdır. Meron kaydettiğinizde kalıpları doğrular. Sözdizimi ve desteklenen özellikler için [Rust regex başvuru kılavuzuna](https://docs.rs/regex/latest/regex/#syntax) bakın.
+**kalıpla eşleşir** ve **kalıpla eşleşmez**, tüm değeri büyük/küçük harf duyarsız tek bir düzenli ifade olarak ele alır. Örneğin `^order #\d{5}`, “order #” ile başlayıp ardından beş rakam gelen bir konuyla eşleşir. Virgüller kalıbın birebir parçasıdır. **Kimden**, gönderenin adına, adresine ve ikisinin `Ad <adres>` biçimindeki birleşimine göre kontrol edilir. **Kime**, her Kime ve Bilgi (Cc) alıcısını aynı şekilde kontrol eder; **Ek adı** ise her ekin dosya adını kontrol eder. Meron kaydettiğinizde kalıpları doğrular. Kalıplar ileri/geri bakma (lookaround) ve geri başvuruları desteklemez. Sözdizimi ve desteklenen özellikler için [Rust regex başvuru kılavuzuna](https://docs.rs/regex/latest/regex/#syntax) bakın.
 
-Metin karşılaştırmasında veya kalıpta “Łódź” gibi metinleri `lodz` ile eşleştirmek için **Aksanları yoksay** seçeneğini kullanın. **Gövde** ve **Konu veya gövde** için yanıtlarda alıntılanan önceki iletileri hariç tutmak üzere **Alıntılanan metni atla** seçeneğini kullanın. Meron, iletilen (yönlendirilen) e-postaların alıntılanan içeriğini korur.
+Metin karşılaştırmasında veya kalıpta “Łódź” gibi metinleri `lodz` ile ya da “Straße” metnini `strasse` ile eşleştirmek için **Aksanları yok say** seçeneğini kullanın. **Gövde** ve **Konu veya gövde** için yalnızca gönderenin yazdıklarını kontrol etmek üzere **Alıntılanan metni atla** seçeneğini kullanın; bu, yanıtlarda alıntılanan önceki iletileri ve satır içi yanıtlarda `>` ile alıntılanan satırları hariç tutar. Meron, iletilen (yönlendirilen) e-postaların alıntılanan içeriğini korur, çünkü bu e-postaların aktardığı şey odur.
+
+Koşullar satırlara ayrılmadan önce kaydedilmiş bir kural, Meron'un satırlara bölemediği aramaları tek bir **Arama** satırı olarak korur; bu satır, arama kutusunun başlıklarda çalıştığı gibi çalışır.
 
 </PostSection>
 
@@ -86,7 +88,7 @@ Metin karşılaştırmasında veya kalıpta “Łódź” gibi metinleri `lodz` 
 - **Hemen**, yeni e-posta geldiğinde çalışır. Gövdeyi kontrol eden kurallar gövdenin indirilmesini bekler.
 - **Geldikten sonra**, bu cihaz yeni iletinin geldiğini gördüğünde beklemeyi başlatır.
 - **Okunduktan sonra**, bu cihaz iletinin okunmamış durumundan okunmuş durumuna geçtiğini gördüğünde (diğer uygulamalardan senkronize edilen değişiklikler dahil) beklemeyi başlatır. İletiyi okunmamış olarak işaretlemek beklemeyi iptal eder. Tekrar okumak yeni bir gecikme başlatır.
-- **Şundan eski olduğunda**, e-postadaki tarihi kullanır. Gelen Kutusu'nda halihazırda bulunan daha eski e-postaları da kapsayabilir.
+- **Şundan eskiyse**, e-postadaki tarihi kullanır. Gelen Kutusu'nda halihazırda bulunan daha eski e-postaları da kapsayabilir. Tarihi okunamayan e-postalar atlanır.
 
 Oturum açma kodlarını temizlemek için **Konu** alanını **içerir** `Sign-in code` olarak ayarlayın. **Okunduktan sonra** seçeneğini seçin, bekleme süresini **5 dakika** yapın ve **Taşı → Çöp Kutusu** eylemini seçin. Belirli bir hizmetle sınırlamak isterseniz bir **Kimden** koşulu ekleyin.
 
@@ -100,7 +102,9 @@ Oturum açma kodlarını temizlemek için **Konu** alanını **içerir** `Sign-i
 
 Bültenleri arşivlemek için göndereni veya posta listesi klasörünü eşleştirin, **Şundan eski olduğunda** seçeneğini seçin, süreyi **30 gün** yapın ve **Taşı → Arşiv** eylemini seçin.
 
-Meron kuralları senkronizasyon sırasında kontrol eder. Bir kuralın çalışma zamanı geldiğinde cihaz çevrimdışıysa veya uygulama kapalıysa kural daha sonraki bir senkronizasyonda çalışabilir. İlk posta kutusu indirmesi, mevcut e-postalar için geliş veya okuma zamanlayıcılarını başlatmaz.
+Meron kuralları senkronizasyon sırasında kontrol eder. Bir kuralın çalışma zamanı geldiğinde cihaz çevrimdışıysa veya uygulama kapalıysa kural daha sonraki bir senkronizasyonda çalışabilir. Zamanlayıcılar yeniden başlatmalardan sonra da korunur. İlk posta kutusu indirmesi, mevcut e-postalar için geliş veya okuma zamanlayıcılarını başlatmaz.
+
+Koşullar ve hesaplar, kuralın çalışma zamanı geldiğinde kontrol edilir; bu nedenle bir kuralı o zamandan önce düzenlemek veya kapatmak, ne yapacağını değiştirir. Geliş ve okuma kuralları yalnızca kuralı oluşturmanızdan, yeniden açmanızdan, kurala hesap eklemenizden veya zamanlamasını değiştirmenizden sonraki olayları sayar. Her gecikmeli kural bir iletiye en fazla bir kez uygulanır. Bir eylem sıraya alındıktan sonra başarısız olursa Meron bunu sonraki senkronizasyonlarda en fazla beş kez yeniden dener ve hataları **Son etkinlikler** bölümünde gösterir.
 
 </PostSection>
 
@@ -113,12 +117,12 @@ Her kural için en az bir eylem gerekir. Bir faturayı etiketleyip bir klasöre 
 - **Etiket ekle** bir veya daha fazla etiket uygular. Etiketler posta sunucunuzla senkronize olur ve Kanban panosu sütunlarıyla birlikte çalışır.
 - **Okundu olarak işaretle** ve **Yıldızla** iletiyi bulunduğu klasörde günceller.
 - **Kopyala**, başka hesaplardaki klasörler dahil başka bir klasöre bir kopya ekler.
-- **Taşı**, iletiyi Arşiv'e, Çöp Kutusu'na veya başka hesaplardaki klasörler dahil başka bir klasöre taşır. Çöp Kutusu'na otomatik taşıma işlemleri onay istemi olmadan gerçekleşir.
+- **Şuraya taşı**, iletiyi Arşiv'e, Çöp Kutusu'na veya başka hesaplardaki klasörler dahil başka bir klasöre taşır. Başka bir hesaba taşıma, iletiyi önce oraya kopyalar, ardından orijinali Çöp Kutusu'na taşır. Çöp Kutusu'na otomatik taşıma işlemleri onay istemi olmadan gerçekleşir.
 - **Yönlendir**, orijinal iletiyi ek olarak bir veya daha fazla adrese gönderir.
 
 Meron yönlendirmeyi iletiyi alan hesaptan yapar ve yönlendirmeyi senkronizasyon sırasında gönderir. Meron kapalıyken bile çalışan yönlendirmeler için posta sağlayıcınızın yönlendirme ayarlarını kullanın.
 
-Masaüstünde **Kopyala** veya **Taşı** için **Yerel Klasörler** altından bir klasör seçebilirsiniz. Kopyalama, orijinal iletiyi sunucuda tutar. Taşıma ise önce bilgisayarınıza bir kopya kaydeder, ardından sunucudaki orijinali Çöp Kutusu'na taşır.
+Masaüstünde, alınan veya gönderilen e-postalar için **Şuraya kopyala** ya da **Şuraya taşı** eyleminde **Yerel klasörler** altından bir klasör seçebilirsiniz. Kopyalama, orijinal iletiyi sunucuda tutar. Taşıma ise önce bilgisayarınıza bir kopya kaydedip bu kopyayı doğrular, ardından sunucudaki orijinali Çöp Kutusu'na taşır. Sunucunun Çöp Kutusu boşaltıldıktan sonra ileti bu bilgisayarda ve oluşturduğunuz Yerel klasörler yedeklerinde kalır.
 
 <BlogImage
   src="/screenshots/blog/meron-062-rule-actions.webp"
@@ -130,13 +134,29 @@ Masaüstünde **Kopyala** veya **Taşı** için **Yerel Klasörler** altından b
 
 </PostSection>
 
-<PostSection>
+<PostSection id="sent-mail">
 
 ## Gönderdiğiniz e-postaları düzenleyin
 
-Giden e-postaları etiketlemek, yıldızlamak veya kopyalamak için **Çalıştırma kapsamı** altında **Gönderdiklerim** seçeneğini seçin. Bu kurallar başlık ve ileti durumu koşullarını kullanır. Örneğin, bir müşterinin adresini **Kime** ile eşleştirip orijinallerini Gönderilenler'de tutarken iletilerinizi bir proje klasörüne kopyalayabilirsiniz.
+Giden e-postaları etiketlemek, yıldızlamak, kopyalamak veya taşımak için **Şunlarda çalıştır** altında **Gönderdiğim postalar** seçeneğini seçin. Bu kurallar başlık ve ileti durumu koşullarını kullanır. Örneğin, bir müşterinin adresini **Kime** ile eşleştirip orijinallerini Gönderilenler'de tutarken iletilerinizi bir proje klasörüne kopyalayabilirsiniz. Gönderilen e-posta kuralları iletileri okundu olarak işaretleyemez veya yönlendiremez.
 
-Gönderilen e-posta kuralları, başka bir uygulamadan gönderilenler dahil olmak üzere Gönderilenler'de yeni iletiler göründüğünde hemen çalışır. Bir kuralı Gönderilenler'de halihazırda saklanan iletilere uygulamak için **Mevcut e-postalarda çalıştır** seçeneğini kullanın.
+Gönderilen e-posta kuralları, başka bir uygulamadan gönderilenler dahil olmak üzere Gönderilenler'de yeni iletiler göründüğünde hemen çalışır. Klasör ilk kez indirildiğinde Gönderilenler'de zaten bulunan e-postalar yeni gönderilmiş sayılmaz. Bir kuralı Gönderilenler'de halihazırda saklanan iletilere uygulamak için **Mevcut postalarda çalıştır** seçeneğini kullanın. Gelen e-posta kuralları hiçbir zaman Gönderilenler'de çalışmaz, gönderilen e-posta kuralları da başka hiçbir yerde çalışmaz.
+
+### Gönderilen e-postaları başka bir hesaba taşıyın
+
+Bir hesabın depolama alanı azsa, gönderilen e-posta kuralı gönderdiklerinizi başka bir hesaptaki bir klasöre (örneğin bir arşiv hesabının Gönderilenler klasörüne) veya masaüstünde **Yerel klasörler** altındaki bir klasöre taşıyabilir. Gönderilen e-postaları kendi hesabı içinde ya da Arşiv'e veya Çöp Kutusu'na taşıyamaz.
+
+Başka bir e-posta hesabına taşırken **Uygulanacağı yer** ayarını **Seçili hesaplar** olarak belirleyin ve yalnızca e-postaların taşınacağı kaynak hesapları seçin; taşıdığınız hedef hesabı dışarıda bırakın. Meron, gönderilen e-postaları geldiği hesaba geri taşıyacak kuralları (örneğin bir hesaptan diğerine ve tekrar geri) açmaz.
+
+Meron orijinali hiçbir zaman kalıcı olarak silmez. Bunun yerine:
+
+1. İletinin tamamını gönderildiği haliyle kopyalar; böylece Message-ID, In-Reply-To ve References başlıkları, içeriği ve ekleri değişmez ve ileti aynı konuşmada kalır.
+2. Kopyayı hedeften geri okur. Kopyalama veya bu kontrol başarısız olursa orijinal Gönderilenler'de kalır, hata **Son etkinlikler** bölümünde görünür ve Meron sonraki senkronizasyonlarda yeniden dener.
+3. Orijinali o hesabın Çöp Kutusu'na taşır. Sağlayıcınızın Çöp Kutusu temizliği veya Çöp Kutusu'nu kendiniz boşaltmanız alanı boşaltır.
+
+Meron her denemeden önce hedefte zaten bir kopya olup olmadığına bakar; böylece kopan bir bağlantı veya yeniden başlatma yinelenen ileti oluşturmaz. Message-ID'si olmayan iletiler bu şekilde kontrol edilemez; bu nedenle Meron bunları taşımaz ve durumu **Son etkinlikler** bölümünde belirtir.
+
+Kural yalnızca Gönderilenler'de görünen e-postaları görür; bu nedenle gönderdiğinizde sağlayıcınızın veya Meron'un oraya bir kopya kaydetmesi gerekir.
 
 </PostSection>
 

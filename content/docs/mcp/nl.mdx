@@ -1,0 +1,129 @@
+---
+title: "Een AI-assistent koppelen"
+summary: "Laat AI-assistenten op je computer je e-mail doorzoeken en lezen via MCP, en bepaal precies wat elke assistent mag doen."
+section: "AI-assistenten"
+order: 1
+---
+
+<PostSection>
+
+Op desktop kan Meron je e-mail en feeds delen met AI-assistenten en andere MCP-clients die op dezelfde computer draaien. Jij bepaalt welke accounts elke assistent kan lezen en of hij e-mail mag ordenen, concepten schrijven, verzenden, verwijderen of instellingen wijzigen. MCP-toegang staat uit totdat je het inschakelt, en werkt alleen zolang Meron draait.
+
+Een assistent kan wat hij leest naar zijn AI-aanbieder sturen, ook al maakt hij lokaal verbinding met Meron. E-mail en feeds kunnen ook instructies bevatten die door iedereen geschreven kunnen zijn. Meron behandelt die als inhoud: niets in een bericht kan een actie goedkeuren of een assistent meer toegang geven.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Een assistent instellen
+
+1. Open **Instellingen → MCP-toegang** en schakel **Lokale MCP-server inschakelen** in.
+2. Kies **Client toevoegen** en vul er een naam voor in.
+3. Kies de accounts onder **Accounts die deze client kan lezen**. **Alle huidige accounts selecteren** selecteert de accounts die je nu hebt. Accounts die je later toevoegt, hebben je goedkeuring nodig. Kies **Alle accounts, inclusief toekomstige accounts** om toekomstige accounts automatisch mee te nemen.
+4. Schakel eventueel [meer machtigingen](#permissions) in.
+5. Kies **Referentie maken** en kopieer de configuratie naar de MCP-instellingen van je assistent.
+
+Meron toont de referentie maar één keer. Geef elke assistent een eigen referentie.
+
+De configuratie ziet er zo uit, met je eigen referentie:
+
+```json
+{
+  "mcpServers": {
+    "meron": {
+      "type": "http",
+      "url": "http://127.0.0.1:43827/mcp",
+      "headers": { "Authorization": "Bearer <credential>" }
+    }
+  }
+}
+```
+
+Elke assistent heeft een eigen indeling voor instellingen, dus kopieer het adres en de `Authorization`-header naar de overeenkomstige velden. De assistent moet HTTP-MCP-servers met een aangepaste autorisatieheader ondersteunen. Meron ondersteunt geen inloggen met OAuth, geen verbindingen vanaf andere computers of browsers, en geen stdio.
+
+</PostSection>
+
+<PostSection id="permissions">
+
+## Machtigingen
+
+Lezen is inbegrepen voor de accounts die je selecteert. Een bericht lezen markeert het niet als gelezen. Elke andere machtiging staat uit totdat je die inschakelt:
+
+- **Organiseren** markeert berichten als gelezen of ongelezen, geeft ze een ster of tags, archiveert ze, verplaatst ze of verplaatst ze naar de Prullenbak, binnen één account tegelijk. Verplaatsen naar de Prullenbak verwijdert nooit definitief.
+- **Concepten** maakt nieuwe concepten in platte tekst en werkt ze bij, zodat jij ze in Meron kunt nakijken en verzenden.
+- **Verzenden** verzendt e-mails, antwoorden en doorgestuurde berichten in platte tekst.
+- **Definitief verwijderen** verwijdert geselecteerde berichten of leegt de Prullenbak, zonder via de Prullenbak te gaan.
+- **Accounts beheren** toont de instellingen van elk account, voegt IMAP/SMTP-accounts met een wachtwoord toe, en wijzigt afzendernamen, aliassen, handtekeningen en andere accountvoorkeuren, waaronder het pauzeren van synchronisatie. Het geeft geen toegang tot berichten.
+- **App-instellingen beheren** leest en wijzigt ondersteunde voorkeuren voor de hele app, zoals de standaardhandtekening. Het geeft geen toegang tot berichten.
+- **E-mailregels beheren** toont, maakt, bewerkt, test en voert [e-mailregels](/docs/mail-rules) uit. Lees [E-mailregels](#mail-rules) hieronder voordat je dit inschakelt.
+
+**Accounts beheren**, **App-instellingen beheren** en **E-mailregels beheren** gelden voor de hele app, dus je kunt ze inschakelen zonder accounts te selecteren. Wijzigingen die daarmee worden gemaakt, gaan meteen in, zonder te vragen. Nieuwe accounts die een assistent aanmaakt, worden niet toegevoegd aan zijn geselecteerde accounts, tenzij hij **Alle accounts, inclusief toekomstige accounts** heeft. Meron geeft nooit wachtwoorden of andere inloggegevens terug.
+
+Kies **Clienttoegang bewerken** om te wijzigen wat een assistent mag doen. Wijzigingen wachten op een korte bewerking die al bezig is, en kunnen een afgeronde bewerking niet ongedaan maken. Als je een account verwijdert, wordt het ook uit de geselecteerde accounts van elke assistent gehaald, dus als je het opnieuw toevoegt, krijgen assistenten er niet opnieuw toegang toe.
+
+</PostSection>
+
+<PostSection>
+
+## Verzenden en verwijderen goedkeuren
+
+Kies voor **Verzenden** en **Definitief verwijderen** tussen **Elke keer vragen** en **Toestaan zonder te vragen**.
+
+Met **Elke keer vragen** toont Meron elk verzoek in een dialoogvenster: de ontvangers, het onderwerp en de tekst van een bericht, of precies welke berichten worden verwijderd. Alleen jij kunt het daar goedkeuren. De assistent kan dat niet. Verzoeken die je niet beantwoordt, verlopen na vijf minuten. Antwoorden op versleutelde e-mail worden end-to-end versleuteld verzonden, en alleen als elke ontvanger een sleutel heeft.
+
+Een assistent die een [e-mailregel](#mail-rules) op bestaande e-mail uitvoert, vraagt het op dezelfde manier.
+
+</PostSection>
+
+<PostSection id="mail-rules">
+
+## E-mailregels
+
+Met **E-mailregels beheren** kan een assistent al je regels, accountnamen, e-mailadressen en mapnamen zien, en regels instellen voor elk account, niet alleen voor de accounts die hij kan lezen. Schakel dit alleen in voor assistenten die je vertrouwt met e-mail in al je accounts.
+
+Zodra een regel is ingeschakeld, werkt hij tijdens het synchroniseren zonder het je te vragen. Hij kan taggen, een ster geven, e-mail als gelezen markeren, archiveren, naar de Prullenbak verplaatsen, naar een ander account verplaatsen of kopiëren, of doorsturen. Een regel die e-mail verplaatst of kopieert naar een account dat de assistent kan lezen, kan e-mail uit je andere accounts blootstellen. Een regel die e-mail doorstuurt, verzendt die zonder de machtiging **Verzenden** of de bijbehorende goedkeuring.
+
+Om dit veilig te houden:
+
+- Regels die een assistent maakt, staan eerst uit. Bekijk ze in **Instellingen → Regels** en schakel ze zelf in.
+- Regels met **Wanneer ouder dan** kunnen werken op e-mail die je al hebt, dus alleen jij kunt ze inschakelen, in Meron. Een assistent kan zo’n regel alleen wijzigen door hem uit te schakelen, zodat je hem opnieuw nakijkt.
+- Een assistent kan een regel testen om te zien met welke e-mail die overeenkomt, zonder iets te wijzigen.
+- Een regel uitvoeren op bestaande e-mail heeft je goedkeuring in Meron nodig. Hij wordt alleen uitgevoerd op de berichten die zijn geteld toen je goedkeurde, en niet als de regel intussen is gewijzigd.
+
+</PostSection>
+
+<PostSection>
+
+## Accounts instellen met een assistent
+
+Met **Accounts beheren** en **App-instellingen beheren** kan een assistent je helpen overstappen vanuit een andere e-mailapp. Hij kan de instellingen of back-up van je oude app lezen en daarna accounts toevoegen en afzendernamen, aliassen, handtekeningen en weergavevoorkeuren overnemen, één instelling tegelijk.
+
+Een assistent kan IMAP/SMTP-accounts toevoegen die een wachtwoord of app-wachtwoord gebruiken, via een geverifieerde TLS- of STARTTLS-verbinding. Hij kan geen bestaand account vervangen, de serverinstellingen ervan wijzigen of een certificaatuitzondering accepteren. Gebruik daarvoor het accountvenster van Meron zelf, en ook voor accounts die inloggen met Google of Microsoft. Voorkeuren voor het zoeken naar updates zijn niet beschikbaar voor assistenten.
+
+</PostSection>
+
+<PostSection>
+
+## Referenties en activiteit
+
+Als een referentie verloren gaat of uitlekt, kies dan **Inloggegeven vervangen** voor die assistent. De oude referentie werkt meteen niet meer, en de assistent behoudt zijn accounts en machtigingen zodra je de nieuwe plakt. Kies **Intrekken** om de toegang van een assistent volledig te verwijderen.
+
+Als je **Lokale MCP-server inschakelen** uitzet, stopt de server en blijft de toegang van je assistenten bewaard voor later. Elke wijziging in MCP-toegang annuleert goedkeuringsverzoeken die nog wachten.
+
+**Recente activiteit sinds opstarten** toont de laatste 100 verzoeken: de assistent, wat hij deed, het account, het tijdstip en of het gelukt is. Het toont nooit berichtinhoud, onderwerpen, ontvangers, zoekopdrachten of referenties, en wordt gewist wanneer Meron afsluit.
+
+Meron bewaart de toegang van elke assistent en een vingerafdruk van zijn referentie in `mcp.json` in de instellingenmap, nooit de referentie zelf.
+
+</PostSection>
+
+<PostSection>
+
+## Beveiliging
+
+De server accepteert alleen verbindingen vanaf deze computer. Hij weigert verzoeken van webpagina’s, beperkt de grootte van verzoeken en controleert telkens wanneer een assistent iets doet, welke toegang die op dat moment heeft.
+
+## Als de server niet start
+
+Meron gebruikt poort `43827`. Als een ander programma die al gebruikt, mislukt het inschakelen van de server en toont Instellingen de fout. Sluit het andere programma en probeer het opnieuw, of kies een andere poort in **Instellingen → MCP-toegang**. Assistenten hebben dan het nieuwe adres nodig.
+
+</PostSection>

@@ -1,0 +1,57 @@
+---
+title: "Naptár- és feladatemlékeztetők"
+summary: "Mikor emlékeztet a Meron az eseményekre és feladatokra, hogyan módosíthatod az értesítéseket, és hogyan működnek az emlékeztetők az egyes platformokon."
+section: "Naptár és feladatok"
+order: 1
+---
+
+<PostSection>
+
+A Meron értesítéseket jelenít meg az eszközödön a közelgő naptáreseményekről és a még be nem fejezett feladatokról. Egy emlékeztető kiválasztásakor megnyílik a Meron.
+
+## Mikor jelennek meg az emlékeztetők
+
+- **Az időponthoz kötött események** 10 perccel a kezdésük előtt küldenek értesítést. Ezt a **Beállítások → Naptárak és feladatok → Alapértelmezett értesítés** alatt módosíthatod, vagy a kikapcsolásához válaszd a **Nincs** lehetőséget.
+- **Az egész napos események** az adott napon reggel 9-kor küldenek értesítést. Az **Alapértelmezett egész napos értesítés** alatt ezt 1 vagy 2 nappal, illetve 1 héttel korábbra, reggel 9-re állíthatod, vagy választhatod a **Nincs** lehetőséget.
+- **A határnappal rendelkező feladatok** az adott napon helyi idő szerint reggel 9-kor emlékeztetnek.
+- **A határidő-időponttal rendelkező feladatok** abban az időpontban emlékeztetnek, éjfélkor is.
+
+Egy adott eseménynél az eseményszerkesztőben állíthatod be az **Értesítés** és a **Második értesítés** értékét. Az időponthoz kötött események a kezdés időpontjától legfeljebb 2 nappal korábbig küldhetnek értesítést. Az egész napos eseményeknél ugyanazok a lehetőségek érhetők el, mint az alapértelmezett egész napos értesítésnél. Ha egy eseményt időponthoz kötöttről egész naposra állítasz, vagy fordítva, az értesítései visszaállnak az alapértelmezettre.
+
+Ha elfogadsz egy meghívást, a saját értesítéseid érvényesek, nem a szervező által beállítottak.
+
+</PostSection>
+
+<PostSection>
+
+## Feladatok időpontja
+
+A feladatszerkesztőben a határnap mellé megadhatsz egy opcionális időpontot is. Az időpont törlésekor a dátum megmarad. Az időponttal rendelkező feladat azonnal lejárttá válik, amint az időpont elmúlik. A csak dátummal rendelkező feladat a következő napon válik lejárttá.
+
+</PostSection>
+
+<PostSection>
+
+## Hogyan tartja naprakészen a Meron az emlékeztetőket
+
+A Meron azonnal frissíti az emlékeztetőket, amikor befejezel vagy törölsz egy elemet, eltávolítod a dátumát vagy átütemezed. Ha csak a címet vagy a jegyzeteket szerkeszted, az emlékeztető megmarad. Az ismétlődő események minden előfordulásnál emlékeztetnek. Egy esemény értesítéseinek módosítása átütemezi a közelgő emlékeztetőket, anélkül hogy megismételné a már megkapottakat, és a két értesítést a Meron külön-külön követi.
+
+A Meron újraindítás után is megjegyzi, mely emlékeztetőket mutatta már, így egyiket sem látod kétszer.
+
+- **Pótlás:** ha a Meron nem futott, amikor egy emlékeztető esedékes volt, indításkor megjeleníti a legfeljebb egy nappal korábbi emlékeztetőket. Kihagyja a már véget ért eseményeket, valamint azokat az elemeket, amelyek időpontját azután állították be, hogy az emlékeztető esedékes lett volna.
+- **Új vagy átütemezett események:** ha egy esemény összes értesítési időpontja már elmúlt, a Meron egyszer emlékeztet rá, a kezdésekor.
+- **Első használat:** amikor elkezded használni az emlékeztetőket, vagy bekapcsolod az értesítéseket, a Meron a közelgő emlékeztetőkkel kezd, és a régebbieket nem jeleníti meg.
+
+</PostSection>
+
+<PostSection>
+
+## Az egyes platformokon
+
+Androidon és iOS-en engedélyezd az értesítéseket a Meron számára, hogy megkapd az emlékeztetőket.
+
+- **Asztali gép:** a Meron futás közben 30 másodpercenként ellenőrzi az emlékeztetőket, akkor is, ha csak a tálcán fut.
+- **Android:** a Meron a levelek szinkronizálásától függetlenül ütemezi az emlékeztetőket, így azok hálózati kapcsolat nélkül is működnek. Megjelenítés előtt ellenőrzi, hogy az adott elem még mindig esedékes-e, és újraindítás vagy időzóna-váltás után is megtartja az emlékeztetőket. Az Android az akkumulátor kímélése érdekében késleltetheti az emlékeztetőket. Az **Emlékeztetők** értesítési csatornát a levelek némítása nélkül is elnémíthatod.
+- **iOS:** a Meron legfeljebb 64 emlékeztetőt ütemez a következő 30 napra. Frissíti őket, amikor megnyitod a Meront, módosítások és levélszinkronizálás után, valamint a háttérben történő frissítéskor. Az ütemezett emlékeztetők akkor is megjelennek, ha a Meron fel van függesztve, de a távolabbi emlékeztetők csak a lista frissítésekor kerülnek hozzáadásra.
+
+</PostSection>

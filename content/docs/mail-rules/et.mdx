@@ -51,7 +51,7 @@ Meron kontrollib kirju, mis on juba selles seadmes salvestatud. Saabuvate kirjad
 
 </PostSection>
 
-<PostSection>
+<PostSection id="choose-what-matches">
 
 ## Vali, millele reegel vastab
 
@@ -67,13 +67,15 @@ Kirjade sildistamiseks pesastatud AND/OR-loogikaga, näiteks `(A AND B) OR (C AN
 
 Saabuvate kirjade reeglid saavad toimida kirjadele, mis saabuvad mis tahes selles seadmes sünkroonitud kausta, välja arvatud Saadetud, Mustandid, Prügikast ja Rämpspost. Kasuta tingimust **Kaust**, et sihtida kausta, kuhu sinu teenusepakkuja kirju sorteerib.
 
-**Sisu** ja **Teema või sisu** ootavad kirja allalaadimist. Meron jätab vahele kirjad, mille sisu ei laadita kunagi alla või mille krüpteeritud sisu ei saa avada, seda isegi eitavate võrdluste puhul.
+**Sisu** ja **Teema või sisu** ootavad kirja allalaadimist. Sünkroonimine laadib alla sisu, mida need reeglid ootavad, nii et **Kohe** tähendab kohe, kui sisu on saabunud. Kui mõni **Kohe**-reegel kontrollib sisu, ootavad seda ka selle konto teised **Kohe**-reeglid, nii et need käivituvad ikka koos ja õiges järjekorras. Meron jätab vahele kirjad, mille sisu ei laadita kunagi alla või mille krüpteeritud sisu ei saa avada, seda isegi eitavate võrdluste puhul. Saadetud kirjade reeglid ei saa sisu kontrollida.
 
 ### Mustrid ja tekstivalikud
 
-**vastab mustrile** ja **ei vasta mustrile** käsitlevad kogu väärtust ühe tõstutundetu regulaaravaldisena. Näiteks `^order #\d{5}` vastab teemale, mis algab tekstiga „order #“, millele järgneb viis numbrit. Komad on mustri sõnasõnalised osad. Meron kontrollib mustrite õigsust salvestamisel. Süntaksi ja toetatud võimaluste kohta vaata [Rusti regulaaravaldiste juhendit](https://docs.rs/regex/latest/regex/#syntax).
+**vastab mustrile** ja **ei vasta mustrile** käsitlevad kogu väärtust ühe tõstutundetu regulaaravaldisena. Näiteks `^order #\d{5}` vastab teemale, mis algab tekstiga „order #“, millele järgneb viis numbrit. Komad on mustri sõnasõnalised osad. **Saatja** puhul kontrollitakse saatja nime, aadressi ja mõlemat koos kujul `Name <address>`. **Saaja** kontrollib samamoodi iga Saaja (To) ja Koopia (Cc) adressaati ning **Manuse nimi** iga manuse failinime. Meron kontrollib mustrite õigsust salvestamisel. Mustrid ei toeta ette- ja tahavaateid (lookaround) ega tagasiviiteid. Süntaksi ja toetatud võimaluste kohta vaata [Rusti regulaaravaldiste juhendit](https://docs.rs/regex/latest/regex/#syntax).
 
-Kasuta valikut **Eira rõhumärke**, et tekstivõrdluses või mustris vastaks näiteks „Łódź“ väärtusele `lodz`. Väljade **Sisu** ja **Teema või sisu** puhul kasuta valikut **Jäta tsiteeritud tekst vahele**, et jätta välja vastustes tsiteeritud varasemad kirjad. Edastatud kirjade tsiteeritud sisu jätab Meron alles.
+Kasuta valikut **Eira diakriitikuid**, et tekstivõrdluses või mustris vastaks näiteks „Łódź“ väärtusele `lodz` või „Straße“ väärtusele `strasse`. Väljade **Sisu** ja **Teema või sisu** puhul kasuta valikut **Jäta tsiteeritud tekst vahele**, et kontrollida ainult seda, mida saatja ise kirjutas, jättes välja vastustes tsiteeritud varasemad kirjad ja teksti sees vastates `>`-ga tsiteeritud read. Edastatud kirjade tsiteeritud sisu jätab Meron alles, sest just seda need edasi annavad.
+
+Kui reegel salvestati enne, kui tingimused said ridadeks, jääb otsing, mida Meron ei suuda ridadeks jagada, alles ühe **Otsing**-reana, mis töötab päistes samamoodi nagu otsingukast.
 
 </PostSection>
 
@@ -86,7 +88,7 @@ Jaotises **Millal käivitada** vali, millal saabuvate kirjade reegel toimib. Vaj
 - **Kohe** käivitub uue kirja saabumisel. Sisu kontrollivad reeglid ootavad selle allalaadimist.
 - **Pärast saabumist** käivitab ooteaja hetkel, kui see seade näeb uue kirja saabumist.
 - **Pärast lugemist** käivitab ooteaja hetkel, kui see seade näeb kirja muutumist lugemata olekust loetuks, sealhulgas teistest rakendustest sünkroonitud muudatusi. Kirja uuesti lugematuks märkimine tühistab ooteaja. Uuesti lugemine käivitab uue viivituse.
-- **Kui kiri on vanem kui** kasutab e-kirja kuupäeva. See võib hõlmata ka vanemaid kirju, mis on juba sinu Postkastis.
+- **Kui kiri on vanem kui** kasutab e-kirja kuupäeva. See võib hõlmata ka vanemaid kirju, mis on juba sinu Postkastis. Loetava kuupäevata kirjad jäetakse vahele.
 
 Sisselogimiskoodide koristamiseks määra **Teema** väärtusele **sisaldab** `Sign-in code`. Vali **Pärast lugemist**, määra ooteajaks **5 minutit** ja vali **Teisalda kausta → Prügikast**. Lisa tingimus **Saatja**, kui soovid selle piirata konkreetse teenusega.
 
@@ -100,7 +102,9 @@ Sisselogimiskoodide koristamiseks määra **Teema** väärtusele **sisaldab** `S
 
 Uudiskirjade arhiveerimiseks sobita saatja või meililisti kaust, vali **Kui kiri on vanem kui**, määra vanuseks **30 päeva** ja vali **Teisalda kausta → Arhiiv**.
 
-Meron kontrollib reegleid sünkroonimise ajal. Kui seade on võrguühenduseta või rakendus on suletud hetkel, mil reegel peaks käivituma, saab see toimida hilisemal sünkroonimisel. Postkasti esmane allalaadimine ei käivita olemasolevatele kirjadele saabumis- ega lugemistaimereid.
+Meron kontrollib reegleid sünkroonimise ajal. Kui seade on võrguühenduseta või rakendus on suletud hetkel, mil reegel peaks käivituma, saab see toimida hilisemal sünkroonimisel. Taimerid säilivad ka taaskäivitamisel. Postkasti esmane allalaadimine ei käivita olemasolevatele kirjadele saabumis- ega lugemistaimereid.
+
+Tingimusi ja kontosid kontrollitakse siis, kui reegel peaks käivituma, nii et kui muudad reeglit või lülitad selle enne seda välja, muutub ka see, mida reegel teeb. Saabumis- ja lugemisreeglid arvestavad ainult sündmusi, mis toimuvad pärast seda, kui oled reegli loonud, selle uuesti sisse lülitanud, sellele kontosid lisanud või selle ajastust muutnud. Iga viivitusega reegel toimib iga kirjaga kõige rohkem ühe korra. Kui järjekorda pandud toiming ebaõnnestub, proovib Meron seda hilisematel sünkroonimistel uuesti kuni viis korda ja näitab ebaõnnestumisi jaotises **Hiljutine tegevus**.
 
 </PostSection>
 
@@ -113,12 +117,12 @@ Iga reegel vajab vähemalt ühte toimingut. Vali **Lisa toiming**, et ühendada 
 - **Lisa sildid** lisab ühe või mitu silti. Sildid sünkroonitakse sinu meiliserveriga ja töötavad Kanbani tahvli veergudega.
 - **Märgi loetuks** ja **Tähista tärniga** uuendavad kirja selle praeguses kaustas.
 - **Kopeeri kausta** lisab koopia teise kausta, sealhulgas teiste kontode kaustadesse.
-- **Teisalda kausta** liigutab kirja Arhiivi, Prügikasti või teise kausta, sealhulgas teiste kontode kaustadesse. Automaatne teisaldamine Prügikasti toimub ilma kinnitusküsimuseta.
+- **Teisalda kausta** liigutab kirja Arhiivi, Prügikasti või teise kausta, sealhulgas teiste kontode kaustadesse. Teisaldamine teisele kontole kopeerib kirja sinna ja liigutab seejärel originaali Prügikasti. Automaatne teisaldamine Prügikasti toimub ilma kinnitusküsimuseta.
 - **Edasta aadressile** saadab algse kirja manusena ühele või mitmele aadressile.
 
 Meron edastab kirja kontolt, mis selle vastu võttis, ja saadab edastuse sünkroonimise ajal. Edastamiseks, mis töötab ka siis, kui Meron on suletud, kasuta oma meiliteenuse pakkuja edastusseadeid.
 
-Töölaual saad toimingute **Kopeeri kausta** või **Teisalda kausta** jaoks valida kausta jaotisest **Kohalikud kaustad**. Kopeerimine jätab originaali serverisse. Teisaldamine salvestab esmalt koopia sinu arvutisse ja liigutab seejärel serveris oleva originaali Prügikasti.
+Töölaual saad toimingute **Kopeeri kausta** või **Teisalda kausta** jaoks valida kausta jaotisest **Kohalikud kaustad**, nii saabunud kui ka saadetud kirjade puhul. Kopeerimine jätab originaali serverisse. Teisaldamine salvestab esmalt koopia sinu arvutisse ja kontrollib seda ning liigutab seejärel serveris oleva originaali Prügikasti. Kui serveri Prügikast tühjendatakse, jääb kiri sellesse arvutisse ja kõigisse kohalike kaustade varukoopiatesse, mille oled teinud.
 
 <BlogImage
   src="/screenshots/blog/meron-062-rule-actions.webp"
@@ -130,13 +134,29 @@ Töölaual saad toimingute **Kopeeri kausta** või **Teisalda kausta** jaoks val
 
 </PostSection>
 
-<PostSection>
+<PostSection id="sent-mail">
 
 ## Korrasta saadetud kirju
 
-Jaotises **Käivita kirjadele** vali **Saadetud kirjad**, et väljaminevaid kirju sildistada, tärniga tähistada või kopeerida. Need reeglid kasutavad päise- ja kirjaoleku tingimusi. Näiteks sobita kliendi aadress väljaga **Saaja** ja kopeeri oma kirjad projektikausta, hoides originaalid kaustas Saadetud.
+Jaotises **Käivita** vali **Saadetavatele kirjadele**, et väljaminevaid kirju sildistada, tärniga tähistada, kopeerida või teisaldada. Need reeglid kasutavad päise- ja kirjaoleku tingimusi. Näiteks sobita kliendi aadress väljaga **Saaja** ja kopeeri oma kirjad projektikausta, hoides originaalid kaustas Saadetud. Saadetud kirjade reeglid ei saa kirju loetuks märkida ega edastada.
 
-Saadetud kirjade reeglid käivituvad kohe, kui kausta Saadetud ilmuvad uued kirjad, sealhulgas teisest rakendusest saadetud kirjad. Kasuta valikut **Käivita olemasolevatel kirjadel**, et rakendada reegel juba kaustas Saadetud olevatele kirjadele.
+Saadetud kirjade reeglid käivituvad kohe, kui kausta Saadetud ilmuvad uued kirjad, sealhulgas teisest rakendusest saadetud kirjad. Kirju, mis olid kaustas Saadetud juba kausta esmasel allalaadimisel, ei loeta äsja saadetuks. Kasuta valikut **Käivita olemasolevatel kirjadel**, et rakendada reegel juba kaustas Saadetud olevatele kirjadele. Saabuvate kirjade reeglid ei käivitu kunagi kaustas Saadetud ja saadetud kirjade reeglid ei käivitu kunagi mujal.
+
+### Teisalda saadetud kirjad teisele kontole
+
+Kui kontol on vähe salvestusruumi, saab saadetud kirjade reegel teisaldada sinu saadetud kirjad teise konto kausta, näiteks arhiivikonto kausta Saadetud, või töölaual jaotises **Kohalikud kaustad** olevasse kausta. See ei saa teisaldada saadetud kirju sama konto piires ega Arhiivi või Prügikasti.
+
+Teisele e-posti kontole teisaldamisel määra **Kehtib** väärtuseks **Valitud kontodele** ja vali ainult need kontod, kust kirju teisaldada, jättes välja konto, kuhu teisaldad. Meron ei lülita sisse reegleid, mis teisaldaksid saadetud kirju tagasi kontole, kust need tulid, näiteks ühelt kontolt teisele ja jälle tagasi.
+
+Meron ei kustuta originaali kunagi jäädavalt. Selle asemel Meron:
+
+1. Kopeerib kogu kirja täpselt saadetud kujul, nii et selle päised Message-ID, In-Reply-To ja References, sisu ja manused jäävad muutmata ning kiri jääb samasse vestlusesse.
+2. Loeb koopia sihtkohast tagasi. Kui kopeerimine või see kontroll ebaõnnestub, jääb originaal kausta Saadetud, viga ilmub jaotisesse **Hiljutine tegevus** ja Meron proovib hilisematel sünkroonimistel uuesti.
+3. Liigutab originaali selle konto Prügikasti. Ruum vabaneb, kui sinu teenusepakkuja Prügikasti puhastab või kui tühjendad selle ise.
+
+Enne iga katset otsib Meron sihtkohast juba olemasolevat koopiat, nii et katkenud ühendus või taaskäivitus ei tekita duplikaati. Ilma Message-ID-ta kirju ei saa nii kontrollida, seega Meron neid ei teisalda ja märgib selle jaotisesse **Hiljutine tegevus**.
+
+Reegel näeb ainult kaustas Saadetud ilmuvaid kirju, seega peab sinu teenusepakkuja või Meron saatmisel sinna koopia salvestama.
 
 </PostSection>
 

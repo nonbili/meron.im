@@ -1,0 +1,57 @@
+---
+title: "Lembretes de calendário e tarefas"
+summary: "Quando o Meron o lembra de eventos e tarefas, como alterar os alertas e como os lembretes funcionam em cada plataforma."
+section: "Calendário e tarefas"
+order: 1
+---
+
+<PostSection>
+
+O Meron mostra notificações no seu dispositivo para os próximos eventos do calendário e para tarefas que ainda não concluiu. Escolher um lembrete abre o Meron.
+
+## Quando aparecem os lembretes
+
+- **Eventos com hora** dão um alerta 10 minutos antes de começarem. Altere isto em **Configurações → Calendários e tarefas → Alerta predefinido**, ou escolha **Nenhum** para o desativar.
+- **Eventos de dia inteiro** dão um alerta às 9h do próprio dia. Altere isto em **Alerta predefinido de dia inteiro** para 1 ou 2 dias ou 1 semana antes, às 9h, ou **Nenhum**.
+- **Tarefas com data de conclusão** lembram-no às 9h, hora local, nesse dia.
+- **Tarefas com hora de conclusão** lembram-no a essa hora, incluindo a meia-noite.
+
+Para um único evento, defina **Alerta** e **Segundo alerta** no editor de eventos. Os eventos com hora podem dar um alerta desde a hora de início até 2 dias antes. Os eventos de dia inteiro oferecem as mesmas opções que o alerta predefinido de dia inteiro. Mudar um evento entre com hora e dia inteiro repõe os alertas predefinidos.
+
+Quando aceita um convite, este utiliza os seus alertas, e não os que o organizador definiu.
+
+</PostSection>
+
+<PostSection>
+
+## Horas das tarefas
+
+No editor de tarefas, pode adicionar uma hora opcional junto à data de conclusão. Limpar a hora mantém a data. Uma tarefa com hora fica em atraso assim que essa hora passa. Uma tarefa só com data fica em atraso no dia seguinte.
+
+</PostSection>
+
+<PostSection>
+
+## Como o Meron mantém os lembretes atualizados
+
+O Meron atualiza os lembretes assim que conclui ou elimina um item, remove a respetiva data ou o reagenda. Editar apenas o título ou as notas mantém o lembrete. Os eventos recorrentes lembram-no de cada ocorrência. Alterar os alertas de um evento reagenda os próximos lembretes sem repetir os que já recebeu, e cada um dos dois alertas é acompanhado separadamente.
+
+O Meron lembra-se dos lembretes que já mostrou, mesmo depois de reiniciar, para que não os veja duas vezes.
+
+- **Recuperar lembretes:** se o Meron não estava em execução quando um lembrete era devido, mostra ao iniciar os lembretes de até um dia antes. Ignora eventos que já terminaram e itens cuja hora foi definida depois de o lembrete ser devido.
+- **Eventos novos ou reagendados:** se todas as horas de alerta de um evento já tiverem passado, o Meron lembra-o uma vez, quando o evento começa.
+- **Primeira utilização:** quando começa a utilizar lembretes ou ativa as notificações, o Meron começa pelos próximos lembretes e não mostra os mais antigos.
+
+</PostSection>
+
+<PostSection>
+
+## Em cada plataforma
+
+No Android e no iOS, permita notificações para o Meron para receber lembretes.
+
+- **Computador:** o Meron verifica os lembretes a cada 30 segundos enquanto está em execução, incluindo quando está apenas na área de notificação do sistema.
+- **Android:** o Meron agenda os lembretes separadamente da sincronização do correio, por isso funcionam sem ligação de rede. Verifica se cada item ainda é devido antes de o mostrar e mantém os lembretes após reiniciar ou mudar de fuso horário. O Android pode atrasar lembretes para poupar bateria. Pode silenciar o canal de notificações **Lembretes** sem silenciar o correio.
+- **iOS:** o Meron agenda até 64 lembretes para os próximos 30 dias. Atualiza-os quando abre o Meron, após alterações e sincronizações do correio, e durante a atualização em segundo plano. Os lembretes agendados aparecem mesmo quando o Meron está suspenso, mas os lembretes mais distantes só são adicionados quando a lista é atualizada.
+
+</PostSection>

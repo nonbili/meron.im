@@ -1,0 +1,129 @@
+---
+title: "Kết nối trợ lý AI"
+summary: "Cho phép các trợ lý AI trên máy tính của bạn tìm kiếm và đọc thư qua MCP, và chọn chính xác những gì mỗi trợ lý được phép làm."
+section: "Trợ lý AI"
+order: 1
+---
+
+<PostSection>
+
+Trên máy tính, Meron có thể chia sẻ thư và nguồn tin (feed) của bạn với các trợ lý AI và ứng dụng MCP khác chạy trên cùng máy. Bạn quyết định mỗi trợ lý được đọc những tài khoản nào và có được sắp xếp thư, viết thư nháp, gửi, xóa hoặc thay đổi cài đặt hay không. Quyền truy cập MCP bị tắt cho đến khi bạn bật, và chỉ hoạt động khi Meron đang chạy.
+
+Trợ lý có thể gửi những gì nó đọc đến nhà cung cấp AI của nó, dù nó kết nối với Meron cục bộ. Thư và nguồn tin cũng có thể chứa chỉ dẫn do bất kỳ ai viết. Meron coi chúng là nội dung: không gì trong một thư có thể phê duyệt một thao tác hoặc cấp thêm quyền cho trợ lý.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Thiết lập trợ lý
+
+1. Mở **Thiết lập → Truy cập MCP** và bật **Bật máy chủ MCP cục bộ**.
+2. Chọn **Thêm ứng dụng** và nhập tên cho nó.
+3. Trong **Tài khoản ứng dụng này được đọc**, chọn các tài khoản. **Chọn tất cả tài khoản hiện có** chọn các tài khoản bạn đang có. Tài khoản thêm sau cần bạn phê duyệt. Để tự động bao gồm các tài khoản sau này, chọn **Tất cả tài khoản, bao gồm tài khoản trong tương lai**.
+4. Nếu muốn, bật [thêm quyền](#permissions).
+5. Chọn **Tạo thông tin xác thực**, rồi sao chép cấu hình vào phần cài đặt MCP của trợ lý.
+
+Meron chỉ hiển thị thông tin xác thực một lần. Hãy cấp cho mỗi trợ lý một thông tin xác thực riêng.
+
+Cấu hình trông như sau, với thông tin xác thực của riêng bạn:
+
+```json
+{
+  "mcpServers": {
+    "meron": {
+      "type": "http",
+      "url": "http://127.0.0.1:43827/mcp",
+      "headers": { "Authorization": "Bearer <credential>" }
+    }
+  }
+}
+```
+
+Mỗi trợ lý có định dạng cài đặt riêng, vì vậy hãy sao chép địa chỉ và header `Authorization` vào các trường tương ứng. Trợ lý cần hỗ trợ máy chủ MCP qua HTTP với header xác thực tùy chỉnh. Meron không hỗ trợ đăng nhập bằng OAuth, kết nối từ máy tính hoặc trình duyệt khác, hay stdio.
+
+</PostSection>
+
+<PostSection id="permissions">
+
+## Quyền
+
+Quyền đọc được bao gồm cho các tài khoản bạn chọn. Đọc một thư không đánh dấu thư đó là đã đọc. Mọi quyền khác đều tắt cho đến khi bạn bật:
+
+- **Sắp xếp** đánh dấu thư đã đọc hoặc chưa đọc, gắn sao, gắn thẻ, lưu trữ, di chuyển hoặc chuyển thư vào Thùng rác, trong từng tài khoản một. Chuyển vào Thùng rác không bao giờ xóa vĩnh viễn.
+- **Bản nháp** tạo thư nháp văn bản thuần mới và cập nhật chúng, để bạn xem lại và gửi trong Meron.
+- **Gửi** gửi email, thư trả lời và thư chuyển tiếp dạng văn bản thuần.
+- **Xóa vĩnh viễn** xóa các thư đã chọn hoặc dọn sạch Thùng rác, không qua Thùng rác.
+- **Quản lý tài khoản** hiển thị cài đặt của mọi tài khoản, thêm tài khoản IMAP/SMTP bằng mật khẩu, và thay đổi tên người gửi, bí danh, chữ ký cùng các tùy chọn tài khoản khác, kể cả tạm dừng đồng bộ. Quyền này không cấp quyền truy cập thư.
+- **Quản lý cài đặt ứng dụng** đọc và thay đổi các tùy chọn được hỗ trợ trên toàn ứng dụng, chẳng hạn chữ ký mặc định. Quyền này không cấp quyền truy cập thư.
+- **Quản lý quy tắc thư** liệt kê, tạo, chỉnh sửa, thử và chạy [quy tắc thư](/docs/mail-rules). Xem [Quy tắc thư](#mail-rules) bên dưới trước khi bật.
+
+**Quản lý tài khoản**, **Quản lý cài đặt ứng dụng** và **Quản lý quy tắc thư** áp dụng cho toàn bộ ứng dụng, nên bạn có thể bật chúng mà không cần chọn tài khoản nào. Những thay đổi thực hiện qua các quyền này có hiệu lực ngay, không cần hỏi. Tài khoản mới do trợ lý tạo không được thêm vào danh sách tài khoản đã chọn của nó, trừ khi nó có **Tất cả tài khoản, bao gồm tài khoản trong tương lai**. Meron không bao giờ trả về mật khẩu hay thông tin xác thực khác.
+
+Để thay đổi những gì một trợ lý có thể làm, chọn **Sửa quyền truy cập của ứng dụng**. Thay đổi sẽ chờ mọi thao tác ngắn đang diễn ra, và không thể hoàn tác thao tác đã xong. Gỡ một tài khoản cũng gỡ nó khỏi danh sách tài khoản đã chọn của mọi trợ lý, nên thêm lại tài khoản không khôi phục quyền truy cập.
+
+</PostSection>
+
+<PostSection>
+
+## Phê duyệt việc gửi và xóa
+
+Với **Gửi** và **Xóa vĩnh viễn**, chọn **Hỏi mỗi lần** hoặc **Cho phép mà không hỏi**.
+
+Với **Hỏi mỗi lần**, Meron hiển thị từng yêu cầu trong một hộp thoại: người nhận, tiêu đề và nội dung của thư, hoặc chính xác những thư sẽ bị xóa. Chỉ bạn mới có thể phê duyệt ở đó. Trợ lý thì không. Yêu cầu bạn không trả lời sẽ hết hạn sau năm phút. Thư trả lời cho thư được mã hóa sẽ được gửi với mã hóa đầu cuối, và chỉ khi mọi người nhận đều có khóa.
+
+Trợ lý chạy một [quy tắc thư](#mail-rules) trên thư hiện có cũng hỏi theo cách tương tự.
+
+</PostSection>
+
+<PostSection id="mail-rules">
+
+## Quy tắc thư
+
+Với **Quản lý quy tắc thư**, trợ lý có thể xem tất cả quy tắc, tên tài khoản, địa chỉ email và tên thư mục của bạn, và thiết lập quy tắc cho bất kỳ tài khoản nào, không chỉ những tài khoản nó được đọc. Chỉ bật quyền này cho những trợ lý bạn tin tưởng với thư trên tất cả tài khoản của mình.
+
+Khi đã bật, quy tắc sẽ hoạt động trong quá trình đồng bộ mà không hỏi bạn. Quy tắc có thể gắn thẻ, gắn sao, đánh dấu thư đã đọc, lưu trữ, chuyển vào Thùng rác, di chuyển hoặc sao chép sang tài khoản khác, hoặc chuyển tiếp thư. Quy tắc di chuyển hoặc sao chép thư vào một tài khoản mà trợ lý được đọc có thể làm lộ thư từ các tài khoản khác của bạn. Quy tắc chuyển tiếp thư sẽ gửi thư mà không cần quyền **Gửi** hay phê duyệt của quyền đó.
+
+Để đảm bảo an toàn:
+
+- Quy tắc do trợ lý tạo ban đầu ở trạng thái tắt. Hãy xem lại chúng trong **Thiết lập → Quy tắc** và tự bật.
+- Quy tắc **Khi cũ hơn** có thể tác động lên thư bạn đã có, nên chỉ bạn mới có thể bật chúng, trong Meron. Trợ lý chỉ có thể thay đổi một quy tắc như vậy bằng cách tắt nó, để bạn xem lại.
+- Trợ lý có thể thử một quy tắc để xem nó sẽ khớp với những thư nào mà không thay đổi gì.
+- Chạy một quy tắc trên thư hiện có cần bạn phê duyệt trong Meron. Quy tắc chỉ chạy trên những thư được đếm lúc bạn phê duyệt, và không chạy nếu quy tắc đã thay đổi trong lúc đó.
+
+</PostSection>
+
+<PostSection>
+
+## Thiết lập tài khoản với trợ lý
+
+Với **Quản lý tài khoản** và **Quản lý cài đặt ứng dụng**, trợ lý có thể giúp bạn chuyển từ một ứng dụng email khác. Nó có thể đọc cài đặt hoặc bản sao lưu của ứng dụng cũ, rồi thêm tài khoản và chép sang tên người gửi, bí danh, chữ ký và tùy chọn hiển thị, từng cài đặt một.
+
+Trợ lý có thể thêm tài khoản IMAP/SMTP dùng mật khẩu hoặc mật khẩu ứng dụng, qua kết nối TLS hoặc STARTTLS đã được xác minh. Trợ lý không thể thay thế tài khoản hiện có, thay đổi cài đặt máy chủ của tài khoản, hay chấp nhận ngoại lệ chứng chỉ. Hãy dùng hộp thoại tài khoản của chính Meron cho những việc đó và cho các tài khoản đăng nhập bằng Google hoặc Microsoft. Tùy chọn kiểm tra cập nhật không dành cho trợ lý.
+
+</PostSection>
+
+<PostSection>
+
+## Thông tin xác thực và hoạt động
+
+Nếu thông tin xác thực bị mất hoặc bị lộ, chọn **Thay thông tin xác thực** cho trợ lý đó. Thông tin xác thực cũ ngừng hoạt động ngay lập tức, và trợ lý vẫn giữ tài khoản và quyền của mình sau khi bạn dán thông tin mới vào. Chọn **Thu hồi** để gỡ hoàn toàn quyền truy cập của một trợ lý.
+
+Tắt **Bật máy chủ MCP cục bộ** sẽ dừng máy chủ và giữ lại quyền truy cập của các trợ lý để dùng sau. Mọi thay đổi về quyền truy cập MCP đều hủy các yêu cầu phê duyệt còn đang chờ.
+
+**Hoạt động kể từ khi khởi động** hiển thị 100 yêu cầu gần nhất: trợ lý, việc nó đã làm, tài khoản, thời gian và kết quả thành công hay không. Mục này không bao giờ hiển thị nội dung thư, tiêu đề, người nhận, nội dung tìm kiếm hay thông tin xác thực, và được xóa khi Meron thoát.
+
+Meron lưu quyền truy cập của mỗi trợ lý và dấu vân tay (fingerprint) của thông tin xác thực trong `mcp.json` ở thư mục cài đặt của ứng dụng, không bao giờ lưu chính thông tin xác thực.
+
+</PostSection>
+
+<PostSection>
+
+## Bảo mật
+
+Máy chủ chỉ chấp nhận kết nối từ máy tính này. Máy chủ từ chối yêu cầu từ các trang web, giới hạn kích thước yêu cầu, và kiểm tra quyền truy cập hiện tại của mỗi trợ lý mỗi khi nó thực hiện thao tác.
+
+## Nếu máy chủ không khởi động
+
+Meron dùng cổng `43827`. Nếu một chương trình khác đang dùng cổng này, việc bật máy chủ sẽ thất bại và Thiết lập hiển thị lỗi. Đóng chương trình kia rồi thử lại, hoặc chọn cổng khác trong **Thiết lập → Truy cập MCP**. Khi đó các trợ lý cần địa chỉ mới.
+
+</PostSection>

@@ -51,7 +51,7 @@ Meron sprawdza pocztę zapisaną już na tym urządzeniu. Dla reguły poczty prz
 
 </PostSection>
 
-<PostSection>
+<PostSection id="choose-what-matches">
 
 ## Wybór warunków dopasowania
 
@@ -67,13 +67,15 @@ Aby tagować pocztę przy użyciu zagnieżdżonej logiki ORAZ/LUB, np. `(A AND B
 
 Reguły poczty przychodzącej mogą działać na wiadomościach trafiających do dowolnego folderu synchronizowanego na tym urządzeniu, z wyjątkiem folderów Wysłane, Wersje robocze, Kosz i Spam. Użyj warunku **Folder**, aby wskazać folder, do którego dostawca poczty sortuje wiadomości.
 
-Warunki **Treść** oraz **Temat lub treść** czekają na pobranie wiadomości. Meron pomija wiadomości, których treść nigdy nie zostanie pobrana albo których zaszyfrowanej zawartości nie może otworzyć, nawet przy porównaniach przeczących.
+Warunki **Treść** oraz **Temat lub treść** czekają na pobranie wiadomości. Synchronizacja pobiera treść, na którą czekają te reguły, więc **Od razu** oznacza chwilę, w której treść dotrze. Gdy reguła **Od razu** sprawdza treść, pozostałe reguły **Od razu** dla tego konta również na nią czekają, dzięki czemu nadal działają razem i w ustalonej kolejności. Meron pomija wiadomości, których treść nigdy nie zostanie pobrana albo których zaszyfrowanej zawartości nie może otworzyć, nawet przy porównaniach przeczących. Reguły poczty wysłanej nie mogą sprawdzać treści.
 
 ### Wzorce i opcje tekstu
 
-Opcje **pasuje do wzorca** i **nie pasuje do wzorca** traktują całą wartość jako jedno wyrażenie regularne bez rozróżniania wielkości liter. Na przykład `^order #\d{5}` dopasuje temat zaczynający się od „order #”, po którym następuje pięć cyfr. Przecinki są traktowane dosłownie jako część wzorca. Meron sprawdza poprawność wzorców podczas zapisywania. Składnię i obsługiwane funkcje znajdziesz w [dokumentacji Rust regex](https://docs.rs/regex/latest/regex/#syntax).
+Opcje **pasuje do wzorca** i **nie pasuje do wzorca** traktują całą wartość jako jedno wyrażenie regularne bez rozróżniania wielkości liter. Na przykład `^order #\d{5}` dopasuje temat zaczynający się od „order #”, po którym następuje pięć cyfr. Przecinki są traktowane dosłownie jako część wzorca. **Od** jest porównywane z nazwą nadawcy, jego adresem oraz z obydwoma razem w postaci `Name <address>`. **Do** sprawdza w ten sam sposób każdego odbiorcę z pól Do i DW, a **Nazwa załącznika** sprawdza nazwę pliku każdego załącznika. Meron sprawdza poprawność wzorców podczas zapisywania. Wzorce nie obsługują asercji lookaround ani odwołań wstecznych. Składnię i obsługiwane funkcje znajdziesz w [dokumentacji Rust regex](https://docs.rs/regex/latest/regex/#syntax).
 
-Użyj opcji **Ignoruj znaki diakrytyczne**, aby dopasować tekst taki jak „Łódź” do `lodz` w porównaniu tekstowym lub wzorcu. W przypadku pól **Treść** oraz **Temat lub treść** użyj opcji **Pomiń cytowany tekst**, aby wykluczyć wcześniejsze wiadomości cytowane w odpowiedziach. Meron zachowuje cytowaną treść wiadomości przekazywanych dalej.
+Użyj opcji **Ignoruj znaki diakrytyczne**, aby dopasować tekst taki jak „Łódź” do `lodz` lub „Straße” do `strasse` w porównaniu tekstowym lub wzorcu. W przypadku pól **Treść** oraz **Temat lub treść** użyj opcji **Pomiń cytowany tekst**, aby sprawdzać tylko to, co napisał nadawca, z pominięciem wcześniejszych wiadomości cytowanych w odpowiedziach oraz wierszy cytowanych znakiem `>` w odpowiedziach udzielanych w tekście. Meron zachowuje cytowaną treść wiadomości przekazywanych dalej, ponieważ to właśnie ją przekazują.
+
+Reguła zapisana, zanim warunki zaczęły mieć postać wierszy, zachowuje wyszukiwanie, którego Meron nie potrafi podzielić na wiersze, jako jeden wiersz **Wyszukiwanie**, działający tak jak pole wyszukiwania w odniesieniu do nagłówków.
 
 </PostSection>
 
@@ -86,7 +88,7 @@ W sekcji **Kiedy uruchomić** wybierz, kiedy reguła dla poczty przychodzącej m
 - **Od razu** uruchamia się po nadejściu nowej wiadomości. Reguły sprawdzające treść czekają na jej pobranie.
 - **Po otrzymaniu** rozpoczyna odliczanie, gdy to urządzenie wykryje nadejście nowej wiadomości.
 - **Po przeczytaniu** rozpoczyna odliczanie, gdy to urządzenie wykryje zmianę statusu wiadomości z nieprzeczytanej na przeczytaną, w tym zmiany zsynchronizowane z innych aplikacji. Oznaczenie jako nieprzeczytanej anuluje odliczanie. Ponowne przeczytanie rozpoczyna nowy czas oczekiwania.
-- **Gdy starsza niż** korzysta z daty wiadomości e-mail. Może objąć również starszą pocztę znajdującą się już w Skrzynce odbiorczej.
+- **Gdy starsza niż** korzysta z daty wiadomości e-mail. Może objąć również starszą pocztę znajdującą się już w Skrzynce odbiorczej. Poczta bez czytelnej daty jest pomijana.
 
 Aby usuwać kody logowania, ustaw **Temat** na **zawiera** `Sign-in code`. Wybierz **Po przeczytaniu**, ustaw czas oczekiwania na **5 minut** i wybierz **Przenieś do → Kosz**. Dodaj warunek **Od**, jeśli chcesz ograniczyć regułę do konkretnej usługi.
 
@@ -100,7 +102,9 @@ Aby usuwać kody logowania, ustaw **Temat** na **zawiera** `Sign-in code`. Wybie
 
 Aby archiwizować newslettery, dopasuj nadawcę lub folder listy mailingowej, wybierz **Gdy starsza niż**, ustaw wiek na **30 dni** i wybierz **Przenieś do → Archiwum**.
 
-Meron sprawdza reguły podczas synchronizacji. Jeśli urządzenie jest offline lub aplikacja jest zamknięta w chwili, gdy reguła powinna zadziałać, może zostać wykonana podczas późniejszej synchronizacji. Początkowe pobieranie skrzynki pocztowej nie uruchamia liczników otrzymania ani przeczytania dla istniejących wiadomości.
+Meron sprawdza reguły podczas synchronizacji. Jeśli urządzenie jest offline lub aplikacja jest zamknięta w chwili, gdy reguła powinna zadziałać, może zostać wykonana podczas późniejszej synchronizacji. Liczniki czasu są zachowywane po ponownym uruchomieniu. Początkowe pobieranie skrzynki pocztowej nie uruchamia liczników otrzymania ani przeczytania dla istniejących wiadomości.
+
+Warunki i konta są sprawdzane w chwili, gdy reguła ma zadziałać, więc edycja lub wyłączenie reguły wcześniej zmienia to, co zrobi. Reguły po otrzymaniu i po przeczytaniu uwzględniają tylko zdarzenia, które nastąpiły po utworzeniu reguły, jej ponownym włączeniu, dodaniu do niej kont lub zmianie momentu uruchomienia. Każda opóźniona reguła działa najwyżej raz dla danej wiadomości. Gdy akcja trafi do kolejki, a się nie powiedzie, Meron ponawia ją podczas kolejnych synchronizacji, maksymalnie pięć razy, i pokazuje niepowodzenia w sekcji **Ostatnia aktywność**.
 
 </PostSection>
 
@@ -113,12 +117,12 @@ Każda reguła wymaga co najmniej jednej akcji. Wybierz **Dodaj akcję**, aby ł
 - **Dodaj tagi** nadaje jeden lub więcej tagów. Tagi synchronizują się z serwerem poczty i współpracują z kolumnami tablicy Kanban.
 - **Oznacz jako przeczytane** i **Oznacz gwiazdką** aktualizują wiadomość w jej bieżącym folderze.
 - **Kopiuj do** dodaje kopię do innego folderu, w tym folderów na innych kontach.
-- **Przenieś do** przenosi wiadomość do Archiwum, Kosza lub innego folderu, w tym folderów na innych kontach. Automatyczne przenoszenie do Kosza odbywa się bez monitu o potwierdzenie.
+- **Przenieś do** przenosi wiadomość do Archiwum, Kosza lub innego folderu, w tym folderów na innych kontach. Przeniesienie na inne konto kopiuje tam wiadomość, a następnie przenosi oryginał do Kosza. Automatyczne przenoszenie do Kosza odbywa się bez monitu o potwierdzenie.
 - **Przekaż dalej do** wysyła oryginalną wiadomość jako załącznik na jeden lub więcej adresów.
 
 Meron przekazuje wiadomość z konta, które ją odebrało, i wysyła ją podczas synchronizacji. Jeśli chcesz, aby przekazywanie działało również wtedy, gdy Meron jest zamknięty, użyj ustawień przekazywania u swojego dostawcy poczty.
 
-Na komputerze możesz wybrać folder w sekcji **Foldery lokalne** dla akcji **Kopiuj do** lub **Przenieś do**. Kopiowanie zachowuje oryginał na serwerze. Przenoszenie najpierw zapisuje kopię na komputerze, a następnie przenosi oryginał z serwera do Kosza.
+Na komputerze możesz wybrać folder w sekcji **Foldery lokalne** dla akcji **Kopiuj do** lub **Przenieś do**, zarówno dla poczty odebranej, jak i wysłanej. Kopiowanie zachowuje oryginał na serwerze. Przenoszenie najpierw zapisuje kopię na komputerze i ją sprawdza, a następnie przenosi oryginał z serwera do Kosza. Po opróżnieniu Kosza na serwerze wiadomość pozostaje na tym komputerze i w kopiach zapasowych folderów lokalnych, które utworzysz.
 
 <BlogImage
   src="/screenshots/blog/meron-062-rule-actions.webp"
@@ -130,13 +134,29 @@ Na komputerze możesz wybrać folder w sekcji **Foldery lokalne** dla akcji **Ko
 
 </PostSection>
 
-<PostSection>
+<PostSection id="sent-mail">
 
 ## Porządkowanie wysyłanej poczty
 
-W sekcji **Uruchom dla** wybierz **Poczta, którą wysyłam**, aby tagować, oznaczać gwiazdką lub kopiować wychodzące wiadomości. Takie reguły korzystają z warunków nagłówków i stanu wiadomości. Możesz na przykład dopasować adres klienta w polu **Do** i skopiować swoje wiadomości do folderu projektu, zachowując oryginały w folderze Wysłane.
+W sekcji **Uruchamiaj dla** wybierz **Poczty, którą wysyłam**, aby tagować, oznaczać gwiazdką, kopiować lub przenosić wychodzące wiadomości. Takie reguły korzystają z warunków nagłówków i stanu wiadomości. Możesz na przykład dopasować adres klienta w polu **Do** i skopiować swoje wiadomości do folderu projektu, zachowując oryginały w folderze Wysłane. Reguły poczty wysłanej nie mogą oznaczać wiadomości jako przeczytanych ani przekazywać ich dalej.
 
-Reguły dla poczty wysłanej działają od razu, gdy nowe wiadomości pojawią się w folderze Wysłane, w tym wiadomości wysłane z innej aplikacji. Użyj **Uruchom dla istniejącej poczty**, aby zastosować regułę do wiadomości zapisanych już w folderze Wysłane.
+Reguły dla poczty wysłanej działają od razu, gdy nowe wiadomości pojawią się w folderze Wysłane, w tym wiadomości wysłane z innej aplikacji. Poczta, która była już w folderze Wysłane podczas jego pierwszego pobrania, nie jest traktowana jako nowo wysłana. Użyj **Uruchom na istniejącej poczcie**, aby zastosować regułę do wiadomości zapisanych już w folderze Wysłane. Reguły poczty przychodzącej nigdy nie działają w folderze Wysłane, a reguły poczty wysłanej nigdy nie działają nigdzie indziej.
+
+### Przenoszenie wysłanej poczty na inne konto
+
+Jeśli konto ma mało miejsca, reguła poczty wysłanej może przenosić to, co wysyłasz, do folderu na innym koncie, na przykład do folderu Wysłane konta archiwalnego, albo na komputerze do folderu w sekcji **Foldery lokalne**. Nie może przenosić wysłanej poczty w obrębie tego samego konta ani do Archiwum lub Kosza.
+
+Przy przenoszeniu na inne konto pocztowe ustaw **Dotyczy** na **Wybrane konta** i wybierz tylko konta, z których chcesz przenosić, pomijając konto docelowe. Meron nie włączy reguł, które przenosiłyby wysłaną pocztę z powrotem na konto, z którego pochodzi, na przykład z jednego konta na drugie i z powrotem.
+
+Meron nigdy nie usuwa oryginału trwale. Zamiast tego:
+
+1. Kopiuje całą wiadomość w postaci, w jakiej została wysłana, więc jej nagłówki Message-ID, In-Reply-To i References, treść oraz załączniki pozostają bez zmian, a wiadomość zostaje w tym samym wątku.
+2. Odczytuje kopię z miejsca docelowego. Jeśli kopiowanie lub to sprawdzenie się nie powiedzie, oryginał pozostaje w folderze Wysłane, błąd pojawia się w sekcji **Ostatnia aktywność**, a Meron ponawia próbę podczas kolejnych synchronizacji.
+3. Przenosi oryginał do Kosza tego konta. Miejsce zwalnia automatyczne czyszczenie Kosza przez dostawcę lub samodzielne opróżnienie Kosza.
+
+Przed każdą próbą Meron sprawdza, czy kopia nie znajduje się już w miejscu docelowym, więc utrata połączenia lub ponowne uruchomienie nie tworzy duplikatu. Wiadomości bez nagłówka Message-ID nie da się sprawdzić w ten sposób, więc Meron ich nie przenosi i odnotowuje to w sekcji **Ostatnia aktywność**.
+
+Reguła widzi tylko pocztę, która pojawia się w folderze Wysłane, więc Twój dostawca lub Meron musi zapisywać tam kopię podczas wysyłania.
 
 </PostSection>
 

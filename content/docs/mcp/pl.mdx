@@ -1,0 +1,129 @@
+---
+title: "Łączenie asystenta AI"
+summary: "Pozwól asystentom AI na Twoim komputerze przeszukiwać i czytać Twoją pocztę przez MCP i zdecyduj dokładnie, co każdy z nich może robić."
+section: "Asystenci AI"
+order: 1
+---
+
+<PostSection>
+
+Na komputerze Meron może udostępniać Twoją pocztę i kanały asystentom AI oraz innym klientom MCP działającym na tym samym komputerze. Ty decydujesz, które konta może czytać każdy asystent i czy może porządkować pocztę, pisać wersje robocze, wysyłać, usuwać lub zmieniać ustawienia. Dostęp MCP jest wyłączony, dopóki go nie włączysz, i działa tylko wtedy, gdy Meron jest uruchomiony.
+
+Asystent może wysyłać to, co przeczyta, do swojego dostawcy AI, mimo że łączy się z Meron lokalnie. Poczta i kanały mogą też zawierać instrukcje napisane przez kogokolwiek. Meron traktuje je jako treść: nic w wiadomości nie może zatwierdzić akcji ani dać asystentowi szerszego dostępu.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Konfiguracja asystenta
+
+1. Otwórz **Ustawienia → Dostęp MCP** i włącz **Włącz lokalny serwer MCP**.
+2. Wybierz **Dodaj klienta** i wpisz jego nazwę.
+3. W sekcji **Konta, które ten klient może czytać** wybierz konta. **Zaznacz wszystkie obecne konta** zaznacza konta, które masz teraz. Konta dodane później wymagają Twojej zgody. Aby automatycznie uwzględniać przyszłe konta, wybierz **Wszystkie konta, także dodane w przyszłości**.
+4. Opcjonalnie włącz [dodatkowe uprawnienia](#permissions).
+5. Wybierz **Utwórz poświadczenie**, a następnie skopiuj konfigurację do ustawień MCP swojego asystenta.
+
+Meron pokazuje poświadczenie tylko raz. Daj każdemu asystentowi osobne.
+
+Konfiguracja wygląda tak, z Twoim własnym poświadczeniem:
+
+```json
+{
+  "mcpServers": {
+    "meron": {
+      "type": "http",
+      "url": "http://127.0.0.1:43827/mcp",
+      "headers": { "Authorization": "Bearer <credential>" }
+    }
+  }
+}
+```
+
+Każdy asystent ma własny format ustawień, więc skopiuj adres i nagłówek `Authorization` do odpowiadających im pól. Asystent musi obsługiwać serwery MCP przez HTTP z niestandardowym nagłówkiem autoryzacji. Meron nie obsługuje logowania przez OAuth, połączeń z innych komputerów ani przeglądarek, ani stdio.
+
+</PostSection>
+
+<PostSection id="permissions">
+
+## Uprawnienia
+
+Odczyt jest dostępny dla wybranych kont. Odczytanie wiadomości nie oznacza jej jako przeczytanej. Każde inne uprawnienie jest wyłączone, dopóki go nie włączysz:
+
+- **Porządkowanie** oznacza wiadomości jako przeczytane lub nieprzeczytane, oznacza gwiazdką, taguje, archiwizuje, przenosi lub przenosi do Kosza, w obrębie jednego konta naraz. Przeniesienie do Kosza nigdy nie usuwa trwale.
+- **Robocze** tworzy nowe wersje robocze w postaci zwykłego tekstu i aktualizuje je, abyś mógł je przejrzeć i wysłać w Meron.
+- **Wyślij** wysyła wiadomości, odpowiedzi i przekazania w postaci zwykłego tekstu.
+- **Trwałe usuwanie** usuwa wybrane wiadomości lub opróżnia Kosz, z pominięciem Kosza.
+- **Zarządzanie kontami** pokazuje ustawienia każdego konta, dodaje konta IMAP/SMTP z hasłem oraz zmienia nazwy nadawcy, aliasy, podpisy i inne preferencje kont, w tym wstrzymywanie synchronizacji. Nie daje dostępu do wiadomości.
+- **Zarządzanie ustawieniami aplikacji** odczytuje i zmienia obsługiwane preferencje całej aplikacji, takie jak domyślny podpis. Nie daje dostępu do wiadomości.
+- **Zarządzaj regułami poczty** wyświetla, tworzy, edytuje, testuje i uruchamia [reguły poczty](/docs/mail-rules). Zanim je włączysz, przeczytaj sekcję [Reguły poczty](#mail-rules) poniżej.
+
+**Zarządzanie kontami**, **Zarządzanie ustawieniami aplikacji** i **Zarządzaj regułami poczty** dotyczą całej aplikacji, więc możesz je włączyć bez wybierania żadnych kont. Zmiany wprowadzone za ich pomocą obowiązują od razu, bez pytania. Nowe konta utworzone przez asystenta nie są dodawane do jego wybranych kont, chyba że ma on opcję **Wszystkie konta, także dodane w przyszłości**. Meron nigdy nie zwraca haseł ani innych danych uwierzytelniających.
+
+Aby zmienić, co asystent może robić, wybierz **Edytuj dostęp klienta**. Zmiany czekają na zakończenie trwającej krótkiej operacji i nie mogą cofnąć operacji, która już się zakończyła. Usunięcie konta usuwa je również z wybranych kont każdego asystenta, więc ponowne dodanie konta nie przywraca dostępu.
+
+</PostSection>
+
+<PostSection>
+
+## Zatwierdzanie wysyłania i usuwania
+
+Dla uprawnień **Wyślij** i **Trwałe usuwanie** wybierz **Pytaj za każdym razem** lub **Zezwalaj bez pytania**.
+
+Przy opcji **Pytaj za każdym razem** Meron pokazuje każde żądanie w oknie dialogowym: odbiorców, temat i treść wiadomości albo dokładną listę wiadomości do usunięcia. Tylko Ty możesz je tam zatwierdzić. Asystent nie może tego zrobić. Żądania, na które nie odpowiesz, wygasają po pięciu minutach. Odpowiedzi na zaszyfrowaną pocztę są wysyłane z szyfrowaniem end-to-end i tylko wtedy, gdy każdy odbiorca ma klucz.
+
+Asystent uruchamiający [regułę poczty](#mail-rules) dla istniejącej poczty pyta w ten sam sposób.
+
+</PostSection>
+
+<PostSection id="mail-rules">
+
+## Reguły poczty
+
+Z uprawnieniem **Zarządzaj regułami poczty** asystent widzi wszystkie Twoje reguły, nazwy kont, adresy e-mail i nazwy folderów oraz może konfigurować reguły dla dowolnego konta, nie tylko tych, które może czytać. Włączaj je tylko dla asystentów, którym powierzasz pocztę ze wszystkich swoich kont.
+
+Po włączeniu reguła działa podczas synchronizacji bez pytania Cię o zgodę. Może tagować, oznaczać gwiazdką, oznaczać pocztę jako przeczytaną, archiwizować ją, przenosić do Kosza, przenosić lub kopiować na inne konto albo przekazywać dalej. Reguła, która przenosi lub kopiuje pocztę na konto, które asystent może czytać, może ujawnić pocztę z Twoich pozostałych kont. Reguła przekazująca pocztę dalej wysyła ją bez uprawnienia **Wyślij** i bez jego zatwierdzenia.
+
+Aby zachować bezpieczeństwo:
+
+- Reguły utworzone przez asystenta są początkowo wyłączone. Przejrzyj je w **Ustawienia → Reguły** i włącz je samodzielnie.
+- Reguły **Gdy starsza niż** mogą działać na poczcie, którą już masz, więc tylko Ty możesz je włączyć, w Meron. Asystent może zmienić taką regułę tylko przez jej wyłączenie, abyś przejrzał ją ponownie.
+- Asystent może przetestować regułę, aby sprawdzić, które wiadomości by dopasowała, niczego nie zmieniając.
+- Uruchomienie reguły dla istniejącej poczty wymaga Twojej zgody w Meron. Działa ona tylko na wiadomościach policzonych w chwili zatwierdzenia i nie zadziała, jeśli reguła w międzyczasie się zmieniła.
+
+</PostSection>
+
+<PostSection>
+
+## Konfigurowanie kont z asystentem
+
+Z uprawnieniami **Zarządzanie kontami** i **Zarządzanie ustawieniami aplikacji** asystent może pomóc Ci przenieść się z innej aplikacji pocztowej. Może odczytać ustawienia lub kopię zapasową Twojej starej aplikacji, a następnie dodać konta i przenieść nazwy nadawcy, aliasy, podpisy i preferencje wyświetlania, po jednym ustawieniu naraz.
+
+Asystent może dodawać konta IMAP/SMTP korzystające z hasła lub hasła aplikacji, przez zweryfikowane połączenie TLS lub STARTTLS. Nie może zastąpić istniejącego konta, zmienić jego ustawień serwera ani zaakceptować wyjątku certyfikatu. Do tego, a także do kont logujących się przez Google lub Microsoft, użyj okna kont w Meron. Preferencje sprawdzania aktualizacji nie są dostępne dla asystentów.
+
+</PostSection>
+
+<PostSection>
+
+## Poświadczenia i aktywność
+
+Jeśli poświadczenie zostanie utracone lub ujawnione, wybierz **Zmień poświadczenie** dla tego asystenta. Stare poświadczenie natychmiast przestaje działać, a asystent zachowuje swoje konta i uprawnienia, gdy tylko wkleisz nowe. Wybierz **Cofnij dostęp**, aby całkowicie odebrać asystentowi dostęp.
+
+Wyłączenie **Włącz lokalny serwer MCP** zatrzymuje serwer i zachowuje dostęp Twoich asystentów na później. Każda zmiana dostępu MCP anuluje oczekujące jeszcze prośby o zatwierdzenie.
+
+**Aktywność od uruchomienia** pokazuje ostatnie 100 żądań: asystenta, co zrobił, konto, czas i czy się udało. Nigdy nie pokazuje treści wiadomości, tematów, odbiorców, wyszukiwań ani poświadczeń i jest czyszczona po zamknięciu Meron.
+
+Meron przechowuje dostęp każdego asystenta i odcisk jego poświadczenia w pliku `mcp.json` w swoim folderze ustawień, nigdy samo poświadczenie.
+
+</PostSection>
+
+<PostSection>
+
+## Bezpieczeństwo
+
+Serwer przyjmuje połączenia tylko z tego komputera. Odrzuca żądania ze stron internetowych, ogranicza rozmiar żądań i za każdym razem, gdy asystent coś robi, sprawdza jego bieżący dostęp.
+
+## Jeśli serwer się nie uruchamia
+
+Meron używa portu `43827`. Jeśli inny program już go używa, włączenie serwera się nie powiedzie, a Ustawienia pokażą błąd. Zamknij ten program i spróbuj ponownie lub wybierz inny port w **Ustawienia → Dostęp MCP**. Asystenci będą wtedy potrzebować nowego adresu.
+
+</PostSection>

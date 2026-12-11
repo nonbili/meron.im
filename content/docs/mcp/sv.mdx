@@ -1,0 +1,129 @@
+---
+title: "Anslut en AI-assistent"
+summary: "Låt AI-assistenter på din dator söka i och läsa din e-post via MCP, och välj exakt vad var och en får göra."
+section: "AI-assistenter"
+order: 1
+---
+
+<PostSection>
+
+På datorn kan Meron dela din e-post och dina flöden med AI-assistenter och andra MCP-klienter som körs på samma dator. Du bestämmer vilka konton varje assistent får läsa och om den får ordna e-post, skriva utkast, skicka, radera eller ändra inställningar. MCP-åtkomst är avstängd tills du slår på den och fungerar bara medan Meron körs.
+
+En assistent kan skicka det den läser till sin AI-leverantör, även om den ansluter till Meron lokalt. E-post och flöden kan dessutom innehålla instruktioner som vem som helst har skrivit. Meron behandlar dem som innehåll: inget i ett meddelande kan godkänna en åtgärd eller ge en assistent mer åtkomst.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Konfigurera en assistent
+
+1. Öppna **Inställningar → MCP-åtkomst** och slå på **Aktivera lokal MCP-server**.
+2. Välj **Lägg till en klient** och ange ett namn för den.
+3. Under **Konton som klienten får läsa** väljer du konton. **Välj alla nuvarande konton** väljer de konton du har nu. Konton som läggs till senare kräver ditt godkännande. Välj **Alla konton, inklusive framtida konton** för att ta med framtida konton automatiskt.
+4. Slå eventuellt på [fler behörigheter](#permissions).
+5. Välj **Skapa uppgifter** och kopiera sedan konfigurationen till assistentens MCP-inställningar.
+
+Meron visar uppgifterna bara en gång. Ge varje assistent sina egna.
+
+Konfigurationen ser ut så här, med dina egna uppgifter:
+
+```json
+{
+  "mcpServers": {
+    "meron": {
+      "type": "http",
+      "url": "http://127.0.0.1:43827/mcp",
+      "headers": { "Authorization": "Bearer <credential>" }
+    }
+  }
+}
+```
+
+Varje assistent har sitt eget inställningsformat, så kopiera adressen och `Authorization`-huvudet till motsvarande fält. Assistenten behöver ha stöd för HTTP-baserade MCP-servrar med ett anpassat auktoriseringshuvud. Meron stöder inte inloggning med OAuth, anslutningar från andra datorer eller webbläsare, eller stdio.
+
+</PostSection>
+
+<PostSection id="permissions">
+
+## Behörigheter
+
+Läsning ingår för de konton du väljer. Att läsa ett meddelande markerar det inte som läst. Alla andra behörigheter är avstängda tills du slår på dem:
+
+- **Ordna** markerar meddelanden som lästa eller olästa, stjärnmärker, taggar, arkiverar, flyttar eller flyttar dem till papperskorgen, inom ett konto i taget. Flytt till papperskorgen raderar aldrig permanent.
+- **Utkast** skapar nya utkast i oformaterad text och uppdaterar dem, så att du kan granska och skicka dem i Meron.
+- **Skicka** skickar e-post, svar och vidarebefordringar i oformaterad text.
+- **Radera permanent** raderar valda meddelanden eller tömmer papperskorgen, utan att gå via papperskorgen.
+- **Hantera konton** visar alla kontons inställningar, lägger till IMAP/SMTP-konton med lösenord och ändrar avsändarnamn, alias, signaturer och andra kontoinställningar, inklusive att pausa synkronisering. Den ger inte åtkomst till meddelanden.
+- **Hantera appinställningar** läser och ändrar appövergripande inställningar som stöds, till exempel standardsignaturen. Den ger inte åtkomst till meddelanden.
+- **Hantera e-postregler** listar, skapar, redigerar, testar och kör [e-postregler](/docs/mail-rules). Läs [E-postregler](#mail-rules) nedan innan du slår på den.
+
+**Hantera konton**, **Hantera appinställningar** och **Hantera e-postregler** gäller hela appen, så du kan slå på dem utan att välja några konton. Ändringar som görs med dem gäller direkt, utan att du tillfrågas. Nya konton som en assistent skapar läggs inte till bland dess valda konton om den inte har **Alla konton, inklusive framtida konton**. Meron returnerar aldrig lösenord eller andra inloggningsuppgifter.
+
+Välj **Redigera klientens åtkomst** för att ändra vad en assistent får göra. Ändringar väntar på en kort åtgärd som redan pågår och kan inte ångra en som har slutförts. Om du tar bort ett konto tas det också bort från alla assistenters valda konton, så att lägga till det igen återställer inte åtkomsten.
+
+</PostSection>
+
+<PostSection>
+
+## Godkänn sändningar och raderingar
+
+För **Skicka** och **Radera permanent** väljer du **Fråga varje gång** eller **Tillåt utan att fråga**.
+
+Med **Fråga varje gång** visar Meron varje begäran i en dialogruta: mottagare, ämne och innehåll i ett meddelande, eller exakt vilka meddelanden som ska raderas. Bara du kan godkänna den där. Assistenten kan inte. Förfrågningar som du inte besvarar upphör efter fem minuter. Svar på krypterad e-post skickas med end-to-end-kryptering, och bara om alla mottagare har en nyckel.
+
+En assistent som kör en [e-postregel](#mail-rules) på befintlig e-post frågar på samma sätt.
+
+</PostSection>
+
+<PostSection id="mail-rules">
+
+## E-postregler
+
+Med **Hantera e-postregler** kan en assistent se alla dina regler, kontonamn, e-postadresser och mappnamn, och skapa regler för alla konton, inte bara de den får läsa. Slå bara på den för assistenter som du litar på med e-post i alla dina konton.
+
+När en regel är aktiverad agerar den under synkronisering utan att fråga dig. Den kan tagga, stjärnmärka, markera e-post som läst, arkivera den, flytta den till papperskorgen, flytta eller kopiera den till ett annat konto eller vidarebefordra den. En regel som flyttar eller kopierar e-post till ett konto som assistenten får läsa kan exponera e-post från dina andra konton. En regel som vidarebefordrar e-post skickar den utan behörigheten **Skicka** och utan dess godkännande.
+
+Så här håller du det säkert:
+
+- Regler som en assistent skapar börjar avstängda. Granska dem i **Inställningar → Regler** och slå på dem själv.
+- Regler med **När det är äldre än** kan agera på e-post du redan har, så bara du kan slå på dem, i Meron. En assistent kan bara ändra en sådan regel genom att stänga av den, så att du granskar den igen.
+- En assistent kan testa en regel för att se vilken e-post den skulle matcha utan att ändra något.
+- Att köra en regel på befintlig e-post kräver ditt godkännande i Meron. Den körs bara på de meddelanden som räknades när du godkände, och inte om regeln har ändrats under tiden.
+
+</PostSection>
+
+<PostSection>
+
+## Konfigurera konton med en assistent
+
+Med **Hantera konton** och **Hantera appinställningar** kan en assistent hjälpa dig att flytta från en annan e-postapp. Den kan läsa din gamla apps inställningar eller säkerhetskopia, och sedan lägga till konton och föra över avsändarnamn, alias, signaturer och visningsinställningar, en inställning i taget.
+
+En assistent kan lägga till IMAP/SMTP-konton som använder ett lösenord eller applösenord, via en verifierad TLS- eller STARTTLS-anslutning. Den kan inte ersätta ett befintligt konto, ändra dess serverinställningar eller godkänna ett certifikatundantag. Använd Merons egen kontodialog för det och för konton som loggar in med Google eller Microsoft. Inställningar för uppdateringskontroll är inte tillgängliga för assistenter.
+
+</PostSection>
+
+<PostSection>
+
+## Uppgifter och aktivitet
+
+Om uppgifterna har gått förlorade eller exponerats väljer du **Ersätt uppgifter** för den assistenten. De gamla uppgifterna slutar fungera direkt, och assistenten behåller sina konton och behörigheter när du klistrar in de nya. Välj **Återkalla** för att ta bort en assistents åtkomst helt.
+
+Om du stänger av **Aktivera lokal MCP-server** stoppas servern och dina assistenters åtkomst sparas till senare. Alla ändringar av MCP-åtkomsten avbryter godkännandeförfrågningar som fortfarande väntar.
+
+**Aktivitet sedan starten** visar de senaste 100 förfrågningarna: assistenten, vad den gjorde, kontot, tiden och om det lyckades. Den visar aldrig meddelandeinnehåll, ämnen, mottagare, sökningar eller inloggningsuppgifter, och den rensas när Meron avslutas.
+
+Meron sparar varje assistents åtkomst och ett fingeravtryck av dess uppgifter i `mcp.json` i inställningsmappen, aldrig själva uppgifterna.
+
+</PostSection>
+
+<PostSection>
+
+## Säkerhet
+
+Servern tar bara emot anslutningar från den här datorn. Den avvisar förfrågningar från webbsidor, begränsar storleken på förfrågningar och kontrollerar varje assistents aktuella åtkomst varje gång den agerar.
+
+## Om servern inte startar
+
+Meron använder port `43827`. Om ett annat program redan använder den misslyckas det att slå på servern, och felet visas i Inställningar. Stäng det andra programmet och försök igen, eller välj en annan port i **Inställningar → MCP-åtkomst**. Assistenterna behöver då den nya adressen.
+
+</PostSection>

@@ -1,0 +1,129 @@
+---
+title: "Menghubungkan asisten AI"
+summary: "Izinkan asisten AI di komputer Anda mencari dan membaca email Anda melalui MCP, dan tentukan dengan tepat apa yang boleh dilakukan masing-masing."
+section: "Asisten AI"
+order: 1
+---
+
+<PostSection>
+
+Di desktop, Meron dapat membagikan email dan feed Anda dengan asisten AI dan klien MCP lain yang berjalan di komputer yang sama. Anda menentukan akun mana yang dapat dibaca setiap asisten dan apakah asisten tersebut boleh mengatur email, menulis draf, mengirim, menghapus, atau mengubah pengaturan. Akses MCP nonaktif sampai Anda mengaktifkannya, dan hanya berfungsi selama Meron berjalan.
+
+Asisten mungkin mengirimkan apa yang dibacanya ke penyedia AI-nya, meskipun asisten itu terhubung ke Meron secara lokal. Email dan feed juga dapat berisi instruksi yang ditulis oleh siapa saja. Meron memperlakukannya sebagai konten: tidak ada isi pesan yang dapat menyetujui tindakan atau memberi asisten akses lebih banyak.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Menyiapkan asisten
+
+1. Buka **Pengaturan → Akses MCP** dan aktifkan **Aktifkan server MCP lokal**.
+2. Pilih **Tambah klien** dan masukkan namanya.
+3. Di bawah **Akun yang dapat dibaca klien ini**, pilih akunnya. **Pilih semua akun saat ini** memilih akun yang Anda miliki sekarang. Akun yang ditambahkan nanti memerlukan persetujuan Anda. Untuk menyertakan akun mendatang secara otomatis, pilih **Semua akun, termasuk akun di masa mendatang**.
+4. Jika perlu, aktifkan [izin tambahan](#permissions).
+5. Pilih **Buat kredensial**, lalu salin konfigurasinya ke pengaturan MCP asisten Anda.
+
+Meron hanya menampilkan kredensial sekali. Berikan kredensial tersendiri untuk setiap asisten.
+
+Konfigurasinya terlihat seperti ini, dengan kredensial Anda sendiri:
+
+```json
+{
+  "mcpServers": {
+    "meron": {
+      "type": "http",
+      "url": "http://127.0.0.1:43827/mcp",
+      "headers": { "Authorization": "Bearer <credential>" }
+    }
+  }
+}
+```
+
+Setiap asisten memiliki format pengaturannya sendiri, jadi salin alamat dan header `Authorization` ke kolom yang setara. Asisten perlu mendukung server MCP HTTP dengan header otorisasi khusus. Meron tidak mendukung masuk dengan OAuth, koneksi dari komputer atau browser lain, maupun stdio.
+
+</PostSection>
+
+<PostSection id="permissions">
+
+## Izin
+
+Izin membaca disertakan untuk akun yang Anda pilih. Membaca pesan tidak menandainya sebagai dibaca. Semua izin lainnya nonaktif sampai Anda mengaktifkannya:
+
+- **Atur** menandai pesan sebagai dibaca atau belum dibaca, memberi bintang, memberi tag, mengarsipkan, memindahkan, atau membuangnya ke Sampah, dalam satu akun setiap kali. Membuang ke Sampah tidak pernah menghapus secara permanen.
+- **Draf** membuat draf teks biasa baru dan memperbaruinya, untuk Anda tinjau dan kirim di Meron.
+- **Kirim** mengirim email, balasan, dan penerusan dalam teks biasa.
+- **Hapus permanen** menghapus pesan yang dipilih atau mengosongkan Sampah, tanpa melalui Sampah.
+- **Kelola akun** menampilkan pengaturan setiap akun, menambahkan akun IMAP/SMTP dengan kata sandi, dan mengubah nama pengirim, alias, tanda tangan, serta preferensi akun lainnya, termasuk menjeda sinkronisasi. Izin ini tidak memberi akses ke pesan.
+- **Kelola pengaturan aplikasi** membaca dan mengubah preferensi seluruh aplikasi yang didukung, seperti tanda tangan default. Izin ini tidak memberi akses ke pesan.
+- **Kelola aturan email** menampilkan daftar, membuat, mengedit, menguji, dan menjalankan [aturan email](/docs/mail-rules). Baca [Aturan email](#mail-rules) di bawah sebelum mengaktifkannya.
+
+**Kelola akun**, **Kelola pengaturan aplikasi**, dan **Kelola aturan email** berlaku untuk seluruh aplikasi, sehingga Anda dapat mengaktifkannya tanpa memilih akun apa pun. Perubahan yang dibuat dengan izin ini langsung berlaku, tanpa bertanya. Akun baru yang dibuat asisten tidak ditambahkan ke akun yang dipilihnya kecuali asisten memiliki **Semua akun, termasuk akun di masa mendatang**. Meron tidak pernah mengembalikan kata sandi atau kredensial lainnya.
+
+Untuk mengubah apa yang dapat dilakukan asisten, pilih **Edit akses klien**. Perubahan menunggu operasi singkat yang sedang berlangsung selesai, dan tidak dapat membatalkan operasi yang sudah selesai. Menghapus akun juga menghapusnya dari akun yang dipilih setiap asisten, sehingga menambahkannya kembali tidak memulihkan akses.
+
+</PostSection>
+
+<PostSection>
+
+## Menyetujui pengiriman dan penghapusan
+
+Untuk **Kirim** dan **Hapus permanen**, pilih **Tanya setiap kali** atau **Izinkan tanpa bertanya**.
+
+Dengan **Tanya setiap kali**, Meron menampilkan setiap permintaan dalam dialog: penerima, subjek, dan isi pesan, atau pesan yang tepat akan dihapus. Hanya Anda yang dapat menyetujuinya di sana, bukan asisten. Permintaan yang tidak Anda jawab akan kedaluwarsa setelah lima menit. Balasan untuk email terenkripsi dikirim dengan enkripsi end-to-end, dan hanya jika setiap penerima memiliki kunci.
+
+Asisten yang menjalankan [aturan email](#mail-rules) pada email yang sudah ada juga meminta persetujuan dengan cara yang sama.
+
+</PostSection>
+
+<PostSection id="mail-rules">
+
+## Aturan email
+
+Dengan **Kelola aturan email**, asisten dapat melihat semua aturan, nama akun, alamat email, dan nama folder Anda, serta menyiapkan aturan untuk akun mana pun, tidak hanya akun yang dapat dibacanya. Aktifkan izin ini hanya untuk asisten yang Anda percayai untuk mengelola email di semua akun Anda.
+
+Setelah diaktifkan, aturan bertindak selama sinkronisasi tanpa bertanya kepada Anda. Aturan dapat memberi tag, memberi bintang, menandai email sebagai dibaca, mengarsipkannya, membuangnya ke Sampah, memindahkan atau menyalinnya ke akun lain, atau meneruskannya. Aturan yang memindahkan atau menyalin email ke akun yang dapat dibaca asisten dapat membuka akses ke email dari akun Anda yang lain. Aturan yang meneruskan email mengirimkannya tanpa izin **Kirim** maupun persetujuannya.
+
+Agar tetap aman:
+
+- Aturan yang dibuat asisten dimulai dalam keadaan nonaktif. Tinjau di **Pengaturan → Aturan** dan aktifkan sendiri.
+- Aturan **Saat lebih lama dari** dapat bertindak pada email yang sudah Anda miliki, jadi hanya Anda yang dapat mengaktifkannya, di Meron. Asisten hanya dapat mengubah aturan seperti ini dengan menonaktifkannya, sehingga Anda meninjaunya kembali.
+- Asisten dapat menguji aturan untuk melihat email mana yang akan dicocokkan tanpa mengubah apa pun.
+- Menjalankan aturan pada email yang sudah ada memerlukan persetujuan Anda di Meron. Aturan hanya berjalan pada pesan yang dihitung saat Anda menyetujuinya, dan tidak berjalan sama sekali jika aturan berubah sementara itu.
+
+</PostSection>
+
+<PostSection>
+
+## Menyiapkan akun dengan asisten
+
+Dengan **Kelola akun** dan **Kelola pengaturan aplikasi**, asisten dapat membantu Anda pindah dari aplikasi email lain. Asisten dapat membaca pengaturan atau cadangan aplikasi lama Anda, lalu menambahkan akun dan menyalin nama pengirim, alias, tanda tangan, dan preferensi tampilan, satu pengaturan setiap kali.
+
+Asisten dapat menambahkan akun IMAP/SMTP yang menggunakan kata sandi atau kata sandi aplikasi, melalui koneksi TLS atau STARTTLS yang terverifikasi. Asisten tidak dapat mengganti akun yang sudah ada, mengubah pengaturan servernya, atau menerima pengecualian sertifikat. Gunakan dialog akun Meron sendiri untuk hal-hal tersebut dan untuk akun yang masuk dengan Google atau Microsoft. Preferensi pemeriksaan pembaruan tidak tersedia untuk asisten.
+
+</PostSection>
+
+<PostSection>
+
+## Kredensial dan aktivitas
+
+Jika kredensial hilang atau terekspos, pilih **Ganti kredensial** untuk asisten tersebut. Kredensial lama langsung berhenti berfungsi, dan asisten tetap memiliki akun dan izinnya setelah Anda menempelkan kredensial baru. Pilih **Cabut** untuk menghapus akses asisten sepenuhnya.
+
+Menonaktifkan **Aktifkan server MCP lokal** menghentikan server dan menyimpan akses asisten Anda untuk nanti. Setiap perubahan pada akses MCP membatalkan permintaan persetujuan yang masih menunggu.
+
+**Aktivitas terbaru sejak diluncurkan** menampilkan 100 permintaan terakhir: asisten, apa yang dilakukannya, akun, waktu, dan apakah berhasil. Bagian ini tidak pernah menampilkan isi pesan, subjek, penerima, pencarian, atau kredensial, dan dikosongkan saat Meron ditutup.
+
+Meron menyimpan akses setiap asisten dan sidik jari kredensialnya di `mcp.json` dalam folder pengaturannya, tidak pernah kredensial itu sendiri.
+
+</PostSection>
+
+<PostSection>
+
+## Keamanan
+
+Server hanya menerima koneksi dari komputer ini. Server menolak permintaan dari halaman web, membatasi ukuran permintaan, dan memeriksa akses terkini setiap asisten setiap kali asisten bertindak.
+
+## Jika server tidak mau berjalan
+
+Meron menggunakan port `43827`. Jika program lain sudah menggunakannya, mengaktifkan server akan gagal dan Pengaturan menampilkan pesan kesalahannya. Tutup program lain tersebut lalu coba lagi, atau pilih port lain di **Pengaturan → Akses MCP**. Asisten kemudian memerlukan alamat baru.
+
+</PostSection>

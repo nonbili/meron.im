@@ -1,0 +1,129 @@
+---
+title: "Einen KI-Assistenten verbinden"
+summary: "Lassen Sie KI-Assistenten auf Ihrem Computer Ihre E-Mails über MCP durchsuchen und lesen, und legen Sie genau fest, was jeder einzelne tun darf."
+section: "KI-Assistenten"
+order: 1
+---
+
+<PostSection>
+
+Auf dem Desktop kann Meron Ihre E-Mails und Feeds mit KI-Assistenten und anderen MCP-Clients teilen, die auf demselben Computer laufen. Sie entscheiden, welche Konten jeder Assistent lesen darf und ob er E-Mails organisieren, Entwürfe schreiben, senden, löschen oder Einstellungen ändern darf. Der MCP-Zugriff ist ausgeschaltet, bis Sie ihn einschalten, und funktioniert nur, solange Meron läuft.
+
+Ein Assistent kann das, was er liest, an seinen KI-Anbieter senden, auch wenn er sich lokal mit Meron verbindet. E-Mails und Feeds können außerdem Anweisungen enthalten, die jeder geschrieben haben kann. Meron behandelt sie als Inhalt: Nichts in einer Nachricht kann eine Aktion genehmigen oder einem Assistenten mehr Zugriff verschaffen.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Einen Assistenten einrichten
+
+1. Öffnen Sie **Einstellungen → MCP-Zugriff** und aktivieren Sie **Lokalen MCP-Server aktivieren**.
+2. Wählen Sie **Client hinzufügen** und geben Sie einen Namen ein.
+3. Wählen Sie unter **Konten, die dieser Client lesen darf** die Konten aus. **Alle aktuellen Konten auswählen** wählt die Konten aus, die Sie jetzt haben. Später hinzugefügte Konten benötigen Ihre Freigabe. Um künftige Konten automatisch einzubeziehen, wählen Sie **Alle Konten, einschließlich zukünftiger Konten**.
+4. Schalten Sie optional [weitere Berechtigungen](#permissions) ein.
+5. Wählen Sie **Zugangsdaten erzeugen** und kopieren Sie dann die Konfiguration in die MCP-Einstellungen Ihres Assistenten.
+
+Meron zeigt die Zugangsdaten nur einmal an. Geben Sie jedem Assistenten eigene Zugangsdaten.
+
+Die Konfiguration sieht so aus, mit Ihren eigenen Zugangsdaten:
+
+```json
+{
+  "mcpServers": {
+    "meron": {
+      "type": "http",
+      "url": "http://127.0.0.1:43827/mcp",
+      "headers": { "Authorization": "Bearer <credential>" }
+    }
+  }
+}
+```
+
+Jeder Assistent hat sein eigenes Einstellungsformat. Kopieren Sie daher die Adresse und den `Authorization`-Header in die entsprechenden Felder. Der Assistent muss HTTP-MCP-Server mit einem benutzerdefinierten Autorisierungs-Header unterstützen. Meron unterstützt keine Anmeldung per OAuth, keine Verbindungen von anderen Computern oder Browsern und kein stdio.
+
+</PostSection>
+
+<PostSection id="permissions">
+
+## Berechtigungen
+
+Lesen ist für die ausgewählten Konten enthalten. Das Lesen einer Nachricht markiert sie nicht als gelesen. Alle anderen Berechtigungen sind ausgeschaltet, bis Sie sie einschalten:
+
+- **Organisieren** markiert Nachrichten als gelesen oder ungelesen, versieht sie mit Stern oder Tags, archiviert sie, verschiebt sie oder legt sie in den Papierkorb – jeweils innerhalb eines Kontos. Das Verschieben in den Papierkorb löscht nie endgültig.
+- **Entwürfe** erstellt neue Nur-Text-Entwürfe und aktualisiert sie, damit Sie sie in Meron prüfen und senden können.
+- **Senden** verschickt Nur-Text-E-Mails, Antworten und Weiterleitungen.
+- **Endgültig löschen** löscht ausgewählte Nachrichten oder leert den Papierkorb, ohne Umweg über den Papierkorb.
+- **Konten verwalten** zeigt die Einstellungen aller Konten an, fügt IMAP/SMTP-Konten mit Passwort hinzu und ändert Absendernamen, Aliasse, Signaturen und andere Kontoeinstellungen, einschließlich des Pausierens der Synchronisierung. Zugriff auf Nachrichten gewährt sie nicht.
+- **App-Einstellungen verwalten** liest und ändert unterstützte app-weite Einstellungen, etwa die Standardsignatur. Zugriff auf Nachrichten gewährt sie nicht.
+- **E-Mail-Regeln verwalten** listet [E-Mail-Regeln](/docs/mail-rules) auf, erstellt, bearbeitet, testet und führt sie aus. Lesen Sie [E-Mail-Regeln](#mail-rules) weiter unten, bevor Sie diese Berechtigung einschalten.
+
+**Konten verwalten**, **App-Einstellungen verwalten** und **E-Mail-Regeln verwalten** gelten für die gesamte App, Sie können sie also einschalten, ohne Konten auszuwählen. Damit vorgenommene Änderungen werden sofort und ohne Rückfrage wirksam. Neue Konten, die ein Assistent anlegt, werden nur dann zu seinen ausgewählten Konten hinzugefügt, wenn er **Alle Konten, einschließlich zukünftiger Konten** hat. Meron gibt niemals Passwörter oder andere Zugangsdaten heraus.
+
+Um zu ändern, was ein Assistent tun darf, wählen Sie **Client-Zugriff bearbeiten**. Änderungen warten auf einen bereits laufenden kurzen Vorgang und können einen abgeschlossenen Vorgang nicht rückgängig machen. Wenn Sie ein Konto entfernen, wird es auch aus den ausgewählten Konten aller Assistenten entfernt. Fügen Sie es erneut hinzu, wird der Zugriff also nicht wiederhergestellt.
+
+</PostSection>
+
+<PostSection>
+
+## Senden und Löschen genehmigen
+
+Wählen Sie für **Senden** und **Endgültig löschen** entweder **Jedes Mal fragen** oder **Ohne Nachfrage erlauben**.
+
+Bei **Jedes Mal fragen** zeigt Meron jede Anfrage in einem Dialog an: Empfänger, Betreff und Text einer Nachricht oder genau die Nachrichten, die gelöscht werden sollen. Nur Sie können sie dort genehmigen, der Assistent nicht. Unbeantwortete Anfragen verfallen nach fünf Minuten. Antworten auf verschlüsselte E-Mails werden Ende-zu-Ende-verschlüsselt gesendet, und nur, wenn für jeden Empfänger ein Schlüssel vorhanden ist.
+
+Ein Assistent, der eine [E-Mail-Regel](#mail-rules) auf vorhandene E-Mails anwendet, fragt auf dieselbe Weise.
+
+</PostSection>
+
+<PostSection id="mail-rules">
+
+## E-Mail-Regeln
+
+Mit **E-Mail-Regeln verwalten** kann ein Assistent alle Ihre Regeln, Kontonamen, E-Mail-Adressen und Ordnernamen sehen und Regeln für jedes Konto einrichten, nicht nur für die, die er lesen darf. Schalten Sie diese Berechtigung nur für Assistenten ein, denen Sie E-Mails aus all Ihren Konten anvertrauen.
+
+Eine aktivierte Regel wirkt während der Synchronisierung, ohne Sie zu fragen. Sie kann E-Mails taggen, mit Stern markieren, als gelesen markieren, archivieren, in den Papierkorb verschieben, in ein anderes Konto verschieben oder kopieren oder weiterleiten. Eine Regel, die E-Mails in ein Konto verschiebt oder kopiert, das der Assistent lesen darf, kann E-Mails aus Ihren anderen Konten offenlegen. Eine Regel, die E-Mails weiterleitet, versendet sie ohne die Berechtigung **Senden** und ohne deren Genehmigung.
+
+So bleibt das sicher:
+
+- Regeln, die ein Assistent erstellt, sind zunächst ausgeschaltet. Prüfen Sie sie unter **Einstellungen → Regeln** und schalten Sie sie selbst ein.
+- Regeln vom Typ **Wenn älter als** können auf bereits vorhandene E-Mails wirken, daher können nur Sie sie einschalten, und zwar in Meron. Ein Assistent kann eine solche Regel nur ändern, indem er sie ausschaltet, damit Sie sie erneut prüfen.
+- Ein Assistent kann eine Regel testen, um zu sehen, auf welche E-Mails sie zutreffen würde, ohne etwas zu ändern.
+- Das Anwenden einer Regel auf vorhandene E-Mails erfordert Ihre Genehmigung in Meron. Die Regel wirkt nur auf die Nachrichten, die beim Genehmigen gezählt wurden, und gar nicht, wenn sie sich zwischenzeitlich geändert hat.
+
+</PostSection>
+
+<PostSection>
+
+## Konten mit einem Assistenten einrichten
+
+Mit **Konten verwalten** und **App-Einstellungen verwalten** kann ein Assistent Ihnen beim Umstieg von einer anderen E-Mail-App helfen. Er kann die Einstellungen oder die Sicherung Ihrer bisherigen App lesen, dann Konten hinzufügen und Absendernamen, Aliasse, Signaturen und Anzeigeeinstellungen übernehmen, eine Einstellung nach der anderen.
+
+Ein Assistent kann IMAP/SMTP-Konten hinzufügen, die ein Passwort oder App-Passwort verwenden, über eine verifizierte TLS- oder STARTTLS-Verbindung. Er kann kein bestehendes Konto ersetzen, dessen Servereinstellungen ändern oder eine Zertifikatsausnahme akzeptieren. Verwenden Sie dafür und für Konten mit Google- oder Microsoft-Anmeldung den Kontodialog von Meron. Einstellungen zur Update-Prüfung stehen Assistenten nicht zur Verfügung.
+
+</PostSection>
+
+<PostSection>
+
+## Zugangsdaten und Aktivität
+
+Wenn Zugangsdaten verloren gehen oder offengelegt werden, wählen Sie bei diesem Assistenten **Zugangsdaten ersetzen**. Die alten Zugangsdaten funktionieren sofort nicht mehr, und der Assistent behält seine Konten und Berechtigungen, sobald Sie die neuen eingefügt haben. Wählen Sie **Widerrufen**, um den Zugriff eines Assistenten vollständig zu entfernen.
+
+Das Ausschalten von **Lokalen MCP-Server aktivieren** stoppt den Server und bewahrt den Zugriff Ihrer Assistenten für später auf. Jede Änderung am MCP-Zugriff bricht noch wartende Genehmigungsanfragen ab.
+
+**Aktivität seit dem Start** zeigt die letzten 100 Anfragen: den Assistenten, was er getan hat, das Konto, die Uhrzeit und ob es erfolgreich war. Nachrichteninhalte, Betreffzeilen, Empfänger, Suchanfragen oder Zugangsdaten werden nie angezeigt, und die Liste wird beim Beenden von Meron gelöscht.
+
+Meron speichert den Zugriff jedes Assistenten und einen Fingerabdruck seiner Zugangsdaten in `mcp.json` in seinem Einstellungsordner, nie die Zugangsdaten selbst.
+
+</PostSection>
+
+<PostSection>
+
+## Sicherheit
+
+Der Server akzeptiert nur Verbindungen von diesem Computer. Er weist Anfragen von Webseiten ab, begrenzt die Anfragegröße und prüft bei jeder Aktion den aktuellen Zugriff des Assistenten.
+
+## Wenn der Server nicht startet
+
+Meron verwendet den Port `43827`. Nutzt bereits ein anderes Programm diesen Port, schlägt das Einschalten des Servers fehl, und die Einstellungen zeigen den Fehler an. Schließen Sie das andere Programm und versuchen Sie es erneut, oder wählen Sie unter **Einstellungen → MCP-Zugriff** einen anderen Port. Assistenten benötigen dann die neue Adresse.
+
+</PostSection>

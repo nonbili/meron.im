@@ -1,0 +1,90 @@
+---
+title: "Tài khoản Exchange qua DavMail"
+summary: "Dùng tài khoản Exchange chỉ hỗ trợ Outlook trên web bằng cách chạy DavMail làm cổng IMAP và SMTP cục bộ."
+section: "Tài khoản"
+order: 1
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Meron kết nối với thư qua IMAP và SMTP. Nhiều tổ chức chạy Microsoft Exchange nhưng tắt hoặc chặn IMAP và SMTP, chỉ để lại Outlook trên web (OWA) và Exchange Web Services (EWS) qua HTTPS. [DavMail](https://davmail.sourceforge.net/) lấp đầy khoảng trống đó. Nó chạy trên máy tính của bạn, giao tiếp với Exchange qua EWS và cung cấp IMAP và SMTP ngay trên máy của bạn để Meron kết nối.
+
+```text
+Meron  ──IMAP/SMTP (this computer)──▶  DavMail  ──EWS over HTTPS──▶  Exchange
+```
+
+Cách thiết lập này đã được thử nghiệm với một máy chủ Exchange tại chỗ (on-premises) chặn tất cả các cổng IMAP và SMTP.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Cài đặt DavMail
+
+Hầu hết các bản phân phối Linux đều có gói DavMail, ví dụ `apt install davmail` hoặc `dnf install davmail`. Với Windows và macOS, hãy tải về từ [trang DavMail](https://davmail.sourceforge.net/download.html).
+
+## Cấu hình DavMail
+
+Lưu một tệp `davmail.properties` như bên dưới, thay `mail.example.org` bằng máy chủ Exchange của tổ chức bạn:
+
+```properties
+davmail.server=true
+davmail.mode=EWS
+# The EWS endpoint. The /owa/ address also works, but its form-based
+# sign-in is less reliable.
+davmail.url=https://mail.example.org/EWS/Exchange.asmx
+
+# Ports only this computer can reach
+davmail.imapPort=1143
+davmail.smtpPort=1025
+davmail.allowRemote=false
+davmail.bindAddress=127.0.0.1
+
+# Approximate message sizes make folder lists much faster over EWS.
+davmail.imapAlwaysApproxMsgSize=true
+# Lets Meron receive new mail right away instead of checking periodically.
+davmail.imapIdleDelay=1
+```
+
+Khởi động bằng `davmail /path/to/davmail.properties`. Để DavMail luôn chạy, hãy khởi động nó dưới dạng dịch vụ. Trên Linux, một unit người dùng systemd với `ExecStart=/usr/bin/davmail %h/.davmail.properties` hoạt động tốt.
+
+</PostSection>
+
+<PostSection>
+
+## Thêm tài khoản trong Meron
+
+Thêm một tài khoản thư và nhập cài đặt máy chủ thủ công, vì Meron không thể tự phát hiện một cổng chạy trên máy tính của bạn.
+
+- **Thư đến (IMAP):** máy chủ `127.0.0.1`, cổng `1143`, mã hóa **Không**.
+- **Thư đi (SMTP):** máy chủ `127.0.0.1`, cổng `1025`, mã hóa **Không**.
+- **Tên đăng nhập:** địa chỉ email của bạn, hoặc `DOMAIN\user` nếu đó là cách bạn đăng nhập vào Outlook trên web. Dùng giống nhau cho cả hai máy chủ.
+- **Mật khẩu:** mật khẩu Exchange của bạn, cho cả hai máy chủ.
+
+Không dùng mã hóa ở đây vẫn an toàn. Các kết nối này không bao giờ rời khỏi máy tính của bạn, và DavMail kết nối với Exchange qua HTTPS. DavMail chuyển mật khẩu của bạn đến Exchange, và chỉ Meron lưu trữ mật khẩu.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Khắc phục sự cố
+
+### Thư đến chậm, hoặc Meron hiển thị “Không thể kết nối… đang thử lại”
+
+DavMail tải toàn bộ từng thư từ Exchange để hiển thị phần header, nên việc đồng bộ một thư mục lớn mất nhiều thời gian hơn so với kết nối IMAP trực tiếp. Quá trình này có thể vượt quá 30 giây mà Meron mặc định cho phép với mỗi thư mục, và nhật ký sẽ hiển thị `sync <folder>: timed out after 30s`.
+
+Cho mỗi thư mục thêm thời gian bằng biến môi trường `MERON_SYNC_TIMEOUT`, tính bằng giây. Ví dụ, đặt `MERON_SYNC_TIMEOUT=300` trước khi khởi động Meron. Với bản Flatpak:
+
+```sh
+flatpak override --user jp.nonbili.meron --env=MERON_SYNC_TIMEOUT=300
+```
+
+### Đăng nhập thất bại trong Meron nhưng vẫn hoạt động trong Outlook trên web
+
+Hãy thử nhập tên đăng nhập theo dạng `DOMAIN\user`, và đảm bảo `davmail.url` kết thúc bằng `/EWS/Exchange.asmx` thay vì `/owa/`. Nhật ký của DavMail, được đặt bằng `davmail.logFilePath`, cho biết Exchange đã phản hồi như thế nào.
+
+### Lịch và danh bạ
+
+Cách thiết lập này chỉ áp dụng cho thư. DavMail cũng có thể cung cấp lịch và danh bạ Exchange, nhưng Meron không dùng chúng thông qua DavMail.
+
+</PostSection>

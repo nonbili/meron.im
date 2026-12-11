@@ -1,0 +1,129 @@
+---
+title: "Ühenda AI-abiline"
+summary: "Luba oma arvutis olevatel AI-abilistel MCP kaudu sinu kirju otsida ja lugeda ning vali täpselt, mida igaüks neist teha tohib."
+section: "AI-abilised"
+order: 1
+---
+
+<PostSection>
+
+Töölaual saab Meron jagada sinu kirju ja vooge AI-abiliste ja teiste MCP-klientidega, mis töötavad samas arvutis. Sina otsustad, milliseid kontosid iga abiline lugeda saab ja kas see võib kirju korrastada, mustandeid kirjutada, saata, kustutada või seadeid muuta. MCP-juurdepääs on välja lülitatud, kuni sa selle sisse lülitad, ja töötab ainult siis, kui Meron töötab.
+
+Abiline võib loetu saata oma AI-teenuse pakkujale, kuigi see ühendub Meroniga kohalikult. Kirjad ja vood võivad sisaldada ka ükskõik kelle kirjutatud juhiseid. Meron käsitleb neid sisuna: miski kirjas ei saa toimingut kinnitada ega abilisele rohkem juurdepääsu anda.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Seadista abiline
+
+1. Ava **Seaded → MCP-juurdepääs** ja lülita sisse **Luba kohalik MCP-server**.
+2. Vali **Lisa klient** ja sisesta sellele nimi.
+3. Jaotises **Kontod, mida see klient võib lugeda** vali kontod. **Vali kõik praegused kontod** valib kontod, mis sul praegu on. Hiljem lisatud kontod vajavad sinu kinnitust. Tulevaste kontode automaatseks kaasamiseks vali **Kõik kontod, sealhulgas tulevased kontod**.
+4. Soovi korral lülita sisse [lisaõigused](#permissions).
+5. Vali **Loo mandaat** ja kopeeri seejärel seadistus oma abilise MCP-seadetesse.
+
+Meron näitab mandaati ainult ühe korra. Anna igale abilisele oma mandaat.
+
+Seadistus näeb välja selline, sinu enda mandaadiga:
+
+```json
+{
+  "mcpServers": {
+    "meron": {
+      "type": "http",
+      "url": "http://127.0.0.1:43827/mcp",
+      "headers": { "Authorization": "Bearer <credential>" }
+    }
+  }
+}
+```
+
+Igal abilisel on oma seadete vorming, seega kopeeri aadress ja päis `Authorization` selle vastavatele väljadele. Abiline peab toetama HTTP MCP-servereid kohandatud autoriseerimispäisega. Meron ei toeta OAuthiga sisselogimist, ühendusi teistest arvutitest või brauseritest ega stdio-d.
+
+</PostSection>
+
+<PostSection id="permissions">
+
+## Õigused
+
+Lugemine on valitud kontode puhul kaasas. Kirja lugemine ei märgi seda loetuks. Kõik muud õigused on välja lülitatud, kuni sa need sisse lülitad:
+
+- **Korrastamine** märgib kirju loetuks või lugemata, tähistab tärniga, sildistab, arhiveerib, teisaldab või viskab Prügikasti, korraga ühe konto piires. Prügikasti viskamine ei kustuta kunagi jäädavalt.
+- **Mustandid** loob uusi lihttekstis mustandeid ja uuendab neid, et saaksid need Meronis üle vaadata ja saata.
+- **Saatmine** saadab lihttekstis kirju, vastuseid ja edastusi.
+- **Kustuta jäädavalt** kustutab valitud kirjad või tühjendab Prügikasti, Prügikastist mööda minnes.
+- **Kontode haldamine** näitab kõigi kontode seadeid, lisab parooliga IMAP/SMTP-kontosid ning muudab saatjanimesid, aliaseid, allkirju ja muid konto eelistusi, sealhulgas sünkroonimise peatamist. See ei anna juurdepääsu kirjadele.
+- **Rakenduse seadete haldamine** loeb ja muudab toetatud kogu rakendust puudutavaid eelistusi, näiteks vaikimisi allkirja. See ei anna juurdepääsu kirjadele.
+- **Halda meilireegleid** loetleb, loob, muudab, testib ja käivitab [e-posti reegleid](/docs/mail-rules). Enne selle sisselülitamist loe allpool jaotist [E-posti reeglid](#mail-rules).
+
+**Kontode haldamine**, **Rakenduse seadete haldamine** ja **Halda meilireegleid** kehtivad kogu rakendusele, nii et saad need sisse lülitada ilma ühtegi kontot valimata. Nendega tehtud muudatused jõustuvad kohe, ilma küsimata. Abilise loodud uusi kontosid ei lisata selle valitud kontode hulka, välja arvatud juhul, kui sellel on **Kõik kontod, sealhulgas tulevased kontod**. Meron ei tagasta kunagi paroole ega muid mandaate.
+
+Abilise õiguste muutmiseks vali **Muuda kliendi juurdepääsu**. Muudatused ootavad, kuni juba käimasolev lühike toiming lõpeb, ega saa lõpetatud toimingut tagasi võtta. Konto eemaldamine eemaldab selle ka kõigi abiliste valitud kontode hulgast, nii et selle uuesti lisamine ei taasta juurdepääsu.
+
+</PostSection>
+
+<PostSection>
+
+## Kinnita saatmised ja kustutamised
+
+Õiguste **Saatmine** ja **Kustuta jäädavalt** jaoks vali **Küsi iga kord** või **Luba küsimata**.
+
+Valikuga **Küsi iga kord** näitab Meron iga taotlust dialoogis: kirja saajaid, teemat ja sisu või täpselt neid kirju, mis kustutatakse. Seal saad selle kinnitada ainult sina, mitte abiline. Vastamata taotlused aeguvad viie minuti pärast. Vastused krüpteeritud kirjadele saadetakse otspunktkrüpteerituna ja ainult siis, kui igal saajal on võti.
+
+Abiline, mis käivitab [e-posti reeglit](#mail-rules) olemasolevatel kirjadel, küsib samamoodi.
+
+</PostSection>
+
+<PostSection id="mail-rules">
+
+## E-posti reeglid
+
+Õigusega **Halda meilireegleid** näeb abiline kõiki sinu reegleid, kontonimesid, e-posti aadresse ja kaustanimesid ning saab seadistada reegleid mis tahes kontole, mitte ainult nendele, mida see lugeda saab. Lülita see sisse ainult abilistele, keda usaldad kõigi oma kontode kirjadega.
+
+Kui reegel on sisse lülitatud, toimib see sünkroonimise ajal sinult küsimata. See võib kirju sildistada, tärniga tähistada, loetuks märkida, arhiveerida, Prügikasti visata, teisele kontole teisaldada või kopeerida või edastada. Reegel, mis teisaldab või kopeerib kirju kontole, mida abiline lugeda saab, võib paljastada kirju sinu teistelt kontodelt. Reegel, mis kirju edastab, saadab need ilma õiguseta **Saatmine** ja ilma selle kinnituseta.
+
+Et see oleks turvaline:
+
+- Abilise loodud reeglid on algul välja lülitatud. Vaata need üle jaotises **Seaded → Reeglid** ja lülita need ise sisse.
+- Reeglid **Kui on vanem kui** võivad toimida kirjadele, mis sul juba on, seega saad need sisse lülitada ainult sina, Meronis. Abiline saab sellist reeglit muuta ainult selle välja lülitades, et sa vaataksid selle uuesti üle.
+- Abiline saab reeglit testida, et näha, millistele kirjadele see vastaks, ilma midagi muutmata.
+- Reegli käivitamine olemasolevatel kirjadel vajab sinu kinnitust Meronis. See käivitub ainult kirjadel, mis kinnitamise hetkel loendati, ja üldse mitte, kui reeglit vahepeal muudeti.
+
+</PostSection>
+
+<PostSection>
+
+## Seadista kontod abilise abil
+
+Õigustega **Kontode haldamine** ja **Rakenduse seadete haldamine** saab abiline aidata sul teisest e-posti rakendusest üle kolida. See saab lugeda sinu vana rakenduse seadeid või varukoopiat ning seejärel lisada kontod ja kopeerida üle saatjanimed, aliased, allkirjad ja kuvamiseelistused, üks seade korraga.
+
+Abiline saab lisada IMAP/SMTP-kontosid, mis kasutavad parooli või rakenduse parooli, üle kinnitatud TLS- või STARTTLS-ühenduse. See ei saa asendada olemasolevat kontot, muuta selle serveri seadeid ega aktsepteerida sertifikaadi erandit. Kasuta nende jaoks ning Google'i või Microsofti kaudu sisselogivate kontode jaoks Meroni enda kontodialoogi. Uuenduste kontrollimise eelistused ei ole abilistele saadaval.
+
+</PostSection>
+
+<PostSection>
+
+## Mandaadid ja tegevus
+
+Kui mandaat läheb kaotsi või satub võõrastesse kätesse, vali selle abilise jaoks **Asenda mandaat**. Vana mandaat lakkab kohe töötamast ja abiline säilitab oma kontod ja õigused, kui kleebid sinna uue. Abilise juurdepääsu täielikuks eemaldamiseks vali **Tühista**.
+
+Valiku **Luba kohalik MCP-server** väljalülitamine peatab serveri ja jätab abiliste juurdepääsu hilisemaks alles. Iga MCP-juurdepääsu muudatus tühistab veel ootel olevad kinnitustaotlused.
+
+**Tegevus alates käivitamisest** näitab viimast 100 taotlust: abilist, mida see tegi, kontot, aega ja seda, kas see õnnestus. See ei näita kunagi kirjade sisu, teemasid, saajaid, otsinguid ega mandaate ning see tühjendatakse, kui Meron suletakse.
+
+Meron hoiab iga abilise juurdepääsu ja selle mandaadi sõrmejälge oma seadete kaustas failis `mcp.json`, mitte kunagi mandaati ennast.
+
+</PostSection>
+
+<PostSection>
+
+## Turvalisus
+
+Server võtab vastu ainult selle arvuti ühendusi. See keeldub veebilehtede taotlustest, piirab taotluste suurust ja kontrollib iga kord, kui abiline midagi teeb, selle praegust juurdepääsu.
+
+## Kui server ei käivitu
+
+Meron kasutab porti `43827`. Kui mõni teine programm seda juba kasutab, siis serveri sisselülitamine ebaõnnestub ja Seaded näitavad viga. Sulge teine programm ja proovi uuesti või vali jaotises **Seaded → MCP-juurdepääs** muu port. Siis vajavad abilised uut aadressi.
+
+</PostSection>

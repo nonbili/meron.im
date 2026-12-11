@@ -1,0 +1,90 @@
+---
+title: "Account Exchange con DavMail"
+summary: "Usa un account Exchange che offre solo Outlook sul web eseguendo DavMail come gateway IMAP e SMTP locale."
+section: "Account"
+order: 1
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Meron si collega alla posta tramite IMAP e SMTP. Molte organizzazioni usano Microsoft Exchange con IMAP e SMTP disattivati o bloccati, lasciando solo Outlook sul web (OWA) ed Exchange Web Services (EWS) su HTTPS. [DavMail](https://davmail.sourceforge.net/) colma questa lacuna. Viene eseguito sul tuo computer, comunica con Exchange tramite EWS e offre IMAP e SMTP sulla tua macchina, a cui Meron può collegarsi.
+
+```text
+Meron  ──IMAP/SMTP (this computer)──▶  DavMail  ──EWS over HTTPS──▶  Exchange
+```
+
+Questa configurazione è stata provata con un server Exchange locale che blocca tutte le porte IMAP e SMTP.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Installa DavMail
+
+La maggior parte delle distribuzioni Linux include un pacchetto di DavMail, ad esempio `apt install davmail` o `dnf install davmail`. Per Windows e macOS, scaricalo dal [sito di DavMail](https://davmail.sourceforge.net/download.html).
+
+## Configura DavMail
+
+Salva un file `davmail.properties` come questo, sostituendo `mail.example.org` con il server Exchange della tua organizzazione:
+
+```properties
+davmail.server=true
+davmail.mode=EWS
+# The EWS endpoint. The /owa/ address also works, but its form-based
+# sign-in is less reliable.
+davmail.url=https://mail.example.org/EWS/Exchange.asmx
+
+# Ports only this computer can reach
+davmail.imapPort=1143
+davmail.smtpPort=1025
+davmail.allowRemote=false
+davmail.bindAddress=127.0.0.1
+
+# Approximate message sizes make folder lists much faster over EWS.
+davmail.imapAlwaysApproxMsgSize=true
+# Lets Meron receive new mail right away instead of checking periodically.
+davmail.imapIdleDelay=1
+```
+
+Avvialo con `davmail /path/to/davmail.properties`. Per tenerlo sempre in esecuzione, avvialo come servizio. Su Linux funziona bene un'unità utente di systemd con `ExecStart=/usr/bin/davmail %h/.davmail.properties`.
+
+</PostSection>
+
+<PostSection>
+
+## Aggiungi l'account in Meron
+
+Aggiungi un account di posta e inserisci a mano le impostazioni del server, perché Meron non può rilevare un gateway in esecuzione sul tuo computer.
+
+- **In arrivo (IMAP):** server `127.0.0.1`, porta `1143`, crittografia **Nessuna**.
+- **In uscita (SMTP):** server `127.0.0.1`, porta `1025`, crittografia **Nessuna**.
+- **Nome utente:** il tuo indirizzo email, oppure `DOMAIN\user` se è così che accedi a Outlook sul web. Usa lo stesso per entrambi i server.
+- **Password:** la tua password di Exchange, per entrambi i server.
+
+Qui è sicuro non usare la crittografia. Queste connessioni non lasciano mai il tuo computer e DavMail si collega a Exchange tramite HTTPS. DavMail passa la tua password a Exchange e solo Meron la memorizza.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Risoluzione dei problemi
+
+### La posta arriva lentamente o Meron mostra “Could not connect… retrying”
+
+DavMail scarica da Exchange ogni messaggio completo per mostrarne le intestazioni, quindi sincronizzare una cartella grande richiede molto più tempo che con una connessione IMAP diretta. Può superare i 30 secondi che Meron concede per impostazione predefinita a ogni cartella, e il log mostra `sync <folder>: timed out after 30s`.
+
+Concedi più tempo a ogni cartella con la variabile d'ambiente `MERON_SYNC_TIMEOUT`, in secondi. Ad esempio, imposta `MERON_SYNC_TIMEOUT=300` prima di avviare Meron. Per il Flatpak:
+
+```sh
+flatpak override --user jp.nonbili.meron --env=MERON_SYNC_TIMEOUT=300
+```
+
+### L'accesso non riesce in Meron ma funziona in Outlook sul web
+
+Prova a inserire il nome utente nella forma `DOMAIN\user` e assicurati che `davmail.url` termini con `/EWS/Exchange.asmx` anziché `/owa/`. Il log di DavMail, impostato con `davmail.logFilePath`, mostra come ha risposto Exchange.
+
+### Calendari e contatti
+
+Questa configurazione riguarda solo la posta. DavMail può fornire anche calendari e contatti di Exchange, ma Meron non li usa tramite DavMail.
+
+</PostSection>

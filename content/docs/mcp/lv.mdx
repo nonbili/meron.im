@@ -1,0 +1,129 @@
+---
+title: "MI asistenta pievienošana"
+summary: "Ļaujiet MI asistentiem jūsu datorā meklēt un lasīt jūsu pastu, izmantojot MCP, un precīzi izvēlieties, ko katrs no tiem drīkst darīt."
+section: "MI asistenti"
+order: 1
+---
+
+<PostSection>
+
+Datorā Meron var kopīgot jūsu pastu un plūsmas ar MI asistentiem un citiem MCP klientiem, kas darbojas tajā pašā datorā. Jūs izlemjat, kurus kontus katrs asistents drīkst lasīt un vai tas drīkst kārtot pastu, rakstīt melnrakstus, sūtīt, dzēst vai mainīt iestatījumus. MCP piekļuve ir izslēgta, līdz to ieslēdzat, un darbojas tikai tad, kad Meron ir palaists.
+
+Asistents var nosūtīt izlasīto savam MI pakalpojumu sniedzējam, lai gan ar Meron tas savienojas lokāli. Pastā un plūsmās var būt arī jebkura cilvēka rakstīti norādījumi. Meron tos uzskata par saturu: nekas ziņojumā nevar apstiprināt darbību vai piešķirt asistentam plašāku piekļuvi.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Asistenta iestatīšana
+
+1. Atveriet **Iestatījumi → MCP piekļuve** un ieslēdziet **Ieslēgt vietējo MCP serveri**.
+2. Izvēlieties **Pievienot klientu** un ievadiet tā nosaukumu.
+3. Sadaļā **Konti, kurus šis klients drīkst lasīt** izvēlieties kontus. **Atlasīt visus pašreizējos kontus** atlasa kontus, kas jums ir šobrīd. Vēlāk pievienotajiem kontiem nepieciešams jūsu apstiprinājums. Lai turpmākos kontus iekļautu automātiski, izvēlieties **Visi konti, tostarp turpmāk pievienotie**.
+4. Ja vēlaties, ieslēdziet [papildu atļaujas](#permissions).
+5. Izvēlieties **Izveidot akreditācijas datus** un pēc tam nokopējiet konfigurāciju asistenta MCP iestatījumos.
+
+Meron akreditācijas datus parāda tikai vienreiz. Katram asistentam piešķiriet savus.
+
+Konfigurācija izskatās šādi, tikai ar jūsu akreditācijas datiem:
+
+```json
+{
+  "mcpServers": {
+    "meron": {
+      "type": "http",
+      "url": "http://127.0.0.1:43827/mcp",
+      "headers": { "Authorization": "Bearer <credential>" }
+    }
+  }
+}
+```
+
+Katram asistentam ir savs iestatījumu formāts, tāpēc nokopējiet adresi un galveni `Authorization` atbilstošajos laukos. Asistentam jāatbalsta HTTP MCP serveri ar pielāgotu autorizācijas galveni. Meron neatbalsta pierakstīšanos ar OAuth, savienojumus no citiem datoriem vai pārlūkiem, kā arī stdio.
+
+</PostSection>
+
+<PostSection id="permissions">
+
+## Atļaujas
+
+Lasīšana ir iekļauta atlasītajiem kontiem. Ziņojuma lasīšana neatzīmē to kā izlasītu. Visas pārējās atļaujas ir izslēgtas, līdz tās ieslēdzat:
+
+- **Kārtošana** atzīmē ziņojumus kā lasītus vai nelasītus, pievieno zvaigznīti, birkas, arhivē, pārvieto vai pārvieto uz Miskasti — katrā kontā atsevišķi. Pārvietošana uz Miskasti nekad neizdzēš neatgriezeniski.
+- **Melnraksti** izveido jaunus vienkārša teksta melnrakstus un atjaunina tos, lai jūs tos pārskatītu un nosūtītu no Meron.
+- **Sūtīšana** sūta vienkārša teksta e-pastus, atbildes un pārsūtījumus.
+- **Dzēst neatgriezeniski** dzēš atlasītos ziņojumus vai iztukšo Miskasti, apejot Miskasti.
+- **Pārvaldīt kontus** parāda visu kontu iestatījumus, pievieno IMAP/SMTP kontus ar paroli un maina sūtītāju vārdus, aizstājvārdus, parakstus un citas konta preferences, tostarp sinhronizācijas apturēšanu. Tā nepiešķir piekļuvi ziņojumiem.
+- **Pārvaldīt lietotnes iestatījumus** lasa un maina atbalstītās visas lietotnes preferences, piemēram, noklusējuma parakstu. Tā nepiešķir piekļuvi ziņojumiem.
+- **Pārvaldīt pasta kārtulas** uzskaita, izveido, rediģē, pārbauda un palaiž [pasta kārtulas](/docs/mail-rules). Pirms to ieslēdzat, izlasiet sadaļu [Pasta kārtulas](#mail-rules) zemāk.
+
+**Pārvaldīt kontus**, **Pārvaldīt lietotnes iestatījumus** un **Pārvaldīt pasta kārtulas** attiecas uz visu lietotni, tāpēc tās var ieslēgt, neatlasot nevienu kontu. Ar tām veiktās izmaiņas stājas spēkā nekavējoties, bez jautāšanas. Asistenta izveidotie jaunie konti netiek pievienoti tā atlasītajiem kontiem, ja vien tam nav **Visi konti, tostarp turpmāk pievienotie**. Meron nekad neatgriež paroles vai citus akreditācijas datus.
+
+Lai mainītu, ko asistents drīkst darīt, izvēlieties **Rediģēt klienta piekļuvi**. Izmaiņas gaida, līdz beidzas jau notiekoša īsa darbība, un nevar atsaukt jau pabeigtu darbību. Noņemot kontu, tas tiek noņemts arī no visu asistentu atlasītajiem kontiem, tāpēc, pievienojot to vēlreiz, piekļuve netiek atjaunota.
+
+</PostSection>
+
+<PostSection>
+
+## Sūtīšanas un dzēšanas apstiprināšana
+
+Atļaujām **Sūtīšana** un **Dzēst neatgriezeniski** izvēlieties **Jautāt katru reizi** vai **Atļaut, nejautājot**.
+
+Ar **Jautāt katru reizi** Meron katru pieprasījumu parāda dialoglodziņā: ziņojuma saņēmējus, tematu un saturu vai tieši tos ziņojumus, kas tiks dzēsti. Apstiprināt to tur varat tikai jūs. Asistents to nevar. Pieprasījumi, uz kuriem neatbildat, zaudē spēku pēc piecām minūtēm. Atbildes uz šifrētu pastu tiek nosūtītas ar pilnīgu šifrēšanu un tikai tad, ja katram saņēmējam ir atslēga.
+
+Asistents, kas palaiž [pasta kārtulu](#mail-rules) esošajam pastam, jautā tādā pašā veidā.
+
+</PostSection>
+
+<PostSection id="mail-rules">
+
+## Pasta kārtulas
+
+Ar **Pārvaldīt pasta kārtulas** asistents var redzēt visas jūsu kārtulas, kontu nosaukumus, e-pasta adreses un mapju nosaukumus un iestatīt kārtulas jebkuram kontam, ne tikai tiem, kurus tas drīkst lasīt. Ieslēdziet to tikai asistentiem, kuriem uzticat pastu visos savos kontos.
+
+Kad kārtula ir ieslēgta, tā darbojas sinhronizācijas laikā, nejautājot jums. Tā var pievienot birkas, zvaigznīti, atzīmēt pastu kā lasītu, arhivēt to, pārvietot uz Miskasti, pārvietot vai kopēt uz citu kontu vai pārsūtīt. Kārtula, kas pārvieto vai kopē pastu uz kontu, kuru asistents drīkst lasīt, var atklāt pastu no jūsu citiem kontiem. Kārtula, kas pārsūta pastu, to nosūta bez atļaujas **Sūtīšana** un bez tās apstiprinājuma.
+
+Lai tas būtu droši:
+
+- Asistenta izveidotās kārtulas sākotnēji ir izslēgtas. Pārskatiet tās sadaļā **Iestatījumi → Kārtulas** un ieslēdziet pats.
+- Kārtulas **Kad vecāks par** var iedarboties uz pastu, kas jums jau ir, tāpēc tās varat ieslēgt tikai jūs, lietotnē Meron. Asistents šādu kārtulu var mainīt, tikai to izslēdzot, lai jūs to pārskatītu vēlreiz.
+- Asistents var pārbaudīt kārtulu, lai redzētu, kuram pastam tā atbilstu, neko nemainot.
+- Lai palaistu kārtulu esošajam pastam, nepieciešams jūsu apstiprinājums lietotnē Meron. Tā darbojas tikai ar ziņojumiem, kas saskaitīti apstiprināšanas brīdī, un netiek palaista, ja kārtula pa to laiku ir mainīta.
+
+</PostSection>
+
+<PostSection>
+
+## Kontu iestatīšana ar asistenta palīdzību
+
+Ar **Pārvaldīt kontus** un **Pārvaldīt lietotnes iestatījumus** asistents var palīdzēt pāriet no citas e-pasta lietotnes. Tas var nolasīt vecās lietotnes iestatījumus vai dublējumu, pēc tam pievienot kontus un pārnest sūtītāju vārdus, aizstājvārdus, parakstus un attēlošanas preferences — pa vienam iestatījumam.
+
+Asistents var pievienot IMAP/SMTP kontus, kas izmanto paroli vai lietotnes paroli, izmantojot pārbaudītu TLS vai STARTTLS savienojumu. Tas nevar aizstāt esošu kontu, mainīt tā servera iestatījumus vai pieņemt sertifikāta izņēmumu. Šīm darbībām un kontiem, kas pierakstās ar Google vai Microsoft, izmantojiet Meron konta dialoglodziņu. Atjauninājumu pārbaudes preferences asistentiem nav pieejamas.
+
+</PostSection>
+
+<PostSection>
+
+## Akreditācijas dati un darbības
+
+Ja akreditācijas dati ir pazaudēti vai nonākuši citu rokās, izvēlieties **Nomainīt akreditācijas datus** attiecīgajam asistentam. Vecie akreditācijas dati nekavējoties pārstāj darboties, un asistents saglabā savus kontus un atļaujas, tiklīdz tajā ielīmējat jaunos. Izvēlieties **Atsaukt**, lai pilnībā noņemtu asistenta piekļuvi.
+
+Izslēdzot **Ieslēgt vietējo MCP serveri**, serveris tiek apturēts, bet asistentu piekļuve tiek saglabāta vēlākai lietošanai. Jebkuras MCP piekļuves izmaiņas atceļ apstiprinājuma pieprasījumus, kas vēl gaida.
+
+**Darbības kopš palaišanas** parāda pēdējos 100 pieprasījumus: asistentu, ko tas darīja, kontu, laiku un to, vai darbība izdevās. Tur nekad netiek rādīts ziņojumu saturs, temati, saņēmēji, meklēšanas vaicājumi vai akreditācijas dati, un saraksts tiek notīrīts, kad Meron tiek aizvērts.
+
+Meron katra asistenta piekļuvi un tā akreditācijas datu nospiedumu glabā failā `mcp.json` savā iestatījumu mapē, bet nekad pašus akreditācijas datus.
+
+</PostSection>
+
+<PostSection>
+
+## Drošība
+
+Serveris pieņem savienojumus tikai no šī datora. Tas noraida pieprasījumus no tīmekļa lapām, ierobežo pieprasījumu lielumu un katru reizi, kad asistents veic darbību, pārbauda tā pašreizējo piekļuvi.
+
+## Ja serveris nestartē
+
+Meron izmanto portu `43827`. Ja to jau izmanto cita programma, servera ieslēgšana neizdodas un Iestatījumos tiek parādīta kļūda. Aizveriet otru programmu un mēģiniet vēlreiz vai izvēlieties citu portu sadaļā **Iestatījumi → MCP piekļuve**. Tad asistentiem būs vajadzīga jaunā adrese.
+
+</PostSection>

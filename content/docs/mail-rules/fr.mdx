@@ -51,7 +51,7 @@ Meron vérifie le courrier déjà stocké sur cet appareil. Pour une règle sur 
 
 </PostSection>
 
-<PostSection>
+<PostSection id="choose-what-matches">
 
 ## Choisir ce qui correspond
 
@@ -67,13 +67,15 @@ Pour étiqueter des messages avec une logique ET/OU imbriquée telle que `(A AND
 
 Les règles de courrier reçu peuvent agir sur les messages arrivant dans n'importe quel dossier synchronisé par cet appareil, sauf Envoyés, Brouillons, Corbeille et Indésirables. Utilisez **Dossier** pour cibler un dossier dans lequel votre fournisseur classe des messages.
 
-**Corps** et **Objet ou corps** attendent le téléchargement du message. Meron ignore les messages dont le corps n'est jamais téléchargé ou dont il ne peut pas ouvrir le contenu chiffré, même pour des comparaisons négatives.
+**Corps** et **Objet ou corps** attendent le téléchargement du message. La synchronisation télécharge les corps que ces règles attendent : **Immédiatement** signifie donc dès que le corps arrive. Dès qu'une règle **Immédiatement** vérifie le corps, les autres règles **Immédiatement** de ce compte l'attendent aussi, afin qu'elles s'exécutent toujours ensemble et dans l'ordre. Meron ignore les messages dont le corps n'est jamais téléchargé ou dont il ne peut pas ouvrir le contenu chiffré, même pour des comparaisons négatives. Les règles de courrier envoyé ne peuvent pas vérifier le corps.
 
 ### Motifs et options de texte
 
-**correspond au motif** et **ne correspond pas au motif** traitent toute la valeur comme une seule expression régulière insensible à la casse. Par exemple, `^order #\d{5}` correspond à un objet qui commence par « order # » suivi de cinq chiffres. Les virgules font partie littéralement du motif. Meron valide les motifs à l'enregistrement. Pour la syntaxe et les fonctionnalités prises en charge, consultez la [référence regex de Rust](https://docs.rs/regex/latest/regex/#syntax).
+**correspond au motif** et **ne correspond pas au motif** traitent toute la valeur comme une seule expression régulière insensible à la casse. Par exemple, `^order #\d{5}` correspond à un objet qui commence par « order # » suivi de cinq chiffres. Les virgules font partie littéralement du motif. **De** est comparé au nom de l'expéditeur, à son adresse et aux deux ensemble sous la forme `Name <address>`. **À** vérifie chaque destinataire À et Cc de la même façon, et **Nom de la pièce jointe** vérifie le nom de fichier de chaque pièce jointe. Meron valide les motifs à l'enregistrement. Les motifs ne prennent pas en charge les assertions avant ou arrière (lookaround) ni les références arrière. Pour la syntaxe et les fonctionnalités prises en charge, consultez la [référence regex de Rust](https://docs.rs/regex/latest/regex/#syntax).
 
-Utilisez **Ignorer les accents** pour faire correspondre un texte tel que « Łódź » avec `lodz` dans une comparaison de texte ou un motif. Pour **Corps** et **Objet ou corps**, utilisez **Ignorer le texte cité** afin d'exclure les messages précédents cités dans les réponses. Meron conserve le contenu cité des transferts.
+Utilisez **Ignorer les accents** pour faire correspondre un texte tel que « Łódź » avec `lodz`, ou « Straße » avec `strasse`, dans une comparaison de texte ou un motif. Pour **Corps** et **Objet ou corps**, utilisez **Ignorer le texte cité** pour ne vérifier que ce que l'expéditeur a écrit, en excluant les messages précédents cités dans les réponses et les lignes citées avec `>` dans les réponses intercalées. Meron conserve le contenu cité des transferts, puisque c'est justement ce qu'ils transmettent.
+
+Une règle enregistrée avant que les conditions ne soient présentées en lignes conserve toute recherche que Meron ne peut pas découper en lignes sous la forme d'une seule ligne **Recherche**, qui fonctionne comme le champ de recherche sur les en-têtes.
 
 </PostSection>
 
@@ -86,7 +88,7 @@ Sous **Quand exécuter**, choisissez le moment où une règle de courrier reçu 
 - **Immédiatement** s'exécute dès l'arrivée d'un nouveau message. Les règles qui vérifient le corps attendent son téléchargement.
 - **Après réception** lance le délai lorsque cet appareil détecte l'arrivée du nouveau message.
 - **Après lecture** lance le délai lorsque cet appareil voit le message passer de non lu à lu, y compris pour les changements synchronisés depuis d'autres applications. Le marquer comme non lu annule l'attente. Le relire lance un nouveau délai.
-- **Lorsqu'il a plus de** utilise la date de l'e-mail. Cela peut inclure des messages plus anciens déjà présents dans votre Boîte de réception.
+- **Lorsqu'il a plus de** utilise la date de l'e-mail. Cela peut inclure des messages plus anciens déjà présents dans votre Boîte de réception. Les messages sans date lisible sont ignorés.
 
 Pour nettoyer les codes de connexion, définissez **Objet** sur **contient** `Sign-in code`. Choisissez **Après lecture**, réglez le délai sur **5 minutes** et choisissez **Déplacer vers → Corbeille**. Ajoutez une condition **De** si vous souhaitez limiter la règle à un service précis.
 
@@ -100,7 +102,9 @@ Pour nettoyer les codes de connexion, définissez **Objet** sur **contient** `Si
 
 Pour archiver des newsletters, faites correspondre l'expéditeur ou le dossier de la liste de diffusion, choisissez **Lorsqu'il a plus de**, réglez l'âge sur **30 jours** et choisissez **Déplacer vers → Archives**.
 
-Meron vérifie les règles pendant la synchronisation. Si l'appareil est hors ligne ou l'application fermée lorsqu'une règle arrive à échéance, elle peut s'exécuter lors d'une synchronisation ultérieure. Le téléchargement initial de la boîte aux lettres ne démarre pas les délais de réception ou de lecture pour le courrier existant.
+Meron vérifie les règles pendant la synchronisation. Si l'appareil est hors ligne ou l'application fermée lorsqu'une règle arrive à échéance, elle peut s'exécuter lors d'une synchronisation ultérieure. Les délais sont conservés après un redémarrage. Le téléchargement initial de la boîte aux lettres ne démarre pas les délais de réception ou de lecture pour le courrier existant.
+
+Les conditions et les comptes sont vérifiés au moment où une règle arrive à échéance : modifier ou désactiver une règle avant ce moment change donc ce qu'elle fait. Les règles après réception et après lecture ne tiennent compte que des événements survenus après que vous avez créé la règle, l'avez réactivée, lui avez ajouté des comptes ou avez modifié son moment d'exécution. Chaque règle différée agit au plus une fois par message. Une fois une action mise en file d'attente, Meron la réessaie lors des synchronisations suivantes en cas d'échec, jusqu'à cinq fois, et affiche les échecs dans **Activité récente**.
 
 </PostSection>
 
@@ -113,12 +117,12 @@ Chaque règle nécessite au moins une action. Choisissez **Ajouter une action** 
 - **Ajouter des étiquettes** applique une ou plusieurs étiquettes. Les étiquettes se synchronisent avec votre serveur de messagerie et fonctionnent avec les colonnes du tableau Kanban.
 - **Marquer comme lu** et **Suivre** mettent à jour le message dans son dossier actuel.
 - **Copier vers** ajoute une copie dans un autre dossier, y compris des dossiers d'autres comptes.
-- **Déplacer vers** déplace le message vers Archives, Corbeille ou un autre dossier, y compris des dossiers d'autres comptes. Les déplacements automatiques vers la Corbeille s'effectuent sans demande de confirmation.
+- **Déplacer vers** déplace le message vers Archives, Corbeille ou un autre dossier, y compris des dossiers d'autres comptes. Un déplacement vers un autre compte y copie le message, puis déplace l'original vers la Corbeille. Les déplacements automatiques vers la Corbeille s'effectuent sans demande de confirmation.
 - **Transférer à** envoie le message d'origine en pièce jointe à une ou plusieurs adresses.
 
 Meron effectue le transfert depuis le compte qui a reçu le message et envoie le transfert pendant la synchronisation. Pour un transfert qui fonctionne même lorsque Meron est fermé, utilisez les paramètres de transfert de votre fournisseur de messagerie.
 
-Sur ordinateur, vous pouvez sélectionner un dossier sous **Dossiers locaux** pour **Copier vers** ou **Déplacer vers**. La copie conserve l'original sur le serveur. Le déplacement enregistre d'abord une copie sur votre ordinateur, puis déplace l'original du serveur vers la Corbeille.
+Sur ordinateur, vous pouvez sélectionner un dossier sous **Dossiers locaux** pour **Copier vers** ou **Déplacer vers**, pour le courrier reçu comme envoyé. La copie conserve l'original sur le serveur. Le déplacement enregistre d'abord une copie sur votre ordinateur et la vérifie, puis déplace l'original du serveur vers la Corbeille. Une fois la Corbeille du serveur vidée, le message reste sur cet ordinateur et dans les sauvegardes des Dossiers locaux que vous effectuez.
 
 <BlogImage
   src="/screenshots/blog/meron-062-rule-actions.webp"
@@ -130,13 +134,29 @@ Sur ordinateur, vous pouvez sélectionner un dossier sous **Dossiers locaux** po
 
 </PostSection>
 
-<PostSection>
+<PostSection id="sent-mail">
 
 ## Organiser le courrier que vous envoyez
 
-Sous **Exécuter sur**, choisissez **Courrier envoyé** pour étiqueter, suivre ou copier le courrier sortant. Ces règles utilisent des conditions d'en-tête et d'état du message. Par exemple, faites correspondre l'adresse d'un client avec **À** et copiez vos messages dans un dossier de projet tout en conservant les originaux dans Envoyés.
+Sous **Exécuter sur**, choisissez **Le courrier que j'envoie** pour étiqueter, suivre, copier ou déplacer le courrier sortant. Ces règles utilisent des conditions d'en-tête et d'état du message. Par exemple, faites correspondre l'adresse d'un client avec **À** et copiez vos messages dans un dossier de projet tout en conservant les originaux dans Envoyés. Les règles de courrier envoyé ne peuvent pas marquer les messages comme lus ni les transférer.
 
-Les règles de courrier envoyé s'exécutent immédiatement lorsque de nouveaux messages apparaissent dans Envoyés, y compris les messages envoyés depuis une autre application. Utilisez **Exécuter sur le courrier existant** pour appliquer une règle aux messages déjà stockés dans Envoyés.
+Les règles de courrier envoyé s'exécutent immédiatement lorsque de nouveaux messages apparaissent dans Envoyés, y compris les messages envoyés depuis une autre application. Le courrier déjà présent dans Envoyés lors du premier téléchargement du dossier n'est pas considéré comme nouvellement envoyé. Utilisez **Exécuter sur le courrier existant** pour appliquer une règle aux messages déjà stockés dans Envoyés. Les règles de courrier reçu ne s'exécutent jamais sur Envoyés, et les règles de courrier envoyé ne s'exécutent nulle part ailleurs.
+
+### Déplacer le courrier envoyé vers un autre compte
+
+Si un compte dispose de peu d'espace de stockage, une règle de courrier envoyé peut déplacer ce que vous envoyez vers un dossier d'un autre compte, comme le dossier Envoyés d'un compte d'archivage, ou vers un dossier sous **Dossiers locaux** sur ordinateur. Elle ne peut pas déplacer le courrier envoyé au sein de son propre compte, ni vers Archives ou Corbeille.
+
+Pour déplacer vers un autre compte de messagerie, réglez **S'applique à** sur **Comptes sélectionnés** et choisissez uniquement les comptes depuis lesquels déplacer le courrier, sans inclure celui vers lequel vous le déplacez. Meron n'active pas les règles qui renverraient du courrier envoyé vers le compte d'où il provient, par exemple d'un compte vers un autre puis retour.
+
+Meron ne supprime jamais l'original définitivement. À la place, il :
+
+1. Copie le message entier tel qu'il a été envoyé : ses en-têtes Message-ID, In-Reply-To et References, son contenu et ses pièces jointes restent inchangés, et il reste dans la même conversation.
+2. Relit la copie depuis la destination. Si la copie ou cette vérification échoue, l'original reste dans Envoyés, l'erreur apparaît dans **Activité récente** et Meron réessaie lors des synchronisations suivantes.
+3. Déplace l'original vers la Corbeille de ce compte. Le nettoyage de la Corbeille par votre fournisseur, ou le fait de la vider vous-même, libère l'espace.
+
+Avant chaque tentative, Meron recherche une copie déjà présente dans la destination, afin qu'une connexion perdue ou un redémarrage ne crée pas de doublon. Les messages sans Message-ID ne peuvent pas être vérifiés de cette façon : Meron ne les déplace donc pas et l'indique dans **Activité récente**.
+
+La règle ne voit que le courrier qui apparaît dans Envoyés : votre fournisseur ou Meron doit donc y enregistrer une copie lorsque vous envoyez un message.
 
 </PostSection>
 

@@ -1,0 +1,90 @@
+---
+title: "Exchange'i kontod DavMailiga"
+summary: "Kasuta Exchange'i kontot, mis pakub ainult Outlooki veebiversiooni, käitades DavMaili kohaliku IMAP- ja SMTP-lüüsina."
+section: "Kontod"
+order: 1
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Meron loob e-postiga ühenduse IMAP-i ja SMTP kaudu. Paljud organisatsioonid kasutavad Microsoft Exchange'i nii, et IMAP ja SMTP on välja lülitatud või blokeeritud ning alles jäävad ainult Outlooki veebiversioon (OWA) ja Exchange Web Services (EWS) üle HTTPS-i. [DavMail](https://davmail.sourceforge.net/) täidab selle lünga. See töötab sinu arvutis, suhtleb Exchange'iga EWS-i kaudu ja pakub sinu enda masinas IMAP-i ja SMTP-d, millega Meron saab ühenduse luua.
+
+```text
+Meron  ──IMAP/SMTP (this computer)──▶  DavMail  ──EWS over HTTPS──▶  Exchange
+```
+
+Seda seadistust on testitud kohapealse Exchange'i serveriga, mis blokeerib kõik IMAP- ja SMTP-pordid.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Paigalda DavMail
+
+Enamik Linuxi distributsioone pakub DavMaili paketina, näiteks `apt install davmail` või `dnf install davmail`. Windowsi ja macOS-i jaoks laadi see alla [DavMaili saidilt](https://davmail.sourceforge.net/download.html).
+
+## Seadista DavMail
+
+Salvesta selline fail `davmail.properties`, asendades `mail.example.org` oma organisatsiooni Exchange'i serveriga:
+
+```properties
+davmail.server=true
+davmail.mode=EWS
+# The EWS endpoint. The /owa/ address also works, but its form-based
+# sign-in is less reliable.
+davmail.url=https://mail.example.org/EWS/Exchange.asmx
+
+# Ports only this computer can reach
+davmail.imapPort=1143
+davmail.smtpPort=1025
+davmail.allowRemote=false
+davmail.bindAddress=127.0.0.1
+
+# Approximate message sizes make folder lists much faster over EWS.
+davmail.imapAlwaysApproxMsgSize=true
+# Lets Meron receive new mail right away instead of checking periodically.
+davmail.imapIdleDelay=1
+```
+
+Käivita see käsuga `davmail /path/to/davmail.properties`. Et see töötaks pidevalt, käivita see teenusena. Linuxis sobib hästi systemd kasutajaüksus, milles on `ExecStart=/usr/bin/davmail %h/.davmail.properties`.
+
+</PostSection>
+
+<PostSection>
+
+## Lisa konto Meronisse
+
+Lisa e-posti konto ja sisesta serveri seaded käsitsi, sest Meron ei suuda tuvastada sinu arvutis töötavat lüüsi.
+
+- **Sissetulev (IMAP):** server `127.0.0.1`, port `1143`, krüpteerimine **Puudub**.
+- **Väljaminev (SMTP):** server `127.0.0.1`, port `1025`, krüpteerimine **Puudub**.
+- **Kasutajanimi:** sinu e-posti aadress või `DOMAIN\user`, kui logid Outlooki veebiversiooni sisse nii. Kasuta mõlema serveri jaoks sama.
+- **Parool:** sinu Exchange'i parool, mõlema serveri jaoks.
+
+Krüpteerimata ühendus on siin turvaline. Need ühendused ei lahku kunagi sinu arvutist ja DavMail ühendub Exchange'iga HTTPS-i kaudu. DavMail edastab sinu parooli Exchange'ile ja salvestab selle ainult Meron.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Tõrkeotsing
+
+### Kirjad saabuvad aeglaselt või Meron näitab teadet „Ühendus ebaõnnestus… proovin uuesti“
+
+DavMail laadib päiste näitamiseks iga kirja Exchange'ist tervikuna alla, nii et suure kausta sünkroonimine võtab palju kauem aega kui otsese IMAP-ühendusega. See võib ületada 30 sekundit, mille Meron vaikimisi igale kaustale annab, ja logis on näha `sync <folder>: timed out after 30s`.
+
+Anna igale kaustale rohkem aega keskkonnamuutujaga `MERON_SYNC_TIMEOUT`, sekundites. Näiteks määra enne Meroni käivitamist `MERON_SYNC_TIMEOUT=300`. Flatpaki puhul:
+
+```sh
+flatpak override --user jp.nonbili.meron --env=MERON_SYNC_TIMEOUT=300
+```
+
+### Sisselogimine Meronis ebaõnnestub, kuid Outlooki veebiversioonis töötab
+
+Proovi kasutajanime kujul `DOMAIN\user` ja veendu, et `davmail.url` lõpeb osaga `/EWS/Exchange.asmx`, mitte `/owa/`. DavMaili logi, mille asukoha määrab `davmail.logFilePath`, näitab, kuidas Exchange vastas.
+
+### Kalendrid ja kontaktid
+
+See seadistus hõlmab ainult e-posti. DavMail suudab pakkuda ka Exchange'i kalendreid ja kontakte, kuid Meron ei kasuta neid DavMaili kaudu.
+
+</PostSection>

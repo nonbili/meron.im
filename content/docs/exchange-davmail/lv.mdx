@@ -1,0 +1,90 @@
+---
+title: "Exchange konti ar DavMail"
+summary: "Izmantojiet Exchange kontu, kas piedāvā tikai Outlook tīmeklī, palaižot DavMail kā vietēju IMAP un SMTP vārteju."
+section: "Konti"
+order: 1
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Meron pieslēdzas pastam, izmantojot IMAP un SMTP. Daudzās organizācijās Microsoft Exchange darbojas ar izslēgtu vai bloķētu IMAP un SMTP, atstājot pieejamu tikai Outlook tīmeklī (OWA) un Exchange Web Services (EWS), izmantojot HTTPS. [DavMail](https://davmail.sourceforge.net/) novērš šo trūkumu. Tas darbojas jūsu datorā, sazinās ar Exchange, izmantojot EWS, un jūsu datorā piedāvā IMAP un SMTP, kam Meron var pieslēgties.
+
+```text
+Meron  ──IMAP/SMTP (this computer)──▶  DavMail  ──EWS over HTTPS──▶  Exchange
+```
+
+Šī iestatīšana ir pārbaudīta ar uzņēmuma iekšējo Exchange serveri, kas bloķē visus IMAP un SMTP portus.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## DavMail instalēšana
+
+Lielākajā daļā Linux distribūciju DavMail ir pieejams kā pakotne, piemēram, `apt install davmail` vai `dnf install davmail`. Operētājsistēmām Windows un macOS lejupielādējiet to no [DavMail vietnes](https://davmail.sourceforge.net/download.html).
+
+## DavMail konfigurēšana
+
+Saglabājiet šādu failu `davmail.properties`, aizstājot `mail.example.org` ar savas organizācijas Exchange serveri:
+
+```properties
+davmail.server=true
+davmail.mode=EWS
+# The EWS endpoint. The /owa/ address also works, but its form-based
+# sign-in is less reliable.
+davmail.url=https://mail.example.org/EWS/Exchange.asmx
+
+# Ports only this computer can reach
+davmail.imapPort=1143
+davmail.smtpPort=1025
+davmail.allowRemote=false
+davmail.bindAddress=127.0.0.1
+
+# Approximate message sizes make folder lists much faster over EWS.
+davmail.imapAlwaysApproxMsgSize=true
+# Lets Meron receive new mail right away instead of checking periodically.
+davmail.imapIdleDelay=1
+```
+
+Palaidiet to ar `davmail /path/to/davmail.properties`. Lai tas darbotos pastāvīgi, palaidiet to kā pakalpojumu. Operētājsistēmā Linux labi der systemd lietotāja vienība ar `ExecStart=/usr/bin/davmail %h/.davmail.properties`.
+
+</PostSection>
+
+<PostSection>
+
+## Konta pievienošana Meron
+
+Pievienojiet pasta kontu un ievadiet servera iestatījumus manuāli, jo Meron nevar noteikt vārteju, kas darbojas jūsu datorā.
+
+- **Ienākošais (IMAP):** serveris `127.0.0.1`, ports `1143`, šifrēšana **Nav**.
+- **Izejošais (SMTP):** serveris `127.0.0.1`, ports `1025`, šifrēšana **Nav**.
+- **Lietotājvārds:** jūsu e-pasta adrese vai `DOMAIN\user`, ja tā pierakstāties Outlook tīmeklī. Abiem serveriem izmantojiet vienu un to pašu.
+- **Parole:** jūsu Exchange parole abiem serveriem.
+
+Šeit droši var iztikt bez šifrēšanas. Šie savienojumi nekad neatstāj jūsu datoru, un DavMail ar Exchange sazinās, izmantojot HTTPS. DavMail nodod jūsu paroli Exchange, un to glabā tikai Meron.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Problēmu novēršana
+
+### Pasts pienāk lēni, vai Meron rāda “Could not connect… retrying”
+
+Lai parādītu galvenes, DavMail no Exchange lejupielādē katru ziņojumu pilnībā, tāpēc lielas mapes sinhronizācija aizņem daudz vairāk laika nekā ar tiešu IMAP savienojumu. Tā var pārsniegt 30 sekundes, ko Meron pēc noklusējuma atvēl katrai mapei, un žurnālā redzams `sync <folder>: timed out after 30s`.
+
+Piešķiriet katrai mapei vairāk laika ar vides mainīgo `MERON_SYNC_TIMEOUT`, norādot sekundes. Piemēram, pirms Meron palaišanas iestatiet `MERON_SYNC_TIMEOUT=300`. Flatpak versijai:
+
+```sh
+flatpak override --user jp.nonbili.meron --env=MERON_SYNC_TIMEOUT=300
+```
+
+### Pierakstīšanās Meron neizdodas, bet Outlook tīmeklī darbojas
+
+Mēģiniet ievadīt lietotājvārdu formā `DOMAIN\user` un pārliecinieties, ka `davmail.url` beidzas ar `/EWS/Exchange.asmx`, nevis `/owa/`. DavMail žurnālā, ko iestata ar `davmail.logFilePath`, redzams, kā atbildēja Exchange.
+
+### Kalendāri un kontakti
+
+Šī iestatīšana attiecas tikai uz pastu. DavMail var nodrošināt arī Exchange kalendārus un kontaktus, taču Meron tos caur DavMail neizmanto.
+
+</PostSection>

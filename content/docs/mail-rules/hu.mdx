@@ -51,7 +51,7 @@ A Meron az ezen az eszközön már tárolt leveleket ellenőrzi. Bejövő levele
 
 </PostSection>
 
-<PostSection>
+<PostSection id="choose-what-matches">
 
 ## Válaszd ki, mire egyezzen
 
@@ -67,13 +67,15 @@ Ha egymásba ágyazott ÉS/VAGY logikával szeretnél leveleket címkézni, pél
 
 A bejövő levelekre vonatkozó szabályok bármely, ezen az eszközön szinkronizált mappába érkező levélen működhetnek, kivéve az Elküldött, Piszkozatok, Kuka és Levélszemét mappákat. A **Mappa** feltétellel célba vehetsz olyan mappát is, ahová a szolgáltatód automatikusan rendezi a leveleket.
 
-A **Törzs** és a **Tárgy vagy törzs** feltételek megvárják az üzenet letöltését. A Meron kihagyja azokat az üzeneteket, amelyek törzse soha nem töltődik le, vagy amelyek titkosított tartalmát nem tudja megnyitni, még tagadó összehasonlítások esetén is.
+A **Törzs** és a **Tárgy vagy törzs** feltételek megvárják az üzenet letöltését. A szinkronizálás letölti azokat a törzseket, amelyekre ezek a szabályok várnak, így az **Azonnal** azt jelenti, hogy amint megérkezik a törzs. Ha egy **Azonnal** szabály ellenőrzi a törzset, az adott fiók többi **Azonnal** szabálya is megvárja, így továbbra is együtt és sorrendben futnak. A Meron kihagyja azokat az üzeneteket, amelyek törzse soha nem töltődik le, vagy amelyek titkosított tartalmát nem tudja megnyitni, még tagadó összehasonlítások esetén is. Az elküldött levelekre vonatkozó szabályok nem tudják ellenőrizni a törzset.
 
 ### Minták és szövegbeállítások
 
-Az **illeszkedik a mintára** és **nem illeszkedik a mintára** feltételek a teljes értéket egyetlen, kis- és nagybetűket nem megkülönböztető reguláris kifejezésként kezelik. Például a `^order #\d{5}` minta olyan tárgyra illeszkedik, amely az „order #” szöveggel kezdődik, és öt számjegy követi. A vesszők a minta szó szerinti részét képezik. A Meron mentéskor ellenőrzi a mintákat. A szintaxisért és a támogatott funkciókért lásd a [Rust regex dokumentációt](https://docs.rs/regex/latest/regex/#syntax).
+Az **illeszkedik a mintára** és **nem illeszkedik a mintára** feltételek a teljes értéket egyetlen, kis- és nagybetűket nem megkülönböztető reguláris kifejezésként kezelik. Például a `^order #\d{5}` minta olyan tárgyra illeszkedik, amely az „order #” szöveggel kezdődik, és öt számjegy követi. A vesszők a minta szó szerinti részét képezik. A **Feladó** mezőt a Meron a feladó nevével, címével, valamint a kettővel együtt, `Name <address>` formában is összeveti. A **Címzett** ugyanígy ellenőriz minden Címzett és Másolat mezőben szereplő címzettet, a **Melléklet neve** pedig minden melléklet fájlnevét. A Meron mentéskor ellenőrzi a mintákat. A minták nem támogatják az előre- és hátratekintést (lookaround) és a visszahivatkozásokat. A szintaxisért és a támogatott funkciókért lásd a [Rust regex dokumentációt](https://docs.rs/regex/latest/regex/#syntax).
 
-Használd az **Ékezetek figyelmen kívül hagyása** beállítást, hogy például a „Łódź” szöveg illeszkedjen a `lodz` értékre szöveges összehasonlításban vagy mintában. A **Törzs** és **Tárgy vagy törzs** feltételeknél használd az **Idézett szöveg kihagyása** opciót a válaszokban idézett korábbi üzenetek figyelmen kívül hagyásához. A Meron a továbbított levelek idézett tartalmát megtartja.
+Használd az **Ékezetek figyelmen kívül hagyása** beállítást, hogy például a „Łódź” szöveg illeszkedjen a `lodz`, vagy a „Straße” a `strasse` értékre szöveges összehasonlításban vagy mintában. A **Törzs** és **Tárgy vagy törzs** feltételeknél az **Idézett szöveg kihagyása** opcióval csak azt ellenőrizheted, amit a feladó írt, kihagyva a válaszokban idézett korábbi üzeneteket és a soron belüli válaszokban `>` jellel idézett sorokat. A Meron a továbbított levelek idézett tartalmát megtartja, hiszen éppen azt adják tovább.
+
+Ha egy szabályt még azelőtt mentettél, hogy a feltételek sorokba rendeződtek volna, a Meron a sorokra nem bontható keresést egyetlen **Keresés** sorként megtartja, amely a fejlécekben ugyanúgy működik, mint a keresőmező.
 
 </PostSection>
 
@@ -86,7 +88,7 @@ A **Futtatás ideje** alatt választhatod ki, mikor lépjen működésbe egy bej
 - Az **Azonnal** akkor fut le, amikor új levél érkezik. A törzset ellenőrző szabályok megvárják a letöltést.
 - A **Megérkezés után** akkor indítja el a várakozást, amikor ez az eszköz észleli az új üzenet megérkezését.
 - Az **Elolvasás után** akkor indítja el a várakozást, amikor ez az eszköz azt látja, hogy az üzenet olvasatlanról olvasottra váltott, beleértve a más alkalmazásokból szinkronizált változásokat is. Ha újra olvasatlannak jelölöd, a várakozás törlődik. Újraolvasáskor új késleltetés indul.
-- A **Ha régebbi, mint** az e-mail dátumát használja. A Beérkezett mappában már meglévő régebbi leveleket is érintheti.
+- A **Ha régebbi, mint** az e-mail dátumát használja. A Beérkezett mappában már meglévő régebbi leveleket is érintheti. Az olvasható dátum nélküli leveleket kihagyja.
 
 A bejelentkezési kódok eltakarításához állítsd a **Tárgy** feltételt **tartalmazza** `Sign-in code` értékre. Válaszd az **Elolvasás után** időzítést, állítsd a várakozást **5 percre**, és válaszd az **Áthelyezés ide → Kuka** műveletet. Adj hozzá **Feladó** feltételt, ha egy adott szolgáltatásra szeretnéd korlátozni.
 
@@ -100,7 +102,9 @@ A bejelentkezési kódok eltakarításához állítsd a **Tárgy** feltételt **
 
 Hírlevelek archiválásához adj meg egyezést a feladóra vagy a levelezőlista mappájára, válaszd a **Ha régebbi, mint** időzítést, állítsd az életkort **30 napra**, majd válaszd az **Áthelyezés ide → Archívum** műveletet.
 
-A Meron szinkronizálás közben ellenőrzi a szabályokat. Ha az eszköz offline, vagy az alkalmazás be van zárva, amikor egy szabály esedékes, egy későbbi szinkronizáláskor fut le. A postafiók kezdeti letöltése nem indít érkezési vagy olvasási időzítőket a már meglévő levelekre.
+A Meron szinkronizálás közben ellenőrzi a szabályokat. Ha az eszköz offline, vagy az alkalmazás be van zárva, amikor egy szabály esedékes, egy későbbi szinkronizáláskor fut le. Az időzítők az újraindítás után is megmaradnak. A postafiók kezdeti letöltése nem indít érkezési vagy olvasási időzítőket a már meglévő levelekre.
+
+A feltételeket és a fiókokat a Meron akkor ellenőrzi, amikor a szabály esedékessé válik, így ha addig szerkeszted vagy kikapcsolod a szabályt, az megváltoztatja, mit csinál. Az érkezésen és olvasáson alapuló szabályok csak azokat az eseményeket veszik figyelembe, amelyek azután történtek, hogy létrehoztad, újra bekapcsoltad, fiókokat adtál hozzá, vagy módosítottad az időzítését. Minden késleltetett szabály legfeljebb egyszer lép működésbe egy üzeneten. Ha egy sorba állított művelet sikertelen, a Meron a későbbi szinkronizálásoknál legfeljebb ötször újrapróbálja, a hibákat pedig a **Legutóbbi tevékenység** részben jeleníti meg.
 
 </PostSection>
 
@@ -113,12 +117,12 @@ Minden szabályhoz legalább egy művelet szükséges. A **Művelet hozzáadása
 - A **Címkék hozzáadása** egy vagy több címkét rendel az üzenethez. A címkék szinkronizálódnak a levelezőszervereddel, és működnek a Kanban tábla oszlopaival.
 - A **Megjelölés olvasottként** és a **Csillagozás** az aktuális mappában frissíti az üzenetet.
 - A **Másolás ide** egy másolatot tesz egy másik mappába, akár más fiókok mappáiba is.
-- Az **Áthelyezés ide** az Archívumba, a Kukába vagy egy másik mappába helyezi az üzenetet, akár más fiókok mappáiba is. Az automatikus Kukába helyezés megerősítő ablak nélkül történik.
+- Az **Áthelyezés ide** az Archívumba, a Kukába vagy egy másik mappába helyezi az üzenetet, akár más fiókok mappáiba is. Másik fiókba áthelyezéskor a Meron oda másolja az üzenetet, majd az eredetit a Kukába helyezi. Az automatikus Kukába helyezés megerősítő ablak nélkül történik.
 - A **Továbbítás ide** mellékletként küldi el az eredeti üzenetet egy vagy több címre.
 
 A Meron abból a fiókból továbbít, amelyik az üzenetet fogadta, és a továbbítást szinkronizálás közben küldi el. Ha olyan továbbításra van szükséged, amely akkor is működik, amikor a Meron be van zárva, használd a levelezőszolgáltatód továbbítási beállításait.
 
-Asztali gépen a **Másolás ide** vagy az **Áthelyezés ide** műveletnél a **Helyi mappák** alatti mappát is választhatsz. A másolás megtartja az eredetit a szerveren. Az áthelyezés először elment egy másolatot a számítógépedre, majd a szerveren lévő eredetit a Kukába helyezi.
+Asztali gépen a **Másolás ide** vagy az **Áthelyezés ide** műveletnél a **Helyi mappák** alatti mappát is választhatsz, bejövő és elküldött levelek esetén egyaránt. A másolás megtartja az eredetit a szerveren. Az áthelyezés először elment egy másolatot a számítógépedre és ellenőrzi, majd a szerveren lévő eredetit a Kukába helyezi. Miután a szerveren kiürül a Kuka, az üzenet ezen a számítógépen és a Helyi mappákról készített biztonsági mentéseidben marad meg.
 
 <BlogImage
   src="/screenshots/blog/meron-062-rule-actions.webp"
@@ -130,13 +134,29 @@ Asztali gépen a **Másolás ide** vagy az **Áthelyezés ide** műveletnél a *
 
 </PostSection>
 
-<PostSection>
+<PostSection id="sent-mail">
 
 ## Rendszerezd az elküldött leveleidet
 
-A **Futtatás ezen** alatt válaszd az **Általam küldött levelek** opciót a kimenő levelek címkézéséhez, csillagozásához vagy másolásához. Ezek a szabályok fejléc- és üzenetállapot-feltételeket használnak. Például egyeztesd egy ügyfél címét a **Címzett** mezővel, és másold az üzeneteidet egy projektmappába, miközben az eredetiek az Elküldött mappában maradnak.
+A **Futtatás erre** alatt válaszd az **Elküldött levelek** opciót a kimenő levelek címkézéséhez, csillagozásához, másolásához vagy áthelyezéséhez. Ezek a szabályok fejléc- és üzenetállapot-feltételeket használnak. Például egyeztesd egy ügyfél címét a **Címzett** mezővel, és másold az üzeneteidet egy projektmappába, miközben az eredetiek az Elküldött mappában maradnak. Az elküldött levelekre vonatkozó szabályok nem jelölhetik olvasottként és nem továbbíthatják az üzeneteket.
 
-Az elküldött levelekre vonatkozó szabályok azonnal lefutnak, amint új üzenet jelenik meg az Elküldött mappában, beleértve a más alkalmazásból küldött üzeneteket is. A **Futtatás a meglévő leveleken** segítségével alkalmazhatod a szabályt az Elküldött mappában már tárolt üzenetekre is.
+Az elküldött levelekre vonatkozó szabályok azonnal lefutnak, amint új üzenet jelenik meg az Elküldött mappában, beleértve a más alkalmazásból küldött üzeneteket is. Azok a levelek, amelyek már az Elküldött mappában voltak, amikor a mappa először letöltődött, nem számítanak újonnan elküldöttnek. A **Futtatás a meglévő leveleken** segítségével alkalmazhatod a szabályt az Elküldött mappában már tárolt üzenetekre is. A bejövő levelekre vonatkozó szabályok soha nem futnak az Elküldött mappán, az elküldött levelekre vonatkozók pedig sehol máshol.
+
+### Elküldött levelek áthelyezése másik fiókba
+
+Ha egy fióknak kevés a tárhelye, egy elküldött levelekre vonatkozó szabály áthelyezheti az általad küldött leveleket egy másik fiók mappájába, például egy archiváló fiók Elküldött mappájába, vagy asztali gépen a **Helyi mappák** alatti mappába. Az elküldött leveleket nem helyezheti át a saját fiókján belül, sem az Archívumba vagy a Kukába.
+
+Ha másik levelezőfiókba helyezel át, állítsd az **Érvényes erre** beállítást **Kiválasztott fiókok** értékre, és csak azokat a fiókokat válaszd ki, ahonnan áthelyezel, azt pedig hagyd ki, ahová áthelyezel. A Meron nem kapcsol be olyan szabályokat, amelyek az elküldött leveleket visszahelyeznék abba a fiókba, ahonnan származnak, például az egyik fiókból a másikba, majd vissza.
+
+A Meron soha nem törli véglegesen az eredetit. Ehelyett:
+
+1. Az egész üzenetet úgy másolja át, ahogy elküldted, így a Message-ID, In-Reply-To és References fejlécek, a tartalom és a mellékletek változatlanok maradnak, és az üzenet ugyanabban a beszélgetésben marad.
+2. Visszaolvassa a másolatot a célhelyről. Ha a másolás vagy ez az ellenőrzés sikertelen, az eredeti az Elküldött mappában marad, a hiba megjelenik a **Legutóbbi tevékenység** részben, és a Meron a későbbi szinkronizálásoknál újra megpróbálja.
+3. Az eredetit az adott fiók Kukájába helyezi. A tárhely akkor szabadul fel, amikor a szolgáltatód kiüríti a Kukát, vagy amikor te magad üríted ki.
+
+Minden próbálkozás előtt a Meron megnézi, van-e már másolat a célhelyen, így egy megszakadt kapcsolat vagy újraindítás nem hoz létre duplikátumot. A Message-ID nélküli üzeneteket nem lehet így ellenőrizni, ezért a Meron nem helyezi át őket, és ezt jelzi a **Legutóbbi tevékenység** részben.
+
+A szabály csak az Elküldött mappában megjelenő leveleket látja, ezért a szolgáltatódnak vagy a Meronnak küldéskor el kell mentenie ott egy másolatot.
 
 </PostSection>
 

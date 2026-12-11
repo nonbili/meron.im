@@ -1,0 +1,129 @@
+---
+title: "Ligar um assistente de IA"
+summary: "Permita que assistentes de IA no seu computador pesquisem e leiam o seu correio através de MCP, e escolha exatamente o que cada um pode fazer."
+section: "Assistentes de IA"
+order: 1
+---
+
+<PostSection>
+
+No computador, o Meron pode partilhar o seu correio e feeds com assistentes de IA e outros clientes MCP executados no mesmo computador. É o utilizador que decide que contas cada assistente pode ler e se pode organizar correio, escrever rascunhos, enviar, eliminar ou alterar definições. O acesso MCP está desativado até o ativar, e só funciona enquanto o Meron está em execução.
+
+Um assistente pode enviar o que lê ao seu fornecedor de IA, mesmo que se ligue ao Meron localmente. O correio e os feeds também podem conter instruções escritas por qualquer pessoa. O Meron trata-as como conteúdo: nada numa mensagem pode aprovar uma ação ou dar mais acesso a um assistente.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Configurar um assistente
+
+1. Abra **Configurações → Acesso MCP** e ative **Ativar o servidor MCP local**.
+2. Escolha **Adicionar um cliente** e introduza um nome para ele.
+3. Em **Contas que este cliente pode ler**, escolha as contas. **Selecionar todas as contas atuais** seleciona as contas que tem agora. As contas adicionadas mais tarde precisam da sua aprovação. Para incluir automaticamente contas futuras, escolha **Todas as contas, incluindo contas futuras**.
+4. Opcionalmente, ative [mais permissões](#permissions).
+5. Escolha **Criar credencial** e copie a configuração para as definições MCP do seu assistente.
+
+O Meron mostra a credencial apenas uma vez. Dê a cada assistente a sua própria credencial.
+
+A configuração tem este aspeto, com a sua própria credencial:
+
+```json
+{
+  "mcpServers": {
+    "meron": {
+      "type": "http",
+      "url": "http://127.0.0.1:43827/mcp",
+      "headers": { "Authorization": "Bearer <credential>" }
+    }
+  }
+}
+```
+
+Cada assistente tem o seu próprio formato de definições, por isso copie o endereço e o cabeçalho `Authorization` para os campos equivalentes. O assistente tem de suportar servidores MCP por HTTP com um cabeçalho de autorização personalizado. O Meron não suporta início de sessão com OAuth, ligações a partir de outros computadores ou navegadores, nem stdio.
+
+</PostSection>
+
+<PostSection id="permissions">
+
+## Permissões
+
+A leitura está incluída para as contas que selecionar. Ler uma mensagem não a marca como lida. Todas as outras permissões estão desativadas até as ativar:
+
+- **Organizar** marca mensagens como lidas ou não lidas, marca-as com estrela, etiqueta-as, arquiva-as, move-as ou move-as para o Lixo, numa conta de cada vez. Mover para o Lixo nunca elimina definitivamente.
+- **Rascunhos** cria novos rascunhos em texto simples e atualiza-os, para que os reveja e envie no Meron.
+- **Enviar** envia e-mails, respostas e reencaminhamentos em texto simples.
+- **Eliminar definitivamente** elimina as mensagens selecionadas ou esvazia o Lixo, sem passar pelo Lixo.
+- **Gerir contas** mostra as definições de todas as contas, adiciona contas IMAP/SMTP com palavra-passe e altera nomes de remetente, aliases, assinaturas e outras preferências de conta, incluindo pausar a sincronização. Não dá acesso às mensagens.
+- **Gerir definições da aplicação** lê e altera as preferências suportadas de toda a aplicação, como a assinatura predefinida. Não dá acesso às mensagens.
+- **Gerir regras de correio** lista, cria, edita, testa e executa [regras de correio](/docs/mail-rules). Consulte [Regras de correio](#mail-rules) abaixo antes de a ativar.
+
+**Gerir contas**, **Gerir definições da aplicação** e **Gerir regras de correio** aplicam-se a toda a aplicação, por isso pode ativá-las sem selecionar nenhuma conta. As alterações feitas com elas têm efeito imediato, sem perguntar. As novas contas que um assistente cria não são adicionadas às suas contas selecionadas, a menos que tenha **Todas as contas, incluindo contas futuras**. O Meron nunca devolve palavras-passe nem outras credenciais.
+
+Para alterar o que um assistente pode fazer, escolha **Editar o acesso do cliente**. As alterações aguardam que termine qualquer operação curta já em curso, e não podem anular uma que já terminou. Remover uma conta também a remove das contas selecionadas de todos os assistentes, por isso voltar a adicioná-la não restaura o acesso.
+
+</PostSection>
+
+<PostSection>
+
+## Aprovar envios e eliminações
+
+Para **Enviar** e **Eliminar definitivamente**, escolha **Perguntar sempre** ou **Permitir sem perguntar**.
+
+Com **Perguntar sempre**, o Meron mostra cada pedido numa caixa de diálogo: os destinatários, o assunto e o corpo de uma mensagem, ou as mensagens exatas a eliminar. Só o utilizador pode aprová-lo aí. O assistente não pode. Os pedidos a que não responder expiram ao fim de cinco minutos. As respostas a correio encriptado são enviadas com encriptação ponto a ponto, e apenas se todos os destinatários tiverem uma chave.
+
+Um assistente que execute uma [regra de correio](#mail-rules) no correio existente pergunta da mesma forma.
+
+</PostSection>
+
+<PostSection id="mail-rules">
+
+## Regras de correio
+
+Com **Gerir regras de correio**, um assistente pode ver todas as suas regras, nomes de contas, endereços de e-mail e nomes de pastas, e configurar regras para qualquer conta, não apenas para as que pode ler. Ative esta permissão apenas para assistentes a quem confie o correio de todas as suas contas.
+
+Depois de ativada, uma regra atua durante a sincronização sem lhe perguntar. Pode etiquetar, marcar com estrela, marcar correio como lido, arquivá-lo, movê-lo para o Lixo, movê-lo ou copiá-lo para outra conta, ou reencaminhá-lo. Uma regra que move ou copia correio para uma conta que o assistente pode ler pode expor correio das suas outras contas. Uma regra que reencaminha correio envia-o sem a permissão **Enviar** nem a respetiva aprovação.
+
+Para manter isto seguro:
+
+- As regras criadas por um assistente começam desativadas. Reveja-as em **Configurações → Regras** e ative-as você mesmo.
+- As regras **Quando tiver mais de** podem atuar sobre correio que já tem, por isso só o utilizador as pode ativar, no Meron. Um assistente só pode alterar uma dessas regras desativando-a, para que a reveja novamente.
+- Um assistente pode testar uma regra para ver que correio corresponderia, sem alterar nada.
+- Executar uma regra no correio existente precisa da sua aprovação no Meron. É executada apenas nas mensagens contadas quando aprovou, e não é executada se a regra tiver sido alterada entretanto.
+
+</PostSection>
+
+<PostSection>
+
+## Configurar contas com um assistente
+
+Com **Gerir contas** e **Gerir definições da aplicação**, um assistente pode ajudá-lo a mudar de outra aplicação de e-mail. Pode ler as definições ou a cópia de segurança da sua aplicação antiga e depois adicionar contas e transferir nomes de remetente, aliases, assinaturas e preferências de apresentação, uma definição de cada vez.
+
+Um assistente pode adicionar contas IMAP/SMTP que utilizem uma palavra-passe ou palavra-passe de aplicação, através de uma ligação TLS ou STARTTLS verificada. Não pode substituir uma conta existente, alterar as definições de servidor dessa conta nem aceitar uma exceção de certificado. Para isso, e para contas que iniciam sessão com Google ou Microsoft, utilize a própria caixa de diálogo de contas do Meron. As preferências de verificação de atualizações não estão disponíveis para assistentes.
+
+</PostSection>
+
+<PostSection>
+
+## Credenciais e atividade
+
+Se uma credencial se perder ou ficar exposta, escolha **Substituir credencial** para esse assistente. A credencial antiga deixa de funcionar imediatamente, e o assistente mantém as suas contas e permissões assim que colar a nova. Escolha **Revogar** para remover completamente o acesso de um assistente.
+
+Desativar **Ativar o servidor MCP local** para o servidor e mantém o acesso dos seus assistentes para mais tarde. Qualquer alteração ao acesso MCP cancela os pedidos de aprovação que ainda estão pendentes.
+
+**Atividade desde o arranque** mostra os últimos 100 pedidos: o assistente, o que fez, a conta, a hora e se teve êxito. Nunca mostra o conteúdo das mensagens, assuntos, destinatários, pesquisas nem credenciais, e é limpa quando o Meron fecha.
+
+O Meron guarda o acesso de cada assistente e uma impressão digital da respetiva credencial em `mcp.json`, na sua pasta de definições, nunca a própria credencial.
+
+</PostSection>
+
+<PostSection>
+
+## Segurança
+
+O servidor só aceita ligações a partir deste computador. Recusa pedidos de páginas Web, limita o tamanho dos pedidos e verifica o acesso atual de cada assistente sempre que este atua.
+
+## Se o servidor não iniciar
+
+O Meron utiliza a porta `43827`. Se outro programa já a estiver a utilizar, a ativação do servidor falha e as Configurações mostram o erro. Feche o outro programa e tente novamente, ou escolha outra porta em **Configurações → Acesso MCP**. Os assistentes passam então a precisar do novo endereço.
+
+</PostSection>

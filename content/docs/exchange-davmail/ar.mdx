@@ -1,0 +1,90 @@
+---
+title: "حسابات Exchange باستخدام DavMail"
+summary: "استخدم حساب Exchange لا يتيح سوى Outlook على الويب من خلال تشغيل DavMail كبوابة IMAP وSMTP محلية."
+section: "الحسابات"
+order: 1
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+يتصل Meron بالبريد عبر IMAP وSMTP. وتشغّل مؤسسات كثيرة Microsoft Exchange مع تعطيل IMAP وSMTP أو حظرهما، فلا يتبقى سوى Outlook على الويب (OWA) وExchange Web Services (EWS) عبر HTTPS. يسدّ [DavMail](https://davmail.sourceforge.net/) هذه الفجوة؛ فهو يعمل على جهازك، ويتواصل مع Exchange عبر EWS، ويوفّر IMAP وSMTP على جهازك نفسه ليتصل بهما Meron.
+
+```text
+Meron  ──IMAP/SMTP (this computer)──▶  DavMail  ──EWS over HTTPS──▶  Exchange
+```
+
+جُرّب هذا الإعداد مع خادم Exchange محلي يحظر جميع منافذ IMAP وSMTP.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## تثبيت DavMail
+
+توفّر معظم توزيعات Linux حزمة DavMail، على سبيل المثال `apt install davmail` أو `dnf install davmail`. أما على Windows وmacOS، فنزّله من [موقع DavMail](https://davmail.sourceforge.net/download.html).
+
+## إعداد DavMail
+
+احفظ ملف `davmail.properties` مثل الملف التالي، مع استبدال `mail.example.org` بخادم Exchange الخاص بمؤسستك:
+
+```properties
+davmail.server=true
+davmail.mode=EWS
+# The EWS endpoint. The /owa/ address also works, but its form-based
+# sign-in is less reliable.
+davmail.url=https://mail.example.org/EWS/Exchange.asmx
+
+# Ports only this computer can reach
+davmail.imapPort=1143
+davmail.smtpPort=1025
+davmail.allowRemote=false
+davmail.bindAddress=127.0.0.1
+
+# Approximate message sizes make folder lists much faster over EWS.
+davmail.imapAlwaysApproxMsgSize=true
+# Lets Meron receive new mail right away instead of checking periodically.
+davmail.imapIdleDelay=1
+```
+
+شغّله باستخدام `davmail /path/to/davmail.properties`. ولإبقائه قيد التشغيل، شغّله كخدمة. على Linux، تعمل وحدة مستخدم systemd تتضمن `ExecStart=/usr/bin/davmail %h/.davmail.properties` بشكل جيد.
+
+</PostSection>
+
+<PostSection>
+
+## إضافة الحساب في Meron
+
+أضف حساب بريد وأدخل إعدادات الخادم يدوياً، لأن Meron لا يستطيع اكتشاف بوابة تعمل على جهازك.
+
+- **الوارد (IMAP):** الخادم `127.0.0.1`، والمنفذ `1143`، والتشفير **بدون**.
+- **الصادر (SMTP):** الخادم `127.0.0.1`، والمنفذ `1025`، والتشفير **بدون**.
+- **اسم المستخدم:** عنوان بريدك الإلكتروني، أو `DOMAIN\user` إذا كانت هذه طريقة تسجيل دخولك إلى Outlook على الويب. استخدم القيمة نفسها لكلا الخادمين.
+- **كلمة المرور:** كلمة مرور Exchange الخاصة بك، لكلا الخادمين.
+
+الاستغناء عن التشفير آمن هنا، فهذه الاتصالات لا تغادر جهازك أبداً، ويتصل DavMail بـ Exchange عبر HTTPS. يمرّر DavMail كلمة مرورك إلى Exchange، ولا يحفظها سوى Meron.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## استكشاف الأخطاء وإصلاحها
+
+### يصل البريد ببطء، أو يعرض Meron «Could not connect… retrying»
+
+ينزّل DavMail كل رسالة كاملةً من Exchange لعرض ترويساتها، لذا تستغرق مزامنة مجلد كبير وقتاً أطول بكثير مما تستغرقه عبر اتصال IMAP مباشر. وقد تتجاوز الثواني الثلاثين التي يمنحها Meron لكل مجلد افتراضياً، فيظهر في السجل `sync <folder>: timed out after 30s`.
+
+امنح كل مجلد وقتاً أطول باستخدام متغير البيئة `MERON_SYNC_TIMEOUT` بالثواني. على سبيل المثال، اضبط `MERON_SYNC_TIMEOUT=300` قبل تشغيل Meron. وبالنسبة لإصدار Flatpak:
+
+```sh
+flatpak override --user jp.nonbili.meron --env=MERON_SYNC_TIMEOUT=300
+```
+
+### يفشل تسجيل الدخول في Meron لكنه ينجح في Outlook على الويب
+
+جرّب اسم المستخدم بصيغة `DOMAIN\user`، وتأكد من أن `davmail.url` ينتهي بـ `/EWS/Exchange.asmx` وليس بـ `/owa/`. يوضح سجل DavMail، الذي تحدده باستخدام `davmail.logFilePath`، كيف استجاب Exchange.
+
+### التقويمات وجهات الاتصال
+
+يقتصر هذا الإعداد على البريد. يستطيع DavMail أيضاً توفير تقويمات Exchange وجهات الاتصال، لكن Meron لا يستخدمها عبر DavMail.
+
+</PostSection>

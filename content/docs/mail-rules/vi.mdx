@@ -51,7 +51,7 @@ Meron kiểm tra các thư đã được lưu trên thiết bị này. Với quy
 
 </PostSection>
 
-<PostSection>
+<PostSection id="choose-what-matches">
 
 ## Chọn điều kiện khớp
 
@@ -67,13 +67,15 @@ Trong **Từ**, **Đến**, **Tiêu đề**, và **Tên tệp đính kèm**, hã
 
 Quy tắc thư đến có thể hoạt động trên thư đến bất kỳ thư mục nào mà thiết bị này đồng bộ, ngoại trừ Đã gửi, Thư nháp, Thùng rác và Thư rác. Dùng **Thư mục** để nhắm đến một thư mục mà nhà cung cấp của bạn tự phân loại thư vào.
 
-**Nội dung** và **Tiêu đề hoặc nội dung** sẽ chờ thư tải xuống. Meron bỏ qua các thư không bao giờ tải được nội dung hoặc có nội dung mã hóa không thể mở, kể cả với các phép so sánh phủ định.
+**Nội dung** và **Tiêu đề hoặc nội dung** sẽ chờ thư tải xuống. Quá trình đồng bộ sẽ tải nội dung mà các quy tắc này đang chờ, vì vậy **Ngay lập tức** nghĩa là ngay khi nội dung tải về. Khi một quy tắc **Ngay lập tức** kiểm tra nội dung, các quy tắc **Ngay lập tức** khác của tài khoản đó cũng chờ theo, để chúng vẫn chạy cùng nhau và đúng thứ tự. Meron bỏ qua các thư không bao giờ tải được nội dung hoặc có nội dung mã hóa không thể mở, kể cả với các phép so sánh phủ định. Quy tắc thư đã gửi không thể kiểm tra nội dung.
 
 ### Mẫu và tùy chọn văn bản
 
-**khớp mẫu** và **không khớp mẫu** coi toàn bộ giá trị là một biểu thức chính quy không phân biệt chữ hoa chữ thường. Ví dụ: `^order #\d{5}` khớp với tiêu đề bắt đầu bằng “order #” theo sau là năm chữ số. Dấu phẩy được hiểu đúng theo nghĩa ký tự trong mẫu. Meron xác thực mẫu khi bạn lưu. Để xem cú pháp và các tính năng được hỗ trợ, hãy tham khảo [tài liệu biểu thức chính quy Rust](https://docs.rs/regex/latest/regex/#syntax).
+**khớp mẫu** và **không khớp mẫu** coi toàn bộ giá trị là một biểu thức chính quy không phân biệt chữ hoa chữ thường. Ví dụ: `^order #\d{5}` khớp với tiêu đề bắt đầu bằng “order #” theo sau là năm chữ số. Dấu phẩy được hiểu đúng theo nghĩa ký tự trong mẫu. **Từ** được kiểm tra với tên người gửi, địa chỉ của họ và cả hai dưới dạng `Name <address>`. **Đến** kiểm tra từng người nhận trong To và Cc theo cách tương tự, còn **Tên tệp đính kèm** kiểm tra tên tệp của từng tệp đính kèm. Meron xác thực mẫu khi bạn lưu. Mẫu không hỗ trợ lookaround hoặc tham chiếu ngược (backreference). Để xem cú pháp và các tính năng được hỗ trợ, hãy tham khảo [tài liệu biểu thức chính quy Rust](https://docs.rs/regex/latest/regex/#syntax).
 
-Dùng **Bỏ qua dấu** để khớp các chuỗi như “Łódź” với `lodz` trong phép so sánh văn bản hoặc mẫu. Với **Nội dung** và **Tiêu đề hoặc nội dung**, dùng **Bỏ qua văn bản trích dẫn** để loại trừ các thư trước đó được trích dẫn trong phần trả lời. Meron vẫn giữ nội dung trích dẫn của thư chuyển tiếp.
+Dùng **Bỏ qua dấu** để khớp các chuỗi như “Łódź” với `lodz`, hoặc “Straße” với `strasse`, trong phép so sánh văn bản hoặc mẫu. Với **Nội dung** và **Tiêu đề hoặc nội dung**, dùng **Bỏ qua văn bản trích dẫn** để chỉ kiểm tra những gì người gửi viết, loại trừ các thư trước đó được trích dẫn trong phần trả lời và các dòng trích dẫn bằng `>` trong câu trả lời xen kẽ. Meron vẫn giữ nội dung trích dẫn của thư chuyển tiếp, vì đó chính là phần được chuyển đi.
+
+Một quy tắc được lưu từ trước khi điều kiện được chia thành từng dòng sẽ giữ phần tìm kiếm mà Meron không thể tách thành dòng dưới dạng một dòng **Tìm kiếm**, hoạt động giống như ô tìm kiếm trên phần tiêu đề thư (header).
 
 </PostSection>
 
@@ -86,7 +88,7 @@ Trong mục **Thời điểm chạy**, chọn lúc quy tắc thư đến bắt �
 - **Ngay lập tức** chạy ngay khi có thư mới đến. Các quy tắc kiểm tra nội dung sẽ chờ nội dung tải xuống.
 - **Sau khi thư đến** bắt đầu tính thời gian chờ khi thiết bị này thấy thư mới đến.
 - **Sau khi đã đọc** bắt đầu tính thời gian chờ khi thiết bị này thấy thư chuyển từ chưa đọc sang đã đọc, bao gồm cả thay đổi đồng bộ từ ứng dụng khác. Đánh dấu chưa đọc sẽ hủy bộ đếm chờ. Đọc lại sẽ bắt đầu khoảng trễ mới.
-- **Khi cũ hơn** sử dụng ngày trên email. Tùy chọn này có thể bao gồm cả thư cũ đã có sẵn trong Hộp thư đến.
+- **Khi cũ hơn** sử dụng ngày trên email. Tùy chọn này có thể bao gồm cả thư cũ đã có sẵn trong Hộp thư đến. Thư không có ngày đọc được sẽ bị bỏ qua.
 
 Để dọn mã đăng nhập, đặt **Tiêu đề** là **chứa** `Sign-in code`. Chọn **Sau khi đã đọc**, đặt thời gian chờ là **5 phút**, và chọn **Di chuyển vào → Thùng rác**. Thêm điều kiện **Từ** nếu bạn muốn giới hạn cho một dịch vụ cụ thể.
 
@@ -100,7 +102,9 @@ Trong mục **Thời điểm chạy**, chọn lúc quy tắc thư đến bắt �
 
 Để lưu trữ bản tin, khớp người gửi hoặc thư mục danh sách gửi thư, chọn **Khi cũ hơn**, đặt thời gian là **30 ngày**, và chọn **Di chuyển vào → Lưu trữ**.
 
-Meron kiểm tra quy tắc trong quá trình đồng bộ. Nếu thiết bị ngoại tuyến hoặc ứng dụng đang đóng khi đến hạn chạy quy tắc, quy tắc có thể thực thi ở lần đồng bộ sau. Lần tải hộp thư ban đầu không khởi động bộ đếm thời gian đến hoặc thời gian đã đọc cho các thư hiện có.
+Meron kiểm tra quy tắc trong quá trình đồng bộ. Nếu thiết bị ngoại tuyến hoặc ứng dụng đang đóng khi đến hạn chạy quy tắc, quy tắc có thể thực thi ở lần đồng bộ sau. Bộ đếm thời gian vẫn được giữ sau khi khởi động lại. Lần tải hộp thư ban đầu không khởi động bộ đếm thời gian đến hoặc thời gian đã đọc cho các thư hiện có.
+
+Điều kiện và tài khoản được kiểm tra khi quy tắc đến hạn, vì vậy việc chỉnh sửa hoặc tắt quy tắc trước thời điểm đó sẽ thay đổi những gì nó thực hiện. Quy tắc theo thời điểm đến và thời điểm đọc chỉ tính các sự kiện xảy ra sau khi bạn tạo quy tắc, bật lại quy tắc, thêm tài khoản vào quy tắc hoặc thay đổi thời điểm chạy. Mỗi quy tắc có độ trễ chỉ thực hiện tối đa một lần cho mỗi thư. Khi một thao tác đã được xếp hàng, nếu thất bại Meron sẽ thử lại ở các lần đồng bộ sau, tối đa năm lần, và hiển thị lỗi trong **Hoạt động gần đây**.
 
 </PostSection>
 
@@ -113,12 +117,12 @@ Mỗi quy tắc cần ít nhất một thao tác. Chọn **Thêm thao tác** đ�
 - **Thêm thẻ** áp dụng một hoặc nhiều thẻ. Thẻ đồng bộ lên máy chủ thư của bạn và hoạt động cùng các cột trên bảng Kanban.
 - **Đánh dấu đã đọc** và **Gắn sao** cập nhật thư ngay trong thư mục hiện tại.
 - **Sao chép vào** thêm một bản sao vào thư mục khác, kể cả thư mục thuộc tài khoản khác.
-- **Di chuyển vào** chuyển thư sang Lưu trữ, Thùng rác hoặc thư mục khác, kể cả thư mục thuộc tài khoản khác. Việc tự động chuyển vào Thùng rác diễn ra mà không có lời nhắc xác nhận.
+- **Di chuyển vào** chuyển thư sang Lưu trữ, Thùng rác hoặc thư mục khác, kể cả thư mục thuộc tài khoản khác. Khi chuyển sang tài khoản khác, Meron sao chép thư sang đó rồi chuyển bản gốc vào Thùng rác. Việc tự động chuyển vào Thùng rác diễn ra mà không có lời nhắc xác nhận.
 - **Chuyển tiếp đến** gửi thư gốc dưới dạng tệp đính kèm tới một hoặc nhiều địa chỉ.
 
 Meron chuyển tiếp từ tài khoản đã nhận thư và gửi thư chuyển tiếp trong quá trình đồng bộ. Nếu muốn chuyển tiếp hoạt động ngay cả khi Meron đang đóng, hãy dùng cài đặt chuyển tiếp của nhà cung cấp thư.
 
-Trên máy tính, bạn có thể chọn một thư mục trong **Thư mục cục bộ** cho **Sao chép vào** hoặc **Di chuyển vào**. Sao chép vẫn giữ bản gốc trên máy chủ. Di chuyển sẽ lưu bản sao trên máy tính của bạn trước rồi mới chuyển bản gốc trên máy chủ vào Thùng rác.
+Trên máy tính, bạn có thể chọn một thư mục trong **Thư mục cục bộ** cho **Sao chép vào** hoặc **Di chuyển vào**, với cả thư nhận và thư gửi. Sao chép vẫn giữ bản gốc trên máy chủ. Di chuyển sẽ lưu bản sao trên máy tính của bạn và kiểm tra bản sao trước, rồi mới chuyển bản gốc trên máy chủ vào Thùng rác. Khi Thùng rác trên máy chủ được dọn sạch, thư vẫn còn trên máy tính này và trong mọi bản sao lưu Thư mục cục bộ mà bạn tạo.
 
 <BlogImage
   src="/screenshots/blog/meron-062-rule-actions.webp"
@@ -130,13 +134,29 @@ Trên máy tính, bạn có thể chọn một thư mục trong **Thư mục c�
 
 </PostSection>
 
-<PostSection>
+<PostSection id="sent-mail">
 
 ## Sắp xếp thư bạn gửi đi
 
-Trong mục **Chạy trên**, chọn **Thư tôi gửi** để gắn thẻ, gắn sao hoặc sao chép thư đi. Các quy tắc này dùng điều kiện về tiêu đề và trạng thái thư. Ví dụ: khớp địa chỉ khách hàng với **Đến** và sao chép thư của bạn vào thư mục dự án trong khi vẫn giữ bản gốc ở Đã gửi.
+Trong mục **Chạy trên**, chọn **Thư tôi gửi** để gắn thẻ, gắn sao, sao chép hoặc di chuyển thư đi. Các quy tắc này dùng điều kiện về tiêu đề và trạng thái thư. Ví dụ: khớp địa chỉ khách hàng với **Đến** và sao chép thư của bạn vào thư mục dự án trong khi vẫn giữ bản gốc ở Đã gửi. Quy tắc thư đã gửi không thể đánh dấu thư là đã đọc hoặc chuyển tiếp thư.
 
-Quy tắc thư đã gửi chạy ngay khi có thư mới xuất hiện trong Đã gửi, kể cả thư gửi từ ứng dụng khác. Dùng **Chạy trên thư hiện có** để áp dụng quy tắc cho các thư đã lưu trong Đã gửi.
+Quy tắc thư đã gửi chạy ngay khi có thư mới xuất hiện trong Đã gửi, kể cả thư gửi từ ứng dụng khác. Thư đã có trong Đã gửi khi thư mục được tải xuống lần đầu không được tính là thư mới gửi. Dùng **Chạy trên thư hiện có** để áp dụng quy tắc cho các thư đã lưu trong Đã gửi. Quy tắc thư nhận không bao giờ chạy trên Đã gửi, và quy tắc thư đã gửi không bao giờ chạy ở nơi khác.
+
+### Di chuyển thư đã gửi sang tài khoản khác
+
+Nếu một tài khoản có ít dung lượng lưu trữ, quy tắc thư đã gửi có thể chuyển thư bạn gửi sang một thư mục ở tài khoản khác, chẳng hạn thư mục Đã gửi của một tài khoản lưu trữ, hoặc sang một thư mục trong **Thư mục cục bộ** trên máy tính. Quy tắc không thể di chuyển thư đã gửi trong chính tài khoản của nó, hoặc vào Lưu trữ hay Thùng rác.
+
+Khi di chuyển sang một tài khoản thư khác, đặt **Áp dụng cho** thành **Tài khoản đã chọn** và chỉ chọn các tài khoản cần chuyển thư đi, bỏ qua tài khoản nhận thư. Meron sẽ không bật các quy tắc có thể chuyển thư đã gửi quay lại tài khoản gốc, chẳng hạn từ tài khoản này sang tài khoản kia rồi quay lại.
+
+Meron không bao giờ xóa vĩnh viễn bản gốc. Thay vào đó, Meron:
+
+1. Sao chép toàn bộ thư đúng như khi gửi, để các header Message-ID, In-Reply-To và References, nội dung và tệp đính kèm không thay đổi, và thư vẫn nằm trong cùng cuộc hội thoại.
+2. Đọc lại bản sao từ nơi nhận. Nếu việc sao chép hoặc bước kiểm tra này thất bại, bản gốc vẫn ở trong Đã gửi, lỗi hiển thị trong **Hoạt động gần đây**, và Meron thử lại ở các lần đồng bộ sau.
+3. Chuyển bản gốc vào Thùng rác của tài khoản đó. Việc nhà cung cấp tự dọn Thùng rác, hoặc bạn tự dọn sạch Thùng rác, sẽ giải phóng dung lượng.
+
+Trước mỗi lần thử, Meron tìm xem nơi nhận đã có bản sao chưa, để việc mất kết nối hoặc khởi động lại không tạo ra bản trùng lặp. Thư không có Message-ID không thể được kiểm tra theo cách này, nên Meron không di chuyển chúng và ghi chú điều này trong **Hoạt động gần đây**.
+
+Quy tắc chỉ thấy thư xuất hiện trong Đã gửi, vì vậy nhà cung cấp của bạn hoặc Meron cần lưu một bản sao ở đó khi bạn gửi.
 
 </PostSection>
 

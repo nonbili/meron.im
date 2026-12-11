@@ -1,0 +1,90 @@
+---
+title: "Akun Exchange dengan DavMail"
+summary: "Gunakan akun Exchange yang hanya menyediakan Outlook di web dengan menjalankan DavMail sebagai gateway IMAP dan SMTP lokal."
+section: "Akun"
+order: 1
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Meron terhubung ke email melalui IMAP dan SMTP. Banyak organisasi menjalankan Microsoft Exchange dengan IMAP dan SMTP dinonaktifkan atau diblokir, sehingga hanya tersisa Outlook di web (OWA) dan Exchange Web Services (EWS) melalui HTTPS. [DavMail](https://davmail.sourceforge.net/) mengisi kekosongan itu. DavMail berjalan di komputer Anda, berkomunikasi dengan Exchange melalui EWS, dan menyediakan IMAP dan SMTP di komputer Anda sendiri agar Meron dapat terhubung.
+
+```text
+Meron  ──IMAP/SMTP (this computer)──▶  DavMail  ──EWS over HTTPS──▶  Exchange
+```
+
+Penyiapan ini telah diuji dengan server Exchange on-premise yang memblokir semua port IMAP dan SMTP.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Memasang DavMail
+
+Sebagian besar distribusi Linux menyediakan paket DavMail, misalnya `apt install davmail` atau `dnf install davmail`. Untuk Windows dan macOS, unduh dari [situs DavMail](https://davmail.sourceforge.net/download.html).
+
+## Mengonfigurasi DavMail
+
+Simpan file `davmail.properties` seperti di bawah ini, dengan mengganti `mail.example.org` dengan server Exchange organisasi Anda:
+
+```properties
+davmail.server=true
+davmail.mode=EWS
+# The EWS endpoint. The /owa/ address also works, but its form-based
+# sign-in is less reliable.
+davmail.url=https://mail.example.org/EWS/Exchange.asmx
+
+# Ports only this computer can reach
+davmail.imapPort=1143
+davmail.smtpPort=1025
+davmail.allowRemote=false
+davmail.bindAddress=127.0.0.1
+
+# Approximate message sizes make folder lists much faster over EWS.
+davmail.imapAlwaysApproxMsgSize=true
+# Lets Meron receive new mail right away instead of checking periodically.
+davmail.imapIdleDelay=1
+```
+
+Jalankan dengan `davmail /path/to/davmail.properties`. Agar tetap berjalan, jalankan sebagai layanan. Di Linux, unit pengguna systemd dengan `ExecStart=/usr/bin/davmail %h/.davmail.properties` bekerja dengan baik.
+
+</PostSection>
+
+<PostSection>
+
+## Menambahkan akun di Meron
+
+Tambahkan akun email dan masukkan pengaturan server secara manual, karena Meron tidak dapat mendeteksi gateway yang berjalan di komputer Anda.
+
+- **Masuk (IMAP):** server `127.0.0.1`, port `1143`, enkripsi **Tidak ada**.
+- **Keluar (SMTP):** server `127.0.0.1`, port `1025`, enkripsi **Tidak ada**.
+- **Nama Pengguna:** alamat email Anda, atau `DOMAIN\user` jika itu cara Anda masuk ke Outlook di web. Gunakan yang sama untuk kedua server.
+- **Kata Sandi:** kata sandi Exchange Anda, untuk kedua server.
+
+Tanpa enkripsi tetap aman di sini. Koneksi ini tidak pernah keluar dari komputer Anda, dan DavMail terhubung ke Exchange melalui HTTPS. DavMail meneruskan kata sandi Anda ke Exchange, dan hanya Meron yang menyimpannya.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Pemecahan Masalah
+
+### Email tiba dengan lambat, atau Meron menampilkan “Tidak dapat terhubung… mencoba lagi”
+
+DavMail mengunduh setiap pesan secara utuh dari Exchange untuk menampilkan header-nya, sehingga sinkronisasi folder besar memakan waktu jauh lebih lama dibandingkan koneksi IMAP langsung. Prosesnya bisa melebihi 30 detik yang diberikan Meron untuk setiap folder secara default, dan log menampilkan `sync <folder>: timed out after 30s`.
+
+Berikan lebih banyak waktu untuk setiap folder dengan variabel lingkungan `MERON_SYNC_TIMEOUT`, dalam detik. Misalnya, atur `MERON_SYNC_TIMEOUT=300` sebelum menjalankan Meron. Untuk Flatpak:
+
+```sh
+flatpak override --user jp.nonbili.meron --env=MERON_SYNC_TIMEOUT=300
+```
+
+### Masuk gagal di Meron tetapi berhasil di Outlook di web
+
+Coba nama pengguna Anda dalam bentuk `DOMAIN\user`, dan pastikan `davmail.url` diakhiri dengan `/EWS/Exchange.asmx`, bukan `/owa/`. Log DavMail, yang diatur dengan `davmail.logFilePath`, menunjukkan bagaimana Exchange merespons.
+
+### Kalender dan kontak
+
+Penyiapan ini hanya mencakup email. DavMail juga dapat menyediakan kalender dan kontak Exchange, tetapi Meron tidak menggunakannya melalui DavMail.
+
+</PostSection>

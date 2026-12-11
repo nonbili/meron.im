@@ -1,0 +1,90 @@
+---
+title: "透過 DavMail 使用 Exchange 帳戶"
+summary: "在本機執行 DavMail 作為 IMAP 與 SMTP 閘道，使用僅提供 Outlook 網頁版的 Exchange 帳戶。"
+section: "帳戶"
+order: 1
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Meron 透過 IMAP 與 SMTP 連線收發郵件。許多組織使用的 Microsoft Exchange 關閉或封鎖了 IMAP 與 SMTP，只透過 HTTPS 提供 Outlook 網頁版（OWA）與 Exchange Web Services（EWS）。[DavMail](https://davmail.sourceforge.net/) 可以補上這個缺口：它在你的電腦上執行，透過 EWS 與 Exchange 溝通，並在你的電腦上提供 IMAP 與 SMTP 供 Meron 連線。
+
+```text
+Meron  ──IMAP/SMTP (this computer)──▶  DavMail  ──EWS over HTTPS──▶  Exchange
+```
+
+此設定已在封鎖所有 IMAP 與 SMTP 連接埠的地端 Exchange 伺服器上測試過。
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## 安裝 DavMail
+
+大多數 Linux 發行版都提供 DavMail 套件，例如 `apt install davmail` 或 `dnf install davmail`。Windows 與 macOS 請從 [DavMail 網站](https://davmail.sourceforge.net/download.html)下載。
+
+## 設定 DavMail
+
+儲存一個類似下方的 `davmail.properties` 檔案，並將 `mail.example.org` 換成你組織的 Exchange 伺服器：
+
+```properties
+davmail.server=true
+davmail.mode=EWS
+# The EWS endpoint. The /owa/ address also works, but its form-based
+# sign-in is less reliable.
+davmail.url=https://mail.example.org/EWS/Exchange.asmx
+
+# Ports only this computer can reach
+davmail.imapPort=1143
+davmail.smtpPort=1025
+davmail.allowRemote=false
+davmail.bindAddress=127.0.0.1
+
+# Approximate message sizes make folder lists much faster over EWS.
+davmail.imapAlwaysApproxMsgSize=true
+# Lets Meron receive new mail right away instead of checking periodically.
+davmail.imapIdleDelay=1
+```
+
+使用 `davmail /path/to/davmail.properties` 啟動。若要讓它持續執行，請將它設為服務啟動。在 Linux 上，使用含有 `ExecStart=/usr/bin/davmail %h/.davmail.properties` 的 systemd 使用者單元即可。
+
+</PostSection>
+
+<PostSection>
+
+## 在 Meron 中新增帳戶
+
+新增郵件帳戶並手動輸入伺服器設定，因為 Meron 無法偵測在你電腦上執行的閘道。
+
+- <Strong>收件（IMAP）：</Strong>伺服器 `127.0.0.1`，連接埠 `1143`，加密<Strong>無</Strong>。
+- <Strong>寄件（SMTP）：</Strong>伺服器 `127.0.0.1`，連接埠 `1025`，加密<Strong>無</Strong>。
+- <Strong>使用者名稱：</Strong>你的電子郵件地址，或者若你登入 Outlook 網頁版時使用 `DOMAIN\user`，就填入該格式。兩個伺服器請使用相同的值。
+- <Strong>密碼：</Strong>你的 Exchange 密碼，兩個伺服器皆相同。
+
+在這裡不使用加密是安全的。這些連線不會離開你的電腦，而 DavMail 會透過 HTTPS 連線到 Exchange。DavMail 會將你的密碼轉交給 Exchange，只有 Meron 會儲存它。
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## 疑難排解
+
+### 郵件很慢才收到，或 Meron 顯示「無法連線……正在重試」
+
+DavMail 必須從 Exchange 下載每封完整的郵件才能顯示標頭，因此同步大型資料夾所需的時間遠比直接透過 IMAP 連線長。這可能會超過 Meron 預設給每個資料夾的 30 秒，記錄中會顯示 `sync <folder>: timed out after 30s`。
+
+使用 `MERON_SYNC_TIMEOUT` 環境變數（單位為秒）可給每個資料夾更多時間。例如，在啟動 Meron 前設定 `MERON_SYNC_TIMEOUT=300`。Flatpak 版請執行：
+
+```sh
+flatpak override --user jp.nonbili.meron --env=MERON_SYNC_TIMEOUT=300
+```
+
+### 在 Meron 中登入失敗，但在 Outlook 網頁版可以登入
+
+請嘗試以 `DOMAIN\user` 格式輸入使用者名稱，並確認 `davmail.url` 的結尾是 `/EWS/Exchange.asmx` 而不是 `/owa/`。DavMail 的記錄檔（以 `davmail.logFilePath` 設定）會顯示 Exchange 的回應。
+
+### 行事曆與聯絡人
+
+此設定僅涵蓋郵件。DavMail 也能提供 Exchange 的行事曆與聯絡人，但 Meron 不會透過 DavMail 使用它們。
+
+</PostSection>

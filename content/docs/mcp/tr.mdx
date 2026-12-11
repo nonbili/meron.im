@@ -1,0 +1,129 @@
+---
+title: "Bir yapay zeka asistanı bağlayın"
+summary: "Bilgisayarınızdaki yapay zeka asistanlarının e-postalarınızda MCP üzerinden arama yapıp okumasına izin verin ve her birinin tam olarak neler yapabileceğini seçin."
+section: "Yapay zeka asistanları"
+order: 1
+---
+
+<PostSection>
+
+Masaüstünde Meron, e-postalarınızı ve akışlarınızı aynı bilgisayarda çalışan yapay zeka asistanları ve diğer MCP istemcileriyle paylaşabilir. Her asistanın hangi hesapları okuyabileceğine ve e-postaları düzenleyip düzenleyemeyeceğine, taslak yazıp yazamayacağına, gönderip gönderemeyeceğine, silip silemeyeceğine veya ayarları değiştirip değiştiremeyeceğine siz karar verirsiniz. MCP erişimi siz açana kadar kapalıdır ve yalnızca Meron çalışırken kullanılabilir.
+
+Asistan, Meron'a yerel olarak bağlansa bile okuduklarını kendi yapay zeka sağlayıcısına gönderebilir. E-postalar ve akışlar herhangi birinin yazdığı talimatlar da içerebilir. Meron bunları içerik olarak ele alır: Bir iletideki hiçbir şey bir eylemi onaylayamaz veya bir asistana daha fazla erişim veremez.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Bir asistanı ayarlayın
+
+1. **Ayarlar → MCP erişimi** bölümünü açın ve **Yerel MCP sunucusunu etkinleştir** seçeneğini açın.
+2. **İstemci ekle** seçeneğini seçin ve bir ad girin.
+3. **Bu istemcinin okuyabileceği hesaplar** altında hesapları seçin. **Mevcut tüm hesapları seç**, şu anda sahip olduğunuz hesapları seçer. Daha sonra eklenen hesaplar onayınızı gerektirir. Gelecekteki hesapları otomatik olarak dahil etmek için **Gelecekte eklenecekler dahil tüm hesaplar** seçeneğini seçin.
+4. İsterseniz [ek izinleri](#permissions) açın.
+5. **Kimlik bilgisi oluştur** seçeneğini seçin, ardından yapılandırmayı asistanınızın MCP ayarlarına kopyalayın.
+
+Meron kimlik bilgisini yalnızca bir kez gösterir. Her asistana ayrı bir kimlik bilgisi verin.
+
+Yapılandırma, kendi kimlik bilginizle birlikte şuna benzer:
+
+```json
+{
+  "mcpServers": {
+    "meron": {
+      "type": "http",
+      "url": "http://127.0.0.1:43827/mcp",
+      "headers": { "Authorization": "Bearer <credential>" }
+    }
+  }
+}
+```
+
+Her asistanın kendi ayar biçimi vardır; bu nedenle adresi ve `Authorization` başlığını asistanın karşılık gelen alanlarına kopyalayın. Asistanın, özel yetkilendirme başlığı olan HTTP MCP sunucularını desteklemesi gerekir. Meron OAuth ile oturum açmayı, başka bilgisayarlardan veya tarayıcılardan gelen bağlantıları ya da stdio'yu desteklemez.
+
+</PostSection>
+
+<PostSection id="permissions">
+
+## İzinler
+
+Seçtiğiniz hesaplar için okuma izni dahildir. Bir iletiyi okumak onu okundu olarak işaretlemez. Diğer tüm izinler siz açana kadar kapalıdır:
+
+- **Düzenleme**, her seferinde tek bir hesap içinde iletileri okundu veya okunmadı olarak işaretler, yıldızlar, etiketler, arşivler, taşır veya Çöp Kutusu'na taşır. Çöp Kutusu'na taşımak hiçbir zaman kalıcı olarak silmez.
+- **Taslaklar**, Meron'da gözden geçirip göndermeniz için yeni düz metin taslaklar oluşturur ve bunları günceller.
+- **Gönderme**, düz metin e-postalar, yanıtlar ve iletmeler gönderir.
+- **Kalıcı olarak sil**, seçili iletileri Çöp Kutusu'nu atlayarak siler veya Çöp Kutusu'nu boşaltır.
+- **Hesapları yönet**, her hesabın ayarlarını gösterir, şifreyle IMAP/SMTP hesapları ekler ve senkronizasyonu duraklatmak dahil gönderen adlarını, takma adları, imzaları ve diğer hesap tercihlerini değiştirir. İletilere erişim vermez.
+- **Uygulama ayarlarını yönet**, varsayılan imza gibi desteklenen uygulama genelindeki tercihleri okur ve değiştirir. İletilere erişim vermez.
+- **Posta kurallarını yönet**, [posta kurallarını](/docs/mail-rules) listeler, oluşturur, düzenler, test eder ve çalıştırır. Açmadan önce aşağıdaki [Posta kuralları](#mail-rules) bölümüne bakın.
+
+**Hesapları yönet**, **Uygulama ayarlarını yönet** ve **Posta kurallarını yönet** tüm uygulama için geçerlidir; bu nedenle hiçbir hesap seçmeden bunları açabilirsiniz. Bunlarla yapılan değişiklikler sormadan hemen geçerli olur. Bir asistanın oluşturduğu yeni hesaplar, asistanda **Gelecekte eklenecekler dahil tüm hesaplar** seçili değilse seçili hesaplarına eklenmez. Meron hiçbir zaman şifreleri veya diğer kimlik bilgilerini döndürmez.
+
+Bir asistanın neler yapabileceğini değiştirmek için **İstemci erişimini düzenle** seçeneğini seçin. Değişiklikler, devam etmekte olan kısa işlemlerin bitmesini bekler ve tamamlanmış bir işlemi geri alamaz. Bir hesabı kaldırmak, onu tüm asistanların seçili hesaplarından da kaldırır; bu nedenle hesabı yeniden eklemek erişimi geri getirmez.
+
+</PostSection>
+
+<PostSection>
+
+## Göndermeleri ve silmeleri onaylayın
+
+**Gönderme** ve **Kalıcı olarak sil** için **Her seferinde sor** veya **Sormadan izin ver** seçeneğini seçin.
+
+**Her seferinde sor** seçiliyken Meron her isteği bir iletişim kutusunda gösterir: bir iletinin alıcıları, konusu ve gövdesi ya da silinecek iletilerin tam listesi. İsteği orada yalnızca siz onaylayabilirsiniz; asistan onaylayamaz. Yanıtlamadığınız istekler beş dakika sonra geçersiz olur. Şifreli e-postalara verilen yanıtlar uçtan uca şifreli olarak ve yalnızca her alıcının bir anahtarı varsa gönderilir.
+
+Mevcut e-postalarda bir [posta kuralı](#mail-rules) çalıştıran asistan da aynı şekilde onay ister.
+
+</PostSection>
+
+<PostSection id="mail-rules">
+
+## Posta kuralları
+
+**Posta kurallarını yönet** izniyle bir asistan tüm kurallarınızı, hesap adlarınızı, e-posta adreslerinizi ve klasör adlarınızı görebilir ve yalnızca okuyabildiği hesaplar için değil, herhangi bir hesap için kural oluşturabilir. Bunu yalnızca tüm hesaplarınızdaki e-postalar konusunda güvendiğiniz asistanlar için açın.
+
+Etkinleştirildikten sonra bir kural, senkronizasyon sırasında size sormadan çalışır. E-postaları etiketleyebilir, yıldızlayabilir, okundu olarak işaretleyebilir, arşivleyebilir, Çöp Kutusu'na taşıyabilir, başka bir hesaba taşıyabilir veya kopyalayabilir ya da iletebilir. E-postaları asistanın okuyabildiği bir hesaba taşıyan veya kopyalayan bir kural, diğer hesaplarınızdaki e-postaları açığa çıkarabilir. E-postaları ileten bir kural, **Gönderme** izni veya onayı olmadan gönderim yapar.
+
+Güvende kalmak için:
+
+- Bir asistanın oluşturduğu kurallar kapalı olarak başlar. Bunları **Ayarlar → Kurallar** bölümünde gözden geçirin ve kendiniz açın.
+- **Şundan eskiyse** kuralları halihazırda sahip olduğunuz e-postalara uygulanabilir; bu nedenle bunları yalnızca siz, Meron'da açabilirsiniz. Asistan böyle bir kuralı yalnızca kapatarak değiştirebilir; böylece kuralı yeniden gözden geçirirsiniz.
+- Asistan, hiçbir şeyi değiştirmeden bir kuralın hangi e-postalarla eşleşeceğini görmek için kuralı test edebilir.
+- Bir kuralı mevcut e-postalarda çalıştırmak Meron'da onayınızı gerektirir. Kural yalnızca onayladığınız anda sayılan iletilerde çalışır ve bu arada kural değiştiyse çalışmaz.
+
+</PostSection>
+
+<PostSection>
+
+## Hesapları bir asistanla ayarlayın
+
+**Hesapları yönet** ve **Uygulama ayarlarını yönet** izinleriyle bir asistan, başka bir e-posta uygulamasından geçiş yapmanıza yardımcı olabilir. Eski uygulamanızın ayarlarını veya yedeğini okuyabilir, ardından hesapları ekleyip gönderen adlarını, takma adları, imzaları ve görüntüleme tercihlerini birer birer aktarabilir.
+
+Asistan, doğrulanmış bir TLS veya STARTTLS bağlantısı üzerinden şifre ya da uygulama şifresi kullanan IMAP/SMTP hesapları ekleyebilir. Mevcut bir hesabı değiştiremez, sunucu ayarlarını değiştiremez veya bir sertifika istisnasını kabul edemez. Bunlar ve Google ya da Microsoft ile oturum açan hesaplar için Meron'un kendi hesap iletişim kutusunu kullanın. Güncelleme denetimi tercihleri asistanlar tarafından kullanılamaz.
+
+</PostSection>
+
+<PostSection>
+
+## Kimlik bilgileri ve etkinlik
+
+Bir kimlik bilgisi kaybolursa veya açığa çıkarsa, o asistan için **Kimlik bilgisini değiştir** seçeneğini seçin. Eski kimlik bilgisi hemen çalışmayı bırakır ve yenisini yapıştırdığınızda asistan hesaplarını ve izinlerini korur. Bir asistanın erişimini tamamen kaldırmak için **İptal et** seçeneğini seçin.
+
+**Yerel MCP sunucusunu etkinleştir** seçeneğini kapatmak sunucuyu durdurur ve asistanlarınızın erişimini daha sonra kullanmak üzere saklar. MCP erişiminde yapılan herhangi bir değişiklik, hâlâ bekleyen onay isteklerini iptal eder.
+
+**Başlatmadan bu yana etkinlik**, son 100 isteği gösterir: asistan, ne yaptığı, hesap, zaman ve başarılı olup olmadığı. İleti içeriğini, konuları, alıcıları, aramaları veya kimlik bilgilerini hiçbir zaman göstermez ve Meron kapandığında temizlenir.
+
+Meron, her asistanın erişimini ve kimlik bilgisinin parmak izini ayarlar klasöründeki `mcp.json` dosyasında saklar; kimlik bilgisinin kendisini asla saklamaz.
+
+</PostSection>
+
+<PostSection>
+
+## Güvenlik
+
+Sunucu yalnızca bu bilgisayardan gelen bağlantıları kabul eder. Web sayfalarından gelen istekleri reddeder, istek boyutunu sınırlar ve bir asistan her işlem yaptığında onun mevcut erişimini kontrol eder.
+
+## Sunucu başlamazsa
+
+Meron `43827` bağlantı noktasını kullanır. Başka bir program bu bağlantı noktasını zaten kullanıyorsa sunucuyu açmak başarısız olur ve Ayarlar hatayı gösterir. Diğer programı kapatıp yeniden deneyin veya **Ayarlar → MCP erişimi** bölümünden başka bir bağlantı noktası seçin. Bu durumda asistanların yeni adrese ihtiyacı olur.
+
+</PostSection>

@@ -51,7 +51,7 @@ Meron comprueba el correo ya almacenado en este dispositivo. En una regla de cor
 
 </PostSection>
 
-<PostSection>
+<PostSection id="choose-what-matches">
 
 ## Elegir qué coincide
 
@@ -67,13 +67,15 @@ Para etiquetar correo usando lógica AND/OR anidada como `(A AND B) OR (C AND D)
 
 Las reglas de correo recibido pueden actuar sobre el correo que llega a cualquier carpeta que sincronice este dispositivo, excepto Enviados, Borradores, Papelera y Correo no deseado. Usa **Carpeta** para dirigirte a una carpeta en la que tu proveedor clasifica el correo.
 
-**Cuerpo** y **Asunto o cuerpo** esperan a que el mensaje se descargue. Meron omite los mensajes cuyo cuerpo nunca se descarga o cuyo contenido cifrado no puede abrir, incluso en comparaciones negativas.
+**Cuerpo** y **Asunto o cuerpo** esperan a que el mensaje se descargue. La sincronización descarga los cuerpos que estas reglas esperan, así que **De inmediato** significa en cuanto llega el cuerpo. Cuando una regla **De inmediato** comprueba el cuerpo, las demás reglas **De inmediato** de esa cuenta también lo esperan, de modo que siguen ejecutándose juntas y en orden. Meron omite los mensajes cuyo cuerpo nunca se descarga o cuyo contenido cifrado no puede abrir, incluso en comparaciones negativas. Las reglas de correo enviado no pueden comprobar el cuerpo.
 
 ### Patrones y opciones de texto
 
-**coincide con el patrón** y **no coincide con el patrón** tratan todo el valor como una única expresión regular sin distinción entre mayúsculas y minúsculas. Por ejemplo, `^order #\d{5}` coincide con un asunto que empieza por «order #» seguido de cinco dígitos. Las comas son partes literales del patrón. Meron valida los patrones al guardar. Para consultar la sintaxis y las funciones compatibles, consulta la [referencia de expresiones regulares de Rust](https://docs.rs/regex/latest/regex/#syntax).
+**coincide con el patrón** y **no coincide con el patrón** tratan todo el valor como una única expresión regular sin distinción entre mayúsculas y minúsculas. Por ejemplo, `^order #\d{5}` coincide con un asunto que empieza por «order #» seguido de cinco dígitos. Las comas son partes literales del patrón. **De** se compara con el nombre del remitente, su dirección y ambos juntos como `Name <address>`. **Para** comprueba del mismo modo cada destinatario de Para y Cc, y **Nombre del adjunto** comprueba el nombre de archivo de cada adjunto. Meron valida los patrones al guardar. Los patrones no admiten lookaround ni referencias inversas. Para consultar la sintaxis y las funciones compatibles, consulta la [referencia de expresiones regulares de Rust](https://docs.rs/regex/latest/regex/#syntax).
 
-Usa **Ignorar acentos** para que un texto como «Łódź» coincida con `lodz` en una comparación de texto o un patrón. En **Cuerpo** y **Asunto o cuerpo**, usa **Omitir texto citado** para excluir mensajes anteriores citados en respuestas. Meron conserva el contenido citado de los reenvíos.
+Usa **Ignorar acentos** para que un texto como «Łódź» coincida con `lodz`, o «Straße» con `strasse`, en una comparación de texto o un patrón. En **Cuerpo** y **Asunto o cuerpo**, usa **Omitir texto citado** para comprobar solo lo que escribió el remitente, sin los mensajes anteriores citados en respuestas ni las líneas citadas con `>` en respuestas intercaladas. Meron conserva el contenido citado de los reenvíos, ya que es precisamente lo que transmiten.
+
+Si una regla se guardó antes de que las condiciones se organizaran en filas, cualquier búsqueda que Meron no pueda dividir en filas se conserva como una única fila **Búsqueda**, que funciona como el cuadro de búsqueda sobre los encabezados.
 
 </PostSection>
 
@@ -86,7 +88,7 @@ En **Cuándo ejecutar**, elige cuándo actúa una regla de correo recibido. Intr
 - **De inmediato** se ejecuta cuando llega correo nuevo. Las reglas que comprueban el cuerpo esperan a que se descargue.
 - **Después de llegar** inicia la espera cuando este dispositivo ve llegar el nuevo mensaje.
 - **Después de leerlo** inicia la espera cuando este dispositivo ve que el mensaje pasa de no leído a leído, incluidos los cambios sincronizados desde otras aplicaciones. Marcarlo como no leído cancela la espera. Volver a leerlo inicia un nuevo retraso.
-- **Cuando tenga más de** usa la fecha del correo electrónico. Puede incluir correo más antiguo que ya esté en tu Bandeja de entrada.
+- **Cuando tenga más de** usa la fecha del correo electrónico. Puede incluir correo más antiguo que ya esté en tu Bandeja de entrada. Se omite el correo sin una fecha legible.
 
 Para limpiar códigos de inicio de sesión, configura **Asunto** en **contiene** `Sign-in code`. Elige **Después de leerlo**, establece la espera en **5 minutos** y elige **Mover a → Papelera**. Añade una condición **De** si quieres limitarlo a un servicio concreto.
 
@@ -100,7 +102,9 @@ Para limpiar códigos de inicio de sesión, configura **Asunto** en **contiene**
 
 Para archivar boletines, haz coincidir el remitente o la carpeta de la lista de correo, elige **Cuando tenga más de**, establece la antigüedad en **30 días** y elige **Mover a → Archivo**.
 
-Meron comprueba las reglas durante la sincronización. Si el dispositivo está sin conexión o la aplicación está cerrada cuando vence una regla, puede actuar en una sincronización posterior. La descarga inicial del buzón no inicia temporizadores de llegada ni de lectura para el correo existente.
+Meron comprueba las reglas durante la sincronización. Si el dispositivo está sin conexión o la aplicación está cerrada cuando vence una regla, puede actuar en una sincronización posterior. Los temporizadores se mantienen tras un reinicio. La descarga inicial del buzón no inicia temporizadores de llegada ni de lectura para el correo existente.
+
+Las condiciones y las cuentas se comprueban cuando vence la regla, así que editar o desactivar una regla antes de ese momento cambia lo que hace. Las reglas de llegada y de lectura solo cuentan los eventos posteriores a crear la regla, volver a activarla, añadirle cuentas o cambiar su momento de ejecución. Cada regla con retraso actúa como máximo una vez por mensaje. Una vez que una acción queda en cola, si falla, Meron la reintenta en sincronizaciones posteriores, hasta cinco veces, y muestra los errores en **Actividad reciente**.
 
 </PostSection>
 
@@ -113,12 +117,12 @@ Cada regla necesita al menos una acción. Elige **Añadir acción** para combina
 - **Añadir etiquetas** aplica una o más etiquetas. Las etiquetas se sincronizan con tu servidor de correo y funcionan con las columnas del tablero Kanban.
 - **Marcar como leído** y **Destacar** actualizan el mensaje en su carpeta actual.
 - **Copiar a** añade una copia a otra carpeta, incluidas carpetas de otras cuentas.
-- **Mover a** mueve el mensaje a Archivo, Papelera u otra carpeta, incluidas carpetas de otras cuentas. Los movimientos automáticos a la Papelera ocurren sin aviso de confirmación.
+- **Mover a** mueve el mensaje a Archivo, Papelera u otra carpeta, incluidas carpetas de otras cuentas. Al mover a otra cuenta, Meron copia allí el mensaje y luego mueve el original a la Papelera. Los movimientos automáticos a la Papelera ocurren sin aviso de confirmación.
 - **Reenviar a** envía el mensaje original como archivo adjunto a una o más direcciones.
 
 Meron reenvía desde la cuenta que recibió el mensaje y envía el reenvío durante la sincronización. Para reenvíos que funcionen incluso cuando Meron está cerrado, usa los ajustes de reenvío de tu proveedor de correo.
 
-En escritorio, puedes seleccionar una carpeta dentro de **Carpetas locales** para **Copiar a** o **Mover a**. Copiar mantiene el original en el servidor. Mover guarda primero una copia en tu ordenador y luego mueve el original del servidor a la Papelera.
+En escritorio, puedes seleccionar una carpeta dentro de **Carpetas locales** para **Copiar a** o **Mover a**, tanto para correo recibido como enviado. Copiar mantiene el original en el servidor. Mover guarda primero una copia en tu ordenador y la comprueba, y luego mueve el original del servidor a la Papelera. Cuando se vacía la Papelera del servidor, el mensaje permanece en este ordenador y en las copias de seguridad de Carpetas locales que hagas.
 
 <BlogImage
   src="/screenshots/blog/meron-062-rule-actions.webp"
@@ -130,13 +134,29 @@ En escritorio, puedes seleccionar una carpeta dentro de **Carpetas locales** par
 
 </PostSection>
 
-<PostSection>
+<PostSection id="sent-mail">
 
 ## Organizar el correo que envías
 
-En **Ejecutar en**, elige **Correo que envío** para etiquetar, destacar o copiar correo saliente. Estas reglas usan condiciones de encabezados y estado del mensaje. Por ejemplo, haz coincidir la dirección de un cliente con **Para** y copia tus mensajes a una carpeta de proyecto manteniendo los originales en Enviados.
+En **Ejecutar en**, elige **Correo que envío** para etiquetar, destacar, copiar o mover correo saliente. Estas reglas usan condiciones de encabezados y estado del mensaje. Por ejemplo, haz coincidir la dirección de un cliente con **Para** y copia tus mensajes a una carpeta de proyecto manteniendo los originales en Enviados. Las reglas de correo enviado no pueden marcar mensajes como leídos ni reenviarlos.
 
-Las reglas de correo enviado se ejecutan de inmediato cuando aparecen nuevos mensajes en Enviados, incluidos los enviados desde otra aplicación. Usa **Ejecutar en el correo existente** para aplicar una regla a mensajes ya almacenados en Enviados.
+Las reglas de correo enviado se ejecutan de inmediato cuando aparecen nuevos mensajes en Enviados, incluidos los enviados desde otra aplicación. El correo que ya está en Enviados cuando la carpeta se descarga por primera vez no cuenta como recién enviado. Usa **Ejecutar en el correo existente** para aplicar una regla a mensajes ya almacenados en Enviados. Las reglas de correo recibido nunca se ejecutan en Enviados, y las de correo enviado nunca se ejecutan en ningún otro lugar.
+
+### Mover el correo enviado a otra cuenta
+
+Si una cuenta tiene poco almacenamiento, una regla de correo enviado puede mover lo que envías a una carpeta de otra cuenta, como la carpeta Enviados de una cuenta de archivo, o a una carpeta dentro de **Carpetas locales** en escritorio. No puede mover el correo enviado dentro de su propia cuenta, ni a Archivo o Papelera.
+
+Al mover a otra cuenta de correo, configura **Se aplica a** en **Cuentas seleccionadas** y elige solo las cuentas desde las que quieres mover, dejando fuera la cuenta de destino. Meron no activa reglas que moverían el correo enviado de vuelta a una cuenta de la que procede, por ejemplo de una cuenta a otra y de vuelta a la primera.
+
+Meron nunca elimina el original de forma permanente. En su lugar:
+
+1. Copia el mensaje completo tal como se envió, de modo que sus encabezados Message-ID, In-Reply-To y References, su contenido y sus adjuntos no cambian, y sigue en la misma conversación.
+2. Vuelve a leer la copia desde el destino. Si la copia o esta comprobación fallan, el original se queda en Enviados, el error aparece en **Actividad reciente** y Meron lo vuelve a intentar en sincronizaciones posteriores.
+3. Mueve el original a la Papelera de esa cuenta. La limpieza automática de la Papelera de tu proveedor, o vaciarla tú mismo, libera el espacio.
+
+Antes de cada intento, Meron busca una copia que ya esté en el destino, para que una conexión perdida o un reinicio no creen un duplicado. Los mensajes sin Message-ID no se pueden comprobar así, por lo que Meron no los mueve y lo indica en **Actividad reciente**.
+
+La regla solo ve el correo que aparece en Enviados, así que tu proveedor o Meron deben guardar allí una copia al enviar.
 
 </PostSection>
 

@@ -51,7 +51,7 @@ Meron kontrollerar e-post som redan är lagrad på den här enheten. För en reg
 
 </PostSection>
 
-<PostSection>
+<PostSection id="choose-what-matches">
 
 ## Välj vad som matchar
 
@@ -67,13 +67,15 @@ För att tagga e-post med kapslad OCH/ELLER-logik som `(A AND B) OR (C AND D)` s
 
 Regler för mottagen e-post kan agera på e-post som kommer in i vilken mapp som helst som den här enheten synkroniserar, utom Skickat, Utkast, Papperskorgen och Skräppost. Använd **Mapp** för att rikta in regeln på en mapp som din leverantör sorterar e-post i.
 
-**Meddelandetext** och **Ämne eller meddelandetext** väntar på att meddelandet ska laddas ner. Meron hoppar över meddelanden vars text aldrig laddas ner eller vars krypterade innehåll inte kan öppnas, även vid negativa jämförelser.
+**Meddelandetext** och **Ämne eller meddelandetext** väntar på att meddelandet ska laddas ner. Synkroniseringen laddar ner den meddelandetext som de här reglerna väntar på, så **Direkt** betyder så snart texten har kommit. När en **Direkt**-regel kontrollerar meddelandetexten väntar även kontots övriga **Direkt**-regler på den, så att de fortfarande körs tillsammans och i ordning. Meron hoppar över meddelanden vars text aldrig laddas ner eller vars krypterade innehåll inte kan öppnas, även vid negativa jämförelser. Regler för skickad e-post kan inte kontrollera meddelandetexten.
 
 ### Mönster och textalternativ
 
-**matchar mönster** och **matchar inte mönster** behandlar hela värdet som ett skiftlägesokänsligt reguljärt uttryck. Till exempel matchar `^order #\d{5}` ett ämne som börjar med ”order #” följt av fem siffror. Kommatecken är bokstavliga delar av ett mönster. Meron validerar mönster när du sparar. För syntax och funktioner som stöds, se [Rusts regex-referens](https://docs.rs/regex/latest/regex/#syntax).
+**matchar mönster** och **matchar inte mönster** behandlar hela värdet som ett skiftlägesokänsligt reguljärt uttryck. Till exempel matchar `^order #\d{5}` ett ämne som börjar med ”order #” följt av fem siffror. Kommatecken är bokstavliga delar av ett mönster. **Från** jämförs med avsändarens namn, adress och båda tillsammans som `Namn <adress>`. **Till** kontrollerar varje mottagare i Till och Kopia på samma sätt, och **Bilagans namn** kontrollerar varje bilagas filnamn. Meron validerar mönster när du sparar. Mönster stöder inte lookaround eller bakåtreferenser. För syntax och funktioner som stöds, se [Rusts regex-referens](https://docs.rs/regex/latest/regex/#syntax).
 
-Använd **Ignorera accenter** för att matcha text som ”Łódź” med `lodz` i en textjämförelse eller ett mönster. För **Meddelandetext** och **Ämne eller meddelandetext** använder du **Hoppa över citerad text** för att utesluta tidigare meddelanden som citeras i svar. Meron behåller det citerade innehållet i vidarebefordrade meddelanden.
+Använd **Ignorera accenter** för att matcha text som ”Łódź” med `lodz`, eller ”Straße” med `strasse`, i en textjämförelse eller ett mönster. För **Meddelandetext** och **Ämne eller meddelandetext** använder du **Hoppa över citerad text** för att bara kontrollera det avsändaren skrev, utan tidigare meddelanden som citeras i svar och rader som citeras med `>` i svar mellan raderna. Meron behåller det citerade innehållet i vidarebefordrade meddelanden, eftersom det är just det de skickar vidare.
+
+En regel som sparades innan villkor blev rader behåller en sökning som Meron inte kan dela upp i rader som en enda **Sökning**-rad, som fungerar som sökrutan gör på meddelandehuvuden.
 
 </PostSection>
 
@@ -86,7 +88,7 @@ Under **När den ska köras** väljer du när en regel för mottagen e-post ska 
 - **Direkt** körs när ny e-post kommer in. Regler som kontrollerar meddelandetexten väntar tills den har laddats ner.
 - **Efter att det kommit in** startar väntetiden när den här enheten ser det nya meddelandet komma in.
 - **Efter att det lästs** startar väntetiden när den här enheten ser meddelandet ändras från oläst till läst, inklusive ändringar som synkroniserats från andra appar. Om du markerar det som oläst avbryts väntetiden. Om du läser det igen startar en ny fördröjning.
-- **När det är äldre än** använder datumet på e-postmeddelandet. Det kan omfatta äldre e-post som redan finns i Inkorgen.
+- **När det är äldre än** använder datumet på e-postmeddelandet. Det kan omfatta äldre e-post som redan finns i Inkorgen. E-post utan ett läsbart datum hoppas över.
 
 För att rensa inloggningskoder ställer du in **Ämne** på **innehåller** `Sign-in code`. Välj **Efter att det lästs**, ställ in väntetiden på **5 minuter** och välj **Flytta till → Papperskorgen**. Lägg till ett **Från**-villkor om du vill begränsa regeln till en specifik tjänst.
 
@@ -100,7 +102,9 @@ För att rensa inloggningskoder ställer du in **Ämne** på **innehåller** `Si
 
 För att arkivera nyhetsbrev matchar du avsändaren eller mappen för e-postlistan, väljer **När det är äldre än**, ställer in åldern på **30 dagar** och väljer **Flytta till → Arkiv**.
 
-Meron kontrollerar regler under synkronisering. Om enheten är offline eller appen är stängd när en regel ska köras kan den utföras vid en senare synkronisering. Den första hämtningen av brevlådan startar inte ankomst- eller lästimers för befintlig e-post.
+Meron kontrollerar regler under synkronisering. Om enheten är offline eller appen är stängd när en regel ska köras kan den utföras vid en senare synkronisering. Timers finns kvar efter omstarter. Den första hämtningen av brevlådan startar inte ankomst- eller lästimers för befintlig e-post.
+
+Villkor och konton kontrolleras när en regel ska köras, så om du redigerar eller stänger av en regel innan dess ändras vad den gör. Regler som körs efter ankomst eller läsning räknar bara händelser efter att du skapat regeln, slagit på den igen, lagt till konton i den eller ändrat dess tidpunkt. Varje fördröjd regel agerar högst en gång per meddelande. När en åtgärd har köats försöker Meron igen vid senare synkroniseringar om den misslyckas, upp till fem gånger, och visar fel under **Senaste aktivitet**.
 
 </PostSection>
 
@@ -113,12 +117,12 @@ Varje regel behöver minst en åtgärd. Välj **Lägg till åtgärd** för att k
 - **Lägg till taggar** lägger till en eller flera taggar. Taggar synkroniseras till din e-postserver och fungerar tillsammans med kolumner på Kanban-tavlan.
 - **Markera som läst** och **Stjärnmärk** uppdaterar meddelandet i dess nuvarande mapp.
 - **Kopiera till** lägger till en kopia i en annan mapp, inklusive mappar i andra konton.
-- **Flytta till** flyttar meddelandet till Arkiv, Papperskorgen eller en annan mapp, inklusive mappar i andra konton. Automatiska flyttar till Papperskorgen sker utan bekräftelsefråga.
+- **Flytta till** flyttar meddelandet till Arkiv, Papperskorgen eller en annan mapp, inklusive mappar i andra konton. En flytt till ett annat konto kopierar meddelandet dit och flyttar sedan originalet till Papperskorgen. Automatiska flyttar till Papperskorgen sker utan bekräftelsefråga.
 - **Vidarebefordra till** skickar det ursprungliga meddelandet som en bilaga till en eller flera adresser.
 
 Meron vidarebefordrar från kontot som tog emot meddelandet och skickar vidarebefordran under synkronisering. För vidarebefordran som körs även när Meron är stängt använder du vidarebefordringsinställningarna hos din e-postleverantör.
 
-På datorn kan du välja en mapp under **Lokala mappar** för **Kopiera till** eller **Flytta till**. Kopiering behåller originalet på servern. Flytt sparar först en kopia på din dator och flyttar sedan originalet på servern till Papperskorgen.
+På datorn kan du välja en mapp under **Lokala mappar** för **Kopiera till** eller **Flytta till**, för mottagen eller skickad e-post. Kopiering behåller originalet på servern. Flytt sparar först en kopia på din dator och kontrollerar den, och flyttar sedan originalet på servern till Papperskorgen. När serverns papperskorg töms finns meddelandet kvar på den här datorn och i de säkerhetskopior av Lokala mappar som du gör.
 
 <BlogImage
   src="/screenshots/blog/meron-062-rule-actions.webp"
@@ -130,13 +134,29 @@ På datorn kan du välja en mapp under **Lokala mappar** för **Kopiera till** e
 
 </PostSection>
 
-<PostSection>
+<PostSection id="sent-mail">
 
 ## Organisera e-post du skickar
 
-Under **Kör på** väljer du **E-post jag skickar** för att tagga, stjärnmärka eller kopiera utgående e-post. Dessa regler använder villkor för meddelandehuvuden och meddelandestatus. Du kan till exempel matcha en kunds adress med **Till** och kopiera dina meddelanden till en projektmapp medan originalen ligger kvar i Skickat.
+Under **Kör på** väljer du **E-post jag skickar** för att tagga, stjärnmärka, kopiera eller flytta utgående e-post. Dessa regler använder villkor för meddelandehuvuden och meddelandestatus. Du kan till exempel matcha en kunds adress med **Till** och kopiera dina meddelanden till en projektmapp medan originalen ligger kvar i Skickat. Regler för skickad e-post kan inte markera meddelanden som lästa eller vidarebefordra dem.
 
-Regler för skickad e-post körs direkt när nya meddelanden dyker upp i Skickat, inklusive meddelanden som skickats från en annan app. Använd **Kör på befintlig e-post** för att tillämpa en regel på meddelanden som redan är lagrade i Skickat.
+Regler för skickad e-post körs direkt när nya meddelanden dyker upp i Skickat, inklusive meddelanden som skickats från en annan app. E-post som redan finns i Skickat när mappen laddas ner första gången räknas inte som nyss skickad. Använd **Kör på befintlig e-post** för att tillämpa en regel på meddelanden som redan är lagrade i Skickat. Regler för mottagen e-post körs aldrig på Skickat, och regler för skickad e-post körs aldrig någon annanstans.
+
+### Flytta skickad e-post till ett annat konto
+
+Om ett konto har lite lagringsutrymme kan en regel för skickad e-post flytta det du skickar till en mapp i ett annat konto, till exempel Skickat i ett arkivkonto, eller till en mapp under **Lokala mappar** på datorn. Den kan inte flytta skickad e-post inom sitt eget konto, eller till Arkiv eller Papperskorgen.
+
+När du flyttar till ett annat e-postkonto ställer du in **Gäller** på **Valda konton** och väljer bara de konton som e-posten ska flyttas från, utan kontot du flyttar till. Meron slår inte på regler som skulle flytta skickad e-post tillbaka till ett konto den kom från, till exempel från ett konto till ett annat och tillbaka igen.
+
+Meron raderar aldrig originalet permanent. I stället gör Meron så här:
+
+1. Kopierar hela meddelandet som det skickades, så att dess Message-ID-, In-Reply-To- och References-huvuden, innehåll och bilagor är oförändrade och det stannar kvar i samma konversation.
+2. Läser tillbaka kopian från målet. Om kopieringen eller kontrollen misslyckas ligger originalet kvar i Skickat, felet visas under **Senaste aktivitet** och Meron försöker igen vid senare synkroniseringar.
+3. Flyttar originalet till kontots papperskorg. Din leverantörs rensning av papperskorgen, eller att du själv tömmer den, frigör utrymmet.
+
+Före varje försök letar Meron efter en kopia som redan finns i målet, så att en bruten anslutning eller omstart inte skapar en dubblett. Meddelanden utan Message-ID kan inte kontrolleras på det här sättet, så Meron flyttar dem inte och noterar det under **Senaste aktivitet**.
+
+Regeln ser bara e-post som dyker upp i Skickat, så din leverantör eller Meron behöver spara en kopia där när du skickar.
 
 </PostSection>
 

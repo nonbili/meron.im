@@ -51,7 +51,7 @@ Meron memeriksa email yang sudah tersimpan di perangkat ini. Untuk aturan email 
 
 </PostSection>
 
-<PostSection>
+<PostSection id="choose-what-matches">
 
 ## Memilih kriteria pencocokan
 
@@ -67,13 +67,15 @@ Untuk memberi tag pada email dengan logika DAN/ATAU bertingkat seperti `(A AND B
 
 Aturan email masuk dapat bekerja pada email yang masuk ke folder mana pun yang disinkronkan perangkat ini, kecuali Terkirim, Draf, Sampah, dan Spam. Gunakan **Folder** untuk menargetkan folder tempat penyedia email Anda memasukkan pesan.
 
-**Isi** dan **Subjek atau isi** menunggu hingga pesan selesai diunduh. Meron melewati pesan yang isinya tidak pernah terunduh atau konten terenkripsinya tidak dapat dibuka, termasuk untuk perbandingan negatif.
+**Isi** dan **Subjek atau isi** menunggu hingga pesan selesai diunduh. Sinkronisasi mengunduh isi pesan yang ditunggu aturan ini, jadi **Segera** berarti begitu isi pesan tiba. Setelah sebuah aturan **Segera** memeriksa isi pesan, aturan **Segera** lain untuk akun tersebut juga ikut menunggu, sehingga semuanya tetap berjalan bersama dan sesuai urutan. Meron melewati pesan yang isinya tidak pernah terunduh atau konten terenkripsinya tidak dapat dibuka, termasuk untuk perbandingan negatif. Aturan email terkirim tidak dapat memeriksa isi pesan.
 
 ### Pola dan opsi teks
 
-**cocok dengan pola** dan **tidak cocok dengan pola** memperlakukan seluruh nilai sebagai satu ekspresi reguler yang tidak peka huruf besar/kecil. Misalnya, `^order #\d{5}` mencocokkan subjek yang diawali “order #” diikuti lima digit. Koma dianggap sebagai bagian harfiah dari pola. Meron memvalidasi pola saat Anda menyimpan. Untuk sintaks dan fitur yang didukung, lihat [referensi regex Rust](https://docs.rs/regex/latest/regex/#syntax).
+**cocok dengan pola** dan **tidak cocok dengan pola** memperlakukan seluruh nilai sebagai satu ekspresi reguler yang tidak peka huruf besar/kecil. Misalnya, `^order #\d{5}` mencocokkan subjek yang diawali “order #” diikuti lima digit. Koma dianggap sebagai bagian harfiah dari pola. **Dari** dicocokkan dengan nama pengirim, alamatnya, serta keduanya sekaligus dalam bentuk `Name <address>`. **Kepada** memeriksa setiap penerima Kepada dan Cc dengan cara yang sama, dan **Nama lampiran** memeriksa nama file setiap lampiran. Meron memvalidasi pola saat Anda menyimpan. Pola tidak mendukung lookaround atau backreference. Untuk sintaks dan fitur yang didukung, lihat [referensi regex Rust](https://docs.rs/regex/latest/regex/#syntax).
 
-Gunakan **Abaikan aksen** untuk mencocokkan teks seperti “Łódź” dengan `lodz` dalam perbandingan teks atau pola. Untuk **Isi** dan **Subjek atau isi**, gunakan **Lewati teks kutipan** agar pesan sebelumnya yang dikutip dalam balasan tidak ikut diperiksa. Meron tetap mempertahankan konten kutipan pada pesan yang diteruskan.
+Gunakan **Abaikan aksen** untuk mencocokkan teks seperti “Łódź” dengan `lodz`, atau “Straße” dengan `strasse`, dalam perbandingan teks atau pola. Untuk **Isi** dan **Subjek atau isi**, gunakan **Lewati teks kutipan** untuk memeriksa hanya apa yang ditulis pengirim, tanpa pesan sebelumnya yang dikutip dalam balasan dan baris yang dikutip dengan `>` dalam balasan sisipan. Meron tetap mempertahankan konten kutipan pada pesan yang diteruskan, karena itulah yang ingin diteruskan.
+
+Aturan yang disimpan sebelum kondisi berbentuk baris tetap menyimpan pencarian yang tidak dapat dipecah Meron menjadi baris sebagai satu baris **Pencarian**, yang bekerja seperti kotak pencarian pada header.
 
 </PostSection>
 
@@ -86,7 +88,7 @@ Di bawah **Kapan dijalankan**, pilih kapan aturan email masuk bertindak. Masukka
 - **Segera** berjalan saat email baru tiba. Aturan yang memeriksa isi pesan akan menunggu hingga isi diunduh.
 - **Setelah tiba** memulai hitungan tunggu saat perangkat ini melihat pesan baru tiba.
 - **Setelah dibaca** memulai hitungan tunggu saat perangkat ini melihat status pesan berubah dari belum dibaca menjadi dibaca, termasuk perubahan yang disinkronkan dari aplikasi lain. Menandainya kembali sebagai belum dibaca akan membatalkan penundaan. Membacanya lagi akan memulai penundaan baru.
-- **Saat lebih lama dari** menggunakan tanggal pada email. Ini dapat mencakup email lama yang sudah ada di Kotak Masuk Anda.
+- **Saat lebih lama dari** menggunakan tanggal pada email. Ini dapat mencakup email lama yang sudah ada di Kotak Masuk Anda. Email tanpa tanggal yang dapat dibaca akan dilewati.
 
 Untuk membersihkan kode masuk, atur **Subjek** ke **berisi** `Sign-in code`. Pilih **Setelah dibaca**, atur waktu tunggu ke **5 menit**, lalu pilih **Pindahkan ke → Sampah**. Tambahkan kondisi **Dari** jika Anda ingin membatasinya pada layanan tertentu.
 
@@ -100,7 +102,9 @@ Untuk membersihkan kode masuk, atur **Subjek** ke **berisi** `Sign-in code`. Pil
 
 Untuk mengarsipkan buletin, cocokkan pengirim atau folder milis, pilih **Saat lebih lama dari**, atur usia ke **30 hari**, lalu pilih **Pindahkan ke → Arsip**.
 
-Meron memeriksa aturan selama sinkronisasi. Jika perangkat sedang offline atau aplikasi tertutup saat aturan jatuh tempo, aturan dapat berjalan pada sinkronisasi berikutnya. Pengunduhan awal kotak surat tidak memulai pengatur waktu tiba atau dibaca untuk email yang sudah ada.
+Meron memeriksa aturan selama sinkronisasi. Jika perangkat sedang offline atau aplikasi tertutup saat aturan jatuh tempo, aturan dapat berjalan pada sinkronisasi berikutnya. Pengatur waktu tetap tersimpan meski aplikasi dimulai ulang. Pengunduhan awal kotak surat tidak memulai pengatur waktu tiba atau dibaca untuk email yang sudah ada.
+
+Kondisi dan akun diperiksa saat aturan jatuh tempo, jadi mengedit atau menonaktifkan aturan sebelum itu akan mengubah apa yang dilakukannya. Aturan setelah tiba dan setelah dibaca hanya menghitung kejadian setelah Anda membuat aturan, mengaktifkannya kembali, menambahkan akun ke dalamnya, atau mengubah waktunya. Setiap aturan tertunda bertindak paling banyak sekali per pesan. Setelah tindakan masuk antrean, Meron mencobanya lagi pada sinkronisasi berikutnya jika gagal, hingga lima kali, dan menampilkan kegagalan di **Aktivitas terbaru**.
 
 </PostSection>
 
@@ -113,12 +117,12 @@ Setiap aturan memerlukan minimal satu tindakan. Pilih **Tambahkan tindakan** unt
 - **Tambahkan tag** menerapkan satu atau beberapa tag. Tag disinkronkan ke server email Anda dan bekerja dengan kolom papan Kanban.
 - **Tandai sebagai dibaca** dan **Bintangi** memperbarui pesan di foldernya saat ini.
 - **Salin ke** menambahkan salinan ke folder lain, termasuk folder di akun lain.
-- **Pindahkan ke** memindahkan pesan ke Arsip, Sampah, atau folder lain, termasuk folder di akun lain. Pemindahan otomatis ke Sampah berlangsung tanpa dialog konfirmasi.
+- **Pindahkan ke** memindahkan pesan ke Arsip, Sampah, atau folder lain, termasuk folder di akun lain. Pemindahan ke akun lain menyalin pesan ke sana, lalu memindahkan pesan asli ke Sampah. Pemindahan otomatis ke Sampah berlangsung tanpa dialog konfirmasi.
 - **Teruskan ke** mengirim pesan asli sebagai lampiran ke satu atau beberapa alamat.
 
 Meron meneruskan pesan dari akun yang menerima pesan tersebut dan mengirimkannya saat sinkronisasi. Untuk penerusan yang tetap berjalan meski Meron tertutup, gunakan pengaturan penerusan milik penyedia email Anda.
 
-Di desktop, Anda dapat memilih folder di bawah **Folder Lokal** untuk **Salin ke** atau **Pindahkan ke**. Menyalin akan mempertahankan pesan asli di server. Memindahkan akan menyimpan salinan di komputer Anda terlebih dahulu, lalu memindahkan pesan asli di server ke Sampah.
+Di desktop, Anda dapat memilih folder di bawah **Folder Lokal** untuk **Salin ke** atau **Pindahkan ke**, baik untuk email yang diterima maupun dikirim. Menyalin akan mempertahankan pesan asli di server. Memindahkan akan menyimpan salinan di komputer Anda dan memeriksanya terlebih dahulu, lalu memindahkan pesan asli di server ke Sampah. Setelah Sampah di server dikosongkan, pesan tetap ada di komputer ini dan di cadangan Folder Lokal yang Anda buat.
 
 <BlogImage
   src="/screenshots/blog/meron-062-rule-actions.webp"
@@ -130,13 +134,29 @@ Di desktop, Anda dapat memilih folder di bawah **Folder Lokal** untuk **Salin ke
 
 </PostSection>
 
-<PostSection>
+<PostSection id="sent-mail">
 
 ## Mengatur email yang Anda kirim
 
-Di bawah **Jalankan pada**, pilih **Email yang saya kirim** untuk memberi tag, membintangi, atau menyalin email keluar. Aturan ini menggunakan kondisi header dan status pesan. Misalnya, cocokkan alamat klien dengan **Kepada** lalu salin pesan Anda ke folder proyek sambil tetap menyimpan aslinya di Terkirim.
+Di bawah **Jalankan pada**, pilih **Email yang saya kirim** untuk memberi tag, membintangi, menyalin, atau memindahkan email keluar. Aturan ini menggunakan kondisi header dan status pesan. Misalnya, cocokkan alamat klien dengan **Kepada** lalu salin pesan Anda ke folder proyek sambil tetap menyimpan aslinya di Terkirim. Aturan email terkirim tidak dapat menandai pesan sebagai dibaca atau meneruskannya.
 
-Aturan email terkirim langsung berjalan saat pesan baru muncul di Terkirim, termasuk pesan yang dikirim dari aplikasi lain. Gunakan **Jalankan pada email yang ada** untuk menerapkan aturan pada pesan yang sudah tersimpan di Terkirim.
+Aturan email terkirim langsung berjalan saat pesan baru muncul di Terkirim, termasuk pesan yang dikirim dari aplikasi lain. Email yang sudah ada di Terkirim saat folder itu pertama kali diunduh tidak dianggap baru dikirim. Gunakan **Jalankan pada email yang ada** untuk menerapkan aturan pada pesan yang sudah tersimpan di Terkirim. Aturan email masuk tidak pernah berjalan di Terkirim, dan aturan email terkirim tidak pernah berjalan di tempat lain.
+
+### Memindahkan email terkirim ke akun lain
+
+Jika ruang penyimpanan sebuah akun terbatas, aturan email terkirim dapat memindahkan email yang Anda kirim ke folder di akun lain, seperti folder Terkirim di akun arsip, atau ke folder di bawah **Folder Lokal** di desktop. Aturan ini tidak dapat memindahkan email terkirim di dalam akunnya sendiri, atau ke Arsip maupun Sampah.
+
+Saat memindahkan ke akun email lain, atur **Berlaku untuk** ke **Akun yang dipilih** dan pilih hanya akun asal email yang akan dipindahkan, tanpa menyertakan akun tujuan. Meron tidak akan mengaktifkan aturan yang akan memindahkan email terkirim kembali ke akun asalnya, misalnya dari satu akun ke akun lain lalu kembali lagi.
+
+Meron tidak pernah menghapus pesan asli secara permanen. Sebagai gantinya, Meron:
+
+1. Menyalin seluruh pesan persis seperti saat dikirim, sehingga header Message-ID, In-Reply-To, dan References, konten, serta lampirannya tidak berubah, dan pesan tetap berada dalam percakapan yang sama.
+2. Membaca kembali salinan dari tujuan. Jika penyalinan atau pemeriksaan ini gagal, pesan asli tetap berada di Terkirim, kesalahannya muncul di **Aktivitas terbaru**, dan Meron mencoba lagi pada sinkronisasi berikutnya.
+3. Memindahkan pesan asli ke Sampah akun tersebut. Pembersihan Sampah oleh penyedia email Anda, atau mengosongkan Sampah sendiri, akan mengosongkan ruang.
+
+Sebelum setiap percobaan, Meron mencari salinan yang sudah ada di tujuan, sehingga koneksi yang terputus atau aplikasi yang dimulai ulang tidak membuat duplikat. Pesan tanpa Message-ID tidak dapat diperiksa dengan cara ini, jadi Meron tidak memindahkannya dan mencatat hal ini di **Aktivitas terbaru**.
+
+Aturan ini hanya melihat email yang muncul di Terkirim, jadi penyedia email Anda atau Meron perlu menyimpan salinan di sana saat Anda mengirim.
 
 </PostSection>
 

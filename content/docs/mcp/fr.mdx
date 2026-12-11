@@ -1,0 +1,129 @@
+---
+title: "Connecter un assistant IA"
+summary: "Permettez aux assistants IA de votre ordinateur de rechercher et lire votre courrier via MCP, et choisissez précisément ce que chacun peut faire."
+section: "Assistants IA"
+order: 1
+---
+
+<PostSection>
+
+Sur ordinateur, Meron peut partager votre courrier et vos flux avec des assistants IA et d'autres clients MCP qui s'exécutent sur le même ordinateur. Vous décidez quels comptes chaque assistant peut lire et s'il peut organiser le courrier, rédiger des brouillons, envoyer, supprimer ou modifier des paramètres. L'accès MCP est désactivé tant que vous ne l'activez pas, et ne fonctionne que lorsque Meron est en cours d'exécution.
+
+Un assistant peut envoyer ce qu'il lit à son fournisseur d'IA, même s'il se connecte à Meron localement. Le courrier et les flux peuvent aussi contenir des instructions écrites par n'importe qui. Meron les traite comme du contenu : rien dans un message ne peut approuver une action ni donner davantage d'accès à un assistant.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Configurer un assistant
+
+1. Ouvrez **Paramètres → Accès MCP** et activez **Activer le serveur MCP local**.
+2. Choisissez **Ajouter un client** et saisissez un nom.
+3. Sous **Comptes que ce client peut lire**, choisissez les comptes. **Sélectionner tous les comptes actuels** sélectionne les comptes que vous avez aujourd'hui. Les comptes ajoutés plus tard nécessitent votre approbation. Pour inclure automatiquement les futurs comptes, choisissez **Tous les comptes, y compris les futurs comptes**.
+4. Si vous le souhaitez, activez [d'autres autorisations](#permissions).
+5. Choisissez **Créer l'identifiant**, puis copiez la configuration dans les paramètres MCP de votre assistant.
+
+Meron n'affiche l'identifiant qu'une seule fois. Donnez à chaque assistant le sien.
+
+La configuration ressemble à ceci, avec votre propre identifiant :
+
+```json
+{
+  "mcpServers": {
+    "meron": {
+      "type": "http",
+      "url": "http://127.0.0.1:43827/mcp",
+      "headers": { "Authorization": "Bearer <credential>" }
+    }
+  }
+}
+```
+
+Chaque assistant a son propre format de paramètres : copiez donc l'adresse et l'en-tête `Authorization` dans les champs équivalents. L'assistant doit prendre en charge les serveurs MCP HTTP avec un en-tête d'autorisation personnalisé. Meron ne prend pas en charge la connexion avec OAuth, les connexions depuis d'autres ordinateurs ou navigateurs, ni stdio.
+
+</PostSection>
+
+<PostSection id="permissions">
+
+## Autorisations
+
+La lecture est incluse pour les comptes que vous sélectionnez. Lire un message ne le marque pas comme lu. Toutes les autres autorisations sont désactivées tant que vous ne les activez pas :
+
+- **Organiser** marque les messages comme lus ou non lus, les met en favori, les étiquette, les archive, les déplace ou les met à la corbeille, dans un seul compte à la fois. La mise à la corbeille ne supprime jamais définitivement.
+- **Brouillons** crée de nouveaux brouillons en texte brut et les met à jour, pour que vous les relisiez et les envoyiez dans Meron.
+- **Envoi** envoie des e-mails, des réponses et des transferts en texte brut.
+- **Supprimer définitivement** supprime les messages sélectionnés ou vide la Corbeille, sans passer par la Corbeille.
+- **Gérer les comptes** affiche les paramètres de chaque compte, ajoute des comptes IMAP/SMTP avec un mot de passe, et modifie les noms d'expéditeur, alias, signatures et autres préférences de compte, y compris la mise en pause de la synchronisation. Elle ne donne pas accès aux messages.
+- **Gérer les paramètres de l’application** lit et modifie les préférences prises en charge qui s'appliquent à toute l'application, comme la signature par défaut. Elle ne donne pas accès aux messages.
+- **Gérer les règles de messagerie** liste, crée, modifie, teste et exécute des [règles de courrier](/docs/mail-rules). Consultez [Règles de courrier](#mail-rules) ci-dessous avant de l'activer.
+
+**Gérer les comptes**, **Gérer les paramètres de l’application** et **Gérer les règles de messagerie** s'appliquent à toute l'application : vous pouvez donc les activer sans sélectionner de compte. Les modifications effectuées avec elles prennent effet immédiatement, sans confirmation. Les nouveaux comptes créés par un assistant ne sont pas ajoutés à ses comptes sélectionnés, sauf s'il dispose de **Tous les comptes, y compris les futurs comptes**. Meron ne renvoie jamais de mots de passe ni d'autres identifiants.
+
+Pour modifier ce qu'un assistant peut faire, choisissez **Modifier l'accès du client**. Les modifications attendent la fin de toute opération courte déjà en cours, et ne peuvent pas annuler une opération terminée. Supprimer un compte le retire aussi des comptes sélectionnés de chaque assistant : l'ajouter à nouveau ne rétablit donc pas l'accès.
+
+</PostSection>
+
+<PostSection>
+
+## Approuver les envois et les suppressions
+
+Pour **Envoi** et **Supprimer définitivement**, choisissez **Demander à chaque fois** ou **Autoriser sans demander**.
+
+Avec **Demander à chaque fois**, Meron affiche chaque demande dans une boîte de dialogue : les destinataires, l'objet et le corps d'un message, ou les messages exacts à supprimer. Vous seul pouvez l'approuver à cet endroit, pas l'assistant. Les demandes sans réponse expirent au bout de cinq minutes. Les réponses à du courrier chiffré sont envoyées chiffrées de bout en bout, et uniquement si chaque destinataire possède une clé.
+
+Un assistant qui exécute une [règle de courrier](#mail-rules) sur le courrier existant demande votre approbation de la même façon.
+
+</PostSection>
+
+<PostSection id="mail-rules">
+
+## Règles de courrier
+
+Avec **Gérer les règles de messagerie**, un assistant peut voir toutes vos règles, les noms de vos comptes, vos adresses e-mail et les noms de vos dossiers, et configurer des règles pour n'importe quel compte, pas seulement ceux qu'il peut lire. Ne l'activez que pour les assistants auxquels vous confiez le courrier de tous vos comptes.
+
+Une fois activée, une règle agit pendant la synchronisation sans vous demander. Elle peut étiqueter, mettre en favori, marquer comme lu, archiver, mettre à la corbeille, déplacer ou copier vers un autre compte, ou transférer. Une règle qui déplace ou copie du courrier vers un compte que l'assistant peut lire peut exposer le courrier de vos autres comptes. Une règle qui transfère du courrier l'envoie sans l'autorisation **Envoi** ni son approbation.
+
+Pour rester en sécurité :
+
+- Les règles créées par un assistant démarrent désactivées. Vérifiez-les dans **Paramètres → Règles** et activez-les vous-même.
+- Les règles **Quand il date de plus de** peuvent agir sur le courrier que vous avez déjà : vous seul pouvez donc les activer, dans Meron. Un assistant ne peut en modifier une qu'en la désactivant, afin que vous la vérifiiez à nouveau.
+- Un assistant peut tester une règle pour voir quel courrier elle concernerait, sans rien modifier.
+- Exécuter une règle sur le courrier existant nécessite votre approbation dans Meron. Elle ne s'exécute que sur les messages comptés au moment où vous approuvez, et pas du tout si la règle a été modifiée entre-temps.
+
+</PostSection>
+
+<PostSection>
+
+## Configurer des comptes avec un assistant
+
+Avec **Gérer les comptes** et **Gérer les paramètres de l’application**, un assistant peut vous aider à migrer depuis une autre application de messagerie. Il peut lire les paramètres ou la sauvegarde de votre ancienne application, puis ajouter des comptes et reprendre les noms d'expéditeur, alias, signatures et préférences d'affichage, un paramètre à la fois.
+
+Un assistant peut ajouter des comptes IMAP/SMTP qui utilisent un mot de passe ou un mot de passe d'application, via une connexion TLS ou STARTTLS vérifiée. Il ne peut pas remplacer un compte existant, modifier ses paramètres de serveur ni accepter une exception de certificat. Utilisez la boîte de dialogue de compte de Meron pour ces opérations et pour les comptes qui se connectent avec Google ou Microsoft. Les préférences de recherche de mises à jour ne sont pas disponibles pour les assistants.
+
+</PostSection>
+
+<PostSection>
+
+## Identifiants et activité
+
+Si un identifiant est perdu ou exposé, choisissez **Remplacer l'identifiant** pour cet assistant. L'ancien identifiant cesse immédiatement de fonctionner, et l'assistant conserve ses comptes et autorisations une fois que vous avez collé le nouveau. Choisissez **Révoquer** pour supprimer complètement l'accès d'un assistant.
+
+Désactiver **Activer le serveur MCP local** arrête le serveur et conserve l'accès de vos assistants pour plus tard. Toute modification de l'accès MCP annule les demandes d'approbation encore en attente.
+
+**Activité depuis le lancement** affiche les 100 dernières requêtes : l'assistant, ce qu'il a fait, le compte, l'heure et le résultat. Elle n'affiche jamais le contenu des messages, les objets, les destinataires, les recherches ni les identifiants, et elle est effacée lorsque Meron quitte.
+
+Meron conserve l'accès de chaque assistant et une empreinte de son identifiant dans `mcp.json`, dans son dossier de paramètres, jamais l'identifiant lui-même.
+
+</PostSection>
+
+<PostSection>
+
+## Sécurité
+
+Le serveur n'accepte que les connexions provenant de cet ordinateur. Il refuse les requêtes provenant de pages web, limite la taille des requêtes et vérifie l'accès actuel de chaque assistant à chaque action.
+
+## Si le serveur ne démarre pas
+
+Meron utilise le port `43827`. Si un autre programme l'utilise déjà, l'activation du serveur échoue et les Paramètres affichent l'erreur. Fermez l'autre programme et réessayez, ou choisissez un autre port dans **Paramètres → Accès MCP**. Les assistants ont alors besoin de la nouvelle adresse.
+
+</PostSection>

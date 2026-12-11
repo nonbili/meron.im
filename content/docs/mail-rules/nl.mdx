@@ -51,7 +51,7 @@ Meron controleert mail die al op dit apparaat is opgeslagen. Voor een regel voor
 
 </PostSection>
 
-<PostSection>
+<PostSection id="choose-what-matches">
 
 ## Kiezen wat overeenkomt
 
@@ -67,13 +67,15 @@ Om mail te taggen met geneste EN/OF-logica zoals `(A AND B) OR (C AND D)`, maak 
 
 Regels voor ontvangen mail kunnen werken op mail die binnenkomt in elke map die dit apparaat synchroniseert, behalve Verzonden, Concepten, Prullenbak en Spam. Gebruik **Map** om een map te kiezen waar je provider mail in plaatst.
 
-**Berichttekst** en **Onderwerp of berichttekst** wachten tot het bericht is gedownload. Meron slaat berichten over waarvan de berichttekst nooit wordt gedownload of waarvan de versleutelde inhoud niet kan worden geopend, ook bij negatieve vergelijkingen.
+**Berichttekst** en **Onderwerp of berichttekst** wachten tot het bericht is gedownload. Synchronisatie downloadt de berichtteksten waarop deze regels wachten, dus **Meteen** betekent zodra de berichttekst binnen is. Zodra een **Meteen**-regel de berichttekst controleert, wachten de andere **Meteen**-regels voor dat account er ook op, zodat ze nog steeds samen en in volgorde worden uitgevoerd. Meron slaat berichten over waarvan de berichttekst nooit wordt gedownload of waarvan de versleutelde inhoud niet kan worden geopend, ook bij negatieve vergelijkingen. Regels voor verzonden mail kunnen de berichttekst niet controleren.
 
 ### Patronen en tekstopties
 
-**komt overeen met patroon** en **komt niet overeen met patroon** behandelen de volledige waarde als één hoofdletterongevoelige reguliere expressie. Zo komt `^order #\d{5}` overeen met een onderwerp dat begint met “order #” gevolgd door vijf cijfers. Komma’s maken letterlijk deel uit van een patroon. Meron valideert patronen wanneer je opslaat. Zie de [Rust regex-referentie](https://docs.rs/regex/latest/regex/#syntax) voor de syntaxis en ondersteunde functies.
+**komt overeen met patroon** en **komt niet overeen met patroon** behandelen de volledige waarde als één hoofdletterongevoelige reguliere expressie. Zo komt `^order #\d{5}` overeen met een onderwerp dat begint met “order #” gevolgd door vijf cijfers. Komma’s maken letterlijk deel uit van een patroon. **Van** wordt vergeleken met de naam van de afzender, het adres en beide samen als `Name <address>`. **Aan** controleert elke Aan- en Cc-ontvanger op dezelfde manier, en **Naam van bijlage** controleert de bestandsnaam van elke bijlage. Meron valideert patronen wanneer je opslaat. Patronen ondersteunen geen lookaround of backreferences. Zie de [Rust regex-referentie](https://docs.rs/regex/latest/regex/#syntax) voor de syntaxis en ondersteunde functies.
 
-Gebruik **Accenten negeren** om tekst zoals “Łódź” te laten overeenkomen met `lodz` in een tekstvergelijking of patroon. Gebruik voor **Berichttekst** en **Onderwerp of berichttekst** de optie **Geciteerde tekst overslaan** om eerdere geciteerde berichten in antwoorden buiten beschouwing te laten. Meron behoudt de geciteerde inhoud van doorgestuurde berichten.
+Gebruik **Accenten negeren** om tekst zoals “Łódź” te laten overeenkomen met `lodz`, of “Straße” met `strasse`, in een tekstvergelijking of patroon. Gebruik voor **Berichttekst** en **Onderwerp of berichttekst** de optie **Geciteerde tekst overslaan** om alleen te controleren wat de afzender schreef, zonder eerdere berichten die in antwoorden worden geciteerd en regels die met `>` worden geciteerd in tussendoor gegeven antwoorden. Meron behoudt de geciteerde inhoud van doorgestuurde berichten, omdat die juist wordt doorgegeven.
+
+Een regel die is opgeslagen voordat voorwaarden uit rijen bestonden, houdt een zoekopdracht die Meron niet in rijen kan opsplitsen als één **Zoekopdracht**-rij, die werkt zoals het zoekvak op headers.
 
 </PostSection>
 
@@ -86,7 +88,7 @@ Kies onder **Wanneer uitvoeren** wanneer een regel voor ontvangen mail actief wo
 - **Direct** wordt uitgevoerd wanneer nieuwe mail binnenkomt. Regels die de berichttekst controleren wachten tot deze is gedownload.
 - **Na binnenkomst** start de wachttijd zodra dit apparaat het nieuwe bericht ziet binnenkomen.
 - **Na het lezen** start de wachttijd zodra dit apparaat ziet dat het bericht van ongelezen naar gelezen verandert, inclusief wijzigingen die vanuit andere apps zijn gesynchroniseerd. Als je het weer als ongelezen markeert, vervalt de wachttijd. Opnieuw lezen start een nieuwe vertraging.
-- **Wanneer ouder dan** gebruikt de datum op de e-mail. Hieronder kan ook oudere mail vallen die al in je Inbox staat.
+- **Wanneer ouder dan** gebruikt de datum op de e-mail. Hieronder kan ook oudere mail vallen die al in je Inbox staat. Mail zonder leesbare datum wordt overgeslagen.
 
 Om inlogcodes op te ruimen, stel je **Onderwerp** in op **bevat** `Sign-in code`. Kies **Na het lezen**, stel de wachttijd in op **5 minuten** en kies **Verplaatsen naar → Prullenbak**. Voeg een **Van**-voorwaarde toe als je dit wilt beperken tot een specifieke dienst.
 
@@ -100,7 +102,9 @@ Om inlogcodes op te ruimen, stel je **Onderwerp** in op **bevat** `Sign-in code`
 
 Om nieuwsbrieven te archiveren, kies je de afzender of de map van de mailinglijst, kies je **Wanneer ouder dan**, stel je de leeftijd in op **30 dagen** en kies je **Verplaatsen naar → Archief**.
 
-Meron controleert regels tijdens het synchroniseren. Als het apparaat offline is of de app is gesloten wanneer een regel moet draaien, kan deze bij een latere synchronisatie worden uitgevoerd. De eerste download van een postvak start geen aankomst- of leestimers voor bestaande mail.
+Meron controleert regels tijdens het synchroniseren. Als het apparaat offline is of de app is gesloten wanneer een regel moet draaien, kan deze bij een latere synchronisatie worden uitgevoerd. Timers blijven behouden na een herstart. De eerste download van een postvak start geen aankomst- of leestimers voor bestaande mail.
+
+Voorwaarden en accounts worden gecontroleerd wanneer een regel aan de beurt is, dus als je een regel daarvóór bewerkt of uitschakelt, verandert wat hij doet. Regels na binnenkomst en na het lezen tellen alleen gebeurtenissen nadat je de regel hebt gemaakt, weer hebt ingeschakeld, er accounts aan hebt toegevoegd of de timing hebt gewijzigd. Elke vertraagde regel werkt hoogstens één keer per bericht. Zodra een actie in de wachtrij staat, probeert Meron die bij latere synchronisaties opnieuw als ze mislukt, tot vijf keer, en toont het mislukkingen in **Recente activiteit**.
 
 </PostSection>
 
@@ -113,12 +117,12 @@ Elke regel heeft minstens één actie nodig. Kies **Actie toevoegen** om acties 
 - **Tags toevoegen** past een of meer tags toe. Tags synchroniseren met je mailserver en werken samen met kolommen op het Kanban-bord.
 - **Markeren als gelezen** en **Ster toevoegen** werken het bericht in de huidige map bij.
 - **Kopiëren naar** voegt een kopie toe aan een andere map, inclusief mappen in andere accounts.
-- **Verplaatsen naar** verplaatst het bericht naar Archief, Prullenbak of een andere map, inclusief mappen in andere accounts. Automatische verplaatsingen naar de Prullenbak gebeuren zonder bevestigingsvenster.
+- **Verplaatsen naar** verplaatst het bericht naar Archief, Prullenbak of een andere map, inclusief mappen in andere accounts. Bij verplaatsen naar een ander account wordt het bericht daarheen gekopieerd en gaat het origineel daarna naar de Prullenbak. Automatische verplaatsingen naar de Prullenbak gebeuren zonder bevestigingsvenster.
 - **Doorsturen naar** stuurt het oorspronkelijke bericht als bijlage naar een of meer adressen.
 
 Meron stuurt door vanaf het account dat het bericht heeft ontvangen en verzendt de doorsturing tijdens het synchroniseren. Gebruik voor doorsturingen die ook werken wanneer Meron is gesloten de doorstuurinstellingen van je mailprovider.
 
-Op desktop kun je een map onder **Lokale mappen** selecteren voor **Kopiëren naar** of **Verplaatsen naar**. Bij kopiëren blijft het origineel op de server staan. Bij verplaatsen wordt eerst een kopie op je computer opgeslagen en gaat het origineel op de server daarna naar de Prullenbak.
+Op desktop kun je een map onder **Lokale mappen** selecteren voor **Kopiëren naar** of **Verplaatsen naar**, voor ontvangen of verzonden mail. Bij kopiëren blijft het origineel op de server staan. Bij verplaatsen wordt eerst een kopie op je computer opgeslagen en gecontroleerd, en gaat het origineel op de server daarna naar de Prullenbak. Zodra de Prullenbak op de server is geleegd, blijft het bericht op deze computer en in alle back-ups van Lokale mappen die je maakt.
 
 <BlogImage
   src="/screenshots/blog/meron-062-rule-actions.webp"
@@ -130,13 +134,29 @@ Op desktop kun je een map onder **Lokale mappen** selecteren voor **Kopiëren na
 
 </PostSection>
 
-<PostSection>
+<PostSection id="sent-mail">
 
 ## Mail ordenen die je verzendt
 
-Kies onder **Uitvoeren op** voor **Mail die ik verzend** om uitgaande mail te taggen, van een ster te voorzien of te kopiëren. Deze regels gebruiken header- en berichtstatusvoorwaarden. Zo kun je het adres van een klant selecteren met **Aan** en je berichten naar een projectmap kopiëren terwijl de originelen in Verzonden blijven staan.
+Kies onder **Uitvoeren op** voor **E-mail die ik verstuur** om uitgaande mail te taggen, van een ster te voorzien, te kopiëren of te verplaatsen. Deze regels gebruiken header- en berichtstatusvoorwaarden. Zo kun je het adres van een klant selecteren met **Aan** en je berichten naar een projectmap kopiëren terwijl de originelen in Verzonden blijven staan. Regels voor verzonden mail kunnen berichten niet als gelezen markeren of doorsturen.
 
-Regels voor verzonden mail worden direct uitgevoerd zodra nieuwe berichten in Verzonden verschijnen, inclusief berichten die vanuit een andere app zijn verzonden. Gebruik **Uitvoeren op bestaande mail** om een regel toe te passen op berichten die al in Verzonden zijn opgeslagen.
+Regels voor verzonden mail worden direct uitgevoerd zodra nieuwe berichten in Verzonden verschijnen, inclusief berichten die vanuit een andere app zijn verzonden. Mail die al in Verzonden stond toen de map voor het eerst werd gedownload, telt niet als nieuw verzonden. Gebruik **Uitvoeren op bestaande e-mail** om een regel toe te passen op berichten die al in Verzonden zijn opgeslagen. Regels voor ontvangen mail worden nooit op Verzonden uitgevoerd, en regels voor verzonden mail nergens anders.
+
+### Verzonden mail naar een ander account verplaatsen
+
+Als een account weinig opslagruimte heeft, kan een regel voor verzonden mail wat je verstuurt verplaatsen naar een map in een ander account, zoals de map Verzonden van een archiefaccount, of op desktop naar een map onder **Lokale mappen**. Hij kan verzonden mail niet binnen het eigen account verplaatsen, en ook niet naar Archief of Prullenbak.
+
+Zet bij verplaatsen naar een ander e-mailaccount **Van toepassing op** op **Geselecteerde accounts** en kies alleen de accounts waaruit je wilt verplaatsen, zonder het account waarnaar je verplaatst. Meron schakelt geen regels in die verzonden mail terug zouden verplaatsen naar een account waar die vandaan kwam, zoals van het ene account naar het andere en weer terug.
+
+Meron verwijdert het origineel nooit definitief. In plaats daarvan:
+
+1. Kopieert het het volledige bericht zoals het is verzonden, zodat de headers Message-ID, In-Reply-To en References, de inhoud en de bijlagen ongewijzigd blijven en het in hetzelfde gesprek blijft.
+2. Leest het de kopie terug uit de bestemming. Als het kopiëren of deze controle mislukt, blijft het origineel in Verzonden, verschijnt de fout in **Recente activiteit** en probeert Meron het opnieuw bij latere synchronisaties.
+3. Verplaatst het het origineel naar de Prullenbak van dat account. Het opschonen van de Prullenbak door je provider, of het zelf legen van de Prullenbak, maakt de ruimte vrij.
+
+Vóór elke poging zoekt Meron naar een kopie die al in de bestemming staat, zodat een verbroken verbinding of herstart geen dubbel bericht oplevert. Berichten zonder Message-ID kunnen niet op deze manier worden gecontroleerd, dus Meron verplaatst ze niet en vermeldt dit in **Recente activiteit**.
+
+De regel ziet alleen mail die in Verzonden verschijnt, dus je provider of Meron moet daar een kopie opslaan wanneer je verstuurt.
 
 </PostSection>
 

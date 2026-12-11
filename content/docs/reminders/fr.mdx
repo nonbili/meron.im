@@ -1,0 +1,57 @@
+---
+title: "Rappels de calendrier et de tâches"
+summary: "Quand Meron vous rappelle vos événements et tâches, comment modifier les alertes, et comment les rappels fonctionnent sur chaque plateforme."
+section: "Calendrier et tâches"
+order: 1
+---
+
+<PostSection>
+
+Meron affiche des notifications sur votre appareil pour les événements de calendrier à venir et pour les tâches que vous n'avez pas terminées. Choisir un rappel ouvre Meron.
+
+## Quand les rappels apparaissent
+
+- **Les événements avec horaire** déclenchent une alerte 10 minutes avant leur début. Modifiez ce délai sous **Paramètres → Calendriers et tâches → Alerte par défaut**, ou choisissez **Aucune** pour la désactiver.
+- **Les événements sur la journée entière** déclenchent une alerte à 9 h le jour même. Sous **Alerte par défaut (journée entière)**, choisissez plutôt 1 ou 2 jours ou 1 semaine avant, à 9 h, ou **Aucune**.
+- **Les tâches avec une date d'échéance** vous sont rappelées à 9 h, heure locale, ce jour-là.
+- **Les tâches avec une heure d'échéance** vous sont rappelées à cette heure, y compris à minuit.
+
+Pour un événement précis, définissez **Alerte** et **Deuxième alerte** dans l'éditeur d'événement. Les événements avec horaire peuvent déclencher une alerte entre l'heure de début et jusqu'à 2 jours avant. Les événements sur la journée entière proposent les mêmes choix que l'alerte par défaut pour la journée entière. Faire passer un événement d'avec horaire à journée entière, ou l'inverse, rétablit ses alertes par défaut.
+
+Lorsque vous acceptez une invitation, ce sont vos alertes qui s'appliquent, et non celles définies par l'organisateur.
+
+</PostSection>
+
+<PostSection>
+
+## Heures des tâches
+
+Dans l'éditeur de tâche, vous pouvez ajouter une heure facultative à côté de la date d'échéance. Effacer l'heure conserve la date. Une tâche avec une heure est en retard dès que cette heure est passée. Une tâche avec seulement une date devient en retard le lendemain.
+
+</PostSection>
+
+<PostSection>
+
+## Comment Meron tient les rappels à jour
+
+Meron met à jour les rappels dès que vous terminez ou supprimez un élément, retirez sa date ou le reprogrammez. Modifier uniquement le titre ou les notes conserve le rappel. Les événements récurrents vous rappellent chaque occurrence. Modifier les alertes d'un événement reprogramme les rappels à venir sans répéter ceux que vous avez déjà reçus, et chacune des deux alertes est suivie séparément.
+
+Meron se souvient des rappels qu'il a déjà affichés, même après un redémarrage, pour que vous ne les voyiez pas deux fois.
+
+- **Rattrapage :** si Meron n'était pas en cours d'exécution au moment d'un rappel, il affiche au démarrage les rappels datant jusqu'à un jour plus tôt. Il ignore les événements déjà terminés, ainsi que les éléments dont l'heure a été définie après le moment où le rappel aurait dû apparaître.
+- **Événements nouveaux ou reprogrammés :** si toutes les heures d'alerte d'un événement sont déjà passées, Meron vous le rappelle une seule fois, à son début.
+- **Première utilisation :** lorsque vous commencez à utiliser les rappels ou activez les notifications, Meron commence par les rappels à venir et n'affiche pas les plus anciens.
+
+</PostSection>
+
+<PostSection>
+
+## Sur chaque plateforme
+
+Sur Android et iOS, autorisez les notifications pour Meron afin de recevoir les rappels.
+
+- **Ordinateur :** Meron vérifie les rappels toutes les 30 secondes tant qu'il est en cours d'exécution, y compris lorsqu'il se trouve uniquement dans la barre d'état système.
+- **Android :** Meron programme les rappels indépendamment de la synchronisation du courrier, ils fonctionnent donc sans connexion réseau. Il vérifie que chaque élément est toujours à échéance avant de l'afficher, et conserve les rappels après un redémarrage ou un changement de fuseau horaire. Android peut retarder les rappels pour économiser la batterie. Vous pouvez couper le canal de notification **Rappels** sans couper celui du courrier.
+- **iOS :** Meron programme jusqu'à 64 rappels pour les 30 prochains jours. Il les actualise lorsque vous ouvrez Meron, après des modifications et des synchronisations du courrier, et pendant l'actualisation en arrière-plan. Les rappels programmés apparaissent même lorsque Meron est suspendu, mais les rappels plus lointains ne sont ajoutés que lors de l'actualisation de la liste.
+
+</PostSection>

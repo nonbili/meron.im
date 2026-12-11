@@ -1,0 +1,90 @@
+---
+title: "DavMail で Exchange アカウントを使う"
+summary: "Outlook on the web しか提供されていない Exchange アカウントでも、DavMail をローカルの IMAP・SMTP ゲートウェイとして動かせば Meron で使えます。"
+section: "アカウント"
+order: 1
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Meron は IMAP と SMTP でメールに接続します。多くの組織では Microsoft Exchange の IMAP と SMTP が無効化またはブロックされており、HTTPS 経由の Outlook on the web (OWA) と Exchange Web Services (EWS) しか使えません。[DavMail](https://davmail.sourceforge.net/) はこのギャップを埋めるツールです。お使いのコンピューター上で動作し、EWS で Exchange と通信して、Meron が接続できる IMAP と SMTP を自分のマシン上で提供します。
+
+```text
+Meron  ──IMAP/SMTP (this computer)──▶  DavMail  ──EWS over HTTPS──▶  Exchange
+```
+
+この構成は、IMAP と SMTP のポートをすべてブロックしているオンプレミスの Exchange サーバーで動作確認済みです。
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## DavMail をインストールする
+
+ほとんどの Linux ディストリビューションには DavMail のパッケージがあります。たとえば `apt install davmail` や `dnf install davmail` でインストールできます。Windows と macOS では、[DavMail のサイト](https://davmail.sourceforge.net/download.html)からダウンロードしてください。
+
+## DavMail を設定する
+
+次のような `davmail.properties` ファイルを保存し、`mail.example.org` を組織の Exchange サーバーに置き換えます。
+
+```properties
+davmail.server=true
+davmail.mode=EWS
+# The EWS endpoint. The /owa/ address also works, but its form-based
+# sign-in is less reliable.
+davmail.url=https://mail.example.org/EWS/Exchange.asmx
+
+# Ports only this computer can reach
+davmail.imapPort=1143
+davmail.smtpPort=1025
+davmail.allowRemote=false
+davmail.bindAddress=127.0.0.1
+
+# Approximate message sizes make folder lists much faster over EWS.
+davmail.imapAlwaysApproxMsgSize=true
+# Lets Meron receive new mail right away instead of checking periodically.
+davmail.imapIdleDelay=1
+```
+
+`davmail /path/to/davmail.properties` で起動します。常に動かしておくには、サービスとして起動してください。Linux では、`ExecStart=/usr/bin/davmail %h/.davmail.properties` を指定した systemd のユーザーユニットが便利です。
+
+</PostSection>
+
+<PostSection>
+
+## Meron でアカウントを追加する
+
+コンピューター上で動いているゲートウェイは Meron が自動検出できないため、メールアカウントを追加するときにサーバー設定を手動で入力します。
+
+- <Strong>受信 (IMAP):</Strong> サーバー `127.0.0.1`、ポート `1143`、暗号化<Strong>なし</Strong>。
+- <Strong>送信 (SMTP):</Strong> サーバー `127.0.0.1`、ポート `1025`、暗号化<Strong>なし</Strong>。
+- <Strong>ユーザー名:</Strong> メールアドレス。Outlook on the web に `DOMAIN\user` の形式でサインインしている場合はその形式を使います。両方のサーバーで同じものを使ってください。
+- <Strong>パスワード:</Strong> Exchange のパスワード。両方のサーバーで使います。
+
+この場合、暗号化なしでも安全です。これらの接続はコンピューターの外に出ることがなく、DavMail は HTTPS で Exchange に接続します。DavMail はパスワードを Exchange に渡すだけで、パスワードを保存するのは Meron だけです。
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## トラブルシューティング
+
+### メールの受信が遅い、または Meron に「Could not connect… retrying」と表示される
+
+DavMail はヘッダーを表示するために各メッセージ全体を Exchange からダウンロードするため、大きなフォルダーの同期には IMAP で直接接続する場合よりもずっと時間がかかります。Meron がデフォルトで各フォルダーに割り当てる 30 秒を超えることがあり、その場合はログに `sync <folder>: timed out after 30s` と表示されます。
+
+`MERON_SYNC_TIMEOUT` 環境変数で、各フォルダーに割り当てる時間を秒単位で延ばせます。たとえば、Meron を起動する前に `MERON_SYNC_TIMEOUT=300` を設定します。Flatpak の場合は次のとおりです。
+
+```sh
+flatpak override --user jp.nonbili.meron --env=MERON_SYNC_TIMEOUT=300
+```
+
+### Outlook on the web ではサインインできるのに Meron ではできない
+
+ユーザー名を `DOMAIN\user` の形式で試してください。また、`davmail.url` の末尾が `/owa/` ではなく `/EWS/Exchange.asmx` になっていることを確認してください。`davmail.logFilePath` で設定する DavMail のログで、Exchange の応答を確認できます。
+
+### カレンダーと連絡先
+
+この構成はメールのみが対象です。DavMail は Exchange のカレンダーと連絡先も提供できますが、Meron は DavMail 経由ではそれらを使用しません。
+
+</PostSection>

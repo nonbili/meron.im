@@ -51,7 +51,7 @@ Meron pārbauda pastu, kas jau ir saglabāts šajā ierīcē. Saņemtā pasta k�
 
 </PostSection>
 
-<PostSection>
+<PostSection id="choose-what-matches">
 
 ## Izvēlieties, kam jāatbilst
 
@@ -67,13 +67,15 @@ Lai atzīmētu pastu ar birkām, izmantojot ligzdotu UN/VAI loģiku, piemēram, 
 
 Saņemtā pasta kārtulas var darboties ar pastu, kas pienāk jebkurā šajā ierīcē sinhronizētā mapē, izņemot Nosūtītie, Melnraksti, Miskaste un Surogātpasts. Izmantojiet **Mape**, lai atlasītu mapi, kurā jūsu pasta pakalpojumu sniedzējs ievieto ziņojumus.
 
-**Saturs** un **Temats vai saturs** gaida ziņojuma lejupielādi. Meron izlaiž ziņojumus, kuru saturs tā arī netiek lejupielādēts vai kuru šifrēto saturu nevar atvērt, arī negatīvos salīdzinājumos.
+**Saturs** un **Temats vai saturs** gaida ziņojuma lejupielādi. Sinhronizācija lejupielādē saturu, ko šīs kārtulas gaida, tāpēc **Nekavējoties** nozīmē — tiklīdz saturs ir saņemts. Kad kāda **Nekavējoties** kārtula pārbauda saturu, arī pārējās šī konta **Nekavējoties** kārtulas to gaida, tāpēc tās joprojām darbojas kopā un pēc kārtas. Meron izlaiž ziņojumus, kuru saturs tā arī netiek lejupielādēts vai kuru šifrēto saturu nevar atvērt, arī negatīvos salīdzinājumos. Nosūtītā pasta kārtulas nevar pārbaudīt saturu.
 
 ### Šabloni un teksta opcijas
 
-**atbilst šablonam** un **neatbilst šablonam** visu vērtību apstrādā kā vienu reģistrnejutīgu regulāro izteiksmi. Piemēram, `^order #\d{5}` atbilst tematam, kas sākas ar “order #”, kam seko pieci cipari. Komati ir šablona burtiska daļa. Saglabājot Meron pārbauda šablonu pareizību. Sintaksi un atbalstītās iespējas skatiet [Rust regulāro izteiksmju uzziņā](https://docs.rs/regex/latest/regex/#syntax).
+**atbilst šablonam** un **neatbilst šablonam** visu vērtību apstrādā kā vienu reģistrnejutīgu regulāro izteiksmi. Piemēram, `^order #\d{5}` atbilst tematam, kas sākas ar “order #”, kam seko pieci cipari. Komati ir šablona burtiska daļa. **No** tiek salīdzināts ar sūtītāja vārdu, adresi un abiem kopā formā `Name <address>`. **Kam** tādā pašā veidā pārbauda katru Kam un kopijas (Cc) saņēmēju, bet **Pielikuma nosaukums** pārbauda katra pielikuma faila nosaukumu. Saglabājot Meron pārbauda šablonu pareizību. Šabloni neatbalsta apskates (lookaround) konstrukcijas un atpakaļatsauces. Sintaksi un atbalstītās iespējas skatiet [Rust regulāro izteiksmju uzziņā](https://docs.rs/regex/latest/regex/#syntax).
 
-Izmantojiet **Ignorēt diakritiskās zīmes**, lai teksta salīdzinājumā vai šablonā tādu tekstu kā “Łódź” salīdzinātu ar `lodz`. Laukos **Saturs** un **Temats vai saturs** izmantojiet **Izlaist citēto tekstu**, lai neiekļautu atbildēs citētos iepriekšējos ziņojumus. Pārsūtītajos ziņojumos Meron saglabā citēto saturu.
+Izmantojiet **Ignorēt diakritiskās zīmes**, lai teksta salīdzinājumā vai šablonā tādu tekstu kā “Łódź” salīdzinātu ar `lodz` vai “Straße” ar `strasse`. Laukos **Saturs** un **Temats vai saturs** izmantojiet **Izlaist citēto tekstu**, lai pārbaudītu tikai to, ko uzrakstīja sūtītājs, neiekļaujot atbildēs citētos iepriekšējos ziņojumus un ar `>` citētās rindas atbildēs teksta starpā. Pārsūtītajos ziņojumos Meron saglabā citēto saturu, jo tieši to tie nodod tālāk.
+
+Kārtula, kas saglabāta, pirms nosacījumi kļuva par rindām, jebkuru meklēšanu, ko Meron nevar sadalīt rindās, saglabā kā vienu rindu **Meklēšana**, kas darbojas tāpat kā meklēšanas lodziņš galvenēs.
 
 </PostSection>
 
@@ -86,7 +88,7 @@ Sadaļā **Kad palaist** izvēlieties, kad saņemtā pasta kārtula stājas spē
 - **Nekavējoties** darbojas, kad pienāk jauns pasts. Kārtulas, kas pārbauda saturu, gaida tā lejupielādi.
 - **Pēc saņemšanas** sāk gaidīšanu brīdī, kad šī ierīce pamana jaunā ziņojuma saņemšanu.
 - **Pēc izlasīšanas** sāk gaidīšanu brīdī, kad šī ierīce redz, ka ziņojums no nelasīta kļūst par lasītu, tostarp pēc izmaiņām, kas sinhronizētas no citām lietotnēm. Atzīmējot to kā nelasītu, gaidīšana tiek atcelta. Lasot vēlreiz, sākas jauna aizkave.
-- **Kad vecāks par** izmanto e-pasta datumu. Tas var ietvert arī vecāku pastu, kas jau atrodas Iesūtnē.
+- **Kad vecāks par** izmanto e-pasta datumu. Tas var ietvert arī vecāku pastu, kas jau atrodas Iesūtnē. Pasts bez nolasāma datuma tiek izlaists.
 
 Lai iztīrītu pierakstīšanās kodus, iestatiet **Temats** uz **satur** `Sign-in code`. Izvēlieties **Pēc izlasīšanas**, iestatiet gaidīšanu uz **5 minūtes** un izvēlieties **Pārvietot uz → Miskaste**. Pievienojiet nosacījumu **No**, ja vēlaties to ierobežot ar konkrētu pakalpojumu.
 
@@ -100,7 +102,9 @@ Lai iztīrītu pierakstīšanās kodus, iestatiet **Temats** uz **satur** `Sign-
 
 Lai arhivētu jaunumus, norādiet sūtītāju vai adresātu saraksta mapi, izvēlieties **Kad vecāks par**, iestatiet vecumu uz **30 dienas** un izvēlieties **Pārvietot uz → Arhīvs**.
 
-Meron pārbauda kārtulas sinhronizācijas laikā. Ja brīdī, kad kārtulai jānostrādā, ierīce ir bezsaistē vai lietotne ir aizvērta, tā var nostrādāt nākamajā sinhronizācijā. Sākotnējā pastkastes lejupielāde nesāk saņemšanas vai izlasīšanas taimerus esošajam pastam.
+Meron pārbauda kārtulas sinhronizācijas laikā. Ja brīdī, kad kārtulai jānostrādā, ierīce ir bezsaistē vai lietotne ir aizvērta, tā var nostrādāt nākamajā sinhronizācijā. Taimeri saglabājas arī pēc restartēšanas. Sākotnējā pastkastes lejupielāde nesāk saņemšanas vai izlasīšanas taimerus esošajam pastam.
+
+Nosacījumi un konti tiek pārbaudīti brīdī, kad kārtulai jānostrādā, tāpēc, ja pirms tam kārtulu rediģējat vai izslēdzat, mainās arī tas, ko tā dara. Saņemšanas un izlasīšanas kārtulas ņem vērā tikai notikumus pēc tam, kad kārtulu izveidojat, atkal ieslēdzat, pievienojat tai kontus vai maināt tās laiku. Katra aizkavētā kārtula ar vienu ziņojumu darbojas ne vairāk kā vienreiz. Kad darbība ir ievietota rindā, Meron to neveiksmes gadījumā mēģina atkārtot nākamajās sinhronizācijās līdz piecām reizēm un kļūdas parāda sadaļā **Nesenās darbības**.
 
 </PostSection>
 
@@ -113,12 +117,12 @@ Katrai kārtulai nepieciešama vismaz viena darbība. Izvēlieties **Pievienot d
 - **Pievienot birkas** piešķir vienu vai vairākas birkas. Birkas sinhronizējas ar jūsu pasta serveri un darbojas kopā ar Kanban tāfeles kolonnām.
 - **Atzīmēt kā lasītu** un **Pievienot zvaigznīti** atjaunina ziņojumu tā pašreizējā mapē.
 - **Kopēt uz** pievieno kopiju citā mapē, tostarp citu kontu mapēs.
-- **Pārvietot uz** pārvieto ziņojumu uz Arhīvu, Miskasti vai citu mapi, tostarp citu kontu mapēm. Automātiska pārvietošana uz Miskasti notiek bez apstiprinājuma pieprasījuma.
+- **Pārvietot uz** pārvieto ziņojumu uz Arhīvu, Miskasti vai citu mapi, tostarp citu kontu mapēm. Pārvietojot uz citu kontu, ziņojums tiek tur nokopēts, un pēc tam oriģināls tiek pārvietots uz Miskasti. Automātiska pārvietošana uz Miskasti notiek bez apstiprinājuma pieprasījuma.
 - **Pārsūtīt uz** nosūta sākotnējo ziņojumu kā pielikumu vienai vai vairākām adresēm.
 
 Meron pārsūta no konta, kas saņēma ziņojumu, un nosūta pārsūtījumu sinhronizācijas laikā. Lai pārsūtīšana darbotos arī tad, kad Meron ir aizvērts, izmantojiet pasta pakalpojumu sniedzēja pārsūtīšanas iestatījumus.
 
-Datorā darbībai **Kopēt uz** vai **Pārvietot uz** varat izvēlēties mapi sadaļā **Vietējās mapes**. Kopēšana saglabā oriģinālu serverī. Pārvietošana vispirms saglabā kopiju jūsu datorā un pēc tam pārvieto servera oriģinālu uz Miskasti.
+Datorā darbībai **Kopēt uz** vai **Pārvietot uz** varat izvēlēties mapi sadaļā **Vietējās mapes** gan saņemtajam, gan nosūtītajam pastam. Kopēšana saglabā oriģinālu serverī. Pārvietošana vispirms saglabā kopiju jūsu datorā un to pārbauda, un tikai pēc tam pārvieto servera oriģinālu uz Miskasti. Kad servera Miskaste ir iztukšota, ziņojums paliek šajā datorā un visās jūsu izveidotajās Vietējo mapju rezerves kopijās.
 
 <BlogImage
   src="/screenshots/blog/meron-062-rule-actions.webp"
@@ -130,13 +134,29 @@ Datorā darbībai **Kopēt uz** vai **Pārvietot uz** varat izvēlēties mapi sa
 
 </PostSection>
 
-<PostSection>
+<PostSection id="sent-mail">
 
 ## Sakārtojiet nosūtīto pastu
 
-Sadaļā **Palaist** izvēlieties **Nosūtītais pasts**, lai izejošajam pastam pievienotu birkas, zvaigznīti vai nokopētu to. Šīs kārtulas izmanto galvenes un ziņojuma stāvokļa nosacījumus. Piemēram, salīdziniet klienta adresi laukā **Kam** un kopējiet ziņojumus projekta mapē, oriģinālus saglabājot mapē Nosūtītie.
+Sadaļā **Palaist** izvēlieties **Nosūtītais pasts**, lai izejošajam pastam pievienotu birkas, zvaigznīti, nokopētu vai pārvietotu to. Šīs kārtulas izmanto galvenes un ziņojuma stāvokļa nosacījumus. Piemēram, salīdziniet klienta adresi laukā **Kam** un kopējiet ziņojumus projekta mapē, oriģinālus saglabājot mapē Nosūtītie. Nosūtītā pasta kārtulas nevar atzīmēt ziņojumus kā lasītus vai tos pārsūtīt.
 
-Nosūtītā pasta kārtulas darbojas nekavējoties, kad mapē Nosūtītie parādās jauni ziņojumi, tostarp no citas lietotnes nosūtītie. Izmantojiet **Palaist esošajam pastam**, lai kārtulu lietotu ziņojumiem, kas jau glabājas mapē Nosūtītie.
+Nosūtītā pasta kārtulas darbojas nekavējoties, kad mapē Nosūtītie parādās jauni ziņojumi, tostarp no citas lietotnes nosūtītie. Pasts, kas jau atrodas mapē Nosūtītie, kad mape tiek lejupielādēta pirmo reizi, netiek uzskatīts par tikko nosūtītu. Izmantojiet **Palaist esošajam pastam**, lai kārtulu lietotu ziņojumiem, kas jau glabājas mapē Nosūtītie. Saņemtā pasta kārtulas nekad nedarbojas mapē Nosūtītie, un nosūtītā pasta kārtulas nekad nedarbojas citur.
+
+### Nosūtītā pasta pārvietošana uz citu kontu
+
+Ja kontam ir maz krātuves, nosūtītā pasta kārtula var pārvietot jūsu nosūtītos ziņojumus uz mapi citā kontā, piemēram, uz arhīva konta mapi Nosūtītie, vai datorā uz mapi sadaļā **Vietējās mapes**. Tā nevar pārvietot nosūtīto pastu tā paša konta ietvaros, kā arī uz Arhīvu vai Miskasti.
+
+Pārvietojot uz citu pasta kontu, iestatiet **Attiecas uz** uz **Atlasītie konti** un izvēlieties tikai tos kontus, no kuriem pārvietot, neiekļaujot kontu, uz kuru pārvietojat. Meron neieslēgs kārtulas, kas pārvietotu nosūtīto pastu atpakaļ uz kontu, no kura tas nāca, piemēram, no viena konta uz otru un atpakaļ.
+
+Meron nekad neizdzēš oriģinālu neatgriezeniski. Tā vietā tas:
+
+1. Nokopē visu ziņojumu tieši tādu, kāds tas tika nosūtīts, tāpēc tā Message-ID, In-Reply-To un References galvenes, saturs un pielikumi nemainās un tas paliek tajā pašā sarunā.
+2. Nolasa kopiju no galamērķa. Ja kopēšana vai šī pārbaude neizdodas, oriģināls paliek mapē Nosūtītie, kļūda parādās sadaļā **Nesenās darbības**, un Meron mēģina vēlreiz nākamajās sinhronizācijās.
+3. Pārvieto oriģinālu uz šī konta Miskasti. Vietu atbrīvo jūsu pakalpojumu sniedzēja Miskastes tīrīšana vai Miskastes iztukšošana pašam.
+
+Pirms katra mēģinājuma Meron pārbauda, vai galamērķī jau nav kopijas, tāpēc pārtraukts savienojums vai restartēšana nerada dublikātu. Ziņojumus bez Message-ID šādi pārbaudīt nevar, tāpēc Meron tos nepārvieto un to atzīmē sadaļā **Nesenās darbības**.
+
+Kārtula redz tikai pastu, kas parādās mapē Nosūtītie, tāpēc, sūtot ziņojumu, jūsu pakalpojumu sniedzējam vai Meron ir jāsaglabā tā kopija tur.
 
 </PostSection>
 

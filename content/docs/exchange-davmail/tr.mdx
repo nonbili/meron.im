@@ -1,0 +1,90 @@
+---
+title: "DavMail ile Exchange hesapları"
+summary: "Yalnızca web üzerinde Outlook sunan bir Exchange hesabını, DavMail'i yerel bir IMAP ve SMTP ağ geçidi olarak çalıştırarak kullanın."
+section: "Hesaplar"
+order: 1
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Meron e-postalara IMAP ve SMTP üzerinden bağlanır. Pek çok kuruluş Microsoft Exchange'i IMAP ve SMTP kapalı veya engellenmiş olarak çalıştırır; geriye yalnızca HTTPS üzerinden web üzerinde Outlook (OWA) ve Exchange Web Services (EWS) kalır. [DavMail](https://davmail.sourceforge.net/) bu boşluğu doldurur. Bilgisayarınızda çalışır, Exchange ile EWS üzerinden konuşur ve Meron'un bağlanması için kendi makinenizde IMAP ve SMTP sunar.
+
+```text
+Meron  ──IMAP/SMTP (this computer)──▶  DavMail  ──EWS over HTTPS──▶  Exchange
+```
+
+Bu kurulum, tüm IMAP ve SMTP bağlantı noktalarını engelleyen şirket içi bir Exchange sunucusuyla test edilmiştir.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## DavMail'i yükleyin
+
+Çoğu Linux dağıtımı DavMail'i paket olarak sunar; örneğin `apt install davmail` veya `dnf install davmail`. Windows ve macOS için [DavMail sitesinden](https://davmail.sourceforge.net/download.html) indirin.
+
+## DavMail'i yapılandırın
+
+`mail.example.org` yerine kuruluşunuzun Exchange sunucusunu yazarak aşağıdakine benzer bir `davmail.properties` dosyası kaydedin:
+
+```properties
+davmail.server=true
+davmail.mode=EWS
+# The EWS endpoint. The /owa/ address also works, but its form-based
+# sign-in is less reliable.
+davmail.url=https://mail.example.org/EWS/Exchange.asmx
+
+# Ports only this computer can reach
+davmail.imapPort=1143
+davmail.smtpPort=1025
+davmail.allowRemote=false
+davmail.bindAddress=127.0.0.1
+
+# Approximate message sizes make folder lists much faster over EWS.
+davmail.imapAlwaysApproxMsgSize=true
+# Lets Meron receive new mail right away instead of checking periodically.
+davmail.imapIdleDelay=1
+```
+
+`davmail /path/to/davmail.properties` komutuyla başlatın. Sürekli çalışmasını istiyorsanız bir hizmet olarak başlatın. Linux'ta `ExecStart=/usr/bin/davmail %h/.davmail.properties` içeren bir systemd kullanıcı birimi iyi çalışır.
+
+</PostSection>
+
+<PostSection>
+
+## Hesabı Meron'a ekleyin
+
+Bir e-posta hesabı ekleyin ve sunucu ayarlarını elle girin, çünkü Meron bilgisayarınızda çalışan bir ağ geçidini algılayamaz.
+
+- **Gelen (IMAP):** sunucu `127.0.0.1`, bağlantı noktası `1143`, şifreleme **Yok**.
+- **Giden (SMTP):** sunucu `127.0.0.1`, bağlantı noktası `1025`, şifreleme **Yok**.
+- **Kullanıcı Adı:** e-posta adresiniz ya da web üzerinde Outlook'ta bu şekilde oturum açıyorsanız `DOMAIN\user`. Her iki sunucu için de aynısını kullanın.
+- **Şifre:** her iki sunucu için de Exchange şifreniz.
+
+Burada şifreleme kullanmamak güvenlidir. Bu bağlantılar bilgisayarınızdan hiç çıkmaz ve DavMail, Exchange'e HTTPS üzerinden bağlanır. DavMail şifrenizi Exchange'e iletir; şifreyi yalnızca Meron saklar.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Sorun giderme
+
+### E-postalar yavaş geliyor veya Meron “Bağlanılamadı… yeniden deneniyor” gösteriyor
+
+DavMail, başlıklarını göstermek için her iletinin tamamını Exchange'den indirir; bu yüzden büyük bir klasörü senkronize etmek, doğrudan IMAP bağlantısına göre çok daha uzun sürer. Bu süre Meron'un varsayılan olarak her klasöre tanıdığı 30 saniyeyi aşabilir ve günlükte `sync <folder>: timed out after 30s` görünür.
+
+`MERON_SYNC_TIMEOUT` ortam değişkeniyle her klasöre saniye cinsinden daha fazla süre verin. Örneğin Meron'u başlatmadan önce `MERON_SYNC_TIMEOUT=300` ayarlayın. Flatpak için:
+
+```sh
+flatpak override --user jp.nonbili.meron --env=MERON_SYNC_TIMEOUT=300
+```
+
+### Oturum açma Meron'da başarısız oluyor ama web üzerinde Outlook'ta çalışıyor
+
+Kullanıcı adınızı `DOMAIN\user` biçiminde deneyin ve `davmail.url` değerinin `/owa/` yerine `/EWS/Exchange.asmx` ile bittiğinden emin olun. `davmail.logFilePath` ile ayarlanan DavMail günlüğü, Exchange'in nasıl yanıt verdiğini gösterir.
+
+### Takvimler ve kişiler
+
+Bu kurulum yalnızca e-postayı kapsar. DavMail Exchange takvimlerini ve kişilerini de sunabilir, ancak Meron bunları DavMail üzerinden kullanmaz.
+
+</PostSection>

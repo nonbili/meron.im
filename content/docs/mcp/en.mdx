@@ -1,0 +1,129 @@
+---
+title: "Connect an AI assistant"
+summary: "Let AI assistants on your computer search and read your mail over MCP, and choose exactly what each one may do."
+section: "AI assistants"
+order: 1
+---
+
+<PostSection>
+
+On desktop, Meron can share your mail and feeds with AI assistants and other MCP clients running on the same computer. You decide which accounts each assistant can read and whether it can organize mail, write drafts, send, delete, or change settings. MCP access is off until you turn it on, and works only while Meron is running.
+
+An assistant may send what it reads to its AI provider, even though it connects to Meron locally. Mail and feeds can also contain instructions written by anyone. Meron treats them as content: nothing in a message can approve an action or give an assistant more access.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Set up an assistant
+
+1. Open **Settings → MCP access** and turn on **Enable local MCP server**.
+2. Choose **Add a client** and enter a name for it.
+3. Under **Accounts this client can read**, choose the accounts. **Select all current accounts** selects the accounts you have now. Accounts added later need your approval. To include future accounts automatically, choose **All accounts, including future accounts**.
+4. Optionally, turn on [more permissions](#permissions).
+5. Choose **Create credential**, then copy the configuration into your assistant's MCP settings.
+
+Meron shows the credential only once. Give each assistant its own.
+
+The configuration looks like this, with your own credential:
+
+```json
+{
+  "mcpServers": {
+    "meron": {
+      "type": "http",
+      "url": "http://127.0.0.1:43827/mcp",
+      "headers": { "Authorization": "Bearer <credential>" }
+    }
+  }
+}
+```
+
+Each assistant has its own settings format, so copy the address and the `Authorization` header into its equivalent fields. The assistant needs to support HTTP MCP servers with a custom authorization header. Meron doesn't support sign-in with OAuth, connections from other computers or browsers, or stdio.
+
+</PostSection>
+
+<PostSection id="permissions">
+
+## Permissions
+
+Reading is included for the accounts you select. Reading a message doesn't mark it read. Every other permission is off until you turn it on:
+
+- **Organize** marks messages read or unread, stars, tags, archives, moves, or moves them to Trash, within one account at a time. Moving to Trash never deletes permanently.
+- **Drafts** creates new plain-text drafts and updates them, for you to review and send in Meron.
+- **Send** sends plain-text email, replies, and forwards.
+- **Permanently delete** deletes selected messages or empties Trash, skipping Trash.
+- **Manage accounts** shows every account's settings, adds IMAP/SMTP accounts with a password, and changes sender names, aliases, signatures, and other account preferences, including pausing sync. It doesn't give access to messages.
+- **Manage app settings** reads and changes supported app-wide preferences, such as the default signature. It doesn't give access to messages.
+- **Manage mail rules** lists, creates, edits, tests, and runs [mail rules](/docs/mail-rules). See [Mail rules](#mail-rules) below before turning it on.
+
+**Manage accounts**, **Manage app settings**, and **Manage mail rules** apply to the whole app, so you can turn them on without selecting any accounts. Changes made with them take effect right away, without asking. New accounts an assistant creates aren't added to its selected accounts unless it has **All accounts, including future accounts**. Meron never returns passwords or other credentials.
+
+To change what an assistant can do, choose **Edit client access**. Changes wait for any short operation already in progress, and can't undo one that has finished. Removing an account also removes it from every assistant's selected accounts, so adding it again doesn't restore access.
+
+</PostSection>
+
+<PostSection>
+
+## Approve sends and deletions
+
+For **Send** and **Permanently delete**, choose **Ask every time** or **Allow without asking**.
+
+With **Ask every time**, Meron shows each request in a dialog: the recipients, subject, and body of a message, or the exact messages to be deleted. Only you can approve it there. The assistant can't. Requests you don't answer expire after five minutes. Replies to encrypted mail are sent end-to-end encrypted, and only if every recipient has a key.
+
+An assistant running a [mail rule](#mail-rules) on existing mail asks the same way.
+
+</PostSection>
+
+<PostSection id="mail-rules">
+
+## Mail rules
+
+With **Manage mail rules**, an assistant can see all your rules, account names, email addresses, and folder names, and set up rules for any account, not only the ones it can read. Turn it on only for assistants you trust with mail across all your accounts.
+
+Once enabled, a rule acts during sync without asking you. It can tag, star, mark mail read, archive it, move it to Trash, move or copy it to another account, or forward it. A rule that moves or copies mail into an account the assistant can read can expose mail from your other accounts. A rule that forwards mail sends it without the **Send** permission or its approval.
+
+To keep this safe:
+
+- Rules an assistant creates start off. Review them in **Settings → Rules** and turn them on yourself.
+- **When it's older than** rules can act on mail you already have, so only you can turn them on, in Meron. An assistant can change one only by turning it off, so you review it again.
+- An assistant can test a rule to see which mail it would match without changing anything.
+- Running a rule on existing mail needs your approval in Meron. It runs only on the messages counted when you approve, and not if the rule changed in the meantime.
+
+</PostSection>
+
+<PostSection>
+
+## Set up accounts with an assistant
+
+With **Manage accounts** and **Manage app settings**, an assistant can help you move from another email app. It can read your old app's settings or backup, then add accounts and copy over sender names, aliases, signatures, and display preferences, one setting at a time.
+
+An assistant can add IMAP/SMTP accounts that use a password or app password, over a verified TLS or STARTTLS connection. It can't replace an existing account, change its server settings, or accept a certificate exception. Use Meron's own account dialog for those and for accounts that sign in with Google or Microsoft. Update-check preferences aren't available to assistants.
+
+</PostSection>
+
+<PostSection>
+
+## Credentials and activity
+
+If a credential is lost or exposed, choose **Replace credential** for that assistant. The old credential stops working immediately, and the assistant keeps its accounts and permissions once you paste in the new one. Choose **Revoke** to remove an assistant's access completely.
+
+Turning off **Enable local MCP server** stops the server and keeps your assistants' access for later. Any change to MCP access cancels approval requests that are still waiting.
+
+**Recent activity since launch** shows the last 100 requests: the assistant, what it did, the account, the time, and whether it succeeded. It never shows message content, subjects, recipients, searches, or credentials, and it's cleared when Meron quits.
+
+Meron keeps each assistant's access and a fingerprint of its credential in `mcp.json` in its settings folder, never the credential itself.
+
+</PostSection>
+
+<PostSection>
+
+## Security
+
+The server only accepts connections from this computer. It refuses requests from web pages, limits request size, and checks each assistant's current access every time it acts.
+
+## If the server doesn't start
+
+Meron uses port `43827`. If another program is already using it, turning on the server fails and Settings shows the error. Close the other program and try again, or choose another port in **Settings → MCP access**. Assistants then need the new address.
+
+</PostSection>

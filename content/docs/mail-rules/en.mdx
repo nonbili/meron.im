@@ -51,7 +51,7 @@ Meron checks mail already stored on this device. For a received-mail rule, it ch
 
 </PostSection>
 
-<PostSection>
+<PostSection id="choose-what-matches">
 
 ## Choose what matches
 
@@ -67,13 +67,15 @@ To tag mail using nested AND/OR logic such as `(A AND B) OR (C AND D)`, create o
 
 Received-mail rules can act on mail arriving in any folder this device syncs, except Sent, Drafts, Trash, and Junk. Use **Folder** to target a folder your provider files mail into.
 
-**Body** and **Subject or body** wait for the message to download. Meron skips messages whose bodies never download or whose encrypted content it cannot open, even for negative comparisons.
+**Body** and **Subject or body** wait for the message to download. Sync downloads the bodies these rules are waiting for, so **Right away** means as soon as the body arrives. Once a **Right away** rule checks the body, the other **Right away** rules for that account wait for it too, so they still run together and in order. Meron skips messages whose bodies never download or whose encrypted content it cannot open, even for negative comparisons. Sent-mail rules can't check the body.
 
 ### Patterns and text options
 
-**matches pattern** and **doesn't match pattern** treat the whole value as one case-insensitive regular expression. For example, `^order #\d{5}` matches a subject that starts with “order #” followed by five digits. Commas are literal parts of a pattern. Meron validates patterns when you save. For syntax and supported features, see the [Rust regex reference](https://docs.rs/regex/latest/regex/#syntax).
+**matches pattern** and **doesn't match pattern** treat the whole value as one case-insensitive regular expression. For example, `^order #\d{5}` matches a subject that starts with “order #” followed by five digits. Commas are literal parts of a pattern. **From** is checked against the sender's name, their address, and both together as `Name <address>`. **To** checks each To and Cc recipient the same way, and **Attachment name** checks each attachment's filename. Meron validates patterns when you save. Patterns don't support lookaround or backreferences. For syntax and supported features, see the [Rust regex reference](https://docs.rs/regex/latest/regex/#syntax).
 
-Use **Ignore accents** to match text such as “Łódź” with `lodz` in a text comparison or pattern. For **Body** and **Subject or body**, use **Skip quoted text** to leave out earlier messages quoted in replies. Meron keeps the quoted content of forwards.
+Use **Ignore accents** to match text such as “Łódź” with `lodz`, or “Straße” with `strasse`, in a text comparison or pattern. For **Body** and **Subject or body**, use **Skip quoted text** to check only what the sender wrote, leaving out earlier messages quoted in replies and lines quoted with `>` in inline answers. Meron keeps the quoted content of forwards, since that is what they pass on.
+
+A rule saved before conditions were rows keeps any search Meron can't split into rows as one **Search** row, which works like the search box does on headers.
 
 </PostSection>
 
@@ -86,7 +88,7 @@ Under **When to run**, choose when a received-mail rule acts. Enter a delay or a
 - **Right away** runs when new mail arrives. Rules that check the body wait for it to download.
 - **After it arrives** starts the wait when this device sees the new message arrive.
 - **After it's read** starts the wait when this device sees the message change from unread to read, including changes synced from other apps. Marking it unread cancels the wait. Reading it again starts a fresh delay.
-- **When it's older than** uses the date on the email. It can include older mail already in your Inbox.
+- **When it's older than** uses the date on the email. It can include older mail already in your Inbox. Mail without a readable date is skipped.
 
 To clear sign-in codes, set **Subject** to **contains** `Sign-in code`. Choose **After it's read**, set the wait to **5 minutes**, and choose **Move to → Trash**. Add a **From** condition if you want to limit it to a specific service.
 
@@ -100,7 +102,9 @@ To clear sign-in codes, set **Subject** to **contains** `Sign-in code`. Choose *
 
 To archive newsletters, match the sender or mailing list folder, choose **When it's older than**, set the age to **30 days**, and choose **Move to → Archive**.
 
-Meron checks rules during sync. If the device is offline or the app is closed when a rule is due, it can act on a later sync. The initial mailbox download does not start arrival or read timers for existing mail.
+Meron checks rules during sync. If the device is offline or the app is closed when a rule is due, it can act on a later sync. Timers survive restarts. The initial mailbox download does not start arrival or read timers for existing mail.
+
+Conditions and accounts are checked when a rule is due, so editing or turning off a rule before then changes what it does. Arrival and read rules only count events after you create the rule, turn it back on, add accounts to it, or change its timing. Each delayed rule acts at most once per message. Once an action is queued, Meron retries it on later syncs if it fails, up to five times, and shows failures in **Recent activity**.
 
 </PostSection>
 
@@ -113,12 +117,12 @@ Each rule needs at least one action. Choose **Add action** to combine actions, s
 - **Add tags** applies one or more tags. Tags sync to your mail server and work with Kanban board columns.
 - **Mark as read** and **Star** update the message in its current folder.
 - **Copy to** adds a copy to another folder, including folders in other accounts.
-- **Move to** moves the message to Archive, Trash, or another folder, including folders in other accounts. Automatic moves to Trash happen without a confirmation prompt.
+- **Move to** moves the message to Archive, Trash, or another folder, including folders in other accounts. A move to another account copies the message there, then moves the original to Trash. Automatic moves to Trash happen without a confirmation prompt.
 - **Forward to** sends the original message as an attachment to one or more addresses.
 
 Meron forwards from the account that received the message and sends the forward during sync. For forwarding that runs even when Meron is closed, use your mail provider's forwarding settings.
 
-On desktop, you can select a folder under **Local Folders** for **Copy to** or **Move to**. Copying keeps the original on the server. Moving saves a copy on your computer first and then moves the server original to Trash.
+On desktop, you can select a folder under **Local Folders** for **Copy to** or **Move to**, for received or sent mail. Copying keeps the original on the server. Moving saves a copy on your computer and checks it first, then moves the server original to Trash. Once the server's Trash is emptied, the message stays on this computer and in any Local Folders backups you make.
 
 <BlogImage
   src="/screenshots/blog/meron-062-rule-actions.webp"
@@ -130,13 +134,29 @@ On desktop, you can select a folder under **Local Folders** for **Copy to** or *
 
 </PostSection>
 
-<PostSection>
+<PostSection id="sent-mail">
 
 ## Organize mail you send
 
-Under **Run on**, choose **Mail I send** to tag, star, or copy outgoing mail. These rules use header and message-state conditions. For example, match a client's address with **To** and copy your messages to a project folder while keeping the originals in Sent.
+Under **Run on**, choose **Mail I send** to tag, star, copy, or move outgoing mail. These rules use header and message-state conditions. For example, match a client's address with **To** and copy your messages to a project folder while keeping the originals in Sent. Sent-mail rules can't mark messages read or forward them.
 
-Sent-mail rules run right away when new messages appear in Sent, including messages sent from another app. Use **Run on existing mail** to apply a rule to messages already stored in Sent.
+Sent-mail rules run right away when new messages appear in Sent, including messages sent from another app. Mail already in Sent when the folder first downloads doesn't count as newly sent. Use **Run on existing mail** to apply a rule to messages already stored in Sent. Received-mail rules never run on Sent, and sent-mail rules never run anywhere else.
+
+### Move sent mail to another account
+
+If an account has little storage, a sent-mail rule can move what you send to a folder in another account, such as the Sent folder of an archive account, or to a folder under **Local Folders** on desktop. It can't move sent mail within its own account, or to Archive or Trash.
+
+When moving to another mail account, set **Applies to** to **Selected accounts** and choose only the accounts to move from, leaving out the one you're moving to. Meron won't turn on rules that would move sent mail back into an account it came from, such as one account to another and back again.
+
+Meron never deletes the original permanently. Instead, it:
+
+1. Copies the whole message as sent, so its Message-ID, In-Reply-To and References headers, content, and attachments are unchanged, and it stays in the same conversation.
+2. Reads the copy back from the destination. If the copy or this check fails, the original stays in Sent, the error appears in **Recent activity**, and Meron tries again on later syncs.
+3. Moves the original to that account's Trash. Your provider's Trash cleanup, or emptying Trash yourself, frees the space.
+
+Before each try, Meron looks for a copy already in the destination, so a lost connection or restart doesn't create a duplicate. Messages without a Message-ID can't be checked this way, so Meron doesn't move them and notes this in **Recent activity**.
+
+The rule only sees mail that appears in Sent, so your provider or Meron needs to save a copy there when you send.
 
 </PostSection>
 

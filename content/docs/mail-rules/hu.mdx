@@ -14,14 +14,14 @@ A szabályok az eszközödön futnak, miközben a Meron szinkronizálja a levele
 ## Szabály létrehozása
 
 1. Nyisd meg a **Beállítások → Szabályok** menüpontot, és válaszd a **Szabály hozzáadása** lehetőséget.
-2. A **Futtatás ezen** alatt válaszd a **Beérkező levelek** vagy az **Általam küldött levelek** lehetőséget. Az **Érvényes erre** beállítással korlátozhatod a szabályt meghatározott fiókokra.
-3. A **Ha a levél megfelel** alatt használd a **Feltétel hozzáadása** gombot annak kiválasztásához, mely üzenetekre vonatkozzon a szabály. Ha több feltételt adsz hozzá, az **Egyezés** beállítással választhatod ki, hogy az összes vagy bármelyik feltételnek teljesülnie kell-e.
+2. A **Futtatás erre** alatt válaszd a **Fogadott levelek** vagy az **Elküldött levelek** lehetőséget. Az **Érvényes erre** beállítással korlátozhatod a szabályt meghatározott fiókokra.
+3. A **Ha a levél illeszkedik** alatt használd a **Feltétel hozzáadása** gombot annak kiválasztásához, mely üzenetekre vonatkozzon a szabály. Ha több feltételt adsz hozzá, az **Illeszkedés** beállítással választhatod ki, hogy az összes vagy bármelyik feltételnek teljesülnie kell-e.
 4. Bejövő levelek esetén a **Futtatás ideje** beállítással válaszd ki az időzítést.
-5. Az **Akkor** alatt válaszd a **Művelet hozzáadása** lehetőséget, és add meg, mit tegyen a Meron. Mentéshez válaszd a **Szabály hozzáadása** gombot.
+5. Az **Ezután** alatt válaszd a **Művelet hozzáadása** lehetőséget, és add meg, mit tegyen a Meron. Mentéshez válaszd a **Szabály hozzáadása** gombot.
 
 ### Példaszabály számlák címkézéséhez
 
-Bejövő leveleknél add hozzá: **Feladó** **tartalmazza** `billing@studio.example` és **Tárgy** **tartalmazza** `Invoice`. Állítsd az **Egyezés** értékét **Minden feltétel** opcióra, válaszd az **Azonnal** időzítést, majd a **Címkék hozzáadása** művelettel rendeld hozzá az `Invoices` címkét. A szabályt a Beérkezett mappában már meglévő számlákra is alkalmazhatod a [Futtatás a meglévő leveleken](#run-on-existing-mail) segítségével.
+Bejövő leveleknél add hozzá: **Feladó** **tartalmazza** `billing@studio.example` és **Tárgy** **tartalmazza** `Invoice`. Állítsd az **Illeszkedés** értékét **Minden feltétel** opcióra, válaszd az **Azonnal** időzítést, majd a **Címkék hozzáadása** művelettel rendeld hozzá az `Invoices` címkét. A szabályt a Beérkező levelek mappában már meglévő számlákra is alkalmazhatod a [Futtatás a meglévő leveleken](#run-on-existing-mail) segítségével.
 
 <BlogImage
   src="/screenshots/docs/mail-rules-editor.webp"
@@ -39,12 +39,12 @@ Bejövő leveleknél add hozzá: **Feladó** **tartalmazza** `billing@studio.exa
 
 A **Beállítások → Szabályok** menüpontban válaszd a **Futtatás a meglévő leveleken** lehetőséget egy engedélyezett szabály mellett. A Meron megszámolja az egyező üzeneteket, mielőtt bármilyen műveletet végrehajtana. Ellenőrizd a darabszámot, majd válaszd a **Futtatás** gombot a szabály azonnali alkalmazásához, akkor is, ha egyébként várakozna.
 
-A Meron az ezen az eszközön már tárolt leveleket ellenőrzi. Bejövő levelekre vonatkozó szabály esetén a Beérkezett mappát és a **Mappa** feltételekben megadott mappákat vizsgálja. Elküldött levelekre vonatkozó szabály esetén az Elküldött mappát ellenőrzi. Ha a szabály a levél törzsét is vizsgálja, a Meron jelzi, hány üzenetet hagyott ki, mert azok törzse még nem lett letöltve.
+A Meron az ezen az eszközön már tárolt leveleket ellenőrzi. Bejövő levelekre vonatkozó szabály esetén a Beérkező levelek mappát és a **Mappa** feltételekben megadott mappákat vizsgálja. Elküldött levelekre vonatkozó szabály esetén az Elküldött levelek mappát ellenőrzi. Ha a szabály a levél törzsét is vizsgálja, a Meron jelzi, hány üzenetet hagyott ki, mert azok törzse még nem lett letöltve.
 
 <BlogImage
   src="/screenshots/docs/mail-rules-run-preview.webp"
   darkSrc="/screenshots/docs/mail-rules-run-preview-dark.webp"
-  alt="Futtatás a meglévő leveleken megerősítés három egyező Beérkezett üzenettel és Futtatás gombbal"
+  alt="Futtatás a meglévő leveleken megerősítés három egyező üzenettel a Beérkező levelek mappában és Futtatás gombbal"
   width={2560}
   height={1600}
 />
@@ -55,25 +55,25 @@ A Meron az ezen az eszközön már tárolt leveleket ellenőrzi. Bejövő levele
 
 ## Válaszd ki, mire egyezzen
 
-Minden feltétel az üzenet egy részét ellenőrzi. Több feltétel esetén válaszd a **Minden feltétel** opciót, hogy minden sor teljesüljön, vagy a **Bármelyik feltétel** opciót, hogy legalább egy egyezzen. Ha üresen hagyod a feltételeket, a szabály a hatókörében lévő minden üzenetre illeszkedik.
+Minden feltétel az üzenet egy részét ellenőrzi. Több feltétel esetén válaszd a **Minden feltétel** opciót, hogy minden sor teljesüljön, vagy a **Bármely feltétel** opciót, hogy legalább egy egyezzen. Ha üresen hagyod a feltételeket, a szabály a hatókörében lévő minden üzenetre illeszkedik.
 
-- A **Feladó**, **Címzett**, **Tárgy**, **Törzs**, **Tárgy vagy törzs** és **Melléklet neve** mezők támogatják a **tartalmazza**, **nem tartalmazza**, **illeszkedik a mintára** és **nem illeszkedik a mintára** feltételeket. A **Feladó** a feladó nevét és címét is ellenőrzi. A **Címzett** a Címzett és a Másolat mezőt is vizsgálja.
-- A **Címke** és a **Mappa** segítségével meglévő címkét vagy mappát választhatsz ki, és az **egyenlő** vagy **nem egyenlő** feltétellel hasonlíthatod össze.
-- A **Van melléklet**, **Olvasatlan** és **Csillagozott** feltételek **Igen** vagy **Nem** értéket fogadnak el.
+- A **Feladó**, **Címzett**, **Tárgy**, **Szövegtörzs**, **Tárgy vagy szövegtörzs** és **Melléklet neve** mezők támogatják a **tartalmazza**, **nem tartalmazza**, **illeszkedik a mintára** és **nem illeszkedik a mintára** feltételeket. A **Feladó** a feladó nevét és címét is ellenőrzi. A **Címzett** a Címzett és a Másolat mezőt is vizsgálja.
+- A **Címke** és a **Mappa** segítségével meglévő címkét vagy mappát választhatsz ki, és az **egyenlő ezzel** vagy **nem egyenlő ezzel** feltétellel hasonlíthatod össze.
+- A **Van melléklete**, **Olvasatlan** és **Csillagozott** feltételek **Igen** vagy **Nem** értéket fogadnak el.
 
 A **Feladó**, **Címzett**, **Tárgy** és **Melléklet neve** mezőkben vesszővel elválasztva több értéket is megadhatsz, hogy bármelyikre illeszkedjen. Például a **Tárgy** **tartalmazza** `Invoice,Receipt` feltétel minden olyan tárgyra illeszkedik, amely bármelyik szót tartalmazza.
 
-Ha egymásba ágyazott ÉS/VAGY logikával szeretnél leveleket címkézni, például `(A ÉS B) VAGY (C ÉS D)`, hozz létre csoportonként egy-egy szabályt. Állítsd mindkét szabályban az **Egyezés** értékét **Minden feltétel** opcióra, és használd ugyanazokat a fiókokat, időzítést és címkét. Például rendeld a **Receipts** címkét a `billing@studio.example` címről érkező, mellékletet tartalmazó üzenetekhez, vagy az `orders@shop.example` címről érkező, `Receipt` tárgyú üzenetekhez.
+Ha egymásba ágyazott ÉS/VAGY logikával szeretnél leveleket címkézni, például `(A ÉS B) VAGY (C ÉS D)`, hozz létre csoportonként egy-egy szabályt. Állítsd mindkét szabályban az **Illeszkedés** értékét **Minden feltétel** opcióra, és használd ugyanazokat a fiókokat, időzítést és címkét. Például rendeld a **Receipts** címkét a `billing@studio.example` címről érkező, mellékletet tartalmazó üzenetekhez, vagy az `orders@shop.example` címről érkező, `Receipt` tárgyú üzenetekhez.
 
-A bejövő levelekre vonatkozó szabályok bármely, ezen az eszközön szinkronizált mappába érkező levélen működhetnek, kivéve az Elküldött, Piszkozatok, Kuka és Levélszemét mappákat. A **Mappa** feltétellel célba vehetsz olyan mappát is, ahová a szolgáltatód automatikusan rendezi a leveleket.
+A bejövő levelekre vonatkozó szabályok bármely, ezen az eszközön szinkronizált mappába érkező levélen működhetnek, kivéve az Elküldött levelek, Piszkozatok, Kuka és Kéretlen levelek mappákat. A **Mappa** feltétellel célba vehetsz olyan mappát is, ahová a szolgáltatód automatikusan rendezi a leveleket.
 
-A **Törzs** és a **Tárgy vagy törzs** feltételek megvárják az üzenet letöltését. A szinkronizálás letölti azokat a törzseket, amelyekre ezek a szabályok várnak, így az **Azonnal** azt jelenti, hogy amint megérkezik a törzs. Ha egy **Azonnal** szabály ellenőrzi a törzset, az adott fiók többi **Azonnal** szabálya is megvárja, így továbbra is együtt és sorrendben futnak. A Meron kihagyja azokat az üzeneteket, amelyek törzse soha nem töltődik le, vagy amelyek titkosított tartalmát nem tudja megnyitni, még tagadó összehasonlítások esetén is. Az elküldött levelekre vonatkozó szabályok nem tudják ellenőrizni a törzset.
+A **Szövegtörzs** és a **Tárgy vagy szövegtörzs** feltételek megvárják az üzenet letöltését. A szinkronizálás letölti azokat a törzseket, amelyekre ezek a szabályok várnak, így az **Azonnal** azt jelenti, hogy amint megérkezik a törzs. Ha egy **Azonnal** szabály ellenőrzi a törzset, az adott fiók többi **Azonnal** szabálya is megvárja, így továbbra is együtt és sorrendben futnak. A Meron kihagyja azokat az üzeneteket, amelyek törzse soha nem töltődik le, vagy amelyek titkosított tartalmát nem tudja megnyitni, még tagadó összehasonlítások esetén is. Az elküldött levelekre vonatkozó szabályok nem tudják ellenőrizni a törzset.
 
 ### Minták és szövegbeállítások
 
 Az **illeszkedik a mintára** és **nem illeszkedik a mintára** feltételek a teljes értéket egyetlen, kis- és nagybetűket nem megkülönböztető reguláris kifejezésként kezelik. Például a `^order #\d{5}` minta olyan tárgyra illeszkedik, amely az „order #” szöveggel kezdődik, és öt számjegy követi. A vesszők a minta szó szerinti részét képezik. A **Feladó** mezőt a Meron a feladó nevével, címével, valamint a kettővel együtt, `Name <address>` formában is összeveti. A **Címzett** ugyanígy ellenőriz minden Címzett és Másolat mezőben szereplő címzettet, a **Melléklet neve** pedig minden melléklet fájlnevét. A Meron mentéskor ellenőrzi a mintákat. A minták nem támogatják az előre- és hátratekintést (lookaround) és a visszahivatkozásokat. A szintaxisért és a támogatott funkciókért lásd a [Rust regex dokumentációt](https://docs.rs/regex/latest/regex/#syntax).
 
-Használd az **Ékezetek figyelmen kívül hagyása** beállítást, hogy például a „Łódź” szöveg illeszkedjen a `lodz`, vagy a „Straße” a `strasse` értékre szöveges összehasonlításban vagy mintában. A **Törzs** és **Tárgy vagy törzs** feltételeknél az **Idézett szöveg kihagyása** opcióval csak azt ellenőrizheted, amit a feladó írt, kihagyva a válaszokban idézett korábbi üzeneteket és a soron belüli válaszokban `>` jellel idézett sorokat. A Meron a továbbított levelek idézett tartalmát megtartja, hiszen éppen azt adják tovább.
+Használd az **Ékezetek figyelmen kívül hagyása** beállítást, hogy például a „Łódź” szöveg illeszkedjen a `lodz`, vagy a „Straße” a `strasse` értékre szöveges összehasonlításban vagy mintában. A **Szövegtörzs** és **Tárgy vagy szövegtörzs** feltételeknél az **Idézett szöveg kihagyása** opcióval csak azt ellenőrizheted, amit a feladó írt, kihagyva a válaszokban idézett korábbi üzeneteket és a soron belüli válaszokban `>` jellel idézett sorokat. A Meron a továbbított levelek idézett tartalmát megtartja, hiszen éppen azt adják tovább.
 
 Ha egy szabályt még azelőtt mentettél, hogy a feltételek sorokba rendeződtek volna, a Meron a sorokra nem bontható keresést egyetlen **Keresés** sorként megtartja, amely a fejlécekben ugyanúgy működik, mint a keresőmező.
 
@@ -88,7 +88,7 @@ A **Futtatás ideje** alatt választhatod ki, mikor lépjen működésbe egy bej
 - Az **Azonnal** akkor fut le, amikor új levél érkezik. A törzset ellenőrző szabályok megvárják a letöltést.
 - A **Megérkezés után** akkor indítja el a várakozást, amikor ez az eszköz észleli az új üzenet megérkezését.
 - Az **Elolvasás után** akkor indítja el a várakozást, amikor ez az eszköz azt látja, hogy az üzenet olvasatlanról olvasottra váltott, beleértve a más alkalmazásokból szinkronizált változásokat is. Ha újra olvasatlannak jelölöd, a várakozás törlődik. Újraolvasáskor új késleltetés indul.
-- A **Ha régebbi, mint** az e-mail dátumát használja. A Beérkezett mappában már meglévő régebbi leveleket is érintheti. Az olvasható dátum nélküli leveleket kihagyja.
+- A **Ha régebbi, mint** az e-mail dátumát használja. A Beérkező levelek mappában már meglévő régebbi leveleket is érintheti. Az olvasható dátum nélküli leveleket kihagyja.
 
 A bejelentkezési kódok eltakarításához állítsd a **Tárgy** feltételt **tartalmazza** `Sign-in code` értékre. Válaszd az **Elolvasás után** időzítést, állítsd a várakozást **5 percre**, és válaszd az **Áthelyezés ide → Kuka** műveletet. Adj hozzá **Feladó** feltételt, ha egy adott szolgáltatásra szeretnéd korlátozni.
 
@@ -138,25 +138,25 @@ Asztali gépen a **Másolás ide** vagy az **Áthelyezés ide** műveletnél a *
 
 ## Rendszerezd az elküldött leveleidet
 
-A **Futtatás erre** alatt válaszd az **Elküldött levelek** opciót a kimenő levelek címkézéséhez, csillagozásához, másolásához vagy áthelyezéséhez. Ezek a szabályok fejléc- és üzenetállapot-feltételeket használnak. Például egyeztesd egy ügyfél címét a **Címzett** mezővel, és másold az üzeneteidet egy projektmappába, miközben az eredetiek az Elküldött mappában maradnak. Az elküldött levelekre vonatkozó szabályok nem jelölhetik olvasottként és nem továbbíthatják az üzeneteket.
+A **Futtatás erre** alatt válaszd az **Elküldött levelek** opciót a kimenő levelek címkézéséhez, csillagozásához, másolásához vagy áthelyezéséhez. Ezek a szabályok fejléc- és üzenetállapot-feltételeket használnak. Például egyeztesd egy ügyfél címét a **Címzett** mezővel, és másold az üzeneteidet egy projektmappába, miközben az eredetiek az Elküldött levelek mappában maradnak. Az elküldött levelekre vonatkozó szabályok nem jelölhetik olvasottként és nem továbbíthatják az üzeneteket.
 
-Az elküldött levelekre vonatkozó szabályok azonnal lefutnak, amint új üzenet jelenik meg az Elküldött mappában, beleértve a más alkalmazásból küldött üzeneteket is. Azok a levelek, amelyek már az Elküldött mappában voltak, amikor a mappa először letöltődött, nem számítanak újonnan elküldöttnek. A **Futtatás a meglévő leveleken** segítségével alkalmazhatod a szabályt az Elküldött mappában már tárolt üzenetekre is. A bejövő levelekre vonatkozó szabályok soha nem futnak az Elküldött mappán, az elküldött levelekre vonatkozók pedig sehol máshol.
+Az elküldött levelekre vonatkozó szabályok azonnal lefutnak, amint új üzenet jelenik meg az Elküldött levelek mappában, beleértve a más alkalmazásból küldött üzeneteket is. Azok a levelek, amelyek már az Elküldött levelek mappában voltak, amikor a mappa először letöltődött, nem számítanak újonnan elküldöttnek. A **Futtatás a meglévő leveleken** segítségével alkalmazhatod a szabályt az Elküldött levelek mappában már tárolt üzenetekre is. A bejövő levelekre vonatkozó szabályok soha nem futnak az Elküldött levelek mappán, az elküldött levelekre vonatkozók pedig sehol máshol.
 
 ### Elküldött levelek áthelyezése másik fiókba
 
-Ha egy fióknak kevés a tárhelye, egy elküldött levelekre vonatkozó szabály áthelyezheti az általad küldött leveleket egy másik fiók mappájába, például egy archiváló fiók Elküldött mappájába, vagy asztali gépen a **Helyi mappák** alatti mappába. Az elküldött leveleket nem helyezheti át a saját fiókján belül, sem az Archívumba vagy a Kukába.
+Ha egy fióknak kevés a tárhelye, egy elküldött levelekre vonatkozó szabály áthelyezheti az általad küldött leveleket egy másik fiók mappájába, például egy archiváló fiók Elküldött levelek mappájába, vagy asztali gépen a **Helyi mappák** alatti mappába. Az elküldött leveleket nem helyezheti át a saját fiókján belül, sem az Archívumba vagy a Kukába.
 
 Ha másik levelezőfiókba helyezel át, állítsd az **Érvényes erre** beállítást **Kiválasztott fiókok** értékre, és csak azokat a fiókokat válaszd ki, ahonnan áthelyezel, azt pedig hagyd ki, ahová áthelyezel. A Meron nem kapcsol be olyan szabályokat, amelyek az elküldött leveleket visszahelyeznék abba a fiókba, ahonnan származnak, például az egyik fiókból a másikba, majd vissza.
 
 A Meron soha nem törli véglegesen az eredetit. Ehelyett:
 
 1. Az egész üzenetet úgy másolja át, ahogy elküldted, így a Message-ID, In-Reply-To és References fejlécek, a tartalom és a mellékletek változatlanok maradnak, és az üzenet ugyanabban a beszélgetésben marad.
-2. Visszaolvassa a másolatot a célhelyről. Ha a másolás vagy ez az ellenőrzés sikertelen, az eredeti az Elküldött mappában marad, a hiba megjelenik a **Legutóbbi tevékenység** részben, és a Meron a későbbi szinkronizálásoknál újra megpróbálja.
+2. Visszaolvassa a másolatot a célhelyről. Ha a másolás vagy ez az ellenőrzés sikertelen, az eredeti az Elküldött levelek mappában marad, a hiba megjelenik a **Legutóbbi tevékenység** részben, és a Meron a későbbi szinkronizálásoknál újra megpróbálja.
 3. Az eredetit az adott fiók Kukájába helyezi. A tárhely akkor szabadul fel, amikor a szolgáltatód kiüríti a Kukát, vagy amikor te magad üríted ki.
 
 Minden próbálkozás előtt a Meron megnézi, van-e már másolat a célhelyen, így egy megszakadt kapcsolat vagy újraindítás nem hoz létre duplikátumot. A Message-ID nélküli üzeneteket nem lehet így ellenőrizni, ezért a Meron nem helyezi át őket, és ezt jelzi a **Legutóbbi tevékenység** részben.
 
-A szabály csak az Elküldött mappában megjelenő leveleket látja, ezért a szolgáltatódnak vagy a Meronnak küldéskor el kell mentenie ott egy másolatot.
+A szabály csak az Elküldött levelek mappában megjelenő leveleket látja, ezért a szolgáltatódnak vagy a Meronnak küldéskor el kell mentenie ott egy másolatot.
 
 </PostSection>
 
@@ -164,7 +164,7 @@ A szabály csak az Elküldött mappában megjelenő leveleket látja, ezért a s
 
 ## Szabályok átrendezése, szüneteltetése és megosztása
 
-A **Beállítások → Szabályok** menüpontban húzd a szabályokat a kívánt sorrendbe, vagy használd a **Feljebb** és **Lejjebb** gombokat. A Meron fentről lefelé értékeli ki a szabályokat. Ha több szabály fut együtt, és ugyanazt az üzenetet próbálja áthelyezni, az első áthelyezés dönti el, hová kerül. A **Szabály aktív** kapcsolóval szüneteltethetsz egy szabályt, a **Legutóbbi tevékenység** részben pedig ellenőrizheted a lefutott szabályokat vagy az esetleges hibákat.
+A **Beállítások → Szabályok** menüpontban húzd a szabályokat a kívánt sorrendbe, vagy használd a **Mozgatás felfelé** és **Mozgatás lefelé** gombokat. A Meron fentről lefelé értékeli ki a szabályokat. Ha több szabály fut együtt, és ugyanazt az üzenetet próbálja áthelyezni, az első áthelyezés dönti el, hová kerül. A **Szabály bekapcsolva** kapcsolóval szüneteltethetsz egy szabályt, a **Legutóbbi tevékenység** részben pedig ellenőrizheted a lefutott szabályokat vagy az esetleges hibákat.
 
 <BlogImage
   src="/screenshots/docs/mail-rules-list.webp"
@@ -174,7 +174,7 @@ A **Beállítások → Szabályok** menüpontban húzd a szabályokat a kívánt
   height={1600}
 />
 
-Szabály megosztásához nyisd meg szerkesztésre, és válaszd a **Szabály megosztása** lehetőséget a vágólapra másoláshoz. A másik telepítésen válaszd a **Szabály importálása** gombot, illeszd be, majd mentés előtt ellenőrizd a fiókokat, feltételeket és műveleteket. Az importált szabályok kikapcsolva indulnak. Kapcsold be a **Szabály aktív** kapcsolót, amikor a szabály készen áll.
+Szabály megosztásához nyisd meg szerkesztésre, és válaszd a **Szabály megosztása** lehetőséget a vágólapra másoláshoz. A másik telepítésen válaszd a **Szabály importálása** gombot, illeszd be, majd mentés előtt ellenőrizd a fiókokat, feltételeket és műveleteket. Az importált szabályok kikapcsolva indulnak. Kapcsold be a **Szabály bekapcsolva** kapcsolót, amikor a szabály készen áll.
 
 Ahhoz, hogy a szabályok és sorrendjük szinkronban maradjon az eszközeid között, kapcsold be a **Szabályok** opciót a **Beállítások → Szinkronizálás** menüpontban. Ha a szabályszinkronizálás be van kapcsolva, a Meron egyetlen eszközt használ a továbbítások elküldésére.
 

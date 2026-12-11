@@ -14,14 +14,14 @@ Reguły działają na Twoim urządzeniu podczas synchronizacji poczty przez Mero
 ## Tworzenie reguły
 
 1. Otwórz **Ustawienia → Reguły** i wybierz **Dodaj regułę**.
-2. W sekcji **Uruchom dla** wybierz **Poczta, którą odbieram** lub **Poczta, którą wysyłam**. Użyj opcji **Dotyczy**, aby ograniczyć regułę do wybranych kont.
-3. W sekcji **Gdy poczta spełnia** użyj **Dodaj warunek**, aby wskazać wiadomości objęte regułą. Jeśli dodasz kilka warunków, użyj opcji **Dopasowanie**, aby wybrać, czy muszą być spełnione wszystkie, czy dowolny z nich.
+2. W sekcji **Uruchamiaj dla** wybierz **Poczty, którą odbieram** lub **Poczty, którą wysyłam**. Użyj opcji **Dotyczy**, aby ograniczyć regułę do wybranych kont.
+3. W sekcji **Gdy nowa poczta pasuje do** użyj **Dodaj warunek**, aby wskazać wiadomości objęte regułą. Jeśli dodasz kilka warunków, użyj opcji **Dopasuj**, aby wybrać, czy muszą być spełnione wszystkie, czy dowolny z nich.
 4. Dla poczty przychodzącej użyj **Kiedy uruchomić**, aby ustawić moment działania.
-5. W sekcji **Następnie** wybierz **Dodaj akcję** i wskaż, co Meron ma zrobić. Wybierz **Dodaj regułę**, aby zapisać.
+5. W sekcji **Wtedy** wybierz **Dodaj akcję** i wskaż, co Meron ma zrobić. Wybierz **Dodaj regułę**, aby zapisać.
 
 ### Przykładowa reguła do tagowania faktur
 
-Dla poczty przychodzącej dodaj warunek **Od** **zawiera** `billing@studio.example` oraz **Temat** **zawiera** `Invoice`. Ustaw **Dopasowanie** na **Wszystkie warunki**, wybierz **Od razu** i użyj **Dodaj tagi**, aby nadać tag `Invoices`. Możesz też zastosować regułę do faktur, które są już w Skrzynce odbiorczej, korzystając z opcji [Uruchom dla istniejącej poczty](#run-on-existing-mail).
+Dla poczty przychodzącej dodaj warunek **Od** **zawiera** `billing@studio.example` oraz **Temat** **zawiera** `Invoice`. Ustaw **Dopasuj** na **Wszystkie warunki**, wybierz **Od razu** i użyj **Dodaj tagi**, aby nadać tag `Invoices`. Możesz też zastosować regułę do faktur, które są już w Skrzynce odbiorczej, korzystając z opcji [Uruchom na istniejącej poczcie](#run-on-existing-mail).
 
 <BlogImage
   src="/screenshots/docs/mail-rules-editor.webp"
@@ -35,16 +35,16 @@ Dla poczty przychodzącej dodaj warunek **Od** **zawiera** `billing@studio.examp
 
 <PostSection id="run-on-existing-mail">
 
-## Uruchom dla istniejącej poczty
+## Uruchom na istniejącej poczcie
 
-W sekcji **Ustawienia → Reguły** wybierz **Uruchom dla istniejącej poczty** obok włączonej reguły. Meron policzy pasujące wiadomości przed wykonaniem jakichkolwiek akcji. Sprawdź wynik i wybierz **Uruchom**, aby zastosować regułę od razu, nawet jeśli zwykle działa z opóźnieniem.
+W sekcji **Ustawienia → Reguły** wybierz **Uruchom na istniejącej poczcie** obok włączonej reguły. Meron policzy pasujące wiadomości przed wykonaniem jakichkolwiek akcji. Sprawdź wynik i wybierz **Uruchom**, aby zastosować regułę od razu, nawet jeśli zwykle działa z opóźnieniem.
 
 Meron sprawdza pocztę zapisaną już na tym urządzeniu. Dla reguły poczty przychodzącej sprawdza Skrzynkę odbiorczą oraz wszystkie foldery wskazane w jej warunkach **Folder**. Dla reguły poczty wysłanej sprawdza folder Wysłane. Jeśli reguła sprawdza treść, Meron informuje, ile wiadomości pominięto, ponieważ ich treść nie została jeszcze pobrana.
 
 <BlogImage
   src="/screenshots/docs/mail-rules-run-preview.webp"
   darkSrc="/screenshots/docs/mail-rules-run-preview-dark.webp"
-  alt="Potwierdzenie opcji Uruchom dla istniejącej poczty pokazujące trzy pasujące wiadomości w Skrzynce odbiorczej i przycisk Uruchom"
+  alt="Potwierdzenie opcji Uruchom na istniejącej poczcie pokazujące trzy pasujące wiadomości w Skrzynce odbiorczej i przycisk Uruchom"
   width={2560}
   height={1600}
 />
@@ -59,13 +59,13 @@ Każdy warunek sprawdza jedną część wiadomości. Przy wielu warunkach wybier
 
 - **Od**, **Do**, **Temat**, **Treść**, **Temat lub treść** oraz **Nazwa załącznika** obsługują opcje **zawiera**, **nie zawiera**, **pasuje do wzorca** i **nie pasuje do wzorca**. **Od** sprawdza nazwę i adres nadawcy. **Do** sprawdza zarówno pole Do, jak i DW.
 - **Tag** i **Folder** pozwalają wybrać istniejący tag lub folder i porównać go za pomocą **jest** albo **nie jest**.
-- **Ma załącznik**, **Nieprzeczytane** i **Oznaczone gwiazdką** przyjmują wartość **Tak** lub **Nie**.
+- **Z załącznikiem**, **Nieprzeczytane** i **Oznaczone gwiazdką** przyjmują wartość **Tak** lub **Nie**.
 
 W polach **Od**, **Do**, **Temat** i **Nazwa załącznika** rozdzielaj wartości przecinkami, aby dopasować dowolną z nich. Na przykład **Temat** **zawiera** `Invoice,Receipt` dopasuje temat zawierający którekolwiek z tych słów.
 
-Aby tagować pocztę przy użyciu zagnieżdżonej logiki ORAZ/LUB, np. `(A AND B) OR (C AND D)`, utwórz jedną regułę dla każdej grupy. W obu regułach ustaw **Dopasowanie** na **Wszystkie warunki** i wybierz te same konta, moment uruchomienia oraz tag. Możesz na przykład nadawać tag **Receipts** wiadomościom od `billing@studio.example` z załącznikiem albo wiadomościom od `orders@shop.example` zawierającym `Receipt` w temacie.
+Aby tagować pocztę przy użyciu zagnieżdżonej logiki ORAZ/LUB, np. `(A AND B) OR (C AND D)`, utwórz jedną regułę dla każdej grupy. W obu regułach ustaw **Dopasuj** na **Wszystkie warunki** i wybierz te same konta, moment uruchomienia oraz tag. Możesz na przykład nadawać tag **Receipts** wiadomościom od `billing@studio.example` z załącznikiem albo wiadomościom od `orders@shop.example` zawierającym `Receipt` w temacie.
 
-Reguły poczty przychodzącej mogą działać na wiadomościach trafiających do dowolnego folderu synchronizowanego na tym urządzeniu, z wyjątkiem folderów Wysłane, Wersje robocze, Kosz i Spam. Użyj warunku **Folder**, aby wskazać folder, do którego dostawca poczty sortuje wiadomości.
+Reguły poczty przychodzącej mogą działać na wiadomościach trafiających do dowolnego folderu synchronizowanego na tym urządzeniu, z wyjątkiem folderów Wysłane, Robocze, Kosz i Spam. Użyj warunku **Folder**, aby wskazać folder, do którego dostawca poczty sortuje wiadomości.
 
 Warunki **Treść** oraz **Temat lub treść** czekają na pobranie wiadomości. Synchronizacja pobiera treść, na którą czekają te reguły, więc **Od razu** oznacza chwilę, w której treść dotrze. Gdy reguła **Od razu** sprawdza treść, pozostałe reguły **Od razu** dla tego konta również na nią czekają, dzięki czemu nadal działają razem i w ustalonej kolejności. Meron pomija wiadomości, których treść nigdy nie zostanie pobrana albo których zaszyfrowanej zawartości nie może otworzyć, nawet przy porównaniach przeczących. Reguły poczty wysłanej nie mogą sprawdzać treści.
 
@@ -86,7 +86,7 @@ Reguła zapisana, zanim warunki zaczęły mieć postać wierszy, zachowuje wyszu
 W sekcji **Kiedy uruchomić** wybierz, kiedy reguła dla poczty przychodzącej ma zadziałać. W razie potrzeby wpisz opóźnienie lub wiek wiadomości w minutach, godzinach albo dniach.
 
 - **Od razu** uruchamia się po nadejściu nowej wiadomości. Reguły sprawdzające treść czekają na jej pobranie.
-- **Po otrzymaniu** rozpoczyna odliczanie, gdy to urządzenie wykryje nadejście nowej wiadomości.
+- **Po nadejściu** rozpoczyna odliczanie, gdy to urządzenie wykryje nadejście nowej wiadomości.
 - **Po przeczytaniu** rozpoczyna odliczanie, gdy to urządzenie wykryje zmianę statusu wiadomości z nieprzeczytanej na przeczytaną, w tym zmiany zsynchronizowane z innych aplikacji. Oznaczenie jako nieprzeczytanej anuluje odliczanie. Ponowne przeczytanie rozpoczyna nowy czas oczekiwania.
 - **Gdy starsza niż** korzysta z daty wiadomości e-mail. Może objąć również starszą pocztę znajdującą się już w Skrzynce odbiorczej. Poczta bez czytelnej daty jest pomijana.
 
@@ -104,7 +104,7 @@ Aby archiwizować newslettery, dopasuj nadawcę lub folder listy mailingowej, wy
 
 Meron sprawdza reguły podczas synchronizacji. Jeśli urządzenie jest offline lub aplikacja jest zamknięta w chwili, gdy reguła powinna zadziałać, może zostać wykonana podczas późniejszej synchronizacji. Liczniki czasu są zachowywane po ponownym uruchomieniu. Początkowe pobieranie skrzynki pocztowej nie uruchamia liczników otrzymania ani przeczytania dla istniejących wiadomości.
 
-Warunki i konta są sprawdzane w chwili, gdy reguła ma zadziałać, więc edycja lub wyłączenie reguły wcześniej zmienia to, co zrobi. Reguły po otrzymaniu i po przeczytaniu uwzględniają tylko zdarzenia, które nastąpiły po utworzeniu reguły, jej ponownym włączeniu, dodaniu do niej kont lub zmianie momentu uruchomienia. Każda opóźniona reguła działa najwyżej raz dla danej wiadomości. Gdy akcja trafi do kolejki, a się nie powiedzie, Meron ponawia ją podczas kolejnych synchronizacji, maksymalnie pięć razy, i pokazuje niepowodzenia w sekcji **Ostatnia aktywność**.
+Warunki i konta są sprawdzane w chwili, gdy reguła ma zadziałać, więc edycja lub wyłączenie reguły wcześniej zmienia to, co zrobi. Reguły po nadejściu i po przeczytaniu uwzględniają tylko zdarzenia, które nastąpiły po utworzeniu reguły, jej ponownym włączeniu, dodaniu do niej kont lub zmianie momentu uruchomienia. Każda opóźniona reguła działa najwyżej raz dla danej wiadomości. Gdy akcja trafi do kolejki, a się nie powiedzie, Meron ponawia ją podczas kolejnych synchronizacji, maksymalnie pięć razy, i pokazuje niepowodzenia w sekcji **Ostatnia aktywność**.
 
 </PostSection>
 
@@ -115,10 +115,10 @@ Warunki i konta są sprawdzane w chwili, gdy reguła ma zadziałać, więc edycj
 Każda reguła wymaga co najmniej jednej akcji. Wybierz **Dodaj akcję**, aby łączyć działania, na przykład otagować fakturę i skopiować ją do folderu.
 
 - **Dodaj tagi** nadaje jeden lub więcej tagów. Tagi synchronizują się z serwerem poczty i współpracują z kolumnami tablicy Kanban.
-- **Oznacz jako przeczytane** i **Oznacz gwiazdką** aktualizują wiadomość w jej bieżącym folderze.
+- **Oznacz jako przeczytane** i **Dodaj gwiazdkę** aktualizują wiadomość w jej bieżącym folderze.
 - **Kopiuj do** dodaje kopię do innego folderu, w tym folderów na innych kontach.
 - **Przenieś do** przenosi wiadomość do Archiwum, Kosza lub innego folderu, w tym folderów na innych kontach. Przeniesienie na inne konto kopiuje tam wiadomość, a następnie przenosi oryginał do Kosza. Automatyczne przenoszenie do Kosza odbywa się bez monitu o potwierdzenie.
-- **Przekaż dalej do** wysyła oryginalną wiadomość jako załącznik na jeden lub więcej adresów.
+- **Przekaż do** wysyła oryginalną wiadomość jako załącznik na jeden lub więcej adresów.
 
 Meron przekazuje wiadomość z konta, które ją odebrało, i wysyła ją podczas synchronizacji. Jeśli chcesz, aby przekazywanie działało również wtedy, gdy Meron jest zamknięty, użyj ustawień przekazywania u swojego dostawcy poczty.
 

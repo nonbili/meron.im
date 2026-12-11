@@ -13,15 +13,15 @@ Aturan dijalankan di perangkat Anda saat Meron menyinkronkan email. Fitur ini te
 
 ## Membuat aturan
 
-1. Buka **Pengaturan → Aturan** lalu pilih **Tambahkan aturan**.
+1. Buka **Pengaturan → Aturan** lalu pilih **Tambah aturan**.
 2. Di bawah **Jalankan pada**, pilih **Email yang saya terima** atau **Email yang saya kirim**. Gunakan **Berlaku untuk** untuk membatasi aturan pada akun tertentu.
-3. Di bawah **Saat email cocok**, gunakan **Tambahkan kondisi** untuk memilih pesan mana yang dikenai aturan. Jika Anda menambahkan beberapa kondisi, gunakan **Cocokkan** untuk memilih apakah semua kondisi atau salah satunya harus terpenuhi.
-4. Untuk email masuk, gunakan **Kapan dijalankan** untuk menentukan waktunya.
-5. Di bawah **Lalu**, pilih **Tambahkan tindakan** dan tentukan apa yang harus dilakukan Meron. Pilih **Tambahkan aturan** untuk menyimpan.
+3. Di bawah **Saat email cocok**, gunakan **Tambah kondisi** untuk memilih pesan mana yang dikenai aturan. Jika Anda menambahkan beberapa kondisi, gunakan **Cocokkan** untuk memilih apakah semua kondisi atau salah satunya harus terpenuhi.
+4. Untuk email masuk, gunakan **Waktu penjalanan** untuk menentukan waktunya.
+5. Di bawah **Lalu**, pilih **Tambah tindakan** dan tentukan apa yang harus dilakukan Meron. Pilih **Tambah aturan** untuk menyimpan.
 
 ### Contoh aturan untuk memberi tag faktur
 
-Untuk email masuk, tambahkan **Dari** **berisi** `billing@studio.example` dan **Subjek** **berisi** `Invoice`. Atur **Cocokkan** ke **Semua kondisi**, pilih **Segera**, lalu gunakan **Tambahkan tag** untuk menerapkan tag `Invoices`. Anda juga dapat menerapkan aturan ke faktur yang sudah ada di Kotak Masuk dengan [Jalankan pada email yang ada](#run-on-existing-mail).
+Untuk email masuk, tambahkan **Dari** **berisi** `billing@studio.example` dan **Subjek** **berisi** `Invoice`. Atur **Cocokkan** ke **Semua kondisi**, pilih **Segera**, lalu gunakan **Tambah tag** untuk menerapkan tag `Invoices`. Anda juga dapat menerapkan aturan ke faktur yang sudah ada di Kotak Masuk dengan [Jalankan pada email yang ada](#run-on-existing-mail).
 
 <BlogImage
   src="/screenshots/docs/mail-rules-editor.webp"
@@ -83,7 +83,7 @@ Aturan yang disimpan sebelum kondisi berbentuk baris tetap menyimpan pencarian y
 
 ## Memilih kapan aturan berjalan
 
-Di bawah **Kapan dijalankan**, pilih kapan aturan email masuk bertindak. Masukkan penundaan atau usia dalam menit, jam, atau hari jika berlaku.
+Di bawah **Waktu penjalanan**, pilih kapan aturan email masuk bertindak. Masukkan penundaan atau usia dalam menit, jam, atau hari jika berlaku.
 
 - **Segera** berjalan saat email baru tiba. Aturan yang memeriksa isi pesan akan menunggu hingga isi diunduh.
 - **Setelah tiba** memulai hitungan tunggu saat perangkat ini melihat pesan baru tiba.
@@ -112,10 +112,10 @@ Kondisi dan akun diperiksa saat aturan jatuh tempo, jadi mengedit atau menonakti
 
 ## Memilih tindakan yang terjadi
 
-Setiap aturan memerlukan minimal satu tindakan. Pilih **Tambahkan tindakan** untuk menggabungkan beberapa tindakan, seperti memberi tag pada faktur sekaligus menyalinnya ke folder.
+Setiap aturan memerlukan minimal satu tindakan. Pilih **Tambah tindakan** untuk menggabungkan beberapa tindakan, seperti memberi tag pada faktur sekaligus menyalinnya ke folder.
 
-- **Tambahkan tag** menerapkan satu atau beberapa tag. Tag disinkronkan ke server email Anda dan bekerja dengan kolom papan Kanban.
-- **Tandai sebagai dibaca** dan **Bintangi** memperbarui pesan di foldernya saat ini.
+- **Tambah tag** menerapkan satu atau beberapa tag. Tag disinkronkan ke server email Anda dan bekerja dengan kolom papan Kanban.
+- **Tandai sudah dibaca** dan **Bintangi** memperbarui pesan di foldernya saat ini.
 - **Salin ke** menambahkan salinan ke folder lain, termasuk folder di akun lain.
 - **Pindahkan ke** memindahkan pesan ke Arsip, Sampah, atau folder lain, termasuk folder di akun lain. Pemindahan ke akun lain menyalin pesan ke sana, lalu memindahkan pesan asli ke Sampah. Pemindahan otomatis ke Sampah berlangsung tanpa dialog konfirmasi.
 - **Teruskan ke** mengirim pesan asli sebagai lampiran ke satu atau beberapa alamat.
@@ -164,7 +164,7 @@ Aturan ini hanya melihat email yang muncul di Terkirim, jadi penyedia email Anda
 
 ## Mengurutkan ulang, menjeda, atau membagikan aturan
 
-Di **Pengaturan → Aturan**, seret aturan untuk mengatur urutannya atau gunakan **Pindah ke atas** dan **Pindah ke bawah**. Meron mengevaluasi aturan dari atas ke bawah. Jika beberapa aturan berjalan bersamaan dan mencoba memindahkan pesan yang sama, pemindahan pertama menentukan tujuannya. Gunakan tombol **Aturan aktif** untuk menjeda aturan, dan periksa **Aktivitas terbaru** untuk melihat eksekusi yang selesai atau kesalahan.
+Di **Pengaturan → Aturan**, seret aturan untuk mengatur urutannya atau gunakan **Pindahkan ke atas** dan **Pindahkan ke bawah**. Meron mengevaluasi aturan dari atas ke bawah. Jika beberapa aturan berjalan bersamaan dan mencoba memindahkan pesan yang sama, pemindahan pertama menentukan tujuannya. Gunakan tombol **Aturan aktif** untuk menjeda aturan, dan periksa **Aktivitas terbaru** untuk melihat eksekusi yang selesai atau kesalahan.
 
 <BlogImage
   src="/screenshots/docs/mail-rules-list.webp"

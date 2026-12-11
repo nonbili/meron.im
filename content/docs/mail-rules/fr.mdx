@@ -14,8 +14,8 @@ Les règles s'exécutent sur votre appareil pendant que Meron synchronise votre 
 ## Créer une règle
 
 1. Ouvrez **Paramètres → Règles** et choisissez **Ajouter une règle**.
-2. Sous **Exécuter sur**, choisissez **Courrier reçu** ou **Courrier envoyé**. Utilisez **S'applique à** pour limiter la règle à certains comptes.
-3. Sous **Lorsque le courrier correspond**, utilisez **Ajouter une condition** pour choisir les messages concernés. Si vous ajoutez plusieurs conditions, utilisez **Correspondance** pour indiquer si toutes les conditions ou au moins une doivent correspondre.
+2. Sous **Exécuter sur**, choisissez **Le courrier que je reçois** ou **Le courrier que j'envoie**. Utilisez **S'applique à** pour limiter la règle à certains comptes.
+3. Sous **Quand le nouveau courrier correspond à**, utilisez **Ajouter une condition** pour choisir les messages concernés. Si vous ajoutez plusieurs conditions, utilisez **Correspondance** pour indiquer si toutes les conditions ou au moins une doivent correspondre.
 4. Pour le courrier entrant, utilisez **Quand exécuter** pour choisir le moment d'exécution.
 5. Sous **Alors**, choisissez **Ajouter une action** et sélectionnez ce que Meron doit faire. Choisissez **Ajouter une règle** pour enregistrer.
 
@@ -55,11 +55,11 @@ Meron vérifie le courrier déjà stocké sur cet appareil. Pour une règle sur 
 
 ## Choisir ce qui correspond
 
-Chaque condition vérifie une partie du message. Avec plusieurs conditions, choisissez **Toutes les conditions** pour exiger que chaque ligne corresponde, ou **N'importe quelle condition** pour qu'au moins une corresponde. Si vous laissez les conditions vides, tous les messages dans le champ de la règle correspondent.
+Chaque condition vérifie une partie du message. Avec plusieurs conditions, choisissez **Toutes les conditions** pour exiger que chaque ligne corresponde, ou **Une condition** pour qu'au moins une corresponde. Si vous laissez les conditions vides, tous les messages dans le champ de la règle correspondent.
 
 - **De**, **À**, **Objet**, **Corps**, **Objet ou corps** et **Nom de la pièce jointe** prennent en charge **contient**, **ne contient pas**, **correspond au motif** et **ne correspond pas au motif**. **De** vérifie le nom et l'adresse de l'expéditeur. **À** vérifie à la fois À et Cc.
 - **Étiquette** et **Dossier** vous permettent de choisir une étiquette ou un dossier existant et de comparer avec **est** ou **n'est pas**.
-- **Contient une pièce jointe**, **Non lu** et **Suivi** acceptent **Oui** ou **Non**.
+- **Avec pièce jointe**, **Non lus** et **Suivis** acceptent **Oui** ou **Non**.
 
 Dans **De**, **À**, **Objet** et **Nom de la pièce jointe**, séparez les valeurs par des virgules pour correspondre à n'importe laquelle d'entre elles. Par exemple, **Objet** **contient** `Invoice,Receipt` correspond à un objet contenant l'un ou l'autre mot.
 
@@ -88,7 +88,7 @@ Sous **Quand exécuter**, choisissez le moment où une règle de courrier reçu 
 - **Immédiatement** s'exécute dès l'arrivée d'un nouveau message. Les règles qui vérifient le corps attendent son téléchargement.
 - **Après réception** lance le délai lorsque cet appareil détecte l'arrivée du nouveau message.
 - **Après lecture** lance le délai lorsque cet appareil voit le message passer de non lu à lu, y compris pour les changements synchronisés depuis d'autres applications. Le marquer comme non lu annule l'attente. Le relire lance un nouveau délai.
-- **Lorsqu'il a plus de** utilise la date de l'e-mail. Cela peut inclure des messages plus anciens déjà présents dans votre Boîte de réception. Les messages sans date lisible sont ignorés.
+- **Quand il date de plus de** utilise la date de l'e-mail. Cela peut inclure des messages plus anciens déjà présents dans votre Boîte de réception. Les messages sans date lisible sont ignorés.
 
 Pour nettoyer les codes de connexion, définissez **Objet** sur **contient** `Sign-in code`. Choisissez **Après lecture**, réglez le délai sur **5 minutes** et choisissez **Déplacer vers → Corbeille**. Ajoutez une condition **De** si vous souhaitez limiter la règle à un service précis.
 
@@ -100,7 +100,7 @@ Pour nettoyer les codes de connexion, définissez **Objet** sur **contient** `Si
   height={1600}
 />
 
-Pour archiver des newsletters, faites correspondre l'expéditeur ou le dossier de la liste de diffusion, choisissez **Lorsqu'il a plus de**, réglez l'âge sur **30 jours** et choisissez **Déplacer vers → Archives**.
+Pour archiver des newsletters, faites correspondre l'expéditeur ou le dossier de la liste de diffusion, choisissez **Quand il date de plus de**, réglez l'âge sur **30 jours** et choisissez **Déplacer vers → Archives**.
 
 Meron vérifie les règles pendant la synchronisation. Si l'appareil est hors ligne ou l'application fermée lorsqu'une règle arrive à échéance, elle peut s'exécuter lors d'une synchronisation ultérieure. Les délais sont conservés après un redémarrage. Le téléchargement initial de la boîte aux lettres ne démarre pas les délais de réception ou de lecture pour le courrier existant.
 
@@ -164,7 +164,7 @@ La règle ne voit que le courrier qui apparaît dans Envoyés : votre fournisseu
 
 ## Réorganiser, mettre en pause ou partager des règles
 
-Dans **Paramètres → Règles**, faites glisser les règles pour les ordonner ou utilisez **Monter** et **Descendre**. Meron évalue les règles de haut en bas. Lorsque plusieurs règles s'exécutent ensemble et tentent de déplacer le même message, le premier déplacement détermine sa destination. Utilisez l'interrupteur **Règle activée** pour mettre une règle en pause, et consultez **Activité récente** pour voir les exécutions terminées ou les erreurs.
+Dans **Paramètres → Règles**, faites glisser les règles pour les ordonner ou utilisez **Monter** et **Descendre**. Meron évalue les règles de haut en bas. Lorsque plusieurs règles s'exécutent ensemble et tentent de déplacer le même message, le premier déplacement détermine sa destination. Utilisez l'interrupteur **Règle active** pour mettre une règle en pause, et consultez **Activité récente** pour voir les exécutions terminées ou les erreurs.
 
 <BlogImage
   src="/screenshots/docs/mail-rules-list.webp"
@@ -174,7 +174,7 @@ Dans **Paramètres → Règles**, faites glisser les règles pour les ordonner o
   height={1600}
 />
 
-Pour partager une règle, ouvrez-la pour la modifier et choisissez **Partager la règle** afin de la copier dans le presse-papiers. Sur l'autre installation, choisissez **Importer une règle**, collez-la, puis vérifiez les comptes, conditions et actions avant d'enregistrer. Les règles importées démarrent désactivées. Activez **Règle activée** lorsque la règle est prête.
+Pour partager une règle, ouvrez-la pour la modifier et choisissez **Partager la règle** afin de la copier dans le presse-papiers. Sur l'autre installation, choisissez **Importer une règle**, collez-la, puis vérifiez les comptes, conditions et actions avant d'enregistrer. Les règles importées démarrent désactivées. Activez **Règle active** lorsque la règle est prête.
 
 Pour garder vos règles et leur ordre synchronisés entre vos appareils, activez **Règles** dans **Paramètres → Synchronisation**. Meron utilise un seul appareil pour envoyer les transferts lorsque la synchronisation des règles est activée.
 
@@ -184,9 +184,9 @@ Pour garder vos règles et leur ordre synchronisés entre vos appareils, activez
 
 ## Gérer les règles avec un assistant IA
 
-Sur ordinateur, les assistants connectés à Meron via MCP peuvent lister, créer, modifier, supprimer et tester des règles avec l'autorisation **Gérer les règles de courrier**. Le test compte les messages correspondants stockés sur l'appareil sans appliquer la règle. L'application d'une règle aux correspondances existantes nécessite votre approbation dans Meron.
+Sur ordinateur, les assistants connectés à Meron via MCP peuvent lister, créer, modifier, supprimer et tester des règles avec l'autorisation **Gérer les règles de messagerie**. Le test compte les messages correspondants stockés sur l'appareil sans appliquer la règle. L'application d'une règle aux correspondances existantes nécessite votre approbation dans Meron.
 
-Les nouvelles règles créées par un assistant démarrent désactivées par défaut. Activez les règles **Lorsqu'il a plus de** dans Meron, où vous pouvez les vérifier avant qu'elles n'agissent sur le courrier plus ancien pendant la synchronisation.
+Les nouvelles règles créées par un assistant démarrent désactivées par défaut. Activez les règles **Quand il date de plus de** dans Meron, où vous pouvez les vérifier avant qu'elles n'agissent sur le courrier plus ancien pendant la synchronisation.
 
 N'accordez cette autorisation qu'aux assistants auxquels vous faites confiance pour l'ensemble de vos comptes de messagerie. Elle permet à un assistant de voir les détails de vos comptes et dossiers et de configurer des règles qui copient, déplacent ou transfèrent automatiquement votre courrier.
 

@@ -14,10 +14,10 @@ Regler körs på din enhet medan Meron synkroniserar e-post. De finns på datorn
 ## Skapa en regel
 
 1. Öppna **Inställningar → Regler** och välj **Lägg till regel**.
-2. Under **Kör på** väljer du **E-post jag tar emot** eller **E-post jag skickar**. Använd **Gäller för** för att begränsa regeln till specifika konton.
-3. Under **När e-post matchar** använder du **Lägg till villkor** för att välja vilka meddelanden regeln gäller. Om du lägger till flera villkor använder du **Matcha** för att välja om alla eller något av dem måste matcha.
-4. För inkommande e-post använder du **När den ska köras** för att välja tidpunkt.
-5. Under **Gör sedan** väljer du **Lägg till åtgärd** och vad Meron ska göra. Välj **Lägg till regel** för att spara.
+2. Under **Kör på** väljer du **E-post jag tar emot** eller **E-post jag skickar**. Använd **Gäller** för att begränsa regeln till specifika konton.
+3. Under **När ny e-post matchar** använder du **Lägg till villkor** för att välja vilka meddelanden regeln gäller. Om du lägger till flera villkor använder du **Matcha** för att välja om alla eller något av dem måste matcha.
+4. För inkommande e-post använder du **När den körs** för att välja tidpunkt.
+5. Under **Då** väljer du **Lägg till åtgärd** och vad Meron ska göra. Välj **Lägg till regel** för att spara.
 
 ### Exempelregel för att tagga fakturor
 
@@ -59,7 +59,7 @@ Varje villkor kontrollerar en del av meddelandet. Med flera villkor väljer du *
 
 - **Från**, **Till**, **Ämne**, **Meddelandetext**, **Ämne eller meddelandetext** och **Bilagans namn** stöder **innehåller**, **innehåller inte**, **matchar mönster** och **matchar inte mönster**. **Från** kontrollerar avsändarens namn och adress. **Till** kontrollerar både Till och Kopia.
 - Med **Tagg** och **Mapp** kan du välja en befintlig tagg eller mapp och jämföra med **är** eller **är inte**.
-- **Har bilaga**, **Oläst** och **Stjärnmärkt** tar **Ja** eller **Nej**.
+- **Med bilaga**, **Olästa** och **Stjärnmärkta** tar **Ja** eller **Nej**.
 
 I **Från**, **Till**, **Ämne** och **Bilagans namn** kan du separera värden med kommatecken för att matcha vilket som helst av dem. Till exempel matchar **Ämne** **innehåller** `Invoice,Receipt` ett ämne som innehåller något av orden.
 
@@ -83,14 +83,14 @@ En regel som sparades innan villkor blev rader behåller en sökning som Meron i
 
 ## Välj när en regel körs
 
-Under **När den ska köras** väljer du när en regel för mottagen e-post ska agera. Ange en fördröjning eller ålder i minuter, timmar eller dagar där det är tillämpligt.
+Under **När den körs** väljer du när en regel för mottagen e-post ska agera. Ange en fördröjning eller ålder i minuter, timmar eller dagar där det är tillämpligt.
 
 - **Direkt** körs när ny e-post kommer in. Regler som kontrollerar meddelandetexten väntar tills den har laddats ner.
-- **Efter att det kommit in** startar väntetiden när den här enheten ser det nya meddelandet komma in.
+- **Efter att det kommit** startar väntetiden när den här enheten ser det nya meddelandet komma in.
 - **Efter att det lästs** startar väntetiden när den här enheten ser meddelandet ändras från oläst till läst, inklusive ändringar som synkroniserats från andra appar. Om du markerar det som oläst avbryts väntetiden. Om du läser det igen startar en ny fördröjning.
 - **När det är äldre än** använder datumet på e-postmeddelandet. Det kan omfatta äldre e-post som redan finns i Inkorgen. E-post utan ett läsbart datum hoppas över.
 
-För att rensa inloggningskoder ställer du in **Ämne** på **innehåller** `Sign-in code`. Välj **Efter att det lästs**, ställ in väntetiden på **5 minuter** och välj **Flytta till → Papperskorgen**. Lägg till ett **Från**-villkor om du vill begränsa regeln till en specifik tjänst.
+För att rensa inloggningskoder ställer du in **Ämne** på **innehåller** `Sign-in code`. Välj **Efter att det lästs**, ställ in väntetiden på **5 minuter** och välj **Flytta till → Papperskorg**. Lägg till ett **Från**-villkor om du vill begränsa regeln till en specifik tjänst.
 
 <BlogImage
   src="/screenshots/docs/mail-rules-after-read.webp"
@@ -164,7 +164,7 @@ Regeln ser bara e-post som dyker upp i Skickat, så din leverantör eller Meron 
 
 ## Ändra ordning, pausa eller dela regler
 
-I **Inställningar → Regler** drar du regler i rätt ordning eller använder **Flytta upp** och **Flytta ner**. Meron utvärderar regler uppifrån och ner. När flera regler körs samtidigt och försöker flytta samma meddelande avgör den första flytten var det hamnar. Använd reglaget **Regel på** för att pausa en regel och kontrollera **Senaste aktivitet** för slutförda körningar eller fel.
+I **Inställningar → Regler** drar du regler i rätt ordning eller använder **Flytta upp** och **Flytta ned**. Meron utvärderar regler uppifrån och ner. När flera regler körs samtidigt och försöker flytta samma meddelande avgör den första flytten var det hamnar. Använd reglaget **Regel på** för att pausa en regel och kontrollera **Senaste aktivitet** för slutförda körningar eller fel.
 
 <BlogImage
   src="/screenshots/docs/mail-rules-list.webp"

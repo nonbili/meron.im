@@ -15,13 +15,13 @@ Las reglas se ejecutan en tu dispositivo mientras Meron sincroniza el correo. Es
 
 1. Abre **Ajustes → Reglas** y elige **Añadir regla**.
 2. En **Ejecutar en**, elige **Correo que recibo** o **Correo que envío**. Usa **Se aplica a** para limitar la regla a cuentas concretas.
-3. En **Cuando el correo coincida**, usa **Añadir condición** para elegir a qué mensajes se aplica la regla. Si añades varias condiciones, usa **Coincidencia** para elegir si deben cumplirse todas o cualquiera de ellas.
+3. En **Cuando el correo nuevo coincida con**, usa **Añadir condición** para elegir a qué mensajes se aplica la regla. Si añades varias condiciones, usa **Coincidir** para elegir si deben cumplirse todas o cualquiera de ellas.
 4. Para el correo entrante, usa **Cuándo ejecutar** para elegir el momento.
 5. En **Entonces**, elige **Añadir acción** y selecciona qué debe hacer Meron. Elige **Añadir regla** para guardar.
 
 ### Regla de ejemplo para etiquetar facturas
 
-Para el correo entrante, añade **De** **contiene** `billing@studio.example` y **Asunto** **contiene** `Invoice`. Configura **Coincidencia** en **Todas las condiciones**, elige **De inmediato** y usa **Añadir etiquetas** para aplicar la etiqueta `Invoices`. También puedes aplicar la regla a las facturas que ya están en tu Bandeja de entrada con [Ejecutar en el correo existente](#run-on-existing-mail).
+Para el correo entrante, añade **De** **contiene** `billing@studio.example` y **Asunto** **contiene** `Invoice`. Configura **Coincidir** en **Todas las condiciones**, elige **De inmediato** y usa **Añadir etiquetas** para aplicar la etiqueta `Invoices`. También puedes aplicar la regla a las facturas que ya están en tu Bandeja de entrada con [Ejecutar en el correo existente](#run-on-existing-mail).
 
 <BlogImage
   src="/screenshots/docs/mail-rules-editor.webp"
@@ -59,11 +59,11 @@ Cada condición comprueba una parte del mensaje. Con varias condiciones, elige *
 
 - **De**, **Para**, **Asunto**, **Cuerpo**, **Asunto o cuerpo** y **Nombre del adjunto** admiten **contiene**, **no contiene**, **coincide con el patrón** y **no coincide con el patrón**. **De** comprueba el nombre y la dirección del remitente. **Para** comprueba tanto Para como Cc.
 - **Etiqueta** y **Carpeta** te permiten elegir una etiqueta o carpeta existente y compararla con **es** o **no es**.
-- **Tiene adjunto**, **No leído** y **Destacado** aceptan **Sí** o **No**.
+- **Con adjunto**, **No leídos** y **Destacados** aceptan **Sí** o **No**.
 
 En **De**, **Para**, **Asunto** y **Nombre del adjunto**, separa los valores con comas para coincidir con cualquiera de ellos. Por ejemplo, **Asunto** **contiene** `Invoice,Receipt` coincide con un asunto que contenga cualquiera de las dos palabras.
 
-Para etiquetar correo usando lógica AND/OR anidada como `(A AND B) OR (C AND D)`, crea una regla por grupo. Configura **Coincidencia** en **Todas las condiciones** en ambas reglas y usa las mismas cuentas, momento de ejecución y etiqueta. Por ejemplo, aplica **Receipts** a los mensajes de `billing@studio.example` que tengan un adjunto, o a los mensajes de `orders@shop.example` con `Receipt` en el asunto.
+Para etiquetar correo usando lógica AND/OR anidada como `(A AND B) OR (C AND D)`, crea una regla por grupo. Configura **Coincidir** en **Todas las condiciones** en ambas reglas y usa las mismas cuentas, momento de ejecución y etiqueta. Por ejemplo, aplica **Receipts** a los mensajes de `billing@studio.example` que tengan un adjunto, o a los mensajes de `orders@shop.example` con `Receipt` en el asunto.
 
 Las reglas de correo recibido pueden actuar sobre el correo que llega a cualquier carpeta que sincronice este dispositivo, excepto Enviados, Borradores, Papelera y Correo no deseado. Usa **Carpeta** para dirigirte a una carpeta en la que tu proveedor clasifica el correo.
 
@@ -86,11 +86,11 @@ Si una regla se guardó antes de que las condiciones se organizaran en filas, cu
 En **Cuándo ejecutar**, elige cuándo actúa una regla de correo recibido. Introduce un retraso o antigüedad en minutos, horas o días cuando corresponda.
 
 - **De inmediato** se ejecuta cuando llega correo nuevo. Las reglas que comprueban el cuerpo esperan a que se descargue.
-- **Después de llegar** inicia la espera cuando este dispositivo ve llegar el nuevo mensaje.
-- **Después de leerlo** inicia la espera cuando este dispositivo ve que el mensaje pasa de no leído a leído, incluidos los cambios sincronizados desde otras aplicaciones. Marcarlo como no leído cancela la espera. Volver a leerlo inicia un nuevo retraso.
+- **Tras recibirlo** inicia la espera cuando este dispositivo ve llegar el nuevo mensaje.
+- **Tras leerlo** inicia la espera cuando este dispositivo ve que el mensaje pasa de no leído a leído, incluidos los cambios sincronizados desde otras aplicaciones. Marcarlo como no leído cancela la espera. Volver a leerlo inicia un nuevo retraso.
 - **Cuando tenga más de** usa la fecha del correo electrónico. Puede incluir correo más antiguo que ya esté en tu Bandeja de entrada. Se omite el correo sin una fecha legible.
 
-Para limpiar códigos de inicio de sesión, configura **Asunto** en **contiene** `Sign-in code`. Elige **Después de leerlo**, establece la espera en **5 minutos** y elige **Mover a → Papelera**. Añade una condición **De** si quieres limitarlo a un servicio concreto.
+Para limpiar códigos de inicio de sesión, configura **Asunto** en **contiene** `Sign-in code`. Elige **Tras leerlo**, establece la espera en **5 minutos** y elige **Mover a → Papelera**. Añade una condición **De** si quieres limitarlo a un servicio concreto.
 
 <BlogImage
   src="/screenshots/docs/mail-rules-after-read.webp"
@@ -164,7 +164,7 @@ La regla solo ve el correo que aparece en Enviados, así que tu proveedor o Mero
 
 ## Reordenar, pausar o compartir reglas
 
-En **Ajustes → Reglas**, arrastra las reglas para ordenarlas o usa **Subir** y **Bajar**. Meron evalúa las reglas de arriba abajo. Cuando varias reglas se ejecutan a la vez e intentan mover el mismo mensaje, el primer movimiento decide adónde va. Usa el interruptor **Regla activada** para pausar una regla y revisa **Actividad reciente** para ver ejecuciones completadas o errores.
+En **Ajustes → Reglas**, arrastra las reglas para ordenarlas o usa **Subir** y **Bajar**. Meron evalúa las reglas de arriba abajo. Cuando varias reglas se ejecutan a la vez e intentan mover el mismo mensaje, el primer movimiento decide adónde va. Usa el interruptor **Regla activa** para pausar una regla y revisa **Actividad reciente** para ver ejecuciones completadas o errores.
 
 <BlogImage
   src="/screenshots/docs/mail-rules-list.webp"
@@ -174,7 +174,7 @@ En **Ajustes → Reglas**, arrastra las reglas para ordenarlas o usa **Subir** y
   height={1600}
 />
 
-Para compartir una regla, ábrela para editarla y elige **Compartir regla** para copiarla al portapapeles. En la otra instalación, elige **Importar regla**, pégala y revisa las cuentas, condiciones y acciones antes de guardar. Las reglas importadas empiezan desactivadas. Activa **Regla activada** cuando la regla esté lista.
+Para compartir una regla, ábrela para editarla y elige **Compartir regla** para copiarla al portapapeles. En la otra instalación, elige **Importar regla**, pégala y revisa las cuentas, condiciones y acciones antes de guardar. Las reglas importadas empiezan desactivadas. Activa **Regla activa** cuando la regla esté lista.
 
 Para mantener las reglas y su orden sincronizados entre tus dispositivos, activa **Reglas** en **Ajustes → Sincronización**. Meron utiliza un solo dispositivo para enviar reenvíos cuando la sincronización de reglas está activada.
 

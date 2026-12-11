@@ -15,13 +15,13 @@ As regras são executadas no seu dispositivo enquanto o Meron sincroniza os e-ma
 
 1. Abra **Configurações → Regras** e escolha **Adicionar regra**.
 2. Em **Executar em**, escolha **E-mails que recebo** ou **E-mails que envio**. Use **Aplica-se a** para limitar a regra a contas específicas.
-3. Em **Quando o e-mail corresponder a**, use **Adicionar condição** para escolher a quais mensagens a regra se aplica. Se adicionar várias condições, use **Correspondência** para escolher se todas ou qualquer uma delas deve corresponder.
+3. Em **Quando um novo e-mail corresponder a**, use **Adicionar condição** para escolher a quais mensagens a regra se aplica. Se adicionar várias condições, use **Corresponder** para escolher se todas ou qualquer uma delas deve corresponder.
 4. Para e-mails recebidos, use **Quando executar** para escolher o momento.
 5. Em **Então**, escolha **Adicionar ação** e selecione o que o Meron deve fazer. Escolha **Adicionar regra** para salvar.
 
 ### Regra de exemplo para etiquetar faturas
 
-Para e-mails recebidos, adicione **De** **contém** `billing@studio.example` e **Assunto** **contém** `Invoice`. Defina **Correspondência** como **Todas as condições**, escolha **Imediatamente** e use **Adicionar etiquetas** para aplicar a etiqueta `Invoices`. Você também pode aplicar a regra às faturas que já estão na Caixa de entrada com [Executar em e-mails existentes](#run-on-existing-mail).
+Para e-mails recebidos, adicione **De** **contém** `billing@studio.example` e **Assunto** **contém** `Invoice`. Defina **Corresponder** como **Todas as condições**, escolha **Imediatamente** e use **Adicionar tags** para aplicar a etiqueta `Invoices`. Você também pode aplicar a regra às faturas que já estão na Caixa de entrada com [Executar nos e-mails existentes](#run-on-existing-mail).
 
 <BlogImage
   src="/screenshots/docs/mail-rules-editor.webp"
@@ -35,16 +35,16 @@ Para e-mails recebidos, adicione **De** **contém** `billing@studio.example` e *
 
 <PostSection id="run-on-existing-mail">
 
-## Executar em e-mails existentes
+## Executar nos e-mails existentes
 
-Em **Configurações → Regras**, escolha **Executar em e-mails existentes** ao lado de uma regra ativada. O Meron conta as mensagens correspondentes antes de aplicar qualquer ação. Revise a contagem e escolha **Executar** para aplicar a regra imediatamente, mesmo que ela normalmente aguarde.
+Em **Configurações → Regras**, escolha **Executar nos e-mails existentes** ao lado de uma regra ativada. O Meron conta as mensagens correspondentes antes de aplicar qualquer ação. Revise a contagem e escolha **Executar** para aplicar a regra imediatamente, mesmo que ela normalmente aguarde.
 
 O Meron verifica os e-mails já armazenados neste dispositivo. Para uma regra de e-mails recebidos, ele verifica a Caixa de entrada e quaisquer pastas especificadas nas condições **Pasta**. Para uma regra de e-mails enviados, ele verifica Enviados. Se a regra verificar o corpo, o Meron informa quantas mensagens foram ignoradas porque o corpo ainda não havia sido baixado.
 
 <BlogImage
   src="/screenshots/docs/mail-rules-run-preview.webp"
   darkSrc="/screenshots/docs/mail-rules-run-preview-dark.webp"
-  alt="Confirmação de Executar em e-mails existentes mostrando três mensagens correspondentes na Caixa de entrada e um botão Executar"
+  alt="Confirmação de Executar nos e-mails existentes mostrando três mensagens correspondentes na Caixa de entrada e um botão Executar"
   width={2560}
   height={1600}
 />
@@ -59,11 +59,11 @@ Cada condição verifica uma parte da mensagem. Com várias condições, escolha
 
 - **De**, **Para**, **Assunto**, **Corpo**, **Assunto ou corpo** e **Nome do anexo** aceitam **contém**, **não contém**, **corresponde ao padrão** e **não corresponde ao padrão**. **De** verifica o nome e o endereço do remetente. **Para** verifica tanto Para quanto Cc.
 - **Etiqueta** e **Pasta** permitem escolher uma etiqueta ou pasta existente e compará-la com **é** ou **não é**.
-- **Tem anexo**, **Não lida** e **Com estrela** aceitam **Sim** ou **Não**.
+- **Com anexo**, **Não lidas** e **Com estrela** aceitam **Sim** ou **Não**.
 
 Em **De**, **Para**, **Assunto** e **Nome do anexo**, separe valores com vírgulas para corresponder a qualquer um deles. Por exemplo, **Assunto** **contém** `Invoice,Receipt` corresponde a um assunto que contenha qualquer uma das palavras.
 
-Para etiquetar e-mails usando lógica E/OU aninhada, como `(A AND B) OR (C AND D)`, crie uma regra por grupo. Defina **Correspondência** como **Todas as condições** em ambas as regras e use as mesmas contas, temporização e etiqueta. Por exemplo, aplique **Receipts** a mensagens de `billing@studio.example` que tenham um anexo, ou a mensagens de `orders@shop.example` com `Receipt` no assunto.
+Para etiquetar e-mails usando lógica E/OU aninhada, como `(A AND B) OR (C AND D)`, crie uma regra por grupo. Defina **Corresponder** como **Todas as condições** em ambas as regras e use as mesmas contas, temporização e etiqueta. Por exemplo, aplique **Receipts** a mensagens de `billing@studio.example` que tenham um anexo, ou a mensagens de `orders@shop.example` com `Receipt` no assunto.
 
 As regras de e-mails recebidos podem atuar em mensagens que chegam a qualquer pasta sincronizada por este dispositivo, exceto Enviados, Rascunhos, Lixeira e Spam. Use **Pasta** para selecionar uma pasta onde seu provedor arquiva e-mails.
 
@@ -86,11 +86,11 @@ Uma regra salva antes de as condições virarem linhas mantém qualquer pesquisa
 Em **Quando executar**, escolha quando uma regra de e-mails recebidos atua. Informe um atraso ou idade em minutos, horas ou dias, quando aplicável.
 
 - **Imediatamente** é executada quando chega um novo e-mail. Regras que verificam o corpo aguardam o download.
-- **Após chegar** inicia a espera quando este dispositivo vê a nova mensagem chegar.
-- **Após ser lida** inicia a espera quando este dispositivo vê a mensagem mudar de não lida para lida, incluindo alterações sincronizadas de outros aplicativos. Marcá-la como não lida cancela a espera. Lê-la novamente inicia um novo atraso.
+- **Depois de chegar** inicia a espera quando este dispositivo vê a nova mensagem chegar.
+- **Depois de lido** inicia a espera quando este dispositivo vê a mensagem mudar de não lida para lida, incluindo alterações sincronizadas de outros aplicativos. Marcá-la como não lida cancela a espera. Lê-la novamente inicia um novo atraso.
 - **Quando tiver mais de** usa a data do e-mail. Isso pode incluir e-mails mais antigos que já estão na Caixa de entrada. E-mails sem uma data legível são ignorados.
 
-Para limpar códigos de login, defina **Assunto** como **contém** `Sign-in code`. Escolha **Após ser lida**, defina a espera como **5 minutos** e escolha **Mover para → Lixeira**. Adicione uma condição **De** se quiser limitar a um serviço específico.
+Para limpar códigos de login, defina **Assunto** como **contém** `Sign-in code`. Escolha **Depois de lido**, defina a espera como **5 minutos** e escolha **Mover para → Lixeira**. Adicione uma condição **De** se quiser limitar a um serviço específico.
 
 <BlogImage
   src="/screenshots/docs/mail-rules-after-read.webp"
@@ -114,7 +114,7 @@ As condições e as contas são verificadas quando a regra deve atuar, então ed
 
 Cada regra precisa de pelo menos uma ação. Escolha **Adicionar ação** para combinar ações, como etiquetar uma fatura e copiá-la para uma pasta.
 
-- **Adicionar etiquetas** aplica uma ou mais etiquetas. As etiquetas são sincronizadas com o servidor de e-mail e funcionam com as colunas do quadro Kanban.
+- **Adicionar tags** aplica uma ou mais etiquetas. As etiquetas são sincronizadas com o servidor de e-mail e funcionam com as colunas do quadro Kanban.
 - **Marcar como lida** e **Marcar com estrela** atualizam a mensagem na pasta atual.
 - **Copiar para** adiciona uma cópia em outra pasta, incluindo pastas em outras contas.
 - **Mover para** move a mensagem para Arquivo, Lixeira ou outra pasta, incluindo pastas em outras contas. Mover para outra conta copia a mensagem para lá e depois move o original para a Lixeira. Movimentações automáticas para a Lixeira acontecem sem pedido de confirmação.
@@ -164,7 +164,7 @@ A regra só vê e-mails que aparecem em Enviados, então seu provedor ou o Meron
 
 ## Reordenar, pausar ou compartilhar regras
 
-Em **Configurações → Regras**, arraste as regras para ordená-las ou use **Mover para cima** e **Mover para baixo**. O Meron avalia as regras de cima para baixo. Quando várias regras são executadas juntas e tentam mover a mesma mensagem, a primeira movimentação decide para onde ela vai. Use a chave **Regra ativada** para pausar uma regra e confira **Atividade recente** para ver execuções concluídas ou erros.
+Em **Configurações → Regras**, arraste as regras para ordená-las ou use **Mover para cima** e **Mover para baixo**. O Meron avalia as regras de cima para baixo. Quando várias regras são executadas juntas e tentam mover a mesma mensagem, a primeira movimentação decide para onde ela vai. Use a chave **Regra ativa** para pausar uma regra e confira **Atividade recente** para ver execuções concluídas ou erros.
 
 <BlogImage
   src="/screenshots/docs/mail-rules-list.webp"
@@ -174,7 +174,7 @@ Em **Configurações → Regras**, arraste as regras para ordená-las ou use **M
   height={1600}
 />
 
-Para compartilhar uma regra, abra-a para edição e escolha **Compartilhar regra** para copiá-la para a área de transferência. Na outra instalação, escolha **Importar regra**, cole-a e revise as contas, condições e ações antes de salvar. Regras importadas começam desativadas. Ative **Regra ativada** quando a regra estiver pronta.
+Para compartilhar uma regra, abra-a para edição e escolha **Compartilhar regra** para copiá-la para a área de transferência. Na outra instalação, escolha **Importar regra**, cole-a e revise as contas, condições e ações antes de salvar. Regras importadas começam desativadas. Ative **Regra ativa** quando a regra estiver pronta.
 
 Para manter as regras e sua ordem sincronizadas entre seus dispositivos, ative **Regras** em **Configurações → Sincronização**. O Meron usa um único dispositivo para enviar encaminhamentos quando a sincronização de regras está ativada.
 

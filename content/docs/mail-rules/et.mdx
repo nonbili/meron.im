@@ -14,8 +14,8 @@ Reeglid töötavad sinu seadmes samal ajal, kui Meron kirju sünkroonib. Need on
 ## Loo reegel
 
 1. Ava **Seaded → Reeglid** ja vali **Lisa reegel**.
-2. Jaotises **Käivita kirjadele** vali **Saabuvad kirjad** või **Saadetud kirjad**. Kasuta valikut **Kehtib kontodele**, et piirata reegel kindlate kontodega.
-3. Jaotises **Kui kiri vastab** kasuta nuppu **Lisa tingimus**, et määrata, millistele kirjadele reegel kehtib. Kui lisad mitu tingimust, vali jaotises **Vastavus**, kas peavad vastama kõik või mõni neist.
+2. Jaotises **Käivita** vali **Saabuvatele kirjadele** või **Saadetavatele kirjadele**. Kasuta valikut **Kehtib**, et piirata reegel kindlate kontodega.
+3. Jaotises **Kui uus kiri vastab otsingule** kasuta nuppu **Lisa tingimus**, et määrata, millistele kirjadele reegel kehtib. Kui lisad mitu tingimust, vali jaotises **Vastavus**, kas peavad vastama kõik või mõni neist.
 4. Saabuvate kirjade puhul vali jaotises **Millal käivitada** ajastus.
 5. Jaotises **Siis** vali **Lisa toiming** ja määra, mida Meron peaks tegema. Salvestamiseks vali **Lisa reegel**.
 
@@ -59,7 +59,7 @@ Iga tingimus kontrollib ühte kirja osa. Mitme tingimuse korral vali **Kõik tin
 
 - **Saatja**, **Saaja**, **Teema**, **Sisu**, **Teema või sisu** ja **Manuse nimi** toetavad valikuid **sisaldab**, **ei sisalda**, **vastab mustrile** ja **ei vasta mustrile**. **Saatja** kontrollib saatja nime ja aadressi. **Saaja** kontrollib nii Saaja (To) kui ka Koopia (Cc) välja.
 - **Silt** ja **Kaust** võimaldavad valida olemasoleva sildi või kausta ja võrrelda seda valikutega **on** või **ei ole**.
-- **Sisaldab manust**, **Lugemata** ja **Tärniga** võtavad väärtuseks **Jah** või **Ei**.
+- **Manusega**, **Lugemata** ja **Tärniga** võtavad väärtuseks **Jah** või **Ei**.
 
 Väljadel **Saatja**, **Saaja**, **Teema** ja **Manuse nimi** eralda väärtused komadega, et sobitada ükskõik milline neist. Näiteks **Teema** **sisaldab** `Invoice,Receipt` vastab teemale, mis sisaldab kumbagi sõna.
 
@@ -88,9 +88,9 @@ Jaotises **Millal käivitada** vali, millal saabuvate kirjade reegel toimib. Vaj
 - **Kohe** käivitub uue kirja saabumisel. Sisu kontrollivad reeglid ootavad selle allalaadimist.
 - **Pärast saabumist** käivitab ooteaja hetkel, kui see seade näeb uue kirja saabumist.
 - **Pärast lugemist** käivitab ooteaja hetkel, kui see seade näeb kirja muutumist lugemata olekust loetuks, sealhulgas teistest rakendustest sünkroonitud muudatusi. Kirja uuesti lugematuks märkimine tühistab ooteaja. Uuesti lugemine käivitab uue viivituse.
-- **Kui kiri on vanem kui** kasutab e-kirja kuupäeva. See võib hõlmata ka vanemaid kirju, mis on juba sinu Postkastis. Loetava kuupäevata kirjad jäetakse vahele.
+- **Kui on vanem kui** kasutab e-kirja kuupäeva. See võib hõlmata ka vanemaid kirju, mis on juba sinu Postkastis. Loetava kuupäevata kirjad jäetakse vahele.
 
-Sisselogimiskoodide koristamiseks määra **Teema** väärtusele **sisaldab** `Sign-in code`. Vali **Pärast lugemist**, määra ooteajaks **5 minutit** ja vali **Teisalda kausta → Prügikast**. Lisa tingimus **Saatja**, kui soovid selle piirata konkreetse teenusega.
+Sisselogimiskoodide koristamiseks määra **Teema** väärtusele **sisaldab** `Sign-in code`. Vali **Pärast lugemist**, määra ooteajaks **5 minutit** ja vali **Teisalda → Prügikast**. Lisa tingimus **Saatja**, kui soovid selle piirata konkreetse teenusega.
 
 <BlogImage
   src="/screenshots/docs/mail-rules-after-read.webp"
@@ -100,7 +100,7 @@ Sisselogimiskoodide koristamiseks määra **Teema** väärtusele **sisaldab** `S
   height={1600}
 />
 
-Uudiskirjade arhiveerimiseks sobita saatja või meililisti kaust, vali **Kui kiri on vanem kui**, määra vanuseks **30 päeva** ja vali **Teisalda kausta → Arhiiv**.
+Uudiskirjade arhiveerimiseks sobita saatja või meililisti kaust, vali **Kui on vanem kui**, määra vanuseks **30 päeva** ja vali **Teisalda → Arhiiv**.
 
 Meron kontrollib reegleid sünkroonimise ajal. Kui seade on võrguühenduseta või rakendus on suletud hetkel, mil reegel peaks käivituma, saab see toimida hilisemal sünkroonimisel. Taimerid säilivad ka taaskäivitamisel. Postkasti esmane allalaadimine ei käivita olemasolevatele kirjadele saabumis- ega lugemistaimereid.
 
@@ -115,14 +115,14 @@ Tingimusi ja kontosid kontrollitakse siis, kui reegel peaks käivituma, nii et k
 Iga reegel vajab vähemalt ühte toimingut. Vali **Lisa toiming**, et ühendada mitu toimingut, näiteks arve sildistamine ja kausta kopeerimine.
 
 - **Lisa sildid** lisab ühe või mitu silti. Sildid sünkroonitakse sinu meiliserveriga ja töötavad Kanbani tahvli veergudega.
-- **Märgi loetuks** ja **Tähista tärniga** uuendavad kirja selle praeguses kaustas.
-- **Kopeeri kausta** lisab koopia teise kausta, sealhulgas teiste kontode kaustadesse.
-- **Teisalda kausta** liigutab kirja Arhiivi, Prügikasti või teise kausta, sealhulgas teiste kontode kaustadesse. Teisaldamine teisele kontole kopeerib kirja sinna ja liigutab seejärel originaali Prügikasti. Automaatne teisaldamine Prügikasti toimub ilma kinnitusküsimuseta.
+- **Märgi loetuks** ja **Märgi tärniga** uuendavad kirja selle praeguses kaustas.
+- **Kopeeri** lisab koopia teise kausta, sealhulgas teiste kontode kaustadesse.
+- **Teisalda** liigutab kirja Arhiivi, Prügikasti või teise kausta, sealhulgas teiste kontode kaustadesse. Teisaldamine teisele kontole kopeerib kirja sinna ja liigutab seejärel originaali Prügikasti. Automaatne teisaldamine Prügikasti toimub ilma kinnitusküsimuseta.
 - **Edasta aadressile** saadab algse kirja manusena ühele või mitmele aadressile.
 
 Meron edastab kirja kontolt, mis selle vastu võttis, ja saadab edastuse sünkroonimise ajal. Edastamiseks, mis töötab ka siis, kui Meron on suletud, kasuta oma meiliteenuse pakkuja edastusseadeid.
 
-Töölaual saad toimingute **Kopeeri kausta** või **Teisalda kausta** jaoks valida kausta jaotisest **Kohalikud kaustad**, nii saabunud kui ka saadetud kirjade puhul. Kopeerimine jätab originaali serverisse. Teisaldamine salvestab esmalt koopia sinu arvutisse ja kontrollib seda ning liigutab seejärel serveris oleva originaali Prügikasti. Kui serveri Prügikast tühjendatakse, jääb kiri sellesse arvutisse ja kõigisse kohalike kaustade varukoopiatesse, mille oled teinud.
+Töölaual saad toimingute **Kopeeri** või **Teisalda** jaoks valida kausta jaotisest **Kohalikud kaustad**, nii saabunud kui ka saadetud kirjade puhul. Kopeerimine jätab originaali serverisse. Teisaldamine salvestab esmalt koopia sinu arvutisse ja kontrollib seda ning liigutab seejärel serveris oleva originaali Prügikasti. Kui serveri Prügikast tühjendatakse, jääb kiri sellesse arvutisse ja kõigisse kohalike kaustade varukoopiatesse, mille oled teinud.
 
 <BlogImage
   src="/screenshots/blog/meron-062-rule-actions.webp"
@@ -164,12 +164,12 @@ Reegel näeb ainult kaustas Saadetud ilmuvaid kirju, seega peab sinu teenusepakk
 
 ## Järjesta, peata või jaga reegleid
 
-Jaotises **Seaded → Reeglid** lohista reeglid soovitud järjekorda või kasuta valikuid **Liiguta üles** ja **Liiguta alla**. Meron hindab reegleid ülalt alla. Kui mitu reeglit käivituvad koos ja püüavad sama kirja teisaldada, otsustab esimene teisaldamine, kuhu kiri läheb. Kasuta lülitit **Reegel sees** reegli peatamiseks ja vaata jaotisest **Viimane tegevus** lõpetatud käivitusi või vigu.
+Jaotises **Seaded → Reeglid** lohista reeglid soovitud järjekorda või kasuta valikuid **Liiguta üles** ja **Liiguta alla**. Meron hindab reegleid ülalt alla. Kui mitu reeglit käivituvad koos ja püüavad sama kirja teisaldada, otsustab esimene teisaldamine, kuhu kiri läheb. Kasuta lülitit **Reegel sees** reegli peatamiseks ja vaata jaotisest **Hiljutine tegevus** lõpetatud käivitusi või vigu.
 
 <BlogImage
   src="/screenshots/docs/mail-rules-list.webp"
   darkSrc="/screenshots/docs/mail-rules-list-dark.webp"
-  alt="Reeglite loend, kus arvereegel on sisselogimiskoodi reegli kohal ja jaotises Viimane tegevus on kolm arvekirjet"
+  alt="Reeglite loend, kus arvereegel on sisselogimiskoodi reegli kohal ja jaotises Hiljutine tegevus on kolm arvekirjet"
   width={2560}
   height={1600}
 />
@@ -184,9 +184,9 @@ Reeglite ja nende järjekorra sünkroonimiseks oma seadmete vahel luba **Reeglid
 
 ## Halda reegleid AI-abilisega
 
-Töölaual saavad MCP kaudu Meroniga ühendatud abilised loaga **Halda e-posti reegleid** reegleid loetleda, luua, muuta, kustutada ja testida. Testimine loendab seadmesse salvestatud vastavaid kirju ilma reeglit rakendamata. Reegli rakendamine olemasolevatele vastetele nõuab sinu kinnitust Meronis.
+Töölaual saavad MCP kaudu Meroniga ühendatud abilised loaga **Halda meilireegleid** reegleid loetleda, luua, muuta, kustutada ja testida. Testimine loendab seadmesse salvestatud vastavaid kirju ilma reeglit rakendamata. Reegli rakendamine olemasolevatele vastetele nõuab sinu kinnitust Meronis.
 
-Abilise loodud uued reeglid on vaikimisi välja lülitatud. Luba reeglid tüübiga **Kui kiri on vanem kui** Meronis, kus saad need enne sünkroonimisel vanematele kirjadele rakendumist üle vaadata.
+Abilise loodud uued reeglid on vaikimisi välja lülitatud. Luba reeglid tüübiga **Kui on vanem kui** Meronis, kus saad need enne sünkroonimisel vanematele kirjadele rakendumist üle vaadata.
 
 Anna see luba ainult abilistele, keda usaldad kõigi oma kontode e-kirjadega. See võimaldab abilisel näha kontode ja kaustade üksikasju ning seadistada reegleid, mis kopeerivad, teisaldavad või edastavad kirju automaatselt.
 

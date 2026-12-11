@@ -14,10 +14,10 @@ Quy tắc chạy trên thiết bị của bạn khi Meron đồng bộ thư. Tí
 ## Tạo quy tắc
 
 1. Mở **Thiết lập → Quy tắc** và chọn **Thêm quy tắc**.
-2. Trong mục **Chạy trên**, chọn **Thư tôi nhận** hoặc **Thư tôi gửi**. Dùng **Áp dụng cho** để giới hạn quy tắc cho các tài khoản cụ thể.
-3. Trong mục **Khi thư khớp**, dùng **Thêm điều kiện** để chọn những thư mà quy tắc sẽ áp dụng. Nếu bạn thêm nhiều điều kiện, hãy dùng **Khớp** để chọn cần khớp tất cả hay chỉ cần bất kỳ điều kiện nào.
-4. Với thư đến, dùng **Thời điểm chạy** để chọn thời điểm thực thi.
-5. Trong mục **Thì**, chọn **Thêm thao tác** và chọn việc Meron cần làm. Chọn **Thêm quy tắc** để lưu.
+2. Trong mục **Chạy với**, chọn **Thư tôi nhận** hoặc **Thư tôi gửi**. Dùng **Áp dụng cho** để giới hạn quy tắc cho các tài khoản cụ thể.
+3. Trong mục **Khi thư mới khớp với**, dùng **Thêm điều kiện** để chọn những thư mà quy tắc sẽ áp dụng. Nếu bạn thêm nhiều điều kiện, hãy dùng **Khớp** để chọn cần khớp tất cả hay chỉ cần bất kỳ điều kiện nào.
+4. Với thư đến, dùng **Khi nào chạy** để chọn thời điểm thực thi.
+5. Trong mục **Thì**, chọn **Thêm hành động** và chọn việc Meron cần làm. Chọn **Thêm quy tắc** để lưu.
 
 ### Ví dụ quy tắc gắn thẻ hóa đơn
 
@@ -58,14 +58,14 @@ Meron kiểm tra các thư đã được lưu trên thiết bị này. Với quy
 Mỗi điều kiện kiểm tra một phần của thư. Khi có nhiều điều kiện, chọn **Tất cả điều kiện** để yêu cầu mọi dòng đều khớp hoặc **Bất kỳ điều kiện nào** để chỉ cần khớp ít nhất một dòng. Để trống phần điều kiện sẽ khớp với mọi thư trong phạm vi của quy tắc.
 
 - **Từ**, **Đến**, **Tiêu đề**, **Nội dung**, **Tiêu đề hoặc nội dung**, và **Tên tệp đính kèm** hỗ trợ **chứa**, **không chứa**, **khớp mẫu**, và **không khớp mẫu**. **Từ** kiểm tra cả tên và địa chỉ người gửi. **Đến** kiểm tra cả trường Đến (To) và Cc.
-- **Thẻ** và **Thư mục** cho phép bạn chọn một thẻ hoặc thư mục hiện có và so sánh với **là** hoặc **không phải là**.
-- **Có tệp đính kèm**, **Chưa đọc**, và **Gắn sao** nhận giá trị **Có** hoặc **Không**.
+- **Thẻ** và **Thư mục** cho phép bạn chọn một thẻ hoặc thư mục hiện có và so sánh với **là** hoặc **không là**.
+- **Có tệp đính kèm**, **Chưa đọc**, và **Đã gắn sao** nhận giá trị **Có** hoặc **Không**.
 
 Trong **Từ**, **Đến**, **Tiêu đề**, và **Tên tệp đính kèm**, hãy phân tách các giá trị bằng dấu phẩy để khớp bất kỳ giá trị nào trong số đó. Ví dụ: **Tiêu đề** **chứa** `Invoice,Receipt` sẽ khớp với tiêu đề chứa một trong hai từ này.
 
 Để gắn thẻ thư theo logic AND/OR lồng nhau như `(A AND B) OR (C AND D)`, hãy tạo một quy tắc cho mỗi nhóm. Đặt **Khớp** thành **Tất cả điều kiện** ở cả hai quy tắc và dùng cùng tài khoản, thời điểm và thẻ. Ví dụ: gắn thẻ **Receipts** cho thư từ `billing@studio.example` có tệp đính kèm, hoặc thư từ `orders@shop.example` có `Receipt` trong tiêu đề.
 
-Quy tắc thư đến có thể hoạt động trên thư đến bất kỳ thư mục nào mà thiết bị này đồng bộ, ngoại trừ Đã gửi, Thư nháp, Thùng rác và Thư rác. Dùng **Thư mục** để nhắm đến một thư mục mà nhà cung cấp của bạn tự phân loại thư vào.
+Quy tắc thư đến có thể hoạt động trên thư đến bất kỳ thư mục nào mà thiết bị này đồng bộ, ngoại trừ Đã gửi, Bản nháp, Thùng rác và Thư rác. Dùng **Thư mục** để nhắm đến một thư mục mà nhà cung cấp của bạn tự phân loại thư vào.
 
 **Nội dung** và **Tiêu đề hoặc nội dung** sẽ chờ thư tải xuống. Quá trình đồng bộ sẽ tải nội dung mà các quy tắc này đang chờ, vì vậy **Ngay lập tức** nghĩa là ngay khi nội dung tải về. Khi một quy tắc **Ngay lập tức** kiểm tra nội dung, các quy tắc **Ngay lập tức** khác của tài khoản đó cũng chờ theo, để chúng vẫn chạy cùng nhau và đúng thứ tự. Meron bỏ qua các thư không bao giờ tải được nội dung hoặc có nội dung mã hóa không thể mở, kể cả với các phép so sánh phủ định. Quy tắc thư đã gửi không thể kiểm tra nội dung.
 
@@ -83,14 +83,14 @@ Một quy tắc được lưu từ trước khi điều kiện được chia th�
 
 ## Chọn thời điểm quy tắc chạy
 
-Trong mục **Thời điểm chạy**, chọn lúc quy tắc thư đến bắt đầu thực thi. Nhập thời gian trễ hoặc tuổi thư theo phút, giờ hoặc ngày khi phù hợp.
+Trong mục **Khi nào chạy**, chọn lúc quy tắc thư đến bắt đầu thực thi. Nhập thời gian trễ hoặc tuổi thư theo phút, giờ hoặc ngày khi phù hợp.
 
 - **Ngay lập tức** chạy ngay khi có thư mới đến. Các quy tắc kiểm tra nội dung sẽ chờ nội dung tải xuống.
-- **Sau khi thư đến** bắt đầu tính thời gian chờ khi thiết bị này thấy thư mới đến.
-- **Sau khi đã đọc** bắt đầu tính thời gian chờ khi thiết bị này thấy thư chuyển từ chưa đọc sang đã đọc, bao gồm cả thay đổi đồng bộ từ ứng dụng khác. Đánh dấu chưa đọc sẽ hủy bộ đếm chờ. Đọc lại sẽ bắt đầu khoảng trễ mới.
+- **Sau khi nhận** bắt đầu tính thời gian chờ khi thiết bị này thấy thư mới đến.
+- **Sau khi đọc** bắt đầu tính thời gian chờ khi thiết bị này thấy thư chuyển từ chưa đọc sang đã đọc, bao gồm cả thay đổi đồng bộ từ ứng dụng khác. Đánh dấu chưa đọc sẽ hủy bộ đếm chờ. Đọc lại sẽ bắt đầu khoảng trễ mới.
 - **Khi cũ hơn** sử dụng ngày trên email. Tùy chọn này có thể bao gồm cả thư cũ đã có sẵn trong Hộp thư đến. Thư không có ngày đọc được sẽ bị bỏ qua.
 
-Để dọn mã đăng nhập, đặt **Tiêu đề** là **chứa** `Sign-in code`. Chọn **Sau khi đã đọc**, đặt thời gian chờ là **5 phút**, và chọn **Di chuyển vào → Thùng rác**. Thêm điều kiện **Từ** nếu bạn muốn giới hạn cho một dịch vụ cụ thể.
+Để dọn mã đăng nhập, đặt **Tiêu đề** là **chứa** `Sign-in code`. Chọn **Sau khi đọc**, đặt thời gian chờ là **5 phút**, và chọn **Chuyển đến → Thùng rác**. Thêm điều kiện **Từ** nếu bạn muốn giới hạn cho một dịch vụ cụ thể.
 
 <BlogImage
   src="/screenshots/docs/mail-rules-after-read.webp"
@@ -100,7 +100,7 @@ Trong mục **Thời điểm chạy**, chọn lúc quy tắc thư đến bắt �
   height={1600}
 />
 
-Để lưu trữ bản tin, khớp người gửi hoặc thư mục danh sách gửi thư, chọn **Khi cũ hơn**, đặt thời gian là **30 ngày**, và chọn **Di chuyển vào → Lưu trữ**.
+Để lưu trữ bản tin, khớp người gửi hoặc thư mục danh sách gửi thư, chọn **Khi cũ hơn**, đặt thời gian là **30 ngày**, và chọn **Chuyển đến → Lưu trữ**.
 
 Meron kiểm tra quy tắc trong quá trình đồng bộ. Nếu thiết bị ngoại tuyến hoặc ứng dụng đang đóng khi đến hạn chạy quy tắc, quy tắc có thể thực thi ở lần đồng bộ sau. Bộ đếm thời gian vẫn được giữ sau khi khởi động lại. Lần tải hộp thư ban đầu không khởi động bộ đếm thời gian đến hoặc thời gian đã đọc cho các thư hiện có.
 
@@ -112,17 +112,17 @@ Meron kiểm tra quy tắc trong quá trình đồng bộ. Nếu thiết bị ng
 
 ## Chọn thao tác thực hiện
 
-Mỗi quy tắc cần ít nhất một thao tác. Chọn **Thêm thao tác** để kết hợp nhiều thao tác, chẳng hạn gắn thẻ hóa đơn rồi sao chép vào một thư mục.
+Mỗi quy tắc cần ít nhất một thao tác. Chọn **Thêm hành động** để kết hợp nhiều thao tác, chẳng hạn gắn thẻ hóa đơn rồi sao chép vào một thư mục.
 
 - **Thêm thẻ** áp dụng một hoặc nhiều thẻ. Thẻ đồng bộ lên máy chủ thư của bạn và hoạt động cùng các cột trên bảng Kanban.
 - **Đánh dấu đã đọc** và **Gắn sao** cập nhật thư ngay trong thư mục hiện tại.
-- **Sao chép vào** thêm một bản sao vào thư mục khác, kể cả thư mục thuộc tài khoản khác.
-- **Di chuyển vào** chuyển thư sang Lưu trữ, Thùng rác hoặc thư mục khác, kể cả thư mục thuộc tài khoản khác. Khi chuyển sang tài khoản khác, Meron sao chép thư sang đó rồi chuyển bản gốc vào Thùng rác. Việc tự động chuyển vào Thùng rác diễn ra mà không có lời nhắc xác nhận.
+- **Sao chép đến** thêm một bản sao vào thư mục khác, kể cả thư mục thuộc tài khoản khác.
+- **Chuyển đến** chuyển thư sang Lưu trữ, Thùng rác hoặc thư mục khác, kể cả thư mục thuộc tài khoản khác. Khi chuyển sang tài khoản khác, Meron sao chép thư sang đó rồi chuyển bản gốc vào Thùng rác. Việc tự động chuyển vào Thùng rác diễn ra mà không có lời nhắc xác nhận.
 - **Chuyển tiếp đến** gửi thư gốc dưới dạng tệp đính kèm tới một hoặc nhiều địa chỉ.
 
 Meron chuyển tiếp từ tài khoản đã nhận thư và gửi thư chuyển tiếp trong quá trình đồng bộ. Nếu muốn chuyển tiếp hoạt động ngay cả khi Meron đang đóng, hãy dùng cài đặt chuyển tiếp của nhà cung cấp thư.
 
-Trên máy tính, bạn có thể chọn một thư mục trong **Thư mục cục bộ** cho **Sao chép vào** hoặc **Di chuyển vào**, với cả thư nhận và thư gửi. Sao chép vẫn giữ bản gốc trên máy chủ. Di chuyển sẽ lưu bản sao trên máy tính của bạn và kiểm tra bản sao trước, rồi mới chuyển bản gốc trên máy chủ vào Thùng rác. Khi Thùng rác trên máy chủ được dọn sạch, thư vẫn còn trên máy tính này và trong mọi bản sao lưu Thư mục cục bộ mà bạn tạo.
+Trên máy tính, bạn có thể chọn một thư mục trong **Thư mục cục bộ** cho **Sao chép đến** hoặc **Chuyển đến**, với cả thư nhận và thư gửi. Sao chép vẫn giữ bản gốc trên máy chủ. Di chuyển sẽ lưu bản sao trên máy tính của bạn và kiểm tra bản sao trước, rồi mới chuyển bản gốc trên máy chủ vào Thùng rác. Khi Thùng rác trên máy chủ được dọn sạch, thư vẫn còn trên máy tính này và trong mọi bản sao lưu Thư mục cục bộ mà bạn tạo.
 
 <BlogImage
   src="/screenshots/blog/meron-062-rule-actions.webp"
@@ -138,7 +138,7 @@ Trên máy tính, bạn có thể chọn một thư mục trong **Thư mục c�
 
 ## Sắp xếp thư bạn gửi đi
 
-Trong mục **Chạy trên**, chọn **Thư tôi gửi** để gắn thẻ, gắn sao, sao chép hoặc di chuyển thư đi. Các quy tắc này dùng điều kiện về tiêu đề và trạng thái thư. Ví dụ: khớp địa chỉ khách hàng với **Đến** và sao chép thư của bạn vào thư mục dự án trong khi vẫn giữ bản gốc ở Đã gửi. Quy tắc thư đã gửi không thể đánh dấu thư là đã đọc hoặc chuyển tiếp thư.
+Trong mục **Chạy với**, chọn **Thư tôi gửi** để gắn thẻ, gắn sao, sao chép hoặc di chuyển thư đi. Các quy tắc này dùng điều kiện về tiêu đề và trạng thái thư. Ví dụ: khớp địa chỉ khách hàng với **Đến** và sao chép thư của bạn vào thư mục dự án trong khi vẫn giữ bản gốc ở Đã gửi. Quy tắc thư đã gửi không thể đánh dấu thư là đã đọc hoặc chuyển tiếp thư.
 
 Quy tắc thư đã gửi chạy ngay khi có thư mới xuất hiện trong Đã gửi, kể cả thư gửi từ ứng dụng khác. Thư đã có trong Đã gửi khi thư mục được tải xuống lần đầu không được tính là thư mới gửi. Dùng **Chạy trên thư hiện có** để áp dụng quy tắc cho các thư đã lưu trong Đã gửi. Quy tắc thư nhận không bao giờ chạy trên Đã gửi, và quy tắc thư đã gửi không bao giờ chạy ở nơi khác.
 
@@ -164,7 +164,7 @@ Quy tắc chỉ thấy thư xuất hiện trong Đã gửi, vì vậy nhà cung 
 
 ## Sắp xếp lại, tạm dừng hoặc chia sẻ quy tắc
 
-Trong **Thiết lập → Quy tắc**, kéo quy tắc để sắp xếp thứ tự hoặc dùng **Di chuyển lên** và **Di chuyển xuống**. Meron đánh giá quy tắc từ trên xuống dưới. Khi nhiều quy tắc cùng chạy và đều cố di chuyển một thư, thao tác di chuyển đầu tiên sẽ quyết định nơi thư được chuyển đến. Dùng công tắc **Bật quy tắc** để tạm dừng một quy tắc, và kiểm tra **Hoạt động gần đây** để xem các lần chạy đã hoàn tất hoặc lỗi.
+Trong **Thiết lập → Quy tắc**, kéo quy tắc để sắp xếp thứ tự hoặc dùng **Chuyển lên** và **Chuyển xuống**. Meron đánh giá quy tắc từ trên xuống dưới. Khi nhiều quy tắc cùng chạy và đều cố di chuyển một thư, thao tác di chuyển đầu tiên sẽ quyết định nơi thư được chuyển đến. Dùng công tắc **Bật quy tắc** để tạm dừng một quy tắc, và kiểm tra **Hoạt động gần đây** để xem các lần chạy đã hoàn tất hoặc lỗi.
 
 <BlogImage
   src="/screenshots/docs/mail-rules-list.webp"

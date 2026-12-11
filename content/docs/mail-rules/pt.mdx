@@ -15,13 +15,13 @@ As regras são executadas no seu dispositivo enquanto o Meron sincroniza o corre
 
 1. Abra **Configurações → Regras** e escolha **Adicionar regra**.
 2. Em **Executar em**, escolha **Correio que recebo** ou **Correio que envio**. Utilize **Aplica-se a** para limitar a regra a contas específicas.
-3. Em **Quando o correio corresponder a**, utilize **Adicionar condição** para escolher a que mensagens a regra se aplica. Se adicionar várias condições, utilize **Correspondência** para escolher se todas ou qualquer uma delas tem de corresponder.
+3. Em **Quando o correio novo corresponder a**, utilize **Adicionar condição** para escolher a que mensagens a regra se aplica. Se adicionar várias condições, utilize **Corresponder** para escolher se todas ou qualquer uma delas tem de corresponder.
 4. Para correio recebido, utilize **Quando executar** para escolher o momento.
 5. Em **Então**, escolha **Adicionar ação** e selecione o que o Meron deve fazer. Escolha **Adicionar regra** para guardar.
 
 ### Regra de exemplo para etiquetar faturas
 
-Para correio recebido, adicione **De** **contém** `billing@studio.example` e **Assunto** **contém** `Invoice`. Defina **Correspondência** como **Todas as condições**, escolha **Imediatamente** e utilize **Adicionar etiquetas** para aplicar a etiqueta `Invoices`. Também pode aplicar a regra às faturas que já estão na Caixa de entrada com [Executar no correio existente](#run-on-existing-mail).
+Para correio recebido, adicione **De** **contém** `billing@studio.example` e **Assunto** **contém** `Invoice`. Defina **Corresponder** como **Todas as condições**, escolha **Imediatamente** e utilize **Adicionar etiquetas** para aplicar a etiqueta `Invoices`. Também pode aplicar a regra às faturas que já estão na Caixa de entrada com [Executar no correio existente](#run-on-existing-mail).
 
 <BlogImage
   src="/screenshots/docs/mail-rules-editor.webp"
@@ -39,7 +39,7 @@ Para correio recebido, adicione **De** **contém** `billing@studio.example` e **
 
 Em **Configurações → Regras**, escolha **Executar no correio existente** junto a uma regra ativada. O Meron conta as mensagens correspondentes antes de aplicar quaisquer ações. Reveja a contagem e escolha **Executar** para aplicar a regra imediatamente, mesmo que normalmente aguarde.
 
-O Meron verifica o correio já guardado neste dispositivo. Para uma regra de correio recebido, verifica a Caixa de entrada e quaisquer pastas indicadas nas respetivas condições **Pasta**. Para uma regra de correio enviado, verifica Enviadas. Se a regra verificar o corpo, o Meron indica quantas mensagens foram ignoradas porque o respetivo corpo ainda não tinha sido descarregado.
+O Meron verifica o correio já guardado neste dispositivo. Para uma regra de correio recebido, verifica a Caixa de entrada e quaisquer pastas indicadas nas respetivas condições **Pasta**. Para uma regra de correio enviado, verifica Enviados. Se a regra verificar o corpo, o Meron indica quantas mensagens foram ignoradas porque o respetivo corpo ainda não tinha sido descarregado.
 
 <BlogImage
   src="/screenshots/docs/mail-rules-run-preview.webp"
@@ -59,13 +59,13 @@ Cada condição verifica uma parte da mensagem. Com várias condições, escolha
 
 - **De**, **Para**, **Assunto**, **Corpo**, **Assunto ou corpo** e **Nome do anexo** suportam **contém**, **não contém**, **corresponde ao padrão** e **não corresponde ao padrão**. **De** verifica o nome e o endereço do remetente. **Para** verifica tanto Para como Cc.
 - **Etiqueta** e **Pasta** permitem escolher uma etiqueta ou pasta existente e compará-la com **é** ou **não é**.
-- **Tem anexo**, **Não lida** e **Com estrela** aceitam **Sim** ou **Não**.
+- **Com anexo**, **Não lidos** e **Com estrela** aceitam **Sim** ou **Não**.
 
 Em **De**, **Para**, **Assunto** e **Nome do anexo**, separe valores com vírgulas para corresponder a qualquer um deles. Por exemplo, **Assunto** **contém** `Invoice,Receipt` corresponde a um assunto que contenha qualquer uma das palavras.
 
-Para etiquetar correio usando lógica E/OU aninhada, como `(A AND B) OR (C AND D)`, crie uma regra por grupo. Defina **Correspondência** como **Todas as condições** em ambas as regras e utilize as mesmas contas, temporização e etiqueta. Por exemplo, aplique **Receipts** a mensagens de `billing@studio.example` que tenham um anexo, ou a mensagens de `orders@shop.example` com `Receipt` no assunto.
+Para etiquetar correio usando lógica E/OU aninhada, como `(A AND B) OR (C AND D)`, crie uma regra por grupo. Defina **Corresponder** como **Todas as condições** em ambas as regras e utilize as mesmas contas, temporização e etiqueta. Por exemplo, aplique **Receipts** a mensagens de `billing@studio.example` que tenham um anexo, ou a mensagens de `orders@shop.example` com `Receipt` no assunto.
 
-As regras de correio recebido podem atuar sobre correio que chegue a qualquer pasta sincronizada por este dispositivo, exceto Enviadas, Rascunhos, Lixo e Spam. Utilize **Pasta** para visar uma pasta onde o seu fornecedor arquiva correio.
+As regras de correio recebido podem atuar sobre correio que chegue a qualquer pasta sincronizada por este dispositivo, exceto Enviados, Rascunhos, Lixo e Lixo eletrónico. Utilize **Pasta** para visar uma pasta onde o seu fornecedor arquiva correio.
 
 **Corpo** e **Assunto ou corpo** aguardam que a mensagem seja descarregada. A sincronização descarrega os corpos de que estas regras estão à espera, por isso **Imediatamente** significa assim que o corpo chega. Quando uma regra **Imediatamente** verifica o corpo, as outras regras **Imediatamente** dessa conta também esperam por ele, para que continuem a ser executadas em conjunto e pela ordem definida. O Meron ignora mensagens cujo corpo nunca é descarregado ou cujo conteúdo encriptado não consegue abrir, mesmo em comparações negativas. As regras de correio enviado não podem verificar o corpo.
 
@@ -86,11 +86,11 @@ Uma regra guardada antes de as condições passarem a ser linhas mantém qualque
 Em **Quando executar**, escolha quando uma regra de correio recebido atua. Introduza um atraso ou idade em minutos, horas ou dias, quando aplicável.
 
 - **Imediatamente** é executada quando chega correio novo. As regras que verificam o corpo aguardam que seja descarregado.
-- **Após chegar** inicia a espera quando este dispositivo vê a nova mensagem chegar.
-- **Após ser lida** inicia a espera quando este dispositivo vê a mensagem passar de não lida para lida, incluindo alterações sincronizadas a partir de outras aplicações. Marcá-la como não lida cancela a espera. Lê-la novamente inicia um novo atraso.
+- **Depois de chegar** inicia a espera quando este dispositivo vê a nova mensagem chegar.
+- **Depois de lido** inicia a espera quando este dispositivo vê a mensagem passar de não lida para lida, incluindo alterações sincronizadas a partir de outras aplicações. Marcá-la como não lida cancela a espera. Lê-la novamente inicia um novo atraso.
 - **Quando tiver mais de** utiliza a data do e-mail. Pode incluir correio mais antigo que já esteja na Caixa de entrada. O correio sem uma data legível é ignorado.
 
-Para limpar códigos de início de sessão, defina **Assunto** como **contém** `Sign-in code`. Escolha **Após ser lida**, defina a espera para **5 minutos** e escolha **Mover para → Lixo**. Adicione uma condição **De** se quiser limitar a um serviço específico.
+Para limpar códigos de início de sessão, defina **Assunto** como **contém** `Sign-in code`. Escolha **Depois de lido**, defina a espera para **5 minutos** e escolha **Mover para → Lixo**. Adicione uma condição **De** se quiser limitar a um serviço específico.
 
 <BlogImage
   src="/screenshots/docs/mail-rules-after-read.webp"
@@ -138,25 +138,25 @@ No computador, pode selecionar uma pasta em **Pastas locais** para **Copiar para
 
 ## Organizar o correio que envia
 
-Em **Executar em**, escolha **Correio que envio** para etiquetar, marcar com estrela, copiar ou mover correio enviado. Estas regras utilizam condições de cabeçalho e estado da mensagem. Por exemplo, faça corresponder o endereço de um cliente com **Para** e copie as suas mensagens para uma pasta de projeto mantendo os originais em Enviadas. As regras de correio enviado não podem marcar mensagens como lidas nem reencaminhá-las.
+Em **Executar em**, escolha **Correio que envio** para etiquetar, marcar com estrela, copiar ou mover correio enviado. Estas regras utilizam condições de cabeçalho e estado da mensagem. Por exemplo, faça corresponder o endereço de um cliente com **Para** e copie as suas mensagens para uma pasta de projeto mantendo os originais em Enviados. As regras de correio enviado não podem marcar mensagens como lidas nem reencaminhá-las.
 
-As regras de correio enviado são executadas imediatamente quando aparecem novas mensagens em Enviadas, incluindo mensagens enviadas a partir de outra aplicação. O correio que já estava em Enviadas quando a pasta foi descarregada pela primeira vez não conta como recém-enviado. Utilize **Executar no correio existente** para aplicar uma regra a mensagens já guardadas em Enviadas. As regras de correio recebido nunca são executadas em Enviadas, e as regras de correio enviado nunca são executadas noutro lado.
+As regras de correio enviado são executadas imediatamente quando aparecem novas mensagens em Enviados, incluindo mensagens enviadas a partir de outra aplicação. O correio que já estava em Enviados quando a pasta foi descarregada pela primeira vez não conta como recém-enviado. Utilize **Executar no correio existente** para aplicar uma regra a mensagens já guardadas em Enviados. As regras de correio recebido nunca são executadas em Enviados, e as regras de correio enviado nunca são executadas noutro lado.
 
 ### Mover correio enviado para outra conta
 
-Se uma conta tiver pouco espaço de armazenamento, uma regra de correio enviado pode mover o que envia para uma pasta noutra conta, como a pasta Enviadas de uma conta de arquivo, ou para uma pasta em **Pastas locais** no computador. Não pode mover correio enviado dentro da própria conta, nem para Arquivo ou Lixo.
+Se uma conta tiver pouco espaço de armazenamento, uma regra de correio enviado pode mover o que envia para uma pasta noutra conta, como a pasta Enviados de uma conta de arquivo, ou para uma pasta em **Pastas locais** no computador. Não pode mover correio enviado dentro da própria conta, nem para Arquivo ou Lixo.
 
 Ao mover para outra conta de correio, defina **Aplica-se a** como **Contas selecionadas** e escolha apenas as contas de onde quer mover, deixando de fora a conta de destino. O Meron não ativa regras que moveriam correio enviado de volta para a conta de onde veio, como de uma conta para outra e de volta.
 
 O Meron nunca elimina o original definitivamente. Em vez disso:
 
 1. Copia a mensagem completa tal como foi enviada, para que os cabeçalhos Message-ID, In-Reply-To e References, o conteúdo e os anexos fiquem inalterados e a mensagem continue na mesma conversa.
-2. Lê a cópia a partir do destino. Se a cópia ou esta verificação falhar, o original fica em Enviadas, o erro aparece em **Atividade recente** e o Meron tenta novamente em sincronizações posteriores.
+2. Lê a cópia a partir do destino. Se a cópia ou esta verificação falhar, o original fica em Enviados, o erro aparece em **Atividade recente** e o Meron tenta novamente em sincronizações posteriores.
 3. Move o original para o Lixo dessa conta. A limpeza do Lixo feita pelo seu fornecedor, ou esvaziar o Lixo você mesmo, liberta o espaço.
 
 Antes de cada tentativa, o Meron procura uma cópia já existente no destino, para que uma ligação perdida ou um reinício não crie um duplicado. As mensagens sem Message-ID não podem ser verificadas desta forma, por isso o Meron não as move e regista isso em **Atividade recente**.
 
-A regra só vê o correio que aparece em Enviadas, por isso o seu fornecedor ou o Meron têm de guardar lá uma cópia quando envia.
+A regra só vê o correio que aparece em Enviados, por isso o seu fornecedor ou o Meron têm de guardar lá uma cópia quando envia.
 
 </PostSection>
 

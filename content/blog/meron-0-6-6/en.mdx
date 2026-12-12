@@ -1,0 +1,110 @@
+---
+slug: "meron-0-6-6"
+version: "0.6.6"
+title: "Meron 0.6.6 lets you schedule email for later"
+publishedAt: "2026-12-12"
+readingTime: "3 min read"
+summary: "Schedule email on desktop, web, and Android. You can also filter RSS feeds by title, save articles for offline reading, and set quiet hours for new mail."
+highlights:
+  - "Schedule, reschedule, or cancel an email before it goes out"
+  - "Group RSS feeds into folders and save full articles offline"
+  - "Switch between signatures for the same account on desktop"
+  - "Set quiet hours for new mail on each device"
+image: "/screenshots/blog/meron-066-scheduled.webp"
+releaseBadge: "Release · v0.6.6"
+---
+
+<PostSection>
+
+## Write on Friday, send on Monday
+
+It’s Friday afternoon. You’ve finished the agenda for Monday’s 10 am design review and want it to reach the team an hour before the meeting. With **Send later**, you can schedule the email before you leave for the weekend.
+
+- **Desktop and web.** Click the arrow next to **Send**, choose **Pick date and time…**, and set it for Monday at 9 am. For a quicker option, choose a preset like **Tomorrow morning** or **Monday morning**.
+- **Android.** Open **More → Send later** in the composer and pick a date and time.
+
+Open **Scheduled** to review the message. If the meeting moves, choose **Reschedule**. To add another item to the agenda, open the message menu, choose **Cancel and return to Drafts**, then edit and schedule it again.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-scheduled.webp"
+  darkSrc="/screenshots/blog/meron-066-scheduled-dark.webp"
+  alt="A design review agenda scheduled for Monday at 9 am, with Reschedule and Send now buttons"
+  width={2560}
+  height={1600}
+/>
+
+On desktop and web, **Meron needs to be running and online** at the scheduled time. If your laptop is still asleep on Monday morning, Meron sends the message when it wakes up and reconnects. Android can send in the background, though the system may delay sending until Meron can run and get online.
+
+</PostSection>
+
+<PostSection>
+
+## Follow a topic across RSS feeds
+
+Group your design feeds in a folder, then open **All feeds** in that folder to read them together. On desktop and mobile, you can move feeds between folders or delete a folder without losing its feeds.
+
+If you follow a design magazine just for its articles about typography, open **Feed settings**. Enter `typography, lettering` under **Only include titles containing** and `sponsored` under **Skip titles containing**. Meron will fetch articles with either word in the title and skip any that also contain “sponsored.” The filters only apply to newly fetched articles.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-feed-settings.webp"
+  darkSrc="/screenshots/blog/meron-066-feed-settings-dark.webp"
+  alt="Feed settings with title filters for typography and lettering, offline reading enabled, and a limit of 50 articles"
+  width={2560}
+  height={1600}
+/>
+
+Turn on **Save full articles for offline reading** to read on the train. Use **Keep newest** to limit how many articles Meron keeps from this feed, or set a default for the whole RSS account with **Keep newest per feed**. Starred articles stay on your device and don’t count toward the limit.
+
+</PostSection>
+
+<PostSection>
+
+## Switch signatures without switching accounts
+
+If you use one address for both client work and personal mail, you can now keep a signature for each. On desktop, select the account in **Settings** and scroll to **Signature**. Choose **Add signature** to give each one a name, then pick a default under **Start with**.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-signatures.webp"
+  darkSrc="/screenshots/blog/meron-066-signatures-dark.webp"
+  alt="Account settings with Studio and Personal signatures and Studio selected as the default"
+  width={2560}
+  height={1600}
+/>
+
+For example, you can start each reply with your studio name and job title. When writing to a friend, switch to **Personal** in the **Signature** menu in the composer or quick reply. Your next message will still start with **Studio**.
+
+If your work address forwards to your personal inbox, you can also choose which server sends your replies. Under **Aliases**, open **Send through** for the work address and choose another account or **Its own SMTP server**. The reply stays in the conversation and Sent folder of the account that received the message.
+
+</PostSection>
+
+<PostSection>
+
+## Set quiet hours for new mail
+
+On desktop and mobile, open **Settings → General → Quiet hours** and add a daily time range to silence new-mail notifications. Mail keeps syncing during quiet hours. You can turn a range off without deleting it.
+
+Quiet hours apply to each device separately. You can silence your phone after dinner and still get notifications on your desktop.
+
+</PostSection>
+
+<PostSection>
+
+## More improvements
+
+- **Kanban.** On desktop, select several cards and drag them to another column in one move. On mobile, drag cards between columns, reorder columns by dragging them, or move several selected threads at once.
+- **Sent mail.** [Mail rules](/docs/mail-rules) can now move sent messages to another account or Local Folders. Meron verifies the copy before moving the original to Trash.
+- **Account setup.** Meron checks suggested servers and offers OAuth sign-in for supported providers. If a server rejects your full email address, Meron tries the part before `@` as the username.
+- **Web preview.** Set a password with `meron-web --set-password` before signing in. The web app also supports browser notifications for new mail and reminders.
+- **Calendar.** Tentative invitations stay visible when you filter calendars.
+
+See the [full changelog](/changelog) for the rest of the changes.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Get Meron 0.6.6"
+  text="Download Meron for desktop or mobile. Meron is free and open source."
+  download="Download Meron"
+  changelog="View changelog"
+  github="GitHub releases"
+/>

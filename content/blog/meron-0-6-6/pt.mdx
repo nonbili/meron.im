@@ -1,0 +1,110 @@
+---
+slug: "meron-0-6-6"
+version: "0.6.6"
+title: "O Meron 0.6.6 permite agendar e-mails para mais tarde"
+publishedAt: "2026-12-12"
+readingTime: "3 min de leitura"
+summary: "Agende e-mails no computador, na web e no Android. Pode também filtrar feeds RSS por título, guardar artigos para leitura offline e definir horas de silêncio para novo correio."
+highlights:
+  - "Agende, reagende ou cancele um e-mail antes de ser enviado"
+  - "Agrupe feeds RSS em pastas e guarde artigos completos offline"
+  - "Alterne entre assinaturas para a mesma conta no computador"
+  - "Defina horas de silêncio para novo correio em cada dispositivo"
+image: "/screenshots/blog/meron-066-scheduled.webp"
+releaseBadge: "Lançamento · v0.6.6"
+---
+
+<PostSection>
+
+## Escreva na sexta-feira, envie na segunda
+
+É sexta-feira à tarde. Terminou a ordem de trabalhos para a revisão de design de segunda-feira às 10:00 e quer que chegue à equipa uma hora antes da reunião. Com **Enviar mais tarde**, pode agendar o e-mail antes de sair para o fim de semana.
+
+- **Computador e web.** Clique na seta junto a **Enviar**, escolha **Escolher data e hora…** e defina segunda-feira às 09:00. Para uma opção mais rápida, escolha uma predefinição como **Amanhã de manhã** ou **Segunda-feira de manhã**.
+- **Android.** Abra **Mais → Enviar mais tarde** no editor de mensagens e escolha uma data e hora.
+
+Abra **Agendados** para rever a mensagem. Se a reunião mudar de hora, escolha **Reagendar**. Para adicionar mais um ponto à ordem de trabalhos, abra o menu da mensagem, escolha **Cancelar e mover para Rascunhos**, edite-a e agende-a novamente.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-scheduled.webp"
+  darkSrc="/screenshots/blog/meron-066-scheduled-dark.webp"
+  alt="Uma ordem de trabalhos de revisão de design agendada para segunda-feira às 09:00, com os botões Reagendar e Enviar agora"
+  width={2560}
+  height={1600}
+/>
+
+No computador e na web, **o Meron tem de estar aberto e ligado à internet** na hora agendada. Se o portátil ainda estiver em suspensão na segunda-feira de manhã, o Meron envia a mensagem assim que despertar e voltar a ligar-se. O Android consegue enviar em segundo plano, embora o sistema possa atrasar o envio até o Meron poder correr e ficar online.
+
+</PostSection>
+
+<PostSection>
+
+## Acompanhe um tema em vários feeds RSS
+
+Agrupe os seus feeds de design numa pasta e abra **Todos os feeds** nessa pasta para os ler em conjunto. No computador e no telemóvel, pode mover feeds entre pastas ou eliminar uma pasta sem perder os respetivos feeds.
+
+Se segue uma revista de design apenas pelos artigos sobre tipografia, abra **Definições do feed**. Introduza `typography, lettering` em **Incluir apenas títulos que contenham** e `sponsored` em **Ignorar títulos que contenham**. O Meron vai obter artigos com qualquer uma dessas palavras no título e ignorar os que também contenham «sponsored». Os filtros aplicam-se apenas a artigos obtidos a partir desse momento.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-feed-settings.webp"
+  darkSrc="/screenshots/blog/meron-066-feed-settings-dark.webp"
+  alt="Definições do feed com filtros de título para typography e lettering, leitura offline ativada e um limite de 50 artigos"
+  width={2560}
+  height={1600}
+/>
+
+Ative **Guardar artigos completos para leitura offline** para ler no comboio. Use **Manter os mais recentes** para limitar quantos artigos o Meron guarda deste feed, ou defina um valor predefinido para toda a conta RSS com **Manter os mais recentes por feed**. Os artigos com estrela mantêm-se no dispositivo e não contam para o limite.
+
+</PostSection>
+
+<PostSection>
+
+## Alterne assinaturas sem mudar de conta
+
+Se usa o mesmo endereço para trabalho com clientes e correio pessoal, pode agora manter uma assinatura para cada um. No computador, selecione a conta em **Configurações** e deslize até **Assinatura**. Escolha **Adicionar assinatura** para dar um nome a cada uma e depois escolha a predefinida em **Começar com**.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-signatures.webp"
+  darkSrc="/screenshots/blog/meron-066-signatures-dark.webp"
+  alt="Configurações da conta com as assinaturas Estúdio e Pessoal, com Estúdio selecionada como predefinida"
+  width={2560}
+  height={1600}
+/>
+
+Por exemplo, pode começar cada resposta com o nome do estúdio e o seu cargo. Quando escrever a um amigo, mude para **Pessoal** no menu **Assinatura** do editor ou da resposta rápida. A sua mensagem seguinte continuará a começar com **Estúdio**.
+
+Se o seu endereço profissional reencaminha para a sua caixa de entrada pessoal, também pode escolher que servidor envia as suas respostas. Em **Aliases**, abra **Enviar através de** para o endereço profissional e escolha outra conta ou **Servidor SMTP próprio**. A resposta mantém-se na conversa e na pasta **Enviados** da conta que recebeu a mensagem.
+
+</PostSection>
+
+<PostSection>
+
+## Defina horas de silêncio para novo correio
+
+No computador e no telemóvel, abra **Configurações → Geral → Horas de silêncio** e adicione um intervalo diário para silenciar notificações de novo correio. O correio continua a sincronizar durante as horas de silêncio. Pode desativar um intervalo sem o eliminar.
+
+As horas de silêncio aplicam-se separadamente a cada dispositivo. Pode silenciar o telemóvel depois do jantar e continuar a receber notificações no computador.
+
+</PostSection>
+
+<PostSection>
+
+## Mais melhorias
+
+- **Kanban.** No computador, selecione vários cartões e arraste-os para outra coluna num só movimento. No telemóvel, arraste cartões entre colunas, reordene colunas arrastando-as ou mova várias conversas selecionadas de uma vez.
+- **Correio enviado.** As [regras de e-mail](/docs/mail-rules) podem agora mover mensagens enviadas para outra conta ou para **Pastas locais**. O Meron verifica a cópia antes de mover o original para o **Lixo**.
+- **Configuração de conta.** O Meron verifica os servidores sugeridos e oferece início de sessão com OAuth para fornecedores suportados. Se um servidor rejeitar o endereço de e-mail completo, o Meron tenta a parte antes de `@` como nome de utilizador.
+- **Pré-visualização web.** Defina uma palavra-passe com `meron-web --set-password` antes de iniciar sessão. A aplicação web também suporta notificações do navegador para novo correio e lembretes.
+- **Calendário.** Os convites provisórios mantêm-se visíveis quando filtra calendários.
+
+Consulte o [histórico de versões completo](/changelog) para ver as restantes alterações.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Obtenha o Meron 0.6.6"
+  text="Descarregue o Meron para computador ou telemóvel. O Meron é gratuito e de código aberto."
+  download="Descarregar Meron"
+  changelog="Ver histórico de versões"
+  github="GitHub Releases"
+/>

@@ -1,0 +1,110 @@
+---
+slug: "meron-0-6-6"
+version: "0.6.6"
+title: "Meron 0.6.6 现已支持定时发送邮件"
+publishedAt: "2026-12-12"
+readingTime: "3 分钟阅读"
+summary: "在桌面端、网页端和 Android 上定时发送邮件。你还可以按标题过滤 RSS 订阅源、保存文章以供离线阅读，并为新邮件设置免打扰时段。"
+highlights:
+  - "在邮件发出前定时发送、重新安排时间或取消发送"
+  - "将 RSS 订阅源归入文件夹，并保存完整文章离线阅读"
+  - "在桌面端为同一账户切换多个签名"
+  - "按设备分别设置新邮件的免打扰时段"
+image: "/screenshots/blog/meron-066-scheduled.webp"
+releaseBadge: "发布 · v0.6.6"
+---
+
+<PostSection>
+
+## 周五写好，周一发送
+
+周五下午，你写好了周一上午 10 点设计评审的议程，希望团队在会前一小时收到。使用<Strong>定时发送</Strong>，你可以在周末下班前就把这封邮件安排好。
+
+- <Strong>桌面端与网页端。</Strong>点击<Strong>发送</Strong>旁的箭头，选择<Strong>选择日期和时间…</Strong>，将其设为周一上午 9 点。若想更快操作，也可以直接选择<Strong>明天上午</Strong>或<Strong>周一上午</Strong>等预设时间。
+- <Strong>Android。</Strong>在写信界面打开<Strong>更多 → 定时发送</Strong>，然后选择日期和时间。
+
+打开<Strong>定时发送</Strong>文件夹即可查看待发邮件。如果会议改期，选择<Strong>重新安排</Strong>即可；若要往议程里再加一条，打开邮件菜单，选择<Strong>取消并移回草稿</Strong>，修改后再重新定时。
+
+<BlogImage
+  src="/screenshots/blog/meron-066-scheduled.webp"
+  darkSrc="/screenshots/blog/meron-066-scheduled-dark.webp"
+  alt="一封定于周一上午 9 点发送的设计评审议程邮件，界面上显示重新安排和立即发送按钮"
+  width={2560}
+  height={1600}
+/>
+
+在桌面端和网页端，<Strong>到达预定时间时，Meron 必须处于运行且联网状态</Strong>。如果周一早上你的笔记本仍在睡眠，Meron 会在电脑唤醒并重新联网后立即发出邮件。Android 支持后台发送，不过系统可能会稍作延迟，直到 Meron 能够运行并连上网络。
+
+</PostSection>
+
+<PostSection>
+
+## 跨 RSS 订阅源追踪同一主题
+
+把设计类订阅源放进同一个文件夹，再打开该文件夹下的<Strong>全部订阅源</Strong>就能集中阅读。在桌面端和移动端，你都可以将订阅源在文件夹之间移动，也可以删除文件夹而不丢失里面的订阅源。
+
+如果你关注某本设计杂志只是为了看字体排印相关文章，可以打开<Strong>订阅源设置</Strong>，在<Strong>仅包含标题含有</Strong>中填入 `typography, lettering`，在<Strong>跳过标题含有</Strong>中填入 `sponsored`。Meron 会拉取标题包含前两个词之一的文章，并跳过同时带有“sponsored”的内容。过滤规则仅对新拉取的文章生效。
+
+<BlogImage
+  src="/screenshots/blog/meron-066-feed-settings.webp"
+  darkSrc="/screenshots/blog/meron-066-feed-settings-dark.webp"
+  alt="订阅源设置界面，配置了 typography 和 lettering 的标题过滤规则、开启了离线阅读，并限制保留最新 50 篇文章"
+  width={2560}
+  height={1600}
+/>
+
+开启<Strong>保存完整文章以便离线阅读</Strong>，坐火车时也能顺畅阅读。使用<Strong>保留最新</Strong>可限制该订阅源保留的文章数量，也可以通过<Strong>每个订阅源保留最新</Strong>为整个 RSS 账户设置默认上限。加星标的文章会一直保留在设备上，且不计入上限。
+
+</PostSection>
+
+<PostSection>
+
+## 无需切换账户，随时切换签名
+
+如果你用同一个邮箱处理客户工作和个人邮件，现在可以为两者各自准备签名。在桌面端，打开<Strong>设置</Strong>并选择对应账户，滚动到<Strong>签名</Strong>部分，点击<Strong>添加签名</Strong>为每个签名命名，然后在<Strong>默认使用</Strong>中选择默认签名。
+
+<BlogImage
+  src="/screenshots/blog/meron-066-signatures.webp"
+  darkSrc="/screenshots/blog/meron-066-signatures-dark.webp"
+  alt="账户设置界面中列出了 Studio 和 Personal 两个签名，并将 Studio 设为默认"
+  width={2560}
+  height={1600}
+/>
+
+例如，你可以让每次回复都默认附带工作室名称和职位；给朋友写信时，只需在写信窗口或快捷回复的<Strong>签名</Strong>菜单里切换到<Strong>Personal</Strong>。下一封邮件依然会默认使用<Strong>Studio</Strong>。
+
+如果你的工作邮箱会转发到个人收件箱，现在还可以指定由哪台服务器发送回复。在<Strong>别名</Strong>下，打开该工作地址的<Strong>发送方式</Strong>，选择另一个账户或<Strong>自己的 SMTP 服务器</Strong>。回复仍会保留在原收件账户的会话和已发送文件夹中。
+
+</PostSection>
+
+<PostSection>
+
+## 为新邮件设置免打扰时段
+
+在桌面端和移动端，打开<Strong>设置 → 常规 → 免打扰时段</Strong>，添加一个每日时间段即可静音新邮件通知。免打扰期间邮件仍会正常同步。你也可以随时关闭某个时段而无需删除。
+
+免打扰时段按设备独立生效。你可以在晚饭后让手机保持安静，同时继续在电脑上接收通知。
+
+</PostSection>
+
+<PostSection>
+
+## 更多改进
+
+- <Strong>看板。</Strong>在桌面端，选中多张卡片后可一次性拖到另一列；在移动端，可以跨列拖动卡片、拖动列以调整顺序，或一次移动多个选中的会话。
+- <Strong>已发送邮件。</Strong>[邮件规则](/docs/mail-rules)现已支持将已发送邮件移动到其他账户或本地文件夹。Meron 会先校验副本，再将原邮件移入已删除。
+- <Strong>账户配置。</Strong>Meron 会检测推荐服务器，并为支持的服务商提供 OAuth 登录。如果服务器拒绝完整邮箱地址，Meron 会自动尝试使用 `@` 之前的部分作为用户名。
+- <Strong>网页预览版。</Strong>登录前请先运行 `meron-web --set-password` 设置密码。网页版现已支持新邮件和提醒的浏览器通知。
+- <Strong>日历。</Strong>筛选日历时，暂定状态的邀请也会保持显示。
+
+查看[完整更新日志](/changelog)了解其余更改。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="获取 Meron 0.6.6"
+  text="下载桌面端或移动端 Meron。Meron 是一款免费且开源的软件。"
+  download="下载 Meron"
+  changelog="查看更新日志"
+  github="GitHub Releases"
+/>

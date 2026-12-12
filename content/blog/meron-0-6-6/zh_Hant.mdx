@@ -1,0 +1,110 @@
+---
+slug: "meron-0-6-6"
+version: "0.6.6"
+title: "Meron 0.6.6 現已支援排程傳送郵件"
+publishedAt: "2026-12-12"
+readingTime: "3 分鐘閱讀"
+summary: "在桌面版、網頁版和 Android 上排程傳送郵件。你也可以依標題篩選 RSS 訂閱源、儲存文章以供離線閱讀，並為新郵件設定勿擾時段。"
+highlights:
+  - "在郵件寄出前排程傳送、重新安排時間或取消傳送"
+  - "將 RSS 訂閱源歸納至資料夾，並儲存完整文章離線閱讀"
+  - "在桌面版為同一個帳號切換多個簽名檔"
+  - "依裝置分別設定新郵件的勿擾時段"
+image: "/screenshots/blog/meron-066-scheduled.webp"
+releaseBadge: "發布 · v0.6.6"
+---
+
+<PostSection>
+
+## 週五寫好，週一寄出
+
+週五下午，你寫好了週一上午 10 點設計審查的議程，希望團隊在開會前一小時收到。透過<Strong>排程傳送</Strong>，你可以在週末前先把郵件安排好。
+
+- <Strong>桌面版與網頁版。</Strong>點按<Strong>傳送</Strong>旁的箭頭，選擇<Strong>選擇日期和時間…</Strong>，設定為週一上午 9 點。如果想更快速設定，也可以選擇<Strong>明天上午</Strong>或<Strong>週一上午</Strong>等預設選項。
+- <Strong>Android。</Strong>在撰寫畫面開啟<Strong>更多 → 排程傳送</Strong>，然後選擇日期和時間。
+
+開啟<Strong>已排程</Strong>即可檢視這封郵件。如果會議改期，選擇<Strong>重新排程</Strong>即可；若想在議程中多加一個項目，開啟郵件選單，選擇<Strong>取消並退回草稿</Strong>，編輯完成後再重新排程。
+
+<BlogImage
+  src="/screenshots/blog/meron-066-scheduled.webp"
+  darkSrc="/screenshots/blog/meron-066-scheduled-dark.webp"
+  alt="一封排定於週一上午 9 點寄出的設計審查議程郵件，畫面中顯示重新排程與立即傳送按鈕"
+  width={2560}
+  height={1600}
+/>
+
+在桌面版和網頁版，<Strong>到達排定時間時，Meron 必須處於執行且連線狀態</Strong>。如果週一早上你的筆電仍在睡眠，Meron 會在電腦喚醒並重新連線後寄出郵件。Android 支援在背景傳送，但系統可能會稍作延遲，直到 Meron 能夠執行並連上網路。
+
+</PostSection>
+
+<PostSection>
+
+## 跨 RSS 訂閱源追蹤同一主題
+
+把設計相關訂閱源放進資料夾，再開啟該資料夾中的<Strong>全部訂閱源</Strong>就能集中閱讀。在桌面版與行動版上，你都可以在資料夾之間移動訂閱源，也能刪除資料夾而不遺失裡面的訂閱源。
+
+如果你追蹤某本設計雜誌只是為了看字體排印文章，請開啟<Strong>訂閱源設定</Strong>，在<Strong>僅包含標題含有</Strong>輸入 `typography, lettering`，在<Strong>略過標題含有</Strong>輸入 `sponsored`。Meron 會抓取標題包含前兩個字詞之一的文章，並略過同時含有「sponsored」的內容。篩選條件只會套用到新抓取的文章。
+
+<BlogImage
+  src="/screenshots/blog/meron-066-feed-settings.webp"
+  darkSrc="/screenshots/blog/meron-066-feed-settings-dark.webp"
+  alt="訂閱源設定畫面，已設定 typography 與 lettering 的標題篩選條件、開啟離線閱讀，並限制保留最新 50 篇文章"
+  width={2560}
+  height={1600}
+/>
+
+開啟<Strong>儲存完整文章以供離線閱讀</Strong>，搭車時也能輕鬆閱讀。使用<Strong>保留最新</Strong>可限制此訂閱源保留的文章數，也能透過<Strong>每個訂閱源保留最新</Strong>為整個 RSS 帳號設定預設上限。已加星號的文章會保留在裝置上，不計入上限。
+
+</PostSection>
+
+<PostSection>
+
+## 免切換帳號，輕鬆切換簽名檔
+
+如果你用同一個信箱同時處理客戶工作與私人信件，現在可以各自建立專屬簽名。在桌面版中，於<Strong>設定</Strong>選取帳號並捲動至<Strong>簽名檔</Strong>，點選<Strong>新增簽名</Strong>為每個簽名命名，再於<Strong>預設使用</Strong>選擇預設簽名。
+
+<BlogImage
+  src="/screenshots/blog/meron-066-signatures.webp"
+  darkSrc="/screenshots/blog/meron-066-signatures-dark.webp"
+  alt="帳號設定畫面中列有 Studio 與 Personal 兩個簽名檔，並將 Studio 設為預設"
+  width={2560}
+  height={1600}
+/>
+
+舉例來說，你可以讓每封回覆都預設帶入工作室名稱和職稱；寫信給朋友時，只要在撰寫視窗或快速回覆的<Strong>簽名檔</Strong>選單中切換為<Strong>Personal</Strong>。下一封郵件依然會預設使用<Strong>Studio</Strong>。
+
+如果你的工作信箱會自動轉寄到個人收件匣，現在也能選擇要由哪台伺服器寄出回覆。在<Strong>別名</Strong>底下，開啟該工作信箱的<Strong>傳送方式</Strong>，選擇另一個帳號或<Strong>專屬的 SMTP 伺服器</Strong>。回覆仍會留在原本收信帳號的對話串與寄件備份資料夾中。
+
+</PostSection>
+
+<PostSection>
+
+## 為新郵件設定勿擾時段
+
+在桌面版與行動版中，開啟<Strong>設定 → 一般 → 勿擾時段</Strong>，新增每日時段即可靜音新郵件通知。勿擾時段內郵件仍會持續同步。你也可以隨時關閉某個時段而不必刪除。
+
+勿擾時段會依各裝置獨立套用。你可以在晚餐後讓手機保持安靜，同時繼續在電腦上接收通知。
+
+</PostSection>
+
+<PostSection>
+
+## 更多改進
+
+- <Strong>看板。</Strong>在桌面版上，選取多張卡片即可一次拖曳至其他欄位；在行動版上，可以跨欄拖曳卡片、拖曳欄位重新排序，或一次移動多個選取的對話串。
+- <Strong>寄件備份。</Strong>[郵件規則](/docs/mail-rules)現已支援將寄出的郵件移動至其他帳號或本機資料夾。Meron 會先驗證副本，再將原始郵件移至垃圾桶。
+- <Strong>帳號設定。</Strong>Meron 會檢查建議的伺服器，並為支援的服務商提供 OAuth 登入。若伺服器拒絕完整電子郵件地址，Meron 會嘗試使用 `@` 前方的部分作為使用者名稱。
+- <Strong>網頁預覽版。</Strong>登入前請先以 `meron-web --set-password` 設定密碼。網頁版亦支援新郵件與提醒的瀏覽器通知。
+- <Strong>行事曆。</Strong>篩選行事曆時，暫定狀態的邀請仍會保持顯示。
+
+查看[完整更新日誌](/changelog)了解其餘變更。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="取得 Meron 0.6.6"
+  text="下載桌面版或行動版 Meron。Meron 是一款免費且開源的軟體。"
+  download="下載 Meron"
+  changelog="檢視更新日誌"
+  github="GitHub Releases"
+/>

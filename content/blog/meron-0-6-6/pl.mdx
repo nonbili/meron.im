@@ -1,0 +1,110 @@
+---
+slug: "meron-0-6-6"
+version: "0.6.6"
+title: "Meron 0.6.6 pozwala zaplanować wysłanie wiadomości na później"
+publishedAt: "2026-12-12"
+readingTime: "3 min czytania"
+summary: "Planuj wysyłkę poczty na komputerze, w przeglądarce i na Androidzie. Możesz też filtrować kanały RSS po tytułach, zapisywać artykuły do czytania offline i ustawić godziny ciszy dla nowych wiadomości."
+highlights:
+  - "Zaplanuj wiadomość, zmień jej termin lub anuluj ją przed wysłaniem"
+  - "Grupuj kanały RSS w foldery i zapisuj pełne artykuły offline"
+  - "Przełączaj się między podpisami w ramach tego samego konta na komputerze"
+  - "Ustaw godziny ciszy dla nowej poczty osobno na każdym urządzeniu"
+image: "/screenshots/blog/meron-066-scheduled.webp"
+releaseBadge: "Wydanie · v0.6.6"
+---
+
+<PostSection>
+
+## Napisz w piątek, wyślij w poniedziałek
+
+Jest piątkowe popołudnie. Masz już gotową agendę na poniedziałkowy przegląd projektu o 10:00 i chcesz, żeby dotarła do zespołu na godzinę przed spotkaniem. Dzięki opcji **Wyślij później** zaplanujesz wiadomość jeszcze przed wyjściem na weekend.
+
+- **Komputer i przeglądarka.** Kliknij strzałkę obok **Wyślij**, wybierz **Wybierz datę i godzinę…** i ustaw poniedziałek o 9:00. Jeśli wolisz szybciej, skorzystaj z gotowej opcji, np. **Jutro rano** lub **W poniedziałek rano**.
+- **Android.** Otwórz **Więcej → Wyślij później** w edytorze wiadomości i wybierz datę oraz godzinę.
+
+Otwórz **Zaplanowane**, aby przejrzeć wiadomość. Jeśli spotkanie się przesunie, wybierz **Zmień termin**. Chcesz dopisać kolejny punkt do agendy? Otwórz menu wiadomości, wybierz **Anuluj i przenieś do Roboczych**, wprowadź zmiany i zaplanuj wysyłkę ponownie.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-scheduled.webp"
+  darkSrc="/screenshots/blog/meron-066-scheduled-dark.webp"
+  alt="Agenda przeglądu projektu zaplanowana na poniedziałek o 9:00, z przyciskami Zmień termin i Wyślij teraz"
+  width={2560}
+  height={1600}
+/>
+
+Na komputerze i w przeglądarce **Meron musi być uruchomiony i podłączony do sieci** w zaplanowanym czasie. Jeśli w poniedziałek rano laptop będzie jeszcze uśpiony, Meron wyśle wiadomość po wybudzeniu i odzyskaniu połączenia. Android potrafi wysyłać w tle, choć system może opóźnić wysyłkę do chwili, gdy Meron będzie mógł działać i połączyć się z siecią.
+
+</PostSection>
+
+<PostSection>
+
+## Śledź jeden temat w wielu kanałach RSS
+
+Zbierz swoje kanały o projektowaniu w jednym folderze, a potem otwórz **Wszystkie kanały** w tym folderze, żeby czytać je razem. Na komputerze i telefonie możesz przenosić kanały między folderami albo usunąć folder bez utraty jego kanałów.
+
+Jeśli obserwujesz magazyn projektowy wyłącznie dla artykułów o typografii, otwórz **Ustawienia kanału**. Wpisz `typography, lettering` w polu **Uwzględniaj tylko tytuły zawierające** oraz `sponsored` w polu **Pomijaj tytuły zawierające**. Meron pobierze artykuły z jednym z pierwszych słów w tytule i pominie te, które zawierają także „sponsored”. Filtry działają wyłącznie dla nowo pobranych artykułów.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-feed-settings.webp"
+  darkSrc="/screenshots/blog/meron-066-feed-settings-dark.webp"
+  alt="Ustawienia kanału z filtrami tytułów dla typography i lettering, włączonym czytaniem offline oraz limitem 50 artykułów"
+  width={2560}
+  height={1600}
+/>
+
+Włącz **Zapisuj pełne artykuły do czytania offline**, aby czytać w pociągu. Użyj **Zachowaj najnowsze**, żeby ograniczyć liczbę artykułów przechowywanych z tego kanału, albo ustaw wartość domyślną dla całego konta RSS w opcji **Zachowaj najnowsze w każdym kanale**. Artykuły oznaczone gwiazdką zostają na urządzeniu i nie wliczają się do limitu.
+
+</PostSection>
+
+<PostSection>
+
+## Zmieniaj podpisy bez przełączania kont
+
+Jeśli używasz jednego adresu zarówno do pracy z klientami, jak i do prywatnej korespondencji, możesz teraz trzymać osobny podpis do obu celów. Na komputerze wybierz konto w **Ustawienia** i przewiń do sekcji **Podpis**. Kliknij **Dodaj podpis**, aby nadać każdemu nazwę, a następnie wybierz domyślny w polu **Zacznij od**.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-signatures.webp"
+  darkSrc="/screenshots/blog/meron-066-signatures-dark.webp"
+  alt="Ustawienia konta z podpisami Studio i Osobisty, z podpisem Studio wybranym jako domyślny"
+  width={2560}
+  height={1600}
+/>
+
+Możesz na przykład zaczynać każdą odpowiedź nazwą studia i stanowiskiem. Gdy piszesz do znajomego, przełącz się na **Osobisty** w menu **Podpis** w edytorze albo szybkiej odpowiedzi. Kolejna wiadomość nadal zacznie się od podpisu **Studio**.
+
+Jeśli Twój adres służbowy przekierowuje pocztę na prywatną skrzynkę, możesz też wybrać, który serwer wyśle odpowiedzi. W sekcji **Aliasy** otwórz **Wysyłaj przez** dla adresu służbowego i wskaż inne konto albo **Własny serwer SMTP**. Odpowiedź pozostanie w wątku i w folderze **Wysłane** konta, które odebrało wiadomość.
+
+</PostSection>
+
+<PostSection>
+
+## Ustaw godziny ciszy dla nowej poczty
+
+Na komputerze i telefonie otwórz **Ustawienia → Ogólne → Godziny ciszy** i dodaj codzienny przedział godzin, w którym powiadomienia o nowej poczcie będą wyciszone. Poczta nadal synchronizuje się w godzinach ciszy. Przedział można wyłączyć bez jego usuwania.
+
+Godziny ciszy działają osobno na każdym urządzeniu. Możesz wyciszyć telefon po kolacji i nadal dostawać powiadomienia na komputerze.
+
+</PostSection>
+
+<PostSection>
+
+## Więcej usprawnień
+
+- **Kanban.** Na komputerze zaznacz kilka kart i przeciągnij je do innej kolumny jednym ruchem. Na telefonie przeciągaj karty między kolumnami, zmieniaj kolejność kolumn przez przeciąganie lub przenoś kilka zaznaczonych wątków naraz.
+- **Wysłane wiadomości.** [Reguły poczty](/docs/mail-rules) mogą teraz przenosić wysłane wiadomości na inne konto lub do **Folderów lokalnych**. Meron sprawdza kopię, zanim przeniesie oryginał do **Kosza**.
+- **Konfiguracja konta.** Meron sprawdza sugerowane serwery i proponuje logowanie przez OAuth dla obsługiwanych dostawców. Jeśli serwer odrzuci pełny adres e-mail, Meron spróbuje części przed `@` jako nazwy użytkownika.
+- **Wersja webowa (podgląd).** Przed zalogowaniem ustaw hasło poleceniem `meron-web --set-password`. Aplikacja webowa obsługuje też powiadomienia przeglądarkowe o nowej poczcie i przypomnieniach.
+- **Kalendarz.** Zaproszenia ze statusem „wstępnie” pozostają widoczne podczas filtrowania kalendarzy.
+
+Pozostałe zmiany znajdziesz na [pełnej liście zmian](/changelog).
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Pobierz Meron 0.6.6"
+  text="Pobierz Meron na komputer lub telefon. Meron jest darmowy i otwartoźródłowy."
+  download="Pobierz Meron"
+  changelog="Zobacz listę zmian"
+  github="Wydania na GitHubie"
+/>

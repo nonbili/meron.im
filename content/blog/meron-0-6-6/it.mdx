@@ -1,0 +1,110 @@
+---
+slug: "meron-0-6-6"
+version: "0.6.6"
+title: "Meron 0.6.6 ti permette di programmare l’invio delle email"
+publishedAt: "2026-12-12"
+readingTime: "3 min di lettura"
+summary: "Programma l’invio delle email su desktop, web e Android. Puoi anche filtrare i feed RSS per titolo, salvare articoli per la lettura offline e impostare ore di silenzio per la nuova posta."
+highlights:
+  - "Programma, riprogramma o annulla un’email prima che parta"
+  - "Raggruppa i feed RSS in cartelle e salva gli articoli completi offline"
+  - "Passa da una firma all’altra per lo stesso account su desktop"
+  - "Imposta ore di silenzio per la nuova posta su ciascun dispositivo"
+image: "/screenshots/blog/meron-066-scheduled.webp"
+releaseBadge: "Rilascio · v0.6.6"
+---
+
+<PostSection>
+
+## Scrivi venerdì, invia lunedì
+
+È venerdì pomeriggio. Hai completato l’ordine del giorno per la revisione di design di lunedì alle 10:00 e vuoi che arrivi al team un’ora prima della riunione. Con **Invia più tardi**, puoi programmare l’email prima di staccare per il fine settimana.
+
+- **Desktop e web.** Fai clic sulla freccia accanto a **Invia**, scegli **Scegli data e ora…** e impostala per lunedì alle 9:00. Per un’opzione più rapida, scegli una preimpostazione come **Domani mattina** o **Lunedì mattina**.
+- **Android.** Apri **Altro → Invia più tardi** nel compositore e scegli una data e un’ora.
+
+Apri **Programmati** per rivedere il messaggio. Se la riunione cambia orario, scegli **Riprogramma**. Per aggiungere un altro punto all’ordine del giorno, apri il menu del messaggio, scegli **Annulla e riporta in Bozze**, poi modificalo e programmalo di nuovo.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-scheduled.webp"
+  darkSrc="/screenshots/blog/meron-066-scheduled-dark.webp"
+  alt="Un ordine del giorno per una revisione di design programmato per lunedì alle 9:00, con i pulsanti Riprogramma e Invia ora"
+  width={2560}
+  height={1600}
+/>
+
+Su desktop e web, **Meron deve essere in esecuzione e online** all’orario programmato. Se il tuo portatile è ancora in stop lunedì mattina, Meron invia il messaggio non appena si riattiva e si riconnette. Android può inviare in background, anche se il sistema potrebbe ritardare l’invio finché Meron non può eseguirsi e connettersi.
+
+</PostSection>
+
+<PostSection>
+
+## Segui un argomento tra più feed RSS
+
+Raggruppa i tuoi feed di design in una cartella, poi apri **Tutti i feed** in quella cartella per leggerli insieme. Su desktop e mobile puoi spostare i feed da una cartella all’altra o eliminare una cartella senza perdere i suoi feed.
+
+Se segui una rivista di design solo per i suoi articoli sulla tipografia, apri **Impostazioni del feed**. Inserisci `typography, lettering` in **Includi solo titoli che contengono** e `sponsored` in **Salta titoli che contengono**. Meron recupererà gli articoli con una delle due parole nel titolo e salterà quelli che contengono anche “sponsored”. I filtri si applicano solo agli articoli scaricati da quel momento in poi.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-feed-settings.webp"
+  darkSrc="/screenshots/blog/meron-066-feed-settings-dark.webp"
+  alt="Impostazioni del feed con filtri per titolo su typography e lettering, lettura offline attiva e limite di 50 articoli"
+  width={2560}
+  height={1600}
+/>
+
+Attiva **Salva gli articoli completi per la lettura offline** per leggere in treno. Usa **Conserva i più recenti** per limitare quanti articoli Meron mantiene per questo feed, oppure imposta un valore predefinito per l’intero account RSS con **Conserva i più recenti per feed**. Gli articoli con stella restano sul dispositivo e non contano nel limite.
+
+</PostSection>
+
+<PostSection>
+
+## Cambia firma senza cambiare account
+
+Se usi un solo indirizzo sia per i clienti sia per la posta personale, ora puoi tenere una firma per ciascuno. Su desktop, seleziona l’account in **Impostazioni** e scorri fino a **Firma**. Scegli **Aggiungi firma** per dare un nome a ognuna, poi seleziona quella predefinita in **Inizia con**.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-signatures.webp"
+  darkSrc="/screenshots/blog/meron-066-signatures-dark.webp"
+  alt="Impostazioni dell’account con le firme Studio e Personal, con Studio selezionata come predefinita"
+  width={2560}
+  height={1600}
+/>
+
+Per esempio, puoi iniziare ogni risposta con il nome del tuo studio e il tuo ruolo. Quando scrivi a un amico, passa a **Personal** dal menu **Firma** nel compositore o nella risposta rapida. Il messaggio successivo inizierà comunque con **Studio**.
+
+Se il tuo indirizzo di lavoro inoltra alla tua casella personale, puoi anche scegliere quale server invia le risposte. In **Alias**, apri **Invia tramite** per l’indirizzo di lavoro e scegli un altro account oppure **Il suo server SMTP**. La risposta resta nella conversazione e nella cartella **Inviati** dell’account che ha ricevuto il messaggio.
+
+</PostSection>
+
+<PostSection>
+
+## Imposta ore di silenzio per la nuova posta
+
+Su desktop e mobile, apri **Impostazioni → Generale → Ore di silenzio** e aggiungi una fascia oraria giornaliera per silenziare le notifiche della nuova posta. La posta continua a sincronizzarsi durante le ore di silenzio. Puoi disattivare una fascia senza eliminarla.
+
+Le ore di silenzio si applicano separatamente a ciascun dispositivo. Puoi silenziare il telefono dopo cena e continuare a ricevere notifiche sul computer.
+
+</PostSection>
+
+<PostSection>
+
+## Altri miglioramenti
+
+- **Kanban.** Su desktop, seleziona più schede e trascinale in un’altra colonna in un solo movimento. Su mobile, trascina le schede da una colonna all’altra, riordina le colonne trascinandole o sposta più conversazioni selezionate insieme.
+- **Posta inviata.** Le [regole di posta](/docs/mail-rules) ora possono spostare i messaggi inviati in un altro account o nelle **Cartelle locali**. Meron verifica la copia prima di spostare l’originale nel **Cestino**.
+- **Configurazione account.** Meron controlla i server suggeriti e offre l’accesso OAuth per i provider supportati. Se un server rifiuta il tuo indirizzo email completo, Meron prova la parte prima di `@` come nome utente.
+- **Anteprima web.** Imposta una password con `meron-web --set-password` prima di accedere. L’app web supporta ora anche le notifiche del browser per nuova posta e promemoria.
+- **Calendario.** Gli inviti in sospeso restano visibili quando filtri i calendari.
+
+Consulta il [changelog completo](/changelog) per il resto delle modifiche.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Scarica Meron 0.6.6"
+  text="Scarica Meron per desktop o mobile. Meron è gratuito e open source."
+  download="Scarica Meron"
+  changelog="Vedi il changelog"
+  github="GitHub Releases"
+/>

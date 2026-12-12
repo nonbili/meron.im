@@ -1,0 +1,110 @@
+---
+slug: "meron-0-6-6"
+version: "0.6.6"
+title: "Met Meron 0.6.6 kun je e-mail inplannen voor later"
+publishedAt: "2026-12-12"
+readingTime: "3 min leestijd"
+summary: "Plan e-mail in op desktop, web en Android. Je kunt nu ook RSS-feeds op titel filteren, artikelen opslaan om offline te lezen en stille uren instellen voor nieuwe mail."
+highlights:
+  - "Plan een e-mail in, verzet het tijdstip of annuleer voordat hij wordt verzonden"
+  - "Groepeer RSS-feeds in mappen en sla volledige artikelen offline op"
+  - "Wissel op desktop tussen meerdere handtekeningen voor hetzelfde account"
+  - "Stel per apparaat stille uren in voor nieuwe mail"
+image: "/screenshots/blog/meron-066-scheduled.webp"
+releaseBadge: "Release · v0.6.6"
+---
+
+<PostSection>
+
+## Schrijf op vrijdag, verzend op maandag
+
+Het is vrijdagmiddag. Je hebt de agenda voor de designreview van maandag om 10:00 uur af en wilt dat die een uur voor de vergadering bij het team binnenkomt. Met **Later verzenden** plan je de e-mail alvast in voordat je aan je weekend begint.
+
+- **Desktop en web.** Klik op het pijltje naast **Verzenden**, kies **Datum en tijd kiezen…** en stel maandag 9:00 uur in. Voor een snellere optie kies je een voorinstelling zoals **Morgenochtend** of **Maandagochtend**.
+- **Android.** Open **Meer → Later verzenden** in de opstelweergave en kies een datum en tijd.
+
+Open **Gepland** om het bericht nog eens te bekijken. Wordt de vergadering verplaatst, kies dan **Opnieuw plannen**. Wil je nog een punt aan de agenda toevoegen, open dan het berichtenmenu, kies **Annuleren en terugzetten naar Concepten**, pas de tekst aan en plan hem opnieuw in.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-scheduled.webp"
+  darkSrc="/screenshots/blog/meron-066-scheduled-dark.webp"
+  alt="Een agenda voor de designreview ingepland voor maandag om 9:00 uur, met knoppen voor Opnieuw plannen en Nu verzenden"
+  width={2560}
+  height={1600}
+/>
+
+Op desktop en web moet **Meron actief en online zijn** op het geplande tijdstip. Als je laptop maandagochtend nog in de slaapstand staat, verzendt Meron het bericht zodra hij ontwaakt en weer verbinding heeft. Android kan op de achtergrond verzenden, al kan het systeem het verzenden uitstellen tot Meron kan draaien en online is.
+
+</PostSection>
+
+<PostSection>
+
+## Volg een onderwerp over meerdere RSS-feeds
+
+Groepeer je designfeeds in een map en open **Alle feeds** in die map om ze samen te lezen. Op desktop en mobiel kun je feeds tussen mappen verplaatsen of een map verwijderen zonder de feeds kwijt te raken.
+
+Volg je een designmagazine alleen voor de artikelen over typografie, open dan **Feedinstellingen**. Vul `typography, lettering` in bij **Alleen titels met** en `sponsored` bij **Titels overslaan met**. Meron haalt artikelen op met een van beide woorden in de titel en slaat alles over waar ook ‘sponsored’ in staat. De filters gelden alleen voor nieuw opgehaalde artikelen.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-feed-settings.webp"
+  darkSrc="/screenshots/blog/meron-066-feed-settings-dark.webp"
+  alt="Feedinstellingen met titelfilters voor typography en lettering, offline lezen ingeschakeld en een limiet van 50 artikelen"
+  width={2560}
+  height={1600}
+/>
+
+Schakel **Volledige artikelen opslaan om offline te lezen** in om onderweg in de trein te lezen. Gebruik **Nieuwste bewaren** om te beperken hoeveel artikelen Meron van deze feed bewaart, of stel een standaard in voor het hele RSS-account met **Nieuwste per feed bewaren**. Artikelen met een ster blijven op je apparaat staan en tellen niet mee voor de limiet.
+
+</PostSection>
+
+<PostSection>
+
+## Wissel van handtekening zonder van account te wisselen
+
+Gebruik je één adres voor zowel klantenwerk als persoonlijke mail, dan kun je nu voor beide een eigen handtekening bewaren. Selecteer op desktop het account in **Instellingen** en scrol naar **Handtekening**. Kies **Handtekening toevoegen** om elke handtekening een naam te geven en kies een standaard onder **Beginnen met**.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-signatures.webp"
+  darkSrc="/screenshots/blog/meron-066-signatures-dark.webp"
+  alt="Accountinstellingen met de handtekeningen Studio en Persoonlijk, met Studio geselecteerd als standaard"
+  width={2560}
+  height={1600}
+/>
+
+Zo kun je elk antwoord laten beginnen met je studionaam en functietitel. Schrijf je een vriend, dan schakel je in het menu **Handtekening** in de opstelweergave of bij snel antwoorden over op **Persoonlijk**. Je volgende bericht begint gewoon weer met **Studio**.
+
+Wordt je werkadres doorgestuurd naar je persoonlijke inbox, dan kun je ook kiezen welke server je antwoorden verzendt. Open onder **Aliassen** de optie **Verzenden via** voor het werkadres en kies een ander account of **Eigen SMTP-server**. Het antwoord blijft in het gesprek en de map **Verzonden** van het account dat het bericht heeft ontvangen.
+
+</PostSection>
+
+<PostSection>
+
+## Stel stille uren in voor nieuwe mail
+
+Open op desktop en mobiel **Instellingen → Algemeen → Stille uren** en voeg een dagelijks tijdsbestek toe om meldingen voor nieuwe mail te dempen. Mail blijft tijdens stille uren gewoon synchroniseren. Je kunt een tijdsbestek uitschakelen zonder het te verwijderen.
+
+Stille uren gelden per apparaat afzonderlijk. Je kunt je telefoon na het eten stil houden terwijl je op je desktop wel meldingen blijft ontvangen.
+
+</PostSection>
+
+<PostSection>
+
+## Meer verbeteringen
+
+- **Kanban.** Selecteer op desktop meerdere kaarten en sleep ze in één beweging naar een andere kolom. Op mobiel kun je kaarten tussen kolommen slepen, kolommen herschikken door ze te verslepen of meerdere geselecteerde gesprekken tegelijk verplaatsen.
+- **Verzonden mail.** [E-mailregels](/docs/mail-rules) kunnen verzonden berichten nu verplaatsen naar een ander account of naar **Lokale mappen**. Meron controleert de kopie voordat het origineel naar de **Prullenbak** gaat.
+- **Account instellen.** Meron controleert voorgestelde servers en biedt OAuth-aanmelding aan voor ondersteunde providers. Als een server je volledige e-mailadres weigert, probeert Meron het deel vóór `@` als gebruikersnaam.
+- **Webpreview.** Stel voor het inloggen een wachtwoord in met `meron-web --set-password`. De webapp ondersteunt nu ook browsermeldingen voor nieuwe mail en herinneringen.
+- **Agenda.** Voorlopige uitnodigingen blijven zichtbaar wanneer je agenda's filtert.
+
+Bekijk de [volledige changelog](/changelog) voor de overige wijzigingen.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Download Meron 0.6.6"
+  text="Download Meron voor desktop of mobiel. Meron is gratis en open source."
+  download="Meron downloaden"
+  changelog="Bekijk changelog"
+  github="GitHub-releases"
+/>

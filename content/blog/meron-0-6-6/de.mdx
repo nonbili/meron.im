@@ -1,0 +1,110 @@
+---
+slug: "meron-0-6-6"
+version: "0.6.6"
+title: "Mit Meron 0.6.6 können Sie E-Mails für später planen"
+publishedAt: "2026-12-12"
+readingTime: "3 Min. Lesezeit"
+summary: "Planen Sie E-Mails auf Desktop, im Web und unter Android. Außerdem können Sie RSS-Feeds nach Titeln filtern, Artikel offline speichern und Ruhezeiten für neue E-Mails festlegen."
+highlights:
+  - "E-Mails vor dem Versand planen, neu planen oder abbrechen"
+  - "RSS-Feeds in Ordnern gruppieren und vollständige Artikel offline speichern"
+  - "Auf dem Desktop zwischen mehreren Signaturen für dasselbe Konto wechseln"
+  - "Ruhezeiten für neue E-Mails pro Gerät festlegen"
+image: "/screenshots/blog/meron-066-scheduled.webp"
+releaseBadge: "Release · v0.6.6"
+---
+
+<PostSection>
+
+## Am Freitag schreiben, am Montag senden
+
+Es ist Freitagnachmittag. Sie haben die Tagesordnung für das Design-Review am Montag um 10 Uhr fertiggestellt und möchten, dass sie das Team eine Stunde vor dem Termin erreicht. Mit **Später senden** können Sie die E-Mail planen, bevor Sie ins Wochenende gehen.
+
+- **Desktop und Web.** Klicken Sie auf den Pfeil neben **Senden**, wählen Sie **Datum und Uhrzeit wählen…** und stellen Sie Montag, 9 Uhr ein. Schneller geht es mit einer Vorgabe wie **Morgen früh** oder **Montagmorgen**.
+- **Android.** Öffnen Sie im Editor **Mehr → Später senden** und wählen Sie Datum und Uhrzeit.
+
+Öffnen Sie **Geplant**, um die Nachricht zu prüfen. Wird das Meeting verschoben, wählen Sie **Neu planen**. Wenn Sie einen weiteren Punkt zur Tagesordnung hinzufügen möchten, öffnen Sie das Nachrichtenmenü, wählen **Abbrechen und zu Entwürfe zurückkehren**, bearbeiten die E-Mail und planen sie erneut.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-scheduled.webp"
+  darkSrc="/screenshots/blog/meron-066-scheduled-dark.webp"
+  alt="Eine Tagesordnung für das Design-Review, geplant für Montag um 9 Uhr, mit den Schaltflächen Neu planen und Jetzt senden"
+  width={2560}
+  height={1600}
+/>
+
+Auf Desktop und im Web **muss Meron zum geplanten Zeitpunkt laufen und online sein**. Befindet sich Ihr Laptop am Montagmorgen noch im Ruhezustand, sendet Meron die Nachricht, sobald er aufwacht und wieder verbunden ist. Unter Android ist der Versand im Hintergrund möglich, das System kann ihn jedoch verzögern, bis Meron ausgeführt werden und eine Verbindung herstellen kann.
+
+</PostSection>
+
+<PostSection>
+
+## Ein Thema über mehrere RSS-Feeds hinweg verfolgen
+
+Gruppieren Sie Ihre Design-Feeds in einem Ordner und öffnen Sie dort **Alle Feeds**, um sie gemeinsam zu lesen. Auf Desktop und Mobilgeräten können Sie Feeds zwischen Ordnern verschieben oder einen Ordner löschen, ohne seine Feeds zu verlieren.
+
+Wenn Sie ein Design-Magazin nur wegen seiner Artikel über Typografie verfolgen, öffnen Sie **Feed-Einstellungen**. Geben Sie `typography, lettering` unter **Nur Titel mit** und `sponsored` unter **Titel überspringen mit** ein. Meron ruft Artikel ab, die eines der beiden Wörter im Titel enthalten, und überspringt alle, die zusätzlich „sponsored“ enthalten. Die Filter gelten nur für neu abgerufene Artikel.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-feed-settings.webp"
+  darkSrc="/screenshots/blog/meron-066-feed-settings-dark.webp"
+  alt="Feed-Einstellungen mit Titelfiltern für typography und lettering, aktivierter Offline-Lesefunktion und einem Limit von 50 Artikeln"
+  width={2560}
+  height={1600}
+/>
+
+Aktivieren Sie **Vollständige Artikel offline speichern**, um im Zug zu lesen. Mit **Neueste behalten** begrenzen Sie, wie viele Artikel Meron von diesem Feed behält, oder legen mit **Neueste pro Feed behalten** einen Standard für das gesamte RSS-Konto fest. Mit Stern markierte Artikel bleiben auf Ihrem Gerät und zählen nicht zum Limit.
+
+</PostSection>
+
+<PostSection>
+
+## Signaturen wechseln, ohne das Konto zu wechseln
+
+Wenn Sie eine Adresse sowohl für Kundenarbeit als auch für private E-Mails nutzen, können Sie jetzt für beides eine eigene Signatur anlegen. Wählen Sie auf dem Desktop das Konto in den **Einstellungen** aus und scrollen Sie zu **Signatur**. Wählen Sie **Signatur hinzufügen**, um jeder Signatur einen Namen zu geben, und legen Sie unter **Beginnen mit** einen Standard fest.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-signatures.webp"
+  darkSrc="/screenshots/blog/meron-066-signatures-dark.webp"
+  alt="Kontoeinstellungen mit den Signaturen Studio und Privat, wobei Studio als Standard ausgewählt ist"
+  width={2560}
+  height={1600}
+/>
+
+So können Sie jede Antwort beispielsweise mit dem Namen Ihres Studios und Ihrer Berufsbezeichnung beginnen. Wenn Sie an Freunde schreiben, wechseln Sie im **Signatur**-Menü im Editor oder in der Schnellantwort zu **Privat**. Ihre nächste Nachricht beginnt weiterhin mit **Studio**.
+
+Wenn Ihre Arbeitsadresse an Ihr privates Postfach weitergeleitet wird, können Sie außerdem festlegen, welcher Server Ihre Antworten sendet. Öffnen Sie unter **Aliase** für die Arbeitsadresse **Senden über** und wählen Sie ein anderes Konto oder **Eigener SMTP-Server**. Die Antwort bleibt in der Unterhaltung und im Ordner **Gesendet** des Kontos, das die Nachricht empfangen hat.
+
+</PostSection>
+
+<PostSection>
+
+## Ruhezeiten für neue E-Mails festlegen
+
+Öffnen Sie auf Desktop und Mobilgeräten **Einstellungen → Generell → Ruhezeiten** und fügen Sie einen täglichen Zeitraum hinzu, um Benachrichtigungen über neue E-Mails stummzuschalten. E-Mails werden während der Ruhezeiten weiter synchronisiert. Sie können einen Zeitraum deaktivieren, ohne ihn zu löschen.
+
+Ruhezeiten gelten für jedes Gerät separat. Sie können Ihr Smartphone nach dem Abendessen stummschalten und auf dem Desktop weiterhin Benachrichtigungen erhalten.
+
+</PostSection>
+
+<PostSection>
+
+## Weitere Verbesserungen
+
+- **Kanban.** Auf dem Desktop können Sie mehrere Karten auswählen und in einem Zug in eine andere Spalte ziehen. Auf Mobilgeräten können Sie Karten zwischen Spalten ziehen, Spalten per Ziehen neu anordnen oder mehrere ausgewählte Unterhaltungen gleichzeitig verschieben.
+- **Gesendete E-Mails.** [E-Mail-Regeln](/docs/mail-rules) können gesendete Nachrichten jetzt in ein anderes Konto oder in **Lokale Ordner** verschieben. Meron überprüft die Kopie, bevor das Original in den **Papierkorb** verschoben wird.
+- **Kontoeinrichtung.** Meron prüft vorgeschlagene Server und bietet OAuth-Anmeldung für unterstützte Anbieter an. Lehnt ein Server Ihre vollständige E-Mail-Adresse ab, versucht Meron den Teil vor dem `@` als Benutzernamen.
+- **Web-Vorschau.** Legen Sie vor der Anmeldung mit `meron-web --set-password` ein Passwort fest. Die Web-App unterstützt jetzt außerdem Browser-Benachrichtigungen für neue E-Mails und Erinnerungen.
+- **Kalender.** Vorläufige Einladungen bleiben sichtbar, wenn Sie Kalender filtern.
+
+Die übrigen Änderungen finden Sie im [vollständigen Changelog](/changelog).
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.6.6 herunterladen"
+  text="Laden Sie Meron für Desktop oder Mobilgeräte herunter. Meron ist kostenlos und Open Source."
+  download="Meron herunterladen"
+  changelog="Changelog ansehen"
+  github="GitHub Releases"
+/>

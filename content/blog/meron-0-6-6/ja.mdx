@@ -1,0 +1,110 @@
+---
+slug: "meron-0-6-6"
+version: "0.6.6"
+title: "Meron 0.6.6：メールの送信予約に対応"
+publishedAt: "2026-12-12"
+readingTime: "3分で読めます"
+summary: "デスクトップ、Web、Android でメールの送信予約ができるようになりました。RSS フィードのタイトルによるフィルタリング、記事のオフライン保存、新着メールのおやすみ時間設定も追加しています。"
+highlights:
+  - "送信前のメールを予約、日時変更、キャンセル"
+  - "RSS フィードをフォルダで整理し、記事本文をオフライン保存"
+  - "デスクトップで同じアカウント内の署名を切り替え"
+  - "デバイスごとに新着メールのおやすみ時間を設定"
+image: "/screenshots/blog/meron-066-scheduled.webp"
+releaseBadge: "リリース · v0.6.6"
+---
+
+<PostSection>
+
+## 金曜日に書いて、月曜日に送る
+
+金曜日の午後、月曜日の午前 10 時のデザインレビューに向けてアジェンダを書き終えました。会議の 1 時間前にチームへ届けたい場合、<Strong>後で送信</Strong>を使えば週末に入る前にメールを予約できます。
+
+- <Strong>デスクトップと Web</Strong>：<Strong>送信</Strong>の横にある矢印をクリックし、<Strong>日時を選択…</Strong>から月曜日の午前 9 時に設定します。手早く済ませたいときは、<Strong>明日の朝</Strong>や<Strong>月曜日の朝</Strong>などのプリセットを選べます。
+- <Strong>Android</Strong>：作成画面で<Strong>その他 → 後で送信</Strong>を開き、日時を選びます。
+
+予約したメッセージを確認するには<Strong>送信予約</Strong>を開きます。会議の日時が変わったら<Strong>予約を変更</Strong>を選んでください。アジェンダに項目を追加したい場合は、メッセージメニューを開いて<Strong>キャンセルして下書きに戻す</Strong>を選び、編集してからもう一度予約します。
+
+<BlogImage
+  src="/screenshots/blog/meron-066-scheduled.webp"
+  darkSrc="/screenshots/blog/meron-066-scheduled-dark.webp"
+  alt="月曜日の午前 9 時に送信予約されたデザインレビューのアジェンダ。「予約を変更」と「今すぐ送信」ボタンが表示されている"
+  width={2560}
+  height={1600}
+/>
+
+デスクトップと Web では、予約時刻に<Strong>Meron が起動していてオンラインである必要</Strong>があります。月曜日の朝にノート PC がまだスリープ状態だった場合、Meron はスリープ解除後に再接続したタイミングでメッセージを送信します。Android ではバックグラウンドでの送信に対応していますが、システム側の制約により、Meron が実行されてオンラインになるまで送信が遅れる場合があります。
+
+</PostSection>
+
+<PostSection>
+
+## 複数の RSS フィードからトピックを追いかける
+
+デザイン関連のフィードをフォルダにまとめ、そのフォルダ内の<Strong>すべてのフィード</Strong>を開けばまとめて読めます。デスクトップでもモバイルでも、フィードを別のフォルダへ移動したり、中のフィードを失わずにフォルダだけを削除したりできます。
+
+デザイン誌のフィードでタイポグラフィの記事だけを読みたい場合は、<Strong>フィード設定</Strong>を開きます。<Strong>タイトルに含めるキーワード</Strong>に `typography, lettering`、<Strong>タイトルから除外するキーワード</Strong>に `sponsored` と入力します。Meron はどちらかの語を含むタイトルの記事を取得し、「sponsored」も含む記事は除外します。フィルターは新しく取得する記事にのみ適用されます。
+
+<BlogImage
+  src="/screenshots/blog/meron-066-feed-settings.webp"
+  darkSrc="/screenshots/blog/meron-066-feed-settings-dark.webp"
+  alt="typography と lettering のタイトルフィルター、オフライン閲覧、50 件の保持上限が設定されたフィード設定"
+  width={2560}
+  height={1600}
+/>
+
+電車の中で読むには、<Strong>オフラインで読むために記事の本文をダウンロード</Strong>をオンにします。<Strong>保持する最新記事の件数</Strong>でこのフィードに保持する記事数を制限でき、<Strong>フィードごとに保持する最新記事</Strong>で RSS アカウント全体の既定値も設定できます。スター付きの記事はデバイスに残り、件数の上限には含まれません。
+
+</PostSection>
+
+<PostSection>
+
+## アカウントを切り替えずに署名を使い分ける
+
+クライアントとのやり取りと私用メールで同じアドレスを使っている場合、それぞれの署名を登録できるようになりました。デスクトップで<Strong>設定</Strong>からアカウントを選び、<Strong>署名</Strong>までスクロールします。<Strong>署名を追加</Strong>でそれぞれに名前を付け、<Strong>最初に使う署名</Strong>で既定の署名を選びます。
+
+<BlogImage
+  src="/screenshots/blog/meron-066-signatures.webp"
+  darkSrc="/screenshots/blog/meron-066-signatures-dark.webp"
+  alt="Studio と Personal の 2 つの署名が登録され、Studio が既定に選ばれているアカウント設定"
+  width={2560}
+  height={1600}
+/>
+
+たとえば、返信はいつもスタジオ名と肩書で始まるようにしておき、友人に書くときだけ作成画面やクイック返信の<Strong>署名</Strong>メニューから<Strong>Personal</Strong>に切り替えられます。次のメッセージは再び<Strong>Studio</Strong>で始まります。
+
+仕事用アドレスのメールを個人用受信トレイへ転送している場合は、返信に使う送信サーバーも選べます。<Strong>エイリアス</Strong>で仕事用アドレスの<Strong>送信経由</Strong>を開き、別のアカウントまたは<Strong>専用の SMTP サーバー</Strong>を選びます。返信は、元のメッセージを受信したアカウントのスレッドと<Strong>送信済み</Strong>フォルダに残ります。
+
+</PostSection>
+
+<PostSection>
+
+## 新着メールのおやすみ時間を設定する
+
+デスクトップとモバイルで<Strong>設定 → 一般 → おやすみ時間</Strong>を開き、新着メールの通知を止める毎日の時間帯を追加します。おやすみ時間中もメールの同期は続きます。時間帯は削除せずにオフにすることもできます。
+
+おやすみ時間はデバイスごとに適用されます。夕食後はスマートフォンの通知を止めつつ、デスクトップでは通知を受け取り続けることができます。
+
+</PostSection>
+
+<PostSection>
+
+## その他の改善
+
+- <Strong>カンバン</Strong>：デスクトップでは複数のカードを選んで一度に別の列へドラッグできるようになりました。モバイルではカードを列の間でドラッグしたり、列をドラッグして並べ替えたり、選択した複数のスレッドをまとめて移動したりできます。
+- <Strong>送信済みメール</Strong>：[メールルール](/docs/mail-rules)で送信済みメッセージを別のアカウントや<Strong>ローカルフォルダ</Strong>へ移動できるようになりました。Meron はコピーを確認してから元のメッセージを<Strong>ゴミ箱</Strong>へ移します。
+- <Strong>アカウント設定</Strong>：Meron が推奨サーバーを確認し、対応プロバイダーでは OAuth サインインを案内します。サーバーが完全なメールアドレスを拒否した場合は、`@` より前の部分をユーザー名として試します。
+- <Strong>Web プレビュー</Strong>：サインイン前に `meron-web --set-password` でパスワードを設定してください。Web アプリは新着メールとリマインダーのブラウザー通知にも対応しました。
+- <Strong>カレンダー</Strong>：カレンダーを絞り込んでも、仮承諾の招待が表示され続けます。
+
+そのほかの変更点は[完全な更新履歴](/changelog)をご覧ください。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.6.6 を入手"
+  text="デスクトップ版またはモバイル版の Meron をダウンロード。Meron は無料でオープンソースです。"
+  download="Meron をダウンロード"
+  changelog="更新履歴を見る"
+  github="GitHub リリース"
+/>

@@ -1,0 +1,110 @@
+---
+slug: "meron-0-6-6"
+version: "0.6.6"
+title: "Meron 0.6.6 võimaldab e-kirjade saatmist ajastada"
+publishedAt: "2026-12-12"
+readingTime: "3 min lugemist"
+summary: "Ajasta e-kirju arvutis, veebis ja Androidis. Lisaks saad RSS-vooge pealkirja järgi filtreerida, artikleid võrguühenduseta lugemiseks salvestada ja uutele kirjadele vaikse aja määrata."
+highlights:
+  - "Ajasta, muuda saatmisaega või tühista e-kiri enne selle teele minekut"
+  - "Koonda RSS-vood kaustadesse ja salvesta täisartiklid võrguühenduseta lugemiseks"
+  - "Vaheta arvutis sama konto piires eri allkirjade vahel"
+  - "Määra igas seadmes eraldi vaikne aeg uutele kirjadele"
+image: "/screenshots/blog/meron-066-scheduled.webp"
+releaseBadge: "Väljalase · v0.6.6"
+---
+
+<PostSection>
+
+## Kirjuta reedel, saada esmaspäeval
+
+On reede pärastlõuna. Oled esmaspäeval kell 10 toimuva disainiülevaatuse päevakorra valmis saanud ja soovid, et see jõuaks tiimini tund enne koosolekut. Funktsiooniga **Saada hiljem** saad kirja enne nädalavahetusele minekut ära ajastada.
+
+- **Arvutis ja veebis.** Klõpsa nupu **Saada** kõrval oleval noolel, vali **Vali kuupäev ja kellaaeg…** ning määra ajaks esmaspäev kell 9. Kiiremaks valikuks saad kasutada eelmääratud aega, näiteks **Homme hommikul** või **Esmaspäeva hommikul**.
+- **Androidis.** Ava koostajast **Rohkem → Saada hiljem** ning vali kuupäev ja kellaaeg.
+
+Kirja ülevaatamiseks ava **Ajastatud**. Kui koosoleku aeg muutub, vali **Ajasta ümber**. Kui soovid päevakorda veel mõne punkti lisada, ava kirja menüü, vali **Tühista ja teisalda kausta Mustandid**, muuda kirja ning ajasta see uuesti.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-scheduled.webp"
+  darkSrc="/screenshots/blog/meron-066-scheduled-dark.webp"
+  alt="Esmaspäevaks kell 9 ajastatud disainiülevaatuse päevakord koos nuppudega Ajasta ümber ja Saada kohe"
+  width={2560}
+  height={1600}
+/>
+
+Arvutis ja veebis **peab Meron olema ajastatud ajal avatud ja võrgus**. Kui sinu sülearvuti esmaspäeva hommikul veel magab, saadab Meron kirja niipea, kui seade ärkab ja võrguühenduse taastab. Android saab kirju saata taustal, kuid süsteem võib saatmist edasi lükata, kuni Meron saab käivituda ja võrguühenduse luua.
+
+</PostSection>
+
+<PostSection>
+
+## Jälgi teemat üle kõigi RSS-voogude
+
+Koonda oma disainivood ühte kausta ja ava selles kaustas **Kõik vood**, et lugeda neid koos. Nii arvutis kui ka mobiilis saad vooge kaustade vahel liigutada või kausta kustutada ilma selles olevaid vooge kaotamata.
+
+Kui jälgid mõnda disainiajakirja ainult tüpograafiateemaliste artiklite pärast, ava **Voo seaded**. Sisesta väljale **Kaasa ainult pealkirjad, milles on** märksõnad `typography, lettering` ja väljale **Jäta vahele pealkirjad, milles on** märksõna `sponsored`. Meron toob artiklid, mille pealkirjas leidub kumbki esimestest sõnadest, ning jätab vahele need, mis sisaldavad ka sõna „sponsored“. Filtrid rakenduvad ainult uutele toodavatele artiklitele.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-feed-settings.webp"
+  darkSrc="/screenshots/blog/meron-066-feed-settings-dark.webp"
+  alt="Voo seaded pealkirjafiltritega typography ja lettering, sisse lülitatud võrguühenduseta lugemise ja 50 artikli piiranguga"
+  width={2560}
+  height={1600}
+/>
+
+Lülita sisse **Salvesta täisartiklid võrguühenduseta lugemiseks**, et rongis lugeda. Valikuga **Hoia uusimaid** saad piirata, mitu artiklit Meron sellest voost alles hoiab, või määrata vaikeväärtuse kogu RSS-kontole valikuga **Hoia iga voo uusimad**. Tärniga märgitud artiklid jäävad seadmesse alles ega lähe piirangu alla.
+
+</PostSection>
+
+<PostSection>
+
+## Vaheta allkirju kontot vahetamata
+
+Kui kasutad sama e-posti aadressi nii klienditööks kui ka isiklikeks kirjadeks, saad nüüd mõlema jaoks eraldi allkirja hoida. Vali arvutis **Seaded** all soovitud konto ja keri jaotiseni **Allkiri**. Klõpsa **Lisa allkiri**, anna igale allkirjale nimi ning vali vaikeallkiri jaotisest **Alusta**.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-signatures.webp"
+  darkSrc="/screenshots/blog/meron-066-signatures-dark.webp"
+  alt="Konto seaded allkirjadega Studio ja Personal, kus vaikevalikuks on määratud Studio"
+  width={2560}
+  height={1600}
+/>
+
+Näiteks võid alustada iga vastust oma stuudio nime ja ametinimetusega. Sõbrale kirjutades lülita koostajas või kiirvastuses menüüst **Allkiri** ümber allkirjale **Personal**. Järgmine kiri algab sellegipoolest taas allkirjaga **Studio**.
+
+Kui sinu tööaadress suunab kirjad isiklikku postkasti, saad ka valida, milline server vastused teele saadab. Ava jaotises **Aliased** tööaadressi juures **Saada kaudu** ja vali teine konto või **Oma SMTP-server**. Vastus jääb selle konto vestlusesse ja kausta **Saadetud**, mis kirja algselt vastu võttis.
+
+</PostSection>
+
+<PostSection>
+
+## Määra uutele kirjadele vaikne aeg
+
+Ava arvutis või mobiilis **Seaded → Üldine → Vaikne aeg** ja lisa igapäevane ajavahemik, mil uute kirjade teavitused on vaigistatud. Kirjade sünkroonimine jätkub ka vaiksel ajal. Ajavahemiku saad välja lülitada ilma seda kustutamata.
+
+Vaikne aeg kehtib igas seadmes eraldi. Saad näiteks telefoni pärast õhtusööki vaigistada, kuid arvutis teavitusi edasi saada.
+
+</PostSection>
+
+<PostSection>
+
+## Veel täiustusi
+
+- **Kanban.** Arvutis saad valida mitu kaarti ja lohistada need ühe liigutusega teise veergu. Mobiilis saad kaarte veergude vahel lohistada, veerge lohistades ümber järjestada ja mitu valitud vestlust korraga teisaldada.
+- **Saadetud kirjad.** [Kirjareeglid](/docs/mail-rules) saavad nüüd saadetud kirju teisaldada teise kontosse või kausta **Kohalikud kaustad**. Meron kontrollib koopia üle enne, kui algse kirja kausta **Prügikast** liigutab.
+- **Konto seadistamine.** Meron kontrollib soovitatud servereid ja pakub toetatud teenusepakkujate puhul OAuth-sisselogimist. Kui server lükkab täispika e-posti aadressi tagasi, proovib Meron kasutajanimena osa enne märki `@`.
+- **Veebieelvaade.** Määra enne sisselogimist parool käsuga `meron-web --set-password`. Veebirakendus toetab nüüd ka brauseriteavitusi uute kirjade ja meeldetuletuste kohta.
+- **Kalender.** Esialgsed kutsed jäävad kalendrite filtreerimisel nähtavaks.
+
+Ülejäänud muudatused leiad [täielikust muudatuste logist](/changelog).
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Hangi Meron 0.6.6"
+  text="Laadi alla Meron töölaua- või mobiiliseadmele. Meron on tasuta ja avatud lähtekoodiga."
+  download="Laadi alla Meron"
+  changelog="Vaata muudatuste logi"
+  github="GitHubi väljalasked"
+/>

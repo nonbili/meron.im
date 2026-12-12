@@ -1,0 +1,110 @@
+---
+slug: "meron-0-6-6"
+version: "0.6.6"
+title: "A Meron 0.6.6-tal későbbre ütemezheted az e-mailek küldését"
+publishedAt: "2026-12-12"
+readingTime: "3 perc olvasás"
+summary: "Ütemezz e-maileket asztali gépen, weben és Androidon. Emellett cím szerint szűrheted az RSS-hírforrásokat, offline olvasásra mentheted a cikkeket, és csendes órákat állíthatsz be az új levelekhez."
+highlights:
+  - "Ütemezz, módosíts vagy törölj egy e-mailt még az elküldése előtt"
+  - "Rendezd mappákba az RSS-hírforrásokat, és mentsd el a teljes cikkeket offline"
+  - "Válts több aláírás között ugyanazon a fiókon belül asztali gépen"
+  - "Állíts be csendes órákat az új levelekhez eszközönként külön"
+image: "/screenshots/blog/meron-066-scheduled.webp"
+releaseBadge: "Kiadás · v0.6.6"
+---
+
+<PostSection>
+
+## Írd meg pénteken, küldd el hétfőn
+
+Péntek délután van. Elkészültél a hétfő délelőtt 10-es design review napirendjével, és szeretnéd, ha a csapat egy órával a megbeszélés előtt kapná meg. A **Küldés később** funkcióval még a hétvége előtt beütemezheted a levelet.
+
+- **Asztali gép és web.** Kattints a **Küldés** melletti nyílra, válaszd a **Dátum és időpont kiválasztása…** lehetőséget, és állítsd be hétfő reggel 9-re. Gyorsabb megoldáshoz válassz egy előre beállított időpontot, például **Holnap reggel** vagy **Hétfő reggel**.
+- **Android.** Nyisd meg a **Továbbiak → Küldés később** menüpontot a levélíróban, és válassz dátumot és időpontot.
+
+Nyisd meg az **Ütemezett** mappát a levél áttekintéséhez. Ha a megbeszélés időpontja megváltozik, válaszd az **Újraütemezés** gombot. Ha még egy pontot hozzáadnál a napirendhez, nyisd meg az üzenet menüjét, válaszd a **Mégse és visszahelyezés a Piszkozatok mappába** lehetőséget, majd szerkeszd és ütemezd be újra.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-scheduled.webp"
+  darkSrc="/screenshots/blog/meron-066-scheduled-dark.webp"
+  alt="Hétfő reggel 9-re ütemezett design review napirend Újraütemezés és Küldés most gombokkal"
+  width={2560}
+  height={1600}
+/>
+
+Asztali gépen és weben **a Meronnak futnia kell és online kell lennie** a beütemezett időpontban. Ha a laptopod hétfő reggel még alvó módban van, a Meron elküldi a levelet, amint felébred és újra csatlakozik a hálózathoz. Androidon a háttérben is el tudja küldeni, bár a rendszer késleltetheti a küldést, amíg a Meron futni tud és hálózati kapcsolatot kap.
+
+</PostSection>
+
+<PostSection>
+
+## Kövess egy témát több RSS-hírforráson át
+
+Rendezd a design hírforrásaidat egy mappába, majd nyisd meg benne az **Összes hírforrás** nézetet, hogy egyben olvasd őket. Asztali gépen és mobilon is áthelyezhetsz hírforrásokat a mappák között, vagy törölhetsz egy mappát anélkül, hogy elveszítenéd a benne lévő hírforrásokat.
+
+Ha egy design magazint csak a tipográfiáról szóló cikkei miatt követsz, nyisd meg a **Hírforrás beállításai** ablakot. Írd be a `typography, lettering` szavakat a **Csak az ezeket a kulcsszavakat tartalmazó címek** mezőbe, a `sponsored` szót pedig az **Ezeket a kulcsszavakat tartalmazó címek kihagyása** mezőbe. A Meron letölti a valamelyik kulcsszót tartalmazó cikkeket, és kihagyja azokat, amelyek címében a „sponsored” szó is szerepel. A szűrők csak az újonnan letöltött cikkekre vonatkoznak.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-feed-settings.webp"
+  darkSrc="/screenshots/blog/meron-066-feed-settings-dark.webp"
+  alt="Hírforrás beállításai typography és lettering címszűrőkkel, bekapcsolt offline olvasással és 50 cikkes korláttal"
+  width={2560}
+  height={1600}
+/>
+
+Kapcsold be a **Teljes cikkek mentése offline olvasáshoz** opciót, hogy a vonaton is olvashass. A **Cikkek megtartása** beállítással korlátozhatod, hány cikket tartson meg a Meron ebből a hírforrásból, vagy a **Cikkek megtartása hírforrásonként** opcióval alapértelmezést adhatsz meg a teljes RSS-fiókhoz. A csillagozott cikkek az eszközödön maradnak, és nem számítanak bele a korlátba.
+
+</PostSection>
+
+<PostSection>
+
+## Válts aláírást fiókváltás nélkül
+
+Ha ugyanazt a címet használod ügyféli munkához és személyes levelezéshez is, mostantól mindkettőhöz külön aláírást tarthatsz. Asztali gépen válaszd ki a fiókot a **Beállítások** részben, és görgess az **Aláírás** szakaszhoz. Kattints az **Aláírás hozzáadása** gombra, adj nevet mindegyiknek, majd válaszd ki az alapértelmezettet a **Kezdés ezzel** alatt.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-signatures.webp"
+  darkSrc="/screenshots/blog/meron-066-signatures-dark.webp"
+  alt="Fiókbeállítások Studio és Personal aláírásokkal, alapértelmezettként a Studio aláírással"
+  width={2560}
+  height={1600}
+/>
+
+Így például minden válaszod automatikusan a stúdiód nevével és a beosztásoddal indulhat. Ha egy barátodnak írsz, válts a **Personal** aláírásra a levélíró vagy a gyorsválasz **Aláírás** menüjében. A következő üzeneted továbbra is a **Studio** aláírással kezdődik majd.
+
+Ha a munkahelyi címed a személyes postafiókodba továbbítja a leveleket, azt is megadhatod, melyik kiszolgáló küldje el a válaszaidat. Az **Álnevek** alatt nyisd meg a munkahelyi cím **Küldés ezen keresztül** beállítását, és válassz egy másik fiókot vagy a **Saját SMTP-kiszolgáló** lehetőséget. A válasz a levelet fogadó fiók beszélgetésében és **Elküldött levelek** mappájában marad.
+
+</PostSection>
+
+<PostSection>
+
+## Állíts be csendes órákat az új levelekhez
+
+Asztali gépen és mobilon nyisd meg a **Beállítások → Általános → Csendes órák** menüpontot, és adj hozzá egy napi időintervallumot az új levelekről szóló értesítések elnémításához. A levelek a csendes órák alatt is tovább szinkronizálódnak. Egy időszakot törlés nélkül is kikapcsolhatsz.
+
+A csendes órák minden eszközre külön vonatkoznak. Vacsora után elnémíthatod a telefonodat, miközben az asztali gépeden továbbra is megkapod az értesítéseket.
+
+</PostSection>
+
+<PostSection>
+
+## További fejlesztések
+
+- **Kanban.** Asztali gépen több kártyát is kijelölhetsz, és egyetlen mozdulattal áthúzhatsz egy másik oszlopba. Mobilon húzhatsz kártyákat az oszlopok között, átrendezheted az oszlopokat húzással, vagy egyszerre több kijelölt beszélgetést is áthelyezhetsz.
+- **Elküldött levelek.** A [levélszabályok](/docs/mail-rules) mostantól másik fiókba vagy a **Helyi mappák** alá is áthelyezhetik az elküldött üzeneteket. A Meron ellenőrzi a másolatot, mielőtt az eredetit a **Kuka** mappába helyezi.
+- **Fiókbeállítás.** A Meron ellenőrzi a javasolt kiszolgálókat, és támogatott szolgáltatóknál OAuth-bejelentkezést kínál fel. Ha egy kiszolgáló elutasítja a teljes e-mail-címedet, a Meron a `@` előtti résszel is megpróbálkozik felhasználónévként.
+- **Webes előnézet.** Bejelentkezés előtt állíts be jelszót a `meron-web --set-password` paranccsal. A webalkalmazás már támogatja a böngészős értesítéseket is az új levelekhez és emlékeztetőkhöz.
+- **Naptár.** A feltételes meghívók a naptárak szűrésekor is láthatók maradnak.
+
+A többi változásért lásd a [teljes változásnaplót](/changelog).
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Szerezd be a Meron 0.6.6-ot"
+  text="Töltsd le a Meront asztali gépre vagy mobilra. A Meron ingyenes és nyílt forráskódú."
+  download="Meron letöltése"
+  changelog="Változásnapló megtekintése"
+  github="GitHub-kiadások"
+/>

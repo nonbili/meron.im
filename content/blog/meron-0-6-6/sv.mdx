@@ -1,0 +1,110 @@
+---
+slug: "meron-0-6-6"
+version: "0.6.6"
+title: "Meron 0.6.6 låter dig schemalägga mejl till senare"
+publishedAt: "2026-12-12"
+readingTime: "3 min läsning"
+summary: "Schemalägg mejl på dator, webb och Android. Du kan också filtrera RSS-flöden efter rubrik, spara artiklar för läsning offline och ställa in tysta timmar för ny e-post."
+highlights:
+  - "Schemalägg, boka om eller avbryt ett mejl innan det skickas"
+  - "Gruppera RSS-flöden i mappar och spara hela artiklar offline"
+  - "Byt mellan signaturer för samma konto på datorn"
+  - "Ställ in tysta timmar för ny e-post på varje enhet"
+image: "/screenshots/blog/meron-066-scheduled.webp"
+releaseBadge: "Utgåva · v0.6.6"
+---
+
+<PostSection>
+
+## Skriv på fredag, skicka på måndag
+
+Det är fredag eftermiddag. Du har skrivit färdigt agendan för måndagens designgenomgång kl. 10 och vill att den ska nå teamet en timme före mötet. Med **Skicka senare** kan du schemalägga mejlet innan du tar helg.
+
+- **Dator och webb.** Klicka på pilen bredvid **Skicka**, välj **Välj datum och tid…** och ställ in måndag kl. 09:00. För ett snabbare val kan du använda ett förval som **I morgon bitti** eller **Måndag morgon**.
+- **Android.** Öppna **Mer → Skicka senare** i redigeraren och välj datum och tid.
+
+Öppna **Schemalagda** för att granska meddelandet. Om mötet flyttas väljer du **Boka om**. Vill du lägga till en punkt på agendan öppnar du meddelandemenyn, väljer **Avbryt och flytta till Utkast**, redigerar mejlet och schemalägger det igen.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-scheduled.webp"
+  darkSrc="/screenshots/blog/meron-066-scheduled-dark.webp"
+  alt="En agenda för designgenomgång schemalagd till måndag kl. 09:00, med knapparna Boka om och Skicka nu"
+  width={2560}
+  height={1600}
+/>
+
+På dator och webb måste **Meron vara igång och uppkopplat** vid den schemalagda tidpunkten. Om din bärbara dator fortfarande är i viloläge på måndag morgon skickar Meron meddelandet så snart den vaknar och återansluter. Android kan skicka i bakgrunden, men systemet kan fördröja utskicket tills Meron får köras och kommer online.
+
+</PostSection>
+
+<PostSection>
+
+## Följ ett ämne över flera RSS-flöden
+
+Samla dina designflöden i en mapp och öppna sedan **Alla flöden** i den mappen för att läsa dem tillsammans. På dator och mobil kan du flytta flöden mellan mappar eller ta bort en mapp utan att förlora flödena i den.
+
+Om du följer en designtidskrift enbart för artiklar om typografi öppnar du **Flödesinställningar**. Skriv `typography, lettering` under **Ta bara med rubriker som innehåller** och `sponsored` under **Hoppa över rubriker som innehåller**. Meron hämtar då artiklar som innehåller något av orden i rubriken och hoppar över dem som också innehåller ”sponsored”. Filtren gäller endast för nyhämtade artiklar.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-feed-settings.webp"
+  darkSrc="/screenshots/blog/meron-066-feed-settings-dark.webp"
+  alt="Flödesinställningar med rubrikfilter för typography och lettering, offlineläsning aktiverat och en gräns på 50 artiklar"
+  width={2560}
+  height={1600}
+/>
+
+Slå på **Spara hela artiklar för läsning offline** för att läsa på tåget. Använd **Behåll de senaste** för att begränsa hur många artiklar Meron sparar från det här flödet, eller ange ett standardvärde för hela RSS-kontot med **Behåll de senaste per flöde**. Stjärnmärkta artiklar stannar på enheten och räknas inte mot gränsen.
+
+</PostSection>
+
+<PostSection>
+
+## Byt signatur utan att byta konto
+
+Om du använder samma adress för både kunduppdrag och privat e-post kan du nu ha en signatur för varje. På datorn väljer du kontot under **Inställningar** och bläddrar ner till **Signatur**. Välj **Lägg till signatur** för att ge varje signatur ett namn, och välj sedan standard under **Börja med**.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-signatures.webp"
+  darkSrc="/screenshots/blog/meron-066-signatures-dark.webp"
+  alt="Kontoinställningar med signaturerna Studio och Privat, med Studio valt som standard"
+  width={2560}
+  height={1600}
+/>
+
+Du kan till exempel börja varje svar med namnet på din studio och din titel. När du skriver till en vän byter du till **Privat** i menyn **Signatur** i redigeraren eller snabbsvaret. Ditt nästa meddelande börjar ändå med **Studio**.
+
+Om din jobbadress vidarebefordras till din privata inkorg kan du också välja vilken server som skickar dina svar. Under **Aliaser** öppnar du **Skicka via** för jobbadressen och väljer ett annat konto eller **Egen SMTP-server**. Svaret stannar i konversationen och i mappen **Skickat** för det konto som tog emot meddelandet.
+
+</PostSection>
+
+<PostSection>
+
+## Ställ in tysta timmar för ny e-post
+
+På dator och mobil öppnar du **Inställningar → Allmänt → Tysta timmar** och lägger till ett dagligt tidsintervall för att tysta aviseringar om ny e-post. Mejlen fortsätter att synkroniseras under tysta timmar. Du kan stänga av ett intervall utan att ta bort det.
+
+Tysta timmar gäller separat för varje enhet. Du kan tysta telefonen efter middagen och ändå få aviseringar på datorn.
+
+</PostSection>
+
+<PostSection>
+
+## Fler förbättringar
+
+- **Kanban.** På datorn kan du markera flera kort och dra dem till en annan kolumn i en enda rörelse. På mobilen kan du dra kort mellan kolumner, ändra ordning på kolumner genom att dra dem eller flytta flera markerade trådar samtidigt.
+- **Skickad e-post.** [E-postregler](/docs/mail-rules) kan nu flytta skickade meddelanden till ett annat konto eller **Lokala mappar**. Meron verifierar kopian innan originalet flyttas till **Papperskorg**.
+- **Kontoinställning.** Meron kontrollerar föreslagna servrar och erbjuder OAuth-inloggning för leverantörer som stöds. Om en server avvisar din fullständiga e-postadress provar Meron delen före `@` som användarnamn.
+- **Webbförhandsvisning.** Ange ett lösenord med `meron-web --set-password` innan du loggar in. Webbappen har också stöd för webbläsaraviseringar för ny e-post och påminnelser.
+- **Kalender.** Preliminära inbjudningar förblir synliga när du filtrerar kalendrar.
+
+Se den [fullständiga ändringsloggen](/changelog) för resten av ändringarna.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Skaffa Meron 0.6.6"
+  text="Ladda ner Meron för dator eller mobil. Meron är gratis och har öppen källkod."
+  download="Ladda ner Meron"
+  changelog="Visa ändringslogg"
+  github="GitHub Releases"
+/>

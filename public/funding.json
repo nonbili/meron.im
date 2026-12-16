@@ -1,0 +1,115 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.1.json",
+  "version": "v1.1.1",
+  "entity": {
+    "type": "organisation",
+    "role": "owner",
+    "name": "Nonbili Inc.",
+    "email": "hi@meron.im",
+    "description": "Nonbili Inc. is a small independent software company in Japan that builds and maintains Meron, a free and open source email app licensed under AGPL-3.0.",
+    "webpageUrl": {
+      "url": "https://meron.im"
+    }
+  },
+  "projects": [
+    {
+      "guid": "meron",
+      "name": "Meron",
+      "description": "Meron is a fast, privacy-focused email app with unified inbox, chat and kanban views, built on a shared Rust core across Windows, macOS, Linux, Android and iOS. It works with any IMAP/SMTP account (including Gmail and Outlook via OAuth) and supports end-to-end OpenPGP encryption, encrypted local storage, mail rules, RSS/Atom feeds and 20+ languages. It is distributed through Flathub, Snap Store, F-Droid, Microsoft Store, Google Play, the App Store and GitHub Releases.",
+      "webpageUrl": {
+        "url": "https://meron.im"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/nonbili/meron",
+        "wellKnown": "https://github.com/nonbili/meron/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": [
+        "spdx:AGPL-3.0-only"
+      ],
+      "tags": [
+        "communication",
+        "productivity",
+        "privacy",
+        "security",
+        "linux",
+        "android",
+        "ios",
+        "mobile"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "github-sponsors",
+        "type": "payment-provider",
+        "address": "https://github.com/sponsors/nonbili",
+        "description": "GitHub Sponsors."
+      },
+      {
+        "guid": "liberapay",
+        "type": "payment-provider",
+        "address": "https://liberapay.com/rnons",
+        "description": "Liberapay."
+      },
+      {
+        "guid": "stripe",
+        "type": "payment-provider",
+        "address": "https://donate.stripe.com/dRm8wP0PJ94K4F9a9P48003",
+        "description": "One-time donation via Stripe."
+      },
+      {
+        "guid": "paypal",
+        "type": "payment-provider",
+        "address": "https://paypal.me/nonbili",
+        "description": "PayPal."
+      },
+      {
+        "guid": "bank",
+        "type": "bank",
+        "description": "Bank transfer to Nonbili Inc. for grants. Contact hi@meron.im for details."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "development",
+        "status": "active",
+        "name": "Ongoing development",
+        "description": "Funds full-time maintenance and development of Meron: sync reliability, security fixes, accessibility, translations, and keeping the desktop and mobile apps current on every platform. It also funds building out the experimental multi-user webmail server, which extends the existing single-user self-hostable web version, so mail providers and organisations can offer Meron as webmail, sharing the same Rust core as the native apps.",
+        "amount": 50000,
+        "currency": "USD",
+        "frequency": "yearly",
+        "channels": [
+          "bank"
+        ]
+      },
+      {
+        "guid": "monthly-support",
+        "status": "active",
+        "name": "Monthly support",
+        "description": "Any amount helps keep Meron free and open source.",
+        "amount": 0,
+        "currency": "USD",
+        "frequency": "monthly",
+        "channels": [
+          "github-sponsors",
+          "liberapay"
+        ]
+      },
+      {
+        "guid": "one-time-support",
+        "status": "active",
+        "name": "One-time support",
+        "description": "Any amount helps keep Meron free and open source.",
+        "amount": 0,
+        "currency": "USD",
+        "frequency": "one-time",
+        "channels": [
+          "github-sponsors",
+          "stripe",
+          "paypal"
+        ]
+      }
+    ]
+  }
+}

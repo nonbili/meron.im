@@ -1,0 +1,98 @@
+---
+slug: "meron-0-6-7"
+version: "0.6.7"
+title: "Meron 0.6.7 tar din agenda till Android-startskärmen"
+publishedAt: "2026-12-16"
+readingTime: "2 min läsning"
+summary: "Se ditt nästa möte, dina uppgifter och RSS-rubriker i en och samma Android-widget. Du kan också fälla ihop långa meddelanden i chatten och läsa artiklar över flera RSS-mappar."
+highlights:
+  - "Se kommande händelser, uppgifter och RSS-rubriker på Android-startskärmen"
+  - "Fäll ihop långa meddelanden i chatten så att svaren hålls i sikte"
+  - "Läs artiklar från alla mappar i ett RSS-konto samlade på ett ställe"
+image: "/screenshots/blog/meron-067-agenda.webp"
+releaseBadge: "Utgåva · v0.6.7"
+---
+
+<PostSection>
+
+## Vad står på schemat idag?
+
+Designgenomgången börjar kl. 14 i Studio B och du behöver fortfarande skicka agendan. Lägg till Merons widget **Agenda** på din Android-startskärm för att se mötestiden och uppgiften tillsammans. Försenade uppgifter visas också under idag.
+
+<div className="mx-auto max-w-xs">
+
+<BlogImage
+  src="/screenshots/blog/meron-067-agenda.webp"
+  alt="Merons Agenda-widget som visar en designgenomgång, en uppgift att skicka agendan och de senaste RSS-artiklarna"
+  width={1080}
+  height={2400}
+/>
+
+</div>
+
+Under **Framåt** väljer du **Idag**, **Kommande 3 dagar** eller **Kommande 7 dagar**. Du kan också inkludera uppgifter utan förfallodatum.
+
+För en morgonläslista slår du på **Senaste flödesartiklarna** och väljer ett RSS-konto eller en mapp under **Flöden från**. **Två rader per objekt** lägger till källan under varje rubrik och platsen under varje möte.
+
+</PostSection>
+
+<PostSection>
+
+## Hoppa direkt till svaren
+
+Hann någon kontrollera kontrasten i Merons Midnight-tema? I chattvyn kan du nu se svaret utan att behöva rulla förbi hela checklistan. Meron visar de första raderna i ett långt meddelande och fäller ihop resten.
+
+<BlogImage
+  src="/screenshots/blog/meron-067-fold.webp"
+  darkSrc="/screenshots/blog/meron-067-fold-dark.webp"
+  alt="En lanseringschecklista med 38 hopfällda rader och ett svar som bekräftar att kontrastkontrollen för Midnight är klar"
+  width={2560}
+  height={1600}
+/>
+
+Välj **… 38 rader till** för att läsa resten av checklistan och sedan **Visa mindre** för att fälla ihop den igen. När du söker i konversationen expanderar Meron automatiskt meddelanden som innehåller en träff.
+
+För att ändra standardinställningen öppnar du **Inställningar → Meddelanden → Långa meddelanden i chatten**. Välj **Fäll ihop** för den kompakta vyn, **Rulla** för att läsa i en bubbla med fast höjd eller **Hela** för att visa hela meddelandet.
+
+</PostSection>
+
+<PostSection>
+
+## Läs ikapp över alla RSS-mappar
+
+Du kan hålla design- och teknikflöden i separata mappar och ändå läsa dem tillsammans. Öppna **Alla flöden** högst upp i ett RSS-konto och välj sedan **Alla artiklar** för en enda tidslinje över alla dess mappar.
+
+<BlogImage
+  src="/screenshots/blog/meron-067-feeds.webp"
+  darkSrc="/screenshots/blog/meron-067-feeds-dark.webp"
+  alt="Alla artiklar från flera flöden i en tidslinje, med antal olästa bredvid RSS-mapparna"
+  width={2560}
+  height={1600}
+/>
+
+Öppna mappmenyn för att se var de olästa artiklarna finns. Här finns 5 i Design, 7 i Engineering och 3 i Essays. Kontomärket räknar nu alla 15.
+
+</PostSection>
+
+<PostSection>
+
+## Fler ändringar
+
+- På dator och webb följer en **förhandsvisningsflik** din markering när du bläddrar i inkorgen. Dubbelklicka på en konversation för att hålla den öppen, eller mellanklicka på en flik för att stänga den.
+- Trådlistor och konversationer öppnas snabbare i stora brevlådor.
+- Bockade du av fel uppgift? Välj **Ångra** i aviseringen **Uppgift klar** i **Mina uppgifter**.
+- På dator och webb trycker du på <Key>Ctrl+Enter</Key> eller <Key>⌘Enter</Key> på macOS för att spara en uppgift, kalenderhändelse eller kontakt.
+- I den egenhostade webbappen väljer du **Inställningar → Allmänt → Logga ut**. Meron sparar öppna utkast först och varnar dig om något inte kunde sparas.
+- När du använder en inmatningsmetod för att skriva text skickar Enter för att bekräfta ett tecken inte längre ett snabbsvar i förtid.
+
+Se den [fullständiga ändringsloggen](/changelog) för översättningsuppdateringar och andra korrigeringar.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Skaffa Meron 0.6.7"
+  text="Ladda ner Meron för dator eller mobil. Meron är gratis och har öppen källkod."
+  download="Ladda ner Meron"
+  changelog="Visa ändringslogg"
+  github="GitHub Releases"
+/>

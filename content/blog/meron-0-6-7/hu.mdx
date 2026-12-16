@@ -1,0 +1,98 @@
+---
+slug: "meron-0-6-7"
+version: "0.6.7"
+title: "A Meron 0.6.7 az Android kezdőképernyőre hozza a napirendedet"
+publishedAt: "2026-12-16"
+readingTime: "2 perc olvasás"
+summary: "Lásd a következő megbeszélésedet, feladataidat és az RSS-címsorokat egyetlen Android widgetben. Emellett összecsukhatod a hosszú üzeneteket a csevegésben, és egyszerre olvashatod a cikkeket az összes RSS-mappából."
+highlights:
+  - "Lásd a közelgő eseményeket, feladatokat és RSS-címsorokat az Android kezdőképernyőn"
+  - "Csukd össze a hosszú üzeneteket a csevegésben, hogy a válaszok szem előtt maradjanak"
+  - "Olvasd egyben egy RSS-fiók összes mappájának cikkeit"
+image: "/screenshots/blog/meron-067-agenda.webp"
+releaseBadge: "Kiadás · v0.6.7"
+---
+
+<PostSection>
+
+## Mi van mára tervben?
+
+A design review délután 2-kor kezdődik a Studio B-ben, és még el kell küldened a napirendet. Add hozzá a Meron **Napirend-modul** widgetjét az Android kezdőképernyődre, hogy együtt lásd a megbeszélés időpontját és a feladatot. A lejárt határidejű feladatok is a mai nap alatt jelennek meg.
+
+<div className="mx-auto max-w-xs">
+
+<BlogImage
+  src="/screenshots/blog/meron-067-agenda.webp"
+  alt="A Meron Napirend-modul widgetje egy design review-val, a napirend elküldésére vonatkozó feladattal és friss RSS-cikkekkel"
+  width={1080}
+  height={2400}
+/>
+
+</div>
+
+Az **Előretekintés** alatt válaszd a **Ma**, a **Következő 3 nap** vagy a **Következő 7 nap** lehetőséget. A határidő nélküli feladatokat is belefoglalhatod.
+
+Reggeli olvasmánylistához kapcsold be a **Legújabb hírforrás-cikkek** opciót, és válassz egy RSS-fiókot vagy mappát a **Hírforrások forrása** alatt. A **Két sor elemenként** beállítás minden címsor alatt megjeleníti a forrást, minden megbeszélés alatt pedig a helyszínt.
+
+</PostSection>
+
+<PostSection>
+
+## Ugorj egyből a válaszokra
+
+Befejezte már valaki a kontraszt ellenőrzését a Meron Midnight témájában? Csevegés nézetben mostantól anélkül is láthatod a választ, hogy végig kellene görgetned az egész ellenőrzőlistán. A Meron megmutatja a hosszú üzenet első néhány sorát, a többit pedig összecsukja.
+
+<BlogImage
+  src="/screenshots/blog/meron-067-fold.webp"
+  darkSrc="/screenshots/blog/meron-067-fold-dark.webp"
+  alt="Egy kiadási ellenőrzőlista 38 összecsukott sorral és egy válasszal, amely megerősíti, hogy elkészült a Midnight kontrasztellenőrzése"
+  width={2560}
+  height={1600}
+/>
+
+Válaszd a **… további 38 sor** lehetőséget a lista többi részének elolvasásához, majd a **Kevesebb megjelenítése** gombot az újbóli összecsukáshoz. Ha a beszélgetésen belül keresel, a Meron automatikusan kibontja a találatot tartalmazó üzeneteket.
+
+Az alapértelmezett viselkedés módosításához nyisd meg a **Beállítások → Üzenetek → Hosszú üzenetek a csevegésben** menüpontot. Válaszd az **Összecsukás** opciót a kompakt nézethez, a **Görgetés** opciót a rögzített magasságú buborékban való olvasáshoz, vagy a **Teljes** opciót a teljes üzenet megjelenítéséhez.
+
+</PostSection>
+
+<PostSection>
+
+## Olvass cikkeket az összes RSS-mappából egyben
+
+A design és a fejlesztői hírforrásokat külön mappákban is tarthatod, mégis olvashatod őket együtt. Nyisd meg az **Összes hírforrás** nézetet egy RSS-fiók tetején, majd válaszd az **Összes cikk** lehetőséget, hogy a fiók összes mappáját egyetlen idővonalon lásd.
+
+<BlogImage
+  src="/screenshots/blog/meron-067-feeds.webp"
+  darkSrc="/screenshots/blog/meron-067-feeds-dark.webp"
+  alt="Több hírforrás összes cikke egyetlen idővonalon, az RSS-mappák mellett megjelenő olvasatlan számlálókkal"
+  width={2560}
+  height={1600}
+/>
+
+Nyisd meg a mappamenüt, hogy lásd, hol vannak az olvasatlan cikkek. Itt 5 van a Design, 7 az Engineering és 3 az Essays mappában. A fiók jelvénye mostantól mind a 15-öt számolja.
+
+</PostSection>
+
+<PostSection>
+
+## További változások
+
+- Asztali gépen és weben egy **előnézeti lap** követi a kijelölésedet, miközben a beérkező levelek között böngészel. Kattints duplán egy beszélgetésre, hogy nyitva maradjon, vagy kattints középső gombbal egy lapra a bezárásához.
+- A levelezési listák és beszélgetések gyorsabban nyílnak meg a nagy postafiókokban.
+- Véletlenül rossz feladatot pipáltál ki? Válaszd a **Visszavonás** gombot a **Feladat befejezve** értesítésben a **Feladataim** nézetben.
+- Asztali gépen és weben nyomd meg a <Key>Ctrl+Enter</Key> vagy macOS-en a <Key>⌘Enter</Key> billentyűkombinációt egy feladat, naptáresemény vagy névjegy mentéséhez.
+- A saját kiszolgálón futtatott webalkalmazásban válaszd a **Beállítások → Általános → Kijelentkezés** menüpontot. A Meron először elmenti a nyitott piszkozatokat, és figyelmeztet, ha valamelyiket nem sikerült menteni.
+- Ha beviteli módszert használsz szövegíráshoz, az Enter megnyomása egy karakter jóváhagyásához már nem küldi el idő előtt a gyorsválaszt.
+
+A fordítási frissítésekért és egyéb javításokért lásd a [teljes változásnaplót](/changelog).
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Szerezd be a Meron 0.6.7-et"
+  text="Töltsd le a Meront asztali gépre vagy mobilra. A Meron ingyenes és nyílt forráskódú."
+  download="Meron letöltése"
+  changelog="Változásnapló megtekintése"
+  github="GitHub-kiadások"
+/>

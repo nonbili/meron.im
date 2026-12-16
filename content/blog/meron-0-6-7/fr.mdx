@@ -1,0 +1,98 @@
+---
+slug: "meron-0-6-7"
+version: "0.6.7"
+title: "Meron 0.6.7 affiche votre agenda sur l’écran d’accueil Android"
+publishedAt: "2026-12-16"
+readingTime: "2 min de lecture"
+summary: "Consultez votre prochaine réunion, vos tâches et les titres de vos flux RSS dans un seul widget Android. Vous pouvez aussi replier les messages longs dans le chat et lire les articles de tous vos dossiers RSS ensemble."
+highlights:
+  - "Consultez vos prochains événements, tâches et titres RSS sur l’écran d’accueil Android"
+  - "Repliez les messages longs dans le chat pour garder les réponses visibles"
+  - "Lisez ensemble les articles de tous les dossiers d’un compte RSS"
+image: "/screenshots/blog/meron-067-agenda.webp"
+releaseBadge: "Publication · v0.6.7"
+---
+
+<PostSection>
+
+## Qu’y a-t-il au programme aujourd’hui ?
+
+La revue de design commence à 14 h en salle Studio B, et vous devez encore envoyer l’ordre du jour. Ajoutez le widget **Agenda** de Meron sur votre écran d’accueil Android pour voir ensemble l’heure de la réunion et la tâche à faire. Les tâches en retard apparaissent aussi sous aujourd’hui.
+
+<div className="mx-auto max-w-xs">
+
+<BlogImage
+  src="/screenshots/blog/meron-067-agenda.webp"
+  alt="Widget Agenda de Meron affichant une revue de design, une tâche pour envoyer l’ordre du jour et des articles RSS récents"
+  width={1080}
+  height={2400}
+/>
+
+</div>
+
+Sous **Période**, choisissez **Aujourd’hui**, **3 prochains jours** ou **7 prochains jours**. Vous pouvez également inclure les tâches sans date d’échéance.
+
+Pour une liste de lecture matinale, activez **Derniers articles des flux** et choisissez un compte ou un dossier RSS sous **Flux de**. **Deux lignes par élément** ajoute la source sous chaque titre et le lieu sous chaque réunion.
+
+</PostSection>
+
+<PostSection>
+
+## Passez directement aux réponses
+
+Est-ce que quelqu’un a fini de vérifier le contraste du thème Midnight de Meron ? Dans la vue chat, vous pouvez maintenant voir la réponse sans faire défiler toute la liste de contrôle. Meron affiche les premières lignes d’un long message et replie le reste.
+
+<BlogImage
+  src="/screenshots/blog/meron-067-fold.webp"
+  darkSrc="/screenshots/blog/meron-067-fold-dark.webp"
+  alt="Une liste de contrôle de lancement avec 38 lignes repliées et une réponse confirmant que la vérification du contraste de Midnight est terminée"
+  width={2560}
+  height={1600}
+/>
+
+Sélectionnez **… 38 lignes de plus** pour lire la suite de cette liste, puis **Afficher moins** pour la replier. Lorsque vous effectuez une recherche dans la conversation, Meron déplie automatiquement les messages qui contiennent une correspondance.
+
+Pour modifier le comportement par défaut, ouvrez **Paramètres → Messages → Messages longs dans le chat**. Choisissez **Replier** pour la vue compacte, **Défiler** pour lire dans une bulle à hauteur fixe, ou **En entier** pour afficher le message complet.
+
+</PostSection>
+
+<PostSection>
+
+## Suivez vos articles à travers tous les dossiers RSS
+
+Vous pouvez garder vos flux de design et d’ingénierie dans des dossiers séparés tout en les lisant ensemble. Ouvrez **Tous les flux** en haut d’un compte RSS, puis sélectionnez **Tous les articles** pour obtenir un fil unique regroupant tous ses dossiers.
+
+<BlogImage
+  src="/screenshots/blog/meron-067-feeds.webp"
+  darkSrc="/screenshots/blog/meron-067-feeds-dark.webp"
+  alt="Tous les articles de plusieurs flux réunis dans un seul fil, avec le nombre d’articles non lus à côté des dossiers RSS"
+  width={2560}
+  height={1600}
+/>
+
+Ouvrez le menu des dossiers pour voir où se trouvent les articles non lus. Ici, il y en a 5 dans Design, 7 dans Engineering et 3 dans Essays. Le badge du compte comptabilise désormais les 15.
+
+</PostSection>
+
+<PostSection>
+
+## Autres changements
+
+- Sur ordinateur et sur le web, un **onglet d’aperçu** suit votre sélection pendant que vous parcourez la boîte de réception. Double-cliquez sur une conversation pour la garder ouverte, ou faites un clic du milieu sur un onglet pour le fermer.
+- Les listes de discussions et les conversations s’ouvrent plus rapidement dans les boîtes volumineuses.
+- Vous avez coché la mauvaise tâche ? Sélectionnez **Annuler** dans la notification **Tâche terminée** de **Mes tâches**.
+- Sur ordinateur et sur le web, appuyez sur <Key>Ctrl+Enter</Key> ou <Key>⌘Enter</Key> sur macOS pour enregistrer une tâche, un événement de calendrier ou un contact.
+- Sur l’application web auto-hébergée, choisissez **Paramètres → Général → Se déconnecter**. Meron enregistre d’abord les brouillons ouverts et vous avertit si l’un d’eux n’a pas pu être enregistré.
+- Lorsque vous utilisez une méthode de saisie pour rédiger du texte, appuyer sur Entrée pour valider un caractère n’envoie plus une réponse rapide prématurément.
+
+Consultez le [journal des modifications complet](/changelog) pour les mises à jour de traductions et les autres correctifs.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Obtenir Meron 0.6.7"
+  text="Téléchargez Meron pour ordinateur ou mobile. Meron est gratuit et open source."
+  download="Télécharger Meron"
+  changelog="Voir le journal des modifications"
+  github="GitHub Releases"
+/>

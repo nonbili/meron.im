@@ -1,0 +1,98 @@
+---
+slug: "meron-0-6-7"
+version: "0.6.7"
+title: "Meron 0.6.7：Android のホーム画面に予定ウィジェットを追加"
+publishedAt: "2026-12-16"
+readingTime: "2分で読めます"
+summary: "次の会議、タスク、RSS の最新記事を 1 つの Android ウィジェットで確認できます。チャット内の長いメッセージの折りたたみ、複数フォルダにまたがる RSS 記事のまとめ読みにも対応しました。"
+highlights:
+  - "Android のホーム画面で今後の予定、タスク、RSS の最新記事を確認"
+  - "チャットの長いメッセージを折りたたんで返信を見やすく表示"
+  - "RSS アカウント内のすべてのフォルダの記事をまとめて閲覧"
+image: "/screenshots/blog/meron-067-agenda.webp"
+releaseBadge: "リリース · v0.6.7"
+---
+
+<PostSection>
+
+## 今日の予定は？
+
+午後 2 時から Studio B でデザインレビューがあり、アジェンダもまだ送っていません。Meron の<Strong>予定</Strong>ウィジェットを Android のホーム画面に追加すると、会議の時間とタスクを並べて確認できます。期限切れのタスクも今日の欄に表示されます。
+
+<div className="mx-auto max-w-xs">
+
+<BlogImage
+  src="/screenshots/blog/meron-067-agenda.webp"
+  alt="デザインレビュー、アジェンダ送付のタスク、最新の RSS 記事を表示する Meron の予定ウィジェット"
+  width={1080}
+  height={2400}
+/>
+
+</div>
+
+<Strong>表示期間</Strong>では、<Strong>今日</Strong>、<Strong>今後3日間</Strong>、<Strong>今後7日間</Strong>から選べます。期限のないタスクを含めることもできます。
+
+朝のリーディングリストとして使いたい場合は、<Strong>最新のフィード記事</Strong>をオンにして、<Strong>フィードの取得元</Strong>から RSS アカウントやフォルダを選びます。<Strong>1項目を2行で表示</Strong>をオンにすると、記事タイトルの下に配信元、会議の下に場所が表示されます。
+
+</PostSection>
+
+<PostSection>
+
+## 返信まで一気にたどり着く
+
+Meron の Midnight テーマのコントラスト確認は終わったでしょうか。チャット表示では、チェックリスト全体をスクロールしなくても返信をすぐに確認できるようになりました。長いメッセージは最初の数行だけを表示し、残りを折りたたみます。
+
+<BlogImage
+  src="/screenshots/blog/meron-067-fold.webp"
+  darkSrc="/screenshots/blog/meron-067-fold-dark.webp"
+  alt="38 行が折りたたまれたリリースチェックリストと、Midnight のコントラスト確認が完了したことを伝える返信"
+  width={2560}
+  height={1600}
+/>
+
+チェックリストの続きを読むには<Strong>… あと38行</Strong>を選び、もう一度折りたたむには<Strong>表示を減らす</Strong>を選びます。スレッド内を検索すると、一致箇所を含むメッセージは自動で展開されます。
+
+既定の動作を変えるには、<Strong>設定 → メッセージ → チャットの長いメッセージ</Strong>を開きます。コンパクトに表示する<Strong>折りたたむ</Strong>、固定高さの吹き出し内で読む<Strong>スクロール</Strong>、メッセージ全体を表示する<Strong>全体</Strong>から選べます。
+
+</PostSection>
+
+<PostSection>
+
+## RSS フォルダを横断してまとめて読む
+
+デザインとエンジニアリングのフィードを別々のフォルダに整理したまま、一緒に読むことができます。RSS アカウント上部にある<Strong>すべてのフィード</Strong>を開き、<Strong>すべての記事</Strong>を選ぶと、すべてのフォルダの記事が 1 つのタイムラインに並びます。
+
+<BlogImage
+  src="/screenshots/blog/meron-067-feeds.webp"
+  darkSrc="/screenshots/blog/meron-067-feeds-dark.webp"
+  alt="複数フィードのすべての記事を 1 つのタイムラインに表示し、RSS フォルダの横に未読件数を表示した画面"
+  width={2560}
+  height={1600}
+/>
+
+フォルダメニューを開くと、どのフォルダに未読記事があるかが分かります。この例では Design に 5 件、Engineering に 7 件、Essays に 3 件あり、アカウントのバッジには合計 15 件が表示されます。
+
+</PostSection>
+
+<PostSection>
+
+## その他の変更
+
+- デスクトップと Web で、受信トレイを移動するのに合わせて切り替わる<Strong>プレビュータブ</Strong>を追加しました。スレッドをダブルクリックするとタブを開いたまま保持でき、タブを中クリックすると閉じられます。
+- 大容量のメールボックスで、スレッド一覧や会話の表示が速くなりました。
+- 間違ったタスクにチェックを入れてしまったときは、<Strong>マイタスク</Strong>の<Strong>タスクを完了しました</Strong>通知から<Strong>元に戻す</Strong>を選べます。
+- デスクトップと Web では、<Key>Ctrl+Enter</Key>（macOS では <Key>⌘Enter</Key>）でタスク、カレンダーの予定、連絡先を保存できます。
+- セルフホストの Web アプリでは、<Strong>設定 → 一般 → サインアウト</Strong>からサインアウトできます。Meron は開いている下書きを先に保存し、保存できなかったものがあれば警告します。
+- IME で文字を入力中、変換を確定するために Enter を押してもクイック返信が誤って送信されなくなりました。
+
+翻訳の更新やその他の修正については、[完全な更新履歴](/changelog)をご覧ください。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.6.7 を入手"
+  text="デスクトップ版またはモバイル版の Meron をダウンロード。Meron は無料でオープンソースです。"
+  download="Meron をダウンロード"
+  changelog="更新履歴を見る"
+  github="GitHub リリース"
+/>

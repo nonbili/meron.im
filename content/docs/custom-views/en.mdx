@@ -46,7 +46,7 @@ Select each subfolder you want to include, even if you’ve selected its parent.
 
 ## Read and search mail
 
-Open **Expenses** from the desktop sidebar or the mobile navigation drawer, above your Kanban boards. The badge shows the total unread count across both folders. In the example above, two unread receipts and one unread invoice add up to **3**. If a conversation spans both folders, it can appear once under each folder label.
+Open **Expenses** from the desktop sidebar or the mobile navigation drawer, above your Kanban boards. The badge shows the total unread count across both folders. Saved searches don’t show a badge. In the example above, two unread receipts and one unread invoice add up to **3**. If a conversation spans both folders, it can appear once under each folder label.
 
 A view doesn’t move or copy mail. If you archive or delete the Northwind Print invoice in **Expenses**, it leaves the **Invoices** folder too. To stop showing invoices in the view while keeping the messages, [edit the view](#manage-a-view) and uncheck **Invoices**.
 
@@ -58,15 +58,30 @@ Refresh the view to check all its folders at once. Adding a folder to a view lea
 
 </PostSection>
 
+<PostSection id="saved-searches">
+
+## Save a search as a view
+
+A view can also keep a search. It then lists only the messages in its folders that match. For example, a **Northwind** view with the search `from:northwind.example` and the **Invoices** folder lists only Northwind’s invoices.
+
+- To save the search you’re running, open the search options with the sliders button in the search box and choose **Save as view**. The view starts with the folders of the list you’re searching. You can add or remove folders before you choose **Done**.
+- To turn an existing view into a saved search, [edit it](#manage-a-view) and enter a search under its name. On desktop, the sliders button next to the search fills it in from a form. Clear the search to list all mail in the folders again.
+
+The search covers only the view’s folders, even if **All folders** is selected. Searching inside a saved search narrows its results further. A saved search uses the same search syntax as the search box. If you rename a tag, any saved search that uses it is updated too.
+
+In a saved search, **Mark all as read** marks only the matching messages that have loaded in the list. Other messages in its folders stay unread.
+
+</PostSection>
+
 <PostSection id="manage-a-view">
 
 ## Manage a view
 
 On desktop, right-click the view in the sidebar. On mobile, open the view and tap **⋯**.
 
-- **Edit view** lets you rename the view or change which folders it includes.
+- **Edit view** lets you rename the view, change which folders it includes, or change its [search](#saved-searches).
 - **Delete view** removes the view and leaves all folders and messages intact.
-- **Mark all as read** marks every message in the selected folders as read, including messages that haven’t loaded in the list yet.
+- **Mark all as read** marks every message in the selected folders as read, including messages that haven’t loaded in the list yet. A saved search doesn’t offer it in the desktop sidebar menu; use the list’s menu instead.
 
 To change the order of your views, drag them in the desktop sidebar. Mobile follows that order.
 

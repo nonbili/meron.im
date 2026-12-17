@@ -122,5 +122,11 @@
   "docs.eyebrow": "Documentatie",
   "docs.subtitle": "Naslaggidsen om het meeste uit Meron te halen op desktop en mobiel.",
   "docs.readGuide": "Lees gids",
-  "docs.allDocs": "Alle documentatie"
+  "docs.allDocs": "Alle documentatie",
+  "donate.title": "Doneren",
+  "donate.intro": "Meron is gratis en open source. Donaties helpen om onderhoud, beveiligingsoplossingen en nieuwe functies te betalen. Elk bedrag helpt.",
+  "donate.monthlyOrOnce": "Maandelijks of eenmalig",
+  "donate.monthly": "Maandelijks",
+  "donate.once": "Eenmalig",
+  "donate.contribute": "Andere manieren om bij te dragen"
 }

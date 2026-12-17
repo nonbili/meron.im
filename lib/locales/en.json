@@ -122,5 +122,11 @@
   "docs.eyebrow": "Documentation",
   "docs.subtitle": "Reference guides for getting the most out of Meron on desktop and mobile.",
   "docs.readGuide": "Read guide",
-  "docs.allDocs": "All docs"
+  "docs.allDocs": "All docs",
+  "donate.title": "Donate",
+  "donate.intro": "Meron is free and open source. Donations help pay for maintenance, security fixes, and new features. Any amount helps.",
+  "donate.monthlyOrOnce": "Monthly or one-time",
+  "donate.monthly": "Monthly",
+  "donate.once": "One-time",
+  "donate.contribute": "See other ways to contribute"
 }

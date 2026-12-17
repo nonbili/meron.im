@@ -122,5 +122,11 @@
   "docs.eyebrow": "Dokumentatsioon",
   "docs.subtitle": "Juhendid, mis aitavad Meronist arvutis ja mobiilis maksimumi võtta.",
   "docs.readGuide": "Loe juhendit",
-  "docs.allDocs": "Kõik dokumendid"
+  "docs.allDocs": "Kõik dokumendid",
+  "donate.title": "Anneta",
+  "donate.intro": "Meron on tasuta ja avatud lähtekoodiga. Annetused aitavad katta hoolduse, turvaparanduste ja uute funktsioonide kulusid. Abiks on iga summa.",
+  "donate.monthlyOrOnce": "Igakuine või ühekordne",
+  "donate.monthly": "Igakuine",
+  "donate.once": "Ühekordne",
+  "donate.contribute": "Muud võimalused kaasa aidata"
 }

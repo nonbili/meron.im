@@ -2,6 +2,23 @@ export const GITHUB_URL = "https://github.com/nonbili/meron";
 export const RELEASES_URL = "https://github.com/nonbili/meron/releases";
 export const CONTACT_EMAIL = "hi@meron.im";
 
+type DonateLink = {
+  label: string;
+  url: string;
+  kind: "sponsor" | "payment";
+  /** Translation key for how often the service can take a donation. */
+  frequency: "donate.monthlyOrOnce" | "donate.monthly" | "donate.once";
+};
+
+// The same links, in the same order, as the app's About dialog
+// (meron-core/src/app/constants.json). Keep public/funding.json in step.
+export const DONATE_LINKS: readonly DonateLink[] = [
+  { label: "GitHub Sponsors", url: "https://github.com/sponsors/rnons", kind: "sponsor", frequency: "donate.monthlyOrOnce" },
+  { label: "Liberapay", url: "https://liberapay.com/rnons", kind: "sponsor", frequency: "donate.monthly" },
+  { label: "PayPal", url: "https://paypal.me/nonbili", kind: "payment", frequency: "donate.once" },
+  { label: "Stripe", url: "https://donate.stripe.com/dRm8wP0PJ94K4F9a9P48003", kind: "payment", frequency: "donate.once" },
+];
+
 
 // Direct binary downloads. The `latest/download` path always resolves to the
 // newest published release, so these never need bumping per version.

@@ -122,5 +122,11 @@
   "docs.eyebrow": "Documentazione",
   "docs.subtitle": "Guide di riferimento per ottenere il massimo da Meron su desktop e dispositivi mobili.",
   "docs.readGuide": "Leggi la guida",
-  "docs.allDocs": "Tutta la documentazione"
+  "docs.allDocs": "Tutta la documentazione",
+  "donate.title": "Dona",
+  "donate.intro": "Meron è gratuito e open source. Le donazioni aiutano a pagare la manutenzione, le correzioni di sicurezza e le nuove funzionalità. Qualsiasi importo è d'aiuto.",
+  "donate.monthlyOrOnce": "Mensile o una tantum",
+  "donate.monthly": "Mensile",
+  "donate.once": "Una tantum",
+  "donate.contribute": "Altri modi per contribuire"
 }

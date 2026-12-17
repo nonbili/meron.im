@@ -122,5 +122,11 @@
   "docs.eyebrow": "Belgeler",
   "docs.subtitle": "Meron'dan masaüstü ve mobilde en iyi şekilde yararlanmak için başvuru kılavuzları.",
   "docs.readGuide": "Kılavuzu oku",
-  "docs.allDocs": "Tüm belgeler"
+  "docs.allDocs": "Tüm belgeler",
+  "donate.title": "Bağış yap",
+  "donate.intro": "Meron ücretsiz ve açık kaynaklıdır. Bağışlar bakım, güvenlik düzeltmeleri ve yeni özelliklerin masraflarını karşılamaya yardımcı olur. Her miktar katkı sağlar.",
+  "donate.monthlyOrOnce": "Aylık veya tek seferlik",
+  "donate.monthly": "Aylık",
+  "donate.once": "Tek seferlik",
+  "donate.contribute": "Katkıda bulunmanın diğer yolları"
 }

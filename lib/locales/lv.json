@@ -122,5 +122,11 @@
   "docs.eyebrow": "Dokumentācija",
   "docs.subtitle": "Rokasgrāmatas, lai pilnvērtīgi izmantotu Meron datorā un mobilajās ierīcēs.",
   "docs.readGuide": "Lasīt rokasgrāmatu",
-  "docs.allDocs": "Visa dokumentācija"
+  "docs.allDocs": "Visa dokumentācija",
+  "donate.title": "Ziedot",
+  "donate.intro": "Meron ir bezmaksas un atvērtā pirmkoda. Ziedojumi palīdz segt uzturēšanas, drošības labojumu un jaunu funkciju izmaksas. Noder jebkura summa.",
+  "donate.monthlyOrOnce": "Ik mēnesi vai vienreiz",
+  "donate.monthly": "Ik mēnesi",
+  "donate.once": "Vienreiz",
+  "donate.contribute": "Citi veidi, kā dot ieguldījumu"
 }

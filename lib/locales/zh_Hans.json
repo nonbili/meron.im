@@ -122,5 +122,11 @@
   "docs.eyebrow": "文档",
   "docs.subtitle": "在桌面端与移动端充分利用 Meron 的参考指南。",
   "docs.readGuide": "阅读指南",
-  "docs.allDocs": "全部文档"
+  "docs.allDocs": "全部文档",
+  "donate.title": "捐赠",
+  "donate.intro": "Meron 免费且开源。捐赠将用于日常维护、安全修复和新功能开发。金额不限，都有帮助。",
+  "donate.monthlyOrOnce": "每月或单次",
+  "donate.monthly": "每月",
+  "donate.once": "单次",
+  "donate.contribute": "查看其他贡献方式"
 }

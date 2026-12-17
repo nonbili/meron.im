@@ -122,5 +122,11 @@
   "docs.eyebrow": "Dokumentacja",
   "docs.subtitle": "Przewodniki, które pomogą Ci w pełni wykorzystać Meron na komputerze i urządzeniach mobilnych.",
   "docs.readGuide": "Przeczytaj przewodnik",
-  "docs.allDocs": "Cała dokumentacja"
+  "docs.allDocs": "Cała dokumentacja",
+  "donate.title": "Wpłać datek",
+  "donate.intro": "Meron jest darmowy i ma otwarty kod źródłowy. Datki pomagają opłacić utrzymanie, poprawki bezpieczeństwa i nowe funkcje. Każda kwota pomaga.",
+  "donate.monthlyOrOnce": "Co miesiąc lub jednorazowo",
+  "donate.monthly": "Co miesiąc",
+  "donate.once": "Jednorazowo",
+  "donate.contribute": "Inne sposoby na pomoc"
 }

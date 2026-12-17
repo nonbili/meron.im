@@ -122,5 +122,11 @@
   "docs.eyebrow": "Dokumentation",
   "docs.subtitle": "Referensguider för att få ut det mesta av Meron på dator och mobil.",
   "docs.readGuide": "Läs guiden",
-  "docs.allDocs": "All dokumentation"
+  "docs.allDocs": "All dokumentation",
+  "donate.title": "Donera",
+  "donate.intro": "Meron är gratis och har öppen källkod. Donationer hjälper till att betala för underhåll, säkerhetsfixar och nya funktioner. Alla belopp hjälper.",
+  "donate.monthlyOrOnce": "Varje månad eller en gång",
+  "donate.monthly": "Varje månad",
+  "donate.once": "En gång",
+  "donate.contribute": "Andra sätt att bidra"
 }

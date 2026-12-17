@@ -34,6 +34,12 @@ export function Footer({ locale = "en" }: { locale?: Locale }) {
             Changelog
           </a>
           <a
+            href={localizePath("/donate", locale)}
+            className="transition-colors hover:text-foreground hover:underline hover:underline-offset-4 decoration-accent/30"
+          >
+            {t("donate.title")}
+          </a>
+          <a
             href={localizePath("/privacy", locale)}
             className="transition-colors hover:text-foreground hover:underline hover:underline-offset-4 decoration-accent/30"
           >

@@ -122,5 +122,11 @@
   "docs.eyebrow": "ドキュメント",
   "docs.subtitle": "デスクトップとモバイルで Meron を最大限に活用するためのリファレンスガイドです。",
   "docs.readGuide": "ガイドを読む",
-  "docs.allDocs": "すべてのドキュメント"
+  "docs.allDocs": "すべてのドキュメント",
+  "donate.title": "寄付",
+  "donate.intro": "Meronは無料のオープンソースソフトウェアです。寄付は、保守、セキュリティ修正、新機能の開発に役立てられます。金額にかかわらず助けになります。",
+  "donate.monthlyOrOnce": "毎月または1回のみ",
+  "donate.monthly": "毎月",
+  "donate.once": "1回のみ",
+  "donate.contribute": "その他の貢献方法を見る"
 }

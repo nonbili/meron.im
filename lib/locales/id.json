@@ -122,5 +122,11 @@
   "docs.eyebrow": "Dokumentasi",
   "docs.subtitle": "Panduan referensi untuk memaksimalkan Meron di desktop dan perangkat seluler.",
   "docs.readGuide": "Baca panduan",
-  "docs.allDocs": "Semua dokumentasi"
+  "docs.allDocs": "Semua dokumentasi",
+  "donate.title": "Donasi",
+  "donate.intro": "Meron gratis dan bersumber terbuka. Donasi membantu membiayai pemeliharaan, perbaikan keamanan, dan fitur baru. Berapa pun jumlahnya sangat membantu.",
+  "donate.monthlyOrOnce": "Bulanan atau sekali",
+  "donate.monthly": "Bulanan",
+  "donate.once": "Sekali",
+  "donate.contribute": "Cara lain untuk berkontribusi"
 }

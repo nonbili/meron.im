@@ -1,0 +1,180 @@
+---
+title: "Meron als Webmail selbst hosten"
+summary: "Betreiben Sie die Webversion von Meron auf Ihrem eigenen Linux-Server und lesen Sie Ihre E-Mails in jedem Browser."
+section: "Self-Hosting"
+order: 1
+---
+
+<PostSection>
+
+Die Webversion von Meron läuft auf einem Server und öffnet sich in Ihrem Browser. Damit erreichen Sie Ihre E-Mails auch an einem Computer, auf dem Sie die App nicht installieren können. Sie verbindet sich mit Ihren vorhandenen E-Mail-Konten, einen eigenen Mailserver brauchen Sie also nicht.
+
+Sie ist für eine einzelne Person gedacht: Alles liegt hinter einem einzigen Passwort, und wer es kennt, kann alle E-Mails lesen. Webmail für viele Personen ist ein separates [experimentelles Projekt](https://github.com/nonbili/meron/tree/main/server), das noch nicht einsatzbereit ist.
+
+Wenn Sie sich vor der Installation umsehen möchten, öffnen Sie die [Live-Demo](https://demo.meron.im). Alle nutzen dieselbe Demo, geben Sie dort also nichts Privates ein.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Meron bauen
+
+Einen fertigen Download gibt es noch nicht, Sie bauen die Webversion daher aus dem Quellcode. Diese Schritte gelten für Linux. Sie benötigen Git, [Go](https://go.dev/dl/) 1.26 oder neuer, [Rust](https://rustup.rs) und [Bun](https://bun.sh) 1.4.4 oder neuer. Unter Debian oder Ubuntu installieren Sie die übrigen Build-Werkzeuge mit:
+
+```sh
+sudo apt install build-essential pkg-config libdbus-1-dev perl
+```
+
+Laden Sie den Quellcode herunter und bauen Sie dann die Mail-Engine und die Webversion:
+
+```sh
+git clone https://github.com/nonbili/meron.git
+cd meron
+cargo build --release --manifest-path meron-core/Cargo.toml
+bun run build:web
+```
+
+Installieren Sie die beiden Programme im selben Ordner, denn `meron-web` sucht `meron-core` direkt neben sich:
+
+```sh
+install -Dm755 -t ~/.local/bin \
+  web/build/bin/meron-web meron-core/target/release/meron-core
+```
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Passwort festlegen und Meron starten
+
+Wählen Sie ein Passwort mit mindestens 12 Zeichen. Es dient nur dazu, Meron im Browser zu öffnen. Verwenden Sie dafür also nicht das Passwort eines E-Mail-Kontos.
+
+```sh
+~/.local/bin/meron-web --set-password
+~/.local/bin/meron-web
+```
+
+Meron ist jetzt unter `http://localhost:8080` erreichbar, allerdings nur auf dem Server selbst. Für einen anderen Port setzen Sie `WAILS_SERVER_PORT`, zum Beispiel `WAILS_SERVER_PORT=8081`.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Von einem anderen Computer aus öffnen
+
+### Über einen SSH-Tunnel
+
+Das ist der einfachste Weg, wenn Sie sich bereits per SSH am Server anmelden können, und nichts davon ist im öffentlichen Internet erreichbar. Führen Sie diesen Befehl auf dem Computer aus, an dem Sie arbeiten, und öffnen Sie dort dann `http://localhost:8080`:
+
+```sh
+ssh -N -L 8080:localhost:8080 you@your-server
+```
+
+### Unter Ihrer eigenen Adresse
+
+Um Meron in jedem Browser zu öffnen, schalten Sie einen Webserver davor, der HTTPS bereitstellt. Mit [Caddy](https://caddyserver.com) richten Sie Ihre Domain auf den Server und fügen Folgendes in die Caddyfile ein. Ersetzen Sie dabei `mail.example.com` durch Ihre Adresse:
+
+```text
+mail.example.com {
+  reverse_proxy 127.0.0.1:8080
+}
+```
+
+Starten Sie Meron dann mit derselben Adresse. Ohne diese Angabe weist Meron Anfragen für diesen Namen ab.
+
+```sh
+MERON_WEB_ORIGINS=https://mail.example.com ~/.local/bin/meron-web
+```
+
+Trennen Sie mehrere Adressen durch Kommas. Geben Sie Port 8080 nicht für das Internet frei: Ohne HTTPS würden Ihr Passwort und Ihre E-Mails unverschlüsselt übertragen.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Dauerhaft laufen lassen
+
+Ein systemd-Benutzerdienst startet Meron zusammen mit dem Server und startet es nach einem Fehler neu. Speichern Sie Folgendes als `~/.config/systemd/user/meron-web.service`. Wenn Sie einen SSH-Tunnel verwenden, lassen Sie die Zeile `Environment` weg.
+
+```ini
+[Unit]
+Description=Meron web version
+
+[Service]
+Environment=MERON_WEB_ORIGINS=https://mail.example.com
+ExecStart=%h/.local/bin/meron-web
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
+```
+
+Beenden Sie die von Hand gestartete Instanz und schalten Sie dann den Dienst ein. Der zweite Befehl sorgt dafür, dass er weiterläuft, nachdem Sie sich vom Server abgemeldet haben.
+
+```sh
+systemctl --user enable --now meron-web
+sudo loginctl enable-linger "$USER"
+```
+
+Das Protokoll zeigen Sie mit `journalctl --user -u meron-web` an.
+
+</PostSection>
+
+<PostSection>
+
+## Ihre Konten hinzufügen
+
+Melden Sie sich mit dem festgelegten Passwort an und fügen Sie Ihre E-Mail-Konten dann wie in der Desktop-App hinzu.
+
+Bei Google- und Microsoft-Konten ist ein weiterer Schritt nötig. Nachdem Sie den Zugriff genehmigt haben, ruft der Browser eine Adresse auf, die mit `http://127.0.0.1` beginnt, und zeigt eine Fehlerseite an. Das ist normal. Kopieren Sie die vollständige Adresse aus der Adressleiste und fügen Sie sie in den Dialog in Meron ein.
+
+</PostSection>
+
+<PostSection>
+
+## Unterschiede zur Desktop-App
+
+- **Benachrichtigungen** kommen vom Browser. Erlauben Sie sie unter **Einstellungen → Generell** und lassen Sie einen Meron-Tab geöffnet, um sie zu erhalten. Dafür ist HTTPS oder der SSH-Tunnel nötig.
+- **Dateien** werden über den Browser geöffnet und gespeichert. Sie können keinen Ordner auswählen, daher ist die Synchronisierung zwischen Geräten über einen gemeinsamen Ordner nicht verfügbar.
+- **Updates** werden nicht aus der App heraus installiert, und es gibt kein Symbol im Infobereich.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Wartung
+
+### Aktualisieren
+
+Holen Sie im Ordner `meron` den neuesten Quellcode und bauen Sie erneut:
+
+```sh
+git pull
+cargo build --release --manifest-path meron-core/Cargo.toml
+bun run build:web
+install -Dm755 -t ~/.local/bin \
+  web/build/bin/meron-web meron-core/target/release/meron-core
+systemctl --user restart meron-web
+```
+
+### Ihre Daten schützen
+
+Konten, E-Mails und Einstellungen liegen in `~/.config/meron-web`, getrennt von denen der Desktop-App. E-Mails und Kontopasswörter sind verschlüsselt, der Schlüssel liegt jedoch im selben Ordner, damit Meron unbeaufsichtigt starten kann. Wer den ganzen Ordner lesen kann, kann auch Ihre E-Mails lesen. Schützen Sie daher auch Sicherungen dieses Ordners.
+
+### Passwort ändern oder abmelden
+
+Um das Passwort zu ändern, führen Sie `~/.local/bin/meron-web --set-password` erneut aus und starten Sie Meron neu. Dadurch werden alle Browser abgemeldet. Um nur einen Browser abzumelden, verwenden Sie dort **Einstellungen → Generell → Abmelden**. Andernfalls bleiben Sie 30 Tage lang angemeldet.
+
+</PostSection>
+
+<PostSection>
+
+## Wenn etwas nicht funktioniert
+
+- **„no password set“:** Es ist kein Passwort festgelegt. Führen Sie `~/.local/bin/meron-web --set-password` als derselbe Benutzer aus, unter dem Meron läuft.
+- **Die Seite wird unter Ihrer Domain abgewiesen:** Prüfen Sie, ob `MERON_WEB_ORIGINS` mit der Adresse im Browser übereinstimmt, einschließlich `https://`, und starten Sie Meron dann neu.
+- **Konten oder E-Mails werden nicht geladen:** Prüfen Sie, ob `meron-core` im selben Ordner wie `meron-web` liegt, und sehen Sie dann im Protokoll nach.
+
+Wenn das nicht hilft, [melden Sie das Problem](https://github.com/nonbili/meron/issues/new) und geben Sie an, dass Sie die Webversion verwenden. Entfernen Sie Adressen und andere persönliche Angaben aus Protokollen, die Sie beifügen.
+
+</PostSection>

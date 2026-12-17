@@ -1,0 +1,100 @@
+---
+title: "Comment contribuer"
+summary: "Aidez à améliorer Meron en signalant des problèmes, en traduisant, en rédigeant de la documentation ou en modifiant le code."
+section: "Communauté"
+order: 1
+---
+
+<PostSection>
+
+Meron est open source, et vous n'avez pas besoin d'écrire du code pour aider. Un rapport de bug clair ou une traduction corrigée l'améliore pour tout le monde. Le travail se fait sur [GitHub](https://github.com/nonbili/meron) : il vous y faudra donc un compte gratuit.
+
+</PostSection>
+
+<PostSection>
+
+## Signaler un bug ou proposer une idée
+
+[Cherchez d'abord parmi les tickets existants](https://github.com/nonbili/meron/issues?q=is%3Aissue). Si quelqu'un a déjà signalé le problème, ajoutez les détails qui manquent. Sinon, [ouvrez un nouveau ticket](https://github.com/nonbili/meron/issues/new).
+
+Pour un bug, indiquez :
+
+- ce que vous avez fait, ce que vous attendiez et ce qui s'est passé à la place
+- votre version de Meron, votre système d'exploitation et l'endroit d'où vous avez installé Meron
+- le fournisseur de messagerie, si le problème ne concerne qu'un compte
+- une capture d'écran ou un journal, si c'est utile
+
+Pour une idée, décrivez ce que vous cherchez à faire, et pas seulement la fonctionnalité que vous avez en tête.
+
+Les tickets sont publics. Retirez les noms, les adresses e-mail et le contenu des messages des captures d'écran et des journaux. Si vous avez découvert une faille de sécurité, [signalez-la plutôt en privé](https://github.com/nonbili/meron/security/advisories/new).
+
+</PostSection>
+
+<PostSection>
+
+## Améliorer une traduction
+
+Chaque langue a un fichier dans le dossier [`locales`](https://github.com/nonbili/meron/tree/main/locales), commun aux applications de bureau et mobiles. Vous pouvez corriger une traduction entièrement dans le navigateur :
+
+1. Ouvrez le fichier de votre langue sur GitHub, par exemple `de.json` pour l'allemand, et choisissez l'icône en forme de crayon pour le modifier. GitHub crée votre propre copie du projet si nécessaire.
+2. Modifiez le texte à droite des deux-points. Laissez telle quelle la clé à gauche, ainsi que tout ce qui est entre accolades, comme `{count}`.
+3. Choisissez **Commit changes**, puis suivez les étapes pour ouvrir une pull request.
+
+Comparez avec `en.json` quand un sens n'est pas clair. Si votre langue n'existe pas encore, [ouvrez d'abord un ticket](https://github.com/nonbili/meron/issues/new), car l'ajout d'une langue nécessite aussi quelques modifications du code.
+
+</PostSection>
+
+<PostSection>
+
+## Améliorer le site web et les guides
+
+Ce site web, y compris ses guides et ses traductions, se trouve dans le [dépôt meron.im](https://github.com/nonbili/meron.im). Les guides sont des fichiers texte dans [`content/docs`](https://github.com/nonbili/meron.im/tree/main/content/docs), à raison d'un fichier par langue, et vous pouvez les modifier de la même façon dans le navigateur.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Modifier le code
+
+Pour tout ce qui dépasse une petite correction, ouvrez un ticket ou commentez un ticket existant avant de commencer, afin que nous puissions nous accorder sur l'approche.
+
+### Trouver le bon endroit
+
+- [`meron-core`](https://github.com/nonbili/meron/tree/main/meron-core) : courrier, flux et stockage pour toutes les plateformes, en Rust.
+- [`desktop`](https://github.com/nonbili/meron/tree/main/desktop) : l'application de bureau, en Go, avec son interface en React et TypeScript dans `desktop/frontend`.
+- [`mobile`](https://github.com/nonbili/meron/tree/main/mobile) : les applications Android et iOS, en Kotlin Multiplatform.
+
+### Lancer l'application de bureau
+
+Installez Go, Rust, Bun et l'outil en ligne de commande de Wails. Les [notes de contribution](https://github.com/nonbili/meron/blob/main/CONTRIBUTING.md#prerequisites) indiquent les versions requises et les bibliothèques supplémentaires nécessaires sous Linux. Créez ensuite un fork du dépôt, clonez votre fork, puis exécutez ces commandes dans le dossier `meron` :
+
+```sh
+bun run hooks:install
+bun run build:core
+bun run dev
+```
+
+La première commande active les vérifications de mise en forme et de traduction à chaque commit. La deuxième compile le moteur de messagerie, et la troisième ouvre l'application. Les modifications de l'interface apparaissent dès que vous enregistrez. Après avoir modifié du code Rust, exécutez de nouveau `bun run build:core` et redémarrez l'application, ou laissez `bun run dev:core` tourner dans un autre terminal pour recompiler au fil de votre travail.
+
+L'application de développement conserve ses données séparément de celles d'un Meron installé : vous pouvez donc utiliser les deux. Essayez vos modifications avec un compte de messagerie de test, pas avec celui de tous les jours.
+
+### Envoyer une pull request
+
+1. Créez une branche et limitez-la à une seule modification.
+2. Ajoutez ou mettez à jour les tests des comportements que vous modifiez, puis exécutez `bun run test`.
+3. Si vous ajoutez du texte à l'interface, ajoutez-le à chaque fichier de `locales`. Les vérifications échouent s'il manque une clé dans une langue.
+4. Ouvrez une pull request vers `main`. Expliquez ce qui a changé et pourquoi, ajoutez un lien vers le ticket et joignez des captures d'écran pour les changements visibles.
+
+Utilisez des noms et des adresses fictifs dans les tests, les exemples et les captures d'écran.
+
+Les [notes de contribution](https://github.com/nonbili/meron/blob/main/CONTRIBUTING.md) couvrent le reste, notamment la création des paquets, les tests d'intégration et le code généré. Meron est distribué sous licence [AGPL-3.0](https://github.com/nonbili/meron/blob/main/LICENSE).
+
+</PostSection>
+
+<PostSection>
+
+## Soutenir le projet
+
+Vous pouvez aussi [faire un don](/fr/donate), ponctuel ou mensuel, pour aider à financer le développement.
+
+</PostSection>

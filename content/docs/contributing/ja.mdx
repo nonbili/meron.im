@@ -1,0 +1,100 @@
+---
+title: "Meron に貢献する"
+summary: "問題の報告、翻訳、ドキュメントの執筆、コードの変更を通じて、Meron の改善にご協力ください。"
+section: "コミュニティ"
+order: 1
+---
+
+<PostSection>
+
+Meron はオープンソースです。コードを書かなくても貢献できます。わかりやすいバグ報告や翻訳の修正が 1 つあるだけで、すべての人にとってより良いアプリになります。作業は [GitHub](https://github.com/nonbili/meron) で行われているため、GitHub の無料アカウントが必要です。
+
+</PostSection>
+
+<PostSection>
+
+## バグを報告する・アイデアを提案する
+
+まず[既存の Issue を検索](https://github.com/nonbili/meron/issues?q=is%3Aissue)してください。すでに報告されている場合は、足りない情報があれば追記してください。まだなければ、[新しい Issue を作成](https://github.com/nonbili/meron/issues/new)します。
+
+バグの場合は、次の内容を書いてください。
+
+- 行った操作、期待した結果、実際に起きたこと
+- Meron のバージョン、オペレーティングシステム、Meron の入手元
+- 特定のアカウントだけの問題であれば、そのメールプロバイダー
+- 役に立ちそうであれば、スクリーンショットやログ
+
+アイデアの場合は、欲しい機能だけでなく、何をしようとしているのかも説明してください。
+
+Issue は公開されます。スクリーンショットやログから、名前、メールアドレス、メッセージの内容を削除してください。セキュリティ上の問題を見つけた場合は、Issue ではなく[非公開で報告](https://github.com/nonbili/meron/security/advisories/new)してください。
+
+</PostSection>
+
+<PostSection>
+
+## 翻訳を改善する
+
+翻訳は言語ごとに 1 つのファイルとして [`locales`](https://github.com/nonbili/meron/tree/main/locales) フォルダーにあり、デスクトップアプリとモバイルアプリで共有しています。翻訳の修正は、すべてブラウザー上でできます。
+
+1. GitHub で自分の言語のファイル（ドイツ語なら `de.json`）を開き、鉛筆アイコンを選んで編集します。必要な場合は、GitHub がプロジェクトのコピーをあなたのアカウントに作成します。
+2. コロンの右側のテキストを変更します。左側のキーと、`{count}` のように波かっこで囲まれた部分は、そのまま残してください。
+3. **Commit changes** を選び、画面の手順に沿ってプルリクエストを作成します。
+
+意味がはっきりしないときは、`en.json` と見比べてください。自分の言語がまだない場合は、追加するのにコードの変更も少し必要になるため、先に [Issue を作成](https://github.com/nonbili/meron/issues/new)してください。
+
+</PostSection>
+
+<PostSection>
+
+## Web サイトとガイドを改善する
+
+この Web サイトは、ガイドや翻訳も含めて [meron.im リポジトリ](https://github.com/nonbili/meron.im)にあります。ガイドは [`content/docs`](https://github.com/nonbili/meron.im/tree/main/content/docs) にあるテキストファイルで、言語ごとに 1 ファイルずつ用意されています。こちらも同じようにブラウザーで編集できます。
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## コードを変更する
+
+小さな修正を超える変更の場合は、進め方をすり合わせられるように、作業を始める前に Issue を作成するか、既存の Issue にコメントしてください。
+
+### 変更する場所を探す
+
+- [`meron-core`](https://github.com/nonbili/meron/tree/main/meron-core): 全プラットフォーム共通のメール、フィード、ストレージ。Rust で書かれています。
+- [`desktop`](https://github.com/nonbili/meron/tree/main/desktop): デスクトップアプリ。Go で書かれており、React と TypeScript によるインターフェースは `desktop/frontend` にあります。
+- [`mobile`](https://github.com/nonbili/meron/tree/main/mobile): Android アプリと iOS アプリ。Kotlin Multiplatform で書かれています。
+
+### デスクトップアプリを動かす
+
+Go、Rust、Bun、Wails のコマンドラインツールをインストールします。必要なバージョンと、Linux で追加が必要なライブラリは[コントリビューションガイド](https://github.com/nonbili/meron/blob/main/CONTRIBUTING.md#prerequisites)に記載されています。次に、リポジトリをフォークし、フォークをクローンして、`meron` フォルダーで次のコマンドを実行します。
+
+```sh
+bun run hooks:install
+bun run build:core
+bun run dev
+```
+
+1 つ目のコマンドは、コミットごとにフォーマットと翻訳のチェックを行うようにします。2 つ目はメールエンジンをビルドし、3 つ目はアプリを開きます。インターフェースの変更は、保存するとすぐに反映されます。Rust のコードを変更した後は、`bun run build:core` をもう一度実行してアプリを再起動してください。別のターミナルで `bun run dev:core` を動かしておけば、作業に合わせて自動で再ビルドされます。
+
+開発版のアプリのデータは、インストール済みの Meron とは別に保存されるため、両方を併用できます。変更を試すときは、普段使っているアカウントではなく、テスト用のメールアカウントを使ってください。
+
+### プルリクエストを送る
+
+1. ブランチを作成し、1 つのブランチには 1 つの変更だけを含めます。
+2. 動作を変更した部分のテストを追加または更新し、`bun run test` を実行します。
+3. インターフェースにテキストを追加する場合は、`locales` のすべてのファイルに追加します。キーが欠けている言語があると、チェックは失敗します。
+4. `main` に対してプルリクエストを作成します。変更内容とその理由を説明し、Issue へのリンクを付け、見た目が変わる場合はスクリーンショットも添えてください。
+
+テスト、例、スクリーンショットには、架空の名前とアドレスを使ってください。
+
+パッケージング、統合テスト、生成コードなど、その他の内容は[コントリビューションガイド](https://github.com/nonbili/meron/blob/main/CONTRIBUTING.md)で説明しています。Meron のライセンスは [AGPL-3.0](https://github.com/nonbili/meron/blob/main/LICENSE) です。
+
+</PostSection>
+
+<PostSection>
+
+## プロジェクトを支援する
+
+1 回のみ、または毎月の[寄付](/ja/donate)で、開発費用を支援することもできます。
+
+</PostSection>

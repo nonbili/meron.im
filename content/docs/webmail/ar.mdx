@@ -1,0 +1,180 @@
+---
+title: "استضافة Meron ذاتياً كبريد ويب"
+summary: "شغّل إصدار الويب من Meron على خادم Linux خاص بك واقرأ بريدك من أي متصفح."
+section: "الاستضافة الذاتية"
+order: 1
+---
+
+<PostSection>
+
+يعمل إصدار الويب من Meron على خادم ويُفتح في متصفحك. استخدمه للوصول إلى بريدك من جهاز لا يمكنك تثبيت التطبيق عليه. وهو يتصل بحسابات بريدك الحالية، فلا حاجة إلى تشغيل خادم بريد.
+
+صُمّم هذا الإصدار لشخص واحد: كل شيء محمي بكلمة مرور واحدة، ويستطيع كل من يعرفها قراءة البريد كله. أما بريد الويب المخصص لعدة أشخاص فهو [مشروع تجريبي](https://github.com/nonbili/meron/tree/main/server) منفصل، وليس جاهزاً للاستخدام بعد.
+
+لإلقاء نظرة قبل تثبيت أي شيء، افتح [النسخة التجريبية المباشرة](https://demo.meron.im). يتشاركها الجميع، فلا تضع فيها أي شيء خاص.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## بناء إصدار الويب
+
+لا تتوفر نسخة جاهزة للتنزيل بعد، لذا ستبنيه من الشفرة المصدرية. هذه الخطوات مخصصة لنظام Linux. ستحتاج إلى Git و[Go](https://go.dev/dl/) 1.26 أو أحدث و[Rust](https://rustup.rs) و[Bun](https://bun.sh) 1.4.4 أو أحدث. على Debian أو Ubuntu، ثبّت بقية أدوات البناء بالأمر التالي:
+
+```sh
+sudo apt install build-essential pkg-config libdbus-1-dev perl
+```
+
+نزّل الشفرة المصدرية، ثم ابنِ محرك البريد وإصدار الويب:
+
+```sh
+git clone https://github.com/nonbili/meron.git
+cd meron
+cargo build --release --manifest-path meron-core/Cargo.toml
+bun run build:web
+```
+
+ثبّت البرنامجين في المجلد نفسه، لأن `meron-web` يبحث عن `meron-core` بجواره:
+
+```sh
+install -Dm755 -t ~/.local/bin \
+  web/build/bin/meron-web meron-core/target/release/meron-core
+```
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## تعيين كلمة مرور وبدء التشغيل
+
+اختر كلمة مرور من 12 حرفاً على الأقل. تُستخدم هذه الكلمة لفتح Meron في المتصفح فقط، فلا تُعِد استخدام كلمة مرور أحد حسابات بريدك.
+
+```sh
+~/.local/bin/meron-web --set-password
+~/.local/bin/meron-web
+```
+
+أصبح Meron متاحاً الآن على `http://localhost:8080`، من الخادم نفسه فقط. لاستخدام منفذ آخر، اضبط `WAILS_SERVER_PORT`، على سبيل المثال `WAILS_SERVER_PORT=8081`.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## فتحه من جهاز آخر
+
+### عبر نفق SSH
+
+هذه أبسط طريقة إذا كنت تستطيع بالفعل تسجيل الدخول إلى الخادم عبر SSH، وهي لا تعرض أي شيء على الإنترنت العام. شغّل هذا الأمر على الجهاز الذي تستخدمه، ثم افتح `http://localhost:8080` عليه:
+
+```sh
+ssh -N -L 8080:localhost:8080 you@your-server
+```
+
+### على عنوان خاص بك
+
+لفتح Meron من أي متصفح، ضعه خلف خادم ويب يضيف HTTPS. مع [Caddy](https://caddyserver.com)، وجّه نطاقك إلى الخادم وأضف ما يلي إلى ملف Caddyfile، مع استبدال `mail.example.com` بعنوانك:
+
+```text
+mail.example.com {
+  reverse_proxy 127.0.0.1:8080
+}
+```
+
+ثم شغّل Meron بالعنوان نفسه. من دون ذلك، يرفض Meron الطلبات الموجّهة إلى هذا الاسم.
+
+```sh
+MERON_WEB_ORIGINS=https://mail.example.com ~/.local/bin/meron-web
+```
+
+افصل بين العناوين المتعددة بفواصل إنجليزية (,). لا تفتح المنفذ 8080 على الإنترنت: فمن دون HTTPS، ستنتقل كلمة مرورك وبريدك بلا تشفير.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## إبقاؤه قيد التشغيل
+
+تشغّل خدمة مستخدم systemd برنامج Meron مع بدء تشغيل الخادم، وتعيد تشغيله إذا تعطّل. احفظ ما يلي باسم `~/.config/systemd/user/meron-web.service`. احذف سطر `Environment` إذا كنت تستخدم نفق SSH.
+
+```ini
+[Unit]
+Description=Meron web version
+
+[Service]
+Environment=MERON_WEB_ORIGINS=https://mail.example.com
+ExecStart=%h/.local/bin/meron-web
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
+```
+
+أوقف النسخة التي شغّلتها يدوياً، ثم فعّل الخدمة. يُبقي الأمر الثاني الخدمة قيد التشغيل بعد تسجيل خروجك من الخادم.
+
+```sh
+systemctl --user enable --now meron-web
+sudo loginctl enable-linger "$USER"
+```
+
+للاطلاع على السجل، شغّل `journalctl --user -u meron-web`.
+
+</PostSection>
+
+<PostSection>
+
+## إضافة حساباتك
+
+سجّل الدخول بكلمة المرور التي عيّنتها، ثم أضف حسابات بريدك كما تفعل في تطبيق سطح المكتب.
+
+تحتاج حسابات Google وMicrosoft إلى خطوة إضافية. فبعد موافقتك على الوصول، ينتقل المتصفح إلى عنوان يبدأ بـ `http://127.0.0.1` ويعرض صفحة خطأ. هذا متوقع. انسخ العنوان كاملاً من شريط العناوين والصقه في مربع الحوار في Meron.
+
+</PostSection>
+
+<PostSection>
+
+## الاختلافات عن تطبيق سطح المكتب
+
+- **الإشعارات** تأتي من المتصفح. اسمح بها من **الإعدادات ← عام**، وأبقِ علامة تبويب Meron مفتوحة لتلقّيها. وهي تتطلب HTTPS أو نفق SSH.
+- **الملفات** تُفتح وتُحفظ عبر المتصفح. لا يمكنك اختيار مجلد، لذا لا تتوفر المزامنة بين الأجهزة عبر مجلد مشترك.
+- **التحديثات** لا تُثبَّت من داخل التطبيق، ولا توجد أيقونة في علبة النظام.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## الصيانة
+
+### التحديث
+
+في مجلد `meron`، اجلب أحدث شفرة مصدرية وأعد البناء:
+
+```sh
+git pull
+cargo build --release --manifest-path meron-core/Cargo.toml
+bun run build:web
+install -Dm755 -t ~/.local/bin \
+  web/build/bin/meron-web meron-core/target/release/meron-core
+systemctl --user restart meron-web
+```
+
+### حماية بياناتك
+
+توجد الحسابات والبريد والإعدادات في `~/.config/meron-web`، منفصلةً عن بيانات تطبيق سطح المكتب. البريد وكلمات مرور الحسابات مشفّرة، لكن المفتاح موجود في المجلد نفسه ليتمكن Meron من بدء التشغيل دون تدخل منك. وكل من يستطيع قراءة المجلد كاملاً يستطيع قراءة بريدك، لذا احمِ نسخه الاحتياطية أيضاً.
+
+### تغيير كلمة المرور أو تسجيل الخروج
+
+لتغيير كلمة المرور، شغّل `~/.local/bin/meron-web --set-password` مرة أخرى وأعد تشغيل Meron. يؤدي ذلك إلى تسجيل الخروج من جميع المتصفحات. ولتسجيل الخروج من متصفح واحد، استخدم **الإعدادات ← عام ← تسجيل الخروج**. وإلا فستبقى مسجّل الدخول لمدة 30 يوماً.
+
+</PostSection>
+
+<PostSection>
+
+## إذا لم يعمل شيء ما
+
+- **“no password set”:** (لم تُعيَّن كلمة مرور) شغّل `~/.local/bin/meron-web --set-password` بالمستخدم نفسه الذي يشغّل Meron.
+- **تُرفض الصفحة على نطاقك:** تأكد من أن `MERON_WEB_ORIGINS` يطابق العنوان الظاهر في المتصفح، بما في ذلك `https://`، ثم أعد تشغيل Meron.
+- **لا تُحمَّل الحسابات أو البريد:** تأكد من أن `meron-core` في المجلد نفسه مع `meron-web`، ثم راجع السجل.
+
+إذا لم يُجدِ ذلك، [فأبلغ عن المشكلة](https://github.com/nonbili/meron/issues/new) واذكر أنك تستخدم إصدار الويب. أزل العناوين وغيرها من البيانات الشخصية من أي سجل ترفقه.
+
+</PostSection>

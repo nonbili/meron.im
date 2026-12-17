@@ -1,0 +1,180 @@
+---
+title: "自托管 Meron 网页邮箱"
+summary: "在自己的 Linux 服务器上运行 Meron 网页版，用任意浏览器阅读邮件。"
+section: "自托管"
+order: 1
+---
+
+<PostSection>
+
+Meron 网页版运行在服务器上，通过浏览器打开。如果某台电脑上无法安装应用，可以用它来查看邮件。它连接的是你现有的邮件账户，因此你无需搭建邮件服务器。
+
+它是为单人使用设计的：所有内容都由同一个密码保护，任何知道密码的人都能阅读全部邮件。供多人使用的网页邮箱是另一个[实验性项目](https://github.com/nonbili/meron/tree/main/server)，目前还不能投入使用。
+
+如果想在安装之前先体验一下，可以打开[在线演示](https://demo.meron.im)。演示由所有人共用，请不要在其中填写任何私密内容。
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## 构建
+
+目前还没有可直接下载的版本，需要从源代码构建。以下步骤适用于 Linux。你需要 Git、[Go](https://go.dev/dl/) 1.26 或更高版本、[Rust](https://rustup.rs) 以及 [Bun](https://bun.sh) 1.4.4 或更高版本。在 Debian 或 Ubuntu 上，用以下命令安装其余的构建工具：
+
+```sh
+sudo apt install build-essential pkg-config libdbus-1-dev perl
+```
+
+下载源代码，然后构建邮件引擎和网页版：
+
+```sh
+git clone https://github.com/nonbili/meron.git
+cd meron
+cargo build --release --manifest-path meron-core/Cargo.toml
+bun run build:web
+```
+
+`meron-web` 会在自己所在的文件夹中查找 `meron-core`，因此请将这两个程序安装到同一个文件夹：
+
+```sh
+install -Dm755 -t ~/.local/bin \
+  web/build/bin/meron-web meron-core/target/release/meron-core
+```
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## 设置密码并启动
+
+请设置一个至少 12 个字符的密码。它只用于在浏览器中打开 Meron，因此不要重复使用邮件账户的密码。
+
+```sh
+~/.local/bin/meron-web --set-password
+~/.local/bin/meron-web
+```
+
+现在可以通过 `http://localhost:8080` 访问 Meron，但仅限在服务器本机上访问。如需使用其他端口，请设置 `WAILS_SERVER_PORT`，例如 `WAILS_SERVER_PORT=8081`。
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## 从其他电脑打开
+
+### 通过 SSH 隧道
+
+如果你已经可以通过 SSH 登录服务器，这是最简单的方式，而且不会在公网上暴露任何内容。在你正在使用的电脑上运行以下命令，然后在这台电脑上打开 `http://localhost:8080`：
+
+```sh
+ssh -N -L 8080:localhost:8080 you@your-server
+```
+
+### 使用自己的网址
+
+如需从任意浏览器打开 Meron，请在它前面部署一个提供 HTTPS 的 Web 服务器。以 [Caddy](https://caddyserver.com) 为例，将你的域名指向服务器，并在 Caddyfile 中添加以下内容，把 `mail.example.com` 替换为你的地址：
+
+```text
+mail.example.com {
+  reverse_proxy 127.0.0.1:8080
+}
+```
+
+然后使用同一地址启动 Meron。如果不指定，Meron 会拒绝发往该域名的请求。
+
+```sh
+MERON_WEB_ORIGINS=https://mail.example.com ~/.local/bin/meron-web
+```
+
+多个地址之间用英文逗号分隔。不要将 8080 端口开放到互联网：没有 HTTPS，你的密码和邮件会以未加密的方式传输。
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## 保持运行
+
+使用 systemd 用户服务，可以让 Meron 随服务器一起启动，并在出错退出时自动重启。将以下内容保存为 `~/.config/systemd/user/meron-web.service`。如果使用 SSH 隧道，请去掉 `Environment` 这一行。
+
+```ini
+[Unit]
+Description=Meron web version
+
+[Service]
+Environment=MERON_WEB_ORIGINS=https://mail.example.com
+ExecStart=%h/.local/bin/meron-web
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
+```
+
+先停止之前手动启动的 Meron，再启用该服务。第二条命令可让它在你退出服务器登录后继续运行。
+
+```sh
+systemctl --user enable --now meron-web
+sudo loginctl enable-linger "$USER"
+```
+
+如需查看日志，请运行 `journalctl --user -u meron-web`。
+
+</PostSection>
+
+<PostSection>
+
+## 添加账户
+
+使用你设置的密码登录，然后像在桌面应用中一样添加邮件账户。
+
+Google 和 Microsoft 账户还需要多一个步骤。你批准访问后，浏览器会跳转到以 `http://127.0.0.1` 开头的地址，并显示错误页面。这是正常现象。请复制地址栏中的完整地址，粘贴到 Meron 的对话框中。
+
+</PostSection>
+
+<PostSection>
+
+## 与桌面应用的区别
+
+- **通知**由浏览器发出。请在**设置 → 常规**中允许通知，并保持一个 Meron 标签页处于打开状态，才能收到通知。通知需要 HTTPS 或 SSH 隧道。
+- **文件**通过浏览器打开和保存。由于无法选择文件夹，因此不能通过共享文件夹在设备之间同步。
+- **更新**无法在应用内安装，也没有托盘图标。
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## 维护
+
+### 更新
+
+在 `meron` 文件夹中获取最新源代码并重新构建：
+
+```sh
+git pull
+cargo build --release --manifest-path meron-core/Cargo.toml
+bun run build:web
+install -Dm755 -t ~/.local/bin \
+  web/build/bin/meron-web meron-core/target/release/meron-core
+systemctl --user restart meron-web
+```
+
+### 保护你的数据
+
+账户、邮件和设置保存在 `~/.config/meron-web` 中，与桌面应用的数据相互独立。邮件和账户密码均已加密，但为了让 Meron 能在无人值守时启动，密钥也存放在同一个文件夹中。任何能读取整个文件夹的人都能阅读你的邮件，因此它的备份也要妥善保护。
+
+### 更改密码或退出登录
+
+如需更改密码，请再次运行 `~/.local/bin/meron-web --set-password` 并重启 Meron。这会让所有浏览器都退出登录。如需只在某一个浏览器中退出，请使用**设置 → 常规 → 退出登录**。否则，登录状态会保持 30 天。
+
+</PostSection>
+
+<PostSection>
+
+## 遇到问题时
+
+- **“no password set”**（未设置密码）：请以运行 Meron 的同一用户身份运行 `~/.local/bin/meron-web --set-password`。
+- **通过你的域名访问时页面被拒绝**：检查 `MERON_WEB_ORIGINS` 是否与浏览器中的地址一致（包括 `https://`），然后重启 Meron。
+- **账户或邮件无法加载**：检查 `meron-core` 是否与 `meron-web` 位于同一个文件夹，然后查看日志。
+
+如果仍未解决，请[报告问题](https://github.com/nonbili/meron/issues/new)，并说明你使用的是网页版。如果附上日志，请先删除其中的地址和其他个人信息。
+
+</PostSection>

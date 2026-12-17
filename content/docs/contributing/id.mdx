@@ -1,0 +1,100 @@
+---
+title: "Cara berkontribusi"
+summary: "Bantu menyempurnakan Meron dengan melaporkan masalah, menerjemahkan, menulis dokumentasi, atau mengubah kodenya."
+section: "Komunitas"
+order: 1
+---
+
+<PostSection>
+
+Meron bersumber terbuka, dan Anda tidak perlu menulis kode untuk membantu. Laporan bug yang jelas atau terjemahan yang diperbaiki membuatnya lebih baik bagi semua orang. Pengerjaannya berlangsung di [GitHub](https://github.com/nonbili/meron), jadi Anda memerlukan akun gratis di sana.
+
+</PostSection>
+
+<PostSection>
+
+## Melaporkan bug atau mengusulkan ide
+
+[Cari di issue yang sudah ada](https://github.com/nonbili/meron/issues?q=is%3Aissue) terlebih dahulu. Jika seseorang sudah melaporkannya, tambahkan detail yang belum ada. Jika belum, [buka issue baru](https://github.com/nonbili/meron/issues/new).
+
+Untuk bug, sertakan:
+
+- apa yang Anda lakukan, apa yang Anda harapkan, dan apa yang justru terjadi
+- versi Meron, sistem operasi, dan dari mana Anda memasang Meron
+- penyedia email, jika masalahnya ada pada satu akun
+- tangkapan layar atau log, jika membantu
+
+Untuk ide, jelaskan apa yang ingin Anda capai, bukan hanya fitur yang Anda bayangkan.
+
+Issue bersifat publik. Hapus nama, alamat email, dan isi pesan dari tangkapan layar dan log. Jika Anda menemukan masalah keamanan, [laporkan secara pribadi](https://github.com/nonbili/meron/security/advisories/new) saja.
+
+</PostSection>
+
+<PostSection>
+
+## Menyempurnakan terjemahan
+
+Setiap bahasa memiliki satu file di folder [`locales`](https://github.com/nonbili/meron/tree/main/locales), yang dipakai bersama oleh aplikasi desktop dan seluler. Anda dapat memperbaiki terjemahan sepenuhnya di browser:
+
+1. Buka file bahasa Anda di GitHub, misalnya `de.json` untuk bahasa Jerman, lalu pilih ikon pensil untuk mengeditnya. GitHub membuat salinan proyek milik Anda sendiri jika diperlukan.
+2. Ubah teks di sebelah kanan titik dua. Biarkan kunci di sebelah kiri apa adanya, begitu juga semua yang ada di dalam kurung kurawal, seperti `{count}`.
+3. Pilih **Commit changes**, lalu ikuti langkah-langkahnya untuk membuka pull request.
+
+Bandingkan dengan `en.json` jika ada arti yang kurang jelas. Jika bahasa Anda belum tersedia, [buka issue](https://github.com/nonbili/meron/issues/new) terlebih dahulu, karena menambahkan bahasa juga memerlukan beberapa perubahan kode.
+
+</PostSection>
+
+<PostSection>
+
+## Menyempurnakan situs web dan panduan
+
+Situs web ini, termasuk panduan dan terjemahannya, ada di [repositori meron.im](https://github.com/nonbili/meron.im). Panduan berupa file teks di [`content/docs`](https://github.com/nonbili/meron.im/tree/main/content/docs), dengan satu file per bahasa, dan Anda dapat mengeditnya di browser dengan cara yang sama.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Mengubah kode
+
+Untuk perubahan yang lebih besar dari perbaikan kecil, buka issue atau beri komentar pada issue yang sudah ada sebelum Anda mulai, agar kita dapat menyepakati pendekatannya.
+
+### Menemukan tempat yang tepat
+
+- [`meron-core`](https://github.com/nonbili/meron/tree/main/meron-core): email, feed, dan penyimpanan untuk semua platform, dalam Rust.
+- [`desktop`](https://github.com/nonbili/meron/tree/main/desktop): aplikasi desktop, dalam Go, dengan antarmuka React dan TypeScript di `desktop/frontend`.
+- [`mobile`](https://github.com/nonbili/meron/tree/main/mobile): aplikasi Android dan iOS, dalam Kotlin Multiplatform.
+
+### Menjalankan aplikasi desktop
+
+Pasang Go, Rust, Bun, dan alat baris perintah Wails. [Catatan kontribusi](https://github.com/nonbili/meron/blob/main/CONTRIBUTING.md#prerequisites) mencantumkan versinya dan pustaka tambahan yang diperlukan Linux. Kemudian buat fork repositori, klon fork Anda, dan jalankan perintah ini di folder `meron`:
+
+```sh
+bun run hooks:install
+bun run build:core
+bun run dev
+```
+
+Perintah pertama mengaktifkan pemeriksaan format dan terjemahan untuk setiap commit. Perintah kedua mem-build mesin email, dan yang ketiga membuka aplikasi. Perubahan pada antarmuka langsung muncul saat Anda menyimpannya. Setelah mengubah kode Rust, jalankan `bun run build:core` lagi dan mulai ulang aplikasi, atau biarkan `bun run dev:core` berjalan di terminal lain agar kode di-build ulang selagi Anda bekerja.
+
+Aplikasi pengembangan menyimpan datanya terpisah dari Meron yang terpasang, sehingga Anda dapat menggunakan keduanya. Coba perubahan dengan akun email uji, bukan akun yang Anda pakai sehari-hari.
+
+### Mengirim pull request
+
+1. Buat branch dan batasi isinya pada satu perubahan.
+2. Tambahkan atau perbarui pengujian untuk perilaku yang Anda ubah, lalu jalankan `bun run test`.
+3. Jika Anda menambahkan teks ke antarmuka, tambahkan ke setiap file di `locales`. Pemeriksaan akan gagal jika ada bahasa yang kekurangan kunci.
+4. Buka pull request ke `main`. Jelaskan apa yang berubah dan alasannya, tautkan issue-nya, dan sertakan tangkapan layar untuk perubahan yang terlihat.
+
+Gunakan nama dan alamat rekaan dalam pengujian, contoh, dan tangkapan layar.
+
+[Catatan kontribusi](https://github.com/nonbili/meron/blob/main/CONTRIBUTING.md) membahas hal lainnya, termasuk pemaketan, pengujian integrasi, dan kode yang dihasilkan otomatis. Meron dilisensikan di bawah [AGPL-3.0](https://github.com/nonbili/meron/blob/main/LICENSE).
+
+</PostSection>
+
+<PostSection>
+
+## Mendukung proyek ini
+
+Anda juga dapat [berdonasi](/id/donate), sekali atau setiap bulan, untuk membantu membiayai pengembangan.
+
+</PostSection>

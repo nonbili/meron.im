@@ -1,0 +1,180 @@
+---
+title: "Meron zelf hosten als webmail"
+summary: "Draai de webversie van Meron op je eigen Linux-server en lees je e-mail in elke browser."
+section: "Zelf hosten"
+order: 1
+---
+
+<PostSection>
+
+De webversie van Meron draait op een server en opent in je browser. Gebruik die om bij je e-mail te komen vanaf een computer waarop je de app niet kunt installeren. De webversie maakt verbinding met je bestaande e-mailaccounts, dus je hoeft geen mailserver te draaien.
+
+De webversie is bedoeld voor één persoon: alles zit achter één wachtwoord, en iedereen die dat heeft, kan alle e-mail lezen. Webmail voor meerdere mensen is een apart, [experimenteel project](https://github.com/nonbili/meron/tree/main/server) dat nog niet klaar is voor gebruik.
+
+Wil je rondkijken voordat je iets installeert, open dan de [livedemo](https://demo.meron.im). Iedereen deelt dezelfde demo, dus zet er niets persoonlijks in.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Meron bouwen
+
+Er is nog geen kant-en-klare download, dus je bouwt de webversie vanuit de broncode. Deze stappen zijn voor Linux. Je hebt Git, [Go](https://go.dev/dl/) 1.26 of nieuwer, [Rust](https://rustup.rs) en [Bun](https://bun.sh) 1.4.4 of nieuwer nodig. Op Debian of Ubuntu installeer je de overige bouwtools met:
+
+```sh
+sudo apt install build-essential pkg-config libdbus-1-dev perl
+```
+
+Download de broncode en bouw daarna de mail-engine en de webversie:
+
+```sh
+git clone https://github.com/nonbili/meron.git
+cd meron
+cargo build --release --manifest-path meron-core/Cargo.toml
+bun run build:web
+```
+
+Installeer de twee programma’s in dezelfde map, want `meron-web` zoekt `meron-core` in zijn eigen map:
+
+```sh
+install -Dm755 -t ~/.local/bin \
+  web/build/bin/meron-web meron-core/target/release/meron-core
+```
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Een wachtwoord instellen en Meron starten
+
+Kies een wachtwoord van minstens 12 tekens. Het is alleen bedoeld om Meron in de browser te openen, dus gebruik niet het wachtwoord van een e-mailaccount.
+
+```sh
+~/.local/bin/meron-web --set-password
+~/.local/bin/meron-web
+```
+
+Meron is nu bereikbaar op `http://localhost:8080`, maar alleen op de server zelf. Stel `WAILS_SERVER_PORT` in om een andere poort te gebruiken, bijvoorbeeld `WAILS_SERVER_PORT=8081`.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Openen vanaf een andere computer
+
+### Via een SSH-tunnel
+
+Dit is de eenvoudigste manier als je al via SSH op de server kunt inloggen, en er komt niets op het openbare internet te staan. Voer dit uit op de computer die je gebruikt en open daar vervolgens `http://localhost:8080`:
+
+```sh
+ssh -N -L 8080:localhost:8080 you@your-server
+```
+
+### Op je eigen adres
+
+Wil je Meron vanuit elke browser openen, zet er dan een webserver voor die HTTPS toevoegt. Met [Caddy](https://caddyserver.com) laat je je domein naar de server verwijzen en voeg je dit toe aan de Caddyfile, waarbij je `mail.example.com` vervangt door je eigen adres:
+
+```text
+mail.example.com {
+  reverse_proxy 127.0.0.1:8080
+}
+```
+
+Start Meron daarna met hetzelfde adres. Anders weigert Meron verzoeken voor die naam.
+
+```sh
+MERON_WEB_ORIGINS=https://mail.example.com ~/.local/bin/meron-web
+```
+
+Scheid meerdere adressen met komma’s. Stel poort 8080 niet open voor het internet: zonder HTTPS zouden je wachtwoord en e-mail onversleuteld worden verstuurd.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Meron actief houden
+
+Een systemd-gebruikersservice start Meron samen met de server en herstart het als het door een fout stopt. Sla dit op als `~/.config/systemd/user/meron-web.service`. Laat de regel met `Environment` weg als je een SSH-tunnel gebruikt.
+
+```ini
+[Unit]
+Description=Meron web version
+
+[Service]
+Environment=MERON_WEB_ORIGINS=https://mail.example.com
+ExecStart=%h/.local/bin/meron-web
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
+```
+
+Stop het exemplaar dat je handmatig hebt gestart en schakel daarna de service in. Het tweede commando zorgt dat die blijft draaien nadat je bent uitgelogd op de server.
+
+```sh
+systemctl --user enable --now meron-web
+sudo loginctl enable-linger "$USER"
+```
+
+Voer `journalctl --user -u meron-web` uit om het logboek te bekijken.
+
+</PostSection>
+
+<PostSection>
+
+## Je accounts toevoegen
+
+Log in met het wachtwoord dat je hebt ingesteld en voeg daarna je e-mailaccounts toe zoals je dat in de desktopapp zou doen.
+
+Voor Google- en Microsoft-accounts is nog een stap nodig. Nadat je toegang hebt goedgekeurd, gaat de browser naar een adres dat begint met `http://127.0.0.1` en zie je een foutpagina. Dat hoort zo. Kopieer het volledige adres uit de adresbalk en plak het in het dialoogvenster in Meron.
+
+</PostSection>
+
+<PostSection>
+
+## Verschillen met de desktopapp
+
+- **Meldingen** komen van de browser. Sta ze toe in **Instellingen → Algemeen** en houd een tabblad met Meron open om ze te ontvangen. Ze werken alleen via HTTPS of de SSH-tunnel.
+- **Bestanden** open je en sla je op via de browser. Je kunt geen map kiezen, dus synchroniseren tussen apparaten via een gedeelde map is niet beschikbaar.
+- **Updates** worden niet vanuit de app geïnstalleerd, en er is geen systeemvakpictogram.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Onderhoud
+
+### Bijwerken
+
+Haal in de map `meron` de nieuwste broncode op en bouw opnieuw:
+
+```sh
+git pull
+cargo build --release --manifest-path meron-core/Cargo.toml
+bun run build:web
+install -Dm755 -t ~/.local/bin \
+  web/build/bin/meron-web meron-core/target/release/meron-core
+systemctl --user restart meron-web
+```
+
+### Je gegevens beschermen
+
+Accounts, e-mail en instellingen staan in `~/.config/meron-web`, los van die van de desktopapp. E-mail en accountwachtwoorden zijn versleuteld, maar de sleutel staat in dezelfde map, zodat Meron zonder tussenkomst kan starten. Iedereen die de hele map kan lezen, kan je e-mail lezen, dus bescherm ook de back-ups ervan.
+
+### Het wachtwoord wijzigen of afmelden
+
+Voer `~/.local/bin/meron-web --set-password` opnieuw uit en herstart Meron om het wachtwoord te wijzigen. Hiermee worden alle browsers afgemeld. Gebruik **Instellingen → Algemeen → Afmelden** om één browser af te melden. Anders blijf je 30 dagen aangemeld.
+
+</PostSection>
+
+<PostSection>
+
+## Als iets niet werkt
+
+- **“no password set”:** er is geen wachtwoord ingesteld. Voer `~/.local/bin/meron-web --set-password` uit als dezelfde gebruiker die Meron uitvoert.
+- **De pagina wordt geweigerd op je domein:** controleer of `MERON_WEB_ORIGINS` overeenkomt met het adres in de browser, inclusief `https://`, en herstart Meron daarna.
+- **Accounts of e-mail worden niet geladen:** controleer of `meron-core` in dezelfde map staat als `meron-web` en kijk daarna in het logboek.
+
+Helpt dat niet, [meld dan een probleem](https://github.com/nonbili/meron/issues/new) en vermeld dat je de webversie gebruikt. Verwijder adressen en andere persoonlijke gegevens uit logboeken die je meestuurt.
+
+</PostSection>

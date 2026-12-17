@@ -1,0 +1,100 @@
+---
+title: "Cách đóng góp"
+summary: "Giúp Meron tốt hơn bằng cách báo cáo sự cố, dịch thuật, viết hướng dẫn hoặc sửa mã nguồn."
+section: "Cộng đồng"
+order: 1
+---
+
+<PostSection>
+
+Meron có mã nguồn mở, và bạn không cần biết lập trình cũng có thể giúp. Một báo cáo lỗi rõ ràng hay một bản dịch được sửa cho đúng đều giúp Meron tốt hơn cho mọi người. Công việc diễn ra trên [GitHub](https://github.com/nonbili/meron), nên bạn sẽ cần một tài khoản miễn phí ở đó.
+
+</PostSection>
+
+<PostSection>
+
+## Báo lỗi hoặc đề xuất ý tưởng
+
+Trước tiên, hãy [tìm trong các issue hiện có](https://github.com/nonbili/meron/issues?q=is%3Aissue). Nếu đã có người báo cáo, hãy bổ sung những chi tiết còn thiếu. Nếu chưa, hãy [mở issue mới](https://github.com/nonbili/meron/issues/new).
+
+Với lỗi, hãy nêu:
+
+- bạn đã làm gì, mong đợi điều gì và điều gì đã xảy ra
+- phiên bản Meron, hệ điều hành và nơi bạn đã cài Meron
+- nhà cung cấp thư, nếu sự cố chỉ xảy ra với một tài khoản
+- ảnh chụp màn hình hoặc nhật ký, nếu hữu ích
+
+Với ý tưởng, hãy mô tả việc bạn đang muốn làm, không chỉ tính năng bạn nghĩ đến.
+
+Mọi issue đều công khai. Hãy xóa tên, địa chỉ email và nội dung thư khỏi ảnh chụp màn hình và nhật ký. Nếu bạn phát hiện vấn đề bảo mật, hãy [báo cáo riêng tư](https://github.com/nonbili/meron/security/advisories/new) thay vì mở issue.
+
+</PostSection>
+
+<PostSection>
+
+## Cải thiện bản dịch
+
+Mỗi ngôn ngữ có một tệp trong thư mục [`locales`](https://github.com/nonbili/meron/tree/main/locales), dùng chung cho ứng dụng máy tính và di động. Bạn có thể sửa bản dịch hoàn toàn trong trình duyệt:
+
+1. Mở tệp ngôn ngữ của bạn trên GitHub, chẳng hạn `de.json` cho tiếng Đức, rồi chọn biểu tượng bút chì để chỉnh sửa. GitHub sẽ tạo một bản sao dự án cho riêng bạn nếu cần.
+2. Sửa phần văn bản bên phải dấu hai chấm. Giữ nguyên khóa ở bên trái, cùng mọi thứ trong dấu ngoặc nhọn, chẳng hạn `{count}`.
+3. Chọn **Commit changes**, rồi làm theo các bước để mở pull request.
+
+Hãy đối chiếu với `en.json` khi ý nghĩa chưa rõ. Nếu chưa có ngôn ngữ của bạn, hãy [mở issue](https://github.com/nonbili/meron/issues/new) trước, vì việc thêm ngôn ngữ còn cần một vài thay đổi trong mã.
+
+</PostSection>
+
+<PostSection>
+
+## Cải thiện trang web và hướng dẫn
+
+Trang web này, gồm cả các hướng dẫn và bản dịch, nằm trong [kho mã meron.im](https://github.com/nonbili/meron.im). Hướng dẫn là các tệp văn bản trong [`content/docs`](https://github.com/nonbili/meron.im/tree/main/content/docs), mỗi ngôn ngữ một tệp, và bạn có thể chỉnh sửa chúng trong trình duyệt theo cách tương tự.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Sửa mã nguồn
+
+Với những thay đổi lớn hơn một bản sửa nhỏ, hãy mở issue hoặc bình luận trong một issue có sẵn trước khi bắt đầu, để chúng ta thống nhất hướng làm.
+
+### Tìm đúng chỗ
+
+- [`meron-core`](https://github.com/nonbili/meron/tree/main/meron-core): thư, nguồn tin và lưu trữ cho mọi nền tảng, viết bằng Rust.
+- [`desktop`](https://github.com/nonbili/meron/tree/main/desktop): ứng dụng máy tính, viết bằng Go, với giao diện bằng React và TypeScript trong `desktop/frontend`.
+- [`mobile`](https://github.com/nonbili/meron/tree/main/mobile): ứng dụng Android và iOS, viết bằng Kotlin Multiplatform.
+
+### Chạy ứng dụng máy tính
+
+Cài Go, Rust, Bun và công cụ dòng lệnh của Wails. [Ghi chú đóng góp](https://github.com/nonbili/meron/blob/main/CONTRIBUTING.md#prerequisites) liệt kê các phiên bản và những thư viện bổ sung mà Linux cần. Sau đó fork kho mã, clone bản fork của bạn và chạy các lệnh sau trong thư mục `meron`:
+
+```sh
+bun run hooks:install
+bun run build:core
+bun run dev
+```
+
+Lệnh đầu tiên bật tính năng kiểm tra định dạng và bản dịch cho mỗi commit. Lệnh thứ hai biên dịch bộ xử lý thư, và lệnh thứ ba mở ứng dụng. Các thay đổi về giao diện hiện ra ngay khi bạn lưu. Sau khi sửa mã Rust, hãy chạy lại `bun run build:core` và khởi động lại ứng dụng, hoặc để `bun run dev:core` chạy trong một cửa sổ dòng lệnh khác để tự biên dịch lại trong lúc bạn làm việc.
+
+Ứng dụng phát triển lưu dữ liệu tách biệt với bản Meron đã cài, nên bạn có thể dùng cả hai. Hãy thử các thay đổi bằng một tài khoản thư thử nghiệm, không phải tài khoản bạn dùng hằng ngày.
+
+### Gửi pull request
+
+1. Tạo một nhánh và chỉ giữ một thay đổi trong đó.
+2. Thêm hoặc cập nhật kiểm thử cho hành vi bạn thay đổi, rồi chạy `bun run test`.
+3. Nếu bạn thêm văn bản vào giao diện, hãy thêm vào mọi tệp trong `locales`. Quá trình kiểm tra sẽ thất bại nếu một ngôn ngữ thiếu khóa.
+4. Mở pull request vào `main`. Nêu rõ điều gì đã thay đổi và vì sao, dẫn liên kết đến issue, và kèm ảnh chụp màn hình cho những thay đổi nhìn thấy được.
+
+Hãy dùng tên và địa chỉ hư cấu trong kiểm thử, ví dụ và ảnh chụp màn hình.
+
+[Ghi chú đóng góp](https://github.com/nonbili/meron/blob/main/CONTRIBUTING.md) trình bày những phần còn lại, gồm đóng gói, kiểm thử tích hợp và mã được tạo tự động. Meron được cấp phép theo [AGPL-3.0](https://github.com/nonbili/meron/blob/main/LICENSE).
+
+</PostSection>
+
+<PostSection>
+
+## Ủng hộ dự án
+
+Bạn cũng có thể [ủng hộ tài chính](/vi/donate), một lần hoặc hằng tháng, để giúp chi trả cho việc phát triển.
+
+</PostSection>

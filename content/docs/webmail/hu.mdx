@@ -1,0 +1,180 @@
+---
+title: "A Meron futtatása webmailként saját kiszolgálón"
+summary: "Futtasd a Meron webes verzióját a saját Linux-kiszolgálódon, és olvasd a leveleidet bármelyik böngészőben."
+section: "Saját üzemeltetés"
+order: 1
+---
+
+<PostSection>
+
+A Meron webes verziója egy kiszolgálón fut, és a böngésződben nyílik meg. Így olyan számítógépről is elérheted a leveleidet, amelyre nem tudod telepíteni az alkalmazást. A meglévő levelezőfiókjaidhoz kapcsolódik, ezért nem kell levelezőkiszolgálót üzemeltetned.
+
+Egyetlen személy számára készült: mindent egyetlen jelszó véd, és aki ismeri, az összes levelet elolvashatja. A többfelhasználós webmail egy különálló, [kísérleti projekt](https://github.com/nonbili/meron/tree/main/server), amely még nem áll készen a használatra.
+
+Ha telepítés előtt szétnéznél benne, nyisd meg az [élő demót](https://demo.meron.im). Ezt mindenki közösen használja, ezért ne tegyél bele semmi bizalmasat.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Fordítás forráskódból
+
+Egyelőre nincs kész, letölthető változat, ezért forráskódból kell lefordítanod. Ezek a lépések Linuxra vonatkoznak. Szükséged lesz a Gitre, a [Go](https://go.dev/dl/) 1.26-os vagy újabb verziójára, a [Rustra](https://rustup.rs) és a [Bun](https://bun.sh) 1.4.4-es vagy újabb verziójára. Debianon vagy Ubuntun a további fordítóeszközöket ezzel telepítheted:
+
+```sh
+sudo apt install build-essential pkg-config libdbus-1-dev perl
+```
+
+Töltsd le a forráskódot, majd fordítsd le a levelezőmotort és a webes verziót:
+
+```sh
+git clone https://github.com/nonbili/meron.git
+cd meron
+cargo build --release --manifest-path meron-core/Cargo.toml
+bun run build:web
+```
+
+Telepítsd a két programot ugyanabba a mappába, mert a `meron-web` maga mellett keresi a `meron-core` programot:
+
+```sh
+install -Dm755 -t ~/.local/bin \
+  web/build/bin/meron-web meron-core/target/release/meron-core
+```
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Jelszó beállítása és indítás
+
+Válassz egy legalább 12 karakteres jelszót. Ez csak a Meron böngészőben való megnyitására szolgál, ezért ne használd hozzá egyik levelezőfiókod jelszavát sem.
+
+```sh
+~/.local/bin/meron-web --set-password
+~/.local/bin/meron-web
+```
+
+A Meron mostantól a `http://localhost:8080` címen érhető el, de csak magán a kiszolgálón. Ha másik portot szeretnél használni, állítsd be a `WAILS_SERVER_PORT` változót, például így: `WAILS_SERVER_PORT=8081`.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Megnyitás másik számítógépről
+
+### SSH-alagúton keresztül
+
+Ez a legegyszerűbb megoldás, ha SSH-n már be tudsz jelentkezni a kiszolgálóra, és semmit sem tesz ki a nyilvános internetre. Futtasd ezt azon a számítógépen, amelyet éppen használsz, majd nyisd meg rajta a `http://localhost:8080` címet:
+
+```sh
+ssh -N -L 8080:localhost:8080 you@your-server
+```
+
+### A saját címeden
+
+Ha bármelyik böngészőből meg szeretnéd nyitni a Meront, helyezd egy olyan webkiszolgáló mögé, amely HTTPS-t biztosít. [Caddy](https://caddyserver.com) használata esetén irányítsd a domainedet a kiszolgálóra, és add hozzá ezt a Caddyfile-hoz, a `mail.example.com` helyére a saját címedet írva:
+
+```text
+mail.example.com {
+  reverse_proxy 127.0.0.1:8080
+}
+```
+
+Ezután indítsd el a Meront ugyanezzel a címmel. Enélkül a Meron elutasítja az erre a névre érkező kéréseket.
+
+```sh
+MERON_WEB_ORIGINS=https://mail.example.com ~/.local/bin/meron-web
+```
+
+Több címet vesszővel válassz el. Ne nyisd meg a 8080-as portot az internet felé: HTTPS nélkül a jelszavad és a leveleid titkosítatlanul utaznának.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Folyamatos futtatás
+
+Egy systemd felhasználói szolgáltatás a kiszolgálóval együtt elindítja a Meront, és hiba esetén újraindítja. Mentsd el ezt `~/.config/systemd/user/meron-web.service` néven. Ha SSH-alagutat használsz, hagyd ki az `Environment` sort.
+
+```ini
+[Unit]
+Description=Meron web version
+
+[Service]
+Environment=MERON_WEB_ORIGINS=https://mail.example.com
+ExecStart=%h/.local/bin/meron-web
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
+```
+
+Állítsd le a kézzel indított példányt, majd kapcsold be a szolgáltatást. A második parancs gondoskodik arról, hogy a kiszolgálóról való kijelentkezésed után is fusson.
+
+```sh
+systemctl --user enable --now meron-web
+sudo loginctl enable-linger "$USER"
+```
+
+A napló megtekintéséhez futtasd a `journalctl --user -u meron-web` parancsot.
+
+</PostSection>
+
+<PostSection>
+
+## A fiókjaid hozzáadása
+
+Jelentkezz be a beállított jelszóval, majd add hozzá a levelezőfiókjaidat ugyanúgy, mint az asztali alkalmazásban.
+
+A Google- és Microsoft-fiókokhoz még egy lépés szükséges. Miután jóváhagytad a hozzáférést, a böngésző egy `http://127.0.0.1` kezdetű címre lép, és hibaoldalt jelenít meg. Ez így rendben van. Másold ki a teljes címet a címsorból, és illeszd be a Meron párbeszédablakába.
+
+</PostSection>
+
+<PostSection>
+
+## Eltérések az asztali alkalmazástól
+
+- **Az értesítések** a böngészőtől érkeznek. Engedélyezd őket a **Beállítások → Általános** részen, és tarts nyitva egy Meron-lapot, hogy megkapd őket. HTTPS vagy az SSH-alagút szükséges hozzájuk.
+- **A fájlok** megnyitása és mentése a böngészőn keresztül történik. Mappát nem választhatsz, ezért az eszközök közötti, megosztott mappán keresztüli szinkronizálás nem érhető el.
+- **A frissítések** nem az alkalmazásból települnek, és nincs tálcaikon.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Karbantartás
+
+### Frissítés
+
+A `meron` mappában töltsd le a legújabb forráskódot, és fordítsd le újra:
+
+```sh
+git pull
+cargo build --release --manifest-path meron-core/Cargo.toml
+bun run build:web
+install -Dm755 -t ~/.local/bin \
+  web/build/bin/meron-web meron-core/target/release/meron-core
+systemctl --user restart meron-web
+```
+
+### Az adataid védelme
+
+A fiókok, a levelek és a beállítások a `~/.config/meron-web` mappában vannak, az asztali alkalmazás adataitól elkülönítve. A levelek és a fiókok jelszavai titkosítva vannak, de a kulcs ugyanabban a mappában található, hogy a Meron felügyelet nélkül is el tudjon indulni. Aki a teljes mappát el tudja olvasni, a leveleidet is el tudja olvasni, ezért a mappa biztonsági mentéseit is védd.
+
+### Jelszómódosítás vagy kijelentkezés
+
+A jelszó módosításához futtasd újra a `~/.local/bin/meron-web --set-password` parancsot, és indítsd újra a Meront. Ez minden böngészőből kijelentkeztet. Ha csak egy böngészőből szeretnél kijelentkezni, használd a **Beállítások → Általános → Kijelentkezés** lehetőséget. Egyébként 30 napig bejelentkezve maradsz.
+
+</PostSection>
+
+<PostSection>
+
+## Ha valami nem működik
+
+- **„no password set”** (nincs beállítva jelszó): futtasd a `~/.local/bin/meron-web --set-password` parancsot ugyanazzal a felhasználóval, amelyik a Meront futtatja.
+- **A domaineden a kiszolgáló elutasítja az oldalt:** ellenőrizd, hogy a `MERON_WEB_ORIGINS` értéke megegyezik-e a böngészőben látható címmel, a `https://` előtagot is beleértve, majd indítsd újra a Meront.
+- **A fiókok vagy a levelek nem töltődnek be:** ellenőrizd, hogy a `meron-core` ugyanabban a mappában van-e, mint a `meron-web`, majd nézd meg a naplót.
+
+Ha ez nem segít, [jelentsd be a hibát](https://github.com/nonbili/meron/issues/new), és írd meg, hogy a webes verziót használod. A mellékelt naplókból töröld a címeket és az egyéb személyes adatokat.
+
+</PostSection>

@@ -1,0 +1,180 @@
+---
+title: "自行架設 Meron 網頁郵件"
+summary: "在自己的 Linux 伺服器上執行 Meron 網頁版，用任何瀏覽器都能閱讀郵件。"
+section: "自行架設"
+order: 1
+---
+
+<PostSection>
+
+Meron 網頁版在伺服器上執行，並透過瀏覽器開啟。如果你使用的電腦無法安裝應用程式，就可以用它來收發郵件。它會連線到你現有的郵件帳戶，因此你不需要架設郵件伺服器。
+
+網頁版是為單人使用而設計的：所有內容都由同一組密碼保護，任何知道密碼的人都能閱讀全部郵件。供多人使用的網頁郵件是另一個[實驗性專案](https://github.com/nonbili/meron/tree/main/server)，目前還無法實際使用。
+
+如果想在安裝前先看看，可以開啟[線上展示](https://demo.meron.im)。展示環境由所有人共用，請勿放入任何私人內容。
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## 建置
+
+目前還沒有可直接下載的版本，因此需要從原始碼建置。以下步驟適用於 Linux。你需要 Git、[Go](https://go.dev/dl/) 1.26 以上版本、[Rust](https://rustup.rs)，以及 [Bun](https://bun.sh) 1.4.4 以上版本。在 Debian 或 Ubuntu 上，請用以下指令安裝其餘的建置工具：
+
+```sh
+sudo apt install build-essential pkg-config libdbus-1-dev perl
+```
+
+下載原始碼，然後建置郵件引擎與網頁版：
+
+```sh
+git clone https://github.com/nonbili/meron.git
+cd meron
+cargo build --release --manifest-path meron-core/Cargo.toml
+bun run build:web
+```
+
+`meron-web` 會在自己所在的資料夾中尋找 `meron-core`，因此請將這兩個程式安裝在同一個資料夾：
+
+```sh
+install -Dm755 -t ~/.local/bin \
+  web/build/bin/meron-web meron-core/target/release/meron-core
+```
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## 設定密碼並啟動
+
+請選擇至少 12 個字元的密碼。這組密碼只用來在瀏覽器中開啟 Meron，因此請勿沿用郵件帳戶的密碼。
+
+```sh
+~/.local/bin/meron-web --set-password
+~/.local/bin/meron-web
+```
+
+現在可以在 `http://localhost:8080` 使用 Meron，但只能從伺服器本機連線。若要使用其他連接埠，請設定 `WAILS_SERVER_PORT`，例如 `WAILS_SERVER_PORT=8081`。
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## 從其他電腦開啟
+
+### 透過 SSH 通道
+
+如果你已經能透過 SSH 登入伺服器，這是最簡單的方式，而且不會在公開網路上暴露任何東西。請在你正在使用的電腦上執行以下指令，然後在同一台電腦上開啟 `http://localhost:8080`：
+
+```sh
+ssh -N -L 8080:localhost:8080 you@your-server
+```
+
+### 使用自己的網址
+
+若要從任何瀏覽器開啟 Meron，請在它前面架設提供 HTTPS 的網頁伺服器。以 [Caddy](https://caddyserver.com) 為例，請將你的網域指向伺服器，並在 Caddyfile 中加入以下內容，將 `mail.example.com` 換成你的網址：
+
+```text
+mail.example.com {
+  reverse_proxy 127.0.0.1:8080
+}
+```
+
+接著以相同的網址啟動 Meron。如果沒有指定，Meron 會拒絕送往該網域的請求。
+
+```sh
+MERON_WEB_ORIGINS=https://mail.example.com ~/.local/bin/meron-web
+```
+
+多個網址之間請以半形逗號分隔。請勿將連接埠 8080 開放到網際網路：沒有 HTTPS，你的密碼與郵件在傳輸時就不會加密。
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## 讓它持續執行
+
+使用 systemd 使用者服務，可以讓 Meron 隨伺服器一起啟動，並在發生錯誤而中止時重新啟動。請將以下內容儲存為 `~/.config/systemd/user/meron-web.service`。如果使用 SSH 通道，請略去 `Environment` 那一行。
+
+```ini
+[Unit]
+Description=Meron web version
+
+[Service]
+Environment=MERON_WEB_ORIGINS=https://mail.example.com
+ExecStart=%h/.local/bin/meron-web
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
+```
+
+先停止你手動啟動的 Meron，再啟用服務。第二個指令會讓它在你登出伺服器後繼續執行。
+
+```sh
+systemctl --user enable --now meron-web
+sudo loginctl enable-linger "$USER"
+```
+
+若要查看記錄，請執行 `journalctl --user -u meron-web`。
+
+</PostSection>
+
+<PostSection>
+
+## 新增帳戶
+
+使用你設定的密碼登入，然後像在桌面應用程式中一樣新增郵件帳戶。
+
+Google 與 Microsoft 帳戶還需要多一個步驟。你核准存取後，瀏覽器會前往以 `http://127.0.0.1` 開頭的網址，並顯示錯誤頁面。這是正常現象。請複製網址列中的完整網址，並貼到 Meron 的對話框中。
+
+</PostSection>
+
+<PostSection>
+
+## 與桌面應用程式的差異
+
+- **通知**由瀏覽器發出。請在**設定 → 一般**中允許通知，並讓一個 Meron 分頁保持開啟，才能收到通知。通知需要 HTTPS 或 SSH 通道。
+- **檔案**透過瀏覽器開啟與儲存。由於無法選擇資料夾，因此不能透過共用資料夾在裝置之間同步。
+- **更新**無法在應用程式內安裝，也沒有系統匣圖示。
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## 維護
+
+### 更新
+
+在 `meron` 資料夾中取得最新的原始碼，並重新建置：
+
+```sh
+git pull
+cargo build --release --manifest-path meron-core/Cargo.toml
+bun run build:web
+install -Dm755 -t ~/.local/bin \
+  web/build/bin/meron-web meron-core/target/release/meron-core
+systemctl --user restart meron-web
+```
+
+### 保護你的資料
+
+帳戶、郵件與設定都存放在 `~/.config/meron-web`，與桌面應用程式的資料分開。郵件與帳戶密碼都經過加密，但為了讓 Meron 能在無人操作時啟動，金鑰也放在同一個資料夾中。任何能讀取整個資料夾的人都能閱讀你的郵件，因此它的備份也請一併妥善保護。
+
+### 變更密碼或登出
+
+若要變更密碼，請再次執行 `~/.local/bin/meron-web --set-password` 並重新啟動 Meron。這會讓所有瀏覽器都登出。若只要登出其中一個瀏覽器，請使用**設定 → 一般 → 登出**。否則，登入狀態會維持 30 天。
+
+</PostSection>
+
+<PostSection>
+
+## 遇到問題時
+
+- **“no password set”**（尚未設定密碼）：請以執行 Meron 的同一個使用者身分執行 `~/.local/bin/meron-web --set-password`。
+- **透過你的網域開啟時頁面遭到拒絕**：確認 `MERON_WEB_ORIGINS` 與瀏覽器中的網址一致（包括 `https://`），然後重新啟動 Meron。
+- **帳戶或郵件無法載入**：確認 `meron-core` 與 `meron-web` 位於同一個資料夾，然後查看記錄。
+
+如果仍無法解決，請[回報問題](https://github.com/nonbili/meron/issues/new)，並說明你使用的是網頁版。若附上記錄，請先移除其中的地址與其他個人資訊。
+
+</PostSection>

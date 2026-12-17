@@ -1,0 +1,180 @@
+---
+title: "Meron kā tīmekļa pasts savā serverī"
+summary: "Palaidiet Meron tīmekļa versiju savā Linux serverī un lasiet pastu jebkurā pārlūkā."
+section: "Savs serveris"
+order: 1
+---
+
+<PostSection>
+
+Meron tīmekļa versija darbojas serverī un atveras pārlūkā. Ar to varat piekļūt savam pastam no datora, kurā nevar instalēt lietotni. Tā savienojas ar jūsu esošajiem pasta kontiem, tāpēc savs pasta serveris nav vajadzīgs.
+
+Tā ir paredzēta vienam cilvēkam: visu aizsargā viena parole, un ikviens, kurš to zina, var izlasīt visu pastu. Tīmekļa pasts daudziem lietotājiem ir atsevišķs, [eksperimentāls projekts](https://github.com/nonbili/meron/tree/main/server), kas vēl nav gatavs lietošanai.
+
+Lai apskatītos, pirms kaut ko instalējat, atveriet [demonstrācijas versiju](https://demo.meron.im). To visi lieto kopīgi, tāpēc neievietojiet tajā neko privātu.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Būvēšana
+
+Gatavas lejupielādes vēl nav, tāpēc programma jāuzbūvē no pirmkoda. Šīs darbības ir paredzētas Linux. Jums vajadzīgs Git, [Go](https://go.dev/dl/) 1.26 vai jaunāka versija, [Rust](https://rustup.rs) un [Bun](https://bun.sh) 1.4.4 vai jaunāka versija. Debian vai Ubuntu sistēmā pārējos būvēšanas rīkus instalējiet šādi:
+
+```sh
+sudo apt install build-essential pkg-config libdbus-1-dev perl
+```
+
+Lejupielādējiet pirmkodu un pēc tam uzbūvējiet pasta dzini un tīmekļa versiju:
+
+```sh
+git clone https://github.com/nonbili/meron.git
+cd meron
+cargo build --release --manifest-path meron-core/Cargo.toml
+bun run build:web
+```
+
+Instalējiet abas programmas vienā mapē, jo `meron-web` meklē `meron-core` sev blakus:
+
+```sh
+install -Dm755 -t ~/.local/bin \
+  web/build/bin/meron-web meron-core/target/release/meron-core
+```
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Paroles iestatīšana un palaišana
+
+Izvēlieties vismaz 12 rakstzīmes garu paroli. Tā vajadzīga tikai, lai atvērtu Meron pārlūkā, tāpēc neizmantojiet pasta konta paroli.
+
+```sh
+~/.local/bin/meron-web --set-password
+~/.local/bin/meron-web
+```
+
+Tagad Meron ir pieejams adresē `http://localhost:8080`, bet tikai pašā serverī. Lai izmantotu citu portu, iestatiet `WAILS_SERVER_PORT`, piemēram, `WAILS_SERVER_PORT=8081`.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Piekļuve no cita datora
+
+### Caur SSH tuneli
+
+Šis ir vienkāršākais veids, ja jau varat pierakstīties serverī ar SSH, un publiskajā internetā nekas netiek atvērts. Izpildiet šo komandu datorā, pie kura strādājat, un pēc tam tajā atveriet `http://localhost:8080`:
+
+```sh
+ssh -N -L 8080:localhost:8080 you@your-server
+```
+
+### Savā adresē
+
+Lai atvērtu Meron no jebkura pārlūka, novietojiet to aiz tīmekļa servera, kas pievieno HTTPS. Ja izmantojat [Caddy](https://caddyserver.com), novirziet savu domēnu uz serveri un pievienojiet failam Caddyfile tālāk redzamo, aizstājot `mail.example.com` ar savu adresi:
+
+```text
+mail.example.com {
+  reverse_proxy 127.0.0.1:8080
+}
+```
+
+Pēc tam palaidiet Meron ar to pašu adresi. Ja tā nav norādīta, Meron noraida pieprasījumus šim nosaukumam.
+
+```sh
+MERON_WEB_ORIGINS=https://mail.example.com ~/.local/bin/meron-web
+```
+
+Vairākas adreses atdaliet ar komatiem. Neatveriet 8080. portu internetam: bez HTTPS jūsu parole un pasts tiktu pārsūtīti nešifrēti.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Pastāvīga darbība
+
+Lietotāja pakalpojums sistēmā systemd palaiž Meron kopā ar serveri un restartē to kļūmes gadījumā. Saglabājiet šo kā `~/.config/systemd/user/meron-web.service`. Ja izmantojat SSH tuneli, izlaidiet rindu `Environment`.
+
+```ini
+[Unit]
+Description=Meron web version
+
+[Service]
+Environment=MERON_WEB_ORIGINS=https://mail.example.com
+ExecStart=%h/.local/bin/meron-web
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
+```
+
+Apturiet manuāli palaisto programmu un pēc tam ieslēdziet pakalpojumu. Otrā komanda ļauj tam turpināt darbu arī pēc tam, kad izrakstāties no servera.
+
+```sh
+systemctl --user enable --now meron-web
+sudo loginctl enable-linger "$USER"
+```
+
+Lai skatītu pakalpojuma žurnālu, izpildiet `journalctl --user -u meron-web`.
+
+</PostSection>
+
+<PostSection>
+
+## Kontu pievienošana
+
+Pierakstieties ar iestatīto paroli un pēc tam pievienojiet pasta kontus tāpat kā datora lietotnē.
+
+Google un Microsoft kontiem vajadzīga vēl viena darbība. Pēc piekļuves apstiprināšanas pārlūks pāries uz adresi, kas sākas ar `http://127.0.0.1`, un parādīs kļūdas lapu. Tā tam jābūt. Nokopējiet visu adresi no adreses joslas un ielīmējiet to Meron dialoglodziņā.
+
+</PostSection>
+
+<PostSection>
+
+## Atšķirības no datora lietotnes
+
+- **Paziņojumus** rāda pārlūks. Atļaujiet tos sadaļā **Iestatījumi → Vispārīgie** un turiet Meron cilni atvērtu, lai tos saņemtu. Tiem vajadzīgs HTTPS vai SSH tunelis.
+- **Failus** atver un saglabā ar pārlūka starpniecību. Mapi izvēlēties nevar, tāpēc sinhronizācija starp ierīcēm, izmantojot koplietotu mapi, nav pieejama.
+- **Atjauninājumus** nevar instalēt no pašas lietotnes, un nav arī ikonas sistēmas teknē.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Uzturēšana
+
+### Atjaunināšana
+
+Mapē `meron` iegūstiet jaunāko pirmkodu un uzbūvējiet visu vēlreiz:
+
+```sh
+git pull
+cargo build --release --manifest-path meron-core/Cargo.toml
+bun run build:web
+install -Dm755 -t ~/.local/bin \
+  web/build/bin/meron-web meron-core/target/release/meron-core
+systemctl --user restart meron-web
+```
+
+### Datu aizsardzība
+
+Konti, pasts un iestatījumi atrodas mapē `~/.config/meron-web`, atsevišķi no datora lietotnes datiem. Pasts un kontu paroles ir šifrēti, taču atslēga glabājas tajā pašā mapē, lai Meron varētu startēt bez jūsu līdzdalības. Ikviens, kurš var nolasīt visu mapi, var izlasīt jūsu pastu, tāpēc aizsargājiet arī tās dublējumkopijas.
+
+### Paroles maiņa un izrakstīšanās
+
+Lai mainītu paroli, vēlreiz izpildiet `~/.local/bin/meron-web --set-password` un restartējiet Meron. Pēc tam visos pārlūkos būs jāpierakstās no jauna. Lai izrakstītos tikai vienā pārlūkā, izvēlieties **Iestatījumi → Vispārīgie → Izrakstīties**. Citādi pierakstīšanās saglabājas 30 dienas.
+
+</PostSection>
+
+<PostSection>
+
+## Ja kaut kas nedarbojas
+
+- **“no password set”** (parole nav iestatīta): izpildiet `~/.local/bin/meron-web --set-password` kā tas pats lietotājs, ar kuru darbojas Meron.
+- **Jūsu domēnā lapa tiek noraidīta:** pārbaudiet, vai `MERON_WEB_ORIGINS` sakrīt ar adresi pārlūkā, ieskaitot `https://`, un pēc tam restartējiet Meron.
+- **Konti vai pasts neielādējas:** pārbaudiet, vai `meron-core` ir tajā pašā mapē, kur `meron-web`, un pēc tam ieskatieties žurnālā.
+
+Ja tas nepalīdz, [ziņojiet par problēmu](https://github.com/nonbili/meron/issues/new) un norādiet, ka izmantojat tīmekļa versiju. Ja pievienojat žurnālu, izņemiet no tā adreses un citus personas datus.
+
+</PostSection>

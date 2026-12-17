@@ -1,0 +1,100 @@
+---
+title: "Kuidas kaasa aidata"
+summary: "Aita Meronit paremaks teha: teata probleemidest, tõlgi, kirjuta juhendeid või muuda koodi."
+section: "Kogukond"
+order: 1
+---
+
+<PostSection>
+
+Meron on avatud lähtekoodiga ja aitamiseks ei pea sa koodi kirjutama. Selge veateade või parandatud tõlge teeb selle kõigi jaoks paremaks. Töö käib [GitHubis](https://github.com/nonbili/meron), seega vajad seal tasuta kontot.
+
+</PostSection>
+
+<PostSection>
+
+## Teata veast või paku välja idee
+
+[Otsi esmalt olemasolevate teadete hulgast](https://github.com/nonbili/meron/issues?q=is%3Aissue) (GitHubis „issues“). Kui keegi on sellest juba teatanud, lisa puuduvad üksikasjad. Muul juhul [ava uus teade](https://github.com/nonbili/meron/issues/new).
+
+Vea puhul pane kirja:
+
+- mida sa tegid, mida ootasid ja mis selle asemel juhtus
+- oma Meroni versioon, operatsioonisüsteem ja see, kust sa Meroni paigaldasid
+- e-posti teenusepakkuja, kui probleem on ühe kontoga
+- ekraanipilt või logi, kui sellest on abi
+
+Idee puhul kirjelda, mida sa teha püüad, mitte ainult funktsiooni, mis sul mõttes on.
+
+Teated on avalikud. Eemalda ekraanipiltidelt ja logidest nimed, e-posti aadressid ja kirjade sisu. Kui leidsid turvaprobleemi, [teata sellest hoopis privaatselt](https://github.com/nonbili/meron/security/advisories/new).
+
+</PostSection>
+
+<PostSection>
+
+## Paranda tõlget
+
+Igal keelel on kaustas [`locales`](https://github.com/nonbili/meron/tree/main/locales) üks fail, mida kasutavad nii töölaua- kui ka mobiilirakendused. Saad tõlget parandada täielikult brauseris:
+
+1. Ava GitHubis oma keele fail, näiteks saksa keele puhul `de.json`, ja vali muutmiseks pliiatsiikoon. Vajaduse korral teeb GitHub sulle projektist oma koopia.
+2. Muuda koolonist paremal olevat teksti. Jäta vasakul olev võti muutmata, samuti kõik looksulgudes olev, näiteks `{count}`.
+3. Vali **Commit changes** ja järgi seejärel juhiseid, et avada muudatusettepanek (pull request).
+
+Kui tähendus pole selge, võrdle failiga `en.json`. Kui sinu keelt veel pole, [ava esmalt teade](https://github.com/nonbili/meron/issues/new), sest keele lisamiseks on vaja ka mõnda koodimuudatust.
+
+</PostSection>
+
+<PostSection>
+
+## Paranda veebisaiti ja juhendeid
+
+See veebisait koos juhendite ja tõlgetega asub [meron.im-i repositooriumis](https://github.com/nonbili/meron.im). Juhendid on tekstifailid kaustas [`content/docs`](https://github.com/nonbili/meron.im/tree/main/content/docs), iga keele jaoks üks fail, ja saad neid samamoodi brauseris muuta.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Muuda koodi
+
+Kui plaanid midagi suuremat kui väike parandus, ava enne alustamist teade või kommenteeri olemasolevat, et saaksime lähenemises kokku leppida.
+
+### Leia õige koht
+
+- [`meron-core`](https://github.com/nonbili/meron/tree/main/meron-core): e-post, vood ja andmete salvestamine kõigil platvormidel, kirjutatud Rustis.
+- [`desktop`](https://github.com/nonbili/meron/tree/main/desktop): töölauarakendus, kirjutatud Gos, mille kasutajaliides on Reactis ja TypeScriptis kaustas `desktop/frontend`.
+- [`mobile`](https://github.com/nonbili/meron/tree/main/mobile): Androidi ja iOS-i rakendused, kirjutatud Kotlin Multiplatformis.
+
+### Käivita töölauarakendus
+
+Paigalda Go, Rust, Bun ja Wailsi käsureatööriist. [Kaasautori juhendis](https://github.com/nonbili/meron/blob/main/CONTRIBUTING.md#prerequisites) on kirjas versioonid ja Linuxis vajalikud lisateegid. Seejärel tee repositooriumist oma koopia (fork), klooni see ja käivita kaustas `meron` järgmised käsud:
+
+```sh
+bun run hooks:install
+bun run build:core
+bun run dev
+```
+
+Esimene käsk lülitab iga commit'i jaoks sisse vormingu ja tõlgete kontrolli. Teine ehitab meilimootori ja kolmas avab rakenduse. Kasutajaliidese muudatused ilmuvad kohe, kui salvestad. Pärast Rusti koodi muutmist käivita uuesti `bun run build:core` ja taaskäivita rakendus või hoia teises terminalis töös `bun run dev:core`, mis ehitab koodi töö käigus uuesti.
+
+Arendusversioon hoiab oma andmeid paigaldatud Meronist eraldi, nii et saad kasutada mõlemat. Proovi muudatusi e-posti testkontoga, mitte oma igapäevase kontoga.
+
+### Saada muudatusettepanek
+
+1. Loo haru ja piirdu selles ühe muudatusega.
+2. Lisa või uuenda teste käitumise jaoks, mida muudad, ja käivita seejärel `bun run test`.
+3. Kui lisad kasutajaliidesesse teksti, lisa see igasse faili kaustas `locales`. Kontroll ebaõnnestub, kui mõnes keeles on võti puudu.
+4. Ava muudatusettepanek harusse `main`. Kirjelda, mis muutus ja miks, lisa link teatele ja nähtavate muudatuste puhul ka ekraanipildid.
+
+Kasuta testides, näidetes ja ekraanipiltidel väljamõeldud nimesid ja aadresse.
+
+Ülejäänu, sealhulgas pakettimise, integratsioonitestid ja genereeritud koodi, leiad [kaasautori juhendist](https://github.com/nonbili/meron/blob/main/CONTRIBUTING.md). Meronit levitatakse litsentsi [AGPL-3.0](https://github.com/nonbili/meron/blob/main/LICENSE) all.
+
+</PostSection>
+
+<PostSection>
+
+## Toeta projekti
+
+Võid ka [annetada](/et/donate), ühekordselt või iga kuu, et aidata arenduse eest tasuda.
+
+</PostSection>

@@ -1,0 +1,100 @@
+---
+title: "Kā palīdzēt projektam"
+summary: "Palīdziet uzlabot Meron: ziņojiet par problēmām, tulkojiet, rakstiet dokumentāciju vai mainiet kodu."
+section: "Kopiena"
+order: 1
+---
+
+<PostSection>
+
+Meron ir atvērtā pirmkoda projekts, un, lai palīdzētu, nav jāraksta kods. Skaidrs kļūdas ziņojums vai izlabots tulkojums padara to labāku visiem. Darbs notiek vietnē [GitHub](https://github.com/nonbili/meron), tāpēc jums tur būs vajadzīgs bezmaksas konts.
+
+</PostSection>
+
+<PostSection>
+
+## Ziņot par kļūdu vai ieteikt ideju
+
+Vispirms [pārmeklējiet esošos pieteikumus](https://github.com/nonbili/meron/issues?q=is%3Aissue) (issues). Ja kāds par to jau ir ziņojis, pievienojiet trūkstošo informāciju. Ja ne, [izveidojiet jaunu pieteikumu](https://github.com/nonbili/meron/issues/new).
+
+Ziņojot par kļūdu, norādiet:
+
+- ko darījāt, ko gaidījāt un kas notika tā vietā
+- Meron versiju, operētājsistēmu un to, no kurienes instalējāt Meron
+- pasta pakalpojuma sniedzēju, ja problēma ir ar vienu kontu
+- ekrānuzņēmumu vai žurnālu, ja tas palīdz
+
+Ja jums ir ideja, aprakstiet, ko vēlaties paveikt, nevis tikai iecerēto funkciju.
+
+Pieteikumi ir publiski. Izņemiet no ekrānuzņēmumiem un žurnāliem vārdus, e-pasta adreses un ziņojumu saturu. Ja atklājat drošības problēmu, pieteikuma vietā [ziņojiet par to privāti](https://github.com/nonbili/meron/security/advisories/new).
+
+</PostSection>
+
+<PostSection>
+
+## Uzlabot tulkojumu
+
+Katrai valodai ir viens fails mapē [`locales`](https://github.com/nonbili/meron/tree/main/locales), un to izmanto gan datora, gan mobilās lietotnes. Tulkojumu var izlabot, neizejot no pārlūka:
+
+1. Atveriet vietnē GitHub savas valodas failu, piemēram, `de.json` vācu valodai, un izvēlieties zīmuļa ikonu, lai to rediģētu. Ja nepieciešams, GitHub izveidos jums savu projekta kopiju.
+2. Mainiet tekstu pa labi no kola. Atslēgu kreisajā pusē atstājiet nemainītu, tāpat kā visu, kas ir figūriekavās, piemēram, `{count}`.
+3. Izvēlieties **Commit changes** un pēc tam izpildiet norādītās darbības, lai atvērtu pull request.
+
+Ja nozīme nav skaidra, salīdziniet ar `en.json`. Ja jūsu valodas vēl nav, vispirms [izveidojiet pieteikumu](https://github.com/nonbili/meron/issues/new), jo, lai pievienotu valodu, vajadzīgas arī dažas izmaiņas kodā.
+
+</PostSection>
+
+<PostSection>
+
+## Uzlabot vietni un pamācības
+
+Šī vietne kopā ar pamācībām un tulkojumiem atrodas [meron.im repozitorijā](https://github.com/nonbili/meron.im). Pamācības ir teksta faili mapē [`content/docs`](https://github.com/nonbili/meron.im/tree/main/content/docs), katrai valodai savs, un tās var tāpat rediģēt pārlūkā.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Mainīt kodu
+
+Ja iecerēts kas lielāks par nelielu labojumu, pirms sākat, izveidojiet pieteikumu vai komentējiet esošu, lai mēs varētu vienoties par pieeju.
+
+### Kur kas atrodas
+
+- [`meron-core`](https://github.com/nonbili/meron/tree/main/meron-core): pasts, plūsmas un datu glabāšana visās platformās, Rust valodā.
+- [`desktop`](https://github.com/nonbili/meron/tree/main/desktop): datora lietotne Go valodā, kuras saskarne, veidota ar React un TypeScript, atrodas mapē `desktop/frontend`.
+- [`mobile`](https://github.com/nonbili/meron/tree/main/mobile): Android un iOS lietotnes, veidotas ar Kotlin Multiplatform.
+
+### Datora lietotnes palaišana
+
+Instalējiet Go, Rust, Bun un Wails komandrindas rīku. Vajadzīgās versijas un Linux nepieciešamās papildu bibliotēkas ir uzskaitītas [piezīmēs līdzstrādniekiem](https://github.com/nonbili/meron/blob/main/CONTRIBUTING.md#prerequisites). Pēc tam izveidojiet repozitorija atzarojumu (fork), klonējiet to un mapē `meron` izpildiet šīs komandas:
+
+```sh
+bun run hooks:install
+bun run build:core
+bun run dev
+```
+
+Pirmā komanda ieslēdz formatējuma un tulkojumu pārbaudes katram commit. Otrā uzbūvē pasta dzini, bet trešā atver lietotni. Saskarnes izmaiņas parādās, tiklīdz tās saglabājat. Pēc Rust koda maiņas vēlreiz izpildiet `bun run build:core` un restartējiet lietotni vai arī turiet `bun run dev:core` palaistu citā terminālī, lai dzinis tiktu pārbūvēts darba gaitā.
+
+Izstrādes lietotne glabā datus atsevišķi no instalētā Meron, tāpēc varat izmantot abus. Izmaiņas izmēģiniet ar testa pasta kontu, nevis ar to, ko lietojat ikdienā.
+
+### Pull request iesniegšana
+
+1. Izveidojiet zaru un iekļaujiet tajā tikai vienu izmaiņu.
+2. Pievienojiet vai atjauniniet testus darbībai, ko maināt, un pēc tam izpildiet `bun run test`.
+3. Ja pievienojat saskarnei tekstu, pievienojiet to visiem failiem mapē `locales`. Pārbaudes neizdodas, ja kādā valodā trūkst atslēgas.
+4. Atveriet pull request uz zaru `main`. Uzrakstiet, kas mainīts un kāpēc, pievienojiet saiti uz pieteikumu un, ja izmaiņas ir redzamas, arī ekrānuzņēmumus.
+
+Testos, piemēros un ekrānuzņēmumos izmantojiet izdomātus vārdus un adreses.
+
+Pārējais, tostarp pakotņu veidošana, integrācijas testi un ģenerētais kods, ir aprakstīts [piezīmēs līdzstrādniekiem](https://github.com/nonbili/meron/blob/main/CONTRIBUTING.md). Meron ir licencēts saskaņā ar [AGPL-3.0](https://github.com/nonbili/meron/blob/main/LICENSE).
+
+</PostSection>
+
+<PostSection>
+
+## Atbalstīt projektu
+
+Varat arī [ziedot](/lv/donate) vienreiz vai ik mēnesi, lai palīdzētu segt izstrādes izmaksas.
+
+</PostSection>

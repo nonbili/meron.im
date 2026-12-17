@@ -1,0 +1,180 @@
+---
+title: "Menghosting Meron sendiri sebagai webmail"
+summary: "Jalankan versi web Meron di server Linux Anda sendiri dan baca email Anda di browser apa pun."
+section: "Hosting mandiri"
+order: 1
+---
+
+<PostSection>
+
+Versi web Meron berjalan di server dan dibuka di browser Anda. Gunakan versi ini untuk mengakses email dari komputer yang tidak dapat Anda pasangi aplikasi. Versi web terhubung ke akun email yang sudah Anda miliki, jadi Anda tidak perlu menjalankan server email.
+
+Versi ini dibuat untuk satu orang: semuanya dilindungi oleh satu kata sandi, dan siapa pun yang mengetahuinya dapat membaca semua email. Webmail untuk banyak orang adalah [proyek eksperimental](https://github.com/nonbili/meron/tree/main/server) terpisah yang belum siap digunakan.
+
+Untuk melihat-lihat sebelum memasang apa pun, buka [demo langsung](https://demo.meron.im). Demo ini dipakai bersama oleh semua orang, jadi jangan menaruh hal pribadi di sana.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Mem-build versi web
+
+Belum ada unduhan siap pakai, jadi Anda perlu mem-build-nya dari kode sumber. Langkah-langkah ini untuk Linux. Anda memerlukan Git, [Go](https://go.dev/dl/) 1.26 atau yang lebih baru, [Rust](https://rustup.rs), dan [Bun](https://bun.sh) 1.4.4 atau yang lebih baru. Di Debian atau Ubuntu, pasang alat build lainnya dengan:
+
+```sh
+sudo apt install build-essential pkg-config libdbus-1-dev perl
+```
+
+Unduh kode sumbernya, lalu build mesin email dan versi web:
+
+```sh
+git clone https://github.com/nonbili/meron.git
+cd meron
+cargo build --release --manifest-path meron-core/Cargo.toml
+bun run build:web
+```
+
+Pasang kedua program di folder yang sama, karena `meron-web` mencari `meron-core` di folder tempatnya berada:
+
+```sh
+install -Dm755 -t ~/.local/bin \
+  web/build/bin/meron-web meron-core/target/release/meron-core
+```
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Mengatur kata sandi dan memulai
+
+Pilih kata sandi yang terdiri dari minimal 12 karakter. Kata sandi ini hanya untuk membuka Meron di browser, jadi jangan gunakan ulang kata sandi akun email.
+
+```sh
+~/.local/bin/meron-web --set-password
+~/.local/bin/meron-web
+```
+
+Meron kini dapat dibuka di `http://localhost:8080`, hanya dari server itu sendiri. Untuk menggunakan port lain, atur `WAILS_SERVER_PORT`, misalnya `WAILS_SERVER_PORT=8081`.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Membukanya dari komputer lain
+
+### Melalui tunnel SSH
+
+Ini cara paling sederhana jika Anda sudah bisa masuk ke server melalui SSH, dan tidak ada yang terbuka ke internet publik. Jalankan perintah ini di komputer yang sedang Anda gunakan, lalu buka `http://localhost:8080` di sana:
+
+```sh
+ssh -N -L 8080:localhost:8080 you@your-server
+```
+
+### Di alamat Anda sendiri
+
+Untuk membuka Meron dari browser mana pun, tempatkan Meron di belakang server web yang menambahkan HTTPS. Dengan [Caddy](https://caddyserver.com), arahkan domain Anda ke server dan tambahkan ini ke Caddyfile, dengan mengganti `mail.example.com` dengan alamat Anda:
+
+```text
+mail.example.com {
+  reverse_proxy 127.0.0.1:8080
+}
+```
+
+Kemudian jalankan Meron dengan alamat yang sama. Tanpa itu, Meron menolak permintaan untuk nama tersebut.
+
+```sh
+MERON_WEB_ORIGINS=https://mail.example.com ~/.local/bin/meron-web
+```
+
+Pisahkan beberapa alamat dengan koma. Jangan buka port 8080 ke internet: tanpa HTTPS, kata sandi dan email Anda akan dikirim tanpa enkripsi.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Menjaganya tetap berjalan
+
+Layanan pengguna systemd menjalankan Meron saat server dinyalakan dan memulainya ulang jika gagal. Simpan ini sebagai `~/.config/systemd/user/meron-web.service`. Hilangkan baris `Environment` jika Anda menggunakan tunnel SSH.
+
+```ini
+[Unit]
+Description=Meron web version
+
+[Service]
+Environment=MERON_WEB_ORIGINS=https://mail.example.com
+ExecStart=%h/.local/bin/meron-web
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
+```
+
+Hentikan Meron yang tadi Anda jalankan secara manual, lalu aktifkan layanannya. Perintah kedua membuatnya tetap berjalan setelah Anda keluar dari server.
+
+```sh
+systemctl --user enable --now meron-web
+sudo loginctl enable-linger "$USER"
+```
+
+Untuk melihat log-nya, jalankan `journalctl --user -u meron-web`.
+
+</PostSection>
+
+<PostSection>
+
+## Menambahkan akun Anda
+
+Masuk dengan kata sandi yang telah Anda atur, lalu tambahkan akun email seperti di aplikasi desktop.
+
+Akun Google dan Microsoft memerlukan satu langkah lagi. Setelah Anda menyetujui akses, browser akan menuju alamat yang diawali `http://127.0.0.1` dan menampilkan halaman kesalahan. Ini wajar. Salin seluruh alamat dari bilah alamat dan tempelkan ke dialog di Meron.
+
+</PostSection>
+
+<PostSection>
+
+## Perbedaan dengan aplikasi desktop
+
+- **Notifikasi** berasal dari browser. Izinkan notifikasi di **Pengaturan → Umum**, dan biarkan satu tab Meron tetap terbuka untuk menerimanya. Notifikasi memerlukan HTTPS atau tunnel SSH.
+- **File** dibuka dan disimpan melalui browser. Anda tidak dapat memilih folder, jadi sinkronisasi antarperangkat melalui folder bersama tidak tersedia.
+- **Pembaruan** tidak dipasang dari dalam aplikasi, dan tidak ada ikon baki.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Memeliharanya
+
+### Memperbarui
+
+Di folder `meron`, ambil kode sumber terbaru dan build lagi:
+
+```sh
+git pull
+cargo build --release --manifest-path meron-core/Cargo.toml
+bun run build:web
+install -Dm755 -t ~/.local/bin \
+  web/build/bin/meron-web meron-core/target/release/meron-core
+systemctl --user restart meron-web
+```
+
+### Melindungi data Anda
+
+Akun, email, dan pengaturan berada di `~/.config/meron-web`, terpisah dari milik aplikasi desktop. Email dan kata sandi akun dienkripsi, tetapi kuncinya berada di folder yang sama agar Meron dapat dimulai tanpa campur tangan Anda. Siapa pun yang dapat membaca seluruh folder itu dapat membaca email Anda, jadi lindungi juga cadangannya.
+
+### Mengganti kata sandi atau keluar
+
+Untuk mengganti kata sandi, jalankan `~/.local/bin/meron-web --set-password` lagi dan mulai ulang Meron. Tindakan ini mengeluarkan Anda dari semua browser. Untuk keluar dari satu browser, gunakan **Pengaturan → Umum → Keluar**. Jika tidak, Anda tetap masuk selama 30 hari.
+
+</PostSection>
+
+<PostSection>
+
+## Jika ada yang tidak berfungsi
+
+- **“no password set”** (kata sandi belum diatur): jalankan `~/.local/bin/meron-web --set-password` sebagai pengguna yang sama dengan yang menjalankan Meron.
+- **Halaman ditolak di domain Anda:** pastikan `MERON_WEB_ORIGINS` cocok dengan alamat di browser, termasuk `https://`, lalu mulai ulang Meron.
+- **Akun atau email tidak dimuat:** pastikan `meron-core` berada di folder yang sama dengan `meron-web`, lalu periksa log.
+
+Jika itu tidak membantu, [laporkan masalahnya](https://github.com/nonbili/meron/issues/new) dan sebutkan bahwa Anda menggunakan versi web. Hapus alamat dan detail pribadi lainnya dari log yang Anda sertakan.
+
+</PostSection>

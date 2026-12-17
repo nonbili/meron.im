@@ -1,0 +1,100 @@
+---
+title: "Hoe je kunt bijdragen"
+summary: "Help Meron te verbeteren door problemen te melden, te vertalen, handleidingen te schrijven of de code aan te passen."
+section: "Community"
+order: 1
+---
+
+<PostSection>
+
+Meron is open source, en je hoeft geen code te schrijven om te helpen. Een duidelijk bugrapport of een verbeterde vertaling maakt Meron beter voor iedereen. Het werk gebeurt op [GitHub](https://github.com/nonbili/meron), dus je hebt daar een gratis account nodig.
+
+</PostSection>
+
+<PostSection>
+
+## Een bug melden of een idee voorstellen
+
+[Doorzoek eerst de bestaande issues](https://github.com/nonbili/meron/issues?q=is%3Aissue). Als iemand het al heeft gemeld, vul dan ontbrekende details aan. [Open anders een nieuw issue](https://github.com/nonbili/meron/issues/new).
+
+Vermeld bij een bug:
+
+- wat je deed, wat je verwachtte en wat er in plaats daarvan gebeurde
+- je Meron-versie, je besturingssysteem en waar je Meron vandaan hebt geïnstalleerd
+- de e-mailprovider, als het probleem bij één account optreedt
+- een schermafbeelding of logboek, als dat helpt
+
+Beschrijf bij een idee wat je probeert te bereiken, niet alleen de functie die je in gedachten hebt.
+
+Issues zijn openbaar. Verwijder namen, e-mailadressen en berichtinhoud uit schermafbeeldingen en logboeken. Heb je een beveiligingsprobleem gevonden, [meld het dan vertrouwelijk](https://github.com/nonbili/meron/security/advisories/new) in plaats van in een issue.
+
+</PostSection>
+
+<PostSection>
+
+## Een vertaling verbeteren
+
+Elke taal heeft één bestand in de map [`locales`](https://github.com/nonbili/meron/tree/main/locales), dat de desktopapp en de mobiele apps delen. Je kunt een vertaling volledig in de browser verbeteren:
+
+1. Open het bestand van je taal op GitHub, zoals `de.json` voor Duits, en kies het potloodpictogram om het te bewerken. GitHub maakt een eigen kopie van het project voor je als dat nodig is.
+2. Wijzig de tekst rechts van de dubbele punt. Laat de sleutel links ongewijzigd, net als alles tussen accolades, zoals `{count}`.
+3. Kies **Commit changes** en volg daarna de stappen om een pull request te openen.
+
+Vergelijk met `en.json` als een betekenis niet duidelijk is. Staat je taal er nog niet bij, [open dan eerst een issue](https://github.com/nonbili/meron/issues/new), want voor een nieuwe taal zijn ook een paar codewijzigingen nodig.
+
+</PostSection>
+
+<PostSection>
+
+## De website en handleidingen verbeteren
+
+Deze website staat, inclusief de handleidingen en vertalingen, in de [meron.im-repository](https://github.com/nonbili/meron.im). Handleidingen zijn tekstbestanden in [`content/docs`](https://github.com/nonbili/meron.im/tree/main/content/docs), met één bestand per taal, en je kunt ze op dezelfde manier in de browser bewerken.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## De code aanpassen
+
+Open voor alles wat groter is dan een kleine verbetering eerst een issue, of reageer op een bestaand issue, voordat je begint. Dan kunnen we het eens worden over de aanpak.
+
+### De juiste plek vinden
+
+- [`meron-core`](https://github.com/nonbili/meron/tree/main/meron-core): e-mail, feeds en opslag voor elk platform, in Rust.
+- [`desktop`](https://github.com/nonbili/meron/tree/main/desktop): de desktopapp, in Go, met de interface in React en TypeScript onder `desktop/frontend`.
+- [`mobile`](https://github.com/nonbili/meron/tree/main/mobile): de apps voor Android en iOS, in Kotlin Multiplatform.
+
+### De desktopapp uitvoeren
+
+Installeer Go, Rust, Bun en de opdrachtregeltool van Wails. In de [richtlijnen voor bijdragers](https://github.com/nonbili/meron/blob/main/CONTRIBUTING.md#prerequisites) staan de versies en de extra bibliotheken die Linux nodig heeft. Fork daarna de repository, kloon je fork en voer deze commando’s uit in de map `meron`:
+
+```sh
+bun run hooks:install
+bun run build:core
+bun run dev
+```
+
+Het eerste commando schakelt controles van opmaak en vertalingen in voor elke commit. Het tweede bouwt de mail-engine en het derde opent de app. Wijzigingen in de interface verschijnen zodra je opslaat. Voer na het wijzigen van Rust-code `bun run build:core` opnieuw uit en herstart de app, of laat `bun run dev:core` in een andere terminal draaien om tijdens het werk automatisch opnieuw te bouwen.
+
+De ontwikkelversie houdt haar gegevens gescheiden van een geïnstalleerde Meron, dus je kunt beide gebruiken. Probeer wijzigingen uit met een testaccount, niet met het e-mailaccount dat je dagelijks gebruikt.
+
+### Een pull request insturen
+
+1. Maak een branch en beperk die tot één wijziging.
+2. Voeg tests toe voor gedrag dat je wijzigt, of werk ze bij, en voer daarna `bun run test` uit.
+3. Als je tekst aan de interface toevoegt, voeg die dan toe aan elk bestand in `locales`. De controles mislukken als er in een taal een sleutel ontbreekt.
+4. Open een pull request naar `main`. Vertel wat er is gewijzigd en waarom, link naar het issue en voeg schermafbeeldingen toe bij zichtbare wijzigingen.
+
+Gebruik verzonnen namen en adressen in tests, voorbeelden en schermafbeeldingen.
+
+In de [richtlijnen voor bijdragers](https://github.com/nonbili/meron/blob/main/CONTRIBUTING.md) staat de rest, waaronder packaging, integratietests en gegenereerde code. Meron valt onder de [AGPL-3.0](https://github.com/nonbili/meron/blob/main/LICENSE)-licentie.
+
+</PostSection>
+
+<PostSection>
+
+## Het project steunen
+
+Je kunt ook [doneren](/nl/donate), eenmalig of maandelijks, om de ontwikkeling te helpen betalen.
+
+</PostSection>

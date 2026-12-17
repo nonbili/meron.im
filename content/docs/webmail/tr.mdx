@@ -1,0 +1,180 @@
+---
+title: "Meron'u webmail olarak kendi sunucunuzda barındırın"
+summary: "Meron'un web sürümünü kendi Linux sunucunuzda çalıştırın ve e-postalarınızı istediğiniz tarayıcıda okuyun."
+section: "Kendi sunucunuz"
+order: 1
+---
+
+<PostSection>
+
+Meron'un web sürümü bir sunucuda çalışır ve tarayıcınızda açılır. Uygulamayı yükleyemediğiniz bir bilgisayardan e-postalarınıza ulaşmak için bunu kullanın. Mevcut e-posta hesaplarınıza bağlanır; bu nedenle bir e-posta sunucusu işletmeniz gerekmez.
+
+Tek bir kişi için tasarlanmıştır: Her şey tek bir şifreyle korunur ve bu şifreyi bilen herkes tüm e-postaları okuyabilir. Çok kullanıcılı webmail ise henüz kullanıma hazır olmayan, ayrı bir [deneysel projedir](https://github.com/nonbili/meron/tree/main/server).
+
+Herhangi bir şey yüklemeden önce göz atmak için [canlı demoyu](https://demo.meron.im) açın. Demoyu herkes ortak kullanır; bu nedenle oraya özel bir şey koymayın.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Web sürümünü derleyin
+
+Henüz indirilmeye hazır bir sürüm yok; bu nedenle kaynak koddan derlemeniz gerekir. Bu adımlar Linux içindir. Git, [Go](https://go.dev/dl/) 1.26 veya üzeri, [Rust](https://rustup.rs) ve [Bun](https://bun.sh) 1.4.4 veya üzeri gerekir. Debian veya Ubuntu'da gereken diğer derleme araçlarını şu komutla yükleyin:
+
+```sh
+sudo apt install build-essential pkg-config libdbus-1-dev perl
+```
+
+Kaynak kodu indirin, ardından e-posta motorunu ve web sürümünü derleyin:
+
+```sh
+git clone https://github.com/nonbili/meron.git
+cd meron
+cargo build --release --manifest-path meron-core/Cargo.toml
+bun run build:web
+```
+
+`meron-web`, `meron-core` programını kendi bulunduğu klasörde aradığından iki programı da aynı klasöre yükleyin:
+
+```sh
+install -Dm755 -t ~/.local/bin \
+  web/build/bin/meron-web meron-core/target/release/meron-core
+```
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Şifre belirleyin ve başlatın
+
+En az 12 karakterlik bir şifre seçin. Bu şifre yalnızca Meron'u tarayıcıda açmak içindir; bu nedenle bir e-posta hesabının şifresini yeniden kullanmayın.
+
+```sh
+~/.local/bin/meron-web --set-password
+~/.local/bin/meron-web
+```
+
+Meron artık `http://localhost:8080` adresinde, yalnızca sunucunun kendisinden erişilebilir durumdadır. Başka bir bağlantı noktası kullanmak için `WAILS_SERVER_PORT` değişkenini ayarlayın; örneğin `WAILS_SERVER_PORT=8081`.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Başka bir bilgisayardan açın
+
+### SSH tüneli üzerinden
+
+Sunucuda SSH ile zaten oturum açabiliyorsanız en basit yol budur ve hiçbir şeyi herkese açık internete çıkarmaz. Bunu kullandığınız bilgisayarda çalıştırın, ardından aynı bilgisayarda `http://localhost:8080` adresini açın:
+
+```sh
+ssh -N -L 8080:localhost:8080 you@your-server
+```
+
+### Kendi adresinizde
+
+Meron'u herhangi bir tarayıcıdan açmak için onu HTTPS ekleyen bir web sunucusunun arkasına yerleştirin. [Caddy](https://caddyserver.com) kullanıyorsanız alan adınızı sunucuya yönlendirin ve `mail.example.com` yerine kendi adresinizi yazarak şunu Caddyfile dosyasına ekleyin:
+
+```text
+mail.example.com {
+  reverse_proxy 127.0.0.1:8080
+}
+```
+
+Ardından Meron'u aynı adresle başlatın. Aksi halde Meron bu ada gelen istekleri reddeder.
+
+```sh
+MERON_WEB_ORIGINS=https://mail.example.com ~/.local/bin/meron-web
+```
+
+Birden fazla adresi virgülle ayırın. 8080 numaralı bağlantı noktasını internete açmayın: HTTPS olmadan şifreniz ve e-postalarınız şifrelenmeden iletilir.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Sürekli çalışmasını sağlayın
+
+Bir systemd kullanıcı hizmeti, Meron'u sunucuyla birlikte başlatır ve hata verip kapanırsa yeniden başlatır. Bunu `~/.config/systemd/user/meron-web.service` olarak kaydedin. SSH tüneli kullanıyorsanız `Environment` satırını eklemeyin.
+
+```ini
+[Unit]
+Description=Meron web version
+
+[Service]
+Environment=MERON_WEB_ORIGINS=https://mail.example.com
+ExecStart=%h/.local/bin/meron-web
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
+```
+
+Elle başlattığınız kopyayı durdurun, ardından hizmeti açın. İkinci komut, siz sunucudaki oturumunuzu kapattıktan sonra da hizmetin çalışmaya devam etmesini sağlar.
+
+```sh
+systemctl --user enable --now meron-web
+sudo loginctl enable-linger "$USER"
+```
+
+Günlüğünü görmek için `journalctl --user -u meron-web` komutunu çalıştırın.
+
+</PostSection>
+
+<PostSection>
+
+## Hesaplarınızı ekleyin
+
+Belirlediğiniz şifreyle oturum açın, ardından e-posta hesaplarınızı masaüstü uygulamasındaki gibi ekleyin.
+
+Google ve Microsoft hesapları için bir adım daha gerekir. Erişimi onayladıktan sonra tarayıcı `http://127.0.0.1` ile başlayan bir adrese gider ve bir hata sayfası gösterir. Bu beklenen bir durumdur. Adres çubuğundaki adresin tamamını kopyalayıp Meron'daki iletişim kutusuna yapıştırın.
+
+</PostSection>
+
+<PostSection>
+
+## Masaüstü uygulamasından farkları
+
+- **Bildirimler** tarayıcıdan gelir. Bunlara **Ayarlar → Genel** bölümünde izin verin ve bildirim almak için bir Meron sekmesini açık tutun. Bildirimler için HTTPS veya SSH tüneli gerekir.
+- **Dosyalar** tarayıcı üzerinden açılır ve kaydedilir. Klasör seçemezsiniz; bu nedenle paylaşılan bir klasör üzerinden cihazlar arasında senkronizasyon kullanılamaz.
+- **Güncellemeler** uygulama içinden yüklenmez ve sistem tepsisi simgesi yoktur.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Bakımını yapın
+
+### Güncelleyin
+
+`meron` klasöründe en son kaynak kodu alın ve yeniden derleyin:
+
+```sh
+git pull
+cargo build --release --manifest-path meron-core/Cargo.toml
+bun run build:web
+install -Dm755 -t ~/.local/bin \
+  web/build/bin/meron-web meron-core/target/release/meron-core
+systemctl --user restart meron-web
+```
+
+### Verilerinizi koruyun
+
+Hesaplar, e-postalar ve ayarlar, masaüstü uygulamasınınkilerden ayrı olarak `~/.config/meron-web` klasöründe bulunur. E-postalar ve hesap şifreleri şifrelenmiştir, ancak Meron'un kendi başına başlayabilmesi için anahtar da aynı klasördedir. Klasörün tamamını okuyabilen herkes e-postalarınızı okuyabilir; bu nedenle klasörün yedeklerini de koruyun.
+
+### Şifreyi değiştirin veya oturumu kapatın
+
+Şifreyi değiştirmek için `~/.local/bin/meron-web --set-password` komutunu yeniden çalıştırın ve Meron'u yeniden başlatın. Bu işlem tüm tarayıcılardaki oturumları kapatır. Tek bir tarayıcıdaki oturumu kapatmak için **Ayarlar → Genel → Oturumu kapat** seçeneğini kullanın. Aksi halde oturumunuz 30 gün boyunca açık kalır.
+
+</PostSection>
+
+<PostSection>
+
+## Bir şey çalışmazsa
+
+- **“no password set”** (şifre belirlenmemiş): `~/.local/bin/meron-web --set-password` komutunu Meron'u çalıştıran kullanıcıyla çalıştırın.
+- **Sayfa kendi alan adınızda reddediliyor:** `MERON_WEB_ORIGINS` değerinin, `https://` dahil olmak üzere tarayıcıdaki adresle eşleştiğinden emin olun, ardından Meron'u yeniden başlatın.
+- **Hesaplar veya e-postalar yüklenmiyor:** `meron-core` ile `meron-web` programlarının aynı klasörde olduğundan emin olun, ardından günlüğe bakın.
+
+Bunlar işe yaramazsa [sorunu bildirin](https://github.com/nonbili/meron/issues/new) ve web sürümünü kullandığınızı belirtin. Eklediğiniz günlüklerden adresleri ve diğer kişisel bilgileri çıkarın.
+
+</PostSection>

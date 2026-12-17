@@ -1,0 +1,100 @@
+---
+title: "Nasıl katkıda bulunabilirsiniz?"
+summary: "Sorun bildirerek, çeviri yaparak, belge yazarak veya kodu değiştirerek Meron'u geliştirmeye yardımcı olun."
+section: "Topluluk"
+order: 1
+---
+
+<PostSection>
+
+Meron açık kaynaklıdır ve yardım etmek için kod yazmanız gerekmez. Anlaşılır bir hata bildirimi veya düzeltilmiş bir çeviri, Meron'u herkes için daha iyi hale getirir. Çalışmalar [GitHub](https://github.com/nonbili/meron) üzerinde yürütülür; bu nedenle orada ücretsiz bir hesabınız olması gerekir.
+
+</PostSection>
+
+<PostSection>
+
+## Hata bildirin veya fikir önerin
+
+Önce [mevcut kayıtlarda arama yapın](https://github.com/nonbili/meron/issues?q=is%3Aissue). Biri sorunu zaten bildirdiyse eksik ayrıntıları ekleyin. Bildirilmemişse [yeni bir kayıt açın](https://github.com/nonbili/meron/issues/new).
+
+Hata bildirirken şunları ekleyin:
+
+- ne yaptığınız, ne beklediğiniz ve bunun yerine ne olduğu
+- Meron sürümünüz, işletim sisteminiz ve Meron'u nereden yüklediğiniz
+- sorun tek bir hesaptaysa e-posta sağlayıcısı
+- yararlı olacaksa bir ekran görüntüsü veya günlük
+
+Fikir önerirken yalnızca aklınızdaki özelliği değil, ne yapmaya çalıştığınızı da anlatın.
+
+Kayıtlar herkese açıktır. Ekran görüntülerinden ve günlüklerden adları, e-posta adreslerini ve ileti içeriklerini çıkarın. Bir güvenlik sorunu bulduysanız kayıt açmak yerine [gizli olarak bildirin](https://github.com/nonbili/meron/security/advisories/new).
+
+</PostSection>
+
+<PostSection>
+
+## Bir çeviriyi iyileştirin
+
+Her dilin [`locales`](https://github.com/nonbili/meron/tree/main/locales) klasöründe, masaüstü ve mobil uygulamaların ortak kullandığı bir dosyası vardır. Bir çeviriyi baştan sona tarayıcıda düzeltebilirsiniz:
+
+1. GitHub'da dilinizin dosyasını açın (örneğin Almanca için `de.json`) ve düzenlemek için kalem simgesini seçin. Gerekirse GitHub projenin size ait bir kopyasını oluşturur.
+2. İki nokta üst üstenin sağındaki metni değiştirin. Soldaki anahtarı ve `{count}` gibi süslü parantez içindeki her şeyi olduğu gibi bırakın.
+3. **Commit changes** düğmesini seçin, ardından bir pull request açmak için adımları izleyin.
+
+Bir anlam net değilse `en.json` ile karşılaştırın. Diliniz henüz yoksa önce [bir kayıt açın](https://github.com/nonbili/meron/issues/new), çünkü yeni bir dil eklemek birkaç kod değişikliği de gerektirir.
+
+</PostSection>
+
+<PostSection>
+
+## Web sitesini ve kılavuzları iyileştirin
+
+Kılavuzları ve çevirileriyle birlikte bu web sitesi [meron.im deposunda](https://github.com/nonbili/meron.im) yer alır. Kılavuzlar [`content/docs`](https://github.com/nonbili/meron.im/tree/main/content/docs) klasöründe, her dil için bir tane olmak üzere metin dosyalarıdır ve bunları da aynı şekilde tarayıcıda düzenleyebilirsiniz.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Kodu değiştirin
+
+Küçük bir düzeltmeden daha büyük her şey için, yaklaşım üzerinde anlaşabilmemiz adına başlamadan önce bir kayıt açın veya mevcut bir kayda yorum yazın.
+
+### Doğru yeri bulun
+
+- [`meron-core`](https://github.com/nonbili/meron/tree/main/meron-core): tüm platformlar için e-posta, akışlar ve depolama; Rust ile yazılmıştır.
+- [`desktop`](https://github.com/nonbili/meron/tree/main/desktop): masaüstü uygulaması; Go ile yazılmıştır, React ve TypeScript ile yazılan arayüzü `desktop/frontend` altındadır.
+- [`mobile`](https://github.com/nonbili/meron/tree/main/mobile): Android ve iOS uygulamaları; Kotlin Multiplatform ile yazılmıştır.
+
+### Masaüstü uygulamasını çalıştırın
+
+Go, Rust, Bun ve Wails komut satırı aracını yükleyin. [Katkı notları](https://github.com/nonbili/meron/blob/main/CONTRIBUTING.md#prerequisites), gereken sürümleri ve Linux'un ihtiyaç duyduğu ek kitaplıkları listeler. Ardından depoyu fork'layın, kendi fork'unuzu klonlayın ve `meron` klasöründe şunları çalıştırın:
+
+```sh
+bun run hooks:install
+bun run build:core
+bun run dev
+```
+
+İlk komut, her commit için biçimlendirme ve çeviri denetimlerini açar. İkincisi e-posta motorunu derler, üçüncüsü uygulamayı açar. Arayüzdeki değişiklikler siz kaydettikçe görünür. Rust kodunu değiştirdikten sonra `bun run build:core` komutunu yeniden çalıştırıp uygulamayı yeniden başlatın ya da siz çalışırken yeniden derlemesi için `bun run dev:core` komutunu başka bir terminalde çalışır durumda tutun.
+
+Geliştirme uygulaması verilerini yüklü Meron'dan ayrı tutar; bu nedenle ikisini de kullanabilirsiniz. Değişiklikleri günlük kullandığınız hesapla değil, bir test e-posta hesabıyla deneyin.
+
+### Pull request gönderin
+
+1. Bir dal oluşturun ve bu dalı tek bir değişiklikle sınırlı tutun.
+2. Değiştirdiğiniz davranışlar için test ekleyin veya mevcut testleri güncelleyin, ardından `bun run test` komutunu çalıştırın.
+3. Arayüze metin eklerseniz bunu `locales` klasöründeki her dosyaya ekleyin. Bir dilde anahtar eksikse denetimler başarısız olur.
+4. `main` dalına bir pull request açın. Neyin neden değiştiğini yazın, ilgili kaydın bağlantısını verin ve görünür değişiklikler için ekran görüntüleri ekleyin.
+
+Testlerde, örneklerde ve ekran görüntülerinde uydurma adlar ve adresler kullanın.
+
+Paketleme, entegrasyon testleri ve otomatik oluşturulan kod dahil diğer konular [katkı notlarında](https://github.com/nonbili/meron/blob/main/CONTRIBUTING.md) ele alınır. Meron [AGPL-3.0](https://github.com/nonbili/meron/blob/main/LICENSE) ile lisanslanmıştır.
+
+</PostSection>
+
+<PostSection>
+
+## Projeyi destekleyin
+
+Geliştirme masraflarına katkıda bulunmak için bir kez veya her ay [bağış](/tr/donate) da yapabilirsiniz.
+
+</PostSection>

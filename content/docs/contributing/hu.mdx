@@ -1,0 +1,100 @@
+---
+title: "Hogyan működhetsz közre?"
+summary: "Segíts jobbá tenni a Meront hibák bejelentésével, fordítással, dokumentáció írásával vagy a kód módosításával."
+section: "Közösség"
+order: 1
+---
+
+<PostSection>
+
+A Meron nyílt forráskódú, és nem kell kódot írnod ahhoz, hogy segíts. Egy érthető hibajelentés vagy egy kijavított fordítás mindenki számára jobbá teszi. A munka a [GitHubon](https://github.com/nonbili/meron) zajlik, ezért szükséged lesz ott egy ingyenes fiókra.
+
+</PostSection>
+
+<PostSection>
+
+## Hiba bejelentése vagy ötlet javaslása
+
+Először [nézd át a meglévő hibajegyeket](https://github.com/nonbili/meron/issues?q=is%3Aissue). Ha valaki már bejelentette, egészítsd ki a hiányzó részletekkel. Ha még nem, [nyiss új hibajegyet](https://github.com/nonbili/meron/issues/new).
+
+Hiba esetén add meg a következőket:
+
+- mit csináltál, mire számítottál, és mi történt helyette
+- a Meron verziója, az operációs rendszered, és hogy honnan telepítetted a Meront
+- a levelezőszolgáltató, ha a probléma egyetlen fiókot érint
+- képernyőkép vagy napló, ha segít
+
+Ötlet esetén azt írd le, mit szeretnél elérni, ne csak azt a funkciót, amelyre gondolsz.
+
+A hibajegyek nyilvánosak. A képernyőképekről és a naplókból távolítsd el a neveket, az e-mail-címeket és az üzenetek tartalmát. Ha biztonsági hibát találtál, inkább [jelentsd be privát módon](https://github.com/nonbili/meron/security/advisories/new).
+
+</PostSection>
+
+<PostSection>
+
+## Fordítás javítása
+
+Minden nyelvhez egy fájl tartozik a [`locales`](https://github.com/nonbili/meron/tree/main/locales) mappában, amelyet az asztali és a mobilalkalmazások közösen használnak. A fordításokat teljes egészében a böngészőben is javíthatod:
+
+1. Nyisd meg a nyelved fájlját a GitHubon (a német esetében például a `de.json` fájlt), és a szerkesztéshez válaszd a ceruza ikont. Ha szükséges, a GitHub saját másolatot készít neked a projektről.
+2. Módosítsd a kettősponttól jobbra lévő szöveget. A bal oldali kulcsot hagyd változatlanul, ahogy mindent, ami kapcsos zárójelben van, például: `{count}`.
+3. Válaszd a **Commit changes** lehetőséget, majd kövesd a lépéseket egy pull request megnyitásához.
+
+Ha valaminek a jelentése nem egyértelmű, vesd össze az `en.json` fájllal. Ha a nyelved még nem szerepel, előbb [nyiss egy hibajegyet](https://github.com/nonbili/meron/issues/new), mert új nyelv hozzáadásához a kódot is módosítani kell néhány helyen.
+
+</PostSection>
+
+<PostSection>
+
+## A webhely és az útmutatók javítása
+
+Ez a webhely, az útmutatókkal és a fordításokkal együtt, a [meron.im tárolóban](https://github.com/nonbili/meron.im) található. Az útmutatók szövegfájlok a [`content/docs`](https://github.com/nonbili/meron.im/tree/main/content/docs) mappában, nyelvenként egy fájllal, és ugyanígy szerkesztheted őket a böngészőben.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## A kód módosítása
+
+Ha egy apró javításnál nagyobb dologba vágnál bele, előtte nyiss egy hibajegyet, vagy szólj hozzá egy meglévőhöz, hogy egyeztethessük a megközelítést.
+
+### A megfelelő hely megkeresése
+
+- [`meron-core`](https://github.com/nonbili/meron/tree/main/meron-core): levelezés, hírcsatornák és tárolás minden platformra, Rust nyelven.
+- [`desktop`](https://github.com/nonbili/meron/tree/main/desktop): az asztali alkalmazás Go nyelven, React- és TypeScript-alapú felülete a `desktop/frontend` mappában van.
+- [`mobile`](https://github.com/nonbili/meron/tree/main/mobile): az Android- és iOS-alkalmazás, Kotlin Multiplatform alapon.
+
+### Az asztali alkalmazás futtatása
+
+Telepítsd a Go, a Rust és a Bun eszközt, valamint a Wails parancssori eszközét. A [közreműködési útmutató](https://github.com/nonbili/meron/blob/main/CONTRIBUTING.md#prerequisites) felsorolja a verziókat és a Linuxon szükséges további könyvtárakat. Ezután készíts forkot a tárolóról, klónozd, és futtasd ezeket a `meron` mappában:
+
+```sh
+bun run hooks:install
+bun run build:core
+bun run dev
+```
+
+Az első parancs bekapcsolja a formázás és a fordítások ellenőrzését minden commitnál. A második lefordítja a levelezőmotort, a harmadik pedig megnyitja az alkalmazást. A felület módosításai mentéskor azonnal megjelennek. Ha Rust-kódot módosítottál, futtasd újra a `bun run build:core` parancsot, és indítsd újra az alkalmazást, vagy hagyd futni a `bun run dev:core` parancsot egy másik terminálban, hogy munka közben folyamatosan újrafordítson.
+
+A fejlesztői alkalmazás a telepített Merontól elkülönítve tárolja az adatait, így mindkettőt használhatod. A módosításokat teszt-levelezőfiókkal próbáld ki, ne a mindennapi fiókoddal.
+
+### Pull request küldése
+
+1. Hozz létre egy ágat, és csak egyetlen módosítás kerüljön bele.
+2. Adj hozzá vagy frissíts teszteket ahhoz a működéshez, amelyet módosítasz, majd futtasd a `bun run test` parancsot.
+3. Ha szöveget adsz a felülethez, vedd fel a `locales` mappa minden fájljába. Az ellenőrzések hibát jeleznek, ha egy nyelvből hiányzik egy kulcs.
+4. Nyiss egy pull requestet a `main` ágra. Írd le, mi változott és miért, hivatkozz a hibajegyre, és a látható változásokhoz mellékelj képernyőképeket.
+
+A tesztekben, példákban és képernyőképeken kitalált neveket és címeket használj.
+
+A többit a [közreműködési útmutató](https://github.com/nonbili/meron/blob/main/CONTRIBUTING.md) tárgyalja, beleértve a csomagolást, az integrációs teszteket és a generált kódot. A Meron licence: [AGPL-3.0](https://github.com/nonbili/meron/blob/main/LICENSE).
+
+</PostSection>
+
+<PostSection>
+
+## A projekt támogatása
+
+[Adományozhatsz](/hu/donate) is, egyszeri alkalommal vagy havonta, hogy segítsd a fejlesztés finanszírozását.
+
+</PostSection>

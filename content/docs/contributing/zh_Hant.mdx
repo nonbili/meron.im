@@ -1,0 +1,100 @@
+---
+title: "如何參與貢獻"
+summary: "透過回報問題、翻譯、撰寫文件或修改程式碼，一起讓 Meron 變得更好。"
+section: "社群"
+order: 1
+---
+
+<PostSection>
+
+Meron 是開源軟體，不會寫程式也能幫上忙。一份清楚的錯誤回報或一處翻譯修正，都能讓所有人用到更好的 Meron。相關工作都在 [GitHub](https://github.com/nonbili/meron) 上進行，因此你需要一個免費的 GitHub 帳戶。
+
+</PostSection>
+
+<PostSection>
+
+## 回報錯誤或提出想法
+
+請先[搜尋現有的 issue](https://github.com/nonbili/meron/issues?q=is%3Aissue)。如果已經有人回報過，請補充其中缺少的細節；如果沒有，請[建立新的 issue](https://github.com/nonbili/meron/issues/new)。
+
+回報錯誤時，請附上：
+
+- 你做了什麼、預期的結果，以及實際發生的情況
+- 你的 Meron 版本、作業系統，以及 Meron 的安裝來源
+- 郵件服務供應商（如果問題只發生在某一個帳戶）
+- 螢幕截圖或記錄（如果有幫助）
+
+提出想法時，請說明你想完成什麼事，而不只是你心目中的功能。
+
+issue 是公開的。請移除螢幕截圖與記錄中的姓名、電子郵件地址與郵件內容。如果你發現安全性問題，請改為[私下回報](https://github.com/nonbili/meron/security/advisories/new)。
+
+</PostSection>
+
+<PostSection>
+
+## 改善翻譯
+
+每種語言在 [`locales`](https://github.com/nonbili/meron/tree/main/locales) 資料夾中都有一個檔案，由桌面與行動應用程式共用。你可以完全在瀏覽器中修正翻譯：
+
+1. 在 GitHub 上開啟你的語言的檔案，例如德文是 `de.json`，然後選擇鉛筆圖示進行編輯。如有需要，GitHub 會為你建立一份專案副本。
+2. 修改冒號右側的文字。左側的鍵名，以及大括號中的內容（例如 `{count}`），請保持原樣。
+3. 選擇 **Commit changes**，然後依照步驟建立 pull request。
+
+意思不清楚時，請對照 `en.json`。如果還沒有你的語言，請先[建立 issue](https://github.com/nonbili/meron/issues/new)，因為新增語言還需要修改少量程式碼。
+
+</PostSection>
+
+<PostSection>
+
+## 改善網站與指南
+
+本網站（包括指南與翻譯）位於 [meron.im 儲存庫](https://github.com/nonbili/meron.im)。指南是 [`content/docs`](https://github.com/nonbili/meron.im/tree/main/content/docs) 中的文字檔，每種語言一個檔案，你可以用同樣的方式在瀏覽器中編輯。
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## 修改程式碼
+
+如果不只是小幅修正，請在動手前先建立 issue 或在現有的 issue 中留言，讓我們先就做法取得共識。
+
+### 找到正確的位置
+
+- [`meron-core`](https://github.com/nonbili/meron/tree/main/meron-core)：所有平台共用的郵件、訂閱來源與儲存功能，以 Rust 撰寫。
+- [`desktop`](https://github.com/nonbili/meron/tree/main/desktop)：桌面應用程式，以 Go 撰寫，介面採用 React 與 TypeScript，位於 `desktop/frontend`。
+- [`mobile`](https://github.com/nonbili/meron/tree/main/mobile)：Android 與 iOS 應用程式，以 Kotlin Multiplatform 撰寫。
+
+### 執行桌面應用程式
+
+安裝 Go、Rust、Bun 與 Wails 命令列工具。[貢獻說明](https://github.com/nonbili/meron/blob/main/CONTRIBUTING.md#prerequisites)列出了所需版本，以及 Linux 額外需要的函式庫。接著 fork 儲存庫，clone 你的 fork，並在 `meron` 資料夾中執行以下指令：
+
+```sh
+bun run hooks:install
+bun run build:core
+bun run dev
+```
+
+第一個指令會啟用每次提交時的格式與翻譯檢查，第二個會建置郵件引擎，第三個會開啟應用程式。介面的變更會在儲存後立即顯示。修改 Rust 程式碼後，請再次執行 `bun run build:core` 並重新啟動應用程式；也可以在另一個終端機中讓 `bun run dev:core` 持續執行，它會在你修改時自動重新建置。
+
+開發版應用程式的資料與已安裝的 Meron 分開存放，因此兩者可以並用。請使用測試用的郵件帳戶來嘗試變更，不要使用日常帳戶。
+
+### 送出 pull request
+
+1. 建立一個分支，並且只包含一項變更。
+2. 為你改變的行為新增或更新測試，然後執行 `bun run test`。
+3. 如果在介面中新增文字，請將它加入 `locales` 中的每個檔案。只要有語言缺少鍵名，檢查就會失敗。
+4. 對 `main` 建立 pull request。說明你改了什麼以及原因，附上 issue 連結；如果有看得見的變更，請附上螢幕截圖。
+
+在測試、範例與螢幕截圖中，請使用虛構的姓名與地址。
+
+其餘內容請參閱[貢獻說明](https://github.com/nonbili/meron/blob/main/CONTRIBUTING.md)，包括封裝、整合測試與產生的程式碼。Meron 採用 [AGPL-3.0](https://github.com/nonbili/meron/blob/main/LICENSE) 授權。
+
+</PostSection>
+
+<PostSection>
+
+## 支持本專案
+
+你也可以單次或每月[贊助](/zh_Hant/donate)，協助支付開發費用。
+
+</PostSection>

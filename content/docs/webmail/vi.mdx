@@ -1,0 +1,180 @@
+---
+title: "Tự lưu trữ Meron làm webmail"
+summary: "Chạy phiên bản web của Meron trên máy chủ Linux của riêng bạn và đọc thư trong bất kỳ trình duyệt nào."
+section: "Tự lưu trữ"
+order: 1
+---
+
+<PostSection>
+
+Phiên bản web của Meron chạy trên máy chủ và mở trong trình duyệt. Hãy dùng nó để xem thư từ một máy tính mà bạn không thể cài ứng dụng. Nó kết nối với các tài khoản thư bạn đang có, nên bạn không cần vận hành máy chủ thư.
+
+Phiên bản này dành cho một người: mọi thứ nằm sau một mật khẩu duy nhất, và bất kỳ ai có mật khẩu đó đều đọc được toàn bộ thư. Webmail cho nhiều người là một [dự án thử nghiệm](https://github.com/nonbili/meron/tree/main/server) riêng, hiện chưa sẵn sàng để sử dụng.
+
+Để xem qua trước khi cài đặt, hãy mở [bản dùng thử trực tuyến](https://demo.meron.im). Mọi người dùng chung bản này, nên đừng đưa thông tin riêng tư nào vào đó.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Biên dịch
+
+Hiện chưa có bản dựng sẵn để tải về, nên bạn cần biên dịch từ mã nguồn. Các bước này dành cho Linux. Bạn cần có Git, [Go](https://go.dev/dl/) 1.26 trở lên, [Rust](https://rustup.rs) và [Bun](https://bun.sh) 1.4.4 trở lên. Trên Debian hoặc Ubuntu, cài các công cụ biên dịch còn lại bằng lệnh:
+
+```sh
+sudo apt install build-essential pkg-config libdbus-1-dev perl
+```
+
+Tải mã nguồn, rồi biên dịch bộ xử lý thư và phiên bản web:
+
+```sh
+git clone https://github.com/nonbili/meron.git
+cd meron
+cargo build --release --manifest-path meron-core/Cargo.toml
+bun run build:web
+```
+
+Cài hai chương trình vào cùng một thư mục, vì `meron-web` tìm `meron-core` ở ngay bên cạnh nó:
+
+```sh
+install -Dm755 -t ~/.local/bin \
+  web/build/bin/meron-web meron-core/target/release/meron-core
+```
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Đặt mật khẩu và khởi động
+
+Chọn mật khẩu có ít nhất 12 ký tự. Mật khẩu này chỉ dùng để mở Meron trong trình duyệt, nên đừng dùng lại mật khẩu của tài khoản thư.
+
+```sh
+~/.local/bin/meron-web --set-password
+~/.local/bin/meron-web
+```
+
+Giờ bạn có thể mở Meron tại `http://localhost:8080`, nhưng chỉ từ chính máy chủ đó. Để dùng cổng khác, hãy đặt `WAILS_SERVER_PORT`, ví dụ `WAILS_SERVER_PORT=8081`.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Mở từ máy tính khác
+
+### Qua đường hầm SSH
+
+Đây là cách đơn giản nhất nếu bạn đã đăng nhập được vào máy chủ qua SSH, và không đưa gì ra internet công cộng. Chạy lệnh này trên máy tính bạn đang dùng, rồi mở `http://localhost:8080` trên máy đó:
+
+```sh
+ssh -N -L 8080:localhost:8080 you@your-server
+```
+
+### Tại địa chỉ của riêng bạn
+
+Để mở Meron từ bất kỳ trình duyệt nào, hãy đặt nó sau một máy chủ web có bổ sung HTTPS. Với [Caddy](https://caddyserver.com), hãy trỏ tên miền của bạn đến máy chủ và thêm đoạn sau vào Caddyfile, thay `mail.example.com` bằng địa chỉ của bạn:
+
+```text
+mail.example.com {
+  reverse_proxy 127.0.0.1:8080
+}
+```
+
+Sau đó khởi động Meron với cùng địa chỉ. Nếu không, Meron sẽ từ chối các yêu cầu gửi đến tên miền đó.
+
+```sh
+MERON_WEB_ORIGINS=https://mail.example.com ~/.local/bin/meron-web
+```
+
+Nếu có nhiều địa chỉ, hãy phân tách bằng dấu phẩy. Đừng mở cổng 8080 ra internet: không có HTTPS, mật khẩu và thư của bạn sẽ được truyền đi mà không mã hóa.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Giữ cho Meron luôn chạy
+
+Một dịch vụ người dùng systemd sẽ khởi động Meron cùng máy chủ và khởi động lại nếu Meron gặp lỗi. Lưu nội dung sau thành `~/.config/systemd/user/meron-web.service`. Bỏ dòng `Environment` nếu bạn dùng đường hầm SSH.
+
+```ini
+[Unit]
+Description=Meron web version
+
+[Service]
+Environment=MERON_WEB_ORIGINS=https://mail.example.com
+ExecStart=%h/.local/bin/meron-web
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
+```
+
+Dừng bản Meron bạn đã khởi động thủ công, rồi bật dịch vụ. Lệnh thứ hai giữ cho dịch vụ tiếp tục chạy sau khi bạn đăng xuất khỏi máy chủ.
+
+```sh
+systemctl --user enable --now meron-web
+sudo loginctl enable-linger "$USER"
+```
+
+Để xem nhật ký, chạy `journalctl --user -u meron-web`.
+
+</PostSection>
+
+<PostSection>
+
+## Thêm tài khoản của bạn
+
+Đăng nhập bằng mật khẩu bạn đã đặt, rồi thêm các tài khoản thư như trong ứng dụng máy tính.
+
+Tài khoản Google và Microsoft cần thêm một bước. Sau khi bạn chấp thuận quyền truy cập, trình duyệt chuyển đến một địa chỉ bắt đầu bằng `http://127.0.0.1` và hiển thị trang lỗi. Đây là điều bình thường. Hãy sao chép toàn bộ địa chỉ trên thanh địa chỉ và dán vào hộp thoại trong Meron.
+
+</PostSection>
+
+<PostSection>
+
+## Khác biệt so với ứng dụng máy tính
+
+- **Thông báo** đến từ trình duyệt. Hãy cho phép thông báo trong **Thiết lập → Chung**, và giữ một thẻ Meron luôn mở để nhận. Thông báo cần HTTPS hoặc đường hầm SSH.
+- **Tệp** được mở và lưu qua trình duyệt. Bạn không thể chọn thư mục, nên không thể đồng bộ giữa các thiết bị qua thư mục dùng chung.
+- **Bản cập nhật** không được cài từ trong ứng dụng, và không có biểu tượng ở khay hệ thống.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Bảo trì
+
+### Cập nhật
+
+Trong thư mục `meron`, tải mã nguồn mới nhất và biên dịch lại:
+
+```sh
+git pull
+cargo build --release --manifest-path meron-core/Cargo.toml
+bun run build:web
+install -Dm755 -t ~/.local/bin \
+  web/build/bin/meron-web meron-core/target/release/meron-core
+systemctl --user restart meron-web
+```
+
+### Bảo vệ dữ liệu của bạn
+
+Tài khoản, thư và cài đặt nằm trong `~/.config/meron-web`, tách biệt với dữ liệu của ứng dụng máy tính. Thư và mật khẩu tài khoản được mã hóa, nhưng khóa nằm trong cùng thư mục để Meron có thể tự khởi động mà không cần bạn can thiệp. Bất kỳ ai đọc được toàn bộ thư mục này đều đọc được thư của bạn, nên hãy bảo vệ cả các bản sao lưu của nó.
+
+### Đổi mật khẩu hoặc đăng xuất
+
+Để đổi mật khẩu, chạy lại `~/.local/bin/meron-web --set-password` và khởi động lại Meron. Thao tác này đăng xuất khỏi mọi trình duyệt. Để đăng xuất khỏi một trình duyệt, dùng **Thiết lập → Chung → Đăng xuất**. Nếu không, bạn sẽ vẫn đăng nhập trong 30 ngày.
+
+</PostSection>
+
+<PostSection>
+
+## Nếu có gì đó không hoạt động
+
+- **“no password set”:** (chưa đặt mật khẩu) chạy `~/.local/bin/meron-web --set-password` bằng chính người dùng đang chạy Meron.
+- **Trang bị từ chối tại tên miền của bạn:** kiểm tra xem `MERON_WEB_ORIGINS` có khớp với địa chỉ trong trình duyệt không, kể cả `https://`, rồi khởi động lại Meron.
+- **Tài khoản hoặc thư không tải được:** kiểm tra xem `meron-core` có nằm cùng thư mục với `meron-web` không, rồi xem nhật ký.
+
+Nếu vẫn không được, hãy [báo cáo sự cố](https://github.com/nonbili/meron/issues/new) và cho biết bạn đang dùng phiên bản web. Hãy xóa địa chỉ và các thông tin cá nhân khác khỏi nhật ký bạn gửi kèm.
+
+</PostSection>

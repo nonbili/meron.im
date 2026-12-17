@@ -1,0 +1,180 @@
+---
+title: "Meron を Web メールとしてセルフホストする"
+summary: "自分の Linux サーバーで Meron の Web 版を動かし、どのブラウザーからでもメールを読めるようにします。"
+section: "セルフホスト"
+order: 1
+---
+
+<PostSection>
+
+Meron の Web 版はサーバー上で動作し、ブラウザーで開いて使います。アプリをインストールできないコンピューターからメールを見たいときに便利です。既存のメールアカウントに接続するため、メールサーバーを運用する必要はありません。
+
+Web 版は 1 人で使うためのものです。すべてが 1 つのパスワードで保護されており、そのパスワードを知っている人は誰でもすべてのメールを読めます。複数人向けの Web メールは別の[実験的なプロジェクト](https://github.com/nonbili/meron/tree/main/server)で、まだ実用できる段階ではありません。
+
+インストールする前に試してみたい場合は、[ライブデモ](https://demo.meron.im)を開いてください。デモは全員で共有しているため、個人的な情報は入力しないでください。
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## ビルドする
+
+すぐに使えるダウンロード版はまだないため、ソースからビルドします。以下は Linux 向けの手順です。Git、[Go](https://go.dev/dl/) 1.26 以降、[Rust](https://rustup.rs)、[Bun](https://bun.sh) 1.4.4 以降が必要です。Debian や Ubuntu では、残りのビルドツールを次のコマンドでインストールします。
+
+```sh
+sudo apt install build-essential pkg-config libdbus-1-dev perl
+```
+
+ソースをダウンロードし、メールエンジンと Web 版をビルドします。
+
+```sh
+git clone https://github.com/nonbili/meron.git
+cd meron
+cargo build --release --manifest-path meron-core/Cargo.toml
+bun run build:web
+```
+
+`meron-web` は自分と同じフォルダーにある `meron-core` を探すため、2 つのプログラムを同じフォルダーにインストールします。
+
+```sh
+install -Dm755 -t ~/.local/bin \
+  web/build/bin/meron-web meron-core/target/release/meron-core
+```
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## パスワードを設定して起動する
+
+12 文字以上のパスワードを決めてください。これはブラウザーで Meron を開くためだけのものなので、メールアカウントのパスワードを使い回さないでください。
+
+```sh
+~/.local/bin/meron-web --set-password
+~/.local/bin/meron-web
+```
+
+これで、サーバー自身からのみ `http://localhost:8080` で Meron にアクセスできるようになります。別のポートを使うには、`WAILS_SERVER_PORT=8081` のように `WAILS_SERVER_PORT` を設定します。
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## 別のコンピューターから開く
+
+### SSH トンネルを使う
+
+すでに SSH でサーバーにサインインできるなら、これが最も簡単な方法です。インターネットには何も公開されません。手元のコンピューターで次のコマンドを実行し、そのコンピューターで `http://localhost:8080` を開きます。
+
+```sh
+ssh -N -L 8080:localhost:8080 you@your-server
+```
+
+### 自分のアドレスで公開する
+
+どのブラウザーからでも Meron を開けるようにするには、HTTPS に対応する Web サーバーを Meron の前段に置きます。[Caddy](https://caddyserver.com) を使う場合は、ドメインをサーバーに向け、次の内容を Caddyfile に追加します。`mail.example.com` は自分のアドレスに置き換えてください。
+
+```text
+mail.example.com {
+  reverse_proxy 127.0.0.1:8080
+}
+```
+
+次に、同じアドレスを指定して Meron を起動します。指定しないと、Meron はそのアドレスへのリクエストを拒否します。
+
+```sh
+MERON_WEB_ORIGINS=https://mail.example.com ~/.local/bin/meron-web
+```
+
+アドレスが複数ある場合はカンマで区切ります。ポート 8080 はインターネットに公開しないでください。HTTPS がないと、パスワードやメールが暗号化されずに送受信されます。
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## 常に動かしておく
+
+systemd のユーザーサービスを使うと、サーバーの起動時に Meron も起動し、異常終了したときは自動で再起動します。次の内容を `~/.config/systemd/user/meron-web.service` として保存します。SSH トンネルを使う場合は、`Environment` の行を省いてください。
+
+```ini
+[Unit]
+Description=Meron web version
+
+[Service]
+Environment=MERON_WEB_ORIGINS=https://mail.example.com
+ExecStart=%h/.local/bin/meron-web
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
+```
+
+手動で起動した Meron を停止してから、サービスを有効にします。2 つ目のコマンドは、サーバーからログアウトした後も Meron を動かし続けるためのものです。
+
+```sh
+systemctl --user enable --now meron-web
+sudo loginctl enable-linger "$USER"
+```
+
+ログを見るには、`journalctl --user -u meron-web` を実行します。
+
+</PostSection>
+
+<PostSection>
+
+## アカウントを追加する
+
+設定したパスワードでサインインし、デスクトップアプリと同じようにメールアカウントを追加します。
+
+Google と Microsoft のアカウントでは、もう 1 つ手順が必要です。アクセスを許可すると、ブラウザーが `http://127.0.0.1` で始まるアドレスに移動し、エラーページが表示されます。これは正常な動作です。アドレスバーのアドレス全体をコピーし、Meron のダイアログに貼り付けてください。
+
+</PostSection>
+
+<PostSection>
+
+## デスクトップアプリとの違い
+
+- **通知**はブラウザーから届きます。**設定 → 一般**で許可し、受け取るには Meron のタブを開いたままにしてください。通知には HTTPS または SSH トンネルが必要です。
+- **ファイル**はブラウザー経由で開いたり保存したりします。フォルダーは選択できないため、共有フォルダーを使ったデバイス間の同期は利用できません。
+- **アップデート**はアプリ内からはインストールできません。また、トレイアイコンもありません。
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## メンテナンス
+
+### アップデートする
+
+`meron` フォルダーで最新のソースを取得し、もう一度ビルドします。
+
+```sh
+git pull
+cargo build --release --manifest-path meron-core/Cargo.toml
+bun run build:web
+install -Dm755 -t ~/.local/bin \
+  web/build/bin/meron-web meron-core/target/release/meron-core
+systemctl --user restart meron-web
+```
+
+### データを保護する
+
+アカウント、メール、設定は `~/.config/meron-web` に保存され、デスクトップアプリのデータとは別になっています。メールとアカウントのパスワードは暗号化されていますが、Meron が無人で起動できるように、鍵も同じフォルダーにあります。フォルダー全体を読み取れる人は誰でもメールを読めるため、バックアップも同様に保護してください。
+
+### パスワードの変更とサインアウト
+
+パスワードを変更するには、`~/.local/bin/meron-web --set-password` をもう一度実行し、Meron を再起動します。これにより、すべてのブラウザーからサインアウトされます。1 つのブラウザーだけサインアウトするには、**設定 → 一般 → サインアウト**を使います。サインアウトしなければ、サインインの状態は 30 日間維持されます。
+
+</PostSection>
+
+<PostSection>
+
+## うまく動かないとき
+
+- **“no password set”**（パスワード未設定）と表示される: Meron を実行しているのと同じユーザーで `~/.local/bin/meron-web --set-password` を実行してください。
+- **自分のドメインでページが拒否される:** `MERON_WEB_ORIGINS` が `https://` も含めてブラウザーのアドレスと一致していることを確認し、Meron を再起動してください。
+- **アカウントやメールが読み込まれない:** `meron-core` が `meron-web` と同じフォルダーにあることを確認し、次にログを調べてください。
+
+それでも解決しない場合は、[問題を報告](https://github.com/nonbili/meron/issues/new)し、Web 版を使っていることを書き添えてください。ログを載せる場合は、アドレスなどの個人情報を削除してください。
+
+</PostSection>

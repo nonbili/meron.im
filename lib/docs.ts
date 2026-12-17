@@ -20,6 +20,17 @@ export type DocSection = {
 
 const contentDirectory = path.join(process.cwd(), "content/docs");
 
+// Sections shown first, by their English name. The rest follow alphabetically.
+const leadingSections = ["Mail", "Calendar and tasks"];
+
+function compareSections(a: string, b: string): number {
+  const rank = (section: string) => {
+    const index = leadingSections.indexOf(section);
+    return index === -1 ? leadingSections.length : index;
+  };
+  return rank(a) - rank(b) || a.localeCompare(b);
+}
+
 export function getDocSlugs(): string[] {
   if (!fs.existsSync(contentDirectory)) return [];
   return fs.readdirSync(contentDirectory, { withFileTypes: true })
@@ -66,9 +77,11 @@ export function getDocPage(slug: string, locale: Locale = defaultLocale): DocPag
 }
 
 export function getDocPages(locale: Locale = defaultLocale): readonly DocPage[] {
+  // Compare English section names, so every language shows the same order.
+  const englishSection = (doc: DocPage) => readDoc(doc.slug, defaultLocale)!.doc.section;
   return getDocSlugs()
     .map((slug) => readDoc(slug, locale)!.doc)
-    .sort((a, b) => a.section.localeCompare(b.section) || a.order - b.order || a.title.localeCompare(b.title));
+    .sort((a, b) => compareSections(englishSection(a), englishSection(b)) || a.order - b.order || a.title.localeCompare(b.title));
 }
 
 export function getDocSections(locale: Locale = defaultLocale): readonly DocSection[] {

@@ -5,7 +5,8 @@ Localized routes under `/<locale>/docs/<slug>` fall back to `en.mdx` until a
 `<locale>.mdx` file is added alongside it.
 
 Pages are discovered automatically, grouped by `section`, and sorted by `order`
-within each section. No registry, React component, or route file is needed for
+within each section. Sections listed in `leadingSections` in `lib/docs.ts` come
+first; the rest follow alphabetically by their English name. No registry, React component, or route file is needed for
 a new page.
 
 ```mdx

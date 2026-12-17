@@ -120,13 +120,14 @@
   "privacy.changes.body1": "Bu politikadaki güncellemeleri bu sayfada yayınlar ve yukarıdaki tarihi güncelleriz. Google kullanıcı verilerini nasıl kullandığımızı değiştirirsek, etkilenen kullanıcıları bilgilendirir ve verileri yeni şekilde kullanmadan önce onaylarını isteriz.",
   "privacy.changes.body2": "Gizlilikle ilgili sorularınız veya Nonbili ile paylaştığınız verilere ilişkin talepleriniz için {emailLink} adresiyle iletişime geçin.",
   "docs.eyebrow": "Belgeler",
-  "docs.subtitle": "Meron'dan masaüstü ve mobilde en iyi şekilde yararlanmak için başvuru kılavuzları.",
+  "docs.subtitle": "Meron'u her cihazda nasıl kullanacağınız, nasıl yardım edebileceğiniz ve neyi savunduğu.",
   "docs.readMore": "Devamını oku",
   "docs.allDocs": "Tüm belgeler",
   "donate.title": "Bağış yap",
-  "donate.intro": "Meron ücretsiz ve açık kaynaklıdır. Bağışlar bakım, güvenlik düzeltmeleri ve yeni özelliklerin masraflarını karşılamaya yardımcı olur. Her miktar katkı sağlar.",
+  "donate.intro": "Meron ücretsiz, açık kaynaklı ve yerel önceliklidir; onu kullanan topluluk tarafından açık bir şekilde geliştirilir. Bağışlar bakım, güvenlik düzeltmeleri ve yeni özelliklerin masraflarını karşılamaya yardımcı olur. Her miktar katkı sağlar.",
   "donate.monthlyOrOnce": "Aylık veya tek seferlik",
   "donate.monthly": "Aylık",
   "donate.once": "Tek seferlik",
-  "donate.contribute": "Katkıda bulunmanın diğer yolları"
+  "donate.contribute": "Katkıda bulunmanın diğer yolları",
+  "donate.about": "Meron'un misyonu hakkında bilgi edinin"
 }

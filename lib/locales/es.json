@@ -120,13 +120,14 @@
   "privacy.changes.body1": "Publicamos las actualizaciones de esta política en esta página y actualizamos la fecha anterior. Si cambiamos la forma en que utilizamos los datos de usuario de Google, notificaremos a los usuarios afectados y solicitaremos su consentimiento antes de utilizarlos de la nueva manera.",
   "privacy.changes.body2": "Para preguntas sobre privacidad o solicitudes sobre los datos que hayas compartido con Nonbili, escribe a {emailLink}.",
   "docs.eyebrow": "Documentación",
-  "docs.subtitle": "Guías de referencia para sacar el máximo partido a Meron en escritorio y móvil.",
+  "docs.subtitle": "Cómo usar Meron en cualquier dispositivo, cómo ayudar y qué defiende.",
   "docs.readMore": "Leer más",
   "docs.allDocs": "Toda la documentación",
   "donate.title": "Donar",
-  "donate.intro": "Meron es gratuito y de código abierto. Las donaciones ayudan a pagar el mantenimiento, las correcciones de seguridad y las nuevas funciones. Cualquier cantidad ayuda.",
+  "donate.intro": "Meron es gratuito, de código abierto y prioriza lo local, y lo desarrolla abiertamente la comunidad que lo usa. Las donaciones ayudan a pagar el mantenimiento, las correcciones de seguridad y las nuevas funciones. Cualquier cantidad ayuda.",
   "donate.monthlyOrOnce": "Mensual o única",
   "donate.monthly": "Mensual",
   "donate.once": "Única",
-  "donate.contribute": "Otras formas de contribuir"
+  "donate.contribute": "Otras formas de contribuir",
+  "donate.about": "Conoce la misión de Meron"
 }

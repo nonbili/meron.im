@@ -120,13 +120,14 @@
   "privacy.changes.body1": "Wij publiceren updates van dit beleid op deze pagina en werken de bovenstaande datum bij. Als wij veranderen hoe wij Google-gebruikersgegevens gebruiken, stellen wij getroffen gebruikers op de hoogte en vragen wij hun toestemming voordat wij de gegevens op de nieuwe manier gebruiken.",
   "privacy.changes.body2": "Voor privacyvragen of verzoeken over gegevens die u met Nonbili hebt gedeeld, kunt u contact opnemen via {emailLink}.",
   "docs.eyebrow": "Documentatie",
-  "docs.subtitle": "Naslaggidsen om het meeste uit Meron te halen op desktop en mobiel.",
+  "docs.subtitle": "Hoe je Meron op elk apparaat gebruikt, hoe je kunt helpen en waar het voor staat.",
   "docs.readMore": "Lees meer",
   "docs.allDocs": "Alle documentatie",
   "donate.title": "Doneren",
-  "donate.intro": "Meron is gratis en open source. Donaties helpen om onderhoud, beveiligingsoplossingen en nieuwe functies te betalen. Elk bedrag helpt.",
+  "donate.intro": "Meron is gratis, open source en local-first, en wordt in alle openheid gebouwd door de community die het gebruikt. Donaties helpen om onderhoud, beveiligingsoplossingen en nieuwe functies te betalen. Elk bedrag helpt.",
   "donate.monthlyOrOnce": "Maandelijks of eenmalig",
   "donate.monthly": "Maandelijks",
   "donate.once": "Eenmalig",
-  "donate.contribute": "Andere manieren om bij te dragen"
+  "donate.contribute": "Andere manieren om bij te dragen",
+  "donate.about": "Meer over de missie van Meron"
 }

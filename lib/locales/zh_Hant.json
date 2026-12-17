@@ -120,13 +120,14 @@
   "privacy.changes.body1": "我們會在本頁面發布本政策的更新並更新上述日期。如果我們變更使用 Google 使用者資料的方式，我們將通知受影響的使用者，並在以新方式使用資料前徵求其同意。",
   "privacy.changes.body2": "如有隱私權問題或關於您與 Nonbili 分享的資料的請求，請聯繫 {emailLink}。",
   "docs.eyebrow": "文件",
-  "docs.subtitle": "在桌面與行動裝置上充分利用 Meron 的參考指南。",
+  "docs.subtitle": "如何在任何裝置上使用 Meron、如何參與協助，以及 Meron 的理念。",
   "docs.readMore": "閱讀更多",
   "docs.allDocs": "全部文件",
   "donate.title": "贊助",
-  "donate.intro": "Meron 免費且開源。贊助將用於日常維護、安全性修正和新功能開發。金額不限，都有幫助。",
+  "donate.intro": "Meron 免費、開源、本機優先，由使用它的社群公開協作開發。贊助將用於日常維護、安全性修正和新功能開發。金額不限，都有幫助。",
   "donate.monthlyOrOnce": "每月或單次",
   "donate.monthly": "每月",
   "donate.once": "單次",
-  "donate.contribute": "查看其他貢獻方式"
+  "donate.contribute": "查看其他貢獻方式",
+  "donate.about": "了解 Meron 的使命"
 }

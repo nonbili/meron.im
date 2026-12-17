@@ -120,13 +120,14 @@
   "privacy.changes.body1": "本ポリシーの更新はこのページに公開し、上記の日付を更新します。Googleユーザーデータの使用方法を変更する場合は、影響を受けるユーザーに通知し、新しい方法でデータを使用する前に同意を求めます。",
   "privacy.changes.body2": "プライバシーに関するご質問や、Nonbiliと共有したデータに関するご要望は、{emailLink}までお問い合わせください。",
   "docs.eyebrow": "ドキュメント",
-  "docs.subtitle": "デスクトップとモバイルで Meron を最大限に活用するためのリファレンスガイドです。",
+  "docs.subtitle": "あらゆるデバイスでの Meron の使い方、貢献の方法、そして Meron が大切にしていること。",
   "docs.readMore": "続きを読む",
   "docs.allDocs": "すべてのドキュメント",
   "donate.title": "寄付",
-  "donate.intro": "Meronは無料のオープンソースソフトウェアです。寄付は、保守、セキュリティ修正、新機能の開発に役立てられます。金額にかかわらず助けになります。",
+  "donate.intro": "Meronは無料のオープンソースで、ローカルファーストのソフトウェアです。使う人たちのコミュニティによって、オープンに開発されています。寄付は、保守、セキュリティ修正、新機能の開発に役立てられます。金額にかかわらず助けになります。",
   "donate.monthlyOrOnce": "毎月または1回のみ",
   "donate.monthly": "毎月",
   "donate.once": "1回のみ",
-  "donate.contribute": "その他の貢献方法を見る"
+  "donate.contribute": "その他の貢献方法を見る",
+  "donate.about": "Meronのミッションを読む"
 }

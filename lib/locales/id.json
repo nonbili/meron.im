@@ -120,13 +120,14 @@
   "privacy.changes.body1": "Kami memublikasikan pembaruan kebijakan ini di halaman ini dan memperbarui tanggal di atas. Jika kami mengubah cara kami menggunakan data pengguna Google, kami akan memberi tahu pengguna yang terdampak dan meminta persetujuan mereka sebelum menggunakan data dengan cara baru tersebut.",
   "privacy.changes.body2": "Untuk pertanyaan privasi atau permintaan tentang data yang telah Anda bagikan dengan Nonbili, hubungi {emailLink}.",
   "docs.eyebrow": "Dokumentasi",
-  "docs.subtitle": "Panduan referensi untuk memaksimalkan Meron di desktop dan perangkat seluler.",
+  "docs.subtitle": "Cara menggunakan Meron di perangkat apa pun, cara membantu, dan apa yang diperjuangkannya.",
   "docs.readMore": "Baca selengkapnya",
   "docs.allDocs": "Semua dokumentasi",
   "donate.title": "Donasi",
-  "donate.intro": "Meron gratis dan bersumber terbuka. Donasi membantu membiayai pemeliharaan, perbaikan keamanan, dan fitur baru. Berapa pun jumlahnya sangat membantu.",
+  "donate.intro": "Meron gratis, bersumber terbuka, dan mengutamakan penyimpanan lokal, serta dikembangkan secara terbuka oleh komunitas yang menggunakannya. Donasi membantu membiayai pemeliharaan, perbaikan keamanan, dan fitur baru. Berapa pun jumlahnya sangat membantu.",
   "donate.monthlyOrOnce": "Bulanan atau sekali",
   "donate.monthly": "Bulanan",
   "donate.once": "Sekali",
-  "donate.contribute": "Cara lain untuk berkontribusi"
+  "donate.contribute": "Cara lain untuk berkontribusi",
+  "donate.about": "Baca tentang misi Meron"
 }

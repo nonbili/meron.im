@@ -120,13 +120,14 @@
   "privacy.changes.body1": "Avaldame selle poliitika uuendused sellel lehel ja uuendame ülaltoodud kuupäeva. Kui muudame viisi, kuidas me Google'i kasutajaandmeid kasutame, teavitame mõjutatud kasutajaid ja küsime nende nõusolekut enne andmete uuel viisil kasutamist.",
   "privacy.changes.body2": "Privaatsusküsimuste või Nonbiliga jagatud andmeid puudutavate taotluste korral võtke ühendust aadressil {emailLink}.",
   "docs.eyebrow": "Dokumentatsioon",
-  "docs.subtitle": "Juhendid, mis aitavad Meronist arvutis ja mobiilis maksimumi võtta.",
+  "docs.subtitle": "Kuidas kasutada Meronit mis tahes seadmes, kuidas aidata ja mille eest Meron seisab.",
   "docs.readMore": "Loe edasi",
   "docs.allDocs": "Kõik dokumendid",
   "donate.title": "Anneta",
-  "donate.intro": "Meron on tasuta ja avatud lähtekoodiga. Annetused aitavad katta hoolduse, turvaparanduste ja uute funktsioonide kulusid. Abiks on iga summa.",
+  "donate.intro": "Meron on tasuta, avatud lähtekoodiga ja töötab eelkõige sinu seadmes. Seda arendab avalikult kogukond, kes seda kasutab. Annetused aitavad katta hoolduse, turvaparanduste ja uute funktsioonide kulusid. Abiks on iga summa.",
   "donate.monthlyOrOnce": "Igakuine või ühekordne",
   "donate.monthly": "Igakuine",
   "donate.once": "Ühekordne",
-  "donate.contribute": "Muud võimalused kaasa aidata"
+  "donate.contribute": "Muud võimalused kaasa aidata",
+  "donate.about": "Loe Meroni missioonist"
 }

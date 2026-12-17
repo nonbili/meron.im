@@ -120,13 +120,14 @@
   "terms.title": "Felhasználási feltételek",
   "terms.lastUpdated": "Utolsó frissítés: 2026. június 14.",
   "docs.eyebrow": "Dokumentáció",
-  "docs.subtitle": "Útmutatók, amelyekkel a legtöbbet hozhatod ki a Meronból asztali gépen és mobilon.",
+  "docs.subtitle": "Hogyan használd a Meront bármilyen eszközön, hogyan segíthetsz, és mit képvisel.",
   "docs.readMore": "Tovább olvasom",
   "docs.allDocs": "Összes útmutató",
   "donate.title": "Támogatás",
-  "donate.intro": "A Meron ingyenes és nyílt forráskódú. Az adományok a karbantartás, a biztonsági javítások és az új funkciók költségeit segítenek fedezni. Minden összeg számít.",
+  "donate.intro": "A Meron ingyenes, nyílt forráskódú és elsősorban helyben működik; nyíltan fejleszti az a közösség, amely használja. Az adományok a karbantartás, a biztonsági javítások és az új funkciók költségeit segítenek fedezni. Minden összeg számít.",
   "donate.monthlyOrOnce": "Havi vagy egyszeri",
   "donate.monthly": "Havi",
   "donate.once": "Egyszeri",
-  "donate.contribute": "A közreműködés további módjai"
+  "donate.contribute": "A közreműködés további módjai",
+  "donate.about": "A Meron küldetéséről"
 }

@@ -1,0 +1,85 @@
+---
+title: "Özel görünümler"
+summary: "Farklı hesaplara ait olsalar bile seçtiğiniz klasörlerdeki postaları tek bir listede okuyun."
+section: "Posta"
+order: 2
+---
+
+<PostSection>
+
+Makbuzları Kişisel hesabınızda, faturaları ise Stüdyo hesabınızda tutuyorsanız her ikisini tek bir **Harcamalar** görünümünde inceleyebilirsiniz. Meron iletileri tarihe göre sıralar ve her birini kendi klasör adıyla etiketler.
+
+Birleşik gelen kutusu gelen kutularınızı bir araya getirir. Özel görünüm ise tek bir hesaptan veya birden fazla hesaptan yalnızca seçtiğiniz klasörleri içerir. Masaüstü, Android ve iOS cihazlarda görünüm oluşturabilirsiniz.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="Makbuzlar ve Faturalar klasörlerindeki iletileri kendi klasör etiketleriyle birlikte gösteren Harcamalar görünümü"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Görünüm oluşturma
+
+1. Masaüstünde kenar çubuğundan veya başlık çubuğundan **Daha fazla → Yeni görünüm** yolunu seçin. Mobilde gezinme çekmecesini açın ve **Görünümler** başlığının yanındaki **+** düğmesine dokunun.
+2. **Özel görünüm** yerine **Harcamalar** gibi bir ad yazın.
+3. Birlikte görmek istediğiniz klasörleri seçin. Bu örnek için **Kişisel** altında **Makbuzlar**, **Stüdyo** altında ise **Faturalar** klasörünü seçin.
+4. **Bitti** düğmesini seçin. Meron yeni görünümü açar.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-editor.webp"
+  darkSrc="/screenshots/docs/custom-views-editor-dark.webp"
+  alt="Adı Harcamalar olan, Kişisel altında Makbuzlar ve Stüdyo altında Faturalar klasörlerinin seçili olduğu Yeni görünüm iletişim kutusu"
+  width={2560}
+  height={1600}
+/>
+
+Üst klasörünü seçmiş olsanız bile eklemek istediğiniz her alt klasörü ayrıca seçin. RSS akışları görünümlere eklenemez.
+
+</PostSection>
+
+<PostSection>
+
+## Postaları okuma ve arama
+
+Masaüstü kenar çubuğundan veya mobil gezinme çekmecesinden, Kanban panolarınızın hemen üzerindeki **Harcamalar** görünümünü açın. Rozet, her iki klasördeki toplam okunmamış ileti sayısını gösterir. Yukarıdaki örnekte iki okunmamış makbuz ve bir okunmamış fatura toplamda **3** eder. Bir yazışma her iki klasörde de yer alıyorsa her klasör etiketinin altında birer kez görünebilir.
+
+Görünüm, postaları taşımaz veya kopyalamaz. **Harcamalar** içinde Northwind Print faturasını arşivler ya da silerseniz **Faturalar** klasöründen de kaldırılır. İletileri koruyarak faturaların görünümde listelenmesini durdurmak için [görünümü düzenleyin](#manage-a-view) ve **Faturalar** seçimini kaldırın.
+
+Yukarıda gösterilen baskı faturasını bulmak için **Harcamalar** içinde **Northwind Print** araması yapın. **Geçerli klasör** seçiliyken Meron hem **Makbuzlar** hem de **Faturalar** klasöründe arama yapar. Bu iki hesaptaki diğer klasörleri de dahil etmek için **Tüm klasörler** seçeneğini kullanın.
+
+### Yeni postaları denetleme
+
+Tüm klasörlerini aynı anda denetlemek için görünümü yenileyin. Bir klasörü görünüme eklemek, o klasörün arka plan eşitleme ve bildirim ayarlarını değiştirmez. Uyarı almak için klasörün kendi hesabındaki menüsünü açın ve **Yeni postaları bildir** seçeneğini seçin.
+
+</PostSection>
+
+<PostSection id="manage-a-view">
+
+## Görünümü yönetme
+
+Masaüstünde kenar çubuğundaki görünüme sağ tıklayın. Mobilde görünümü açın ve **⋯** simgesine dokunun.
+
+- **Görünümü düzenle**, görünümü yeniden adlandırmanıza veya içerdiği klasörleri değiştirmenize olanak tanır.
+- **Görünümü sil**, tüm klasörlere ve iletilere dokunmadan görünümü kaldırır.
+- **Tümünü okundu olarak işaretle**, listede henüz yüklenmemiş olanlar da dahil olmak üzere seçili klasörlerdeki tüm iletileri okundu olarak işaretler.
+
+Görünümlerinizin sırasını değiştirmek için masaüstü kenar çubuğunda sürükleyin. Mobil uygulama da bu sırayı izler.
+
+Meron’da bir klasörü yeniden adlandırdığınızda adı tüm görünümlerde güncellenir. Bir klasörü sildiğinizde tüm görünümlerden kaldırılır.
+
+</PostSection>
+
+<PostSection>
+
+## Görünümleri cihazlar arasında eşitleme
+
+Her cihazda **Ayarlar → Eşitleme** yolunu açın ve **Bu cihazda eşitlenecekler** altında **Uygulama ayarları** seçeneğini açın. Bu ayar genel tercihleri, Kanban panolarını ve sabitlenmiş kişileri de eşitler.
+
+Her cihaz yalnızca o cihazda eklediğiniz hesaplara ait klasörleri gösterir. Örneğin telefonunuzda yalnızca Kişisel hesap ekliyse **Harcamalar** görünümünde sadece **Makbuzlar** görünür. Stüdyo hesabını eklediğinizde **Faturalar** da görünür. **Yerel klasörler** altındaki klasörler ise kendi bilgisayarlarında kalır.
+
+</PostSection>

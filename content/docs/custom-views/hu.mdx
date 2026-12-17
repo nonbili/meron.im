@@ -1,0 +1,85 @@
+---
+title: "Egyéni nézetek"
+summary: "Olvassa a kiválasztott mappák leveleit egyetlen listában, akkor is, ha a mappák különböző fiókokhoz tartoznak."
+section: "Levelezés"
+order: 2
+---
+
+<PostSection>
+
+Ha a nyugtákat a Személyes fiókjában, a számlákat pedig a Stúdió fiókjában tárolja, mindkettőt áttekintheti egyetlen **Kiadások** nézetben. A Meron dátum szerint rendezi az üzeneteket, és mindegyiket a saját mappájával jelöli meg.
+
+Az Egyesített beérkező levelek a beérkező mappákat vonja össze. Egy egyéni nézet csak az Ön által kiválasztott mappákat tartalmazza, egy vagy akár több fiókból. Nézeteket asztali gépen, Androidon és iOS-en is létrehozhat.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="A Kiadások nézet a Nyugták és a Számlák mappából származó üzenetekkel együtt, mindegyik a saját mappacímkéjével jelölve"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Nézet létrehozása
+
+1. Asztali gépen válassza a **Továbbiak → Új nézet** lehetőséget az oldalsávon vagy a címsorban. Mobilon nyissa meg a navigációs menüt, és koppintson a **+** gombra a **Nézetek** mellett.
+2. Írja át az **Egyéni nézet** nevet, például **Kiadások** névre.
+3. Jelölje ki azokat a mappákat, amelyeket együtt szeretne látni. Ebben a példában válassza a **Nyugták** mappát a **Személyes** fiók alatt, és a **Számlák** mappát a **Stúdió** fiók alatt.
+4. Válassza a **Kész** gombot. A Meron megnyitja az új nézetet.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-editor.webp"
+  darkSrc="/screenshots/docs/custom-views-editor-dark.webp"
+  alt="Az Új nézet párbeszédablak Kiadások névvel, a Személyes alatt kiválasztott Nyugták és a Stúdió alatt kiválasztott Számlák mappával"
+  width={2560}
+  height={1600}
+/>
+
+Minden almappát külön jelöljön ki, amelyet bele szeretne venni, akkor is, ha a szülőmappát már kijelölte. RSS-hírcsatornák nem adhatók nézethez.
+
+</PostSection>
+
+<PostSection>
+
+## Levelek olvasása és keresése
+
+Nyissa meg a **Kiadások** nézetet az asztali oldalsávról vagy a mobil navigációs menüből, a Kanban-táblái fölött. A jelvény mindkét mappa olvasatlan üzeneteinek összesített számát mutatja. A fenti példában két olvasatlan nyugta és egy olvasatlan számla együtt **3**. Ha egy beszélgetés mindkét mappában szerepel, mindkét mappacímke alatt megjelenhet egyszer.
+
+A nézet nem helyez át és nem másol leveleket. Ha archiválja vagy törli a Northwind Print számláját a **Kiadások** nézetben, az a **Számlák** mappából is kikerül. Ha úgy szeretné eltávolítani a számlákat a nézetből, hogy az üzenetek megmaradjanak, [szerkessze a nézetet](#manage-a-view), és vegye ki a pipát a **Számlák** mellől.
+
+A fent látható nyomdai számla megkereséséhez keressen rá a **Northwind Print** kifejezésre a **Kiadások** nézetben. Amikor a **Jelenlegi mappa** van kiválasztva, a Meron a **Nyugták** és a **Számlák** mappában is keres. Válassza az **Összes mappa** lehetőséget, ha a két fiók többi mappájában is keresni szeretne.
+
+### Új levelek ellenőrzése
+
+Frissítse a nézetet, hogy egyszerre ellenőrizze az összes benne lévő mappát. Egy mappa hozzáadása a nézethez nem változtatja meg a háttérszinkronizálási és értesítési beállításait. Értesítésekhez nyissa meg a mappa menüjét a saját fiókjában, és válassza az **Értesítés új levelekről** lehetőséget.
+
+</PostSection>
+
+<PostSection id="manage-a-view">
+
+## Nézet kezelése
+
+Asztali gépen kattintson jobb gombbal a nézetre az oldalsávon. Mobilon nyissa meg a nézetet, és koppintson a **⋯** ikonra.
+
+- A **Nézet szerkesztése** segítségével átnevezheti a nézetet, vagy módosíthatja, mely mappákat tartalmazza.
+- A **Nézet törlése** eltávolítja a nézetet, miközben minden mappa és üzenet érintetlen marad.
+- Az **Összes megjelölése olvasottként** a kiválasztott mappák összes üzenetét olvasottnak jelöli, beleértve azokat is, amelyek még nem töltődtek be a listába.
+
+A nézetek sorrendjének módosításához húzza őket a kívánt helyre az asztali oldalsávon. A mobilalkalmazás ezt a sorrendet követi.
+
+Ha átnevez egy mappát a Meronban, a neve minden nézetben frissül. Ha töröl egy mappát, az minden nézetből eltűnik.
+
+</PostSection>
+
+<PostSection>
+
+## Nézetek szinkronizálása eszközök között
+
+Minden eszközön nyissa meg a **Beállítások → Szinkronizálás** menüt, és kapcsolja be az **Alkalmazásbeállítások** opciót a **Mit szinkronizáljon ezen az eszközön** rész alatt. Ez az általános beállításokat, a Kanban-táblákat és a kitűzött névjegyeket is szinkronizálja.
+
+Minden eszköz csak az ott hozzáadott fiókok mappáit jeleníti meg. Ha például a telefonján csak a Személyes fiók van beállítva, a **Kiadások** nézet csak a **Nyugták** mappát mutatja. Ha hozzáadja a Stúdió fiókot, a **Számlák** is megjelenik. A **Helyi mappák** alatti mappák az eredeti számítógépen maradnak.
+
+</PostSection>

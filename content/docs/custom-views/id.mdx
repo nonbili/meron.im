@@ -1,0 +1,85 @@
+---
+title: "Tampilan kustom"
+summary: "Baca email dari folder pilihan dalam satu daftar, bahkan saat folder tersebut berasal dari akun yang berbeda."
+section: "Email"
+order: 2
+---
+
+<PostSection>
+
+Jika Anda menyimpan kuitansi di akun Pribadi dan faktur di akun Studio, Anda dapat meninjau keduanya dalam satu tampilan **Pengeluaran**. Meron menyusun pesan berdasarkan tanggal dan melabeli setiap pesan dengan nama foldernya.
+
+Kotak masuk terpadu menggabungkan semua kotak masuk Anda. Tampilan kustom hanya menyertakan folder yang Anda pilih, dari satu akun atau beberapa akun. Anda dapat membuat tampilan di desktop, Android, dan iOS.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="Tampilan Pengeluaran yang menampilkan pesan dari Kuitansi dan Faktur bersama-sama, masing-masing diberi label foldernya"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Membuat tampilan
+
+1. Di desktop, pilih **Lainnya → Tampilan baru** di bilah sisi atau bilah judul. Di ponsel, buka laci navigasi lalu ketuk **+** di samping **Tampilan**.
+2. Ganti **Tampilan kustom** dengan nama pilihan Anda, misalnya **Pengeluaran**.
+3. Pilih folder yang ingin Anda lihat bersama. Untuk contoh ini, pilih **Kuitansi** di bawah **Pribadi** dan **Faktur** di bawah **Studio**.
+4. Pilih **Selesai**. Meron akan membuka tampilan baru tersebut.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-editor.webp"
+  darkSrc="/screenshots/docs/custom-views-editor-dark.webp"
+  alt="Dialog Tampilan baru dengan nama Pengeluaran, Kuitansi dipilih di bawah Pribadi dan Faktur dipilih di bawah Studio"
+  width={2560}
+  height={1600}
+/>
+
+Pilih setiap subfolder yang ingin Anda sertakan, meskipun Anda sudah memilih folder induknya. Umpan RSS tidak dapat ditambahkan ke tampilan.
+
+</PostSection>
+
+<PostSection>
+
+## Membaca dan mencari email
+
+Buka **Pengeluaran** dari bilah sisi desktop atau laci navigasi ponsel, di atas papan Kanban Anda. Lencana menampilkan jumlah total pesan belum dibaca dari kedua folder. Pada contoh di atas, dua kuitansi belum dibaca dan satu faktur belum dibaca berjumlah **3**. Jika suatu percakapan mencakup kedua folder, percakapan tersebut dapat muncul satu kali di bawah masing-masing label folder.
+
+Tampilan tidak memindahkan atau menyalin email. Jika Anda mengarsipkan atau menghapus faktur Northwind Print di **Pengeluaran**, pesan tersebut juga hilang dari folder **Faktur**. Untuk berhenti menampilkan faktur di tampilan sambil tetap menyimpan pesannya, [edit tampilan](#manage-a-view) lalu hapus centang **Faktur**.
+
+Untuk menemukan faktur cetak di atas, cari **Northwind Print** di **Pengeluaran**. Dengan **Folder saat ini** dipilih, Meron mencari di **Kuitansi** dan **Faktur**. Pilih **Semua folder** untuk menyertakan folder lain di kedua akun tersebut.
+
+### Memeriksa email baru
+
+Segarkan tampilan untuk memeriksa semua foldernya sekaligus. Menambahkan folder ke tampilan tidak mengubah pengaturan sinkronisasi latar belakang maupun notifikasinya. Untuk mendapatkan pemberitahuan, buka menu folder di akunnya sendiri lalu pilih **Beri tahu tentang email baru**.
+
+</PostSection>
+
+<PostSection id="manage-a-view">
+
+## Mengelola tampilan
+
+Di desktop, klik kanan tampilan di bilah sisi. Di ponsel, buka tampilan lalu ketuk **⋯**.
+
+- **Edit tampilan** memungkinkan Anda mengganti nama tampilan atau mengubah folder yang disertakan.
+- **Hapus tampilan** menghapus tampilan tanpa mengubah folder maupun pesan di dalamnya.
+- **Tandai semua telah dibaca** menandai setiap pesan di folder yang dipilih sebagai telah dibaca, termasuk pesan yang belum dimuat di daftar.
+
+Untuk mengubah urutan tampilan Anda, seret tampilan tersebut di bilah sisi desktop. Versi ponsel akan mengikuti urutan tersebut.
+
+Mengganti nama folder di Meron akan memperbarui namanya di setiap tampilan. Menghapus folder akan menghapusnya dari setiap tampilan.
+
+</PostSection>
+
+<PostSection>
+
+## Menyinkronkan tampilan di semua perangkat
+
+Di setiap perangkat, buka **Pengaturan → Sinkronisasi** lalu aktifkan **Pengaturan aplikasi** di bawah **Yang disinkronkan di perangkat ini**. Pengaturan ini juga menyinkronkan preferensi umum, papan Kanban, dan kontak yang disematkan.
+
+Setiap perangkat hanya menampilkan folder dari akun yang sudah Anda tambahkan di perangkat tersebut. Misalnya, jika ponsel Anda hanya memiliki akun Pribadi, **Pengeluaran** hanya menampilkan **Kuitansi**. Tambahkan akun Studio, dan **Faktur** juga akan muncul. Folder di bawah **Folder Lokal** tetap berada di komputer asalnya.
+
+</PostSection>

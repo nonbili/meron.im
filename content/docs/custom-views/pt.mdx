@@ -1,0 +1,85 @@
+---
+title: "Vistas personalizadas"
+summary: "Leia correio de pastas selecionadas numa única lista, mesmo quando as pastas pertencem a contas diferentes."
+section: "Correio"
+order: 2
+---
+
+<PostSection>
+
+Se guarda recibos na sua conta Pessoal e faturas na sua conta Estúdio, pode consultar ambos numa única vista **Despesas**. O Meron apresenta as mensagens por data e identifica cada uma com a respetiva pasta.
+
+A caixa de entrada unificada combina as suas caixas de entrada. Uma vista personalizada inclui apenas as pastas que escolher, de uma conta ou de várias. Pode criar vistas no computador, Android e iOS.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="Vista Despesas a mostrar mensagens de Recibos e Faturas em conjunto, cada uma identificada com a respetiva pasta"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Criar uma vista
+
+1. No computador, escolha **Mais → Nova vista** na barra lateral ou na barra de título. No telemóvel, abra o menu de navegação e toque em **+** junto a **Vistas**.
+2. Substitua **Vista personalizada** por um nome, como **Despesas**.
+3. Selecione as pastas que pretende ver em conjunto. Para este exemplo, selecione **Recibos** em **Pessoal** e **Faturas** em **Estúdio**.
+4. Escolha **Concluído**. O Meron abre a nova vista.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-editor.webp"
+  darkSrc="/screenshots/docs/custom-views-editor-dark.webp"
+  alt="Caixa de diálogo Nova vista com Despesas como nome, Recibos selecionado em Pessoal e Faturas selecionado em Estúdio"
+  width={2560}
+  height={1600}
+/>
+
+Selecione cada subpasta que pretende incluir, mesmo que já tenha selecionado a pasta principal. Os feeds RSS não podem ser adicionados a uma vista.
+
+</PostSection>
+
+<PostSection>
+
+## Ler e pesquisar correio
+
+Abra **Despesas** a partir da barra lateral no computador ou do menu de navegação no telemóvel, acima dos seus quadros Kanban. O indicador mostra o total de mensagens não lidas nas duas pastas. No exemplo acima, dois recibos por ler e uma fatura por ler somam **3**. Se uma conversa abranger ambas as pastas, pode aparecer uma vez com a etiqueta de cada pasta.
+
+Uma vista não move nem copia correio. Se arquivar ou eliminar a fatura da Northwind Print em **Despesas**, esta também sai da pasta **Faturas**. Para deixar de mostrar faturas na vista mantendo as mensagens, [edite a vista](#manage-a-view) e desmarque **Faturas**.
+
+Para encontrar a fatura de impressão mostrada acima, pesquise **Northwind Print** em **Despesas**. Com **Pasta atual** selecionada, o Meron pesquisa tanto em **Recibos** como em **Faturas**. Escolha **Todas as pastas** para incluir outras pastas dessas duas contas.
+
+### Verificar novo correio
+
+Atualize a vista para verificar todas as suas pastas de uma só vez. Adicionar uma pasta a uma vista mantém inalteradas as respetivas definições de sincronização em segundo plano e de notificações. Para receber alertas, abra o menu da pasta na sua própria conta e escolha **Notificar sobre novo correio**.
+
+</PostSection>
+
+<PostSection id="manage-a-view">
+
+## Gerir uma vista
+
+No computador, clique com o botão direito na vista na barra lateral. No telemóvel, abra a vista e toque em **⋯**.
+
+- **Editar vista** permite-lhe mudar o nome da vista ou alterar as pastas que inclui.
+- **Eliminar vista** remove a vista e mantém intactas todas as pastas e mensagens.
+- **Marcar todas como lidas** marca como lidas todas as mensagens nas pastas selecionadas, incluindo as que ainda não foram carregadas na lista.
+
+Para alterar a ordem das suas vistas, arraste-as na barra lateral do computador. O telemóvel segue essa ordem.
+
+Mudar o nome de uma pasta no Meron atualiza o nome em todas as vistas. Eliminar uma pasta remove-a de todas as vistas.
+
+</PostSection>
+
+<PostSection>
+
+## Sincronizar vistas entre dispositivos
+
+Em cada dispositivo, abra **Configurações → Sincronização** e ative **Definições da aplicação** em **O que sincronizar neste dispositivo**. Isto também sincroniza as preferências gerais, os quadros Kanban e os contactos afixados.
+
+Cada dispositivo mostra apenas as pastas das contas que tiver adicionado nele. Por exemplo, se o seu telemóvel tiver apenas a conta Pessoal, **Despesas** mostra apenas **Recibos**. Adicione a conta Estúdio e **Faturas** também aparece. As pastas em **Pastas locais** permanecem no computador original.
+
+</PostSection>

@@ -1,0 +1,85 @@
+---
+title: "自定义视图"
+summary: "在一个列表中集中阅读所选文件夹的邮件，即使这些文件夹属于不同账号。"
+section: "邮件"
+order: 2
+---
+
+<PostSection>
+
+如果你在个人账号中保存收据、在工作室账号中保存发票，可以将两者合并到一个<Strong>支出</Strong>视图中统一查看。Meron 会按日期排列邮件，并为每封邮件标明所属文件夹。
+
+统一收件箱用于合并各个账号的收件箱，而自定义视图只包含你从单个或多个账号中选定的文件夹。你可以在桌面端、Android 和 iOS 上创建视图。
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="支出视图同时显示来自收据和发票文件夹的邮件，每封邮件都标有所属文件夹"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 创建视图
+
+1. 在桌面端，从侧边栏或标题栏选择<Strong>更多 → 新建视图</Strong>。在移动端，打开导航抽屉，点击<Strong>视图</Strong>旁的<Strong>+</Strong>。
+2. 将<Strong>自定义视图</Strong>替换为新名称，例如<Strong>支出</Strong>。
+3. 选择你想合并查看的文件夹。在本例中，选择<Strong>个人</Strong>下的<Strong>收据</Strong>和<Strong>工作室</Strong>下的<Strong>发票</Strong>。
+4. 选择<Strong>完成</Strong>，Meron 会随即打开新视图。
+
+<BlogImage
+  src="/screenshots/docs/custom-views-editor.webp"
+  darkSrc="/screenshots/docs/custom-views-editor-dark.webp"
+  alt="新建视图对话框，名称为支出，已选择个人下的收据和工作室下的发票"
+  width={2560}
+  height={1600}
+/>
+
+即使已经选中了父文件夹，也需要逐个勾选要包含的子文件夹。RSS 订阅源无法添加到视图中。
+
+</PostSection>
+
+<PostSection>
+
+## 阅读与搜索邮件
+
+在桌面端侧边栏或移动端导航抽屉中，于看板上方打开<Strong>支出</Strong>。角标会显示两个文件夹的未读邮件总数。在上面的示例中，两封未读收据和一封未读发票合计显示为<Strong>3</Strong>。如果某段会话同时跨越两个文件夹，它可能会在两个文件夹标签下各出现一次。
+
+视图不会移动或复制邮件。如果你在<Strong>支出</Strong>中归档或删除了 Northwind Print 的发票，该邮件也会从<Strong>发票</Strong>文件夹中移除。如果只想不再在视图中显示发票但保留原邮件，请[编辑视图](#manage-a-view)并取消勾选<Strong>发票</Strong>。
+
+要查找上面提到的印刷发票，可以在<Strong>支出</Strong>中搜索<Strong>Northwind Print</Strong>。选中<Strong>当前文件夹</Strong>时，Meron 会同时搜索<Strong>收据</Strong>和<Strong>发票</Strong>。选择<Strong>所有文件夹</Strong>则会将这两个账号中的其他文件夹也纳入搜索范围。
+
+### 检查新邮件
+
+刷新视图即可一次性检查其中包含的所有文件夹。将文件夹添加到视图不会更改其后台同步和通知设置。如需接收提醒，请在原账号中打开该文件夹的菜单，然后选择<Strong>新邮件通知</Strong>。
+
+</PostSection>
+
+<PostSection id="manage-a-view">
+
+## 管理视图
+
+在桌面端，右键点击侧边栏中的视图。在移动端，打开该视图后点击<Strong>⋯</Strong>。
+
+- <Strong>编辑视图</Strong>可以重命名视图或更改其中包含的文件夹。
+- <Strong>删除视图</Strong>只会移除视图本身，所有文件夹和邮件都会保留。
+- <Strong>全部标记为已读</Strong>会将所选文件夹中的所有邮件标记为已读，包括尚未加载到列表中的邮件。
+
+如需调整视图顺序，可在桌面端侧边栏中拖动排序，移动端会同步遵循该顺序。
+
+在 Meron 中重命名文件夹后，所有视图中的名称都会同步更新；删除文件夹后，它也会从所有视图中移除。
+
+</PostSection>
+
+<PostSection>
+
+## 跨设备同步视图
+
+在每台设备上打开<Strong>设置 → 同步</Strong>，并在<Strong>此设备上要同步的内容</Strong>下开启<Strong>应用设置</Strong>。这也会同时同步常规偏好设置、看板和置顶联系人。
+
+每台设备仅显示当前设备上已添加账号的文件夹。例如，如果手机上只添加了个人账号，<Strong>支出</Strong>视图就只会显示<Strong>收据</Strong>；添加工作室账号后，<Strong>发票</Strong>也会随之出现。<Strong>本地文件夹</Strong>下的文件夹仅保留在原来的电脑上。
+
+</PostSection>

@@ -1,0 +1,85 @@
+---
+title: "Eigene Ansichten"
+summary: "Lesen Sie E-Mails aus ausgewählten Ordnern in einer einzigen Liste – auch wenn die Ordner zu verschiedenen Konten gehören."
+section: "E-Mail"
+order: 2
+---
+
+<PostSection>
+
+Wenn Sie Belege in Ihrem Privat-Konto und Rechnungen in Ihrem Studio-Konto aufbewahren, können Sie beides gemeinsam in einer Ansicht **Ausgaben** prüfen. Meron sortiert die Nachrichten nach Datum und versieht jede Nachricht mit dem Namen ihres Ordners.
+
+Der gemeinsame Posteingang fasst Ihre Posteingänge zusammen. Eine eigene Ansicht enthält hingegen nur die Ordner, die Sie selbst auswählen – aus einem oder mehreren Konten. Sie können Ansichten auf Desktop, Android und iOS erstellen.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="Ansicht Ausgaben mit Nachrichten aus Belege und Rechnungen in einer gemeinsamen Liste, jeweils mit ihrem Ordner gekennzeichnet"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Eine Ansicht erstellen
+
+1. Wählen Sie auf dem Desktop in der Seitenleiste oder Titelleiste **Mehr → Neue Ansicht**. Öffnen Sie auf Mobilgeräten das Navigationsmenü und tippen Sie neben **Ansichten** auf **+**.
+2. Ersetzen Sie **Eigene Ansicht** durch einen Namen, zum Beispiel **Ausgaben**.
+3. Wählen Sie die Ordner aus, die Sie gemeinsam sehen möchten. In diesem Beispiel wählen Sie **Belege** unter **Privat** und **Rechnungen** unter **Studio**.
+4. Wählen Sie **Fertig**. Meron öffnet die neue Ansicht.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-editor.webp"
+  darkSrc="/screenshots/docs/custom-views-editor-dark.webp"
+  alt="Dialog Neue Ansicht mit Ausgaben als Name, Belege unter Privat und Rechnungen unter Studio ausgewählt"
+  width={2560}
+  height={1600}
+/>
+
+Wählen Sie jeden Unterordner einzeln aus, den Sie einbeziehen möchten – auch dann, wenn der übergeordnete Ordner bereits ausgewählt ist. RSS-Feeds können nicht zu einer Ansicht hinzugefügt werden.
+
+</PostSection>
+
+<PostSection>
+
+## E-Mails lesen und durchsuchen
+
+Öffnen Sie **Ausgaben** in der Seitenleiste auf dem Desktop oder im Navigationsmenü auf Mobilgeräten, oberhalb Ihrer Kanban-Boards. Der Zähler zeigt die Gesamtzahl ungelesener Nachrichten aus beiden Ordnern. Im Beispiel oben ergeben zwei ungelesene Belege und eine ungelesene Rechnung zusammen **3**. Wenn sich eine Konversation über beide Ordner erstreckt, kann sie einmal unter jedem Ordnernamen erscheinen.
+
+Eine Ansicht verschiebt oder kopiert keine E-Mails. Wenn Sie die Rechnung von Northwind Print in **Ausgaben** archivieren oder löschen, wird sie auch aus dem Ordner **Rechnungen** entfernt. Wenn Rechnungen nicht mehr in der Ansicht erscheinen sollen, die Nachrichten aber erhalten bleiben sollen, können Sie [die Ansicht bearbeiten](#manage-a-view) und **Rechnungen** abwählen.
+
+Um die oben gezeigte Druckrechnung zu finden, suchen Sie in **Ausgaben** nach **Northwind Print**. Wenn **Aktueller Ordner** ausgewählt ist, durchsucht Meron sowohl **Belege** als auch **Rechnungen**. Wählen Sie **Alle Ordner**, um auch weitere Ordner dieser beiden Konten einzubeziehen.
+
+### Nach neuen E-Mails suchen
+
+Aktualisieren Sie die Ansicht, um alle enthaltenen Ordner gleichzeitig abzurufen. Das Hinzufügen eines Ordners zu einer Ansicht ändert nichts an dessen Einstellungen für Hintergrundsynchronisierung und Benachrichtigungen. Um Benachrichtigungen zu erhalten, öffnen Sie das Menü des Ordners in seinem eigenen Konto und wählen Sie **Über neue E-Mails benachrichtigen**.
+
+</PostSection>
+
+<PostSection id="manage-a-view">
+
+## Eine Ansicht verwalten
+
+Klicken Sie auf dem Desktop mit der rechten Maustaste auf die Ansicht in der Seitenleiste. Öffnen Sie auf Mobilgeräten die Ansicht und tippen Sie auf **⋯**.
+
+- Mit **Ansicht bearbeiten** können Sie die Ansicht umbenennen oder ändern, welche Ordner sie enthält.
+- Mit **Ansicht löschen** entfernen Sie die Ansicht, während alle Ordner und Nachrichten unverändert bleiben.
+- Mit **Alle als gelesen markieren** werden alle Nachrichten in den ausgewählten Ordnern als gelesen markiert – auch Nachrichten, die noch nicht in die Liste geladen wurden.
+
+Um die Reihenfolge Ihrer Ansichten zu ändern, ziehen Sie sie in der Desktop-Seitenleiste an die gewünschte Position. Auf Mobilgeräten wird diese Reihenfolge übernommen.
+
+Wenn Sie einen Ordner in Meron umbenennen, wird sein Name in jeder Ansicht aktualisiert. Wenn Sie einen Ordner löschen, wird er aus jeder Ansicht entfernt.
+
+</PostSection>
+
+<PostSection>
+
+## Ansichten geräteübergreifend synchronisieren
+
+Öffnen Sie auf jedem Gerät **Einstellungen → Synchronisierung** und aktivieren Sie **App-Einstellungen** unter **Auf diesem Gerät zu synchronisieren**. Dadurch werden auch allgemeine Einstellungen, Kanban-Boards und angepinnte Kontakte synchronisiert.
+
+Jedes Gerät zeigt nur die Ordner der Konten an, die dort eingerichtet sind. Wenn auf Ihrem Smartphone beispielsweise nur das Privat-Konto eingerichtet ist, zeigt **Ausgaben** nur **Belege**. Sobald Sie das Studio-Konto hinzufügen, erscheinen auch **Rechnungen**. Ordner unter **Lokale Ordner** bleiben auf dem ursprünglichen Computer.
+
+</PostSection>

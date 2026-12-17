@@ -1,0 +1,85 @@
+---
+title: "Anpassade vyer"
+summary: "Läs e-post från valda mappar i en gemensam lista, även när mapparna tillhör olika konton."
+section: "E-post"
+order: 2
+---
+
+<PostSection>
+
+Om du sparar kvitton i ditt Privata konto och fakturor i ditt Studio-konto kan du granska båda i en gemensam vy för **Utgifter**. Meron listar meddelandena efter datum och märker varje meddelande med dess mapp.
+
+Samlad inkorg kombinerar dina inkorgar. En anpassad vy innehåller bara de mappar du väljer, från ett konto eller flera. Du kan skapa vyer på dator, Android och iOS.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="Vyn Utgifter som visar meddelanden från Kvitton och Fakturor tillsammans, vart och ett märkt med sin mapp"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Skapa en vy
+
+1. På datorn väljer du **Mer → Ny vy** i sidofältet eller namnlisten. På mobilen öppnar du navigeringsmenyn och trycker på **+** bredvid **Vyer**.
+2. Ersätt **Anpassad vy** med ett namn, till exempel **Utgifter**.
+3. Välj de mappar du vill se tillsammans. I det här exemplet väljer du **Kvitton** under **Privat** och **Fakturor** under **Studio**.
+4. Välj **Klar**. Meron öppnar den nya vyn.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-editor.webp"
+  darkSrc="/screenshots/docs/custom-views-editor-dark.webp"
+  alt="Dialogrutan Ny vy med Utgifter som namn, Kvitton markerad under Privat och Fakturor markerad under Studio"
+  width={2560}
+  height={1600}
+/>
+
+Välj varje undermapp du vill ta med, även om du har valt dess överordnade mapp. RSS-flöden kan inte läggas till i en vy.
+
+</PostSection>
+
+<PostSection>
+
+## Läs och sök i e-post
+
+Öppna **Utgifter** från sidofältet på datorn eller navigeringsmenyn på mobilen, ovanför dina Kanban-tavlor. Brickan visar det totala antalet olästa meddelanden i båda mapparna. I exemplet ovan blir två olästa kvitton och en oläst faktura tillsammans **3**. Om en konversation finns i båda mapparna kan den visas en gång under varje mappetikett.
+
+En vy flyttar eller kopierar inte e-post. Om du arkiverar eller tar bort fakturan från Northwind Print i **Utgifter** försvinner den även från mappen **Fakturor**. För att sluta visa fakturor i vyn men behålla meddelandena, [redigera vyn](#manage-a-view) och avmarkera **Fakturor**.
+
+För att hitta tryckerifakturan som visas ovan söker du efter **Northwind Print** i **Utgifter**. Med **Aktuell mapp** valt söker Meron i både **Kvitton** och **Fakturor**. Välj **Alla mappar** för att ta med andra mappar i de två kontona.
+
+### Kontrollera om det finns ny e-post
+
+Uppdatera vyn för att kontrollera alla dess mappar på en gång. Att lägga till en mapp i en vy ändrar inte dess inställningar för bakgrundssynkronisering eller aviseringar. För att få aviseringar öppnar du mappens meny i dess eget konto och väljer **Avisera om ny e-post**.
+
+</PostSection>
+
+<PostSection id="manage-a-view">
+
+## Hantera en vy
+
+På datorn högerklickar du på vyn i sidofältet. På mobilen öppnar du vyn och trycker på **⋯**.
+
+- **Redigera vy** låter dig byta namn på vyn eller ändra vilka mappar den innehåller.
+- **Ta bort vy** tar bort vyn och lämnar alla mappar och meddelanden orörda.
+- **Markera alla som lästa** markerar varje meddelande i de valda mapparna som läst, inklusive meddelanden som ännu inte har lästs in i listan.
+
+För att ändra ordningen på dina vyer drar du dem i sidofältet på datorn. Mobilen följer den ordningen.
+
+Om du byter namn på en mapp i Meron uppdateras namnet i varje vy. Om du tar bort en mapp tas den bort från varje vy.
+
+</PostSection>
+
+<PostSection>
+
+## Synkronisera vyer mellan enheter
+
+På varje enhet öppnar du **Inställningar → Synkronisering** och aktiverar **Appinställningar** under **Vad som ska synkroniseras på den här enheten**. Det synkroniserar även allmänna inställningar, Kanban-tavlor och fästa kontakter.
+
+Varje enhet visar bara mappar från konton som du har lagt till där. Om din telefon till exempel bara har kontot Privat visar **Utgifter** bara **Kvitton**. Lägg till kontot Studio så dyker **Fakturor** också upp. Mappar under **Lokala mappar** stannar på sin ursprungliga dator.
+
+</PostSection>

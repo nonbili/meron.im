@@ -121,7 +121,7 @@
   "privacy.changes.body2": "Privaatsusküsimuste või Nonbiliga jagatud andmeid puudutavate taotluste korral võtke ühendust aadressil {emailLink}.",
   "docs.eyebrow": "Dokumentatsioon",
   "docs.subtitle": "Juhendid, mis aitavad Meronist arvutis ja mobiilis maksimumi võtta.",
-  "docs.readGuide": "Loe juhendit",
+  "docs.readMore": "Loe edasi",
   "docs.allDocs": "Kõik dokumendid",
   "donate.title": "Anneta",
   "donate.intro": "Meron on tasuta ja avatud lähtekoodiga. Annetused aitavad katta hoolduse, turvaparanduste ja uute funktsioonide kulusid. Abiks on iga summa.",

@@ -49,9 +49,12 @@ export function DonatePage({ locale = defaultLocale }: { locale?: Locale }) {
             })}
           </ul>
 
-          <p className="mt-10 text-muted">
+          <p className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-muted">
             <Link href={localizePath("/docs/contributing", locale)} className="text-accent hover:underline">
               {t("donate.contribute")}
+            </Link>
+            <Link href={localizePath("/docs/about", locale)} className="text-accent hover:underline">
+              {t("donate.about")}
             </Link>
           </p>
         </div>

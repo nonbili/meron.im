@@ -20,13 +20,16 @@ export type DocSection = {
 
 const contentDirectory = path.join(process.cwd(), "content/docs");
 
-// Sections shown first, by their English name. The rest follow alphabetically.
+// Sections shown first and last, by their English name. The rest follow alphabetically in between.
 const leadingSections = ["Mail", "Calendar and tasks"];
+const trailingSections = ["Community", "About"];
 
 function compareSections(a: string, b: string): number {
   const rank = (section: string) => {
-    const index = leadingSections.indexOf(section);
-    return index === -1 ? leadingSections.length : index;
+    const leading = leadingSections.indexOf(section);
+    if (leading !== -1) return leading;
+    const trailing = trailingSections.indexOf(section);
+    return trailing === -1 ? leadingSections.length : leadingSections.length + 1 + trailing;
   };
   return rank(a) - rank(b) || a.localeCompare(b);
 }

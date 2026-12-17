@@ -120,13 +120,14 @@
   "terms.title": "Terms of Service",
   "terms.lastUpdated": "Last updated: June 14, 2026",
   "docs.eyebrow": "Documentation",
-  "docs.subtitle": "Reference guides for getting the most out of Meron on desktop and mobile.",
-  "docs.readGuide": "Read guide",
+  "docs.subtitle": "How to use Meron on any device, how to help, and what it stands for.",
+  "docs.readMore": "Read more",
   "docs.allDocs": "All docs",
   "donate.title": "Donate",
-  "donate.intro": "Meron is free and open source. Donations help pay for maintenance, security fixes, and new features. Any amount helps.",
+  "donate.intro": "Meron is free, open source, and local-first, built in the open by the community that uses it. Donations help pay for maintenance, security fixes, and new features. Any amount helps.",
   "donate.monthlyOrOnce": "Monthly or one-time",
   "donate.monthly": "Monthly",
   "donate.once": "One-time",
-  "donate.contribute": "See other ways to contribute"
+  "donate.contribute": "See other ways to contribute",
+  "donate.about": "Read about Meron’s mission"
 }

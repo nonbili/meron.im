@@ -58,7 +58,7 @@ export function DocsIndex({ locale = defaultLocale }: { locale?: Locale }) {
                           </p>
                         </div>
                         <div className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
-                          {t("docs.readGuide")}
+                          {t("docs.readMore")}
                           <ArrowRight
                             size={15}
                             aria-hidden="true"

@@ -4,6 +4,8 @@
 # next.js
 /.next/
 /out/
+/dist/
+/.vinext/
 
 # production
 /build

@@ -1,4 +1,6 @@
 #:schema node_modules/wrangler/config-schema.json
+# Not named wrangler.toml: vinext would then expect a Cloudflare Worker build
+# instead of this static export.
 name = "meron-im"
 compatibility_date = "2026-06-14"
 workers_dev = true
@@ -8,6 +10,6 @@ routes = [
 ]
 
 [assets]
-directory = "./out"
+directory = "./dist/client"
 not_found_handling = "404-page"
 html_handling = "auto-trailing-slash"

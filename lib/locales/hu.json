@@ -123,6 +123,7 @@
   "docs.subtitle": "Hogyan használd a Meront bármilyen eszközön, hogyan segíthetsz, és mit képvisel.",
   "docs.readMore": "Tovább olvasom",
   "docs.allDocs": "Összes útmutató",
+  "docs.editOnGitHub": "Oldal szerkesztése a GitHubon",
   "donate.title": "Támogatás",
   "donate.intro": "A Meron ingyenes, nyílt forráskódú és elsősorban helyben működik; nyíltan fejleszti az a közösség, amely használja. Az adományok a karbantartás, a biztonsági javítások és az új funkciók költségeit segítenek fedezni. Minden összeg számít.",
   "donate.monthlyOrOnce": "Havi vagy egyszeri",

@@ -123,6 +123,7 @@
   "docs.subtitle": "Comment utiliser Meron sur n'importe quel appareil, comment aider, et ce que Meron défend.",
   "docs.readMore": "Lire la suite",
   "docs.allDocs": "Toute la documentation",
+  "docs.editOnGitHub": "Modifier cette page sur GitHub",
   "donate.title": "Faire un don",
   "donate.intro": "Meron est gratuit, open source et local-first, développé ouvertement par la communauté qui l'utilise. Les dons aident à financer la maintenance, les correctifs de sécurité et les nouvelles fonctionnalités. Chaque montant compte.",
   "donate.monthlyOrOnce": "Mensuel ou ponctuel",

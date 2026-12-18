@@ -123,6 +123,7 @@
   "docs.subtitle": "Kā lietot Meron jebkurā ierīcē, kā palīdzēt un ko Meron pārstāv.",
   "docs.readMore": "Lasīt vairāk",
   "docs.allDocs": "Visa dokumentācija",
+  "docs.editOnGitHub": "Rediģēt šo lapu GitHub",
   "donate.title": "Ziedot",
   "donate.intro": "Meron ir bezmaksas, atvērtā pirmkoda un primāri lokāla lietotne, ko atklāti veido kopiena, kas to izmanto. Ziedojumi palīdz segt uzturēšanas, drošības labojumu un jaunu funkciju izmaksas. Noder jebkura summa.",
   "donate.monthlyOrOnce": "Ik mēnesi vai vienreiz",

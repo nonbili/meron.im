@@ -68,7 +68,7 @@ const readDoc = cache((slug: string, locale: Locale) => {
     section: data.section,
     order: data.order,
   };
-  return { doc, source: content };
+  return { doc, source: content, file: path.relative(process.cwd(), filename) };
 });
 
 export function getDocSource(slug: string, locale: Locale = defaultLocale) {

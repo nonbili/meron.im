@@ -123,6 +123,7 @@
   "docs.subtitle": "How to use Meron on any device, how to help, and what it stands for.",
   "docs.readMore": "Read more",
   "docs.allDocs": "All docs",
+  "docs.editOnGitHub": "Edit this page on GitHub",
   "donate.title": "Donate",
   "donate.intro": "Meron is free, open source, and local-first, built in the open by the community that uses it. Donations help pay for maintenance, security fixes, and new features. Any amount helps.",
   "donate.monthlyOrOnce": "Monthly or one-time",

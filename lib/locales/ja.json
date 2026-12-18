@@ -123,6 +123,7 @@
   "docs.subtitle": "あらゆるデバイスでの Meron の使い方、貢献の方法、そして Meron が大切にしていること。",
   "docs.readMore": "続きを読む",
   "docs.allDocs": "すべてのドキュメント",
+  "docs.editOnGitHub": "GitHub でこのページを編集",
   "donate.title": "寄付",
   "donate.intro": "Meronは無料のオープンソースで、ローカルファーストのソフトウェアです。使う人たちのコミュニティによって、オープンに開発されています。寄付は、保守、セキュリティ修正、新機能の開発に役立てられます。金額にかかわらず助けになります。",
   "donate.monthlyOrOnce": "毎月または1回のみ",

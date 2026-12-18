@@ -123,6 +123,7 @@
   "docs.subtitle": "어떤 기기에서든 Meron을 사용하는 방법, 기여하는 방법, 그리고 Meron이 추구하는 가치를 소개합니다.",
   "docs.readMore": "자세히 보기",
   "docs.allDocs": "모든 문서",
+  "docs.editOnGitHub": "GitHub에서 이 페이지 편집",
   "donate.title": "후원",
   "donate.intro": "Meron은 무료 오픈 소스이자 로컬 우선 앱으로, 사용하는 커뮤니티가 공개적으로 함께 만들어 갑니다. 후원금은 유지 관리, 보안 수정, 새로운 기능 개발에 쓰입니다. 금액에 상관없이 도움이 됩니다.",
   "donate.monthlyOrOnce": "매월 또는 일회성",

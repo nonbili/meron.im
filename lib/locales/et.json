@@ -123,6 +123,7 @@
   "docs.subtitle": "Kuidas kasutada Meronit mis tahes seadmes, kuidas aidata ja mille eest Meron seisab.",
   "docs.readMore": "Loe edasi",
   "docs.allDocs": "Kõik dokumendid",
+  "docs.editOnGitHub": "Muuda seda lehte GitHubis",
   "donate.title": "Anneta",
   "donate.intro": "Meron on tasuta, avatud lähtekoodiga ja töötab eelkõige sinu seadmes. Seda arendab avalikult kogukond, kes seda kasutab. Annetused aitavad katta hoolduse, turvaparanduste ja uute funktsioonide kulusid. Abiks on iga summa.",
   "donate.monthlyOrOnce": "Igakuine või ühekordne",

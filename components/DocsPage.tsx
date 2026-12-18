@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Pencil } from "lucide-react";
 import { Nav } from "./Nav";
 import { Footer } from "./Footer";
 import { DocsSidebar } from "./DocsSidebar";
@@ -8,11 +8,12 @@ import { sharedMdxComponents } from "./MdxComponents";
 import { compileMdx } from "@/lib/mdx";
 import { getDocSections, getDocSource } from "@/lib/docs";
 import { Locale, defaultLocale, getTranslations, localizePath } from "@/lib/i18n";
+import { SITE_REPO_URL } from "@/lib/site";
 
 export async function DocsPage({ slug, locale = defaultLocale }: { slug: string; locale?: Locale }) {
   const document = getDocSource(slug, locale);
   if (!document) notFound();
-  const { doc, source } = document;
+  const { doc, source, file } = document;
   const sections = getDocSections(locale);
   const { t } = getTranslations(locale);
   const Content = await compileMdx(source);
@@ -55,6 +56,18 @@ export async function DocsPage({ slug, locale = defaultLocale }: { slug: string;
             <div className="space-y-12 text-[16px] leading-relaxed text-muted/95">
               <Content components={sharedMdxComponents} />
             </div>
+
+            <footer className="mt-16 border-t border-border/60 pt-6">
+              <a
+                href={`${SITE_REPO_URL}/edit/main/${file}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-foreground"
+              >
+                <Pencil size={15} aria-hidden="true" />
+                {t("docs.editOnGitHub")}
+              </a>
+            </footer>
           </article>
         </div>
       </main>

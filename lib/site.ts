@@ -1,4 +1,5 @@
 export const GITHUB_URL = "https://github.com/nonbili/meron";
+export const SITE_REPO_URL = "https://github.com/nonbili/meron.im";
 export const RELEASES_URL = "https://github.com/nonbili/meron/releases";
 export const CONTACT_EMAIL = "hi@meron.im";
 

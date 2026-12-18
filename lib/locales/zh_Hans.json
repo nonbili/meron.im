@@ -123,6 +123,7 @@
   "docs.subtitle": "如何在任意设备上使用 Meron、如何参与帮助，以及 Meron 的理念。",
   "docs.readMore": "阅读更多",
   "docs.allDocs": "全部文档",
+  "docs.editOnGitHub": "在 GitHub 上编辑此页",
   "donate.title": "捐赠",
   "donate.intro": "Meron 免费、开源、本地优先，由使用它的社区公开协作开发。捐赠将用于日常维护、安全修复和新功能开发。金额不限，都有帮助。",
   "donate.monthlyOrOnce": "每月或单次",

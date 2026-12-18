@@ -1,0 +1,100 @@
+---
+title: "Foldery inteligentne"
+summary: "Czytaj pocztę z wybranych folderów na jednej liście, nawet jeśli foldery należą do różnych kont, i zapisz dla nich wyszukiwanie."
+section: "Poczta"
+order: 2
+---
+
+<PostSection>
+
+Jeśli przechowujesz paragony na koncie Prywatnym, a faktury na koncie Studio, możesz przeglądać oba rodzaje wiadomości w jednym folderze inteligentnym **Wydatki**. Meron wyświetla wiadomości według daty i oznacza każdą z nich nazwą jej folderu.
+
+Wspólna skrzynka odbiorcza łączy Twoje skrzynki odbiorcze. Folder inteligentny zawiera tylko wybrane przez Ciebie foldery — z jednego lub kilku kont — i może też zapamiętać wyszukiwanie, tak aby wyświetlać tylko pasującą do niego pocztę. Foldery inteligentne możesz tworzyć na komputerze, Androidzie i iOS.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="Folder inteligentny Wydatki wyświetlający razem wiadomości z folderów Paragony i Faktury, każdą z etykietą jej folderu"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Tworzenie folderu inteligentnego
+
+1. Na komputerze wybierz **Więcej → Dodaj folder inteligentny** na pasku bocznym lub pasku tytułu. Na urządzeniu mobilnym otwórz szufladę nawigacji i stuknij **+** obok sekcji **Foldery inteligentne**.
+2. Zastąp nazwę **Folder inteligentny** własną, na przykład **Wydatki**.
+3. Wybierz foldery, które chcesz widzieć razem. W tym przykładzie wybierz **Paragony** w koncie **Prywatne** oraz **Faktury** w koncie **Studio**.
+4. Wybierz **Gotowe**. Meron otworzy nowy folder inteligentny.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-editor.webp"
+  darkSrc="/screenshots/docs/custom-views-editor-dark.webp"
+  alt="Okno Dodaj folder inteligentny z nazwą Wydatki, wybranym folderem Paragony w koncie Prywatne oraz Faktury w koncie Studio"
+  width={2560}
+  height={1600}
+/>
+
+Zaznacz każdy podfolder, który chcesz uwzględnić, nawet jeśli zaznaczony jest jego folder nadrzędny. Kanałów RSS nie można dodawać do folderu inteligentnego.
+
+</PostSection>
+
+<PostSection>
+
+## Czytanie i wyszukiwanie poczty
+
+Otwórz **Wydatki** z paska bocznego na komputerze lub z szuflady nawigacji na urządzeniu mobilnym, nad swoimi tablicami Kanban. Plakietka pokazuje łączną liczbę nieprzeczytanych wiadomości w obu folderach. W powyższym przykładzie dwa nieprzeczytane paragony i jedna nieprzeczytana faktura dają razem **3**. Folder inteligentny z wyszukiwaniem nie wyświetla plakietki. Jeśli konwersacja obejmuje oba foldery, może pojawić się raz pod każdą etykietą folderu.
+
+Folder inteligentny nie przenosi ani nie kopiuje poczty. Jeśli zarchiwizujesz lub usuniesz fakturę z Northwind Print w folderze **Wydatki**, zniknie ona również z folderu **Faktury**. Aby przestać wyświetlać faktury w folderze inteligentnym bez usuwania wiadomości, [edytuj go](#manage) i odznacz **Faktury**.
+
+Aby znaleźć pokazaną wyżej fakturę za druk, wyszukaj **Northwind Print** w folderze **Wydatki**. Gdy wybrany jest **Bieżący folder**, Meron przeszukuje zarówno **Paragony**, jak i **Faktury**. Wybierz **Wszystkie foldery**, aby uwzględnić pozostałe foldery na tych dwóch kontach.
+
+### Sprawdzanie nowej poczty
+
+Odśwież folder inteligentny, aby sprawdzić wszystkie jego foldery naraz. Dodanie folderu do folderu inteligentnego nie zmienia jego ustawień synchronizacji w tle ani powiadomień. Aby otrzymywać powiadomienia, otwórz menu folderu na jego własnym koncie i wybierz **Powiadamiaj o nowej poczcie**.
+
+</PostSection>
+
+<PostSection id="searches">
+
+## Zapisywanie wyszukiwania
+
+Folder inteligentny może też zapamiętać wyszukiwanie. Wyświetla wtedy tylko te wiadomości z jego folderów, które do niego pasują. Na przykład folder inteligentny **Northwind** z wyszukiwaniem `from:northwind.example` i folderem **Faktury** wyświetla tylko faktury od Northwind.
+
+- Aby zapisać bieżące wyszukiwanie, otwórz opcje wyszukiwania przyciskiem z suwakami w polu wyszukiwania i wybierz **Zapisz jako folder inteligentny**. Na początek obejmuje on foldery, które przeszukało Twoje wyszukiwanie. Przed wybraniem **Gotowe** możesz dodać lub usunąć foldery.
+- Aby dodać wyszukiwanie do istniejącego folderu inteligentnego, [edytuj go](#manage) i wpisz wyszukiwanie pod jego nazwą. Na komputerze przycisk z suwakami obok wyszukiwania pozwala wypełnić je za pomocą formularza. Wyczyść wyszukiwanie, aby znów wyświetlać całą pocztę z folderów.
+
+Wyszukiwanie obejmuje tylko foldery należące do folderu inteligentnego, nawet jeśli wybrano **Wszystkie foldery**. Wyszukiwanie wewnątrz folderu inteligentnego dodatkowo zawęża jego wyniki. Obowiązuje w nim ta sama składnia co w polu wyszukiwania. Jeśli zmienisz nazwę tagu, każdy folder inteligentny, który go wyszukuje, również zostanie zaktualizowany.
+
+W folderze inteligentnym z wyszukiwaniem **Oznacz wszystkie jako przeczytane** oznacza tylko konwersacje załadowane na liście, tak jakby każda z nich została otwarta. Pozostała poczta w jego folderach pozostaje nieprzeczytana.
+
+</PostSection>
+
+<PostSection id="manage">
+
+## Zarządzanie folderem inteligentnym
+
+Na komputerze kliknij folder inteligentny prawym przyciskiem myszy na pasku bocznym. Na urządzeniu mobilnym otwórz go i stuknij **⋯**.
+
+- **Edytuj folder inteligentny** pozwala zmienić jego nazwę, zestaw uwzględnionych w nim folderów lub jego [wyszukiwanie](#searches).
+- **Usuń folder inteligentny** usuwa go, pozostawiając wszystkie foldery i wiadomości bez zmian.
+- **Oznacz wszystkie jako przeczytane** oznacza jako przeczytane wszystkie wiadomości w wybranych folderach, także te, które nie zostały jeszcze załadowane na liście. W przypadku folderu inteligentnego z wyszukiwaniem ta opcja nie jest dostępna w menu paska bocznego na komputerze; użyj wtedy menu listy.
+
+Aby zmienić kolejność folderów inteligentnych, przeciągnij je na pasku bocznym na komputerze. Aplikacja mobilna zachowuje tę kolejność.
+
+Zmiana nazwy folderu w Meron aktualizuje jego nazwę w każdym folderze inteligentnym. Usunięcie folderu usuwa go z każdego folderu inteligentnego.
+
+</PostSection>
+
+<PostSection>
+
+## Synchronizacja folderów inteligentnych między urządzeniami
+
+Na każdym urządzeniu otwórz **Ustawienia → Synchronizacja** i włącz **Ustawienia aplikacji** w sekcji **Co synchronizować na tym urządzeniu**. Synchronizuje to również ustawienia ogólne, tablice Kanban i przypięte kontakty.
+
+Każde urządzenie wyświetla tylko foldery z kont dodanych na tym urządzeniu. Na przykład jeśli na telefonie masz tylko konto Prywatne, folder **Wydatki** pokaże wyłącznie **Paragony**. Po dodaniu konta Studio pojawią się też **Faktury**. Foldery w sekcji **Foldery lokalne** pozostają na swoim oryginalnym komputerze.
+
+</PostSection>

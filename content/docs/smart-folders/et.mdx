@@ -1,0 +1,100 @@
+---
+title: "Nutikad kaustad"
+summary: "Loe valitud kaustade kirju ühes loendis, isegi kui kaustad kuuluvad erinevatele kontodele, ja salvesta neile otsing."
+section: "E-post"
+order: 2
+---
+
+<PostSection>
+
+Kui hoiad kviitungeid oma Isiklikul kontol ja arveid Stuudio kontol, saad mõlemat vaadata ühes nutikas kaustas **Kulud**. Meron järjestab kirjad kuupäeva järgi ja märgib iga kirja juurde selle kausta.
+
+Ühendatud postkast koondab sinu postkastid. Nutikas kaust sisaldab ainult sinu valitud kaustu ühelt või mitmelt kontolt ning võib hoida ka otsingut, nii et see kuvab ainult otsingule vastavaid kirju. Nutikaid kaustu saab luua arvutis, Androidis ja iOS-is.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="Nutikas kaust Kulud, kus kuvatakse koos kaustade Kviitungid ja Arved kirjad, igaüks oma kaustasildiga"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Nutika kausta loomine
+
+1. Arvutis vali külgribalt või tiitliribalt **Rohkem → Lisa nutikas kaust**. Mobiilis ava navigeerimissahtel ja puuduta **Nutikad kaustad** kõrval nuppu **+**.
+2. Asenda **Nutikas kaust** sobiva nimega, näiteks **Kulud**.
+3. Vali kaustad, mida soovid koos näha. Selles näites vali **Kviitungid** konto **Isiklik** alt ja **Arved** konto **Stuudio** alt.
+4. Vali **Tehtud**. Meron avab uue nutika kausta.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-editor.webp"
+  darkSrc="/screenshots/docs/custom-views-editor-dark.webp"
+  alt="Dialoogiaken Lisa nutikas kaust nimega Kulud, kus on valitud Kviitungid konto Isiklik alt ja Arved konto Stuudio alt"
+  width={2560}
+  height={1600}
+/>
+
+Vali eraldi iga alamkaust, mida soovid lisada, isegi kui oled valinud selle ülemkausta. RSS-vooge ei saa nutikasse kausta lisada.
+
+</PostSection>
+
+<PostSection>
+
+## Kirjade lugemine ja otsimine
+
+Ava **Kulud** arvuti külgribalt või mobiili navigeerimissahtlist oma Kanbani tahvlite kohalt. Märk näitab mõlema kausta lugemata kirjade koguarvu. Ülaltoodud näites annavad kaks lugemata kviitungit ja üks lugemata arve kokku **3**. Otsinguga nutikas kaust märki ei kuva. Kui vestlus ulatub mõlemasse kausta, võib see ilmuda kummagi kaustasildi all korra.
+
+Nutikas kaust ei teisalda ega kopeeri kirju. Kui arhiveerid või kustutad nutikas kaustas **Kulud** Northwind Printi arve, kaob see ka kaustast **Arved**. Kui soovid arved nutikast kaustast eemaldada ilma kirju kustutamata, [muuda seda](#manage) ja eemalda märge kaustalt **Arved**.
+
+Ülaltoodud trükiarve leidmiseks otsi kaustas **Kulud** sõna **Northwind Print**. Kui valitud on **Praegune kaust**, otsib Meron nii kaustast **Kviitungid** kui ka kaustast **Arved**. Vali **Kõik kaustad**, et kaasata ka nende kahe konto teised kaustad.
+
+### Uute kirjade kontrollimine
+
+Värskenda nutikat kausta, et kontrollida kõiki selle kaustu korraga. Kausta lisamine nutikasse kausta ei muuda selle taustasünkroonimise ega teavituste seadeid. Teavituste saamiseks ava kausta menüü selle enda kontol ja vali **Teavita uutest kirjadest**.
+
+</PostSection>
+
+<PostSection id="searches">
+
+## Otsingu salvestamine
+
+Nutikas kaust võib hoida ka otsingut. Siis kuvab see ainult neid oma kaustade kirju, mis otsingule vastavad. Näiteks nutikas kaust **Northwind**, millel on otsing `from:northwind.example` ja kaust **Arved**, kuvab ainult Northwindi arveid.
+
+- Parajasti tehtava otsingu salvestamiseks ava otsingukasti liugurite nupuga otsingu valikud ja vali **Salvesta nutika kaustana**. Alguses sisaldab see kaustu, kust sinu otsing otsis. Enne valikut **Tehtud** saad kaustu lisada või eemaldada.
+- Olemasolevale nutikale kaustale otsingu lisamiseks [muuda seda](#manage) ja sisesta otsing selle nime alla. Arvutis saad otsingu kõrval oleva liugurite nupuga otsingu vormi abil täita. Kustuta otsing, et kaustade kõik kirjad taas kuvataks.
+
+Otsing hõlmab ainult nutika kausta enda kaustu, isegi kui valitud on **Kõik kaustad**. Otsimine nutika kausta sees kitsendab selle tulemusi veelgi. Kasutusel on sama otsingusüntaks nagu otsingukastis. Kui nimetad sildi ümber, uuendatakse ka iga nutikat kausta, mis seda otsib.
+
+Otsinguga nutikas kaustas märgib **Märgi kõik loetuks** loetuks ainult loendisse laaditud vestlused, nagu oleksid igaühe avanud. Muud kirjad selle kaustades jäävad lugemata.
+
+</PostSection>
+
+<PostSection id="manage">
+
+## Nutika kausta haldamine
+
+Arvutis tee külgribal nutikal kaustal paremklõps. Mobiilis ava see ja puuduta **⋯**.
+
+- **Muuda nutikat kausta** võimaldab seda ümber nimetada, muuta, milliseid kaustu see sisaldab, või muuta selle [otsingut](#searches).
+- **Kustuta nutikas kaust** eemaldab selle ning jätab kõik kaustad ja kirjad puutumata.
+- **Märgi kõik loetuks** märgib loetuks kõik kirjad valitud kaustades, sealhulgas kirjad, mis pole veel loendisse laaditud. Otsinguga nutika kausta puhul seda arvuti külgriba menüüs ei pakuta; kasuta selle asemel loendi menüüd.
+
+Nutikate kaustade järjekorra muutmiseks lohista neid arvuti külgribal. Mobiilis järgitakse sama järjekorda.
+
+Kausta ümbernimetamine Meronis uuendab selle nime igas nutikas kaustas. Kausta kustutamine eemaldab selle igast nutikast kaustast.
+
+</PostSection>
+
+<PostSection>
+
+## Nutikate kaustade sünkroonimine seadmete vahel
+
+Ava igas seadmes **Seaded → Sünkroonimine** ja lülita jaotise **Mida selles seadmes sünkroonida** all sisse **Rakenduse seaded**. See sünkroonib ka üldised eelistused, Kanbani tahvlid ja kinnitatud kontaktid.
+
+Iga seade kuvab ainult sinna lisatud kontode kaustu. Näiteks kui sinu telefonis on ainult Isiklik konto, kuvab **Kulud** ainult kausta **Kviitungid**. Lisa Stuudio konto ja nähtavale ilmub ka kaust **Arved**. Jaotise **Kohalikud kaustad** all olevad kaustad jäävad oma algsesse arvutisse.
+
+</PostSection>

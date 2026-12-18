@@ -1,0 +1,100 @@
+---
+title: "Akıllı klasörler"
+summary: "Farklı hesaplara ait olsalar bile seçtiğiniz klasörlerdeki postaları tek bir listede okuyun ve bu klasörlerde bir aramayı kayıtlı tutun."
+section: "Posta"
+order: 2
+---
+
+<PostSection>
+
+Makbuzları Kişisel hesabınızda, faturaları ise Stüdyo hesabınızda tutuyorsanız her ikisini tek bir **Harcamalar** akıllı klasöründe inceleyebilirsiniz. Meron iletileri tarihe göre sıralar ve her birini kendi klasör adıyla etiketler.
+
+Birleşik gelen kutusu gelen kutularınızı bir araya getirir. Akıllı klasör ise tek bir hesaptan veya birden fazla hesaptan yalnızca seçtiğiniz klasörleri içerir; ayrıca bir aramayı kayıtlı tutarak yalnızca bu aramayla eşleşen postaları da listeleyebilir. Masaüstü, Android ve iOS cihazlarda akıllı klasör oluşturabilirsiniz.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="Makbuzlar ve Faturalar klasörlerindeki iletileri kendi klasör etiketleriyle birlikte gösteren Harcamalar akıllı klasörü"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Akıllı klasör oluşturma
+
+1. Masaüstünde kenar çubuğundan veya başlık çubuğundan **Daha fazla → Akıllı klasör ekle** yolunu seçin. Mobilde gezinme çekmecesini açın ve **Akıllı klasörler** başlığının yanındaki **+** düğmesine dokunun.
+2. **Akıllı klasör** yerine **Harcamalar** gibi bir ad yazın.
+3. Birlikte görmek istediğiniz klasörleri seçin. Bu örnek için **Kişisel** altında **Makbuzlar**, **Stüdyo** altında ise **Faturalar** klasörünü seçin.
+4. **Bitti** düğmesini seçin. Meron yeni akıllı klasörü açar.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-editor.webp"
+  darkSrc="/screenshots/docs/custom-views-editor-dark.webp"
+  alt="Adı Harcamalar olan, Kişisel altında Makbuzlar ve Stüdyo altında Faturalar klasörlerinin seçili olduğu Akıllı klasör ekle iletişim kutusu"
+  width={2560}
+  height={1600}
+/>
+
+Üst klasörünü seçmiş olsanız bile eklemek istediğiniz her alt klasörü ayrıca seçin. RSS akışları akıllı klasörlere eklenemez.
+
+</PostSection>
+
+<PostSection>
+
+## Postaları okuma ve arama
+
+Masaüstü kenar çubuğundan veya mobil gezinme çekmecesinden, Kanban panolarınızın hemen üzerindeki **Harcamalar** akıllı klasörünü açın. Rozet, her iki klasördeki toplam okunmamış ileti sayısını gösterir. Yukarıdaki örnekte iki okunmamış makbuz ve bir okunmamış fatura toplamda **3** eder. Arama içeren bir akıllı klasörde rozet gösterilmez. Bir yazışma her iki klasörde de yer alıyorsa her klasör etiketinin altında birer kez görünebilir.
+
+Akıllı klasör, postaları taşımaz veya kopyalamaz. **Harcamalar** içinde Northwind Print faturasını arşivler ya da silerseniz **Faturalar** klasöründen de kaldırılır. İletileri koruyarak faturaların akıllı klasörde listelenmesini durdurmak için [akıllı klasörü düzenleyin](#manage) ve **Faturalar** seçimini kaldırın.
+
+Yukarıda gösterilen baskı faturasını bulmak için **Harcamalar** içinde **Northwind Print** araması yapın. **Geçerli klasör** seçiliyken Meron hem **Makbuzlar** hem de **Faturalar** klasöründe arama yapar. Bu iki hesaptaki diğer klasörleri de dahil etmek için **Tüm klasörler** seçeneğini kullanın.
+
+### Yeni postaları denetleme
+
+Tüm klasörlerini aynı anda denetlemek için akıllı klasörü yenileyin. Bir klasörü akıllı klasöre eklemek, o klasörün arka plan eşitleme ve bildirim ayarlarını değiştirmez. Uyarı almak için klasörün kendi hesabındaki menüsünü açın ve **Yeni postaları bildir** seçeneğini seçin.
+
+</PostSection>
+
+<PostSection id="searches">
+
+## Bir aramayı kayıtlı tutma
+
+Akıllı klasör bir aramayı da kayıtlı tutabilir. Bu durumda yalnızca klasörlerindeki eşleşen iletileri listeler. Örneğin `from:northwind.example` aramasını ve **Faturalar** klasörünü içeren bir **Northwind** akıllı klasörü yalnızca Northwind’in faturalarını listeler.
+
+- Yaptığınız aramayı kaydetmek için arama kutusundaki kaydırıcı düğmesiyle arama seçeneklerini açın ve **Akıllı klasör olarak kaydet** seçeneğini seçin. Akıllı klasör, aramanızın baktığı klasörlerle başlar. **Bitti** düğmesini seçmeden önce klasör ekleyebilir veya kaldırabilirsiniz.
+- Mevcut bir akıllı klasöre arama eklemek için [akıllı klasörü düzenleyin](#manage) ve adının altına bir arama girin. Masaüstünde aramanın yanındaki kaydırıcı düğmesi, aramayı bir form üzerinden doldurur. Klasörlerdeki tüm postaları yeniden listelemek için aramayı temizleyin.
+
+**Tüm klasörler** seçili olsa bile arama yalnızca akıllı klasörün kendi klasörlerini kapsar. Akıllı klasörün içinde arama yapmak sonuçlarını daha da daraltır. Arama kutusuyla aynı arama söz dizimini kullanır. Bir etiketi yeniden adlandırırsanız o etiketi arayan akıllı klasörler de güncellenir.
+
+Arama içeren bir akıllı klasörde **Tümünü okundu olarak işaretle**, her birini açmışsınız gibi yalnızca listede yüklenmiş yazışmaları işaretler. Klasörlerindeki diğer postalar okunmamış olarak kalır.
+
+</PostSection>
+
+<PostSection id="manage">
+
+## Akıllı klasörü yönetme
+
+Masaüstünde kenar çubuğundaki akıllı klasöre sağ tıklayın. Mobilde akıllı klasörü açın ve **⋯** simgesine dokunun.
+
+- **Akıllı klasörü düzenle**, akıllı klasörü yeniden adlandırmanıza, içerdiği klasörleri veya [aramasını](#searches) değiştirmenize olanak tanır.
+- **Akıllı klasörü sil**, tüm klasörlere ve iletilere dokunmadan akıllı klasörü kaldırır.
+- **Tümünü okundu olarak işaretle**, listede henüz yüklenmemiş olanlar da dahil olmak üzere seçili klasörlerdeki tüm iletileri okundu olarak işaretler. Arama içeren bir akıllı klasörün masaüstü kenar çubuğu menüsünde bu seçenek bulunmaz; bunun yerine listenin menüsünü kullanın.
+
+Akıllı klasörlerinizin sırasını değiştirmek için masaüstü kenar çubuğunda sürükleyin. Mobil uygulama da bu sırayı izler.
+
+Meron’da bir klasörü yeniden adlandırdığınızda adı tüm akıllı klasörlerde güncellenir. Bir klasörü sildiğinizde tüm akıllı klasörlerden kaldırılır.
+
+</PostSection>
+
+<PostSection>
+
+## Akıllı klasörleri cihazlar arasında eşitleme
+
+Her cihazda **Ayarlar → Eşitleme** yolunu açın ve **Bu cihazda eşitlenecekler** altında **Uygulama ayarları** seçeneğini açın. Bu ayar genel tercihleri, Kanban panolarını ve sabitlenmiş kişileri de eşitler.
+
+Her cihaz yalnızca o cihazda eklediğiniz hesaplara ait klasörleri gösterir. Örneğin telefonunuzda yalnızca Kişisel hesap ekliyse **Harcamalar** akıllı klasöründe sadece **Makbuzlar** görünür. Stüdyo hesabını eklediğinizde **Faturalar** da görünür. **Yerel klasörler** altındaki klasörler ise kendi bilgisayarlarında kalır.
+
+</PostSection>

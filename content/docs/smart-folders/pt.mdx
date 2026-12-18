@@ -1,0 +1,100 @@
+---
+title: "Pastas inteligentes"
+summary: "Leia correio de pastas selecionadas numa única lista, mesmo quando as pastas pertencem a contas diferentes, e guarde uma pesquisa sobre elas."
+section: "Correio"
+order: 2
+---
+
+<PostSection>
+
+Se guarda recibos na sua conta Pessoal e faturas na sua conta Estúdio, pode consultar ambos numa única pasta inteligente **Despesas**. O Meron apresenta as mensagens por data e identifica cada uma com a respetiva pasta.
+
+A caixa de entrada unificada combina as suas caixas de entrada. Uma pasta inteligente inclui apenas as pastas que escolher, de uma conta ou de várias, e pode também guardar uma pesquisa para mostrar apenas o correio que lhe corresponde. Pode criar pastas inteligentes no computador, Android e iOS.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="Pasta inteligente Despesas a mostrar mensagens de Recibos e Faturas em conjunto, cada uma identificada com a respetiva pasta"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Criar uma pasta inteligente
+
+1. No computador, escolha **Mais → Adicionar pasta inteligente** na barra lateral ou na barra de título. No telemóvel, abra o menu de navegação e toque em **+** junto a **Pastas inteligentes**.
+2. Substitua **Pasta inteligente** por um nome, como **Despesas**.
+3. Selecione as pastas que pretende ver em conjunto. Para este exemplo, selecione **Recibos** em **Pessoal** e **Faturas** em **Estúdio**.
+4. Escolha **Concluído**. O Meron abre a nova pasta inteligente.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-editor.webp"
+  darkSrc="/screenshots/docs/custom-views-editor-dark.webp"
+  alt="Caixa de diálogo Adicionar pasta inteligente com Despesas como nome, Recibos selecionado em Pessoal e Faturas selecionado em Estúdio"
+  width={2560}
+  height={1600}
+/>
+
+Selecione cada subpasta que pretende incluir, mesmo que já tenha selecionado a pasta principal. Os feeds RSS não podem ser adicionados a uma pasta inteligente.
+
+</PostSection>
+
+<PostSection>
+
+## Ler e pesquisar correio
+
+Abra **Despesas** a partir da barra lateral no computador ou do menu de navegação no telemóvel, acima dos seus quadros Kanban. O indicador mostra o total de mensagens não lidas nas duas pastas. No exemplo acima, dois recibos por ler e uma fatura por ler somam **3**. Uma pasta inteligente com uma pesquisa não mostra indicador. Se uma conversa abranger ambas as pastas, pode aparecer uma vez com a etiqueta de cada pasta.
+
+Uma pasta inteligente não move nem copia correio. Se arquivar ou eliminar a fatura da Northwind Print em **Despesas**, esta também sai da pasta **Faturas**. Para deixar de mostrar faturas na pasta inteligente mantendo as mensagens, [edite-a](#manage) e desmarque **Faturas**.
+
+Para encontrar a fatura de impressão mostrada acima, pesquise **Northwind Print** em **Despesas**. Com **Pasta atual** selecionada, o Meron pesquisa tanto em **Recibos** como em **Faturas**. Escolha **Todas as pastas** para incluir outras pastas dessas duas contas.
+
+### Verificar novo correio
+
+Atualize a pasta inteligente para verificar todas as suas pastas de uma só vez. Adicionar uma pasta a uma pasta inteligente mantém inalteradas as respetivas definições de sincronização em segundo plano e de notificações. Para receber alertas, abra o menu da pasta na sua própria conta e escolha **Notificar sobre novo correio**.
+
+</PostSection>
+
+<PostSection id="searches">
+
+## Guardar uma pesquisa
+
+Uma pasta inteligente também pode guardar uma pesquisa. Nesse caso, mostra apenas as mensagens das suas pastas que lhe correspondem. Por exemplo, uma pasta inteligente **Northwind** com a pesquisa `from:northwind.example` e a pasta **Faturas** mostra apenas as faturas da Northwind.
+
+- Para guardar a pesquisa que está a fazer, abra as opções de pesquisa com o botão de controlos deslizantes na caixa de pesquisa e escolha **Guardar como pasta inteligente**. A pasta inteligente começa com as pastas em que a sua pesquisa procurou. Pode adicionar ou remover pastas antes de escolher **Concluído**.
+- Para adicionar uma pesquisa a uma pasta inteligente existente, [edite-a](#manage) e introduza uma pesquisa por baixo do nome. No computador, o botão de controlos deslizantes junto à pesquisa permite preenchê-la através de um formulário. Limpe a pesquisa para voltar a mostrar todo o correio das pastas.
+
+A pesquisa abrange apenas as pastas da própria pasta inteligente, mesmo que **Todas as pastas** esteja selecionada. Pesquisar dentro da pasta inteligente restringe ainda mais os resultados. Usa a mesma sintaxe de pesquisa que a caixa de pesquisa. Se mudar o nome de uma etiqueta, todas as pastas inteligentes que a pesquisam também são atualizadas.
+
+Numa pasta inteligente com uma pesquisa, **Marcar todas como lidas** marca apenas as conversas já carregadas na lista, como se tivesse aberto cada uma. O restante correio das suas pastas continua por ler.
+
+</PostSection>
+
+<PostSection id="manage">
+
+## Gerir uma pasta inteligente
+
+No computador, clique com o botão direito na pasta inteligente na barra lateral. No telemóvel, abra-a e toque em **⋯**.
+
+- **Editar pasta inteligente** permite-lhe mudar o nome, alterar as pastas que inclui ou alterar a respetiva [pesquisa](#searches).
+- **Eliminar pasta inteligente** remove-a e mantém intactas todas as pastas e mensagens.
+- **Marcar todas como lidas** marca como lidas todas as mensagens nas pastas selecionadas, incluindo as que ainda não foram carregadas na lista. Uma pasta inteligente com uma pesquisa não oferece esta opção no menu da barra lateral no computador; nesse caso, use o menu da lista.
+
+Para alterar a ordem das suas pastas inteligentes, arraste-as na barra lateral do computador. O telemóvel segue essa ordem.
+
+Mudar o nome de uma pasta no Meron atualiza o nome em todas as pastas inteligentes. Eliminar uma pasta remove-a de todas as pastas inteligentes.
+
+</PostSection>
+
+<PostSection>
+
+## Sincronizar pastas inteligentes entre dispositivos
+
+Em cada dispositivo, abra **Configurações → Sincronização** e ative **Definições da aplicação** em **O que sincronizar neste dispositivo**. Isto também sincroniza as preferências gerais, os quadros Kanban e os contactos afixados.
+
+Cada dispositivo mostra apenas as pastas das contas que tiver adicionado nele. Por exemplo, se o seu telemóvel tiver apenas a conta Pessoal, **Despesas** mostra apenas **Recibos**. Adicione a conta Estúdio e **Faturas** também aparece. As pastas em **Pastas locais** permanecem no computador original.
+
+</PostSection>

@@ -1,0 +1,100 @@
+---
+title: "Smart folders"
+summary: "Read mail from selected folders in one list, even when the folders belong to different accounts, and keep a search on them."
+section: "Mail"
+order: 2
+---
+
+<PostSection>
+
+If you keep receipts in your Personal account and invoices in your Studio account, you can review both in one **Expenses** smart folder. Meron lists the messages by date and labels each one with its folder.
+
+The unified inbox combines your inboxes. A smart folder includes only the folders you choose, from one account or several, and can also keep a search so it lists only the mail that matches. You can create smart folders on desktop, Android, and iOS.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="Expenses smart folder showing messages from Receipts and Invoices together, each labeled with its folder"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Create a smart folder
+
+1. On desktop, choose **More → Add smart folder** in the sidebar or title bar. On mobile, open the navigation drawer and tap **+** next to **Smart folders**.
+2. Replace **Smart folder** with a name, such as **Expenses**.
+3. Select the folders you want to see together. For this example, select **Receipts** under **Personal** and **Invoices** under **Studio**.
+4. Choose **Done**. Meron opens the new smart folder.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-editor.webp"
+  darkSrc="/screenshots/docs/custom-views-editor-dark.webp"
+  alt="Add smart folder dialog with Expenses as the name, Receipts selected under Personal and Invoices selected under Studio"
+  width={2560}
+  height={1600}
+/>
+
+Select each subfolder you want to include, even if you’ve selected its parent. RSS feeds can’t be added to a smart folder.
+
+</PostSection>
+
+<PostSection>
+
+## Read and search mail
+
+Open **Expenses** from the desktop sidebar or the mobile navigation drawer, above your Kanban boards. The badge shows the total unread count across both folders. In the example above, two unread receipts and one unread invoice add up to **3**. A smart folder with a search doesn’t show a badge. If a conversation spans both folders, it can appear once under each folder label.
+
+A smart folder doesn’t move or copy mail. If you archive or delete the Northwind Print invoice in **Expenses**, it leaves the **Invoices** folder too. To stop showing invoices in the smart folder while keeping the messages, [edit it](#manage) and uncheck **Invoices**.
+
+To find the print invoice shown above, search for **Northwind Print** in **Expenses**. With **Current folder** selected, Meron searches both **Receipts** and **Invoices**. Choose **All folders** to include other folders in those two accounts.
+
+### Check for new mail
+
+Refresh the smart folder to check all its folders at once. Adding a folder to a smart folder leaves its background sync and notification settings unchanged. To get alerts, open the folder’s menu in its own account and choose **Notify about new mail**.
+
+</PostSection>
+
+<PostSection id="searches">
+
+## Keep a search
+
+A smart folder can also keep a search. It then lists only the messages in its folders that match. For example, a **Northwind** smart folder with the search `from:northwind.example` and the **Invoices** folder lists only Northwind’s invoices.
+
+- To save the search you’re running, open the search options with the sliders button in the search box and choose **Save as smart folder**. It starts with the folders your search read. You can add or remove folders before you choose **Done**.
+- To add a search to an existing smart folder, [edit it](#manage) and enter a search under its name. On desktop, the sliders button next to the search fills it in from a form. Clear the search to list all mail in the folders again.
+
+The search covers only the smart folder’s own folders, even if **All folders** is selected. Searching inside the smart folder narrows its results further. It uses the same search syntax as the search box. If you rename a tag, any smart folder that searches for it is updated too.
+
+In a smart folder with a search, **Mark all as read** marks only the conversations that have loaded in the list, as if you had opened each one. Other mail in its folders stays unread.
+
+</PostSection>
+
+<PostSection id="manage">
+
+## Manage a smart folder
+
+On desktop, right-click the smart folder in the sidebar. On mobile, open it and tap **⋯**.
+
+- **Edit smart folder** lets you rename it, change which folders it includes, or change its [search](#searches).
+- **Delete smart folder** removes it and leaves all folders and messages intact.
+- **Mark all as read** marks every message in the selected folders as read, including messages that haven’t loaded in the list yet. A smart folder with a search doesn’t offer it in the desktop sidebar menu; use the list’s menu instead.
+
+To change the order of your smart folders, drag them in the desktop sidebar. Mobile follows that order.
+
+Renaming a folder in Meron updates its name in every smart folder. Deleting a folder removes it from every smart folder.
+
+</PostSection>
+
+<PostSection>
+
+## Sync smart folders across devices
+
+On each device, open **Settings → Sync** and turn on **App settings** under **What to sync on this device**. This also syncs general preferences, Kanban boards, and pinned contacts.
+
+Each device shows only the folders from accounts you’ve added there. For example, if your phone has only the Personal account, **Expenses** shows just **Receipts**. Add the Studio account and **Invoices** appears too. Folders under **Local Folders** stay on their original computer.
+
+</PostSection>

@@ -1,0 +1,100 @@
+---
+title: "Dossiers intelligents"
+summary: "Consultez les messages des dossiers de votre choix dans une seule liste, même s’ils appartiennent à différents comptes, et associez-leur une recherche."
+section: "Courrier"
+order: 2
+---
+
+<PostSection>
+
+Si vous conservez vos reçus dans votre compte Personnel et vos factures dans votre compte Studio, vous pouvez consulter les deux dans un seul dossier intelligent **Dépenses**. Meron affiche les messages par date et indique le dossier de chacun.
+
+La boîte de réception unifiée regroupe vos boîtes de réception. Un dossier intelligent inclut uniquement les dossiers que vous choisissez, provenant d’un ou de plusieurs comptes, et peut aussi conserver une recherche pour n’afficher que les messages correspondants. Vous pouvez créer des dossiers intelligents sur ordinateur, Android et iOS.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="Dossier intelligent Dépenses affichant ensemble les messages de Reçus et Factures, chacun étiqueté avec son dossier"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Créer un dossier intelligent
+
+1. Sur ordinateur, choisissez **Plus → Ajouter un dossier intelligent** dans la barre latérale ou la barre de titre. Sur mobile, ouvrez le tiroir de navigation et appuyez sur **+** à côté de **Dossiers intelligents**.
+2. Remplacez **Dossier intelligent** par un nom, par exemple **Dépenses**.
+3. Sélectionnez les dossiers que vous souhaitez afficher ensemble. Pour cet exemple, sélectionnez **Reçus** sous **Personnel** et **Factures** sous **Studio**.
+4. Choisissez **Terminé**. Meron ouvre le nouveau dossier intelligent.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-editor.webp"
+  darkSrc="/screenshots/docs/custom-views-editor-dark.webp"
+  alt="Boîte de dialogue Ajouter un dossier intelligent avec Dépenses comme nom, Reçus sélectionné sous Personnel et Factures sélectionné sous Studio"
+  width={2560}
+  height={1600}
+/>
+
+Sélectionnez chaque sous-dossier que vous souhaitez inclure, même si vous avez sélectionné son dossier parent. Les flux RSS ne peuvent pas être ajoutés à un dossier intelligent.
+
+</PostSection>
+
+<PostSection>
+
+## Lire et rechercher des messages
+
+Ouvrez **Dépenses** depuis la barre latérale sur ordinateur ou le tiroir de navigation sur mobile, au-dessus de vos tableaux Kanban. Le badge indique le nombre total de messages non lus dans les deux dossiers. Dans l’exemple ci-dessus, deux reçus non lus et une facture non lue donnent un total de **3**. Un dossier intelligent avec une recherche n’affiche pas de badge. Si une conversation s’étend sur les deux dossiers, elle peut apparaître une fois sous chaque étiquette de dossier.
+
+Un dossier intelligent ne déplace ni ne copie vos messages. Si vous archivez ou supprimez la facture Northwind Print dans **Dépenses**, elle quitte également le dossier **Factures**. Pour ne plus afficher les factures dans le dossier intelligent tout en conservant les messages, [modifiez-le](#manage) et décochez **Factures**.
+
+Pour retrouver la facture d’impression présentée ci-dessus, recherchez **Northwind Print** dans **Dépenses**. Avec **Dossier actuel** sélectionné, Meron recherche à la fois dans **Reçus** et dans **Factures**. Choisissez **Tous les dossiers** pour inclure d’autres dossiers de ces deux comptes.
+
+### Vérifier les nouveaux messages
+
+Actualisez le dossier intelligent pour relever tous ses dossiers en une seule fois. L’ajout d’un dossier à un dossier intelligent ne modifie ni sa synchronisation en arrière-plan ni ses paramètres de notification. Pour recevoir des alertes, ouvrez le menu du dossier dans son propre compte et choisissez **Notifier les nouveaux messages**.
+
+</PostSection>
+
+<PostSection id="searches">
+
+## Conserver une recherche
+
+Un dossier intelligent peut aussi conserver une recherche. Il n’affiche alors que les messages de ses dossiers qui y correspondent. Par exemple, un dossier intelligent **Northwind** avec la recherche `from:northwind.example` et le dossier **Factures** n’affiche que les factures de Northwind.
+
+- Pour enregistrer la recherche en cours, ouvrez les options de recherche avec le bouton à curseurs dans le champ de recherche et choisissez **Enregistrer comme dossier intelligent**. Il reprend au départ les dossiers parcourus par votre recherche. Vous pouvez ajouter ou retirer des dossiers avant de choisir **Terminé**.
+- Pour ajouter une recherche à un dossier intelligent existant, [modifiez-le](#manage) et saisissez une recherche sous son nom. Sur ordinateur, le bouton à curseurs à côté de la recherche permet de la remplir à l’aide d’un formulaire. Effacez la recherche pour afficher de nouveau tous les messages des dossiers.
+
+La recherche ne porte que sur les dossiers propres au dossier intelligent, même si **Tous les dossiers** est sélectionné. Une recherche effectuée à l’intérieur du dossier intelligent affine encore ses résultats. Elle utilise la même syntaxe que le champ de recherche. Si vous renommez une étiquette, tout dossier intelligent qui la recherche est également mis à jour.
+
+Dans un dossier intelligent avec une recherche, **Tout marquer comme lu** ne marque que les conversations chargées dans la liste, comme si vous les aviez ouvertes une à une. Les autres messages de ses dossiers restent non lus.
+
+</PostSection>
+
+<PostSection id="manage">
+
+## Gérer un dossier intelligent
+
+Sur ordinateur, faites un clic droit sur le dossier intelligent dans la barre latérale. Sur mobile, ouvrez-le et appuyez sur **⋯**.
+
+- **Modifier le dossier intelligent** vous permet de le renommer, de modifier les dossiers qu’il inclut ou de changer sa [recherche](#searches).
+- **Supprimer le dossier intelligent** le supprime tout en laissant tous les dossiers et messages intacts.
+- **Tout marquer comme lu** marque comme lus tous les messages des dossiers sélectionnés, y compris ceux qui ne sont pas encore chargés dans la liste. Un dossier intelligent avec une recherche ne propose pas cette option dans le menu de la barre latérale sur ordinateur ; utilisez plutôt le menu de la liste.
+
+Pour réorganiser vos dossiers intelligents, faites-les glisser dans la barre latérale sur ordinateur. La version mobile suit cet ordre.
+
+Renommer un dossier dans Meron met à jour son nom dans chaque dossier intelligent. Supprimer un dossier le retire de chaque dossier intelligent.
+
+</PostSection>
+
+<PostSection>
+
+## Synchroniser les dossiers intelligents entre appareils
+
+Sur chaque appareil, ouvrez **Paramètres → Synchronisation** et activez **Paramètres de l’application** sous **Éléments à synchroniser sur cet appareil**. Cela synchronise également les préférences générales, les tableaux Kanban et les contacts épinglés.
+
+Chaque appareil n’affiche que les dossiers des comptes qui y sont configurés. Par exemple, si votre téléphone ne contient que le compte Personnel, **Dépenses** n’affiche que **Reçus**. Ajoutez le compte Studio et **Factures** apparaît également. Les dossiers situés sous **Dossiers locaux** restent sur leur ordinateur d’origine.
+
+</PostSection>

@@ -1,0 +1,100 @@
+---
+title: "Carpetas inteligentes"
+summary: "Lee el correo de las carpetas que elijas en una sola lista, incluso si pertenecen a cuentas distintas, y guarda una búsqueda en ellas."
+section: "Correo"
+order: 2
+---
+
+<PostSection>
+
+Si guardas los recibos en tu cuenta Personal y las facturas en tu cuenta Estudio, puedes revisarlo todo junto en una carpeta inteligente **Gastos**. Meron ordena los mensajes por fecha e indica la carpeta de cada uno.
+
+La bandeja de entrada unificada combina tus bandejas de entrada. Una carpeta inteligente incluye solo las carpetas que elijas, de una cuenta o de varias, y también puede guardar una búsqueda para mostrar solo el correo que coincida. Puedes crear carpetas inteligentes en escritorio, Android e iOS.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="Carpeta inteligente Gastos que muestra mensajes de Recibos y Facturas juntos, cada uno etiquetado con su carpeta"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Crear una carpeta inteligente
+
+1. En escritorio, elige **Más → Añadir carpeta inteligente** en la barra lateral o en la barra de título. En móvil, abre el panel de navegación y toca **+** junto a **Carpetas inteligentes**.
+2. Sustituye **Carpeta inteligente** por un nombre, como **Gastos**.
+3. Selecciona las carpetas que quieres ver juntas. Para este ejemplo, selecciona **Recibos** en **Personal** y **Facturas** en **Estudio**.
+4. Elige **Hecho**. Meron abrirá la nueva carpeta inteligente.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-editor.webp"
+  darkSrc="/screenshots/docs/custom-views-editor-dark.webp"
+  alt="Diálogo Añadir carpeta inteligente con Gastos como nombre, Recibos seleccionado en Personal y Facturas seleccionado en Estudio"
+  width={2560}
+  height={1600}
+/>
+
+Selecciona cada subcarpeta que quieras incluir, aunque ya hayas seleccionado su carpeta superior. Los canales RSS no se pueden añadir a una carpeta inteligente.
+
+</PostSection>
+
+<PostSection>
+
+## Leer y buscar correo
+
+Abre **Gastos** desde la barra lateral en escritorio o desde el panel de navegación en móvil, encima de tus tableros Kanban. El indicador muestra el total de mensajes no leídos en ambas carpetas. En el ejemplo anterior, dos recibos sin leer y una factura sin leer suman **3**. Una carpeta inteligente con búsqueda no muestra indicador. Si una conversación abarca ambas carpetas, puede aparecer una vez con la etiqueta de cada carpeta.
+
+Una carpeta inteligente no mueve ni copia el correo. Si archivas o eliminas la factura de Northwind Print en **Gastos**, también desaparece de la carpeta **Facturas**. Para dejar de mostrar facturas en la carpeta inteligente sin tocar los mensajes, [edítala](#manage) y desmarca **Facturas**.
+
+Para encontrar la factura de impresión que aparece arriba, busca **Northwind Print** en **Gastos**. Con **Carpeta actual** seleccionado, Meron busca tanto en **Recibos** como en **Facturas**. Elige **Todas las carpetas** para incluir otras carpetas de esas dos cuentas.
+
+### Comprobar si hay correo nuevo
+
+Actualiza la carpeta inteligente para comprobar todas sus carpetas a la vez. Añadir una carpeta a una carpeta inteligente no cambia sus ajustes de sincronización en segundo plano ni de notificaciones. Para recibir avisos, abre el menú de la carpeta en su propia cuenta y elige **Notificar el correo nuevo**.
+
+</PostSection>
+
+<PostSection id="searches">
+
+## Guardar una búsqueda
+
+Una carpeta inteligente también puede guardar una búsqueda. Así muestra solo los mensajes de sus carpetas que coinciden con ella. Por ejemplo, una carpeta inteligente **Northwind** con la búsqueda `from:northwind.example` y la carpeta **Facturas** muestra solo las facturas de Northwind.
+
+- Para guardar la búsqueda que estás haciendo, abre las opciones de búsqueda con el botón de controles deslizantes del cuadro de búsqueda y elige **Guardar como carpeta inteligente**. Empieza con las carpetas en las que buscó tu búsqueda. Puedes añadir o quitar carpetas antes de elegir **Hecho**.
+- Para añadir una búsqueda a una carpeta inteligente existente, [edítala](#manage) e introduce una búsqueda debajo de su nombre. En escritorio, el botón de controles deslizantes junto a la búsqueda la rellena a partir de un formulario. Borra la búsqueda para volver a mostrar todo el correo de las carpetas.
+
+La búsqueda solo abarca las carpetas de la propia carpeta inteligente, aunque esté seleccionado **Todas las carpetas**. Buscar dentro de la carpeta inteligente acota aún más sus resultados. Usa la misma sintaxis que el cuadro de búsqueda. Si cambias el nombre de una etiqueta, cualquier carpeta inteligente que la busque también se actualiza.
+
+En una carpeta inteligente con búsqueda, **Marcar todo como leído** marca solo las conversaciones que se han cargado en la lista, como si hubieras abierto cada una. El resto del correo de sus carpetas sigue sin leer.
+
+</PostSection>
+
+<PostSection id="manage">
+
+## Gestionar una carpeta inteligente
+
+En escritorio, haz clic derecho sobre la carpeta inteligente en la barra lateral. En móvil, ábrela y toca **⋯**.
+
+- **Editar carpeta inteligente** te permite cambiarle el nombre, modificar las carpetas que incluye o cambiar su [búsqueda](#searches).
+- **Eliminar carpeta inteligente** la borra y deja intactos todas las carpetas y mensajes.
+- **Marcar todo como leído** marca como leídos todos los mensajes de las carpetas seleccionadas, incluidos los que todavía no se han cargado en la lista. Una carpeta inteligente con búsqueda no ofrece esta opción en el menú de la barra lateral de escritorio; usa el menú de la lista en su lugar.
+
+Para cambiar el orden de tus carpetas inteligentes, arrástralas en la barra lateral de escritorio. El móvil sigue ese mismo orden.
+
+Si cambias el nombre de una carpeta en Meron, su nombre se actualiza en todas las carpetas inteligentes. Si eliminas una carpeta, se quita de todas las carpetas inteligentes.
+
+</PostSection>
+
+<PostSection>
+
+## Sincronizar carpetas inteligentes entre dispositivos
+
+En cada dispositivo, abre **Ajustes → Sincronización** y activa **Ajustes de la aplicación** en **Qué sincronizar en este dispositivo**. Esto también sincroniza las preferencias generales, los tableros Kanban y los contactos fijados.
+
+Cada dispositivo muestra solo las carpetas de las cuentas que hayas añadido en él. Por ejemplo, si tu teléfono solo tiene la cuenta Personal, **Gastos** mostrará únicamente **Recibos**. En cuanto añadas la cuenta Estudio, también aparecerá **Facturas**. Las carpetas de **Carpetas locales** permanecen en su ordenador original.
+
+</PostSection>

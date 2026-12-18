@@ -1,0 +1,100 @@
+---
+title: "智能文件夹"
+summary: "在一个列表中集中阅读所选文件夹的邮件，即使这些文件夹属于不同账号，还可以为它们保存一个搜索。"
+section: "邮件"
+order: 2
+---
+
+<PostSection>
+
+如果你在个人账号中保存收据、在工作室账号中保存发票，可以将两者合并到一个<Strong>支出</Strong>智能文件夹中统一查看。Meron 会按日期排列邮件，并为每封邮件标明所属文件夹。
+
+统一收件箱用于合并各个账号的收件箱，而智能文件夹只包含你从单个或多个账号中选定的文件夹，还可以保存一个搜索，只列出匹配的邮件。你可以在桌面端、Android 和 iOS 上创建智能文件夹。
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="支出智能文件夹同时显示来自收据和发票文件夹的邮件，每封邮件都标有所属文件夹"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 创建智能文件夹
+
+1. 在桌面端，从侧边栏或标题栏选择<Strong>更多 → 添加智能文件夹</Strong>。在移动端，打开导航抽屉，点击<Strong>智能文件夹</Strong>旁的<Strong>+</Strong>。
+2. 将<Strong>智能文件夹</Strong>替换为新名称，例如<Strong>支出</Strong>。
+3. 选择你想合并查看的文件夹。在本例中，选择<Strong>个人</Strong>下的<Strong>收据</Strong>和<Strong>工作室</Strong>下的<Strong>发票</Strong>。
+4. 选择<Strong>完成</Strong>，Meron 会随即打开新的智能文件夹。
+
+<BlogImage
+  src="/screenshots/docs/custom-views-editor.webp"
+  darkSrc="/screenshots/docs/custom-views-editor-dark.webp"
+  alt="添加智能文件夹对话框，名称为支出，已选择个人下的收据和工作室下的发票"
+  width={2560}
+  height={1600}
+/>
+
+即使已经选中了父文件夹，也需要逐个勾选要包含的子文件夹。RSS 订阅源无法添加到智能文件夹中。
+
+</PostSection>
+
+<PostSection>
+
+## 阅读与搜索邮件
+
+在桌面端侧边栏或移动端导航抽屉中，于看板上方打开<Strong>支出</Strong>。角标会显示两个文件夹的未读邮件总数。在上面的示例中，两封未读收据和一封未读发票合计显示为<Strong>3</Strong>。带有搜索的智能文件夹不显示角标。如果某段会话同时跨越两个文件夹，它可能会在两个文件夹标签下各出现一次。
+
+智能文件夹不会移动或复制邮件。如果你在<Strong>支出</Strong>中归档或删除了 Northwind Print 的发票，该邮件也会从<Strong>发票</Strong>文件夹中移除。如果只想不再在智能文件夹中显示发票但保留原邮件，请[编辑智能文件夹](#manage)并取消勾选<Strong>发票</Strong>。
+
+要查找上面提到的印刷发票，可以在<Strong>支出</Strong>中搜索<Strong>Northwind Print</Strong>。选中<Strong>当前文件夹</Strong>时，Meron 会同时搜索<Strong>收据</Strong>和<Strong>发票</Strong>。选择<Strong>所有文件夹</Strong>则会将这两个账号中的其他文件夹也纳入搜索范围。
+
+### 检查新邮件
+
+刷新智能文件夹即可一次性检查其中包含的所有文件夹。将文件夹添加到智能文件夹不会更改其后台同步和通知设置。如需接收提醒，请在原账号中打开该文件夹的菜单，然后选择<Strong>新邮件通知</Strong>。
+
+</PostSection>
+
+<PostSection id="searches">
+
+## 保存搜索
+
+智能文件夹还可以保存一个搜索，此时它只列出其文件夹中与搜索匹配的邮件。例如，一个使用搜索 `from:northwind.example` 并包含<Strong>发票</Strong>文件夹的 <Strong>Northwind</Strong> 智能文件夹，只会列出来自 Northwind 的发票。
+
+- 要保存当前正在进行的搜索，请点击搜索框中的滑块按钮打开搜索选项，然后选择<Strong>保存为智能文件夹</Strong>。新智能文件夹会预先包含本次搜索所涉及的文件夹。在选择<Strong>完成</Strong>之前，你可以添加或移除文件夹。
+- 要为已有的智能文件夹添加搜索，请[编辑智能文件夹](#manage)，在名称下方输入搜索内容。在桌面端，可以通过搜索旁的滑块按钮用表单填写搜索条件。清空搜索后，智能文件夹会重新列出其文件夹中的所有邮件。
+
+即使选中了<Strong>所有文件夹</Strong>，搜索也只覆盖智能文件夹自身的文件夹。在智能文件夹内再次搜索会进一步缩小结果范围。它使用与搜索框相同的搜索语法。如果你重命名了某个标签，所有搜索该标签的智能文件夹也会随之更新。
+
+在带有搜索的智能文件夹中，<Strong>全部标记为已读</Strong>只会标记列表中已加载的会话，效果如同逐个打开它们。其文件夹中的其他邮件仍保持未读。
+
+</PostSection>
+
+<PostSection id="manage">
+
+## 管理智能文件夹
+
+在桌面端，右键点击侧边栏中的智能文件夹。在移动端，打开该智能文件夹后点击<Strong>⋯</Strong>。
+
+- <Strong>编辑智能文件夹</Strong>可以重命名、更改其中包含的文件夹，或更改其[搜索](#searches)。
+- <Strong>删除智能文件夹</Strong>只会移除智能文件夹本身，所有文件夹和邮件都会保留。
+- <Strong>全部标记为已读</Strong>会将所选文件夹中的所有邮件标记为已读，包括尚未加载到列表中的邮件。带有搜索的智能文件夹在桌面端侧边栏菜单中不提供此项，请改用列表的菜单。
+
+如需调整智能文件夹的顺序，可在桌面端侧边栏中拖动排序，移动端会同步遵循该顺序。
+
+在 Meron 中重命名文件夹后，所有智能文件夹中的名称都会同步更新；删除文件夹后，它也会从所有智能文件夹中移除。
+
+</PostSection>
+
+<PostSection>
+
+## 跨设备同步智能文件夹
+
+在每台设备上打开<Strong>设置 → 同步</Strong>，并在<Strong>此设备上要同步的内容</Strong>下开启<Strong>应用设置</Strong>。这也会同时同步常规偏好设置、看板和置顶联系人。
+
+每台设备仅显示当前设备上已添加账号的文件夹。例如，如果手机上只添加了个人账号，<Strong>支出</Strong>就只会显示<Strong>收据</Strong>；添加工作室账号后，<Strong>发票</Strong>也会随之出现。<Strong>本地文件夹</Strong>下的文件夹仅保留在原来的电脑上。
+
+</PostSection>

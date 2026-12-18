@@ -1,0 +1,100 @@
+---
+title: "Intelligens mappák"
+summary: "Olvassa a kiválasztott mappák leveleit egyetlen listában, akkor is, ha a mappák különböző fiókokhoz tartoznak, és mentsen hozzájuk keresést."
+section: "Levelezés"
+order: 2
+---
+
+<PostSection>
+
+Ha a nyugtákat a Személyes fiókjában, a számlákat pedig a Stúdió fiókjában tárolja, mindkettőt áttekintheti egyetlen **Kiadások** intelligens mappában. A Meron dátum szerint rendezi az üzeneteket, és mindegyiket a saját mappájával jelöli meg.
+
+Az Egyesített beérkező levelek a beérkező mappákat vonja össze. Egy intelligens mappa csak az Ön által kiválasztott mappákat tartalmazza, egy vagy akár több fiókból, és egy keresést is megőrizhet, így csak az annak megfelelő leveleket listázza. Intelligens mappákat asztali gépen, Androidon és iOS-en is létrehozhat.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="A Kiadások intelligens mappa a Nyugták és a Számlák mappából származó üzenetekkel együtt, mindegyik a saját mappacímkéjével jelölve"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Intelligens mappa létrehozása
+
+1. Asztali gépen válassza a **Továbbiak → Intelligens mappa hozzáadása** lehetőséget az oldalsávon vagy a címsorban. Mobilon nyissa meg a navigációs menüt, és koppintson a **+** gombra az **Intelligens mappák** mellett.
+2. Írja át az **Intelligens mappa** nevet, például **Kiadások** névre.
+3. Jelölje ki azokat a mappákat, amelyeket együtt szeretne látni. Ebben a példában válassza a **Nyugták** mappát a **Személyes** fiók alatt, és a **Számlák** mappát a **Stúdió** fiók alatt.
+4. Válassza a **Kész** gombot. A Meron megnyitja az új intelligens mappát.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-editor.webp"
+  darkSrc="/screenshots/docs/custom-views-editor-dark.webp"
+  alt="Az Intelligens mappa hozzáadása párbeszédablak Kiadások névvel, a Személyes alatt kiválasztott Nyugták és a Stúdió alatt kiválasztott Számlák mappával"
+  width={2560}
+  height={1600}
+/>
+
+Minden almappát külön jelöljön ki, amelyet bele szeretne venni, akkor is, ha a szülőmappát már kijelölte. RSS-hírcsatornák nem adhatók intelligens mappához.
+
+</PostSection>
+
+<PostSection>
+
+## Levelek olvasása és keresése
+
+Nyissa meg a **Kiadások** mappát az asztali oldalsávról vagy a mobil navigációs menüből, a Kanban-táblái fölött. A jelvény mindkét mappa olvasatlan üzeneteinek összesített számát mutatja. A fenti példában két olvasatlan nyugta és egy olvasatlan számla együtt **3**. A keresést tartalmazó intelligens mappák nem jelenítenek meg jelvényt. Ha egy beszélgetés mindkét mappában szerepel, mindkét mappacímke alatt megjelenhet egyszer.
+
+Az intelligens mappa nem helyez át és nem másol leveleket. Ha archiválja vagy törli a Northwind Print számláját a **Kiadások** mappában, az a **Számlák** mappából is kikerül. Ha úgy szeretné eltávolítani a számlákat az intelligens mappából, hogy az üzenetek megmaradjanak, [szerkessze](#manage), és vegye ki a pipát a **Számlák** mellől.
+
+A fent látható nyomdai számla megkereséséhez keressen rá a **Northwind Print** kifejezésre a **Kiadások** mappában. Amikor a **Jelenlegi mappa** van kiválasztva, a Meron a **Nyugták** és a **Számlák** mappában is keres. Válassza az **Összes mappa** lehetőséget, ha a két fiók többi mappájában is keresni szeretne.
+
+### Új levelek ellenőrzése
+
+Frissítse az intelligens mappát, hogy egyszerre ellenőrizze az összes benne lévő mappát. Egy mappa hozzáadása az intelligens mappához nem változtatja meg a háttérszinkronizálási és értesítési beállításait. Értesítésekhez nyissa meg a mappa menüjét a saját fiókjában, és válassza az **Értesítés új levelekről** lehetőséget.
+
+</PostSection>
+
+<PostSection id="searches">
+
+## Keresés megőrzése
+
+Egy intelligens mappa keresést is megőrizhet. Ilyenkor csak a mappáiban lévő, a keresésnek megfelelő üzeneteket listázza. Például egy **Northwind** nevű intelligens mappa a `from:northwind.example` kereséssel és a **Számlák** mappával csak a Northwind számláit listázza.
+
+- Az éppen futó keresés mentéséhez nyissa meg a keresési beállításokat a keresőmező csúszkás gombjával, és válassza a **Mentés intelligens mappaként** lehetőséget. Az intelligens mappa kezdetben azokat a mappákat tartalmazza, amelyekben a keresés futott. Mappákat adhat hozzá vagy távolíthat el, mielőtt a **Kész** gombot választja.
+- Ha egy meglévő intelligens mappához szeretne keresést adni, [szerkessze](#manage), és írjon be egy keresést a neve alá. Asztali gépen a keresés melletti csúszkás gombbal egy űrlap segítségével töltheti ki. Ha törli a keresést, a mappák összes levele újra megjelenik.
+
+A keresés csak az intelligens mappa saját mappáira vonatkozik, akkor is, ha az **Összes mappa** van kiválasztva. Az intelligens mappán belüli keresés tovább szűkíti a találatokat. Ugyanazt a keresési szintaxist használja, mint a keresőmező. Ha átnevez egy címkét, minden arra kereső intelligens mappa is frissül.
+
+A keresést tartalmazó intelligens mappában az **Összes megjelölése olvasottként** csak a listába már betöltött beszélgetéseket jelöli meg, mintha mindegyiket megnyitotta volna. A mappák többi levele olvasatlan marad.
+
+</PostSection>
+
+<PostSection id="manage">
+
+## Intelligens mappa kezelése
+
+Asztali gépen kattintson jobb gombbal az intelligens mappára az oldalsávon. Mobilon nyissa meg, és koppintson a **⋯** ikonra.
+
+- Az **Intelligens mappa szerkesztése** segítségével átnevezheti, módosíthatja, mely mappákat tartalmazza, vagy megváltoztathatja a [keresését](#searches).
+- Az **Intelligens mappa törlése** eltávolítja az intelligens mappát, miközben minden mappa és üzenet érintetlen marad.
+- Az **Összes megjelölése olvasottként** a kiválasztott mappák összes üzenetét olvasottnak jelöli, beleértve azokat is, amelyek még nem töltődtek be a listába. A keresést tartalmazó intelligens mappáknál ez nem érhető el az asztali oldalsáv menüjében; használja helyette a lista menüjét.
+
+Az intelligens mappák sorrendjének módosításához húzza őket a kívánt helyre az asztali oldalsávon. A mobilalkalmazás ezt a sorrendet követi.
+
+Ha átnevez egy mappát a Meronban, a neve minden intelligens mappában frissül. Ha töröl egy mappát, az minden intelligens mappából eltűnik.
+
+</PostSection>
+
+<PostSection>
+
+## Intelligens mappák szinkronizálása eszközök között
+
+Minden eszközön nyissa meg a **Beállítások → Szinkronizálás** menüt, és kapcsolja be az **Alkalmazásbeállítások** opciót a **Mit szinkronizáljon ezen az eszközön** rész alatt. Ez az általános beállításokat, a Kanban-táblákat és a kitűzött névjegyeket is szinkronizálja.
+
+Minden eszköz csak az ott hozzáadott fiókok mappáit jeleníti meg. Ha például a telefonján csak a Személyes fiók van beállítva, a **Kiadások** intelligens mappa csak a **Nyugták** mappát mutatja. Ha hozzáadja a Stúdió fiókot, a **Számlák** is megjelenik. A **Helyi mappák** alatti mappák az eredeti számítógépen maradnak.
+
+</PostSection>

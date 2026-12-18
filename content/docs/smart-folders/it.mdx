@@ -1,0 +1,100 @@
+---
+title: "Cartelle smart"
+summary: "Leggi la posta dalle cartelle selezionate in un’unica lista, anche quando appartengono ad account diversi, e salva una ricerca su di esse."
+section: "Posta"
+order: 2
+---
+
+<PostSection>
+
+Se tieni le ricevute nel tuo account Personale e le fatture nel tuo account Studio, puoi controllarle entrambe in un’unica cartella smart **Spese**. Meron elenca i messaggi per data ed etichetta ciascuno con la rispettiva cartella.
+
+La posta in arrivo unificata combina le tue caselle di posta in arrivo. Una cartella smart include invece solo le cartelle che scegli, da un solo account o da più account, e può anche mantenere una ricerca in modo da elencare solo la posta corrispondente. Puoi creare cartelle smart su desktop, Android e iOS.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="Cartella smart Spese che mostra insieme i messaggi di Ricevute e Fatture, ciascuno etichettato con la propria cartella"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Crea una cartella smart
+
+1. Su desktop, scegli **Altro → Aggiungi cartella smart** nella barra laterale o nella barra del titolo. Su mobile, apri il menu di navigazione e tocca **+** accanto a **Cartelle smart**.
+2. Sostituisci **Cartella smart** con un nome, ad esempio **Spese**.
+3. Seleziona le cartelle che vuoi vedere insieme. Per questo esempio, seleziona **Ricevute** sotto **Personale** e **Fatture** sotto **Studio**.
+4. Scegli **Fatto**. Meron apre la nuova cartella smart.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-editor.webp"
+  darkSrc="/screenshots/docs/custom-views-editor-dark.webp"
+  alt="Finestra Aggiungi cartella smart con Spese come nome, Ricevute selezionata sotto Personale e Fatture selezionata sotto Studio"
+  width={2560}
+  height={1600}
+/>
+
+Seleziona ogni sottocartella che vuoi includere, anche se hai già selezionato la cartella principale. I feed RSS non possono essere aggiunti a una cartella smart.
+
+</PostSection>
+
+<PostSection>
+
+## Leggi e cerca la posta
+
+Apri **Spese** dalla barra laterale su desktop o dal menu di navigazione su mobile, sopra le tue bacheche Kanban. Il badge mostra il totale dei messaggi non letti in entrambe le cartelle. Nell’esempio qui sopra, due ricevute non lette e una fattura non letta danno un totale di **3**. Una cartella smart con una ricerca non mostra il badge. Se una conversazione si estende su entrambe le cartelle, può apparire una volta sotto l’etichetta di ciascuna cartella.
+
+Una cartella smart non sposta né copia la posta. Se archivi o elimini la fattura di Northwind Print in **Spese**, viene rimossa anche dalla cartella **Fatture**. Per non mostrare più le fatture nella cartella smart mantenendo i messaggi, [modificala](#manage) e deseleziona **Fatture**.
+
+Per trovare la fattura di stampa mostrata sopra, cerca **Northwind Print** in **Spese**. Con **Cartella corrente** selezionata, Meron cerca sia in **Ricevute** sia in **Fatture**. Scegli **Tutte le cartelle** per includere anche le altre cartelle di quei due account.
+
+### Controlla la nuova posta
+
+Aggiorna la cartella smart per controllare tutte le sue cartelle in una sola volta. Aggiungere una cartella a una cartella smart lascia invariate le impostazioni di sincronizzazione in background e di notifica. Per ricevere avvisi, apri il menu della cartella nel suo account e scegli **Notifica i nuovi messaggi**.
+
+</PostSection>
+
+<PostSection id="searches">
+
+## Mantieni una ricerca
+
+Una cartella smart può anche mantenere una ricerca. In questo caso elenca solo i messaggi delle sue cartelle che corrispondono. Ad esempio, una cartella smart **Northwind** con la ricerca `from:northwind.example` e la cartella **Fatture** elenca solo le fatture di Northwind.
+
+- Per salvare la ricerca in corso, apri le opzioni di ricerca con il pulsante dei cursori nella casella di ricerca e scegli **Salva come cartella smart**. La cartella smart parte con le cartelle in cui ha cercato la tua ricerca. Puoi aggiungere o rimuovere cartelle prima di scegliere **Fatto**.
+- Per aggiungere una ricerca a una cartella smart esistente, [modificala](#manage) e inserisci una ricerca sotto il nome. Su desktop, il pulsante dei cursori accanto alla ricerca la compila tramite un modulo. Cancella la ricerca per tornare a elencare tutta la posta delle cartelle.
+
+La ricerca riguarda solo le cartelle della cartella smart, anche se è selezionato **Tutte le cartelle**. Cercando all’interno della cartella smart ne restringi ulteriormente i risultati. La sintassi di ricerca è la stessa della casella di ricerca. Se rinomini un’etichetta, vengono aggiornate anche tutte le cartelle smart che la cercano.
+
+In una cartella smart con una ricerca, **Segna tutti come letti** segna solo le conversazioni già caricate nella lista, come se le avessi aperte una per una. Il resto della posta nelle sue cartelle resta da leggere.
+
+</PostSection>
+
+<PostSection id="manage">
+
+## Gestisci una cartella smart
+
+Su desktop, fai clic con il tasto destro sulla cartella smart nella barra laterale. Su mobile, aprila e tocca **⋯**.
+
+- **Modifica cartella smart** ti permette di rinominarla, cambiare le cartelle incluse o modificarne la [ricerca](#searches).
+- **Elimina cartella smart** la rimuove lasciando intatti tutte le cartelle e i messaggi.
+- **Segna tutti come letti** segna come letti tutti i messaggi nelle cartelle selezionate, inclusi quelli non ancora caricati nella lista. Per una cartella smart con una ricerca questa voce non è disponibile nel menu della barra laterale su desktop; usa invece il menu della lista.
+
+Per cambiare l’ordine delle cartelle smart, trascinale nella barra laterale su desktop. Su mobile viene seguito lo stesso ordine.
+
+Rinominare una cartella in Meron ne aggiorna il nome in ogni cartella smart. Eliminare una cartella la rimuove da ogni cartella smart.
+
+</PostSection>
+
+<PostSection>
+
+## Sincronizza le cartelle smart tra dispositivi
+
+Su ogni dispositivo, apri **Impostazioni → Sincronizzazione** e attiva **Impostazioni dell’app** sotto **Cosa sincronizzare su questo dispositivo**. In questo modo vengono sincronizzati anche le preferenze generali, le bacheche Kanban e i contatti fissati.
+
+Ogni dispositivo mostra solo le cartelle degli account aggiunti su quel dispositivo. Ad esempio, se sul telefono hai solo l’account Personale, **Spese** mostra soltanto **Ricevute**. Aggiungi l’account Studio e apparirà anche **Fatture**. Le cartelle sotto **Cartelle locali** restano sul computer di origine.
+
+</PostSection>

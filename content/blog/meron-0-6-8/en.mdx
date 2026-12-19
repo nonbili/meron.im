@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-8"
+version: "0.6.8"
+title: "Meron 0.6.8 adds smart folders across accounts"
+publishedAt: "2026-12-19"
+readingTime: "3 min read"
+summary: "Create a smart folder for receipts and invoices across accounts, or save a search to see just one supplier’s invoices. Smart folders work on desktop, Android, and iOS."
+highlights:
+  - "Combine folders across accounts and save searches as smart folders"
+  - "Complete or reopen a task from the conversation"
+  - "Add Agenda to your iOS home screen and customize widgets on Android"
+  - "Use a separate OpenPGP key for each alias"
+image: "/screenshots/docs/custom-views-list.webp"
+releaseBadge: "Release · v0.6.8"
+---
+
+<PostSection>
+
+## Review the month’s expenses in one place
+
+You booked a train ticket with your personal email and ordered catalog proofs with your studio address. At the end of the month, open **Expenses** to see the receipt and the invoice together in date order.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="Expenses lists receipts and invoices together, with the Northwind Print invoice open in the reading pane"
+  width={2560}
+  height={1600}
+/>
+
+**Expenses** is a smart folder. You choose which folders go into the list, and each message carries its original folder label. You can delete **Expenses** without losing any mail. If you delete an individual invoice, though, it disappears from **Invoices** too.
+
+1. On desktop, choose **More → Add smart folder**. On mobile, open the navigation drawer and tap **+** next to **Smart folders**.
+2. Name it **Expenses**. Select **Receipts** under **Personal** and **Invoices** under **Studio**.
+3. If you’re on desktop, you can pick a sidebar image by clicking the icon beside the name. Choose **Done** to open the list.
+
+</PostSection>
+
+<PostSection>
+
+## Save a search for one supplier
+
+If you look up Northwind Print every month, open **Invoices** and search for `from:northwind.example`. Select the sliders button in the search box, choose **Save as smart folder**, and name it **Northwind**. Check that only **Invoices** is selected, then choose **Done**.
+
+<BlogImage
+  src="/screenshots/blog/meron-068-search.webp"
+  darkSrc="/screenshots/blog/meron-068-search-dark.webp"
+  alt="The Northwind smart folder searches for mail from northwind.example in Studio’s Invoices folder"
+  width={2560}
+  height={1600}
+/>
+
+The next invoice from Northwind appears there as soon as it lands in **Invoices**. You’ll still see it in **Expenses** alongside everything else.
+
+To use the same [smart folders](/docs/smart-folders) on your phone and computer, turn on **App settings** in **Settings → Sync** on both devices.
+
+</PostSection>
+
+<PostSection>
+
+## Mark a task complete from the conversation
+
+Open the invoice and choose **Add to Tasks**. The button stays highlighted while the task is open. Once you’ve paid, press it again to complete the task. Checked it off too soon? Press once more to reopen the same task.
+
+On desktop, you can also turn off **Settings → Messages → Allow multiple conversation tabs**. Each conversation opens in the same reading pane, even when you follow a notification.
+
+</PostSection>
+
+<PostSection>
+
+## See your agenda on the iOS home screen
+
+Meron’s **Agenda** widget now brings calendar events, tasks, and RSS headlines to iOS. Under **Look ahead**, choose **Today**, **Next 3 days**, or **Next 7 days**. Turn on **Two lines per item** to see meeting locations and feed names.
+
+On Android, you can now choose a theme and text size for Agenda and the unread mail widgets. In Agenda, pick several RSS accounts or folders under **Feeds from** and set **Articles per source** to limit how many headlines each contributes.
+
+</PostSection>
+
+<PostSection>
+
+## Use a separate OpenPGP key for an alias
+
+If you send mail from a studio alias, you can now sign it with the studio’s key. Open the account in **Settings** and choose **Add another key** under **Encryption**. Import a key that lists the alias as one of its addresses.
+
+Meron picks the key based on the **From** address. If the alias key expires or is revoked, Meron refuses to send the message. It won’t switch to your main key.
+
+</PostSection>
+
+<PostSection>
+
+## Also in 0.6.8
+
+- The folder switcher on Android and iOS now shows unread counts.
+- HTML signatures keep more text styles and links on images. Local translation preserves the layout of HTML mail.
+- Delayed [mail rules](/docs/mail-rules) run when due, and rules now catch messages that arrive in quick succession.
+- You can download the [web version](/docs/webmail) for Linux and macOS on x64 and arm64.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Get Meron 0.6.8"
+  text="Download Meron for desktop or mobile. Meron is free and open source."
+  download="Download Meron"
+  changelog="View changelog"
+  github="GitHub releases"
+/>

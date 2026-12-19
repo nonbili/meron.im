@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-8"
+version: "0.6.8"
+title: "Meron 0.6.8 新增跨帳號智慧型資料夾"
+publishedAt: "2026-12-19"
+readingTime: "3 分鐘閱讀"
+summary: "建立一個彙整多個帳號收據與發票的智慧型資料夾，或儲存一組搜尋，只檢視單一供應商的發票。智慧型資料夾支援桌面版、Android 和 iOS。"
+highlights:
+  - "跨帳號合併資料夾，並將搜尋儲存為智慧型資料夾"
+  - "直接在對話中完成或重新開啟任務"
+  - "將行程加入 iOS 主畫面，並在 Android 上自訂小工具"
+  - "為每個別名使用不同的 OpenPGP 金鑰"
+image: "/screenshots/docs/custom-views-list.webp"
+releaseBadge: "發布 · v0.6.8"
+---
+
+<PostSection>
+
+## 在同一處檢視本月的所有支出
+
+你用個人信箱訂了火車票，又用工作室的地址下單印製型錄打樣。到了月底，開啟<Strong>支出</Strong>，就能依日期順序同時看到收據與發票。
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="支出中同時列出收據與發票，閱讀窗格中開啟了 Northwind Print 的發票"
+  width={2560}
+  height={1600}
+/>
+
+<Strong>支出</Strong>是一個智慧型資料夾。清單要包含哪些資料夾由你決定，每封郵件也都會標示其原本所在的資料夾。刪除<Strong>支出</Strong>不會遺失任何郵件；不過若刪除其中某張發票，它也會從<Strong>發票</Strong>中消失。
+
+1. 在桌面版中，選擇<Strong>更多 → 新增智慧型資料夾</Strong>。在行動版中，開啟導覽抽屜並點一下<Strong>智慧型資料夾</Strong>旁的<Strong>+</Strong>。
+2. 將其命名為<Strong>支出</Strong>，並選取<Strong>個人</Strong>底下的<Strong>收據</Strong>與<Strong>工作室</Strong>底下的<Strong>發票</Strong>。
+3. 在桌面版中，你還可以點按名稱旁的圖示，為側邊欄挑選一張圖片。選擇<Strong>完成</Strong>即可開啟清單。
+
+</PostSection>
+
+<PostSection>
+
+## 為單一供應商儲存搜尋
+
+如果你每個月都要查一次 Northwind Print 的帳單，可以開啟<Strong>發票</Strong>並搜尋 `from:northwind.example`。按下搜尋框中的滑桿按鈕，選擇<Strong>儲存為智慧型資料夾</Strong>，並命名為 <Strong>Northwind</Strong>。確認只選取了<Strong>發票</Strong>，然後選擇<Strong>完成</Strong>。
+
+<BlogImage
+  src="/screenshots/blog/meron-068-search.webp"
+  darkSrc="/screenshots/blog/meron-068-search-dark.webp"
+  alt="Northwind 智慧型資料夾在工作室的發票資料夾中搜尋來自 northwind.example 的郵件"
+  width={2560}
+  height={1600}
+/>
+
+Northwind 的下一張發票一進入<Strong>發票</Strong>，就會立即出現在這裡。它也會和其他郵件一起顯示在<Strong>支出</Strong>中。
+
+若要在手機與電腦上使用相同的[智慧型資料夾](/docs/smart-folders)，請在兩部裝置的<Strong>設定 → 同步</Strong>中開啟<Strong>應用程式設定</Strong>。
+
+</PostSection>
+
+<PostSection>
+
+## 直接在對話中完成任務
+
+開啟發票並選擇<Strong>加入任務</Strong>。任務尚未完成時，這個按鈕會保持醒目標示。付款後再按一次，即可完成任務。太早勾選了嗎？再按一次就能重新開啟同一項任務。
+
+在桌面版中，你也可以關閉<Strong>設定 → 郵件 → 允許多個對話分頁</Strong>。如此一來，每段對話都會在同一個閱讀窗格中開啟，即使是從通知進入也一樣。
+
+</PostSection>
+
+<PostSection>
+
+## 在 iOS 主畫面上查看行程
+
+Meron 的<Strong>行程</Strong>小工具現在也將行事曆活動、任務與 RSS 標題帶到 iOS。在<Strong>時間範圍</Strong>底下，選擇<Strong>今天</Strong>、<Strong>未來 3 天</Strong>或<Strong>未來 7 天</Strong>。開啟<Strong>每項兩行</Strong>即可看到會議地點與訂閱源名稱。
+
+在 Android 上，現在可以為行程小工具與未讀郵件小工具選擇主題與文字大小。在行程小工具中，可於<Strong>訂閱來源</Strong>底下選取多個 RSS 帳號或資料夾，並透過<Strong>每個來源的文章數</Strong>限制每個來源顯示的標題數量。
+
+</PostSection>
+
+<PostSection>
+
+## 為別名使用不同的 OpenPGP 金鑰
+
+如果你使用工作室的別名寄信，現在可以用工作室的金鑰為郵件簽署。在<Strong>設定</Strong>中開啟該帳號，於<Strong>加密</Strong>底下選擇<Strong>新增其他金鑰</Strong>，然後匯入一把地址清單中包含該別名的金鑰。
+
+Meron 會依據<Strong>寄件者</Strong>地址選擇金鑰。如果別名的金鑰已過期或遭撤銷，Meron 會拒絕寄出郵件，而不會改用你的主要金鑰。
+
+</PostSection>
+
+<PostSection>
+
+## 0.6.8 的其他改進
+
+- Android 與 iOS 上的資料夾切換器現在會顯示未讀數。
+- HTML 簽名檔可保留更多文字樣式以及圖片上的連結。本機翻譯會保留 HTML 郵件的版面配置。
+- 延遲執行的[郵件規則](/docs/mail-rules)會準時執行，規則現在也能處理短時間內接連送達的郵件。
+- [網頁版](/docs/webmail)現在提供適用於 x64 與 arm64 的 Linux 及 macOS 版本下載。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="取得 Meron 0.6.8"
+  text="下載桌面版或行動版 Meron。Meron 是一款免費且開源的軟體。"
+  download="下載 Meron"
+  changelog="檢視更新日誌"
+  github="GitHub Releases"
+/>

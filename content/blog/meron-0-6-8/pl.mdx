@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-8"
+version: "0.6.8"
+title: "Meron 0.6.8 wprowadza foldery inteligentne obejmujące wiele kont"
+publishedAt: "2026-12-19"
+readingTime: "3 min czytania"
+summary: "Utwórz folder inteligentny z paragonami i fakturami z różnych kont albo zapisz wyszukiwanie, żeby widzieć tylko faktury od jednego dostawcy. Foldery inteligentne działają na komputerze, Androidzie i iOS."
+highlights:
+  - "Łącz foldery z różnych kont i zapisuj wyszukiwania jako foldery inteligentne"
+  - "Kończ i wznawiaj zadania prosto z rozmowy"
+  - "Dodaj Agendę do ekranu głównego iOS i dostosuj widżety na Androidzie"
+  - "Używaj osobnego klucza OpenPGP dla każdego aliasu"
+image: "/screenshots/docs/custom-views-list.webp"
+releaseBadge: "Wydanie · v0.6.8"
+---
+
+<PostSection>
+
+## Wszystkie wydatki z miesiąca w jednym miejscu
+
+Bilet na pociąg został zarezerwowany z prywatnego adresu e-mail, a próbne wydruki katalogu zamówione z adresu studia. Pod koniec miesiąca otwórz **Wydatki**, żeby zobaczyć paragon i fakturę razem, uporządkowane według daty.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="Folder Wydatki wyświetla razem paragony i faktury, a w panelu odczytu otwarta jest faktura od Northwind Print"
+  width={2560}
+  height={1600}
+/>
+
+**Wydatki** to folder inteligentny. Sam wybierasz, które foldery trafiają na listę, a każda wiadomość zachowuje etykietę swojego oryginalnego folderu. Możesz usunąć **Wydatki** bez utraty jakiejkolwiek poczty. Jeśli jednak usuniesz pojedynczą fakturę, zniknie ona również z folderu **Faktury**.
+
+1. Na komputerze wybierz **Więcej → Dodaj folder inteligentny**. Na urządzeniu mobilnym otwórz szufladę nawigacji i stuknij **+** obok sekcji **Foldery inteligentne**.
+2. Nazwij go **Wydatki**. Wybierz **Paragony** w koncie **Prywatne** oraz **Faktury** w koncie **Studio**.
+3. Na komputerze możesz wybrać obrazek na pasek boczny, klikając ikonę obok nazwy. Wybierz **Gotowe**, aby otworzyć listę.
+
+</PostSection>
+
+<PostSection>
+
+## Zapisz wyszukiwanie dla jednego dostawcy
+
+Jeśli co miesiąc szukasz faktur od Northwind Print, otwórz **Faktury** i wyszukaj `from:northwind.example`. Kliknij przycisk z suwakami w polu wyszukiwania, wybierz **Zapisz jako folder inteligentny** i nazwij go **Northwind**. Sprawdź, czy zaznaczone są tylko **Faktury**, a następnie wybierz **Gotowe**.
+
+<BlogImage
+  src="/screenshots/blog/meron-068-search.webp"
+  darkSrc="/screenshots/blog/meron-068-search-dark.webp"
+  alt="Folder inteligentny Northwind wyszukuje pocztę od northwind.example w folderze Faktury konta Studio"
+  width={2560}
+  height={1600}
+/>
+
+Kolejna faktura od Northwind pojawi się tam, gdy tylko trafi do folderu **Faktury**. Nadal zobaczysz ją też w folderze **Wydatki** razem z resztą.
+
+Aby korzystać z tych samych [folderów inteligentnych](/docs/smart-folders) na telefonie i komputerze, włącz **Ustawienia aplikacji** w **Ustawienia → Synchronizacja** na obu urządzeniach.
+
+</PostSection>
+
+<PostSection>
+
+## Oznaczaj zadania jako ukończone prosto z rozmowy
+
+Otwórz fakturę i wybierz **Dodaj do zadań**. Przycisk pozostaje podświetlony, dopóki zadanie jest otwarte. Gdy już zapłacisz, naciśnij go ponownie, aby ukończyć zadanie. Odhaczone za wcześnie? Naciśnij jeszcze raz, by wznowić to samo zadanie.
+
+Na komputerze możesz też wyłączyć **Ustawienia → Wiadomości → Zezwalaj na wiele kart rozmów**. Każda rozmowa otworzy się wtedy w tym samym panelu odczytu, nawet gdy przejdziesz do niej z powiadomienia.
+
+</PostSection>
+
+<PostSection>
+
+## Agenda na ekranie głównym iOS
+
+Widżet **Agenda** aplikacji Meron przenosi teraz wydarzenia z kalendarza, zadania i nagłówki RSS także na iOS. W opcji **Zakres** wybierz **Dzisiaj**, **Następne 3 dni** lub **Następne 7 dni**. Włącz **Dwa wiersze na element**, aby widzieć miejsca spotkań i nazwy kanałów.
+
+Na Androidzie możesz teraz wybrać motyw i rozmiar tekstu dla Agendy oraz widżetów nieprzeczytanej poczty. W Agendzie wskaż kilka kont lub folderów RSS w polu **Kanały z** i ustaw **Artykuły na źródło**, aby ograniczyć liczbę nagłówków z każdego z nich.
+
+</PostSection>
+
+<PostSection>
+
+## Osobny klucz OpenPGP dla aliasu
+
+Jeśli wysyłasz pocztę z aliasu studia, możesz ją teraz podpisywać kluczem studia. Otwórz konto w **Ustawieniach** i wybierz **Dodaj kolejny klucz** w sekcji **Szyfrowanie**. Zaimportuj klucz, w którym alias figuruje jako jeden z adresów.
+
+Meron wybiera klucz na podstawie adresu w polu **Od**. Jeśli klucz aliasu wygaśnie lub zostanie unieważniony, Meron odmówi wysłania wiadomości. Nie przełączy się na Twój główny klucz.
+
+</PostSection>
+
+<PostSection>
+
+## Również w 0.6.8
+
+- Przełącznik folderów na Androidzie i iOS pokazuje teraz liczbę nieprzeczytanych wiadomości.
+- Podpisy HTML zachowują więcej stylów tekstu oraz linki na obrazach. Tłumaczenie lokalne zachowuje układ wiadomości HTML.
+- Opóźnione [reguły poczty](/docs/mail-rules) uruchamiają się w wyznaczonym czasie, a reguły wychwytują teraz także wiadomości przychodzące szybko jedna po drugiej.
+- [Wersję webową](/docs/webmail) możesz pobrać na Linuksa i macOS dla architektur x64 i arm64.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Pobierz Meron 0.6.8"
+  text="Pobierz Meron na komputer lub telefon. Meron jest darmowy i otwartoźródłowy."
+  download="Pobierz Meron"
+  changelog="Zobacz listę zmian"
+  github="Wydania na GitHubie"
+/>

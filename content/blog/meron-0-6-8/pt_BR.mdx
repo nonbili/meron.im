@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-8"
+version: "0.6.8"
+title: "O Meron 0.6.8 traz pastas inteligentes que reúnem várias contas"
+publishedAt: "2026-12-19"
+readingTime: "Leitura de 3 min"
+summary: "Crie uma pasta inteligente para recibos e faturas de várias contas ou salve uma pesquisa para ver só as faturas de um fornecedor. As pastas inteligentes funcionam no desktop, Android e iOS."
+highlights:
+  - "Combine pastas de várias contas e salve pesquisas como pastas inteligentes"
+  - "Conclua ou reabra uma tarefa direto da conversa"
+  - "Adicione a Agenda à tela inicial do iOS e personalize os widgets no Android"
+  - "Use uma chave OpenPGP separada para cada alias"
+image: "/screenshots/docs/custom-views-list.webp"
+releaseBadge: "Lançamento · v0.6.8"
+---
+
+<PostSection>
+
+## Revise as despesas do mês em um só lugar
+
+Você comprou uma passagem de trem com seu e-mail pessoal e encomendou provas de impressão do catálogo com o endereço do estúdio. No fim do mês, abra **Despesas** para ver o recibo e a fatura juntos, em ordem de data.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="Despesas lista recibos e faturas juntos, com a fatura da Northwind Print aberta no painel de leitura"
+  width={2560}
+  height={1600}
+/>
+
+**Despesas** é uma pasta inteligente. Você escolhe quais pastas entram na lista, e cada mensagem mantém o rótulo da pasta original. Você pode excluir **Despesas** sem perder nenhum e-mail. Mas, se excluir uma fatura específica, ela também some de **Faturas**.
+
+1. No desktop, escolha **Mais → Adicionar pasta inteligente**. No celular, abra a gaveta de navegação e toque em **+** ao lado de **Pastas inteligentes**.
+2. Dê o nome **Despesas**. Selecione **Recibos** em **Pessoal** e **Faturas** em **Estúdio**.
+3. No desktop, você pode escolher uma imagem para a barra lateral clicando no ícone ao lado do nome. Escolha **Concluído** para abrir a lista.
+
+</PostSection>
+
+<PostSection>
+
+## Salve uma pesquisa para um fornecedor
+
+Se você procura as faturas da Northwind Print todo mês, abra **Faturas** e pesquise `from:northwind.example`. Selecione o botão de controles deslizantes na caixa de pesquisa, escolha **Salvar como pasta inteligente** e dê o nome **Northwind**. Confira se apenas **Faturas** está selecionada e escolha **Concluído**.
+
+<BlogImage
+  src="/screenshots/blog/meron-068-search.webp"
+  darkSrc="/screenshots/blog/meron-068-search-dark.webp"
+  alt="A pasta inteligente Northwind pesquisa e-mails de northwind.example na pasta Faturas do Estúdio"
+  width={2560}
+  height={1600}
+/>
+
+A próxima fatura da Northwind aparece ali assim que chegar em **Faturas**. Você também continua vendo ela em **Despesas**, junto com todo o resto.
+
+Para usar as mesmas [pastas inteligentes](/docs/smart-folders) no celular e no computador, ative **Configurações do aplicativo** em **Configurações → Sincronização** nos dois dispositivos.
+
+</PostSection>
+
+<PostSection>
+
+## Conclua uma tarefa direto da conversa
+
+Abra a fatura e escolha **Adicionar às Tarefas**. O botão fica destacado enquanto a tarefa estiver aberta. Depois de pagar, pressione-o de novo para concluir a tarefa. Marcou cedo demais? Pressione mais uma vez para reabrir a mesma tarefa.
+
+No desktop, você também pode desativar **Configurações → Mensagens → Permitir várias abas de conversa**. Cada conversa abre no mesmo painel de leitura, mesmo quando você segue uma notificação.
+
+</PostSection>
+
+<PostSection>
+
+## Veja sua agenda na tela inicial do iOS
+
+O widget **Agenda** do Meron agora leva eventos do calendário, tarefas e manchetes de RSS para o iOS. Em **Período**, escolha **Hoje**, **Próximos 3 dias** ou **Próximos 7 dias**. Ative **Duas linhas por item** para ver o local das reuniões e o nome dos feeds.
+
+No Android, agora você pode escolher um tema e um tamanho de texto para a Agenda e os widgets de e-mails não lidos. Na Agenda, escolha várias contas ou pastas RSS em **Feeds de** e defina **Artigos por fonte** para limitar quantas manchetes cada uma contribui.
+
+</PostSection>
+
+<PostSection>
+
+## Use uma chave OpenPGP separada para um alias
+
+Se você envia e-mails de um alias do estúdio, agora pode assiná-los com a chave do estúdio. Abra a conta em **Configurações** e escolha **Adicionar outra chave** em **Criptografia**. Importe uma chave que inclua o alias entre os seus endereços.
+
+O Meron escolhe a chave com base no endereço em **De**. Se a chave do alias expirar ou for revogada, o Meron se recusa a enviar a mensagem. Ele não muda para sua chave principal.
+
+</PostSection>
+
+<PostSection>
+
+## Também na versão 0.6.8
+
+- O seletor de pastas no Android e no iOS agora mostra a contagem de não lidos.
+- Assinaturas em HTML mantêm mais estilos de texto e links em imagens. A tradução local preserva o layout de e-mails em HTML.
+- [Regras de e-mail](/docs/mail-rules) com atraso são executadas na hora certa, e as regras agora pegam mensagens que chegam em sequência rápida.
+- Você pode baixar a [versão web](/docs/webmail) para Linux e macOS em x64 e arm64.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Obtenha o Meron 0.6.8"
+  text="Baixe o Meron para desktop ou celular. O Meron é gratuito e de código aberto."
+  download="Baixar Meron"
+  changelog="Ver histórico de versões"
+  github="GitHub Releases"
+/>

@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-8"
+version: "0.6.8"
+title: "Meron 0.6.8 pievieno viedās mapes, kas aptver vairākus kontus"
+publishedAt: "2026-12-19"
+readingTime: "3 min lasīšanai"
+summary: "Izveidojiet viedo mapi čekiem un rēķiniem no dažādiem kontiem vai saglabājiet meklēšanu, lai redzētu tikai viena piegādātāja rēķinus. Viedās mapes darbojas datorā, Android un iOS ierīcēs."
+highlights:
+  - "Apvienojiet mapes no dažādiem kontiem un saglabājiet meklēšanu kā viedo mapi"
+  - "Pabeidziet vai atkārtoti atveriet uzdevumu tieši no sarunas"
+  - "Pievienojiet Darba kārtību iOS sākuma ekrānam un pielāgojiet logrīkus Android ierīcē"
+  - "Izmantojiet atsevišķu OpenPGP atslēgu katram aizstājvārdam"
+image: "/screenshots/docs/custom-views-list.webp"
+releaseBadge: "Laidiens · v0.6.8"
+---
+
+<PostSection>
+
+## Pārskatiet mēneša izdevumus vienuviet
+
+Vilciena biļeti rezervējāt ar savu personīgo e-pastu, bet kataloga provizoriskās izdrukas pasūtījāt ar studijas adresi. Mēneša beigās atveriet **Izdevumi**, lai redzētu čeku un rēķinu kopā datuma secībā.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="Mapē Izdevumi kopā redzami čeki un rēķini, un lasīšanas rūtī atvērts Northwind Print rēķins"
+  width={2560}
+  height={1600}
+/>
+
+**Izdevumi** ir viedā mape. Jūs izvēlaties, kuras mapes iekļaut sarakstā, un katram ziņojumam saglabājas tā sākotnējās mapes etiķete. Varat izdzēst **Izdevumi**, nezaudējot nevienu vēstuli. Taču, ja izdzēsīsiet atsevišķu rēķinu, tas pazudīs arī no mapes **Rēķini**.
+
+1. Datorā izvēlieties **Vairāk → Pievienot viedo mapi**. Mobilajā ierīcē atveriet navigācijas izvēlni un pieskarieties **+** blakus sadaļai **Viedās mapes**.
+2. Nosauciet to par **Izdevumi**. Atlasiet **Čeki** sadaļā **Personīgais** un **Rēķini** sadaļā **Studija**.
+3. Datorā, noklikšķinot uz ikonas blakus nosaukumam, varat izvēlēties sānjoslas attēlu. Izvēlieties **Gatavs**, lai atvērtu sarakstu.
+
+</PostSection>
+
+<PostSection>
+
+## Saglabājiet meklēšanu vienam piegādātājam
+
+Ja katru mēnesi meklējat Northwind Print rēķinus, atveriet **Rēķini** un meklējiet `from:northwind.example`. Meklēšanas lodziņā izvēlieties slīdņu pogu, izvēlieties **Saglabāt kā viedo mapi** un nosauciet to par **Northwind**. Pārliecinieties, ka atlasīta ir tikai mape **Rēķini**, un izvēlieties **Gatavs**.
+
+<BlogImage
+  src="/screenshots/blog/meron-068-search.webp"
+  darkSrc="/screenshots/blog/meron-068-search-dark.webp"
+  alt="Viedā mape Northwind meklē pastu no northwind.example Studijas mapē Rēķini"
+  width={2560}
+  height={1600}
+/>
+
+Nākamais Northwind rēķins tur parādīsies, tiklīdz tas nonāks mapē **Rēķini**. Mapē **Izdevumi** jūs to joprojām redzēsiet kopā ar visu pārējo.
+
+Lai tālrunī un datorā izmantotu tās pašas [viedās mapes](/docs/smart-folders), abās ierīcēs sadaļā **Iestatījumi → Sinhronizācija** ieslēdziet **Lietotnes iestatījumi**.
+
+</PostSection>
+
+<PostSection>
+
+## Atzīmējiet uzdevumu kā pabeigtu tieši sarunā
+
+Atveriet rēķinu un izvēlieties **Pievienot uzdevumiem**. Kamēr uzdevums ir atvērts, poga paliek izcelta. Kad esat samaksājis, nospiediet to vēlreiz, lai pabeigtu uzdevumu. Atzīmējāt to par agru? Nospiediet vēlreiz, lai atkārtoti atvērtu to pašu uzdevumu.
+
+Datorā varat arī izslēgt **Iestatījumi → Ziņojumi → Atļaut vairākas sarunu cilnes**. Tad katra saruna tiek atvērta tajā pašā lasīšanas rūtī, pat ja to atverat no paziņojuma.
+
+</PostSection>
+
+<PostSection>
+
+## Skatiet darba kārtību iOS sākuma ekrānā
+
+Meron logrīks **Darba kārtība** tagad rāda kalendāra notikumus, uzdevumus un RSS virsrakstus arī iOS ierīcēs. Sadaļā **Laika posms** izvēlieties **Šodien**, **Nākamās 3 dienas** vai **Nākamās 7 dienas**. Ieslēdziet **Divas rindas katram vienumam**, lai redzētu sapulču atrašanās vietas un plūsmu nosaukumus.
+
+Android ierīcē tagad varat izvēlēties motīvu un teksta izmēru Darba kārtībai un nelasītā pasta logrīkiem. Darba kārtībā sadaļā **Plūsmas no** izvēlieties vairākus RSS kontus vai mapes un iestatiet **Raksti no katra avota**, lai ierobežotu, cik virsrakstu rāda katrs avots.
+
+</PostSection>
+
+<PostSection>
+
+## Izmantojiet atsevišķu OpenPGP atslēgu aizstājvārdam
+
+Ja sūtāt pastu no studijas aizstājvārda, tagad varat to parakstīt ar studijas atslēgu. Atveriet kontu sadaļā **Iestatījumi** un sadaļā **Šifrēšana** izvēlieties **Pievienot vēl vienu atslēgu**. Importējiet atslēgu, kuras adrešu vidū ir šis aizstājvārds.
+
+Meron izvēlas atslēgu pēc adreses laukā **No**. Ja aizstājvārda atslēgai beidzies derīguma termiņš vai tā ir atsaukta, Meron atsakās sūtīt ziņojumu. Tas nepārslēgsies uz jūsu galveno atslēgu.
+
+</PostSection>
+
+<PostSection>
+
+## Vēl versijā 0.6.8
+
+- Mapju pārslēdzējs Android un iOS ierīcēs tagad rāda nelasīto ziņojumu skaitu.
+- HTML paraksti saglabā vairāk teksta stilu, kā arī attēliem pievienotās saites. Lokālā tulkošana saglabā HTML vēstuļu izkārtojumu.
+- Aizkavētās [pasta kārtulas](/docs/mail-rules) tiek izpildītas paredzētajā laikā, un kārtulas tagad apstrādā arī ziņojumus, kas pienāk ātri cits pēc cita.
+- [Tīmekļa versiju](/docs/webmail) varat lejupielādēt Linux un macOS sistēmām x64 un arm64 arhitektūrā.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Iegūstiet Meron 0.6.8"
+  text="Lejupielādējiet Meron datoram vai mobilajai ierīcei. Meron ir bezmaksas un atvērtā koda programma."
+  download="Lejupielādēt Meron"
+  changelog="Skatīt izmaiņu žurnālu"
+  github="GitHub laidieni"
+/>

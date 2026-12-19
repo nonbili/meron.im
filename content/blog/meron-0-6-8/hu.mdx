@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-8"
+version: "0.6.8"
+title: "A Meron 0.6.8 több fiókot átfogó intelligens mappákat hoz"
+publishedAt: "2026-12-19"
+readingTime: "3 perc olvasás"
+summary: "Hozz létre intelligens mappát a különböző fiókokban lévő nyugtáknak és számláknak, vagy ments el egy keresést, hogy csak egyetlen beszállító számláit lásd. Az intelligens mappák asztali gépen, Androidon és iOS-en is működnek."
+highlights:
+  - "Vond össze különböző fiókok mappáit, és mentsd a kereséseket intelligens mappaként"
+  - "Fejezz be vagy nyiss meg újra egy feladatot közvetlenül a beszélgetésből"
+  - "Tedd a Napirend-modult az iOS kezdőképernyőre, és szabd testre a widgeteket Androidon"
+  - "Használj külön OpenPGP-kulcsot minden aliashoz"
+image: "/screenshots/docs/custom-views-list.webp"
+releaseBadge: "Kiadás · v0.6.8"
+---
+
+<PostSection>
+
+## Tekintsd át a havi kiadásokat egy helyen
+
+A vonatjegyet a személyes e-mail-címeddel foglaltad, a katalógus próbanyomatait pedig a stúdió címéről rendelted meg. A hónap végén nyisd meg a **Kiadások** mappát, és dátum szerint rendezve, együtt látod a nyugtát és a számlát.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="A Kiadások mappa együtt listázza a nyugtákat és a számlákat, az olvasópanelen a Northwind Print számlája látható"
+  width={2560}
+  height={1600}
+/>
+
+A **Kiadások** egy intelligens mappa. Te választod ki, mely mappák kerüljenek a listába, és minden üzenet az eredeti mappájának címkéjét viseli. A **Kiadások** mappát törölheted anélkül, hogy egyetlen levelet is elveszítenél. Ha viszont egy számlát törölsz, az a **Számlák** mappából is eltűnik.
+
+1. Asztali gépen válaszd a **Továbbiak → Intelligens mappa hozzáadása** lehetőséget. Mobilon nyisd meg a navigációs menüt, és koppints a **+** gombra az **Intelligens mappák** mellett.
+2. Nevezd el **Kiadások** néven. Válaszd ki a **Nyugták** mappát a **Személyes** fiók alatt, és a **Számlák** mappát a **Stúdió** fiók alatt.
+3. Asztali gépen a név melletti ikonra kattintva oldalsávképet is választhatsz. A lista megnyitásához válaszd a **Kész** gombot.
+
+</PostSection>
+
+<PostSection>
+
+## Ments el egy keresést egy beszállítóhoz
+
+Ha minden hónapban előkeresed a Northwind Print számláit, nyisd meg a **Számlák** mappát, és keress erre: `from:northwind.example`. Kattints a keresőmező csúszkás gombjára, válaszd a **Mentés intelligens mappaként** lehetőséget, és add neki a **Northwind** nevet. Ellenőrizd, hogy csak a **Számlák** mappa legyen kiválasztva, majd válaszd a **Kész** gombot.
+
+<BlogImage
+  src="/screenshots/blog/meron-068-search.webp"
+  darkSrc="/screenshots/blog/meron-068-search-dark.webp"
+  alt="A Northwind intelligens mappa a northwind.example címről érkezett leveleket keresi a Stúdió fiók Számlák mappájában"
+  width={2560}
+  height={1600}
+/>
+
+A Northwind következő számlája azonnal megjelenik itt, amint a **Számlák** mappába érkezik. A **Kiadások** mappában továbbra is látod minden más mellett.
+
+Ha ugyanazokat az [intelligens mappákat](/docs/smart-folders) szeretnéd használni a telefonodon és a számítógépeden, kapcsold be az **Alkalmazásbeállítások** opciót a **Beállítások → Szinkronizálás** menüben mindkét eszközön.
+
+</PostSection>
+
+<PostSection>
+
+## Jelöld késznek a feladatot a beszélgetésből
+
+Nyisd meg a számlát, és válaszd a **Hozzáadás a Feladatokhoz** gombot. A gomb kiemelve marad, amíg a feladat nyitott. Ha kifizetted a számlát, nyomd meg újra a gombot a feladat befejezéséhez. Túl korán pipáltad ki? Egy újabb kattintással ugyanaz a feladat ismét megnyílik.
+
+Asztali gépen azt is megteheted, hogy kikapcsolod a **Beállítások → Üzenetek → Több beszélgetéslap engedélyezése** opciót. Ilyenkor minden beszélgetés ugyanabban az olvasópanelen nyílik meg, akkor is, ha egy értesítésből nyitod meg.
+
+</PostSection>
+
+<PostSection>
+
+## Napirended az iOS kezdőképernyőn
+
+A Meron **Napirend-modul** widgetje mostantól iOS-en is megjeleníti a naptáreseményeket, a feladatokat és az RSS-címsorokat. Az **Előretekintés** alatt válaszd a **Ma**, a **Következő 3 nap** vagy a **Következő 7 nap** lehetőséget. Kapcsold be a **Két sor elemenként** opciót, hogy a megbeszélések helyszínét és a hírforrások nevét is lásd.
+
+Androidon mostantól témát és szövegméretet is választhatsz a Napirend-modulhoz és az olvasatlan leveleket mutató widgetekhez. A Napirend-modulban több RSS-fiókot vagy mappát is kijelölhetsz a **Hírforrások forrása** alatt, a **Cikkek forrásonként** beállítással pedig korlátozhatod, hány címsort mutasson egy-egy forrás.
+
+</PostSection>
+
+<PostSection>
+
+## Használj külön OpenPGP-kulcsot egy aliashoz
+
+Ha egy stúdiós aliasról küldesz leveleket, mostantól a stúdió kulcsával írhatod alá őket. Nyisd meg a fiókot a **Beállítások** között, és válaszd a **Másik kulcs hozzáadása** lehetőséget a **Titkosítás** alatt. Importálj egy olyan kulcsot, amelynek címei között szerepel az alias.
+
+A Meron a **Feladó** címe alapján választja ki a kulcsot. Ha az alias kulcsa lejár vagy visszavonják, a Meron nem küldi el az üzenetet. Nem vált át a fő kulcsodra.
+
+</PostSection>
+
+<PostSection>
+
+## A 0.6.8 további újdonságai
+
+- Az Androidos és iOS-es mappaváltó mostantól mutatja az olvasatlan levelek számát.
+- A HTML-aláírások több szövegstílust és a képekre tett hivatkozásokat is megőrzik. A helyi fordítás megtartja a HTML-levelek elrendezését.
+- A késleltetett [levelezési szabályok](/docs/mail-rules) időben lefutnak, és a szabályok mostantól a gyors egymásutánban érkező üzeneteket is elkapják.
+- A [webes verziót](/docs/webmail) letöltheted Linuxra és macOS-re, x64 és arm64 architektúrára is.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Szerezd be a Meron 0.6.8-at"
+  text="Töltsd le a Meront asztali gépre vagy mobilra. A Meron ingyenes és nyílt forráskódú."
+  download="Meron letöltése"
+  changelog="Változásnapló megtekintése"
+  github="GitHub-kiadások"
+/>

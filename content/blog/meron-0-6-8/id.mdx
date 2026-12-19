@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-8"
+version: "0.6.8"
+title: "Meron 0.6.8 menghadirkan folder pintar lintas akun"
+publishedAt: "2026-12-19"
+readingTime: "3 mnt waktu baca"
+summary: "Buat folder pintar untuk kuitansi dan faktur dari berbagai akun, atau simpan pencarian untuk melihat faktur dari satu pemasok saja. Folder pintar tersedia di desktop, Android, dan iOS."
+highlights:
+  - "Gabungkan folder dari berbagai akun dan simpan pencarian sebagai folder pintar"
+  - "Selesaikan atau buka kembali tugas langsung dari percakapan"
+  - "Tambahkan Agenda ke layar beranda iOS dan sesuaikan widget di Android"
+  - "Gunakan kunci OpenPGP terpisah untuk setiap alias"
+image: "/screenshots/docs/custom-views-list.webp"
+releaseBadge: "Rilis · v0.6.8"
+---
+
+<PostSection>
+
+## Tinjau pengeluaran bulanan di satu tempat
+
+Anda memesan tiket kereta dengan email pribadi dan memesan cetak coba katalog dengan alamat studio. Di akhir bulan, buka **Pengeluaran** untuk melihat kuitansi dan faktur bersama-sama, diurutkan berdasarkan tanggal.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="Pengeluaran menampilkan kuitansi dan faktur bersama-sama, dengan faktur Northwind Print terbuka di panel baca"
+  width={2560}
+  height={1600}
+/>
+
+**Pengeluaran** adalah folder pintar. Anda memilih folder mana yang masuk ke daftar, dan setiap pesan tetap membawa label folder asalnya. Anda dapat menghapus **Pengeluaran** tanpa kehilangan email apa pun. Namun, jika Anda menghapus satu faktur, faktur itu juga hilang dari **Faktur**.
+
+1. Di desktop, pilih **Lainnya → Tambah folder pintar**. Di ponsel, buka laci navigasi lalu ketuk **+** di samping **Folder pintar**.
+2. Beri nama **Pengeluaran**. Pilih **Kuitansi** di bawah **Pribadi** dan **Faktur** di bawah **Studio**.
+3. Di desktop, Anda dapat memilih gambar bilah sisi dengan mengeklik ikon di samping nama. Pilih **Selesai** untuk membuka daftar.
+
+</PostSection>
+
+<PostSection>
+
+## Simpan pencarian untuk satu pemasok
+
+Jika Anda mencari faktur Northwind Print setiap bulan, buka **Faktur** dan cari `from:northwind.example`. Pilih tombol penggeser di kotak pencarian, pilih **Simpan sebagai folder pintar**, lalu beri nama **Northwind**. Pastikan hanya **Faktur** yang dipilih, lalu pilih **Selesai**.
+
+<BlogImage
+  src="/screenshots/blog/meron-068-search.webp"
+  darkSrc="/screenshots/blog/meron-068-search-dark.webp"
+  alt="Folder pintar Northwind mencari email dari northwind.example di folder Faktur milik Studio"
+  width={2560}
+  height={1600}
+/>
+
+Faktur berikutnya dari Northwind langsung muncul di sana begitu masuk ke **Faktur**. Anda tetap dapat melihatnya di **Pengeluaran** bersama semua email lainnya.
+
+Untuk menggunakan [folder pintar](/docs/smart-folders) yang sama di ponsel dan komputer, aktifkan **Pengaturan aplikasi** di **Pengaturan → Sinkronisasi** pada kedua perangkat.
+
+</PostSection>
+
+<PostSection>
+
+## Tandai tugas selesai dari percakapan
+
+Buka faktur dan pilih **Tambahkan ke Tugas**. Tombol tersebut tetap disorot selama tugas masih terbuka. Setelah Anda membayar, tekan tombol itu lagi untuk menyelesaikan tugas. Terlalu cepat mencentangnya? Tekan sekali lagi untuk membuka kembali tugas yang sama.
+
+Di desktop, Anda juga dapat menonaktifkan **Pengaturan → Pesan → Izinkan beberapa tab percakapan**. Setiap percakapan akan terbuka di panel baca yang sama, bahkan saat Anda membukanya dari notifikasi.
+
+</PostSection>
+
+<PostSection>
+
+## Lihat agenda Anda di layar beranda iOS
+
+Widget **Agenda** dari Meron kini menghadirkan acara kalender, tugas, dan judul berita RSS ke iOS. Di bawah **Rentang waktu**, pilih **Hari ini**, **3 hari ke depan**, atau **7 hari ke depan**. Aktifkan **Dua baris per item** untuk melihat lokasi rapat dan nama feed.
+
+Di Android, kini Anda dapat memilih tema dan ukuran teks untuk Agenda dan widget email belum dibaca. Di Agenda, pilih beberapa akun atau folder RSS di bawah **Feed dari** dan atur **Artikel per sumber** untuk membatasi jumlah judul dari setiap sumber.
+
+</PostSection>
+
+<PostSection>
+
+## Gunakan kunci OpenPGP terpisah untuk alias
+
+Jika Anda mengirim email dari alias studio, kini Anda dapat menandatanganinya dengan kunci studio. Buka akun di **Pengaturan** lalu pilih **Tambah kunci lain** di bawah **Enkripsi**. Impor kunci yang mencantumkan alias tersebut sebagai salah satu alamatnya.
+
+Meron memilih kunci berdasarkan alamat **Dari**. Jika kunci alias kedaluwarsa atau dicabut, Meron menolak mengirim pesan. Meron tidak akan beralih ke kunci utama Anda.
+
+</PostSection>
+
+<PostSection>
+
+## Juga di 0.6.8
+
+- Pengalih folder di Android dan iOS kini menampilkan jumlah email belum dibaca.
+- Tanda tangan HTML kini mempertahankan lebih banyak gaya teks dan tautan pada gambar. Terjemahan lokal mempertahankan tata letak email HTML.
+- [Aturan email](/docs/mail-rules) yang ditunda kini berjalan tepat waktu, dan aturan kini menangkap pesan yang tiba berturut-turut dengan cepat.
+- Anda dapat mengunduh [versi web](/docs/webmail) untuk Linux dan macOS pada x64 dan arm64.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Dapatkan Meron 0.6.8"
+  text="Unduh Meron untuk desktop atau seluler. Meron gratis dan bersumber terbuka."
+  download="Unduh Meron"
+  changelog="Lihat catatan perubahan"
+  github="Rilis GitHub"
+/>

@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-8"
+version: "0.6.8"
+title: "Meron 0.6.8 ra mắt thư mục thông minh trên nhiều tài khoản"
+publishedAt: "2026-12-19"
+readingTime: "3 phút đọc"
+summary: "Tạo một thư mục thông minh gom biên lai và hóa đơn từ nhiều tài khoản, hoặc lưu sẵn một tìm kiếm để chỉ xem hóa đơn của một nhà cung cấp. Thư mục thông minh hoạt động trên máy tính, Android và iOS."
+highlights:
+  - "Gộp thư mục từ nhiều tài khoản và lưu tìm kiếm thành thư mục thông minh"
+  - "Hoàn thành hoặc mở lại công việc ngay từ cuộc trò chuyện"
+  - "Thêm Lịch trình vào màn hình chính iOS và tùy chỉnh tiện ích trên Android"
+  - "Dùng khóa OpenPGP riêng cho từng bí danh"
+image: "/screenshots/docs/custom-views-list.webp"
+releaseBadge: "Phát hành · v0.6.8"
+---
+
+<PostSection>
+
+## Xem lại chi phí trong tháng ở cùng một nơi
+
+Bạn đặt vé tàu bằng email cá nhân và đặt in thử catalog bằng địa chỉ studio. Cuối tháng, chỉ cần mở **Chi phí** để xem biên lai và hóa đơn cùng nhau, sắp xếp theo ngày.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="Chi phí hiển thị chung biên lai và hóa đơn, với hóa đơn của Northwind Print đang mở trong khung đọc"
+  width={2560}
+  height={1600}
+/>
+
+**Chi phí** là một thư mục thông minh. Bạn chọn những thư mục nào được đưa vào danh sách, và mỗi thư vẫn mang nhãn thư mục gốc của nó. Bạn có thể xóa **Chi phí** mà không mất thư nào. Tuy nhiên, nếu bạn xóa một hóa đơn cụ thể, hóa đơn đó cũng sẽ biến mất khỏi **Hóa đơn**.
+
+1. Trên máy tính, chọn **Thêm → Thêm thư mục thông minh**. Trên di động, mở ngăn điều hướng và chạm **+** bên cạnh **Thư mục thông minh**.
+2. Đặt tên là **Chi phí**. Chọn **Biên lai** thuộc **Cá nhân** và **Hóa đơn** thuộc **Studio**.
+3. Trên máy tính, bạn có thể chọn hình ảnh hiển thị ở thanh bên bằng cách nhấp vào biểu tượng cạnh tên. Chọn **Hoàn tất** để mở danh sách.
+
+</PostSection>
+
+<PostSection>
+
+## Lưu sẵn tìm kiếm cho một nhà cung cấp
+
+Nếu tháng nào bạn cũng tra cứu Northwind Print, hãy mở **Hóa đơn** và tìm `from:northwind.example`. Chọn nút thanh trượt trong ô tìm kiếm, chọn **Lưu thành thư mục thông minh** và đặt tên là **Northwind**. Kiểm tra rằng chỉ có **Hóa đơn** được chọn, rồi chọn **Hoàn tất**.
+
+<BlogImage
+  src="/screenshots/blog/meron-068-search.webp"
+  darkSrc="/screenshots/blog/meron-068-search-dark.webp"
+  alt="Thư mục thông minh Northwind tìm thư từ northwind.example trong thư mục Hóa đơn của Studio"
+  width={2560}
+  height={1600}
+/>
+
+Hóa đơn tiếp theo từ Northwind sẽ xuất hiện ở đây ngay khi đến **Hóa đơn**. Bạn vẫn thấy nó trong **Chi phí** cùng mọi thư khác.
+
+Để dùng cùng các [thư mục thông minh](/docs/smart-folders) trên cả điện thoại và máy tính, hãy bật **Cài đặt ứng dụng** trong **Thiết lập → Đồng bộ** trên cả hai thiết bị.
+
+</PostSection>
+
+<PostSection>
+
+## Đánh dấu hoàn thành công việc ngay từ cuộc trò chuyện
+
+Mở hóa đơn và chọn **Thêm vào Công việc**. Nút này sẽ luôn được làm nổi bật khi công việc còn mở. Khi đã thanh toán, nhấn lại nút để hoàn thành công việc. Lỡ đánh dấu quá sớm? Nhấn thêm lần nữa để mở lại chính công việc đó.
+
+Trên máy tính, bạn cũng có thể tắt **Thiết lập → Thư → Cho phép nhiều tab trò chuyện**. Khi đó, mọi cuộc trò chuyện đều mở trong cùng một khung đọc, kể cả khi bạn mở từ thông báo.
+
+</PostSection>
+
+<PostSection>
+
+## Xem lịch trình trên màn hình chính iOS
+
+Tiện ích **Lịch trình** của Meron giờ đã mang sự kiện lịch, công việc và tiêu đề RSS lên iOS. Trong mục **Khoảng thời gian**, chọn **Hôm nay**, **3 ngày tới** hoặc **7 ngày tới**. Bật **Hai dòng mỗi mục** để xem địa điểm họp và tên nguồn tin.
+
+Trên Android, giờ đây bạn có thể chọn giao diện và cỡ chữ cho tiện ích Lịch trình và các tiện ích thư chưa đọc. Trong Lịch trình, chọn nhiều tài khoản hoặc thư mục RSS trong **Nguồn tin từ** và đặt **Số bài viết mỗi nguồn** để giới hạn số tiêu đề từ mỗi nguồn.
+
+</PostSection>
+
+<PostSection>
+
+## Dùng khóa OpenPGP riêng cho bí danh
+
+Nếu bạn gửi thư từ một bí danh của studio, giờ đây bạn có thể ký thư bằng khóa của studio. Mở tài khoản trong **Thiết lập** và chọn **Thêm khóa khác** trong mục **Mã hóa**. Nhập một khóa có chứa bí danh đó trong danh sách địa chỉ của khóa.
+
+Meron chọn khóa dựa trên địa chỉ ở trường **Từ**. Nếu khóa của bí danh hết hạn hoặc bị thu hồi, Meron sẽ từ chối gửi thư và không tự chuyển sang khóa chính của bạn.
+
+</PostSection>
+
+<PostSection>
+
+## Các thay đổi khác trong 0.6.8
+
+- Bộ chuyển thư mục trên Android và iOS giờ hiển thị số thư chưa đọc.
+- Chữ ký HTML giữ được nhiều kiểu chữ hơn và giữ liên kết trên hình ảnh. Tính năng dịch cục bộ giữ nguyên bố cục của thư HTML.
+- [Quy tắc thư](/docs/mail-rules) hẹn giờ chạy đúng lúc, và các quy tắc giờ xử lý được cả những thư đến liên tiếp trong thời gian ngắn.
+- Bạn có thể tải [phiên bản web](/docs/webmail) cho Linux và macOS trên x64 và arm64.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Tải Meron 0.6.8"
+  text="Tải Meron cho máy tính hoặc di động. Meron hoàn toàn miễn phí và là mã nguồn mở."
+  download="Tải Meron"
+  changelog="Xem nhật ký thay đổi"
+  github="Bản phát hành GitHub"
+/>

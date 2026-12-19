@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-8"
+version: "0.6.8"
+title: "Meron 0.6.8, hesaplar arası akıllı klasörler getiriyor"
+publishedAt: "2026-12-19"
+readingTime: "3 dk okuma süresi"
+summary: "Farklı hesaplardaki makbuzlar ve faturalar için bir akıllı klasör oluşturun veya yalnızca tek bir tedarikçinin faturalarını görmek için bir aramayı kaydedin. Akıllı klasörler masaüstü, Android ve iOS'ta çalışır."
+highlights:
+  - "Hesaplar arasında klasörleri birleştirin ve aramaları akıllı klasör olarak kaydedin"
+  - "Bir görevi doğrudan konuşmadan tamamlayın veya yeniden açın"
+  - "Ajanda'yı iOS ana ekranınıza ekleyin ve Android'de widget'ları özelleştirin"
+  - "Her takma ad için ayrı bir OpenPGP anahtarı kullanın"
+image: "/screenshots/docs/custom-views-list.webp"
+releaseBadge: "Sürüm · v0.6.8"
+---
+
+<PostSection>
+
+## Ayın harcamalarını tek yerden gözden geçirin
+
+Tren biletini kişisel e-posta adresinizle aldınız, katalog provalarını ise stüdyo adresinizle sipariş ettiniz. Ay sonunda **Harcamalar** akıllı klasörünü açın; makbuzu ve faturayı tarih sırasıyla bir arada görün.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="Makbuzları ve faturaları birlikte listeleyen, okuma bölmesinde Northwind Print faturası açık olan Harcamalar akıllı klasörü"
+  width={2560}
+  height={1600}
+/>
+
+**Harcamalar** bir akıllı klasördür. Listeye hangi klasörlerin gireceğini siz seçersiniz ve her ileti kendi klasörünün etiketini taşır. **Harcamalar** akıllı klasörünü hiçbir postanızı kaybetmeden silebilirsiniz. Ancak tek bir faturayı silerseniz o fatura **Faturalar** klasöründen de kaybolur.
+
+1. Masaüstünde **Daha fazla → Akıllı klasör ekle** yolunu seçin. Mobilde gezinme çekmecesini açın ve **Akıllı klasörler** başlığının yanındaki **+** düğmesine dokunun.
+2. Adını **Harcamalar** olarak belirleyin. **Kişisel** altında **Makbuzlar**, **Stüdyo** altında ise **Faturalar** klasörünü seçin.
+3. Masaüstündeyseniz adın yanındaki simgeye tıklayarak kenar çubuğu için bir görsel seçebilirsiniz. Listeyi açmak için **Bitti** düğmesini seçin.
+
+</PostSection>
+
+<PostSection>
+
+## Tek bir tedarikçi için aramayı kaydedin
+
+Northwind Print faturalarına her ay bakıyorsanız **Faturalar** klasörünü açın ve `from:northwind.example` araması yapın. Arama kutusundaki kaydırıcı düğmesini seçin, **Akıllı klasör olarak kaydet** seçeneğini belirleyin ve adını **Northwind** yapın. Yalnızca **Faturalar** klasörünün seçili olduğunu kontrol edin, ardından **Bitti** düğmesini seçin.
+
+<BlogImage
+  src="/screenshots/blog/meron-068-search.webp"
+  darkSrc="/screenshots/blog/meron-068-search-dark.webp"
+  alt="Stüdyo hesabının Faturalar klasöründe northwind.example adresinden gelen postaları arayan Northwind akıllı klasörü"
+  width={2560}
+  height={1600}
+/>
+
+Northwind'den gelen bir sonraki fatura, **Faturalar** klasörüne ulaştığı anda burada görünür. Aynı faturayı diğer her şeyle birlikte **Harcamalar** içinde de görmeye devam edersiniz.
+
+Telefonunuzda ve bilgisayarınızda aynı [akıllı klasörleri](/docs/smart-folders) kullanmak için her iki cihazda da **Ayarlar → Eşitleme** altında **Uygulama ayarları** seçeneğini açın.
+
+</PostSection>
+
+<PostSection>
+
+## Görevi doğrudan konuşmadan tamamlayın
+
+Faturayı açın ve **Görevlere ekle** seçeneğini belirleyin. Görev açık olduğu sürece düğme vurgulu kalır. Ödemeyi yaptıktan sonra görevi tamamlamak için düğmeye yeniden basın. Fazla erken mi işaretlediniz? Aynı görevi yeniden açmak için bir kez daha basın.
+
+Masaüstünde **Ayarlar → İletiler → Birden fazla konuşma sekmesine izin ver** seçeneğini de kapatabilirsiniz. Böylece bir bildirimden açtığınızda bile her konuşma aynı okuma bölmesinde açılır.
+
+</PostSection>
+
+<PostSection>
+
+## Ajandanızı iOS ana ekranında görün
+
+Meron'un **Ajanda** widget'ı artık takvim etkinliklerini, görevleri ve RSS başlıklarını iOS'a da getiriyor. **İleriye bak** altında **Bugün**, **Sonraki 3 gün** veya **Sonraki 7 gün** seçeneklerinden birini belirleyin. Toplantı konumlarını ve besleme adlarını görmek için **Öğe başına iki satır** seçeneğini açın.
+
+Android'de artık Ajanda ve okunmamış posta widget'ları için tema ve metin boyutu seçebilirsiniz. Ajanda'da **Akış kaynağı** altından birden fazla RSS hesabı veya klasör seçin ve her birinden kaç başlık geleceğini sınırlamak için **Kaynak başına makale** ayarını yapın.
+
+</PostSection>
+
+<PostSection>
+
+## Bir takma ad için ayrı OpenPGP anahtarı kullanın
+
+Postalarınızı bir stüdyo takma adından gönderiyorsanız artık bunları stüdyonun anahtarıyla imzalayabilirsiniz. Hesabı **Ayarlar** içinde açın ve **Şifreleme** altında **Başka bir anahtar ekle** seçeneğini belirleyin. Adresleri arasında bu takma adın bulunduğu bir anahtarı içe aktarın.
+
+Meron, anahtarı **Kimden** adresine göre seçer. Takma ad anahtarının süresi dolmuşsa veya anahtar iptal edilmişse Meron iletiyi göndermeyi reddeder. Ana anahtarınıza geçmez.
+
+</PostSection>
+
+<PostSection>
+
+## 0.6.8'de ayrıca
+
+- Android ve iOS'taki klasör değiştirici artık okunmamış ileti sayılarını gösteriyor.
+- HTML imzalar daha fazla metin stilini ve görsellerdeki bağlantıları koruyor. Yerel çeviri, HTML postaların düzenini koruyor.
+- Gecikmeli [posta kuralları](/docs/mail-rules) zamanı geldiğinde çalışıyor ve kurallar artık art arda hızla gelen iletileri de yakalıyor.
+- [Web sürümünü](/docs/webmail) x64 ve arm64 üzerinde Linux ve macOS için indirebilirsiniz.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.6.8'i Edinin"
+  text="Masaüstü veya mobil için Meron'u indirin. Meron ücretsiz ve açık kaynaklıdır."
+  download="Meron'u İndir"
+  changelog="Değişiklik Günlüğünü Gör"
+  github="GitHub Sürümleri"
+/>

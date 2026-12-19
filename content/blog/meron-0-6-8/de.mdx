@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-8"
+version: "0.6.8"
+title: "Meron 0.6.8 bringt kontoübergreifende intelligente Ordner"
+publishedAt: "2026-12-19"
+readingTime: "3 Min. Lesezeit"
+summary: "Erstellen Sie einen intelligenten Ordner für Belege und Rechnungen aus mehreren Konten, oder speichern Sie eine Suche, um nur die Rechnungen eines Lieferanten zu sehen. Intelligente Ordner funktionieren auf Desktop, Android und iOS."
+highlights:
+  - "Ordner aus mehreren Konten zusammenfassen und Suchen als intelligente Ordner speichern"
+  - "Eine Aufgabe direkt in der Unterhaltung erledigen oder wieder öffnen"
+  - "Agenda auf dem iOS-Startbildschirm hinzufügen und Widgets unter Android anpassen"
+  - "Für jeden Alias einen eigenen OpenPGP-Schlüssel verwenden"
+image: "/screenshots/docs/custom-views-list.webp"
+releaseBadge: "Release · v0.6.8"
+---
+
+<PostSection>
+
+## Die Ausgaben des Monats an einem Ort prüfen
+
+Das Zugticket haben Sie mit Ihrer privaten E-Mail-Adresse gebucht, die Katalog-Probedrucke mit Ihrer Studio-Adresse bestellt. Öffnen Sie am Monatsende **Ausgaben**, um Beleg und Rechnung gemeinsam und nach Datum sortiert zu sehen.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="Ausgaben zeigt Belege und Rechnungen gemeinsam an, die Rechnung von Northwind Print ist im Lesebereich geöffnet"
+  width={2560}
+  height={1600}
+/>
+
+**Ausgaben** ist ein intelligenter Ordner. Sie bestimmen, welche Ordner in die Liste aufgenommen werden, und jede Nachricht trägt weiterhin den Namen ihres ursprünglichen Ordners. Sie können **Ausgaben** löschen, ohne eine einzige E-Mail zu verlieren. Löschen Sie dagegen eine einzelne Rechnung, verschwindet sie auch aus **Rechnungen**.
+
+1. Wählen Sie auf dem Desktop **Mehr → Intelligenten Ordner hinzufügen**. Öffnen Sie auf Mobilgeräten das Navigationsmenü und tippen Sie neben **Intelligente Ordner** auf **+**.
+2. Nennen Sie ihn **Ausgaben**. Wählen Sie **Belege** unter **Privat** und **Rechnungen** unter **Studio**.
+3. Auf dem Desktop können Sie per Klick auf das Symbol neben dem Namen ein Bild für die Seitenleiste auswählen. Wählen Sie **Fertig**, um die Liste zu öffnen.
+
+</PostSection>
+
+<PostSection>
+
+## Eine Suche für einen Lieferanten speichern
+
+Wenn Sie jeden Monat nach Northwind Print suchen, öffnen Sie **Rechnungen** und suchen Sie nach `from:northwind.example`. Wählen Sie die Schieberegler-Schaltfläche im Suchfeld, dann **Als intelligenten Ordner speichern**, und nennen Sie ihn **Northwind**. Prüfen Sie, dass nur **Rechnungen** ausgewählt ist, und wählen Sie dann **Fertig**.
+
+<BlogImage
+  src="/screenshots/blog/meron-068-search.webp"
+  darkSrc="/screenshots/blog/meron-068-search-dark.webp"
+  alt="Der intelligente Ordner Northwind sucht im Ordner Rechnungen von Studio nach E-Mails von northwind.example"
+  width={2560}
+  height={1600}
+/>
+
+Die nächste Rechnung von Northwind erscheint dort, sobald sie in **Rechnungen** eingeht. In **Ausgaben** sehen Sie sie weiterhin zusammen mit allem anderen.
+
+Um dieselben [intelligenten Ordner](/docs/smart-folders) auf Smartphone und Computer zu nutzen, aktivieren Sie auf beiden Geräten **App-Einstellungen** unter **Einstellungen → Synchronisierung**.
+
+</PostSection>
+
+<PostSection>
+
+## Eine Aufgabe direkt in der Unterhaltung erledigen
+
+Öffnen Sie die Rechnung und wählen Sie **Zu Aufgaben hinzufügen**. Solange die Aufgabe offen ist, bleibt die Schaltfläche hervorgehoben. Sobald Sie bezahlt haben, drücken Sie sie erneut, um die Aufgabe zu erledigen. Zu früh abgehakt? Ein weiterer Druck öffnet dieselbe Aufgabe wieder.
+
+Auf dem Desktop können Sie außerdem **Einstellungen → Nachrichten → Mehrere Unterhaltungs-Tabs erlauben** deaktivieren. Dann öffnet sich jede Unterhaltung im selben Lesebereich, auch wenn Sie einer Benachrichtigung folgen.
+
+</PostSection>
+
+<PostSection>
+
+## Ihre Agenda auf dem iOS-Startbildschirm
+
+Merons **Agenda**-Widget bringt Kalendertermine, Aufgaben und RSS-Schlagzeilen jetzt auch auf iOS. Unter **Vorschau** wählen Sie **Heute**, **Nächste 3 Tage** oder **Nächste 7 Tage**. Aktivieren Sie **Zwei Zeilen pro Eintrag**, um die Orte von Terminen und die Namen der Feeds zu sehen.
+
+Unter Android können Sie jetzt für Agenda und die Widgets für ungelesene E-Mails ein Design und eine Textgröße wählen. Wählen Sie in Agenda unter **Feeds aus** mehrere RSS-Konten oder Ordner und legen Sie mit **Artikel pro Quelle** fest, wie viele Schlagzeilen jede Quelle beisteuert.
+
+</PostSection>
+
+<PostSection>
+
+## Einen eigenen OpenPGP-Schlüssel für einen Alias verwenden
+
+Wenn Sie E-Mails über einen Studio-Alias versenden, können Sie diese jetzt mit dem Schlüssel des Studios signieren. Öffnen Sie das Konto in den **Einstellungen** und wählen Sie unter **Verschlüsselung** die Option **Weiteren Schlüssel hinzufügen**. Importieren Sie einen Schlüssel, der den Alias als eine seiner Adressen enthält.
+
+Meron wählt den Schlüssel anhand der Adresse im Feld **Von** aus. Ist der Alias-Schlüssel abgelaufen oder widerrufen, verweigert Meron das Senden der Nachricht. Auf Ihren Hauptschlüssel wird nicht ausgewichen.
+
+</PostSection>
+
+<PostSection>
+
+## Außerdem in 0.6.8
+
+- Der Ordnerwechsler unter Android und iOS zeigt jetzt die Anzahl ungelesener Nachrichten an.
+- HTML-Signaturen behalten mehr Textformatierungen sowie Links auf Bildern. Die lokale Übersetzung erhält das Layout von HTML-E-Mails.
+- Verzögerte [E-Mail-Regeln](/docs/mail-rules) werden zum vorgesehenen Zeitpunkt ausgeführt, und Regeln erfassen jetzt auch Nachrichten, die kurz hintereinander eintreffen.
+- Die [Webversion](/docs/webmail) steht für Linux und macOS auf x64 und arm64 zum Download bereit.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.6.8 herunterladen"
+  text="Laden Sie Meron für Desktop oder Mobilgeräte herunter. Meron ist kostenlos und Open Source."
+  download="Meron herunterladen"
+  changelog="Changelog ansehen"
+  github="GitHub Releases"
+/>

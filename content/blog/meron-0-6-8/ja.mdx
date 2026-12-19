@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-8"
+version: "0.6.8"
+title: "Meron 0.6.8：アカウントをまたぐスマートフォルダーに対応"
+publishedAt: "2026-12-19"
+readingTime: "3分で読めます"
+summary: "複数のアカウントにある領収書と請求書を 1 つのスマートフォルダーにまとめたり、検索を保存して特定の取引先の請求書だけを表示したりできます。スマートフォルダーはデスクトップ、Android、iOS で使えます。"
+highlights:
+  - "アカウントをまたいでフォルダをまとめ、検索をスマートフォルダーとして保存"
+  - "スレッドからタスクを完了・再開"
+  - "iOS のホーム画面に予定ウィジェットを追加、Android ではウィジェットをカスタマイズ"
+  - "エイリアスごとに別々の OpenPGP 鍵を使用"
+image: "/screenshots/docs/custom-views-list.webp"
+releaseBadge: "リリース · v0.6.8"
+---
+
+<PostSection>
+
+## 今月の経費を 1 か所で確認
+
+電車の切符は個人のメールアドレスで予約し、カタログの校正刷りはスタジオのアドレスで発注しました。月末に<Strong>経費</Strong>を開けば、領収書と請求書が日付順に並んで表示されます。
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="領収書と請求書をまとめて表示した経費と、閲覧ウィンドウに開いた Northwind Print の請求書"
+  width={2560}
+  height={1600}
+/>
+
+<Strong>経費</Strong>はスマートフォルダーです。一覧に含めるフォルダを自分で選べて、各メッセージには元のフォルダ名のラベルが付きます。<Strong>経費</Strong>を削除してもメールは失われません。ただし、請求書を個別に削除すると<Strong>請求書</Strong>からも消えます。
+
+1. デスクトップでは<Strong>その他 → スマートフォルダーを追加</Strong>を選びます。モバイルでは、ナビゲーションドロワーを開き、<Strong>スマートフォルダー</Strong>の横にある<Strong>+</Strong>をタップします。
+2. 名前を<Strong>経費</Strong>にします。<Strong>個人</Strong>の<Strong>領収書</Strong>と、<Strong>スタジオ</Strong>の<Strong>請求書</Strong>を選びます。
+3. デスクトップでは、名前の横のアイコンをクリックしてサイドバーに表示する画像を選べます。<Strong>完了</Strong>を選ぶと一覧が開きます。
+
+</PostSection>
+
+<PostSection>
+
+## 取引先ごとに検索を保存
+
+毎月 Northwind Print の請求書を探しているなら、<Strong>請求書</Strong>を開いて `from:northwind.example` を検索します。検索ボックスのスライダーボタンを選び、<Strong>スマートフォルダーとして保存</Strong>を選んで、名前を<Strong>Northwind</Strong>にします。<Strong>請求書</Strong>だけが選ばれていることを確認して、<Strong>完了</Strong>を選びます。
+
+<BlogImage
+  src="/screenshots/blog/meron-068-search.webp"
+  darkSrc="/screenshots/blog/meron-068-search-dark.webp"
+  alt="スタジオの請求書フォルダで northwind.example からのメールを検索する Northwind スマートフォルダー"
+  width={2560}
+  height={1600}
+/>
+
+Northwind から次の請求書が<Strong>請求書</Strong>に届くと、すぐにここに表示されます。もちろん<Strong>経費</Strong>にも、ほかのメールと一緒に表示されます。
+
+スマートフォンとコンピュータで同じ[スマートフォルダー](/docs/smart-folders)を使うには、両方のデバイスで<Strong>設定 → 同期</Strong>の<Strong>アプリ設定</Strong>をオンにしてください。
+
+</PostSection>
+
+<PostSection>
+
+## スレッドからタスクを完了
+
+請求書を開いて<Strong>タスクに追加</Strong>を選びます。タスクが未完了のあいだ、ボタンはハイライト表示のままです。支払いが済んだら、もう一度押すとタスクが完了します。早まって完了にしてしまったときは、もう一度押せば同じタスクを再開できます。
+
+デスクトップでは、<Strong>設定 → メッセージ → 複数の会話タブを許可</Strong>をオフにすることもできます。通知から開いた場合も含め、すべてのスレッドが同じ閲覧ウィンドウで開きます。
+
+</PostSection>
+
+<PostSection>
+
+## iOS のホーム画面で予定を確認
+
+Meron の<Strong>予定</Strong>ウィジェットが iOS にも対応し、カレンダーの予定、タスク、RSS の最新記事を表示できるようになりました。<Strong>表示期間</Strong>では、<Strong>今日</Strong>、<Strong>今後3日間</Strong>、<Strong>今後7日間</Strong>から選べます。<Strong>1項目を2行で表示</Strong>をオンにすると、会議の場所やフィード名も表示されます。
+
+Android では、予定ウィジェットと未読メールウィジェットのテーマと文字サイズを選べるようになりました。予定ウィジェットでは、<Strong>フィードの取得元</Strong>で複数の RSS アカウントやフォルダを選び、<Strong>ソースごとの記事数</Strong>で各ソースから表示する記事の数を制限できます。
+
+</PostSection>
+
+<PostSection>
+
+## エイリアスに別の OpenPGP 鍵を使う
+
+スタジオのエイリアスからメールを送る場合、スタジオの鍵で署名できるようになりました。<Strong>設定</Strong>でアカウントを開き、<Strong>暗号化</Strong>の<Strong>別の鍵を追加</Strong>を選びます。そのエイリアスをアドレスの 1 つとして含む鍵をインポートしてください。
+
+Meron は<Strong>差出人</Strong>のアドレスに応じて鍵を選びます。エイリアスの鍵が期限切れまたは失効している場合、Meron はメッセージを送信しません。メインの鍵に切り替えて送ることはありません。
+
+</PostSection>
+
+<PostSection>
+
+## 0.6.8 のその他の変更
+
+- Android と iOS のフォルダ切り替えに未読件数が表示されるようになりました。
+- HTML 署名で、より多くの文字スタイルや画像のリンクが保持されるようになりました。ローカル翻訳では HTML メールのレイアウトが保たれます。
+- 遅延実行する[メールルール](/docs/mail-rules)が予定の時刻に実行されるようになり、短い間隔で続けて届いたメッセージにもルールが適用されるようになりました。
+- [Web 版](/docs/webmail)を Linux と macOS 向けに、x64 と arm64 の両方でダウンロードできます。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.6.8 を入手"
+  text="デスクトップ版またはモバイル版の Meron をダウンロード。Meron は無料でオープンソースです。"
+  download="Meron をダウンロード"
+  changelog="更新履歴を見る"
+  github="GitHub リリース"
+/>

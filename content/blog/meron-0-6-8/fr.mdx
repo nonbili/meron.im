@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-8"
+version: "0.6.8"
+title: "Meron 0.6.8 réunit vos comptes dans des dossiers intelligents"
+publishedAt: "2026-12-19"
+readingTime: "3 min de lecture"
+summary: "Créez un dossier intelligent qui regroupe reçus et factures de plusieurs comptes, ou enregistrez une recherche pour ne voir que les factures d’un seul fournisseur. Les dossiers intelligents fonctionnent sur ordinateur, Android et iOS."
+highlights:
+  - "Regroupez des dossiers de plusieurs comptes et enregistrez vos recherches comme dossiers intelligents"
+  - "Terminez ou rouvrez une tâche depuis la conversation"
+  - "Ajoutez Agenda à l’écran d’accueil iOS et personnalisez vos widgets sur Android"
+  - "Utilisez une clé OpenPGP distincte pour chaque alias"
+image: "/screenshots/docs/custom-views-list.webp"
+releaseBadge: "Publication · v0.6.8"
+---
+
+<PostSection>
+
+## Passez en revue les dépenses du mois au même endroit
+
+Vous avez réservé un billet de train avec votre adresse personnelle et commandé des épreuves de catalogue avec celle du studio. En fin de mois, ouvrez **Dépenses** pour voir le reçu et la facture ensemble, classés par date.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="Dépenses affiche ensemble reçus et factures, avec la facture de Northwind Print ouverte dans le volet de lecture"
+  width={2560}
+  height={1600}
+/>
+
+**Dépenses** est un dossier intelligent. Vous choisissez les dossiers qui alimentent la liste, et chaque message conserve l’étiquette de son dossier d’origine. Vous pouvez supprimer **Dépenses** sans perdre aucun message. En revanche, si vous supprimez une facture, elle disparaît aussi de **Factures**.
+
+1. Sur ordinateur, choisissez **Plus → Ajouter un dossier intelligent**. Sur mobile, ouvrez le tiroir de navigation et appuyez sur **+** à côté de **Dossiers intelligents**.
+2. Nommez-le **Dépenses**. Sélectionnez **Reçus** sous **Personnel** et **Factures** sous **Studio**.
+3. Sur ordinateur, vous pouvez choisir une image pour la barre latérale en cliquant sur l’icône à côté du nom. Choisissez **Terminé** pour ouvrir la liste.
+
+</PostSection>
+
+<PostSection>
+
+## Enregistrez une recherche pour un fournisseur
+
+Si vous cherchez les factures de Northwind Print chaque mois, ouvrez **Factures** et recherchez `from:northwind.example`. Sélectionnez le bouton à curseurs dans le champ de recherche, choisissez **Enregistrer comme dossier intelligent** et nommez-le **Northwind**. Vérifiez que seul **Factures** est sélectionné, puis choisissez **Terminé**.
+
+<BlogImage
+  src="/screenshots/blog/meron-068-search.webp"
+  darkSrc="/screenshots/blog/meron-068-search-dark.webp"
+  alt="Le dossier intelligent Northwind recherche les messages de northwind.example dans le dossier Factures de Studio"
+  width={2560}
+  height={1600}
+/>
+
+La prochaine facture de Northwind y apparaît dès qu’elle arrive dans **Factures**. Vous la retrouvez toujours dans **Dépenses**, avec tout le reste.
+
+Pour retrouver les mêmes [dossiers intelligents](/docs/smart-folders) sur votre téléphone et votre ordinateur, activez **Paramètres de l’application** dans **Paramètres → Synchronisation** sur les deux appareils.
+
+</PostSection>
+
+<PostSection>
+
+## Terminez une tâche depuis la conversation
+
+Ouvrez la facture et choisissez **Ajouter aux tâches**. Le bouton reste en surbrillance tant que la tâche est en cours. Une fois la facture payée, appuyez de nouveau dessus pour terminer la tâche. Vous l’avez cochée trop tôt ? Appuyez encore une fois pour rouvrir la même tâche.
+
+Sur ordinateur, vous pouvez aussi désactiver **Paramètres → Messages → Autoriser plusieurs onglets de conversation**. Chaque conversation s’ouvre alors dans le même volet de lecture, même lorsque vous suivez une notification.
+
+</PostSection>
+
+<PostSection>
+
+## Votre agenda sur l’écran d’accueil iOS
+
+Le widget **Agenda** de Meron affiche désormais les événements du calendrier, les tâches et les titres RSS sur iOS. Sous **Période**, choisissez **Aujourd’hui**, **3 prochains jours** ou **7 prochains jours**. Activez **Deux lignes par élément** pour voir le lieu des réunions et le nom des flux.
+
+Sur Android, vous pouvez désormais choisir un thème et une taille de texte pour Agenda et pour les widgets de messages non lus. Dans Agenda, sélectionnez plusieurs comptes ou dossiers RSS sous **Flux de** et réglez **Articles par source** pour limiter le nombre de titres de chacun.
+
+</PostSection>
+
+<PostSection>
+
+## Utilisez une clé OpenPGP distincte pour un alias
+
+Si vous envoyez des messages depuis un alias du studio, vous pouvez désormais les signer avec la clé du studio. Ouvrez le compte dans **Paramètres** et choisissez **Ajouter une autre clé** sous **Chiffrement**. Importez une clé qui inclut l’alias parmi ses adresses.
+
+Meron choisit la clé en fonction de l’adresse **De**. Si la clé de l’alias expire ou est révoquée, Meron refuse d’envoyer le message. Il ne se rabat pas sur votre clé principale.
+
+</PostSection>
+
+<PostSection>
+
+## Également dans la 0.6.8
+
+- Le sélecteur de dossiers sur Android et iOS affiche désormais le nombre de messages non lus.
+- Les signatures HTML conservent davantage de styles de texte ainsi que les liens sur les images. La traduction locale préserve la mise en page des e-mails HTML.
+- Les [règles de courrier](/docs/mail-rules) différées s’exécutent à l’heure prévue, et les règles traitent désormais les messages arrivés en rafale.
+- Vous pouvez télécharger la [version web](/docs/webmail) pour Linux et macOS, en x64 et arm64.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Obtenir Meron 0.6.8"
+  text="Téléchargez Meron pour ordinateur ou mobile. Meron est gratuit et open source."
+  download="Télécharger Meron"
+  changelog="Voir le journal des modifications"
+  github="GitHub Releases"
+/>

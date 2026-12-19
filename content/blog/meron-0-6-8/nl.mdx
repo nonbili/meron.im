@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-8"
+version: "0.6.8"
+title: "Meron 0.6.8 voegt slimme mappen toe die accounts overspannen"
+publishedAt: "2026-12-19"
+readingTime: "3 min leestijd"
+summary: "Maak een slimme map voor bonnen en facturen uit verschillende accounts, of bewaar een zoekopdracht om alleen de facturen van één leverancier te zien. Slimme mappen werken op desktop, Android en iOS."
+highlights:
+  - "Combineer mappen uit verschillende accounts en bewaar zoekopdrachten als slimme mappen"
+  - "Rond een taak af of heropen hem vanuit het gesprek"
+  - "Zet Agenda op je iOS-startscherm en pas widgets aan op Android"
+  - "Gebruik een aparte OpenPGP-sleutel voor elke alias"
+image: "/screenshots/docs/custom-views-list.webp"
+releaseBadge: "Release · v0.6.8"
+---
+
+<PostSection>
+
+## De uitgaven van de maand op één plek
+
+Je boekte een treinkaartje met je privé-e-mailadres en bestelde drukproeven van een catalogus met je studioadres. Open aan het eind van de maand **Uitgaven** om de bon en de factuur samen op datum te zien.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="Uitgaven toont bonnen en facturen samen in één lijst, met de factuur van Northwind Print geopend in het leesvenster"
+  width={2560}
+  height={1600}
+/>
+
+**Uitgaven** is een slimme map. Jij kiest welke mappen in de lijst komen, en elk bericht houdt het label van zijn oorspronkelijke map. Je kunt **Uitgaven** verwijderen zonder mail kwijt te raken. Verwijder je echter een losse factuur, dan verdwijnt die ook uit **Facturen**.
+
+1. Kies op desktop **Meer → Slimme map toevoegen**. Open op mobiel het navigatiemenu en tik op **+** naast **Slimme mappen**.
+2. Noem de map **Uitgaven**. Selecteer **Bonnen** onder **Privé** en **Facturen** onder **Studio**.
+3. Op desktop kun je een afbeelding voor de zijbalk kiezen door op het pictogram naast de naam te klikken. Kies **Gereed** om de lijst te openen.
+
+</PostSection>
+
+<PostSection>
+
+## Een zoekopdracht voor één leverancier bewaren
+
+Zoek je elke maand de facturen van Northwind Print op? Open dan **Facturen** en zoek naar `from:northwind.example`. Selecteer de schuifregelaarknop in het zoekvak, kies **Opslaan als slimme map** en noem de map **Northwind**. Controleer dat alleen **Facturen** is geselecteerd en kies dan **Gereed**.
+
+<BlogImage
+  src="/screenshots/blog/meron-068-search.webp"
+  darkSrc="/screenshots/blog/meron-068-search-dark.webp"
+  alt="De slimme map Northwind zoekt naar mail van northwind.example in de map Facturen van Studio"
+  width={2560}
+  height={1600}
+/>
+
+De volgende factuur van Northwind verschijnt daar zodra die in **Facturen** binnenkomt. Je ziet hem ook gewoon in **Uitgaven**, samen met al het andere.
+
+Om dezelfde [slimme mappen](/docs/smart-folders) op je telefoon en computer te gebruiken, schakel je op beide apparaten **App-instellingen** in onder **Instellingen → Synchronisatie**.
+
+</PostSection>
+
+<PostSection>
+
+## Een taak afronden vanuit het gesprek
+
+Open de factuur en kies **Toevoegen aan Taken**. De knop blijft gemarkeerd zolang de taak openstaat. Zodra je hebt betaald, druk je er nogmaals op om de taak af te ronden. Te vroeg afgevinkt? Druk er nog een keer op om dezelfde taak te heropenen.
+
+Op desktop kun je ook **Instellingen → Berichten → Meerdere gesprekstabbladen toestaan** uitschakelen. Elk gesprek opent dan in hetzelfde leesvenster, ook als je een melding volgt.
+
+</PostSection>
+
+<PostSection>
+
+## Je agenda op het iOS-startscherm
+
+De widget **Agenda** van Meron brengt agenda-afspraken, taken en RSS-koppen nu ook naar iOS. Kies onder **Vooruitkijken** voor **Vandaag**, **Komende 3 dagen** of **Komende 7 dagen**. Schakel **Twee regels per item** in om de locaties van vergaderingen en de namen van feeds te zien.
+
+Op Android kun je nu een thema en tekstgrootte kiezen voor Agenda en de widgets voor ongelezen mail. Kies in Agenda meerdere RSS-accounts of -mappen onder **Feeds uit** en stel **Artikelen per bron** in om te beperken hoeveel koppen elke bron toevoegt.
+
+</PostSection>
+
+<PostSection>
+
+## Een aparte OpenPGP-sleutel voor een alias
+
+Verstuur je mail vanaf een studio-alias, dan kun je die nu ondertekenen met de sleutel van de studio. Open het account in **Instellingen** en kies **Nog een sleutel toevoegen** onder **Versleuteling**. Importeer een sleutel waarin de alias als een van de adressen staat.
+
+Meron kiest de sleutel op basis van het adres in **Van**. Als de sleutel van de alias verloopt of wordt ingetrokken, weigert Meron het bericht te versturen. Meron schakelt dan niet over naar je hoofdsleutel.
+
+</PostSection>
+
+<PostSection>
+
+## Verder in 0.6.8
+
+- De mappenkiezer op Android en iOS toont nu het aantal ongelezen berichten.
+- HTML-handtekeningen behouden meer tekststijlen en links op afbeeldingen. Lokale vertaling behoudt de opmaak van HTML-mail.
+- Uitgestelde [mailregels](/docs/mail-rules) worden op tijd uitgevoerd, en regels vangen nu ook berichten op die kort na elkaar binnenkomen.
+- Je kunt de [webversie](/docs/webmail) downloaden voor Linux en macOS op x64 en arm64.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Download Meron 0.6.8"
+  text="Download Meron voor desktop of mobiel. Meron is gratis en open source."
+  download="Meron downloaden"
+  changelog="Bekijk changelog"
+  github="GitHub-releases"
+/>

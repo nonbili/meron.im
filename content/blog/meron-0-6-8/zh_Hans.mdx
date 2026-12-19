@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-8"
+version: "0.6.8"
+title: "Meron 0.6.8 新增跨账号智能文件夹"
+publishedAt: "2026-12-19"
+readingTime: "3 分钟阅读"
+summary: "创建一个汇集多个账号收据和发票的智能文件夹，或保存一个搜索，只查看某一家供应商的发票。智能文件夹支持桌面端、Android 和 iOS。"
+highlights:
+  - "跨账号合并文件夹，并将搜索保存为智能文件夹"
+  - "直接在会话中完成或重新打开任务"
+  - "将日程添加到 iOS 主屏幕，并在 Android 上自定义小组件"
+  - "为每个别名使用单独的 OpenPGP 密钥"
+image: "/screenshots/docs/custom-views-list.webp"
+releaseBadge: "发布 · v0.6.8"
+---
+
+<PostSection>
+
+## 在一处查看本月的所有支出
+
+你用个人邮箱订了一张火车票，又用工作室邮箱下单打样了产品目录。到了月底，打开<Strong>支出</Strong>，就能按日期顺序同时看到收据和发票。
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="支出中同时列出收据和发票，阅读窗格中打开了 Northwind Print 的发票"
+  width={2560}
+  height={1600}
+/>
+
+<Strong>支出</Strong>是一个智能文件夹。列表包含哪些文件夹由你决定，每封邮件都会标明其原本所在的文件夹。删除<Strong>支出</Strong>不会丢失任何邮件；但如果删除其中某张发票，它也会从<Strong>发票</Strong>中消失。
+
+1. 在桌面端，选择<Strong>更多 → 添加智能文件夹</Strong>。在移动端，打开导航抽屉，点击<Strong>智能文件夹</Strong>旁的<Strong>+</Strong>。
+2. 将其命名为<Strong>支出</Strong>，选择<Strong>个人</Strong>下的<Strong>收据</Strong>和<Strong>工作室</Strong>下的<Strong>发票</Strong>。
+3. 在桌面端，你还可以点击名称旁的图标，为侧边栏选择一张图片。选择<Strong>完成</Strong>即可打开列表。
+
+</PostSection>
+
+<PostSection>
+
+## 为某个供应商保存搜索
+
+如果你每个月都要查一次 Northwind Print 的账单，可以打开<Strong>发票</Strong>并搜索 `from:northwind.example`。点击搜索框中的滑块按钮，选择<Strong>保存为智能文件夹</Strong>，并命名为 <Strong>Northwind</Strong>。确认只选中了<Strong>发票</Strong>，然后选择<Strong>完成</Strong>。
+
+<BlogImage
+  src="/screenshots/blog/meron-068-search.webp"
+  darkSrc="/screenshots/blog/meron-068-search-dark.webp"
+  alt="Northwind 智能文件夹在工作室的发票文件夹中搜索来自 northwind.example 的邮件"
+  width={2560}
+  height={1600}
+/>
+
+Northwind 的下一张发票一进入<Strong>发票</Strong>，就会立即出现在这里。它同样会和其他邮件一起显示在<Strong>支出</Strong>中。
+
+如果想在手机和电脑上使用相同的[智能文件夹](/docs/smart-folders)，请在两台设备的<Strong>设置 → 同步</Strong>中开启<Strong>应用设置</Strong>。
+
+</PostSection>
+
+<PostSection>
+
+## 在会话中直接完成任务
+
+打开发票，选择<Strong>添加到任务</Strong>。任务未完成时，该按钮会保持高亮。付款之后再按一次，即可完成任务。勾得太早了？再按一次就能重新打开同一个任务。
+
+在桌面端，你还可以关闭<Strong>设置 → 邮件 → 允许多个会话标签页</Strong>。这样每个会话都会在同一个阅读窗格中打开，从通知进入时也是如此。
+
+</PostSection>
+
+<PostSection>
+
+## 在 iOS 主屏幕上查看日程
+
+Meron 的<Strong>日程</Strong>小组件现已登陆 iOS，可显示日历日程、任务和 RSS 标题。在<Strong>时间范围</Strong>下，可选择<Strong>今天</Strong>、<Strong>未来 3 天</Strong>或<Strong>未来 7 天</Strong>。开启<Strong>每项两行</Strong>后，还能看到会议地点和订阅源名称。
+
+在 Android 上，现在可以为日程小组件和未读邮件小组件选择主题和文字大小。在日程小组件中，可以在<Strong>订阅来源</Strong>下选择多个 RSS 账号或文件夹，并通过<Strong>每个来源的文章数</Strong>限制每个来源显示的标题数量。
+
+</PostSection>
+
+<PostSection>
+
+## 为别名使用单独的 OpenPGP 密钥
+
+如果你使用工作室别名发信，现在可以用工作室的密钥为邮件签名。在<Strong>设置</Strong>中打开该账号，在<Strong>加密</Strong>下选择<Strong>添加另一个密钥</Strong>，然后导入一个地址列表中包含该别名的密钥。
+
+Meron 会根据<Strong>发件人</Strong>地址选择密钥。如果别名的密钥已过期或被吊销，Meron 会拒绝发送邮件，而不会改用你的主密钥。
+
+</PostSection>
+
+<PostSection>
+
+## 0.6.8 的其他改进
+
+- Android 和 iOS 上的文件夹切换器现在会显示未读数。
+- HTML 签名可以保留更多文字样式以及图片上的链接。本地翻译会保留 HTML 邮件的版式。
+- 延迟执行的[邮件规则](/docs/mail-rules)会按时运行，规则现在也能处理短时间内接连到达的邮件。
+- [网页版](/docs/webmail)现在提供适用于 x64 和 arm64 的 Linux 及 macOS 版本下载。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="获取 Meron 0.6.8"
+  text="下载桌面端或移动端 Meron。Meron 是一款免费且开源的软件。"
+  download="下载 Meron"
+  changelog="查看更新日志"
+  github="GitHub Releases"
+/>

@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-8"
+version: "0.6.8"
+title: "Meron 0.6.8 añade carpetas inteligentes que reúnen varias cuentas"
+publishedAt: "2026-12-19"
+readingTime: "Lectura de 3 min"
+summary: "Crea una carpeta inteligente para recibos y facturas de varias cuentas, o guarda una búsqueda para ver solo las facturas de un proveedor. Las carpetas inteligentes funcionan en escritorio, Android e iOS."
+highlights:
+  - "Combina carpetas de varias cuentas y guarda búsquedas como carpetas inteligentes"
+  - "Completa o reabre una tarea desde la conversación"
+  - "Añade Agenda a tu pantalla de inicio de iOS y personaliza los widgets en Android"
+  - "Usa una clave OpenPGP distinta para cada alias"
+image: "/screenshots/docs/custom-views-list.webp"
+releaseBadge: "Lanzamiento · v0.6.8"
+---
+
+<PostSection>
+
+## Revisa los gastos del mes en un solo lugar
+
+Reservaste un billete de tren con tu correo personal y encargaste las pruebas de imprenta del catálogo con la dirección del estudio. A final de mes, abre **Gastos** para ver el recibo y la factura juntos, ordenados por fecha.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="Gastos muestra recibos y facturas juntos, con la factura de Northwind Print abierta en el panel de lectura"
+  width={2560}
+  height={1600}
+/>
+
+**Gastos** es una carpeta inteligente. Tú eliges qué carpetas entran en la lista, y cada mensaje conserva la etiqueta de su carpeta original. Puedes eliminar **Gastos** sin perder ningún correo. Eso sí, si eliminas una factura concreta, también desaparece de **Facturas**.
+
+1. En escritorio, elige **Más → Añadir carpeta inteligente**. En móvil, abre el panel de navegación y toca **+** junto a **Carpetas inteligentes**.
+2. Ponle el nombre **Gastos**. Selecciona **Recibos** en **Personal** y **Facturas** en **Estudio**.
+3. En escritorio, puedes elegir una imagen para la barra lateral haciendo clic en el icono junto al nombre. Elige **Hecho** para abrir la lista.
+
+</PostSection>
+
+<PostSection>
+
+## Guarda una búsqueda para un proveedor
+
+Si consultas Northwind Print todos los meses, abre **Facturas** y busca `from:northwind.example`. Selecciona el botón de controles deslizantes del cuadro de búsqueda, elige **Guardar como carpeta inteligente** y llámala **Northwind**. Comprueba que solo esté seleccionada **Facturas** y elige **Hecho**.
+
+<BlogImage
+  src="/screenshots/blog/meron-068-search.webp"
+  darkSrc="/screenshots/blog/meron-068-search-dark.webp"
+  alt="La carpeta inteligente Northwind busca correo de northwind.example en la carpeta Facturas de Estudio"
+  width={2560}
+  height={1600}
+/>
+
+La próxima factura de Northwind aparecerá ahí en cuanto llegue a **Facturas**. También la seguirás viendo en **Gastos** junto con todo lo demás.
+
+Para usar las mismas [carpetas inteligentes](/docs/smart-folders) en tu teléfono y tu ordenador, activa **Ajustes de la aplicación** en **Ajustes → Sincronización** en ambos dispositivos.
+
+</PostSection>
+
+<PostSection>
+
+## Completa una tarea desde la conversación
+
+Abre la factura y elige **Añadir a Tareas**. El botón permanece resaltado mientras la tarea siga abierta. Cuando hayas pagado, vuelve a pulsarlo para completar la tarea. ¿La marcaste demasiado pronto? Púlsalo otra vez para reabrir la misma tarea.
+
+En escritorio, también puedes desactivar **Ajustes → Mensajes → Permitir varias pestañas de conversación**. Así cada conversación se abre en el mismo panel de lectura, incluso cuando llegas desde una notificación.
+
+</PostSection>
+
+<PostSection>
+
+## Consulta tu agenda en la pantalla de inicio de iOS
+
+El widget **Agenda** de Meron lleva ahora a iOS los eventos del calendario, las tareas y los titulares de RSS. En **Mirar hacia adelante**, elige **Hoy**, **Próximos 3 días** o **Próximos 7 días**. Activa **Dos líneas por elemento** para ver la ubicación de las reuniones y el nombre de los feeds.
+
+En Android, ahora puedes elegir un tema y un tamaño de texto para Agenda y para los widgets de correo no leído. En Agenda, elige varias cuentas o carpetas RSS en **Feeds de** y ajusta **Artículos por fuente** para limitar cuántos titulares aporta cada una.
+
+</PostSection>
+
+<PostSection>
+
+## Usa una clave OpenPGP distinta para un alias
+
+Si envías correo desde un alias del estudio, ahora puedes firmarlo con la clave del estudio. Abre la cuenta en **Ajustes** y elige **Añadir otra clave** en **Cifrado**. Importa una clave que incluya el alias entre sus direcciones.
+
+Meron elige la clave según la dirección de **De**. Si la clave del alias caduca o se revoca, Meron se niega a enviar el mensaje. No recurrirá a tu clave principal.
+
+</PostSection>
+
+<PostSection>
+
+## También en 0.6.8
+
+- El selector de carpetas de Android e iOS ahora muestra el recuento de no leídos.
+- Las firmas HTML conservan más estilos de texto y los enlaces en imágenes. La traducción local mantiene el diseño del correo HTML.
+- Las [reglas de correo](/docs/mail-rules) diferidas se ejecutan a su hora, y ahora las reglas detectan los mensajes que llegan en rápida sucesión.
+- Puedes descargar la [versión web](/docs/webmail) para Linux y macOS en x64 y arm64.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Obtén Meron 0.6.8"
+  text="Descarga Meron para escritorio o móvil. Meron es gratuito y de código abierto."
+  download="Descargar Meron"
+  changelog="Ver registro de cambios"
+  github="GitHub Releases"
+/>

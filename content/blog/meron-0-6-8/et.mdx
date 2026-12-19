@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-8"
+version: "0.6.8"
+title: "Meron 0.6.8 toob nutikad kaustad üle kõigi kontode"
+publishedAt: "2026-12-19"
+readingTime: "3 min lugemist"
+summary: "Loo nutikas kaust, mis koondab kviitungid ja arved eri kontodelt, või salvesta otsing, et näha ainult ühe tarnija arveid. Nutikad kaustad töötavad arvutis, Androidis ja iOS-is."
+highlights:
+  - "Koonda kaustu eri kontodelt ja salvesta otsinguid nutikate kaustadena"
+  - "Märgi ülesanne tehtuks või ava see uuesti otse vestlusest"
+  - "Lisa Päevakava oma iOS-i avakuvale ja kohanda Androidi vidinaid"
+  - "Kasuta iga aliase jaoks eraldi OpenPGP võtit"
+image: "/screenshots/docs/custom-views-list.webp"
+releaseBadge: "Väljalase · v0.6.8"
+---
+
+<PostSection>
+
+## Vaata kuu kulud üle ühes kohas
+
+Ostsid rongipileti oma isikliku e-postiga ja tellisid kataloogi proovitrükid stuudio aadressilt. Kuu lõpus ava **Kulud**, et näha kviitungit ja arvet koos kuupäeva järjekorras.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="Kulud kuvab kviitungid ja arved koos ning lugemispaanil on avatud Northwind Printi arve"
+  width={2560}
+  height={1600}
+/>
+
+**Kulud** on nutikas kaust. Sina valid, millised kaustad loendisse kuuluvad, ja iga kiri kannab oma algse kausta silti. Saad kausta **Kulud** kustutada ilma ühtegi kirja kaotamata. Kui aga kustutad üksiku arve, kaob see ka kaustast **Arved**.
+
+1. Arvutis vali **Rohkem → Lisa nutikas kaust**. Mobiilis ava navigeerimissahtel ja puuduta **Nutikad kaustad** kõrval nuppu **+**.
+2. Pane nimeks **Kulud**. Vali **Kviitungid** konto **Isiklik** alt ja **Arved** konto **Stuudio** alt.
+3. Arvutis saad nime kõrval olevale ikoonile klõpsates valida külgriba pildi. Loendi avamiseks vali **Tehtud**.
+
+</PostSection>
+
+<PostSection>
+
+## Salvesta ühe tarnija otsing
+
+Kui otsid Northwind Printi arveid igal kuul, ava **Arved** ja otsi `from:northwind.example`. Vali otsingukastis liugurite nupp, seejärel **Salvesta nutika kaustana** ja pane nimeks **Northwind**. Veendu, et valitud on ainult **Arved**, ja vali **Tehtud**.
+
+<BlogImage
+  src="/screenshots/blog/meron-068-search.webp"
+  darkSrc="/screenshots/blog/meron-068-search-dark.webp"
+  alt="Nutikas kaust Northwind otsib Stuudio kaustast Arved kirju aadressilt northwind.example"
+  width={2560}
+  height={1600}
+/>
+
+Northwindi järgmine arve ilmub sinna kohe, kui see jõuab kausta **Arved**. Kaustas **Kulud** näed seda endiselt kõige muu kõrval.
+
+Et kasutada samu [nutikaid kaustu](/docs/smart-folders) nii telefonis kui ka arvutis, lülita mõlemas seadmes jaotises **Seaded → Sünkroonimine** sisse **Rakenduse seaded**.
+
+</PostSection>
+
+<PostSection>
+
+## Märgi ülesanne tehtuks otse vestlusest
+
+Ava arve ja vali **Lisa ülesannetesse**. Nupp jääb esile tõstetuks seni, kuni ülesanne on pooleli. Kui oled arve tasunud, vajuta nuppu uuesti, et ülesanne lõpetada. Märkisid selle liiga vara tehtuks? Vajuta veel kord ja sama ülesanne avaneb uuesti.
+
+Arvutis saad nüüd ka välja lülitada valiku **Seaded → Kirjad → Luba mitu vestluse vahekaarti**. Siis avaneb iga vestlus samal lugemispaanil, isegi kui avad selle teavituse kaudu.
+
+</PostSection>
+
+<PostSection>
+
+## Näe oma päevakava iOS-i avakuval
+
+Meroni vidin **Päevakava** toob nüüd kalendrisündmused, ülesanded ja RSS-pealkirjad ka iOS-i. Jaotises **Vaata ette** vali **Täna**, **Järgmised 3 päeva** või **Järgmised 7 päeva**. Lülita sisse **Kaks rida kirje kohta**, et näha koosolekute asukohti ja voogude nimesid.
+
+Androidis saad nüüd valida Päevakava ja lugemata kirjade vidinate kujunduse ja teksti suuruse. Päevakavas vali jaotises **Vood allikast** mitu RSS-kontot või kausta ja määra **Artikleid allika kohta**, et piirata, mitu pealkirja iga allikas lisab.
+
+</PostSection>
+
+<PostSection>
+
+## Kasuta aliase jaoks eraldi OpenPGP võtit
+
+Kui saadad kirju stuudio aliaselt, saad need nüüd allkirjastada stuudio võtmega. Ava konto jaotises **Seaded** ja vali jaotise **Krüptimine** all **Lisa veel üks võti**. Impordi võti, mille aadresside hulgas on see alias.
+
+Meron valib võtme välja **Saatja** aadressi järgi. Kui aliase võti aegub või tühistatakse, keeldub Meron kirja saatmast. Ta ei lülitu sinu põhivõtmele.
+
+</PostSection>
+
+<PostSection>
+
+## Veel versioonis 0.6.8
+
+- Androidi ja iOS-i kaustavahetaja näitab nüüd lugemata kirjade arvu.
+- HTML-allkirjad säilitavad rohkem tekstistiile ja piltidele lisatud linke. Kohalik tõlge säilitab HTML-kirjade paigutuse.
+- Viivitusega [e-posti reeglid](/docs/mail-rules) käivituvad õigel ajal ja reeglid püüavad nüüd kinni ka kiiresti üksteise järel saabuvad kirjad.
+- [Veebiversiooni](/docs/webmail) saad alla laadida Linuxile ja macOS-ile nii x64 kui ka arm64 jaoks.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Hangi Meron 0.6.8"
+  text="Laadi alla Meron töölaua- või mobiiliseadmele. Meron on tasuta ja avatud lähtekoodiga."
+  download="Laadi alla Meron"
+  changelog="Vaata muudatuste logi"
+  github="GitHubi väljalasked"
+/>

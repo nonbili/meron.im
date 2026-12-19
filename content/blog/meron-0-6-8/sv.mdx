@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-8"
+version: "0.6.8"
+title: "Meron 0.6.8 lägger till smarta mappar över flera konton"
+publishedAt: "2026-12-19"
+readingTime: "3 min läsning"
+summary: "Skapa en smart mapp för kvitton och fakturor från flera konton, eller spara en sökning för att bara se fakturorna från en leverantör. Smarta mappar fungerar på dator, Android och iOS."
+highlights:
+  - "Kombinera mappar från flera konton och spara sökningar som smarta mappar"
+  - "Slutför eller öppna en uppgift igen direkt från konversationen"
+  - "Lägg till Agenda på iOS-startskärmen och anpassa widgetar på Android"
+  - "Använd en separat OpenPGP-nyckel för varje alias"
+image: "/screenshots/docs/custom-views-list.webp"
+releaseBadge: "Utgåva · v0.6.8"
+---
+
+<PostSection>
+
+## Gå igenom månadens utgifter på ett ställe
+
+Du bokade en tågbiljett med din privata e-postadress och beställde korrektur av katalogen med studioadressen. I slutet av månaden öppnar du **Utgifter** och ser kvittot och fakturan tillsammans i datumordning.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="Utgifter listar kvitton och fakturor tillsammans, med fakturan från Northwind Print öppen i läsfönstret"
+  width={2560}
+  height={1600}
+/>
+
+**Utgifter** är en smart mapp. Du väljer vilka mappar som ska ingå i listan, och varje meddelande behåller etiketten för sin ursprungliga mapp. Du kan ta bort **Utgifter** utan att förlora någon e-post. Men om du tar bort en enskild faktura försvinner den även från **Fakturor**.
+
+1. På datorn väljer du **Mer → Lägg till smart mapp**. På mobilen öppnar du navigeringsmenyn och trycker på **+** bredvid **Smarta mappar**.
+2. Ge den namnet **Utgifter**. Välj **Kvitton** under **Privat** och **Fakturor** under **Studio**.
+3. På datorn kan du välja en bild för sidofältet genom att klicka på ikonen bredvid namnet. Välj **Klar** för att öppna listan.
+
+</PostSection>
+
+<PostSection>
+
+## Spara en sökning för en leverantör
+
+Om du letar upp Northwind Print varje månad öppnar du **Fakturor** och söker efter `from:northwind.example`. Välj reglageknappen i sökrutan, välj **Spara som smart mapp** och ge den namnet **Northwind**. Kontrollera att bara **Fakturor** är markerad och välj sedan **Klar**.
+
+<BlogImage
+  src="/screenshots/blog/meron-068-search.webp"
+  darkSrc="/screenshots/blog/meron-068-search-dark.webp"
+  alt="Den smarta mappen Northwind söker efter e-post från northwind.example i mappen Fakturor i Studio"
+  width={2560}
+  height={1600}
+/>
+
+Nästa faktura från Northwind dyker upp där så snart den hamnar i **Fakturor**. Du ser den fortfarande i **Utgifter** tillsammans med allt annat.
+
+För att använda samma [smarta mappar](/docs/smart-folders) på telefonen och datorn aktiverar du **Appinställningar** i **Inställningar → Synkronisering** på båda enheterna.
+
+</PostSection>
+
+<PostSection>
+
+## Markera en uppgift som klar från konversationen
+
+Öppna fakturan och välj **Lägg till i Uppgifter**. Knappen förblir markerad så länge uppgiften är öppen. När du har betalat trycker du på den igen för att slutföra uppgiften. Bockade du av den för tidigt? Tryck en gång till för att öppna samma uppgift igen.
+
+På datorn kan du också stänga av **Inställningar → Meddelanden → Tillåt flera konversationsflikar**. Då öppnas varje konversation i samma läsfönster, även när du följer en avisering.
+
+</PostSection>
+
+<PostSection>
+
+## Se din agenda på iOS-startskärmen
+
+Merons widget **Agenda** visar nu kalenderhändelser, uppgifter och RSS-rubriker även på iOS. Under **Framåt** väljer du **Idag**, **Kommande 3 dagar** eller **Kommande 7 dagar**. Slå på **Två rader per objekt** för att se mötesplatser och flödesnamn.
+
+På Android kan du nu välja tema och textstorlek för Agenda och widgetarna för olästa meddelanden. I Agenda kan du välja flera RSS-konton eller mappar under **Flöden från** och ange **Artiklar per källa** för att begränsa hur många rubriker varje källa bidrar med.
+
+</PostSection>
+
+<PostSection>
+
+## Använd en separat OpenPGP-nyckel för ett alias
+
+Om du skickar e-post från ett studioalias kan du nu signera den med studions nyckel. Öppna kontot i **Inställningar** och välj **Lägg till ytterligare en nyckel** under **Kryptering**. Importera en nyckel som har aliaset bland sina adresser.
+
+Meron väljer nyckel utifrån adressen i **Från**. Om aliasnyckeln har gått ut eller återkallats vägrar Meron att skicka meddelandet. Den byter inte till din huvudnyckel.
+
+</PostSection>
+
+<PostSection>
+
+## Även i 0.6.8
+
+- Mappväljaren på Android och iOS visar nu antal olästa.
+- HTML-signaturer behåller fler textstilar och länkar på bilder. Lokal översättning bevarar layouten i HTML-meddelanden.
+- Fördröjda [e-postregler](/docs/mail-rules) körs när det är dags, och regler fångar nu meddelanden som kommer in tätt efter varandra.
+- Du kan ladda ner [webbversionen](/docs/webmail) för Linux och macOS på x64 och arm64.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Skaffa Meron 0.6.8"
+  text="Ladda ner Meron för dator eller mobil. Meron är gratis och har öppen källkod."
+  download="Ladda ner Meron"
+  changelog="Visa ändringslogg"
+  github="GitHub Releases"
+/>

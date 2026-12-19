@@ -1,0 +1,106 @@
+---
+slug: "meron-0-6-8"
+version: "0.6.8"
+title: "Meron 0.6.8 introduce le cartelle smart tra più account"
+publishedAt: "2026-12-19"
+readingTime: "3 min di lettura"
+summary: "Crea una cartella smart per ricevute e fatture di account diversi, oppure salva una ricerca per vedere solo le fatture di un fornitore. Le cartelle smart funzionano su desktop, Android e iOS."
+highlights:
+  - "Combina cartelle di account diversi e salva le ricerche come cartelle smart"
+  - "Completa o riapri un’attività direttamente dalla conversazione"
+  - "Aggiungi Agenda alla schermata Home di iOS e personalizza i widget su Android"
+  - "Usa una chiave OpenPGP separata per ogni alias"
+image: "/screenshots/docs/custom-views-list.webp"
+releaseBadge: "Rilascio · v0.6.8"
+---
+
+<PostSection>
+
+## Controlla le spese del mese in un unico posto
+
+Hai prenotato un biglietto del treno con la tua email personale e ordinato le bozze di stampa del catalogo con l’indirizzo dello studio. A fine mese, apri **Spese** per vedere la ricevuta e la fattura insieme, in ordine di data.
+
+<BlogImage
+  src="/screenshots/docs/custom-views-list.webp"
+  darkSrc="/screenshots/docs/custom-views-list-dark.webp"
+  alt="Spese elenca insieme ricevute e fatture, con la fattura di Northwind Print aperta nel riquadro di lettura"
+  width={2560}
+  height={1600}
+/>
+
+**Spese** è una cartella smart. Scegli tu quali cartelle includere nella lista, e ogni messaggio mantiene l’etichetta della sua cartella di origine. Puoi eliminare **Spese** senza perdere nessun messaggio. Se invece elimini una singola fattura, sparisce anche da **Fatture**.
+
+1. Su desktop, scegli **Altro → Aggiungi cartella smart**. Su mobile, apri il menu di navigazione e tocca **+** accanto a **Cartelle smart**.
+2. Chiamala **Spese**. Seleziona **Ricevute** sotto **Personale** e **Fatture** sotto **Studio**.
+3. Su desktop puoi scegliere un’immagine per la barra laterale facendo clic sull’icona accanto al nome. Scegli **Fatto** per aprire la lista.
+
+</PostSection>
+
+<PostSection>
+
+## Salva una ricerca per un fornitore
+
+Se cerchi Northwind Print ogni mese, apri **Fatture** e cerca `from:northwind.example`. Seleziona il pulsante dei cursori nella casella di ricerca, scegli **Salva come cartella smart** e chiamala **Northwind**. Verifica che sia selezionata solo **Fatture**, poi scegli **Fatto**.
+
+<BlogImage
+  src="/screenshots/blog/meron-068-search.webp"
+  darkSrc="/screenshots/blog/meron-068-search-dark.webp"
+  alt="La cartella smart Northwind cerca la posta da northwind.example nella cartella Fatture di Studio"
+  width={2560}
+  height={1600}
+/>
+
+La prossima fattura di Northwind comparirà lì non appena arriva in **Fatture**. La vedrai comunque anche in **Spese**, insieme a tutto il resto.
+
+Per usare le stesse [cartelle smart](/docs/smart-folders) sul telefono e sul computer, attiva **Impostazioni dell’app** in **Impostazioni → Sincronizzazione** su entrambi i dispositivi.
+
+</PostSection>
+
+<PostSection>
+
+## Completa un’attività dalla conversazione
+
+Apri la fattura e scegli **Aggiungi ad Attività**. Il pulsante resta evidenziato finché l’attività è aperta. Dopo aver pagato, premilo di nuovo per completare l’attività. L’hai spuntata troppo presto? Premilo ancora una volta per riaprire la stessa attività.
+
+Su desktop puoi anche disattivare **Impostazioni → Messaggi → Consenti più schede di conversazione**. Ogni conversazione si apre allora nello stesso riquadro di lettura, anche quando segui una notifica.
+
+</PostSection>
+
+<PostSection>
+
+## La tua agenda sulla schermata Home di iOS
+
+Il widget **Agenda** di Meron ora porta eventi del calendario, attività e titoli RSS anche su iOS. In **Periodo**, scegli **Oggi**, **Prossimi 3 giorni** o **Prossimi 7 giorni**. Attiva **Due righe per elemento** per vedere il luogo delle riunioni e il nome dei feed.
+
+Su Android ora puoi scegliere un tema e una dimensione del testo per Agenda e per i widget della posta non letta. In Agenda, seleziona più account o cartelle RSS in **Feed da** e imposta **Articoli per fonte** per limitare il numero di titoli di ciascuna fonte.
+
+</PostSection>
+
+<PostSection>
+
+## Usa una chiave OpenPGP separata per un alias
+
+Se invii posta da un alias dello studio, ora puoi firmarla con la chiave dello studio. Apri l’account in **Impostazioni** e scegli **Aggiungi un’altra chiave** in **Crittografia**. Importa una chiave che includa l’alias tra i suoi indirizzi.
+
+Meron sceglie la chiave in base all’indirizzo nel campo **Da**. Se la chiave dell’alias è scaduta o revocata, Meron si rifiuta di inviare il messaggio, senza passare alla tua chiave principale.
+
+</PostSection>
+
+<PostSection>
+
+## Inoltre in 0.6.8
+
+- Il selettore delle cartelle su Android e iOS ora mostra il numero di messaggi non letti.
+- Le firme HTML conservano più stili del testo e i link sulle immagini. La traduzione locale mantiene il layout dei messaggi HTML.
+- Le [regole di posta](/docs/mail-rules) ritardate vengono eseguite all’orario previsto, e ora le regole intercettano anche i messaggi che arrivano in rapida successione.
+- Puoi scaricare la [versione web](/docs/webmail) per Linux e macOS su x64 e arm64.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Scarica Meron 0.6.8"
+  text="Scarica Meron per desktop o mobile. Meron è gratuito e open source."
+  download="Scarica Meron"
+  changelog="Vedi il changelog"
+  github="GitHub Releases"
+/>

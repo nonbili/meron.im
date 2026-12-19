@@ -125,7 +125,7 @@
   "docs.allDocs": "Cała dokumentacja",
   "docs.editOnGitHub": "Edytuj tę stronę na GitHubie",
   "donate.title": "Wpłać datek",
-  "donate.intro": "Meron jest darmowy, ma otwarty kod źródłowy i działa w modelu local-first, a rozwija go otwarcie społeczność, która z niego korzysta. Datki pomagają opłacić utrzymanie, poprawki bezpieczeństwa i nowe funkcje. Każda kwota pomaga.",
+  "donate.intro": "Naszym celem jest stworzenie najlepszej wieloplatformowej aplikacji pocztowej o otwartym kodzie źródłowym: darmowej, działającej w modelu local-first i rozwijanej otwarcie przez społeczność, która z niej korzysta. Datki pomagają opłacić utrzymanie, poprawki bezpieczeństwa i nowe funkcje. Każda kwota pomaga.",
   "donate.monthlyOrOnce": "Co miesiąc lub jednorazowo",
   "donate.monthly": "Co miesiąc",
   "donate.once": "Jednorazowo",

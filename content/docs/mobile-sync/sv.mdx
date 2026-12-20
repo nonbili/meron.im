@@ -1,0 +1,100 @@
+---
+title: "Bakgrundssynkronisering och e-postaviseringar"
+summary: "Få snabbare e-postaviseringar på Android, ställ in kontrollintervallet på iOS och välj vilka mappar som kan avisera dig."
+section: "Mobil"
+order: 1
+---
+
+<PostSection>
+
+Öppna **Inställningar → Allmänt** och scrolla till **Synkronisering och aviseringar**. **Bakgrundssynkronisering** är på som standard. Låt den vara på så att Meron söker efter e-post medan du använder andra appar eller när telefonen är låst.
+
+För konton du lägger till på telefonen ansluter Meron direkt till din e-postserver. Varje kontroll i bakgrunden omfattar inkorgen för varje aktivt konto och alla andra mappar du har valt. Den uppdaterar också dina RSS-flöden och de kalendrar och uppgiftslistor du synkroniserar med Meron.
+
+<div className="grid items-start gap-4 sm:grid-cols-2">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-android.webp"
+    alt="Synkroniseringsinställningar på Android med Bakgrundssynkronisering på och Live-mailpush av."
+    caption="Android"
+    width={1080}
+    height={1170}
+  />
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-ios.webp"
+    alt="Synkroniseringsinställningar på iOS med Bakgrundssynkronisering på och Sök efter e-post inställt på Var 15 min."
+    caption="iOS"
+    width={1206}
+    height={1100}
+  />
+</div>
+
+</PostSection>
+
+<PostSection>
+
+## Få snabbare aviseringar på Android
+
+Meron schemalägger en kontroll var 15:e minut. Telefonen behöver en nätverksanslutning, och Android kan skjuta upp en kontroll för att spara batteri. Tryck på **Uppdatera i bakgrunden** för att köa en extra kontroll.
+
+För snabbare aviseringar slår du på **Live-mailpush** och låter **Bakgrundssynkronisering** vara på. Meron håller en anslutning öppen så att e-postservern kan meddela när ett meddelande kommer in. Bakgrundssynkroniseringen hämtar fortfarande e-post du missat medan du var offline och håller flöden, kalendrar och uppgifter uppdaterade.
+
+Live-mailpush drar extra batteri och är av som standard. Medan den körs visar Android en tyst avisering, **Meron live-mailpush**. Om du vill dölja den aviseringen men behålla aviseringarna om ny e-post öppnar du Androids aviseringsinställningar för Meron och stänger bara av kanalen **Live-mailpush**.
+
+</PostSection>
+
+<PostSection>
+
+## Ställ in kontrollintervallet på iOS
+
+Tryck på **Sök efter e-post** tills intervallet du vill ha visas. Det styr hur ofta Meron uppdaterar brevlådan du tittar på medan appen är öppen.
+
+I bakgrunden begär Meron en kontroll efter det intervall du valt, men tidigast efter 15 minuter. Även om du väljer **Var 5 min** kan det alltså dröja 15 minuter eller längre till nästa kontroll i bakgrunden. Det är iOS som avgör när den körs.
+
+Väljer du **Av** stoppas timern medan appen är öppen. Om du även vill stoppa kontrollerna i bakgrunden stänger du av **Bakgrundssynkronisering**. Live-mailpush finns bara på Android.
+
+</PostSection>
+
+<PostSection>
+
+## Få aviseringar för en annan mapp
+
+Som standard söker Meron bara efter ny e-post i inkorgen. Om en serverregel till exempel sorterar kvitton direkt till en mapp som heter Kvitton kan du få aviseringar därifrån också.
+
+1. Öppna kontots inkorg och tryck på **Inkorg** högst upp för att se dess mappar.
+2. Välj mappen du vill kontrollera.
+3. Tryck på **⋮** i det övre högra hörnet och välj **Avisera om ny e-post**.
+
+<div className="mx-auto max-w-sm">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-folder.webp"
+    alt="Menyn för mappen Arkiv på Android med Avisera om ny e-post under meddelandefiltren."
+    width={1080}
+    height={990}
+  />
+</div>
+
+Om du vill se alla mappar du har aktiverat öppnar du **Mappaviseringar** i kontots inställningar. Tryck på **Lägg till mapp** för att ta med en mapp till, eller stäng av en mapp så att den inte längre kontrolleras i bakgrunden.
+
+På Android omfattar live-mailpush inkorgen och de tre första mappar du aktiverar för varje konto. Eventuella ytterligare mappar kontrolleras vid bakgrundssynkroniseringen.
+
+</PostSection>
+
+<PostSection>
+
+## Tysta aviseringar på natten
+
+Under **Synkronisering och aviseringar** trycker du på **+** bredvid **Tysta timmar** och anger **Från** och **Till**. Meron fortsätter att synkronisera men tystar aviseringar om ny e-post på den här enheten under de timmarna varje dag. Du kan stänga av ett intervall utan att ta bort det.
+
+</PostSection>
+
+<PostSection>
+
+## Om aviseringar kommer sent eller inte alls
+
+- **E-posten dyker upp först när du öppnar Meron.** Kontrollera att **Bakgrundssynkronisering** är på. På iOS behöver du också tillåta **Bakgrundsuppdatering** för Meron. På Android kontrollerar du om batteribegränsningar stoppar live-mailpush.
+- **E-posten är uppdaterad men du får ingen avisering.** Tryck på **Aktivera aviseringar** om det visas under **Synkronisering och aviseringar**. Kontrollera telefonens aviseringsinställningar och **Tysta timmar** i Meron.
+- **Bara ett konto påverkas.** Kontrollera **Stäng av aviseringar** i kontots inställningar. Återuppta ett pausat konto eller logga in igen om du uppmanas att göra det.
+
+Om du vill se de senaste synkroniseringsförsöken och felen öppnar du **Inställningar → Allmänt → Synkronisering och aviseringar → Visa loggar**. Loggarna stannar på din enhet om du inte delar dem.
+
+</PostSection>

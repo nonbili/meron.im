@@ -1,0 +1,100 @@
+---
+title: "백그라운드 동기화 및 메일 알림"
+summary: "Android에서는 메일 알림을 더 빨리 받고, iOS에서는 확인 주기를 설정하며, 알림을 받을 폴더를 선택하세요."
+section: "모바일"
+order: 1
+---
+
+<PostSection>
+
+<Strong>설정 → 일반</Strong>을 열고 <Strong>동기화 및 알림</Strong>까지 스크롤하세요. <Strong>백그라운드 동기화</Strong>는 기본적으로 켜져 있습니다. 켜 두면 다른 앱을 사용하거나 휴대폰이 잠겨 있을 때도 메일을 확인합니다.
+
+휴대폰에서 추가한 계정의 경우 Meron이 메일 서버에 직접 연결합니다. 백그라운드 확인은 활성화된 모든 계정의 받은편지함과 선택한 다른 폴더를 대상으로 합니다. 또한 RSS 피드와 Meron으로 동기화하는 캘린더 및 할 일 목록도 새로고침합니다.
+
+<div className="grid items-start gap-4 sm:grid-cols-2">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-android.webp"
+    alt="백그라운드 동기화가 켜져 있고 실시간 메일 푸시가 꺼져 있는 Android 동기화 설정"
+    caption="Android"
+    width={1080}
+    height={1170}
+  />
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-ios.webp"
+    alt="백그라운드 동기화가 켜져 있고 메일 확인이 15분마다로 설정된 iOS 동기화 설정"
+    caption="iOS"
+    width={1206}
+    height={1100}
+  />
+</div>
+
+</PostSection>
+
+<PostSection>
+
+## Android에서 알림 더 빨리 받기
+
+Meron은 15분마다 확인을 예약합니다. 휴대폰이 네트워크에 연결되어 있어야 하며, Android가 배터리를 절약하기 위해 확인을 미룰 수 있습니다. 확인을 한 번 더 예약하려면 <Strong>백그라운드에서 새로고침</Strong>을 탭하세요.
+
+알림을 더 빨리 받으려면 <Strong>실시간 메일 푸시</Strong>를 켜고 <Strong>백그라운드 동기화</Strong>도 켜 두세요. Meron이 연결을 계속 열어 두므로 메시지가 도착하면 메일 서버가 Meron에 바로 알려 줍니다. 백그라운드 동기화는 여전히 오프라인 상태일 때 놓친 메일을 확인하고 피드, 캘린더, 할 일을 최신 상태로 유지합니다.
+
+실시간 메일 푸시는 배터리를 더 많이 사용하며 기본적으로 꺼져 있습니다. 실행 중에는 Android에 무음 알림 <Strong>Meron 실시간 메일 푸시</Strong>가 표시됩니다. 새 메일 알림은 유지하면서 이 알림만 숨기려면 Android에서 Meron의 알림 설정을 열고 <Strong>실시간 메일 푸시</Strong> 채널만 끄세요.
+
+</PostSection>
+
+<PostSection>
+
+## iOS에서 확인 주기 설정하기
+
+원하는 주기가 표시될 때까지 <Strong>메일 확인</Strong>을 탭하세요. 이 설정은 앱이 열려 있는 동안 Meron이 보고 있는 메일함을 얼마나 자주 새로고침할지 정합니다.
+
+백그라운드에서는 Meron이 선택한 주기가 지난 후 확인을 요청하며, 최소 대기 시간은 15분입니다. 따라서 <Strong>5분마다</Strong>를 선택해도 다음 백그라운드 확인까지 15분 이상 걸릴 수 있습니다. 실제 실행 시점은 iOS가 결정합니다.
+
+<Strong>끄기</Strong>를 선택하면 앱이 열려 있는 동안의 타이머가 멈춥니다. 백그라운드 확인까지 멈추려면 <Strong>백그라운드 동기화</Strong>를 끄세요. 실시간 메일 푸시는 Android에서만 사용할 수 있습니다.
+
+</PostSection>
+
+<PostSection>
+
+## 다른 폴더의 알림 받기
+
+기본적으로 Meron은 받은편지함에서만 새 메일을 확인합니다. 예를 들어 서버 규칙이 영수증을 바로 영수증 폴더로 분류한다면 해당 폴더의 알림도 받을 수 있습니다.
+
+1. 계정의 받은편지함을 열고 상단의 <Strong>받은편지함</Strong>을 탭해 폴더 목록을 확인하세요.
+2. 확인할 폴더를 선택하세요.
+3. 오른쪽 위의 <Strong>⋮</Strong>을 탭하고 <Strong>새 메일 알림 받기</Strong>를 선택하세요.
+
+<div className="mx-auto max-w-sm">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-folder.webp"
+    alt="메시지 필터 아래에 새 메일 알림 받기가 있는 Android의 보관함 폴더 메뉴"
+    width={1080}
+    height={990}
+  />
+</div>
+
+활성화한 폴더를 모두 보려면 계정 설정에서 <Strong>폴더 알림</Strong>을 여세요. <Strong>폴더 추가</Strong>를 탭해 다른 폴더를 추가하거나, 폴더를 꺼서 백그라운드 확인 대상에서 제외할 수 있습니다.
+
+Android에서 실시간 메일 푸시는 받은편지함과 계정마다 처음 활성화한 폴더 세 개를 대상으로 합니다. 그 밖의 폴더는 백그라운드 동기화 중에 Meron이 확인합니다.
+
+</PostSection>
+
+<PostSection>
+
+## 밤에는 알림 끄기
+
+<Strong>동기화 및 알림</Strong>에서 <Strong>방해 금지 시간</Strong> 옆의 <Strong>+</Strong>를 탭하고 <Strong>시작</Strong>과 <Strong>종료</Strong>를 설정하세요. Meron은 계속 동기화하지만 매일 해당 시간 동안 이 기기에서 새 메일 알림을 무음으로 처리합니다. 시간대를 삭제하지 않고 끌 수도 있습니다.
+
+</PostSection>
+
+<PostSection>
+
+## 알림이 늦거나 오지 않는 경우
+
+- <Strong>Meron을 열어야 메일이 나타납니다.</Strong> <Strong>백그라운드 동기화</Strong>가 켜져 있는지 확인하세요. iOS에서는 Meron의 <Strong>백그라운드 앱 새로 고침</Strong>도 허용하세요. Android에서는 배터리 제한 때문에 실시간 메일 푸시가 중단되고 있지 않은지 확인하세요.
+- <Strong>메일은 최신 상태인데 알림이 오지 않습니다.</Strong> <Strong>동기화 및 알림</Strong> 아래에 <Strong>알림 활성화</Strong>가 보이면 탭하세요. 휴대폰의 알림 설정과 Meron의 <Strong>방해 금지 시간</Strong>을 확인하세요.
+- <Strong>한 계정에서만 문제가 생깁니다.</Strong> 계정 설정에서 <Strong>알림 무음 처리</Strong>를 확인하세요. 일시 중지된 계정은 다시 시작하고, 안내가 표시되면 다시 로그인하세요.
+
+최근 동기화 시도와 오류를 보려면 <Strong>설정 → 일반 → 동기화 및 알림 → 로그 보기</Strong>를 여세요. 로그는 직접 공유하지 않는 한 기기에만 저장됩니다.
+
+</PostSection>

@@ -1,0 +1,100 @@
+---
+title: "Sincronizzazione in background e notifiche di posta"
+summary: "Ricevi avvisi di posta più rapidi su Android, imposta l'intervallo di controllo su iOS e scegli quali cartelle possono inviarti notifiche."
+section: "Mobile"
+order: 1
+---
+
+<PostSection>
+
+Apri **Impostazioni → Generale** e scorri fino a **Sincronizzazione e notifiche**. **Sincronizzazione in background** è attiva per impostazione predefinita. Lasciala attiva per controllare la posta mentre usi altre app o quando il telefono è bloccato.
+
+Per gli account che aggiungi sul telefono, Meron si collega direttamente al tuo server di posta. Ogni controllo in background riguarda la Posta in arrivo di ogni account attivo e le altre cartelle che hai scelto. Aggiorna anche i feed RSS e i calendari e gli elenchi di attività che sincronizzi con Meron.
+
+<div className="grid items-start gap-4 sm:grid-cols-2">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-android.webp"
+    alt="Impostazioni di sincronizzazione su Android con Sincronizzazione in background attiva e Push email in tempo reale disattivato."
+    caption="Android"
+    width={1080}
+    height={1170}
+  />
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-ios.webp"
+    alt="Impostazioni di sincronizzazione su iOS con Sincronizzazione in background attiva e Controlla la posta impostato su Ogni 15 min."
+    caption="iOS"
+    width={1206}
+    height={1100}
+  />
+</div>
+
+</PostSection>
+
+<PostSection>
+
+## Ricevi avvisi più rapidi su Android
+
+Meron pianifica un controllo ogni 15 minuti. Il telefono deve essere connesso alla rete, e Android può ritardare un controllo per risparmiare batteria. Per mettere in coda un controllo aggiuntivo, tocca **Aggiorna in background**.
+
+Per avvisi più rapidi, attiva **Push email in tempo reale** e lascia attiva **Sincronizzazione in background**. Meron mantiene aperta una connessione in modo che il server di posta possa avvisarlo quando arriva un messaggio. La sincronizzazione in background continua comunque a recuperare la posta che ti sei perso mentre eri offline e a mantenere aggiornati feed, calendari e attività.
+
+Il push in tempo reale consuma più batteria ed è disattivato per impostazione predefinita. Mentre è in funzione, Android mostra una notifica silenziosa **Push email in tempo reale di Meron**. Per nascondere questa notifica senza perdere gli avvisi di nuova posta, apri le impostazioni di notifica di Android per Meron e disattiva solo il canale **Push email in tempo reale**.
+
+</PostSection>
+
+<PostSection>
+
+## Imposta l'intervallo di controllo su iOS
+
+Tocca **Controlla la posta** finché non compare l'intervallo che desideri. Questa opzione stabilisce ogni quanto Meron aggiorna la casella che stai visualizzando mentre l'app è aperta.
+
+In background, Meron richiede un controllo allo scadere dell'intervallo scelto, con un'attesa minima di 15 minuti. Quindi, anche se selezioni **Ogni 5 min**, il controllo in background successivo può richiedere 15 minuti o più. È iOS a decidere quando eseguirlo.
+
+Scegliendo **Disattivato** si ferma il timer mentre l'app è aperta. Per interrompere anche i controlli in background, disattiva **Sincronizzazione in background**. Il push in tempo reale è disponibile solo su Android.
+
+</PostSection>
+
+<PostSection>
+
+## Ricevi avvisi per un'altra cartella
+
+Per impostazione predefinita, Meron controlla solo la Posta in arrivo per la nuova posta. Se ad esempio una regola sul server smista le ricevute direttamente in una cartella Ricevute, puoi ricevere avvisi anche da lì.
+
+1. Apri la Posta in arrivo dell'account e tocca **Posta in arrivo** in alto per vederne le cartelle.
+2. Seleziona la cartella che vuoi controllare.
+3. Tocca **⋮** nell'angolo in alto a destra e scegli **Notifica i nuovi messaggi**.
+
+<div className="mx-auto max-w-sm">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-folder.webp"
+    alt="Menu della cartella Archivio su Android con Notifica i nuovi messaggi sotto i filtri dei messaggi."
+    width={1080}
+    height={990}
+  />
+</div>
+
+Per vedere tutte le cartelle che hai abilitato, apri **Notifiche delle cartelle** nelle impostazioni dell'account. Tocca **Aggiungi cartella** per includerne un'altra oppure disattivane una per non controllarla più in background.
+
+Su Android, il push in tempo reale copre la Posta in arrivo e le prime tre cartelle che abiliti per ciascun account. Le cartelle aggiuntive vengono controllate da Meron durante la sincronizzazione in background.
+
+</PostSection>
+
+<PostSection>
+
+## Silenzia gli avvisi di notte
+
+In **Sincronizzazione e notifiche**, tocca **+** accanto a **Ore di silenzio** e imposta **Dalle** e **Alle**. Meron continua a sincronizzare, ma ogni giorno in quella fascia oraria silenzia gli avvisi di nuova posta su questo dispositivo. Puoi disattivare una fascia senza eliminarla.
+
+</PostSection>
+
+<PostSection>
+
+## Se gli avvisi arrivano in ritardo o non arrivano
+
+- **La posta compare solo quando apri Meron.** Verifica che **Sincronizzazione in background** sia attiva. Su iOS, consenti anche **Aggiorna app in background** per Meron. Su Android, controlla se le restrizioni della batteria stanno bloccando il push in tempo reale.
+- **La posta è aggiornata ma non ricevi avvisi.** Tocca **Abilita notifiche** se compare in **Sincronizzazione e notifiche**. Controlla le impostazioni di notifica del telefono e le **Ore di silenzio** di Meron.
+- **Il problema riguarda un solo account.** Controlla **Disattiva notifiche** nelle impostazioni dell'account. Riprendi l'account se è in pausa oppure accedi di nuovo se ti viene richiesto.
+
+Per vedere i tentativi di sincronizzazione recenti e gli errori, apri **Impostazioni → Generale → Sincronizzazione e notifiche → Visualizza log**. I log restano sul tuo dispositivo, a meno che tu non li condivida.
+
+</PostSection>

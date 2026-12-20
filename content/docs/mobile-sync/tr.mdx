@@ -1,0 +1,100 @@
+---
+title: "Arka plan eşitlemesi ve posta bildirimleri"
+summary: "Android'de posta bildirimlerini daha hızlı alın, iOS'ta denetim aralığını ayarlayın ve hangi klasörlerin size bildirim gönderebileceğini seçin."
+section: "Mobil"
+order: 1
+---
+
+<PostSection>
+
+**Ayarlar → Genel** bölümünü açın ve **Senkronizasyon ve bildirimler** bölümüne kaydırın. **Arka plan eşitlemesi** varsayılan olarak açıktır. Başka uygulamaları kullanırken veya telefonunuz kilitliyken postaların denetlenmesi için bu ayarı açık bırakın.
+
+Telefonunuza eklediğiniz hesaplar için Meron doğrudan posta sunucunuza bağlanır. Her arka plan denetimi, etkin hesapların tümünün Gelen Kutusu'nu ve seçtiğiniz diğer klasörleri kapsar. Ayrıca RSS akışlarınızı ve Meron ile eşitlediğiniz takvimleri ve görev listelerini de yeniler.
+
+<div className="grid items-start gap-4 sm:grid-cols-2">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-android.webp"
+    alt="Arka plan eşitlemesi açık ve Canlı e-posta anında iletimi kapalı olan Android eşitleme ayarları."
+    caption="Android"
+    width={1080}
+    height={1170}
+  />
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-ios.webp"
+    alt="Arka plan eşitlemesi açık ve Posta denetle 15 dakikada bir olarak ayarlanmış iOS eşitleme ayarları."
+    caption="iOS"
+    width={1206}
+    height={1100}
+  />
+</div>
+
+</PostSection>
+
+<PostSection>
+
+## Android'de bildirimleri daha hızlı alın
+
+Meron her 15 dakikada bir denetim planlar. Telefonunuzun ağ bağlantısı olması gerekir ve Android pil tasarrufu için bir denetimi geciktirebilir. Sıraya ek bir denetim eklemek için **Arka planda yenile** seçeneğine dokunun.
+
+Daha hızlı bildirimler için **Canlı e-posta anında iletimi** ayarını açın ve **Arka plan eşitlemesi** ayarını açık bırakın. Meron, posta sunucunuzun yeni bir ileti geldiğinde haber verebilmesi için bir bağlantıyı açık tutar. Arka plan eşitlemesi ise çevrimdışıyken kaçırdığınız postaları denetlemeye ve akışları, takvimleri ve görevleri güncel tutmaya devam eder.
+
+Canlı e-posta anında iletimi daha fazla pil tüketir ve varsayılan olarak kapalıdır. Bu özellik çalışırken Android sessiz bir **Meron canlı e-posta anında iletimi** bildirimi gösterir. Bu bildirimi gizleyip yeni posta bildirimlerini almaya devam etmek için Android'in Meron bildirim ayarlarını açın ve yalnızca **Canlı e-posta anında iletimi** kanalını kapatın.
+
+</PostSection>
+
+<PostSection>
+
+## iOS'ta denetim aralığını ayarlayın
+
+İstediğiniz aralık görünene kadar **Posta denetle** seçeneğine dokunun. Bu ayar, uygulama açıkken Meron'un görüntülediğiniz posta kutusunu ne sıklıkla yenileyeceğini belirler.
+
+Arka planda Meron, seçtiğiniz aralıktan sonra bir denetim ister; ancak bekleme süresi en az 15 dakikadır. Bu nedenle **5 dakikada bir** seçeneğini belirleseniz bile bir sonraki arka plan denetimi 15 dakika veya daha uzun sürebilir. Denetimin ne zaman çalışacağına iOS karar verir.
+
+**Kapalı** seçeneği, uygulama açıkken zamanlayıcıyı durdurur. Arka plan denetimlerini de durdurmak için **Arka plan eşitlemesi** ayarını kapatın. Canlı e-posta anında iletimi yalnızca Android'de kullanılabilir.
+
+</PostSection>
+
+<PostSection>
+
+## Başka bir klasör için bildirim alın
+
+Meron varsayılan olarak yeni postalar için yalnızca Gelen Kutusu'nu denetler. Örneğin bir sunucu kuralı makbuzları doğrudan Makbuzlar klasörüne taşıyorsa, o klasör için de bildirim alabilirsiniz.
+
+1. Hesabın Gelen Kutusu'nu açın ve klasörlerini görmek için üst kısımdaki **Gelen Kutusu** seçeneğine dokunun.
+2. Denetlemek istediğiniz klasörü seçin.
+3. Sağ üst köşedeki **⋮** simgesine dokunun ve **Yeni postaları bildir** seçeneğini seçin.
+
+<div className="mx-auto max-w-sm">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-folder.webp"
+    alt="Android'de Arşiv klasörünün menüsü; ileti filtrelerinin altında Yeni postaları bildir seçeneği."
+    width={1080}
+    height={990}
+  />
+</div>
+
+Etkinleştirdiğiniz tüm klasörleri görmek için hesabın ayarlarında **Klasör bildirimleri** bölümünü açın. Başka bir klasör eklemek için **Klasör ekle** seçeneğine dokunun veya arka planda denetlenmesini durdurmak için bir klasörü kapatın.
+
+Android'de canlı e-posta anında iletimi, her hesap için Gelen Kutusu'nu ve etkinleştirdiğiniz ilk üç klasörü kapsar. Meron diğer klasörleri arka plan eşitlemesi sırasında denetler.
+
+</PostSection>
+
+<PostSection>
+
+## Bildirimleri gece sessize alın
+
+**Senkronizasyon ve bildirimler** altında **Sessiz saatler** seçeneğinin yanındaki **+** simgesine dokunun ve **Başlangıç** ile **Bitiş** saatlerini ayarlayın. Meron eşitlemeye devam eder, ancak her gün bu saatlerde bu cihazdaki yeni posta bildirimlerini sessize alır. Bir zaman aralığını silmeden kapatabilirsiniz.
+
+</PostSection>
+
+<PostSection>
+
+## Bildirimler gecikiyor veya hiç gelmiyorsa
+
+- **Postalar Meron'u açtığınızda görünüyor.** **Arka plan eşitlemesi** ayarının açık olduğunu denetleyin. iOS'ta Meron için **Arka Planda Uygulama Yenileme** iznini de verin. Android'de pil kısıtlamalarının canlı e-posta anında iletimini durdurup durdurmadığını denetleyin.
+- **Postalar güncel ama bildirim gelmiyor.** **Senkronizasyon ve bildirimler** altında görünüyorsa **Bildirimleri etkinleştir** seçeneğine dokunun. Telefonunuzun bildirim ayarlarını ve Meron'daki **Sessiz saatler** ayarını denetleyin.
+- **Yalnızca bir hesap etkileniyor.** Hesabın ayarlarındaki **Bildirimleri sessize al** seçeneğini denetleyin. Duraklatılmış bir hesabı sürdürün veya istenirse yeniden oturum açın.
+
+Son eşitleme denemelerini ve hataları görmek için **Ayarlar → Genel → Senkronizasyon ve bildirimler → Günlükleri görüntüle** bölümünü açın. Günlükler, siz paylaşmadığınız sürece cihazınızda kalır.
+
+</PostSection>

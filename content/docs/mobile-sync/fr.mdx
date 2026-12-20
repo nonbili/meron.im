@@ -1,0 +1,100 @@
+---
+title: "Synchronisation en arrière-plan et notifications de courrier"
+summary: "Recevez des alertes plus rapides sur Android, réglez l'intervalle de vérification sur iOS et choisissez les dossiers qui peuvent vous notifier."
+section: "Mobile"
+order: 1
+---
+
+<PostSection>
+
+Ouvrez **Paramètres → Général** et faites défiler jusqu'à **Synchronisation et notifications**. **Synchronisation en arrière-plan** est activée par défaut. Laissez-la activée pour que Meron vérifie votre courrier pendant que vous utilisez d'autres applications ou que votre téléphone est verrouillé.
+
+Pour les comptes ajoutés sur votre téléphone, Meron se connecte directement à votre serveur de messagerie. Chaque vérification en arrière-plan porte sur la Boîte de réception de chaque compte actif et sur les autres dossiers que vous avez choisis. Elle actualise aussi vos flux RSS ainsi que les calendriers et listes de tâches que vous synchronisez avec Meron.
+
+<div className="grid items-start gap-4 sm:grid-cols-2">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-android.webp"
+    alt="Paramètres de synchronisation sur Android avec Synchronisation en arrière-plan activée et Push d'e-mails en direct désactivé."
+    caption="Android"
+    width={1080}
+    height={1170}
+  />
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-ios.webp"
+    alt="Paramètres de synchronisation sur iOS avec Synchronisation en arrière-plan activée et Vérifier le courrier réglé sur Toutes les 15 min."
+    caption="iOS"
+    width={1206}
+    height={1100}
+  />
+</div>
+
+</PostSection>
+
+<PostSection>
+
+## Recevoir des alertes plus rapides sur Android
+
+Meron planifie une vérification toutes les 15 minutes. Votre téléphone doit disposer d'une connexion réseau, et Android peut retarder une vérification pour économiser la batterie. Pour programmer une vérification supplémentaire, touchez **Actualiser en arrière-plan**.
+
+Pour des alertes plus rapides, activez **Push d'e-mails en direct** et laissez **Synchronisation en arrière-plan** activée. Meron garde une connexion ouverte pour que votre serveur de messagerie puisse le prévenir dès qu'un message arrive. La synchronisation en arrière-plan continue de récupérer le courrier manqué pendant que vous étiez hors ligne et maintient vos flux, calendriers et tâches à jour.
+
+Le push d'e-mails en direct consomme davantage de batterie et est désactivé par défaut. Pendant qu'il fonctionne, Android affiche une notification silencieuse **Push d'e-mails en direct de Meron**. Pour masquer cette notification tout en conservant les alertes de nouveaux messages, ouvrez les paramètres de notification d'Android pour Meron et désactivez uniquement le canal **Push d'e-mails en direct**.
+
+</PostSection>
+
+<PostSection>
+
+## Régler l'intervalle de vérification sur iOS
+
+Touchez **Vérifier le courrier** jusqu'à afficher l'intervalle souhaité. Ce réglage détermine la fréquence à laquelle Meron actualise la boîte aux lettres affichée lorsque l'application est ouverte.
+
+En arrière-plan, Meron demande une vérification après l'intervalle choisi, avec un délai minimum de 15 minutes. Ainsi, même si vous sélectionnez **Toutes les 5 min**, la prochaine vérification en arrière-plan peut prendre 15 minutes ou plus. C'est iOS qui décide du moment où elle s'exécute.
+
+Choisir **Désactivé** arrête le minuteur lorsque l'application est ouverte. Pour arrêter aussi les vérifications en arrière-plan, désactivez **Synchronisation en arrière-plan**. Le push d'e-mails en direct n'est disponible que sur Android.
+
+</PostSection>
+
+<PostSection>
+
+## Recevoir des alertes pour un autre dossier
+
+Par défaut, Meron ne vérifie que la Boîte de réception pour les nouveaux messages. Si une règle du serveur range par exemple vos reçus directement dans un dossier Reçus, vous pouvez aussi recevoir des alertes pour ce dossier.
+
+1. Ouvrez la Boîte de réception du compte et touchez **Boîte de réception** en haut pour afficher ses dossiers.
+2. Sélectionnez le dossier à vérifier.
+3. Touchez **⋮** en haut à droite et choisissez **Notifier les nouveaux messages**.
+
+<div className="mx-auto max-w-sm">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-folder.webp"
+    alt="Le menu du dossier Archives sur Android, avec Notifier les nouveaux messages sous les filtres de messages."
+    width={1080}
+    height={990}
+  />
+</div>
+
+Pour voir tous les dossiers que vous avez activés, ouvrez **Notifications des dossiers** dans les paramètres du compte. Touchez **Ajouter un dossier** pour en inclure un autre, ou désactivez-en un pour qu'il ne soit plus vérifié en arrière-plan.
+
+Sur Android, le push d'e-mails en direct couvre la Boîte de réception et les trois premiers dossiers que vous activez pour chaque compte. Meron vérifie les dossiers supplémentaires lors de la synchronisation en arrière-plan.
+
+</PostSection>
+
+<PostSection>
+
+## Mettre les alertes en sourdine la nuit
+
+Sous **Synchronisation et notifications**, touchez **+** à côté de **Heures calmes** et réglez **De** et **Jusqu'à**. Meron continue de synchroniser, mais met en sourdine les alertes de nouveaux messages sur cet appareil pendant ces heures, chaque jour. Vous pouvez désactiver une plage sans la supprimer.
+
+</PostSection>
+
+<PostSection>
+
+## Si les alertes arrivent en retard ou pas du tout
+
+- **Le courrier n'apparaît qu'à l'ouverture de Meron.** Vérifiez que **Synchronisation en arrière-plan** est activée. Sur iOS, autorisez aussi l'**Actualisation en arrière-plan** pour Meron. Sur Android, vérifiez si des restrictions de batterie bloquent le push d'e-mails en direct.
+- **Le courrier est à jour, mais vous ne recevez aucune alerte.** Touchez **Activer les notifications** si cette option apparaît sous **Synchronisation et notifications**. Vérifiez les paramètres de notification de votre téléphone et les **Heures calmes** de Meron.
+- **Un seul compte est concerné.** Vérifiez **Désactiver les notifications** dans les paramètres du compte. Reprenez un compte en pause ou reconnectez-vous si on vous le demande.
+
+Pour consulter les dernières tentatives de synchronisation et les erreurs, ouvrez **Paramètres → Général → Synchronisation et notifications → Afficher les journaux**. Les journaux restent sur votre appareil, sauf si vous les partagez.
+
+</PostSection>

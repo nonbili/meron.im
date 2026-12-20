@@ -1,0 +1,100 @@
+---
+title: "Synchronizacja w tle i powiadomienia o poczcie"
+summary: "Otrzymuj szybciej powiadomienia o poczcie na Androidzie, ustaw częstotliwość sprawdzania na iOS i wybierz foldery, które mogą wysyłać powiadomienia."
+section: "Urządzenia mobilne"
+order: 1
+---
+
+<PostSection>
+
+Otwórz **Ustawienia → Ogólne** i przewiń do sekcji **Synchronizacja i powiadomienia**. **Synchronizacja w tle** jest domyślnie włączona. Pozostaw ją włączoną, aby poczta była sprawdzana, gdy korzystasz z innych aplikacji lub telefon jest zablokowany.
+
+W przypadku kont dodanych na telefonie Meron łączy się bezpośrednio z Twoim serwerem poczty. Każde sprawdzanie w tle obejmuje Skrzynkę odbiorczą każdego aktywnego konta oraz wszystkie inne wybrane przez Ciebie foldery. Przy okazji odświeżane są też kanały RSS oraz kalendarze i listy zadań synchronizowane z Meron.
+
+<div className="grid items-start gap-4 sm:grid-cols-2">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-android.webp"
+    alt="Ustawienia synchronizacji na Androidzie z włączoną opcją Synchronizacja w tle i wyłączoną opcją Push poczty na żywo."
+    caption="Android"
+    width={1080}
+    height={1170}
+  />
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-ios.webp"
+    alt="Ustawienia synchronizacji na iOS z włączoną opcją Synchronizacja w tle i opcją Sprawdzaj pocztę ustawioną na Co 15 min."
+    caption="iOS"
+    width={1206}
+    height={1100}
+  />
+</div>
+
+</PostSection>
+
+<PostSection>
+
+## Szybsze powiadomienia na Androidzie
+
+Meron planuje sprawdzanie poczty co 15 minut. Telefon musi mieć połączenie z siecią, a Android może opóźnić sprawdzanie, aby oszczędzać baterię. Aby dodać do kolejki dodatkowe sprawdzanie, stuknij **Odśwież w tle**.
+
+Aby otrzymywać powiadomienia szybciej, włącz **Push poczty na żywo** i pozostaw włączoną opcję **Synchronizacja w tle**. Meron utrzymuje wtedy otwarte połączenie, dzięki któremu serwer poczty może go powiadomić o nadejściu wiadomości. Synchronizacja w tle nadal sprawdza pocztę, która dotarła, gdy telefon był offline, i dba o aktualność kanałów, kalendarzy i zadań.
+
+Push poczty na żywo zużywa więcej baterii i jest domyślnie wyłączony. Gdy działa, Android wyświetla ciche powiadomienie **Push poczty na żywo w Meron**. Aby ukryć to powiadomienie i nadal otrzymywać powiadomienia o nowej poczcie, otwórz ustawienia powiadomień Androida dla Meron i wyłącz tylko kanał **Push poczty na żywo**.
+
+</PostSection>
+
+<PostSection>
+
+## Ustawianie częstotliwości sprawdzania na iOS
+
+Stukaj **Sprawdzaj pocztę**, aż pojawi się odpowiedni interwał. To ustawienie określa, jak często Meron odświeża przeglądaną skrzynkę, gdy aplikacja jest otwarta.
+
+W tle Meron zleca sprawdzenie po wybranym interwale, ale nie wcześniej niż po 15 minutach. Dlatego nawet po wybraniu **Co 5 min** następne sprawdzenie w tle może nastąpić po 15 minutach lub później. O tym, kiedy się odbędzie, decyduje iOS.
+
+Wybranie **Wył.** zatrzymuje licznik, gdy aplikacja jest otwarta. Aby zatrzymać również sprawdzanie w tle, wyłącz opcję **Synchronizacja w tle**. Push poczty na żywo jest dostępny tylko na Androidzie.
+
+</PostSection>
+
+<PostSection>
+
+## Powiadomienia z innego folderu
+
+Domyślnie Meron sprawdza nową pocztę tylko w Skrzynce odbiorczej. Jeśli na przykład reguła na serwerze odkłada paragony bezpośrednio do folderu Paragony, możesz otrzymywać powiadomienia również z niego.
+
+1. Otwórz Skrzynkę odbiorczą konta i stuknij **Odebrane** u góry, aby zobaczyć jego foldery.
+2. Wybierz folder, który ma być sprawdzany.
+3. Stuknij **⋮** w prawym górnym rogu i wybierz **Powiadamiaj o nowej poczcie**.
+
+<div className="mx-auto max-w-sm">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-folder.webp"
+    alt="Menu folderu Archiwum na Androidzie z opcją Powiadamiaj o nowej poczcie pod filtrami wiadomości."
+    width={1080}
+    height={990}
+  />
+</div>
+
+Aby zobaczyć wszystkie włączone foldery, otwórz **Powiadomienia folderów** w ustawieniach konta. Stuknij **Dodaj folder**, aby dodać kolejny folder, lub wyłącz wybrany folder, aby przestał być sprawdzany w tle.
+
+Na Androidzie push poczty na żywo obejmuje Skrzynkę odbiorczą i pierwsze trzy foldery włączone dla każdego konta. Pozostałe foldery Meron sprawdza podczas synchronizacji w tle.
+
+</PostSection>
+
+<PostSection>
+
+## Wyciszanie powiadomień na noc
+
+W sekcji **Synchronizacja i powiadomienia** stuknij **+** obok **Godziny ciszy** i ustaw wartości **Od** i **Do**. Meron nadal synchronizuje pocztę, ale codziennie w tych godzinach wycisza na tym urządzeniu powiadomienia o nowej poczcie. Przedział możesz wyłączyć bez usuwania go.
+
+</PostSection>
+
+<PostSection>
+
+## Gdy powiadomienia przychodzą z opóźnieniem lub wcale
+
+- **Poczta pojawia się dopiero po otwarciu Meron.** Sprawdź, czy **Synchronizacja w tle** jest włączona. Na iOS zezwól też Meron na **Odświeżanie w tle**. Na Androidzie sprawdź, czy ograniczenia baterii nie blokują pushu poczty na żywo.
+- **Poczta jest aktualna, ale nie dostajesz powiadomień.** Stuknij **Włącz powiadomienia**, jeśli ta opcja jest widoczna w sekcji **Synchronizacja i powiadomienia**. Sprawdź ustawienia powiadomień w telefonie oraz **Godziny ciszy** w Meron.
+- **Problem dotyczy tylko jednego konta.** Sprawdź opcję **Wycisz powiadomienia** w ustawieniach konta. Wznów wstrzymane konto lub zaloguj się ponownie, jeśli pojawi się taka prośba.
+
+Aby zobaczyć ostatnie próby synchronizacji i błędy, otwórz **Ustawienia → Ogólne → Synchronizacja i powiadomienia → Wyświetl dzienniki**. Dzienniki pozostają na Twoim urządzeniu, chyba że je udostępnisz.
+
+</PostSection>

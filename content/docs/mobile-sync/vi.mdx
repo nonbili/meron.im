@@ -1,0 +1,100 @@
+---
+title: "Đồng bộ nền và thông báo thư"
+summary: "Nhận thông báo thư nhanh hơn trên Android, đặt khoảng thời gian kiểm tra trên iOS và chọn những thư mục được phép thông báo cho bạn."
+section: "Di động"
+order: 1
+---
+
+<PostSection>
+
+Mở **Thiết lập → Chung** và cuộn xuống mục **Đồng bộ hóa và thông báo**. **Đồng bộ nền** được bật theo mặc định. Hãy để tùy chọn này bật để Meron kiểm tra thư cả khi bạn đang dùng ứng dụng khác hoặc điện thoại đang khóa.
+
+Với các tài khoản bạn thêm trên điện thoại, Meron kết nối trực tiếp đến máy chủ thư của bạn. Mỗi lần kiểm tra nền bao gồm Hộp thư đến của mọi tài khoản đang hoạt động và bất kỳ thư mục nào khác bạn đã chọn. Đồng thời, Meron cũng làm mới các nguồn cấp RSS cùng các lịch và danh sách công việc bạn đồng bộ với Meron.
+
+<div className="grid items-start gap-4 sm:grid-cols-2">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-android.webp"
+    alt="Thiết lập đồng bộ trên Android với Đồng bộ nền đang bật và Đẩy thư trực tiếp đang tắt."
+    caption="Android"
+    width={1080}
+    height={1170}
+  />
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-ios.webp"
+    alt="Thiết lập đồng bộ trên iOS với Đồng bộ nền đang bật và Kiểm tra thư đặt thành Mỗi 15 phút."
+    caption="iOS"
+    width={1206}
+    height={1100}
+  />
+</div>
+
+</PostSection>
+
+<PostSection>
+
+## Nhận thông báo nhanh hơn trên Android
+
+Meron lên lịch kiểm tra mỗi 15 phút. Điện thoại cần có kết nối mạng, và Android có thể hoãn một lần kiểm tra để tiết kiệm pin. Để xếp thêm một lần kiểm tra vào hàng đợi, hãy chạm **Làm mới trong nền**.
+
+Để nhận thông báo nhanh hơn, hãy bật **Đẩy thư trực tiếp** và giữ **Đồng bộ nền** ở trạng thái bật. Meron duy trì một kết nối mở để máy chủ thư có thể báo cho Meron ngay khi có thư mới. Đồng bộ nền vẫn kiểm tra những thư bạn bỏ lỡ khi ngoại tuyến và giữ cho nguồn cấp, lịch và công việc luôn được cập nhật.
+
+Đẩy thư trực tiếp tốn thêm pin và được tắt theo mặc định. Khi tính năng này chạy, Android hiển thị một thông báo im lặng **Đẩy thư trực tiếp Meron**. Để ẩn thông báo này mà vẫn nhận cảnh báo thư mới, hãy mở cài đặt thông báo của Android cho Meron và chỉ tắt kênh **Đẩy thư trực tiếp**.
+
+</PostSection>
+
+<PostSection>
+
+## Đặt khoảng thời gian kiểm tra trên iOS
+
+Chạm **Kiểm tra thư** cho đến khi thấy khoảng thời gian bạn muốn. Tùy chọn này quyết định mức độ thường xuyên Meron làm mới hộp thư bạn đang xem khi ứng dụng đang mở.
+
+Ở chế độ nền, Meron yêu cầu một lần kiểm tra sau khoảng thời gian bạn chọn, với thời gian chờ tối thiểu là 15 phút. Vì vậy, ngay cả khi bạn chọn **Mỗi 5 phút**, lần kiểm tra nền tiếp theo vẫn có thể mất từ 15 phút trở lên. iOS quyết định thời điểm chạy.
+
+Chọn **Tắt** sẽ dừng bộ hẹn giờ khi ứng dụng đang mở. Để dừng cả các lần kiểm tra nền, hãy tắt **Đồng bộ nền**. Đẩy thư trực tiếp chỉ có trên Android.
+
+</PostSection>
+
+<PostSection>
+
+## Nhận thông báo cho thư mục khác
+
+Theo mặc định, Meron chỉ kiểm tra thư mới trong Hộp thư đến. Ví dụ, nếu một quy tắc trên máy chủ chuyển thẳng biên lai vào thư mục Biên lai, bạn cũng có thể nhận thông báo từ thư mục đó.
+
+1. Mở Hộp thư đến của tài khoản và chạm **Hộp thư đến** ở trên cùng để xem các thư mục.
+2. Chọn thư mục bạn muốn kiểm tra.
+3. Chạm **⋮** ở góc trên bên phải và chọn **Thông báo thư mới**.
+
+<div className="mx-auto max-w-sm">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-folder.webp"
+    alt="Menu của thư mục Lưu trữ trên Android với Thông báo thư mới nằm bên dưới các bộ lọc thư."
+    width={1080}
+    height={990}
+  />
+</div>
+
+Để xem tất cả thư mục bạn đã bật, hãy mở **Thông báo thư mục** trong thiết lập của tài khoản. Chạm **Thêm thư mục** để thêm một thư mục khác, hoặc tắt một thư mục để ngừng kiểm tra nó trong nền.
+
+Trên Android, đẩy thư trực tiếp áp dụng cho Hộp thư đến và ba thư mục đầu tiên bạn bật cho mỗi tài khoản. Meron kiểm tra các thư mục còn lại trong lúc đồng bộ nền.
+
+</PostSection>
+
+<PostSection>
+
+## Tắt thông báo vào ban đêm
+
+Trong mục **Đồng bộ hóa và thông báo**, chạm **+** cạnh **Giờ yên lặng** và đặt **Từ** và **Đến**. Meron vẫn tiếp tục đồng bộ nhưng tắt tiếng thông báo thư mới trên thiết bị này trong khoảng giờ đó mỗi ngày. Bạn có thể tắt một khoảng giờ mà không cần xóa nó.
+
+</PostSection>
+
+<PostSection>
+
+## Nếu thông báo bị chậm hoặc không đến
+
+- **Thư chỉ xuất hiện khi bạn mở Meron.** Kiểm tra xem **Đồng bộ nền** đã bật chưa. Trên iOS, hãy cho phép thêm **Làm mới ứng dụng trong nền** cho Meron. Trên Android, kiểm tra xem các hạn chế pin có đang chặn đẩy thư trực tiếp hay không.
+- **Thư đã được cập nhật nhưng bạn không nhận được thông báo.** Chạm **Bật thông báo** nếu nút này xuất hiện trong mục **Đồng bộ hóa và thông báo**. Kiểm tra cài đặt thông báo của điện thoại và **Giờ yên lặng** của Meron.
+- **Chỉ một tài khoản bị ảnh hưởng.** Kiểm tra **Tắt tiếng thông báo** trong thiết lập của tài khoản. Tiếp tục tài khoản đang tạm dừng hoặc đăng nhập lại nếu được yêu cầu.
+
+Để xem các lần đồng bộ gần đây và lỗi, hãy mở **Thiết lập → Chung → Đồng bộ hóa và thông báo → Xem nhật ký**. Nhật ký chỉ được lưu trên thiết bị của bạn, trừ khi bạn chia sẻ chúng.
+
+</PostSection>

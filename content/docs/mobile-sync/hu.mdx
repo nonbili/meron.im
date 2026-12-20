@@ -1,0 +1,100 @@
+---
+title: "Háttérszinkronizálás és levélértesítések"
+summary: "Kapj gyorsabb levélértesítéseket Androidon, állítsd be az ellenőrzési időközt iOS-en, és válaszd ki, mely mappák küldhetnek értesítést."
+section: "Mobil"
+order: 1
+---
+
+<PostSection>
+
+Nyisd meg a **Beállítások → Általános** menüpontot, és görgess le a **Szinkronizálás és értesítések** részhez. A **Háttérszinkronizálás** alapértelmezetten be van kapcsolva. Hagyd bekapcsolva, hogy a Meron akkor is ellenőrizze a leveleket, amikor más alkalmazást használsz, vagy le van zárva a telefonod.
+
+A telefonon hozzáadott fiókok esetén a Meron közvetlenül a levelezőszerveredhez csatlakozik. Minden háttérben futó ellenőrzés kiterjed az összes aktív fiók Beérkező levelek mappájára és minden további mappára, amelyet kiválasztottál. Emellett frissíti az RSS-hírcsatornáidat, valamint a Meronnal szinkronizált naptárakat és feladatlistákat.
+
+<div className="grid items-start gap-4 sm:grid-cols-2">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-android.webp"
+    alt="Androidos szinkronizálási beállítások bekapcsolt Háttérszinkronizálással és kikapcsolt Azonnali levél-push beállítással."
+    caption="Android"
+    width={1080}
+    height={1170}
+  />
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-ios.webp"
+    alt="iOS-es szinkronizálási beállítások bekapcsolt Háttérszinkronizálással, a Levelek ellenőrzése értéke 15 percenként."
+    caption="iOS"
+    width={1206}
+    height={1100}
+  />
+</div>
+
+</PostSection>
+
+<PostSection>
+
+## Gyorsabb értesítések Androidon
+
+A Meron 15 percenként ütemez egy ellenőrzést. Ehhez a telefonodnak hálózati kapcsolatra van szüksége, és az Android az akkumulátor kímélése érdekében késleltetheti az ellenőrzést. Egy további ellenőrzés ütemezéséhez koppints a **Frissítés a háttérben** lehetőségre.
+
+Gyorsabb értesítésekhez kapcsold be az **Azonnali levél-push** beállítást, és hagyd bekapcsolva a **Háttérszinkronizálás** beállítást is. A Meron nyitva tart egy kapcsolatot, így a levelezőszervered azonnal jelezheti, ha új üzenet érkezik. A háttérszinkronizálás továbbra is lekéri azokat a leveleket, amelyek offline állapotban maradtak le, és naprakészen tartja a hírcsatornákat, naptárakat és feladatokat.
+
+Az azonnali levél-push több akkumulátort fogyaszt, ezért alapértelmezetten ki van kapcsolva. Amíg fut, az Android egy néma **Meron azonnali levél-push** értesítést jelenít meg. Ha el szeretnéd rejteni ezt az értesítést, de az új levelekről továbbra is értesítést kapnál, nyisd meg a Meron Android-értesítési beállításait, és csak az **Azonnali levél-push** csatornát kapcsold ki.
+
+</PostSection>
+
+<PostSection>
+
+## Ellenőrzési időköz beállítása iOS-en
+
+Koppints a **Levelek ellenőrzése** lehetőségre, amíg meg nem jelenik a kívánt időköz. Ez határozza meg, milyen gyakran frissíti a Meron az éppen megtekintett postafiókot, amíg az alkalmazás nyitva van.
+
+A háttérben a Meron a választott időköz után kér ellenőrzést, de legalább 15 percet várni kell. Így ha az **5 percenként** beállítást választod, a következő háttérellenőrzés akkor is 15 percig vagy tovább tarthat. Azt, hogy pontosan mikor fut le, az iOS dönti el.
+
+A **Ki** beállítás leállítja az időzítőt, amíg az alkalmazás nyitva van. Ha a háttérellenőrzéseket is le szeretnéd állítani, kapcsold ki a **Háttérszinkronizálás** beállítást. Az azonnali levél-push csak Androidon érhető el.
+
+</PostSection>
+
+<PostSection>
+
+## Értesítések egy másik mappából
+
+Alapértelmezetten a Meron csak a Beérkező levelek mappában keres új leveleket. Ha például egy szerveroldali szabály a nyugtákat közvetlenül egy Nyugták mappába helyezi, onnan is kaphatsz értesítéseket.
+
+1. Nyisd meg a fiók Beérkező levelek mappáját, és koppints felül a **Beérkező levelek** feliratra a mappák megjelenítéséhez.
+2. Válaszd ki az ellenőrizni kívánt mappát.
+3. Koppints a jobb felső sarokban a **⋮** ikonra, és válaszd az **Értesítés új levelekről** lehetőséget.
+
+<div className="mx-auto max-w-sm">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-folder.webp"
+    alt="Az Archívum mappa menüje Androidon, az üzenetszűrők alatt az Értesítés új levelekről lehetőséggel."
+    width={1080}
+    height={990}
+  />
+</div>
+
+Az összes bekapcsolt mappa megtekintéséhez nyisd meg a fiók beállításaiban a **Mappaértesítések** részt. Koppints a **Mappa hozzáadása** gombra egy újabb mappa felvételéhez, vagy kapcsolj ki egy mappát, hogy a háttérben ne legyen többé ellenőrizve.
+
+Androidon az azonnali levél-push fiókonként a Beérkező levelek mappára és az elsőként bekapcsolt három mappára terjed ki. A további mappákat a Meron a háttérszinkronizálás során ellenőrzi.
+
+</PostSection>
+
+<PostSection>
+
+## Értesítések némítása éjszakára
+
+A **Szinkronizálás és értesítések** részben koppints a **Csendes órák** melletti **+** gombra, és állítsd be az **Ettől** és **Eddig** időpontot. A Meron továbbra is szinkronizál, de ezen az eszközön minden nap ebben az időszakban elnémítja az új levelekről szóló értesítéseket. Egy időszakot törlés nélkül is kikapcsolhatsz.
+
+</PostSection>
+
+<PostSection>
+
+## Ha az értesítések késnek vagy elmaradnak
+
+- **A levelek csak a Meron megnyitásakor jelennek meg.** Ellenőrizd, hogy a **Háttérszinkronizálás** be van-e kapcsolva. iOS-en engedélyezd a Meron számára a **Háttérben frissítés** funkciót is. Androidon nézd meg, nem akadályozzák-e akkumulátor-korlátozások az azonnali levél-pusht.
+- **A levelek naprakészek, de nem kapsz értesítést.** Koppints az **Értesítések engedélyezése** gombra, ha megjelenik a **Szinkronizálás és értesítések** részben. Ellenőrizd a telefonod értesítési beállításait és a Meron **Csendes órák** beállítását.
+- **Csak egy fiókot érint a probléma.** Ellenőrizd az **Értesítések némítása** beállítást a fiók beállításaiban. Folytasd a szüneteltetett fiókot, vagy jelentkezz be újra, ha a rendszer kéri.
+
+A legutóbbi szinkronizálási kísérletek és hibák megtekintéséhez nyisd meg a **Beállítások → Általános → Szinkronizálás és értesítések → Naplók megtekintése** menüpontot. A naplók az eszközödön maradnak, hacsak meg nem osztod őket.
+
+</PostSection>

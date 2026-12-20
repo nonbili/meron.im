@@ -1,0 +1,100 @@
+---
+title: "Sincronização em segundo plano e notificações de correio"
+summary: "Receba alertas de correio mais rapidamente no Android, defina o intervalo de verificação no iOS e escolha que pastas lhe podem enviar notificações."
+section: "Dispositivos móveis"
+order: 1
+---
+
+<PostSection>
+
+Abra **Definições → Geral** e desloque-se até **Sincronização e notificações**. A **Sincronização em segundo plano** está ativada por predefinição. Mantenha-a ativada para verificar o correio enquanto utiliza outras aplicações ou com o telemóvel bloqueado.
+
+Nas contas que adicionar no telemóvel, o Meron liga-se diretamente ao seu servidor de correio. Cada verificação em segundo plano abrange a Caixa de entrada de todas as contas ativas e quaisquer outras pastas que tenha escolhido. Também atualiza os seus feeds RSS e os calendários e listas de tarefas que sincroniza com o Meron.
+
+<div className="grid items-start gap-4 sm:grid-cols-2">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-android.webp"
+    alt="Definições de sincronização no Android com Sincronização em segundo plano ativada e Push de correio em tempo real desativado."
+    caption="Android"
+    width={1080}
+    height={1170}
+  />
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-ios.webp"
+    alt="Definições de sincronização no iOS com Sincronização em segundo plano ativada e Verificar correio definido como A cada 15 min."
+    caption="iOS"
+    width={1206}
+    height={1100}
+  />
+</div>
+
+</PostSection>
+
+<PostSection>
+
+## Receber alertas mais rapidamente no Android
+
+O Meron agenda uma verificação a cada 15 minutos. O telemóvel precisa de uma ligação de rede, e o Android pode atrasar uma verificação para poupar bateria. Para colocar uma verificação adicional em fila, toque em **Atualizar em segundo plano**.
+
+Para receber alertas mais rapidamente, ative **Push de correio em tempo real** e mantenha a **Sincronização em segundo plano** ativada. O Meron mantém uma ligação aberta para que o servidor de correio o possa avisar quando chega uma mensagem. A sincronização em segundo plano continua a procurar correio que tenha perdido enquanto estava offline e mantém os feeds, calendários e tarefas atualizados.
+
+O push de correio em tempo real gasta mais bateria e está desativado por predefinição. Enquanto está em execução, o Android mostra uma notificação silenciosa **Push de correio em tempo real do Meron**. Para ocultar esta notificação e continuar a receber alertas de correio novo, abra as definições de notificações do Android para o Meron e desative apenas o canal **Push de correio em tempo real**.
+
+</PostSection>
+
+<PostSection>
+
+## Definir o intervalo de verificação no iOS
+
+Toque em **Verificar correio** até ver o intervalo pretendido. Isto controla a frequência com que o Meron atualiza a caixa de correio que está a ver enquanto a aplicação está aberta.
+
+Em segundo plano, o Meron pede uma verificação após o intervalo escolhido, com uma espera mínima de 15 minutos. Por isso, mesmo que selecione **A cada 5 min**, a próxima verificação em segundo plano pode demorar 15 minutos ou mais. É o iOS que decide quando é executada.
+
+Escolher **Desligado** para o temporizador enquanto a aplicação está aberta. Para parar também as verificações em segundo plano, desative a **Sincronização em segundo plano**. O push de correio em tempo real só está disponível no Android.
+
+</PostSection>
+
+<PostSection>
+
+## Receber alertas de outra pasta
+
+Por predefinição, o Meron só procura correio novo na Caixa de entrada. Se, por exemplo, uma regra do servidor arquivar os recibos diretamente numa pasta Recibos, também pode receber alertas dessa pasta.
+
+1. Abra a Caixa de entrada da conta e toque em **Caixa de entrada** na parte superior para ver as respetivas pastas.
+2. Selecione a pasta que pretende verificar.
+3. Toque em **⋮** no canto superior direito e escolha **Notificar sobre novo correio**.
+
+<div className="mx-auto max-w-sm">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-folder.webp"
+    alt="O menu da pasta Arquivo no Android com Notificar sobre novo correio abaixo dos filtros de mensagens."
+    width={1080}
+    height={990}
+  />
+</div>
+
+Para ver todas as pastas que ativou, abra **Notificações de pastas** nas definições da conta. Toque em **Adicionar pasta** para incluir outra pasta, ou desative uma pasta para deixar de a verificar em segundo plano.
+
+No Android, o push de correio em tempo real abrange a Caixa de entrada e as três primeiras pastas que ativar em cada conta. O Meron verifica as pastas adicionais durante a sincronização em segundo plano.
+
+</PostSection>
+
+<PostSection>
+
+## Silenciar alertas durante a noite
+
+Em **Sincronização e notificações**, toque em **+** junto a **Horas de silêncio** e defina **De** e **Até**. O Meron continua a sincronizar, mas silencia os alertas de correio novo neste dispositivo durante essas horas, todos os dias. Pode desativar um intervalo sem o eliminar.
+
+</PostSection>
+
+<PostSection>
+
+## Se os alertas chegarem tarde ou não chegarem
+
+- **O correio só aparece quando abre o Meron.** Verifique se a **Sincronização em segundo plano** está ativada. No iOS, permita também a **Atualização em segundo plano** para o Meron. No Android, verifique se as restrições de bateria estão a impedir o push de correio em tempo real.
+- **O correio está atualizado, mas não recebe alertas.** Toque em **Ativar notificações** se aparecer em **Sincronização e notificações**. Verifique as definições de notificações do telemóvel e as **Horas de silêncio** do Meron.
+- **Só uma conta é afetada.** Verifique **Silenciar notificações** nas definições da conta. Retome uma conta em pausa ou inicie sessão novamente, se lhe for pedido.
+
+Para ver as tentativas de sincronização recentes e os erros, abra **Definições → Geral → Sincronização e notificações → Ver registos**. Os registos ficam no seu dispositivo, a menos que os partilhe.
+
+</PostSection>

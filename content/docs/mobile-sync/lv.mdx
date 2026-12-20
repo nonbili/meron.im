@@ -1,0 +1,100 @@
+---
+title: "Fona sinhronizācija un pasta paziņojumi"
+summary: "Saņemiet pasta paziņojumus ātrāk Android ierīcēs, iestatiet pārbaudes intervālu iOS ierīcēs un izvēlieties, par kurām mapēm saņemt paziņojumus."
+section: "Mobilās ierīces"
+order: 1
+---
+
+<PostSection>
+
+Atveriet **Iestatījumi → Vispārīgie** un ritiniet līdz sadaļai **Sinhronizācija un paziņojumi**. **Fona sinhronizācija** pēc noklusējuma ir ieslēgta. Atstājiet to ieslēgtu, lai pasts tiktu pārbaudīts arī tad, kad izmantojat citas lietotnes vai tālrunis ir bloķēts.
+
+Kontiem, ko pievienojat tālrunī, Meron izveido savienojumu tieši ar jūsu pasta serveri. Katra fona pārbaude aptver visu aktīvo kontu Iesūtnes un citas jūsu izvēlētās mapes. Tā atsvaidzina arī jūsu RSS plūsmas un kalendārus un uzdevumu sarakstus, ko sinhronizējat ar Meron.
+
+<div className="grid items-start gap-4 sm:grid-cols-2">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-android.webp"
+    alt="Android sinhronizācijas iestatījumi ar ieslēgtu Fona sinhronizācija un izslēgtu Tiešā pasta push paziņojumi."
+    caption="Android"
+    width={1080}
+    height={1170}
+  />
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-ios.webp"
+    alt="iOS sinhronizācijas iestatījumi ar ieslēgtu Fona sinhronizācija un Pārbaudīt pastu iestatītu uz Ik pēc 15 min."
+    caption="iOS"
+    width={1206}
+    height={1100}
+  />
+</div>
+
+</PostSection>
+
+<PostSection>
+
+## Ātrāki paziņojumi Android ierīcēs
+
+Meron ieplāno pārbaudi ik pēc 15 minūtēm. Tālrunim jābūt savienotam ar tīklu, un Android var aizkavēt pārbaudi, lai taupītu akumulatoru. Lai ievietotu rindā papildu pārbaudi, pieskarieties **Atsvaidzināt fonā**.
+
+Lai paziņojumi pienāktu ātrāk, ieslēdziet **Tiešā pasta push paziņojumi** un atstājiet ieslēgtu **Fona sinhronizācija**. Meron uztur atvērtu savienojumu, lai pasta serveris varētu to informēt, tiklīdz pienāk ziņojums. Fona sinhronizācija joprojām pārbauda pastu, kas pienāca, kamēr bijāt bezsaistē, un uztur plūsmas, kalendārus un uzdevumus aktuālus.
+
+Tiešie pasta push paziņojumi patērē vairāk akumulatora un pēc noklusējuma ir izslēgti. Kamēr tie darbojas, Android rāda klusu paziņojumu **Meron tiešā pasta push paziņojumi**. Lai paslēptu šo paziņojumu, bet saglabātu paziņojumus par jaunu pastu, atveriet Android paziņojumu iestatījumus lietotnei Meron un izslēdziet tikai kanālu **Tiešā pasta push paziņojumi**.
+
+</PostSection>
+
+<PostSection>
+
+## Pārbaudes intervāla iestatīšana iOS ierīcēs
+
+Pieskarieties **Pārbaudīt pastu**, līdz redzat vajadzīgo intervālu. Tas nosaka, cik bieži Meron atsvaidzina skatīto pastkasti, kamēr lietotne ir atvērta.
+
+Fonā Meron pieprasa pārbaudi pēc jūsu izvēlētā intervāla, taču jāgaida vismaz 15 minūtes. Tāpēc, pat ja izvēlaties **Ik pēc 5 min**, nākamā fona pārbaude var notikt tikai pēc 15 minūtēm vai vēlāk. To, kad tā tiek izpildīta, nosaka iOS.
+
+Izvēloties **Izslēgts**, taimeris tiek apturēts, kamēr lietotne ir atvērta. Lai apturētu arī fona pārbaudes, izslēdziet **Fona sinhronizācija**. Tiešie pasta push paziņojumi ir pieejami tikai Android ierīcēs.
+
+</PostSection>
+
+<PostSection>
+
+## Paziņojumi par citu mapi
+
+Pēc noklusējuma Meron pārbauda jaunu pastu tikai Iesūtnē. Ja, piemēram, servera kārtula čekus ievieto tieši mapē Čeki, varat saņemt paziņojumus arī par to.
+
+1. Atveriet konta Iesūtni un augšpusē pieskarieties **Iesūtne**, lai redzētu tā mapes.
+2. Atlasiet mapi, kuru vēlaties pārbaudīt.
+3. Augšējā labajā stūrī pieskarieties **⋮** un izvēlieties **Paziņot par jaunu pastu**.
+
+<div className="mx-auto max-w-sm">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-folder.webp"
+    alt="Mapes Arhīvs izvēlne Android ierīcē ar Paziņot par jaunu pastu zem ziņojumu filtriem."
+    width={1080}
+    height={990}
+  />
+</div>
+
+Lai redzētu visas ieslēgtās mapes, konta iestatījumos atveriet **Mapju paziņojumi**. Pieskarieties **Pievienot mapi**, lai iekļautu vēl kādu mapi, vai izslēdziet mapi, lai tā vairs netiktu pārbaudīta fonā.
+
+Android ierīcēs tiešie pasta push paziņojumi aptver Iesūtni un pirmās trīs mapes, ko ieslēdzat katrā kontā. Pārējās mapes Meron pārbauda fona sinhronizācijas laikā.
+
+</PostSection>
+
+<PostSection>
+
+## Paziņojumu apklusināšana naktī
+
+Sadaļā **Sinhronizācija un paziņojumi** pieskarieties **+** blakus **Klusās stundas** un iestatiet **No** un **Līdz**. Meron turpina sinhronizēt, taču šajās stundās katru dienu šajā ierīcē apklusina paziņojumus par jaunu pastu. Laika posmu varat izslēgt, to neizdzēšot.
+
+</PostSection>
+
+<PostSection>
+
+## Ja paziņojumi kavējas vai nepienāk
+
+- **Pasts parādās tikai tad, kad atverat Meron.** Pārbaudiet, vai ir ieslēgta **Fona sinhronizācija**. iOS ierīcē atļaujiet lietotnei Meron arī **Background App Refresh** (lietotņu atsvaidzināšanu fonā). Android ierīcē pārbaudiet, vai akumulatora ierobežojumi neaptur tiešos pasta push paziņojumus.
+- **Pasts ir aktuāls, bet paziņojumi nepienāk.** Pieskarieties **Iespējot paziņojumus**, ja tas redzams sadaļā **Sinhronizācija un paziņojumi**. Pārbaudiet tālruņa paziņojumu iestatījumus un Meron **Klusās stundas**.
+- **Problēma skar tikai vienu kontu.** Konta iestatījumos pārbaudiet **Apklusināt paziņojumus**. Atsāciet pauzētu kontu vai pierakstieties vēlreiz, ja tas tiek pieprasīts.
+
+Lai skatītu nesenos sinhronizācijas mēģinājumus un kļūdas, atveriet **Iestatījumi → Vispārīgie → Sinhronizācija un paziņojumi → Skatīt žurnālus**. Žurnāli paliek jūsu ierīcē, ja vien tos nekopīgojat.
+
+</PostSection>

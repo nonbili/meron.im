@@ -1,0 +1,100 @@
+---
+title: "Hintergrundsynchronisierung und E-Mail-Benachrichtigungen"
+summary: "Erhalten Sie unter Android schneller Benachrichtigungen über neue E-Mails, legen Sie unter iOS das Abrufintervall fest und bestimmen Sie, welche Ordner Sie benachrichtigen dürfen."
+section: "Mobil"
+order: 1
+---
+
+<PostSection>
+
+Öffnen Sie **Einstellungen → Allgemein** und scrollen Sie zu **Synchronisierung und Benachrichtigungen**. **Hintergrundsynchronisierung** ist standardmäßig aktiviert. Lassen Sie sie eingeschaltet, damit Meron auch dann nach neuen E-Mails sieht, wenn Sie andere Apps verwenden oder Ihr Telefon gesperrt ist.
+
+Für Konten, die Sie auf Ihrem Telefon hinzufügen, verbindet sich Meron direkt mit Ihrem Mailserver. Jeder Abruf im Hintergrund umfasst den Posteingang jedes aktiven Kontos sowie alle weiteren Ordner, die Sie ausgewählt haben. Dabei werden auch Ihre RSS-Feeds sowie alle Kalender und Aufgabenlisten aktualisiert, die Sie mit Meron synchronisieren.
+
+<div className="grid items-start gap-4 sm:grid-cols-2">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-android.webp"
+    alt="Synchronisierungseinstellungen unter Android mit aktivierter Hintergrundsynchronisierung und deaktiviertem Live-Mail-Push."
+    caption="Android"
+    width={1080}
+    height={1170}
+  />
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-ios.webp"
+    alt="Synchronisierungseinstellungen unter iOS mit aktivierter Hintergrundsynchronisierung und Nach E-Mails suchen auf Alle 15 Min. eingestellt."
+    caption="iOS"
+    width={1206}
+    height={1100}
+  />
+</div>
+
+</PostSection>
+
+<PostSection>
+
+## Schnellere Benachrichtigungen unter Android
+
+Meron plant alle 15 Minuten einen Abruf. Ihr Telefon benötigt dafür eine Netzwerkverbindung, und Android kann einen Abruf verzögern, um Akku zu sparen. Um einen zusätzlichen Abruf einzuplanen, tippen Sie auf **Im Hintergrund aktualisieren**.
+
+Für schnellere Benachrichtigungen aktivieren Sie **Live-Mail-Push** und lassen **Hintergrundsynchronisierung** eingeschaltet. Meron hält dann eine Verbindung offen, über die Ihr Mailserver sofort meldet, wenn eine Nachricht eintrifft. Die Hintergrundsynchronisierung sucht weiterhin nach E-Mails, die Sie verpasst haben, während Sie offline waren, und hält Feeds, Kalender und Aufgaben auf dem neuesten Stand.
+
+Live-Mail-Push verbraucht zusätzlich Akku und ist standardmäßig deaktiviert. Solange es aktiv ist, zeigt Android eine lautlose Benachrichtigung **Meron Live-Mail-Push** an. Um diese Benachrichtigung auszublenden und trotzdem über neue E-Mails benachrichtigt zu werden, öffnen Sie die Android-Benachrichtigungseinstellungen für Meron und deaktivieren Sie nur den Kanal **Live-Mail-Push**.
+
+</PostSection>
+
+<PostSection>
+
+## Das Abrufintervall unter iOS festlegen
+
+Tippen Sie so oft auf **Nach E-Mails suchen**, bis das gewünschte Intervall angezeigt wird. Damit legen Sie fest, wie oft Meron das gerade angezeigte Postfach aktualisiert, während die App geöffnet ist.
+
+Im Hintergrund fordert Meron nach dem gewählten Intervall einen Abruf an, frühestens jedoch nach 15 Minuten. Selbst wenn Sie **Alle 5 Min.** auswählen, kann der nächste Abruf im Hintergrund also 15 Minuten oder länger dauern. Wann er tatsächlich ausgeführt wird, entscheidet iOS.
+
+Mit **Aus** stoppen Sie den Timer, während die App geöffnet ist. Um auch die Abrufe im Hintergrund zu beenden, deaktivieren Sie **Hintergrundsynchronisierung**. Live-Mail-Push ist nur unter Android verfügbar.
+
+</PostSection>
+
+<PostSection>
+
+## Benachrichtigungen für einen weiteren Ordner erhalten
+
+Standardmäßig sucht Meron nur im Posteingang nach neuen E-Mails. Wenn zum Beispiel eine Serverregel Quittungen direkt in einen Ordner „Quittungen“ verschiebt, können Sie auch für diesen Ordner Benachrichtigungen erhalten.
+
+1. Öffnen Sie den Posteingang des Kontos und tippen Sie oben auf **Posteingang**, um die Ordner anzuzeigen.
+2. Wählen Sie den Ordner aus, der abgerufen werden soll.
+3. Tippen Sie oben rechts auf **⋮** und wählen Sie **Über neue E-Mails benachrichtigen**.
+
+<div className="mx-auto max-w-sm">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-folder.webp"
+    alt="Das Menü des Ordners Archiv unter Android mit Über neue E-Mails benachrichtigen unterhalb der Nachrichtenfilter."
+    width={1080}
+    height={990}
+  />
+</div>
+
+Alle aktivierten Ordner sehen Sie unter **Ordnerbenachrichtigungen** in den Einstellungen des Kontos. Tippen Sie auf **Ordner hinzufügen**, um einen weiteren Ordner aufzunehmen, oder schalten Sie einen Ordner aus, damit er nicht mehr im Hintergrund abgerufen wird.
+
+Unter Android umfasst Live-Mail-Push den Posteingang und die ersten drei Ordner, die Sie für jedes Konto aktivieren. Alle weiteren Ordner ruft Meron bei der Hintergrundsynchronisierung ab.
+
+</PostSection>
+
+<PostSection>
+
+## Benachrichtigungen nachts stummschalten
+
+Tippen Sie unter **Synchronisierung und Benachrichtigungen** neben **Ruhezeiten** auf **+** und legen Sie **Von** und **Bis** fest. Meron synchronisiert weiter, schaltet Benachrichtigungen über neue E-Mails auf diesem Gerät in diesem Zeitraum aber täglich stumm. Sie können einen Zeitraum deaktivieren, ohne ihn zu löschen.
+
+</PostSection>
+
+<PostSection>
+
+## Wenn Benachrichtigungen verspätet sind oder ausbleiben
+
+- **E-Mails erscheinen erst, wenn Sie Meron öffnen.** Prüfen Sie, ob **Hintergrundsynchronisierung** aktiviert ist. Erlauben Sie unter iOS außerdem die **Hintergrundaktualisierung** für Meron. Prüfen Sie unter Android, ob Akkubeschränkungen Live-Mail-Push verhindern.
+- **E-Mails sind aktuell, aber Sie erhalten keine Benachrichtigung.** Tippen Sie auf **Benachrichtigungen aktivieren**, falls diese Option unter **Synchronisierung und Benachrichtigungen** angezeigt wird. Prüfen Sie die Benachrichtigungseinstellungen Ihres Telefons und die **Ruhezeiten** in Meron.
+- **Nur ein Konto ist betroffen.** Prüfen Sie **Benachrichtigungen stummschalten** in den Einstellungen des Kontos. Setzen Sie ein pausiertes Konto fort oder melden Sie sich erneut an, wenn Sie dazu aufgefordert werden.
+
+Die letzten Synchronisierungsversuche und Fehler finden Sie unter **Einstellungen → Allgemein → Synchronisierung und Benachrichtigungen → Protokolle anzeigen**. Die Protokolle bleiben auf Ihrem Gerät, sofern Sie sie nicht teilen.
+
+</PostSection>

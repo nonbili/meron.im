@@ -1,0 +1,100 @@
+---
+title: "Sinkronisasi latar belakang dan notifikasi email"
+summary: "Dapatkan pemberitahuan email lebih cepat di Android, atur interval pemeriksaan di iOS, dan pilih folder mana yang boleh mengirim notifikasi."
+section: "Seluler"
+order: 1
+---
+
+<PostSection>
+
+Buka **Pengaturan → Umum** lalu gulir ke **Sinkronisasi & notifikasi**. **Sinkronisasi latar belakang** aktif secara default. Biarkan tetap aktif agar Meron memeriksa email saat Anda menggunakan aplikasi lain atau ponsel Anda terkunci.
+
+Untuk akun yang Anda tambahkan di ponsel, Meron terhubung langsung ke server email Anda. Setiap pemeriksaan di latar belakang mencakup Kotak Masuk semua akun aktif dan folder lain yang telah Anda pilih. Pemeriksaan ini juga menyegarkan feed RSS Anda serta kalender dan daftar tugas yang Anda sinkronkan dengan Meron.
+
+<div className="grid items-start gap-4 sm:grid-cols-2">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-android.webp"
+    alt="Pengaturan sinkronisasi Android dengan Sinkronisasi latar belakang aktif dan Push email langsung mati."
+    caption="Android"
+    width={1080}
+    height={1170}
+  />
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-ios.webp"
+    alt="Pengaturan sinkronisasi iOS dengan Sinkronisasi latar belakang aktif dan Periksa email diatur ke Setiap 15 mnt."
+    caption="iOS"
+    width={1206}
+    height={1100}
+  />
+</div>
+
+</PostSection>
+
+<PostSection>
+
+## Dapatkan pemberitahuan lebih cepat di Android
+
+Meron menjadwalkan pemeriksaan setiap 15 menit. Ponsel Anda memerlukan koneksi jaringan, dan Android dapat menunda pemeriksaan untuk menghemat baterai. Untuk mengantrekan pemeriksaan tambahan, ketuk **Segarkan di latar belakang**.
+
+Untuk pemberitahuan yang lebih cepat, aktifkan **Push email langsung** dan biarkan **Sinkronisasi latar belakang** tetap aktif. Meron menjaga koneksi tetap terbuka agar server email Anda dapat langsung memberi tahu saat pesan masuk. Sinkronisasi latar belakang tetap memeriksa email yang terlewat saat Anda offline dan menjaga feed, kalender, serta tugas Anda tetap terbaru.
+
+Push email langsung menggunakan lebih banyak baterai dan nonaktif secara default. Selama fitur ini berjalan, Android menampilkan notifikasi senyap **Push email langsung Meron**. Untuk menyembunyikan notifikasi ini tanpa kehilangan pemberitahuan email baru, buka pengaturan notifikasi Android untuk Meron lalu nonaktifkan hanya saluran **Push email langsung**.
+
+</PostSection>
+
+<PostSection>
+
+## Atur interval pemeriksaan di iOS
+
+Ketuk **Periksa email** hingga muncul interval yang Anda inginkan. Pengaturan ini menentukan seberapa sering Meron menyegarkan kotak surat yang sedang Anda lihat selama aplikasi terbuka.
+
+Di latar belakang, Meron meminta pemeriksaan setelah interval yang Anda pilih, dengan waktu tunggu minimum 15 menit. Jadi, meskipun Anda memilih **Setiap 5 mnt**, pemeriksaan latar belakang berikutnya bisa memakan waktu 15 menit atau lebih. iOS yang menentukan kapan pemeriksaan dijalankan.
+
+Memilih **Mati** menghentikan timer selama aplikasi terbuka. Untuk menghentikan pemeriksaan di latar belakang juga, nonaktifkan **Sinkronisasi latar belakang**. Push email langsung hanya tersedia di Android.
+
+</PostSection>
+
+<PostSection>
+
+## Dapatkan pemberitahuan untuk folder lain
+
+Secara default, Meron hanya memeriksa email baru di Kotak Masuk. Misalnya, jika aturan server langsung memindahkan kuitansi ke folder Kuitansi, Anda juga bisa mendapatkan pemberitahuan dari folder tersebut.
+
+1. Buka Kotak Masuk akun tersebut lalu ketuk **Kotak Masuk** di bagian atas untuk melihat foldernya.
+2. Pilih folder yang ingin Anda periksa.
+3. Ketuk **⋮** di pojok kanan atas lalu pilih **Beri tahu tentang email baru**.
+
+<div className="mx-auto max-w-sm">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-folder.webp"
+    alt="Menu folder Arsip di Android dengan Beri tahu tentang email baru di bawah filter pesan."
+    width={1080}
+    height={990}
+  />
+</div>
+
+Untuk melihat semua folder yang telah Anda aktifkan, buka **Notifikasi folder** di pengaturan akun. Ketuk **Tambah folder** untuk menyertakan folder lain, atau nonaktifkan folder agar tidak lagi diperiksa di latar belakang.
+
+Di Android, push email langsung mencakup Kotak Masuk dan tiga folder pertama yang Anda aktifkan untuk setiap akun. Folder tambahan lainnya diperiksa Meron saat sinkronisasi latar belakang.
+
+</PostSection>
+
+<PostSection>
+
+## Senyapkan pemberitahuan di malam hari
+
+Di bawah **Sinkronisasi & notifikasi**, ketuk **+** di samping **Jam tenang** lalu atur **Dari** dan **Sampai**. Meron tetap menyinkronkan, tetapi menyenyapkan pemberitahuan email baru di perangkat ini pada jam tersebut setiap hari. Anda dapat menonaktifkan rentang waktu tanpa menghapusnya.
+
+</PostSection>
+
+<PostSection>
+
+## Jika pemberitahuan terlambat atau tidak muncul
+
+- **Email baru muncul saat Anda membuka Meron.** Pastikan **Sinkronisasi latar belakang** aktif. Di iOS, izinkan juga **Refresh App di Latar** untuk Meron. Di Android, periksa apakah pembatasan baterai menghentikan push email langsung.
+- **Email sudah terbaru, tetapi tidak ada pemberitahuan.** Ketuk **Aktifkan notifikasi** jika muncul di bawah **Sinkronisasi & notifikasi**. Periksa pengaturan notifikasi ponsel Anda dan **Jam tenang** di Meron.
+- **Hanya satu akun yang terdampak.** Periksa **Bisukan notifikasi** di pengaturan akun. Lanjutkan akun yang dijeda atau masuk lagi jika diminta.
+
+Untuk melihat upaya sinkronisasi dan kesalahan terbaru, buka **Pengaturan → Umum → Sinkronisasi & notifikasi → Lihat log**. Log tetap tersimpan di perangkat Anda kecuali Anda membagikannya.
+
+</PostSection>

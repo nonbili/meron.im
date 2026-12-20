@@ -1,0 +1,100 @@
+---
+title: "后台同步与邮件通知"
+summary: "在 Android 上更快收到邮件提醒，在 iOS 上设置检查间隔，并选择哪些文件夹可以向你发送通知。"
+section: "移动端"
+order: 1
+---
+
+<PostSection>
+
+打开<Strong>设置 → 常规</Strong>，滚动到<Strong>同步和通知</Strong>。<Strong>后台同步</Strong>默认开启。保持开启后，即使你在使用其他应用或手机已锁屏，Meron 也会检查新邮件。
+
+对于你在手机上添加的账户，Meron 会直接连接你的邮件服务器。每次后台检查都会覆盖所有活跃账户的收件箱，以及你选择的其他文件夹。同时，它还会刷新你的 RSS 订阅源，以及你通过 Meron 同步的日历和任务列表。
+
+<div className="grid items-start gap-4 sm:grid-cols-2">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-android.webp"
+    alt="Android 同步设置，后台同步已开启，实时邮件推送已关闭。"
+    caption="Android"
+    width={1080}
+    height={1170}
+  />
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-ios.webp"
+    alt="iOS 同步设置，后台同步已开启，检查邮件设为每 15 分钟。"
+    caption="iOS"
+    width={1206}
+    height={1100}
+  />
+</div>
+
+</PostSection>
+
+<PostSection>
+
+## 在 Android 上更快收到提醒
+
+Meron 每 15 分钟安排一次检查。手机需要联网，而且 Android 可能会为了省电而推迟检查。如需额外安排一次检查，请轻点<Strong>后台刷新</Strong>。
+
+如果想更快收到提醒，请开启<Strong>实时邮件推送</Strong>，并保持<Strong>后台同步</Strong>开启。Meron 会保持一个连接，以便邮件服务器在新邮件到达时立即通知它。后台同步仍会检查你离线期间错过的邮件，并让订阅源、日历和任务保持最新。
+
+实时邮件推送会额外耗电，默认处于关闭状态。运行期间，Android 会显示一条静默通知<Strong>Meron 实时邮件推送</Strong>。若想隐藏这条通知又不影响新邮件提醒，请打开 Android 中 Meron 的通知设置，只关闭<Strong>实时邮件推送</Strong>渠道。
+
+</PostSection>
+
+<PostSection>
+
+## 在 iOS 上设置检查间隔
+
+反复轻点<Strong>检查邮件</Strong>，直到显示你想要的间隔。该设置决定 App 打开时 Meron 刷新当前查看的邮箱的频率。
+
+在后台，Meron 会在你选择的间隔之后请求检查，但最短等待时间为 15 分钟。因此，即使你选择了<Strong>每 5 分钟</Strong>，下一次后台检查也可能要 15 分钟甚至更久。具体何时运行由 iOS 决定。
+
+选择<Strong>关闭</Strong>会在 App 打开时停止计时器。如果还想停止后台检查，请关闭<Strong>后台同步</Strong>。实时邮件推送仅适用于 Android。
+
+</PostSection>
+
+<PostSection>
+
+## 为其他文件夹接收提醒
+
+默认情况下，Meron 只检查收件箱中的新邮件。例如，如果服务器规则会把收据直接归入“收据”文件夹，你也可以为该文件夹接收提醒。
+
+1. 打开账户的收件箱，轻点顶部的<Strong>收件箱</Strong>查看其文件夹。
+2. 选择要检查的文件夹。
+3. 轻点右上角的<Strong>⋮</Strong>，然后选择<Strong>新邮件通知</Strong>。
+
+<div className="mx-auto max-w-sm">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-folder.webp"
+    alt="Android 上“归档”文件夹的菜单，新邮件通知位于邮件筛选选项下方。"
+    width={1080}
+    height={990}
+  />
+</div>
+
+如需查看已启用的所有文件夹，请在账户设置中打开<Strong>文件夹通知</Strong>。轻点<Strong>添加文件夹</Strong>可加入其他文件夹，关闭某个文件夹则会停止在后台检查它。
+
+在 Android 上，实时邮件推送覆盖每个账户的收件箱以及你启用的前三个文件夹。其余文件夹由 Meron 在后台同步时检查。
+
+</PostSection>
+
+<PostSection>
+
+## 夜间静音提醒
+
+在<Strong>同步和通知</Strong>下，轻点<Strong>免打扰时段</Strong>旁边的<Strong>+</Strong>，然后设置<Strong>开始</Strong>和<Strong>结束</Strong>时间。Meron 会继续同步，但每天在这些时段内将本设备上的新邮件提醒静音。你可以关闭某个时段而无需删除它。
+
+</PostSection>
+
+<PostSection>
+
+## 提醒延迟或收不到时
+
+- <Strong>打开 Meron 后邮件才出现。</Strong>确认<Strong>后台同步</Strong>已开启。在 iOS 上，还需允许 Meron 使用<Strong>后台App刷新</Strong>。在 Android 上，检查电池限制是否阻止了实时邮件推送。
+- <Strong>邮件已是最新，但没有收到提醒。</Strong>如果<Strong>同步和通知</Strong>下出现<Strong>启用通知</Strong>，请轻点它。检查手机的通知设置以及 Meron 的<Strong>免打扰时段</Strong>。
+- <Strong>只有一个账户受影响。</Strong>检查该账户设置中的<Strong>静音通知</Strong>。恢复已暂停的账户，或在出现提示时重新登录。
+
+如需查看最近的同步记录和错误，请打开<Strong>设置 → 常规 → 同步和通知 → 查看日志</Strong>。除非你主动分享，日志只会保存在你的设备上。
+
+</PostSection>

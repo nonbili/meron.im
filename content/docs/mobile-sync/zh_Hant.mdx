@@ -1,0 +1,100 @@
+---
+title: "背景同步與郵件通知"
+summary: "在 Android 上更快收到郵件提醒，在 iOS 上設定檢查間隔，並選擇哪些資料夾可以向你發出通知。"
+section: "行動裝置"
+order: 1
+---
+
+<PostSection>
+
+開啟<Strong>設定 → 一般</Strong>，捲動到<Strong>同步和通知</Strong>。<Strong>背景同步</Strong>預設為開啟。保持開啟時，即使你正在使用其他 App 或手機已鎖定，Meron 也會檢查新郵件。
+
+對於你在手機上新增的帳戶，Meron 會直接連線到你的郵件伺服器。每次背景檢查都會涵蓋所有使用中帳戶的收件匣，以及你選擇的其他資料夾。同時也會重新整理你的 RSS 訂閱，以及你透過 Meron 同步的行事曆與待辦清單。
+
+<div className="grid items-start gap-4 sm:grid-cols-2">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-android.webp"
+    alt="Android 同步設定，背景同步已開啟，即時郵件推送已關閉。"
+    caption="Android"
+    width={1080}
+    height={1170}
+  />
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-ios.webp"
+    alt="iOS 同步設定，背景同步已開啟，檢查郵件設為每 15 分鐘。"
+    caption="iOS"
+    width={1206}
+    height={1100}
+  />
+</div>
+
+</PostSection>
+
+<PostSection>
+
+## 在 Android 上更快收到提醒
+
+Meron 每 15 分鐘排定一次檢查。手機需要連上網路，而且 Android 可能會為了省電而延後檢查。若要額外排入一次檢查，請點一下<Strong>背景重新整理</Strong>。
+
+若想更快收到提醒，請開啟<Strong>即時郵件推送</Strong>，並保持<Strong>背景同步</Strong>開啟。Meron 會維持一條連線，讓郵件伺服器在新郵件送達時立即通知它。背景同步仍會檢查你離線期間錯過的郵件，並讓訂閱、行事曆與待辦事項保持最新。
+
+即時郵件推送會額外耗電，預設為關閉。執行期間，Android 會顯示一則靜音通知<Strong>Meron 即時郵件推送</Strong>。若想隱藏這則通知又保留新郵件提醒，請開啟 Android 中 Meron 的通知設定，只關閉<Strong>即時郵件推送</Strong>頻道。
+
+</PostSection>
+
+<PostSection>
+
+## 在 iOS 上設定檢查間隔
+
+重複點一下<Strong>檢查郵件</Strong>，直到出現你想要的間隔。此設定決定 App 開啟時，Meron 重新整理你正在檢視的信箱的頻率。
+
+在背景中，Meron 會在你選擇的間隔後要求檢查，但最短等待時間為 15 分鐘。因此即使選擇<Strong>每 5 分鐘</Strong>，下一次背景檢查也可能需要 15 分鐘或更久。實際執行時間由 iOS 決定。
+
+選擇<Strong>關閉</Strong>會在 App 開啟時停止計時器。若也要停止背景檢查，請關閉<Strong>背景同步</Strong>。即時郵件推送僅適用於 Android。
+
+</PostSection>
+
+<PostSection>
+
+## 為其他資料夾接收提醒
+
+預設情況下，Meron 只會檢查收件匣中的新郵件。例如，若伺服器規則會將收據直接歸入「收據」資料夾，你也可以為該資料夾接收提醒。
+
+1. 開啟帳戶的收件匣，點一下頂端的<Strong>收件匣</Strong>以檢視其資料夾。
+2. 選擇要檢查的資料夾。
+3. 點一下右上角的<Strong>⋮</Strong>，然後選擇<Strong>新郵件通知</Strong>。
+
+<div className="mx-auto max-w-sm">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-folder.webp"
+    alt="Android 上「封存」資料夾的選單，新郵件通知位於郵件篩選選項下方。"
+    width={1080}
+    height={990}
+  />
+</div>
+
+若要檢視所有已啟用的資料夾，請在帳戶設定中開啟<Strong>資料夾通知</Strong>。點一下<Strong>新增資料夾</Strong>可加入其他資料夾，關閉某個資料夾則會停止在背景檢查它。
+
+在 Android 上，即時郵件推送涵蓋每個帳戶的收件匣，以及你啟用的前三個資料夾。其餘資料夾則由 Meron 在背景同步時檢查。
+
+</PostSection>
+
+<PostSection>
+
+## 夜間靜音提醒
+
+在<Strong>同步和通知</Strong>下，點一下<Strong>勿擾時段</Strong>旁的<Strong>+</Strong>，然後設定<Strong>開始</Strong>與<Strong>結束</Strong>時間。Meron 會繼續同步，但每天在這些時段內將此裝置上的新郵件提醒靜音。你可以關閉某個時段而不必刪除它。
+
+</PostSection>
+
+<PostSection>
+
+## 提醒延遲或收不到時
+
+- <Strong>開啟 Meron 後郵件才出現。</Strong>確認<Strong>背景同步</Strong>已開啟。在 iOS 上，也請允許 Meron 使用<Strong>背景App重新整理</Strong>。在 Android 上，檢查電池限制是否阻擋了即時郵件推送。
+- <Strong>郵件已是最新，卻沒有收到提醒。</Strong>若<Strong>同步和通知</Strong>下出現<Strong>啟用通知</Strong>，請點一下它。檢查手機的通知設定以及 Meron 的<Strong>勿擾時段</Strong>。
+- <Strong>只有一個帳戶受到影響。</Strong>檢查該帳戶設定中的<Strong>靜音通知</Strong>。恢復已暫停的帳戶，或在出現提示時重新登入。
+
+若要查看最近的同步紀錄與錯誤，請開啟<Strong>設定 → 一般 → 同步和通知 → 檢視日誌</Strong>。除非你主動分享，日誌只會保留在你的裝置上。
+
+</PostSection>

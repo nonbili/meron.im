@@ -1,0 +1,100 @@
+---
+title: "Sincronización en segundo plano y notificaciones de correo"
+summary: "Recibe avisos de correo más rápidos en Android, configura el intervalo de comprobación en iOS y elige qué carpetas pueden notificarte."
+section: "Móvil"
+order: 1
+---
+
+<PostSection>
+
+Abre **Ajustes → General** y desplázate hasta **Sincronización y notificaciones**. **Sincronización en segundo plano** está activada de forma predeterminada. Déjala activada para que Meron busque correo mientras usas otras apps o tu teléfono está bloqueado.
+
+Meron se conecta directamente a tu servidor de correo en las cuentas que añades en el teléfono. Cada comprobación en segundo plano revisa la Bandeja de entrada de todas las cuentas activas y cualquier otra carpeta que hayas elegido. También actualiza tus feeds RSS y los calendarios y listas de tareas que sincronizas con Meron.
+
+<div className="grid items-start gap-4 sm:grid-cols-2">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-android.webp"
+    alt="Ajustes de sincronización en Android con Sincronización en segundo plano activada y Push de correo en vivo desactivado."
+    caption="Android"
+    width={1080}
+    height={1170}
+  />
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-ios.webp"
+    alt="Ajustes de sincronización en iOS con Sincronización en segundo plano activada y Buscar correo configurado en Cada 15 min."
+    caption="iOS"
+    width={1206}
+    height={1100}
+  />
+</div>
+
+</PostSection>
+
+<PostSection>
+
+## Recibir avisos más rápidos en Android
+
+Meron programa una comprobación cada 15 minutos. Tu teléfono necesita conexión de red, y Android puede retrasar una comprobación para ahorrar batería. Para poner en cola una comprobación adicional, toca **Actualizar en segundo plano**.
+
+Para recibir avisos más rápidos, activa **Push de correo en vivo** y deja **Sincronización en segundo plano** activada. Meron mantiene una conexión abierta para que tu servidor de correo le avise cuando llega un mensaje. La sincronización en segundo plano sigue buscando el correo que te perdiste mientras estabas sin conexión y mantiene al día los feeds, calendarios y tareas.
+
+El push de correo en vivo consume más batería y está desactivado de forma predeterminada. Mientras funciona, Android muestra una notificación silenciosa **Push de correo en vivo de Meron**. Para ocultar esta notificación sin dejar de recibir avisos de correo nuevo, abre los ajustes de notificaciones de Android para Meron y desactiva solo el canal **Push de correo en vivo**.
+
+</PostSection>
+
+<PostSection>
+
+## Configurar el intervalo de comprobación en iOS
+
+Toca **Buscar correo** hasta que veas el intervalo que quieres. Esto controla con qué frecuencia Meron actualiza el buzón que estás viendo mientras la app está abierta.
+
+En segundo plano, Meron solicita una comprobación cuando pasa el intervalo elegido, con una espera mínima de 15 minutos. Así que, aunque selecciones **Cada 5 min**, la siguiente comprobación en segundo plano puede tardar 15 minutos o más. iOS decide cuándo se ejecuta.
+
+Si eliges **Desactivado**, el temporizador se detiene mientras la app está abierta. Para detener también las comprobaciones en segundo plano, desactiva **Sincronización en segundo plano**. El push de correo en vivo solo está disponible en Android.
+
+</PostSection>
+
+<PostSection>
+
+## Recibir avisos de otra carpeta
+
+De forma predeterminada, Meron solo busca correo nuevo en la Bandeja de entrada. Si, por ejemplo, una regla del servidor archiva los recibos directamente en una carpeta Recibos, también puedes recibir avisos de esa carpeta.
+
+1. Abre la Bandeja de entrada de la cuenta y toca **Bandeja de entrada** en la parte superior para ver sus carpetas.
+2. Selecciona la carpeta que quieres comprobar.
+3. Toca **⋮** en la esquina superior derecha y elige **Notificar el correo nuevo**.
+
+<div className="mx-auto max-w-sm">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-folder.webp"
+    alt="El menú de la carpeta Archivo en Android con Notificar el correo nuevo debajo de los filtros de mensajes."
+    width={1080}
+    height={990}
+  />
+</div>
+
+Para ver todas las carpetas que has activado, abre **Notificaciones de carpetas** en los ajustes de la cuenta. Toca **Añadir carpeta** para incluir otra carpeta o desactiva una para dejar de comprobarla en segundo plano.
+
+En Android, el push de correo en vivo cubre la Bandeja de entrada y las tres primeras carpetas que actives en cada cuenta. Meron comprueba las carpetas adicionales durante la sincronización en segundo plano.
+
+</PostSection>
+
+<PostSection>
+
+## Silenciar los avisos por la noche
+
+En **Sincronización y notificaciones**, toca **+** junto a **Horas de silencio** y configura **Desde** y **Hasta**. Meron sigue sincronizando, pero silencia los avisos de correo nuevo en este dispositivo durante esas horas todos los días. Puedes desactivar un intervalo sin eliminarlo.
+
+</PostSection>
+
+<PostSection>
+
+## Si los avisos llegan tarde o no llegan
+
+- **El correo aparece al abrir Meron.** Comprueba que **Sincronización en segundo plano** esté activada. En iOS, permite también la **Actualización en segundo plano** para Meron. En Android, comprueba si las restricciones de batería están impidiendo el push de correo en vivo.
+- **El correo está al día, pero no recibes ningún aviso.** Toca **Habilitar notificaciones** si aparece en **Sincronización y notificaciones**. Revisa los ajustes de notificaciones del teléfono y las **Horas de silencio** de Meron.
+- **Solo afecta a una cuenta.** Revisa **Silenciar notificaciones** en los ajustes de la cuenta. Reanuda la cuenta si está en pausa o vuelve a iniciar sesión si se te pide.
+
+Para ver los intentos de sincronización y los errores recientes, abre **Ajustes → General → Sincronización y notificaciones → Ver registros**. Los registros se quedan en tu dispositivo a menos que los compartas.
+
+</PostSection>

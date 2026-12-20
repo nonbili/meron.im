@@ -1,0 +1,100 @@
+---
+title: "Synchronisatie op de achtergrond en meldingen voor e-mail"
+summary: "Krijg sneller meldingen voor nieuwe mail op Android, stel de controle-interval in op iOS en kies welke mappen je meldingen mogen sturen."
+section: "Mobiel"
+order: 1
+---
+
+<PostSection>
+
+Open **Instellingen → Algemeen** en scrol naar **Synchronisatie en meldingen**. **Synchronisatie op de achtergrond** staat standaard aan. Laat deze optie aan om op nieuwe mail te controleren terwijl je andere apps gebruikt of je telefoon vergrendeld is.
+
+Voor accounts die je op je telefoon toevoegt, maakt Meron rechtstreeks verbinding met je mailserver. Elke controle op de achtergrond omvat Postvak IN van elk actief account en alle andere mappen die je hebt gekozen. Daarbij worden ook je RSS-feeds vernieuwd, net als de agenda's en takenlijsten die je met Meron synchroniseert.
+
+<div className="grid items-start gap-4 sm:grid-cols-2">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-android.webp"
+    alt="Synchronisatie-instellingen op Android met Synchronisatie op de achtergrond aan en Live e-mailpush uit."
+    caption="Android"
+    width={1080}
+    height={1170}
+  />
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-ios.webp"
+    alt="Synchronisatie-instellingen op iOS met Synchronisatie op de achtergrond aan en Controleren op e-mail ingesteld op Elke 15 min."
+    caption="iOS"
+    width={1206}
+    height={1100}
+  />
+</div>
+
+</PostSection>
+
+<PostSection>
+
+## Sneller meldingen krijgen op Android
+
+Meron plant elke 15 minuten een controle in. Je telefoon heeft daarvoor een netwerkverbinding nodig, en Android kan een controle uitstellen om de batterij te sparen. Tik op **Op de achtergrond vernieuwen** om een extra controle in de wachtrij te zetten.
+
+Voor snellere meldingen zet je **Live e-mailpush** aan en laat je **Synchronisatie op de achtergrond** aan staan. Meron houdt dan een verbinding open, zodat je mailserver kan doorgeven wanneer er een bericht binnenkomt. Synchronisatie op de achtergrond blijft controleren op mail die je hebt gemist terwijl je offline was, en houdt feeds, agenda's en taken up-to-date.
+
+Live e-mailpush kost extra batterij en staat standaard uit. Zolang de functie actief is, toont Android een stille melding **Meron live e-mailpush**. Wil je deze melding verbergen en toch meldingen voor nieuwe mail blijven krijgen? Open dan de meldingsinstellingen van Android voor Meron en zet alleen het kanaal **Live e-mailpush** uit.
+
+</PostSection>
+
+<PostSection>
+
+## De controle-interval instellen op iOS
+
+Tik op **Controleren op e-mail** totdat je de gewenste interval ziet. Hiermee bepaal je hoe vaak Meron het postvak dat je bekijkt vernieuwt terwijl de app geopend is.
+
+Op de achtergrond vraagt Meron na de gekozen interval een controle aan, met een minimale wachttijd van 15 minuten. Ook als je **Elke 5 min** kiest, kan de volgende controle op de achtergrond dus 15 minuten of langer duren. iOS bepaalt wanneer die wordt uitgevoerd.
+
+Kies je **Uit**, dan stopt de timer terwijl de app geopend is. Zet **Synchronisatie op de achtergrond** uit om ook de controles op de achtergrond te stoppen. Live e-mailpush is alleen beschikbaar op Android.
+
+</PostSection>
+
+<PostSection>
+
+## Meldingen krijgen voor een andere map
+
+Standaard controleert Meron alleen Postvak IN op nieuwe mail. Als een serverregel bonnetjes bijvoorbeeld direct in een map Bonnen zet, kun je ook daarvoor meldingen krijgen.
+
+1. Open Postvak IN van het account en tik bovenaan op **Postvak IN** om de mappen te zien.
+2. Selecteer de map die je wilt laten controleren.
+3. Tik rechtsboven op **⋮** en kies **Melden bij nieuwe e-mail**.
+
+<div className="mx-auto max-w-sm">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-folder.webp"
+    alt="Het menu van de map Archief op Android met Melden bij nieuwe e-mail onder de berichtfilters."
+    width={1080}
+    height={990}
+  />
+</div>
+
+Open **Mapmeldingen** in de instellingen van het account om alle mappen te zien die je hebt ingeschakeld. Tik op **Map toevoegen** om nog een map toe te voegen, of zet een map uit om die niet meer op de achtergrond te controleren.
+
+Op Android omvat live e-mail push Postvak IN en de eerste drie mappen die je per account inschakelt. Eventuele extra mappen controleert Meron tijdens de synchronisatie op de achtergrond.
+
+</PostSection>
+
+<PostSection>
+
+## Meldingen 's nachts stilzetten
+
+Tik onder **Synchronisatie en meldingen** op **+** naast **Stille uren** en stel **Van** en **Tot** in. Meron blijft synchroniseren, maar dempt meldingen voor nieuwe mail op dit apparaat elke dag tijdens die uren. Je kunt een periode uitzetten zonder die te verwijderen.
+
+</PostSection>
+
+<PostSection>
+
+## Als meldingen te laat komen of ontbreken
+
+- **Mail verschijnt pas als je Meron opent.** Controleer of **Synchronisatie op de achtergrond** aan staat. Sta op iOS ook **Ververs op achtergrond** toe voor Meron. Controleer op Android of batterijbeperkingen live e-mail push tegenhouden.
+- **Mail is bijgewerkt, maar je krijgt geen melding.** Tik op **Meldingen inschakelen** als die optie onder **Synchronisatie en meldingen** staat. Controleer de meldingsinstellingen van je telefoon en de **Stille uren** in Meron.
+- **Het probleem speelt bij één account.** Controleer **Meldingen dempen** in de instellingen van het account. Hervat een gepauzeerd account of meld je opnieuw aan als daarom wordt gevraagd.
+
+Open **Instellingen → Algemeen → Synchronisatie en meldingen → Logboeken bekijken** voor recente synchronisatiepogingen en fouten. Logboeken blijven op je apparaat, tenzij je ze deelt.
+
+</PostSection>

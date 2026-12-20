@@ -1,0 +1,100 @@
+---
+title: "Taustal sünkroonimine ja kirjade märguanded"
+summary: "Saa Androidis kiiremaid kirjamärguandeid, määra iOS-is kontrollimise intervall ja vali, millised kaustad võivad sind teavitada."
+section: "Mobiil"
+order: 1
+---
+
+<PostSection>
+
+Ava **Seaded → Üldine** ja keri jaotiseni **Sünkroonimine ja märguanded**. **Taustal sünkroonimine** on vaikimisi sees. Jäta see sisse, et Meron kontrolliks uusi kirju ka siis, kui kasutad teisi rakendusi või telefon on lukus.
+
+Telefonis lisatud kontode puhul ühendub Meron otse sinu e-posti serveriga. Iga taustakontroll hõlmab kõigi aktiivsete kontode postkasti ja kõiki teisi kaustu, mille oled valinud. Lisaks värskendab see sinu RSS-vooge ning kalendreid ja ülesandeloendeid, mida Meroniga sünkroonid.
+
+<div className="grid items-start gap-4 sm:grid-cols-2">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-android.webp"
+    alt="Androidi sünkroonimisseaded, kus Taustal sünkroonimine on sees ja Reaalajas kirjade push väljas."
+    caption="Android"
+    width={1080}
+    height={1170}
+  />
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-ios.webp"
+    alt="iOS-i sünkroonimisseaded, kus Taustal sünkroonimine on sees ja Kontrolli posti on seatud väärtusele Iga 15 min järel."
+    caption="iOS"
+    width={1206}
+    height={1100}
+  />
+</div>
+
+</PostSection>
+
+<PostSection>
+
+## Kiiremad märguanded Androidis
+
+Meron ajastab kontrolli iga 15 minuti järel. Telefonil peab olema võrguühendus ja Android võib aku säästmiseks kontrolli edasi lükata. Lisakontrolli järjekorda panemiseks puuduta **Värskenda taustal**.
+
+Kiiremate märguannete jaoks lülita sisse **Reaalajas kirjade push** ja jäta **Taustal sünkroonimine** sisse. Meron hoiab ühenduse avatuna, et e-posti server saaks talle uue kirja saabumisest kohe teada anda. Taustal sünkroonimine kontrollib endiselt kirju, mis jäid võrguühenduseta ajal saamata, ning hoiab vood, kalendrid ja ülesanded ajakohasena.
+
+Reaalajas kirjade push kulutab rohkem akut ja on vaikimisi väljas. Selle töötamise ajal kuvab Android vaikse märguande **Meroni reaalajas kirjade push**. Kui soovid selle märguande peita, kuid uute kirjade märguanded alles jätta, ava Androidi märguandeseadetes Meroni seaded ja lülita välja ainult kanal **Reaalajas kirjade push**.
+
+</PostSection>
+
+<PostSection>
+
+## Kontrollimise intervall iOS-is
+
+Puuduta valikut **Kontrolli posti**, kuni näed soovitud intervalli. See määrab, kui sageli Meron värskendab avatud postkasti, kui rakendus on avatud.
+
+Taustal palub Meron kontrolli pärast valitud intervalli, kuid vähim ooteaeg on 15 minutit. Seega isegi kui valid **Iga 5 min järel**, võib järgmine taustakontroll toimuda alles 15 minuti pärast või hiljem. Selle täpse aja otsustab iOS.
+
+Valik **Väljas** peatab taimeri, kui rakendus on avatud. Ka taustakontrollide peatamiseks lülita välja **Taustal sünkroonimine**. Reaalajas kirjade push on saadaval ainult Androidis.
+
+</PostSection>
+
+<PostSection>
+
+## Märguanded teisest kaustast
+
+Vaikimisi kontrollib Meron uusi kirju ainult postkastis. Kui näiteks serveri reegel suunab kviitungid otse kausta Kviitungid, saad märguandeid ka sealt.
+
+1. Ava konto postkast ja puuduta üleval **Postkast**, et näha selle kaustu.
+2. Vali kaust, mida soovid kontrollida.
+3. Puuduta paremas ülanurgas **⋮** ja vali **Teavita uutest kirjadest**.
+
+<div className="mx-auto max-w-sm">
+  <BlogImage
+    src="/screenshots/docs/mobile-sync-folder.webp"
+    alt="Kausta Arhiiv menüü Androidis, kus kirjafiltrite all on Teavita uutest kirjadest."
+    width={1080}
+    height={990}
+  />
+</div>
+
+Kõigi sisse lülitatud kaustade nägemiseks ava konto seadetes **Kaustade teavitused**. Puuduta **Lisa kaust**, et lisada veel üks kaust, või lülita kaust välja, et selle taustal kontrollimine lõpetada.
+
+Androidis hõlmab reaalajas kirjade push iga konto postkasti ja esimest kolme kausta, mille sisse lülitad. Ülejäänud kaustu kontrollib Meron taustal sünkroonimise ajal.
+
+</PostSection>
+
+<PostSection>
+
+## Märguannete vaigistamine öösel
+
+Jaotises **Sünkroonimine ja märguanded** puuduta valiku **Vaikne aeg** kõrval **+** ning määra **Alates** ja **Kuni**. Meron jätkab sünkroonimist, kuid vaigistab selles seadmes uute kirjade märguanded igal päeval nendel tundidel. Ajavahemiku saad välja lülitada seda kustutamata.
+
+</PostSection>
+
+<PostSection>
+
+## Kui märguanded hilinevad või puuduvad
+
+- **Kirjad ilmuvad alles Meroni avamisel.** Veendu, et **Taustal sünkroonimine** on sees. iOS-is luba Meronile ka **Rakenduse taustvärskendus**. Androidis kontrolli, kas aku piirangud takistavad reaalajas kirjade pushi.
+- **Kirjad on ajakohased, kuid märguannet ei tule.** Puuduta **Luba märguanded**, kui see on jaotises **Sünkroonimine ja märguanded** näha. Kontrolli telefoni märguandeseadeid ja Meroni seadet **Vaikne aeg**.
+- **Probleem puudutab ainult üht kontot.** Kontrolli konto seadetes valikut **Vaigista teavitused**. Jätka peatatud kontoga või logi uuesti sisse, kui seda palutakse.
+
+Viimaste sünkroonimiskatsete ja vigade nägemiseks ava **Seaded → Üldine → Sünkroonimine ja märguanded → Kuva logid**. Logid jäävad sinu seadmesse, kui sa neid ise ei jaga.
+
+</PostSection>

@@ -73,7 +73,7 @@ export function KeyboardShortcuts({ title, items, or, note }: {
 }
 
 function Strong(props: ComponentProps<"strong">) {
-  return <strong className="font-semibold text-foreground" {...props} />;
+  return <strong className="font-medium text-foreground" {...props} />;
 }
 
 export const sharedMdxComponents = {

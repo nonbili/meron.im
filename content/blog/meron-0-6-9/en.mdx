@@ -1,0 +1,96 @@
+---
+slug: "meron-0-6-9"
+version: "0.6.9"
+title: "Meron 0.6.9 adds emoji reactions and server profiles"
+publishedAt: "2026-12-23"
+readingTime: "2 min read"
+summary: "React to an email with any emoji and see who reacted to each message. If you host Meron yourself, you can now add a mailbox once and use it on desktop, on Android, and in a browser."
+highlights:
+  - "React to a message with any emoji, with five seconds to undo"
+  - "Switch between mailboxes on your device and a self-hosted Meron server"
+  - "Get push notifications for server mail on Android and in a browser"
+  - "See which messages you’ve already forwarded"
+image: "/screenshots/blog/meron-069-reactions.webp"
+releaseBadge: "Release · v0.6.9"
+---
+
+<PostSection>
+
+## When a thumbs-up is enough
+
+“Ready for a quick review tomorrow?” Open the menu on Mira’s message and choose 👍. Even if the conversation moves on, she can see which question you answered.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-reactions.webp"
+  darkSrc="/screenshots/blog/meron-069-reactions-dark.webp"
+  alt="Eight quick reactions and a plus button on Mira’s invitation to review the design, with a thumbs-up on the earlier message"
+  width={2560}
+  height={1600}
+/>
+
+On desktop, you can also hover over a message and click **React**. Pick one of the eight emoji or select **+** to search for another. Hover over a reaction to see who sent it.
+
+A reaction goes to **everyone on the message**. You have five seconds to choose **Undo** before Meron sends it. Meron uses the same reaction format as Gmail. People whose mail apps don’t support reactions see a short email instead.
+
+</PostSection>
+
+<PostSection>
+
+## Set up a mailbox once
+
+Add your work mailbox to a Meron server at the studio. When you sign in to that server on a new phone, your work mail is already there, including the draft you started on your laptop. Your personal mailbox stays separate on the phone.
+
+With the first release of [meron-server](https://github.com/nonbili/meron/tree/server/v0.6.0/server), you can host Meron for yourself or a team. Each person signs in to their own mail.
+
+To connect, open **Settings → Advanced → Profiles** on desktop or **Settings → Advanced** on Android. Choose **Sign in to a Meron server** and enter the server’s address. Once you’re signed in, use **Add account** to add a mailbox to the server.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-profiles.webp"
+  darkSrc="/screenshots/blog/meron-069-profiles-dark.webp"
+  alt="The desktop profile menu shows This device selected and Studio Mail available to switch to"
+  width={2560}
+  height={1600}
+/>
+
+To switch back to **This device** on desktop, click the computer or cloud icon in the sidebar. On Android, tap the profile name at the top of the sidebar. On iOS and other devices, open the server’s address in a browser.
+
+<PlatformNote>Send later and OpenPGP aren’t available for server mail yet. The [server guide](/docs/meron-server) covers setup, adding Gmail and Outlook.com accounts, and current limitations.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Get mail alerts with Meron closed
+
+Your server watches for new mail, so Meron can alert you on Android without leaving a permanent notification on your phone.
+
+- **On Android**, check **Settings → Advanced → Server notifications** to see how alerts reach your phone. If you use the F-Droid build or your phone lacks Google Play services, install a [UnifiedPush app](https://unifiedpush.org/users/distributors/) such as ntfy.
+- **In a browser**, allow notifications in **Settings → General** and turn on **Notify when no tab is open**. This keeps the browser signed in after you close the last Meron tab.
+
+</PostSection>
+
+<PostSection>
+
+## Did I already forward that invoice?
+
+You can now check without digging through Sent. Look for the arrow beside the time on the original invoice. It also appears if you forwarded the invoice in another mail app that sets the IMAP `$Forwarded` flag.
+
+</PostSection>
+
+<PostSection>
+
+## Also in 0.6.9
+
+- **Inbox** comes first in folder lists. On mobile, you can collapse parent folders and use **Add** in the sidebar to create a smart folder, add an account, or start a Kanban board.
+- [Mail rules](/docs/mail-rules) now run on every message that arrived while you were disconnected. Previously, Meron could skip all but the newest 50.
+- Fixed a bug that could hide a message from the list if the IMAP server described its attachments or body in an unexpected way.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Get Meron 0.6.9"
+  text="Download Meron for desktop or mobile. Meron is free and open source."
+  download="Download Meron"
+  changelog="View changelog"
+  github="GitHub releases"
+/>

@@ -1,0 +1,102 @@
+---
+title: "Kalender, Aufgaben und Kontakte verbinden"
+summary: "Synchronisieren Sie mit Google, Nextcloud, Fastmail, iCloud und anderen CalDAV- oder CardDAV-Servern, oder behalten Sie alles auf Ihrem Gerät."
+section: "Kalender und Aufgaben"
+order: 0
+---
+
+<PostSection>
+
+Meron kann Ihre Kalender, Aufgabenlisten und Adressbücher mit Google oder mit jedem Server synchronisieren, der CalDAV und CardDAV unterstützt. Bei Nextcloud, Fastmail und iCloud ist das der Fall. Änderungen, die Sie in Meron vornehmen, werden auf dem Server gespeichert und kommen so auch auf Ihren anderen Geräten an.
+
+Sie müssen nichts verbinden. Ohne Konto bleiben Ihre Termine, Aufgaben und Kontakte auf Ihrem Gerät.
+
+<BlogImage
+  src="/screenshots/calendar.webp"
+  darkSrc="/screenshots/calendar-dark.webp"
+  alt="Kalender-Seitenleiste in Meron neben einem Kanban-Board, mit einem kleinen Monatsraster und einer 7-Tage-Agenda"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="calendars">
+
+## Einen Kalender verbinden
+
+Öffnen Sie **Einstellungen → Kalender & Aufgaben**. Nutzen Sie unter **Konten** eine dieser Möglichkeiten:
+
+- **Kalender für ein E-Mail-Konto finden** sucht nach einem Kalenderserver, der zu einem Ihrer E-Mail-Konten gehört. Versuchen Sie es zuerst damit.
+- **Mit Google anmelden** verbindet Google Kalender. Google bittet um vollen Zugriff auf Ihre Kalender, weil Meron ihn für die Verbindung braucht.
+- Über **Konto hinzufügen** geben Sie CalDAV-Server, Benutzername und Passwort selbst ein.
+
+Wählen Sie dann aus, welche Kalender synchronisiert werden sollen. Wenn der Server auch Aufgabenlisten hat, erscheinen sie an derselben Stelle.
+
+iCloud und Fastmail verlangen hier ein [App-Passwort](/docs/add-account#app-passwords), nicht Ihr normales Passwort. Für Nextcloud und andere selbst betriebene Server geben Sie die Adresse des Servers ein, zum Beispiel `cloud.example.com`.
+
+Unter **Synchronisieren** legen Sie fest, wie oft ein Konto synchronisiert wird. Mit **Jetzt synchronisieren** aktualisieren Sie es sofort.
+
+### Kalender, die Sie nicht bearbeiten können
+
+Manche freigegebenen Kalender sind schreibgeschützt. Sie können deren Termine in Meron sehen, aber nicht ändern.
+
+</PostSection>
+
+<PostSection>
+
+## Festlegen, wo Einladungen landen
+
+Wenn Sie eine Einladung annehmen, trägt Meron den Termin in den Kalender ein, der unter **Angenommene Einladungen hinzufügen zu** ausgewählt ist. Wählen Sie einen synchronisierten Kalender, um diese Termine auch auf Ihren anderen Geräten zu sehen.
+
+Um Einladungen schon vor Ihrer Antwort im Kalender zu sehen, schalten Sie **Einladungen automatisch in den Kalender eintragen** ein. Der Organisator erfährt davon nichts, bis Sie antworten.
+
+Informationen zu Hinweisen finden Sie unter [Erinnerungen für Kalender und Aufgaben](/docs/reminders).
+
+</PostSection>
+
+<PostSection id="contacts">
+
+## Ein Adressbuch verbinden
+
+1. Öffnen Sie **Kontakte**.
+2. Öffnen Sie das Menü oben und wählen Sie **Adressbücher verwalten…**.
+3. Wählen Sie ein E-Mail-Konto aus und dann **Adressbuch suchen**. Für einen anderen Server wählen Sie **Server eingeben** und geben Sie CardDAV-Adresse, Benutzername und Passwort ein.
+
+Bei einem Gmail-Konto öffnet Meron die Anmeldeseite von Google, damit Sie Google Kontakte verbinden können.
+
+</PostSection>
+
+<PostSection id="files">
+
+## Termine und Kontakte mit Dateien übertragen
+
+Sie können Daten auch übertragen, ohne ein Konto zu verbinden:
+
+- **Kalender:** Wählen Sie im Kalender **.ics importieren…** oder **Kalender exportieren…**.
+- **Kontakte:** Wählen Sie in **Adressbücher verwalten…** unter **Lokales Adressbuch** die Option **vCard importieren…** oder **vCard exportieren…**. Kontakte ohne E-Mail-Adresse werden übersprungen.
+
+</PostSection>
+
+<PostSection>
+
+## Ein Konto trennen
+
+Wenn Sie ein Kalenderkonto entfernen oder ein Adressbuch trennen, werden die Daten nur von diesem Gerät gelöscht. Auf dem Server bleibt alles erhalten.
+
+Bei **Kalender löschen** ist das anders. Damit löschen Sie den Kalender und seine Termine auf dem Server, für Sie und für alle, mit denen Sie ihn teilen.
+
+</PostSection>
+
+<PostSection>
+
+## Wenn etwas nicht synchronisiert wird
+
+- **Es wird kein Server gefunden:** Suchen Sie auf den Hilfeseiten Ihres Anbieters nach der CalDAV- oder CardDAV-Adresse und geben Sie sie selbst ein.
+- **Das Passwort wird abgelehnt:** Verwenden Sie ein App-Passwort, wenn Ihr Anbieter eines verlangt. Wenn Sie Ihr Passwort kürzlich geändert haben, wählen Sie beim Kalenderkonto **Passwort ändern**.
+- **Google verlangt eine neue Verbindung:** Wählen Sie **Wieder verbinden** (beim Adressbuch: **Erneut verbinden**) und melden Sie sich mit demselben Google-Konto an.
+- **Termine fehlen:** Prüfen Sie, ob der zugehörige Kalender unter dem Konto ausgewählt ist.
+
+Termine, Aufgaben und Kontakte, die auf Ihrem Gerät bleiben, sind in [Sicherungen](/docs/backup-sync#backup) enthalten.
+
+</PostSection>

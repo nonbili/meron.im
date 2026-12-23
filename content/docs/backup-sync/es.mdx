@@ -1,0 +1,123 @@
+---
+title: "Copia de seguridad y sincronización de tu configuración"
+summary: "Guarda tus cuentas y ajustes en un archivo, mantén sincronizados varios dispositivos y haz copias de seguridad de Carpetas locales."
+section: "Cuentas"
+order: 2
+---
+
+<PostSection>
+
+Meron puede llevar tus cuentas y ajustes a otro dispositivo de dos maneras:
+
+- **[Un archivo de copia de seguridad](#backup)** es una copia de un momento concreto. Úsalo para pasar a un dispositivo nuevo o para recuperarte de un problema.
+- **[La sincronización de dispositivos](#sync)** mantiene varios dispositivos iguales a medida que haces cambios.
+
+Ninguna de las dos incluye el correo de tu servidor, porque cada dispositivo lo vuelve a descargar. El correo de **Carpetas locales** solo existe en tu ordenador y necesita [su propia copia de seguridad](#local-folders).
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Guardar un archivo de copia de seguridad
+
+1. Abre **Ajustes → General** y busca **Datos**.
+2. En escritorio, elige **Exportar** junto a **Archivo de copia de seguridad**. En móvil, toca **Exportar copia de seguridad**.
+3. Activa **Incluir las contraseñas de las cuentas** si quieres que las cuentas restauradas se conecten sin volver a iniciar sesión.
+4. Introduce una frase de contraseña. Es obligatoria si incluyes las contraseñas y opcional en caso contrario.
+
+Una copia de seguridad contiene tus cuentas, canales RSS, reglas, etiquetas y ajustes. También incluye las tareas, los eventos de calendario y los contactos que solo se guardan en este dispositivo.
+
+Tus [claves secretas de OpenPGP](/docs/openpgp#backup) solo se incluyen si activas **Incluir las contraseñas de las cuentas**. Sin ellas, un dispositivo restaurado no puede leer tu correo cifrado.
+
+Guarda la frase de contraseña en un lugar seguro. Si la olvidas, nadie podrá abrir la copia de seguridad.
+
+### Restaurar una copia de seguridad
+
+Abre **Ajustes → General → Datos**. En escritorio, elige **Restaurar** junto a **Archivo de copia de seguridad**. En móvil, toca **Restaurar copia de seguridad**. Después, selecciona el archivo. Puedes restaurar en un teléfono una copia hecha en escritorio, y al revés. Las cuentas que ya están en el dispositivo se quedan como están. Es posible que tengas que reiniciar Meron para ver el tema y el idioma restaurados.
+
+</PostSection>
+
+<PostSection id="local-folders">
+
+## Hacer una copia de seguridad de Carpetas locales
+
+El correo que mueves a **Carpetas locales** en escritorio sale del servidor, así que tu ordenador puede tener la única copia. Ni el archivo de copia de seguridad ni la sincronización de dispositivos lo incluyen.
+
+1. Abre **Ajustes** y selecciona **Carpetas locales**.
+2. Junto a **Exportar copia de seguridad**, elige **Guardar**.
+3. Introduce una frase de contraseña y guarda el archivo en otra unidad o dispositivo.
+
+Repítelo con regularidad. Para recuperar el correo, elige **Restaurar** en el mismo lugar. Los mensajes que ya tienes se omiten.
+
+</PostSection>
+
+<PostSection id="sync">
+
+## Mantener los dispositivos sincronizados
+
+La sincronización de dispositivos no necesita una cuenta de Meron. Tus dispositivos comparten datos cifrados a través del almacenamiento que elijas:
+
+- **WebDAV** funciona en escritorio, Android e iOS. Usa un servidor como Nextcloud.
+- **Una carpeta sincronizada** funciona solo entre ordenadores, por ejemplo con Syncthing, Dropbox o iCloud Drive.
+
+El proveedor de almacenamiento no puede leer los datos.
+
+### Configurar el primer dispositivo
+
+1. Abre **Ajustes → Avanzado → Sincronización**.
+2. En escritorio, elige **Carpeta** o **WebDAV** en **Almacenamiento**. Selecciona la carpeta, o introduce tu dirección de WebDAV, tu nombre de usuario y tu contraseña.
+3. Activa **Sincronizar este dispositivo**.
+
+### Añadir otro dispositivo
+
+1. En el primer dispositivo, elige **Añadir un dispositivo**. Mantén Meron abierto hasta que el otro dispositivo se haya unido.
+2. En el dispositivo nuevo, abre **Ajustes → Avanzado → Sincronización** y elige **Unirse a un grupo de sincronización**.
+3. Pega el código de unión, o escanea el código QR en un teléfono.
+4. Si usas una carpeta sincronizada, selecciona la misma carpeta en el ordenador nuevo.
+
+Si incluyes la contraseña de WebDAV en el código de unión, cualquiera que vea el código obtiene esa contraseña.
+
+</PostSection>
+
+<PostSection>
+
+## Elegir qué se sincroniza
+
+Cada dispositivo tiene sus propias opciones en **Qué sincronizar en este dispositivo**. Un elemento solo se sincroniza entre los dispositivos en los que está activado.
+
+La mayoría de los elementos están activados desde el principio, incluidas las cuentas de correo, las reglas, los canales RSS, las tareas y los ajustes de la aplicación. Estos tres están desactivados hasta que los actives:
+
+- **Contraseñas** sincroniza las contraseñas de correo, calendario y contactos que has escrito. Si no lo activas, tendrás que volver a introducirlas en cada dispositivo.
+- **Claves propias de OpenPGP** sincroniza tus claves secretas, para que todos los dispositivos puedan leer tu correo cifrado.
+- **Apariencia** sincroniza el tema, las fuentes, el tamaño del texto y el diseño.
+
+Los inicios de sesión de Google y Outlook nunca se sincronizan. En un dispositivo nuevo, abre la cuenta en **Ajustes** y elige **Iniciar sesión** para terminar de configurarla.
+
+Para sincronizar solo algunas cuentas, elige **Cuentas seleccionadas** en **Cuentas**. Las cuentas que añadas después se quedan en su propio dispositivo hasta que las selecciones.
+
+### Reglas de reenvío
+
+Cuando se sincronizan las reglas, un solo dispositivo envía todos los reenvíos que generan, para que cada mensaje se reenvíe una sola vez. Elígelo en **Dispositivo de reenvío**, y procura que sea uno que suela estar en funcionamiento.
+
+</PostSection>
+
+<PostSection>
+
+## Quitar una cuenta o un dispositivo
+
+Cuando quitas una cuenta sincronizada, Meron te pregunta si quieres quitarla en todas partes o solo en este dispositivo.
+
+Si pierdes un dispositivo, elige **Quitar** junto a él en la lista de dispositivos. No podrá leer nada de lo que se sincronice a partir de entonces, pero conserva lo que ya había descargado. Cambia la contraseña de tu servidor WebDAV o de tu carpeta compartida, y todas las contraseñas de correo que hayas sincronizado.
+
+</PostSection>
+
+<PostSection>
+
+## Si la sincronización no funciona
+
+- **Un dispositivo está esperando confirmación:** abre Meron en un dispositivo que ya esté en el grupo.
+- **Se rechaza el código de unión:** los códigos caducan, así que genera uno nuevo. Un código para una carpeta sincronizada no funciona en un teléfono. En ese caso, configura el grupo con WebDAV.
+- **No se encuentra la carpeta:** comprueba que Dropbox, Syncthing o la aplicación de sincronización que uses esté en ejecución y que la carpeta no se haya movido.
+- **Un elemento no aparece:** comprueba que esté activado en **Qué sincronizar en este dispositivo** en ambos dispositivos.
+
+</PostSection>

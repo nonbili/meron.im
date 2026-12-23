@@ -1,0 +1,123 @@
+---
+title: "Kopia zapasowa i synchronizacja konfiguracji"
+summary: "Zapisz konta i ustawienia w pliku, synchronizuj kilka urządzeń i twórz kopie zapasowe folderów lokalnych."
+section: "Konta"
+order: 2
+---
+
+<PostSection>
+
+Konta i ustawienia Meron możesz przenieść na inne urządzenie na dwa sposoby:
+
+- **[Plik kopii zapasowej](#backup)** to kopia z jednej chwili. Użyj go, aby przenieść się na nowe urządzenie lub odzyskać dane po awarii.
+- **[Synchronizacja urządzeń](#sync)** dba o to, aby kilka urządzeń miało te same dane, gdy wprowadzasz zmiany.
+
+Żaden z tych sposobów nie obejmuje poczty z serwera, bo każde urządzenie pobiera ją na nowo. Poczta w sekcji **Foldery lokalne** istnieje tylko na Twoim komputerze i wymaga [osobnej kopii zapasowej](#local-folders).
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Zapisywanie pliku kopii zapasowej
+
+1. Otwórz **Ustawienia → Ogólne** i znajdź sekcję **Dane**.
+2. Na komputerze wybierz **Eksportuj** obok pozycji **Plik kopii zapasowej**. Na telefonie stuknij **Eksportuj kopię zapasową**.
+3. Włącz **Dołącz hasła kont**, jeśli chcesz, aby przywrócone konta łączyły się bez ponownego logowania.
+4. Wpisz hasło szyfrujące. Jest wymagane, jeśli dołączasz hasła, a w pozostałych przypadkach opcjonalne.
+
+Kopia zapasowa zawiera konta, kanały RSS, reguły, tagi i ustawienia. Obejmuje też zadania, wydarzenia z kalendarza i kontakty przechowywane tylko na tym urządzeniu.
+
+Twoje [klucze prywatne OpenPGP](/docs/openpgp#backup) trafiają do kopii tylko wtedy, gdy włączysz **Dołącz hasła kont**. Bez nich na przywróconym urządzeniu nie przeczytasz swojej zaszyfrowanej poczty.
+
+Przechowuj hasło szyfrujące w bezpiecznym miejscu. Jeśli je zapomnisz, nikt nie otworzy kopii zapasowej.
+
+### Przywracanie kopii zapasowej
+
+Otwórz **Ustawienia → Ogólne → Dane**. Na komputerze wybierz **Przywróć** obok pozycji **Plik kopii zapasowej**. Na telefonie stuknij **Przywróć kopię zapasową**. Następnie wskaż plik. Kopię z komputera możesz przywrócić na telefonie i odwrotnie. Konta, które są już na urządzeniu, pozostają bez zmian. Aby zobaczyć przywrócony motyw i język, może być konieczne ponowne uruchomienie Meron.
+
+</PostSection>
+
+<PostSection id="local-folders">
+
+## Kopia zapasowa folderów lokalnych
+
+Poczta przeniesiona na komputerze do sekcji **Foldery lokalne** znika z serwera, więc jedyna kopia może znajdować się na Twoim komputerze. Nie obejmuje jej ani plik kopii zapasowej, ani synchronizacja urządzeń.
+
+1. Otwórz **Ustawienia** i wybierz **Foldery lokalne**.
+2. Obok pozycji **Eksportuj kopię zapasową** wybierz **Zapisz**.
+3. Wpisz hasło szyfrujące i zachowaj plik na innym dysku lub urządzeniu.
+
+Powtarzaj to regularnie. Aby odzyskać pocztę, wybierz w tym samym miejscu **Przywróć**. Wiadomości, które już masz, zostaną pominięte.
+
+</PostSection>
+
+<PostSection id="sync">
+
+## Synchronizacja urządzeń
+
+Synchronizacja urządzeń nie wymaga konta Meron. Urządzenia wymieniają zaszyfrowane dane przez wybrane przez Ciebie miejsce przechowywania:
+
+- **WebDAV** działa na komputerze, Androidzie i iOS. Użyj serwera takiego jak Nextcloud.
+- **Synchronizowany folder** działa tylko między komputerami, na przykład przez Syncthing, Dropbox lub iCloud Drive.
+
+Dostawca miejsca przechowywania nie może odczytać tych danych.
+
+### Konfiguracja pierwszego urządzenia
+
+1. Otwórz **Ustawienia → Zaawansowane → Synchronizacja**.
+2. Na komputerze wybierz **Folder** lub **WebDAV** w pozycji **Miejsce przechowywania**. Wskaż folder albo wpisz adres WebDAV, nazwę użytkownika i hasło.
+3. Włącz **Synchronizuj to urządzenie**.
+
+### Dodawanie kolejnego urządzenia
+
+1. Na pierwszym urządzeniu wybierz **Dodaj urządzenie**. Nie zamykaj Meron, dopóki drugie urządzenie nie dołączy.
+2. Na nowym urządzeniu otwórz **Ustawienia → Zaawansowane → Synchronizacja** i wybierz **Dołącz do grupy synchronizacji**.
+3. Wklej kod dołączania lub zeskanuj kod QR telefonem.
+4. Jeśli używasz synchronizowanego folderu, wybierz ten sam folder na nowym komputerze.
+
+Jeśli dołączysz hasło WebDAV do kodu dołączania, pozna je każdy, kto zobaczy ten kod.
+
+</PostSection>
+
+<PostSection>
+
+## Wybór danych do synchronizacji
+
+Każde urządzenie ma własny wybór w sekcji **Co synchronizować na tym urządzeniu**. Dana pozycja synchronizuje się tylko między urządzeniami, na których jest włączona.
+
+Większość pozycji jest włączona od początku, w tym konta pocztowe, reguły, kanały RSS, zadania i ustawienia aplikacji. Te trzy są wyłączone, dopóki ich nie włączysz:
+
+- **Hasła** synchronizuje wpisane przez Ciebie hasła do poczty, kalendarzy i kontaktów. Bez tej opcji wpisujesz je ponownie na każdym urządzeniu.
+- **Własne klucze OpenPGP** synchronizuje Twoje klucze prywatne, dzięki czemu każde urządzenie może odczytać Twoją zaszyfrowaną pocztę.
+- **Wygląd** synchronizuje motyw, czcionki, rozmiar tekstu i układ.
+
+Dane logowania do Google i Outlooka nigdy się nie synchronizują. Na nowym urządzeniu otwórz konto w sekcji **Ustawienia** i wybierz **Zaloguj się**, aby dokończyć konfigurację.
+
+Aby synchronizować tylko część kont, wybierz **Wybrane konta** w pozycji **Konta**. Konta dodane później pozostaną tylko na swoim urządzeniu, dopóki ich nie zaznaczysz.
+
+### Reguły przekazywania
+
+Gdy reguły się synchronizują, wszystkie wiadomości przekazywane według reguł wysyła jedno urządzenie, więc każda wiadomość jest przekazywana tylko raz. Wybierz je w pozycji **Urządzenie przekazujące**. Najlepiej wskaż takie, które zwykle jest włączone.
+
+</PostSection>
+
+<PostSection>
+
+## Usuwanie konta lub urządzenia
+
+Gdy usuwasz synchronizowane konto, Meron pyta, czy usunąć je wszędzie, czy tylko na tym urządzeniu.
+
+Jeśli zgubisz urządzenie, wybierz **Usuń** obok niego na liście urządzeń. Nie odczyta ono niczego, co zostanie zsynchronizowane później, ale zachowa to, co już pobrało. Zmień hasło do serwera WebDAV lub udostępnionego folderu oraz wszystkie zsynchronizowane hasła do poczty.
+
+</PostSection>
+
+<PostSection>
+
+## Jeśli synchronizacja nie działa
+
+- **Urządzenie czeka na potwierdzenie:** otwórz Meron na urządzeniu, które już należy do grupy.
+- **Kod dołączania jest odrzucany:** kody wygasają, więc wygeneruj nowy. Kod dla synchronizowanego folderu nie działa na telefonie. Skonfiguruj wtedy grupę przez WebDAV.
+- **Nie znaleziono folderu:** sprawdź, czy Dropbox, Syncthing lub inna aplikacja do synchronizacji jest uruchomiona i czy folder nie został przeniesiony.
+- **Czegoś brakuje:** sprawdź, czy dana pozycja w sekcji **Co synchronizować na tym urządzeniu** jest włączona na obu urządzeniach.
+
+</PostSection>

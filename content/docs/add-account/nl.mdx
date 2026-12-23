@@ -1,0 +1,135 @@
+---
+title: "Een e-mailaccount toevoegen"
+summary: "Verbind Gmail, Outlook, iCloud, Yahoo of een ander IMAP-account, verstuur vanaf andere adressen en los inlogproblemen op."
+section: "Accounts"
+order: 0
+---
+
+<PostSection>
+
+Meron werkt met Gmail, Outlook en elke provider die IMAP en SMTP aanbiedt. Voor de meeste accounts heb je alleen je e-mailadres nodig en daarnaast een wachtwoord of een aanmelding via de browser.
+
+- **Gmail of Google Workspace:** [meld je aan met Google](#browser).
+- **Outlook.com, Hotmail of Microsoft 365:** [meld je aan met Outlook](#browser).
+- **iCloud, Fastmail, Yahoo of AOL:** gebruik een [app-wachtwoord](#app-passwords).
+- **Proton Mail:** gebruik [Proton Mail Bridge](#proton) op desktop.
+- **Exchange zonder IMAP:** gebruik [DavMail](/docs/exchange-davmail) op desktop.
+- **Iets anders:** gebruik je [e-mailadres en wachtwoord](#password).
+
+</PostSection>
+
+<PostSection>
+
+## Het accountformulier openen
+
+Als je Meron start en nog geen accounts hebt, kies je **Account toevoegen**. Wil je er later nog een toevoegen:
+
+- **Op desktop:** kies **Meer → Account toevoegen** in de zijbalk of titelbalk.
+- **Op Android en iOS:** open het navigatiemenu, tik onder je accounts op **Toevoegen** en daarna op **Account toevoegen**.
+
+</PostSection>
+
+<PostSection id="browser">
+
+## Inloggen bij Gmail of Outlook
+
+1. Open op desktop het tabblad **OAuth**. Blijf op mobiel op het tabblad **E-mail**.
+2. Kies **Aanmelden met Google** of **Aanmelden met Outlook**.
+3. Rond het inloggen af op de pagina van de provider. Als Google machtigingen met selectievakjes toont, laat dan die voor Gmail aangevinkt. Zonder die machtiging kan Meron je mail niet lezen of versturen.
+
+Meron krijgt je Google- of Microsoft-wachtwoord nooit te zien. Wordt een werk- of schoolaccount geweigerd, dan moet je organisatie Meron misschien goedkeuren of IMAP inschakelen.
+
+</PostSection>
+
+<PostSection id="password">
+
+## Een e-mailadres en wachtwoord gebruiken
+
+1. Open op desktop het tabblad **IMAP / SMTP**. Blijf op mobiel op het tabblad **E-mail**.
+2. Voer je e-mailadres in. Meron zoekt de serverinstellingen op zodra je het veld verlaat. Op mobiel kun je ook op **E-mailinstellingen zoeken** tikken.
+3. Voer je wachtwoord in, of een [app-wachtwoord](#app-passwords) als je provider dat vereist.
+4. Voer je naam in onder **Afzendernaam (uitgaande e-mail)**. Ontvangers zien die bij je berichten.
+5. Kies **Account opslaan** op desktop of **Account toevoegen** op mobiel.
+
+Hoort het adres bij Google of Microsoft, log dan in via de browser. Dat geldt ook voor veel eigen domeinen die bij Google Workspace of Microsoft 365 zijn ondergebracht.
+
+</PostSection>
+
+<PostSection id="app-passwords">
+
+## App-wachtwoorden
+
+Sommige providers accepteren je gewone wachtwoord niet in mailapps. Maak een app-wachtwoord in de beveiligingsinstellingen van je account en plak het in het veld **Wachtwoord** van Meron.
+
+- **iCloud:** [Apple Account](https://account.apple.com/account/manage)
+- **Fastmail:** [App-wachtwoorden](https://app.fastmail.com/settings/security/apppassword)
+- **Yahoo:** [App-wachtwoorden](https://login.yahoo.com/account/security/app-passwords)
+- **AOL:** [App-wachtwoorden](https://login.aol.com/account/security/app-passwords)
+
+Yahoo biedt niet voor elk account app-wachtwoorden aan. Ontbreekt de optie bij jou, dan kun je het account nog niet met Meron verbinden. In [dit issue](https://github.com/nonbili/meron/issues/319) kun je het nieuws over inloggen bij Yahoo via de browser volgen.
+
+</PostSection>
+
+<PostSection>
+
+## Zelf de servers invoeren
+
+Als Meron je instellingen niet kan vinden, vult het een gok in die je zelf moet controleren. Open **Geavanceerde serverinstellingen** en voer de waarden van de hulppagina’s van je provider in.
+
+- **IMAP:** meestal poort `993` met **TLS**, of `143` met **STARTTLS**.
+- **SMTP:** meestal poort `465` met **TLS**, of `587` met **STARTTLS**.
+- **Gebruikersnaam:** meestal je volledige e-mailadres.
+
+Kies bij de beveiliging alleen **Geen** als de server op je eigen computer draait. Anders worden je wachtwoord en mail onversleuteld verstuurd.
+
+</PostSection>
+
+<PostSection id="proton">
+
+## Proton Mail
+
+Installeer [Proton Mail Bridge](https://proton.me/mail/bridge) op dezelfde computer als Meron en log erop in. Voeg daarna je Proton-adres toe in Meron met de gebruikersnaam en het wachtwoord die Bridge toont, niet met je Proton-wachtwoord. Meron vult de gebruikelijke poorten van Bridge in. Zijn die bij jou anders, wijzig ze dan onder **Geavanceerde serverinstellingen**.
+
+</PostSection>
+
+<PostSection id="aliases">
+
+## Versturen vanaf een ander adres
+
+Heeft je account extra adressen, voeg ze dan toe als aliassen:
+
+1. Open **Instellingen** en selecteer het account.
+2. Kies onder **Aliassen** de optie **Alias toevoegen**.
+3. Voer het adres in en eventueel een naam.
+
+Als je mail beantwoordt die naar een alias is gestuurd, antwoordt Meron vanaf dat adres.
+
+Op desktop kan een alias ook via een andere server versturen. Dat is handig als mail van een ander adres naar dit account wordt doorgestuurd. Kies de knop **Verzenden via** naast de alias en selecteer een ander account of **Eigen SMTP-server**.
+
+</PostSection>
+
+<PostSection id="problems">
+
+## Als inloggen niet lukt
+
+### Het wachtwoord wordt geweigerd
+
+Controleer of je provider een [app-wachtwoord](#app-passwords) vereist. Bij sommige providers staat IMAP bovendien uit totdat je het inschakelt in de webmailinstellingen. Klopt het wachtwoord, kijk dan naar de gebruikersnaam onder **Geavanceerde serverinstellingen**. Een paar servers verwachten iets anders dan je volledige e-mailadres.
+
+### Gmail maakt verbinding, maar toont daarna een inlogfout
+
+Verwijder het account uit Meron en voeg het opnieuw toe. Laat daarbij op de pagina van Google de machtiging voor Gmail aangevinkt. Komt de fout terug, [meld die dan](https://github.com/nonbili/meron/issues) en vermeld je Meron-versie en besturingssysteem.
+
+### Een account moet opnieuw worden verbonden
+
+Meron heeft geen werkende aanmelding meer voor het account. Dat kan gebeuren nadat je je wachtwoord hebt gewijzigd of de toegang van Meron hebt ingetrokken. Open het account op desktop in **Instellingen** en kies **Opnieuw verbinden**. Open het account op mobiel vanuit het navigatiemenu en tik op **Opnieuw verbinden**.
+
+### Meron kan het certificaat van de server niet verifiëren
+
+Dit is normaal bij een zelfondertekend certificaat, zoals dat van Proton Mail Bridge. Vergelijk de **SHA-256**-vingerafdruk met die je server hoort te hebben en kies alleen **Vertrouwen en doorgaan** als ze overeenkomen. Zie je dit bij een openbare mailprovider, ga dan niet door. Mogelijk onderschept iets op je netwerk de verbinding.
+
+### Er treedt een time-out op bij het verbinden
+
+Controleer eerst de servernamen en poorten. Probeer daarna een ander netwerk, want sommige netwerken blokkeren mailpoorten. Heb je een proxy nodig, stel die dan in onder **Proxy** in de instellingen van Meron.
+
+</PostSection>

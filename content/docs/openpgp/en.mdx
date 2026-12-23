@@ -1,0 +1,111 @@
+---
+title: "Encrypted email with OpenPGP"
+summary: "Turn on end-to-end encryption, get and verify your contacts’ keys, and keep your own key safe."
+section: "Mail"
+order: 3
+---
+
+<PostSection>
+
+With OpenPGP, only you and the people you write to can read a message. Your mail provider can’t. It works with other OpenPGP apps, such as Thunderbird, GnuPG, and Delta Chat, and is available in Meron on desktop, Android, and iOS.
+
+Encryption covers the message, its attachments, and its subject. Your provider can still see who you wrote to and when.
+
+Each person has a key with two parts. You share the **public key** so that others can encrypt mail to you. You keep the **secret key** to yourself, because it opens that mail.
+
+</PostSection>
+
+<PostSection id="turn-on">
+
+## Turn on encryption
+
+1. Open **Settings** and select your mail account.
+2. Under **Encrypted email**, turn on **End-to-end encryption**.
+3. Choose **Create a new key**, or **Use my existing key…** if another app already has a key for this address.
+
+To bring in an existing key, export it from the other app with its secret part. Meron accepts key files from GnuPG and Thunderbird, and backups from OpenKeychain. It asks for the passphrase or backup code once. Keys stored on a security key or smartcard don’t work in Meron.
+
+**Back up your secret key next.** If you lose it, nobody can recover the mail encrypted to it. See [Keep your key safe](#backup).
+
+</PostSection>
+
+<PostSection id="keys">
+
+## Get your contacts’ keys
+
+You need a key for every recipient before you can send an encrypted message. Meron collects keys in three ways:
+
+- **From their mail.** When someone who uses OpenPGP writes to you, Meron usually finds their key in the message and saves it. Meron shares yours the same way in the mail you send.
+- **By looking them up.** In the composer, click the lock to look up missing keys. By default, Meron asks the recipient’s own mail domain and keys.openpgp.org. Those servers learn which address you’re looking for.
+- **From a file.** Open **Settings → Encrypted email** and choose **Import from file…**.
+
+</PostSection>
+
+<PostSection>
+
+## Send an encrypted message
+
+The lock in the composer shows whether a message will be encrypted. Meron turns it on by itself when it has a key for every recipient, and you can turn it off for a single message. To choose every time instead, turn off **Encrypt when every recipient has a key** in **Settings → Encrypted email**.
+
+- Encrypted messages are always signed, so recipients can check that they came from you.
+- Replies to encrypted mail are encrypted too. If you turn that off for a reply, Meron leaves out the quoted text.
+- If one recipient has no key, Meron can’t encrypt the message. Remove that person or turn off encryption.
+
+To sign your other mail as well, turn on **Sign unencrypted mail** in the account’s settings. Some mail apps show the signature as an attachment.
+
+</PostSection>
+
+<PostSection id="verify">
+
+## Verify a contact’s key
+
+A new key counts as **Known**. That means Meron has seen it, not that it’s proven to belong to your contact. For sensitive mail, verify it:
+
+1. Select the lock or signature icon on one of their messages and choose to verify their key. You can also find the key in **Settings → Encrypted email**.
+2. Compare the fingerprints with your contact in person, on a call, or in a messenger you already trust. Don’t compare them by email, because a forged message would bring a forged reply.
+3. If they match, choose **Mark as verified**.
+
+Meron tells you when a contact’s key changes. This often means a new device or app, but it could also be someone else’s key. Verify the new key before you send anything sensitive.
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Keep your key safe
+
+Save a copy of your secret key somewhere other than this device. You can do that in two ways:
+
+- **Export the key.** In the account’s settings, choose **Export** next to **Secret key** and set a passphrase of at least 8 characters. Other OpenPGP apps can open this file too.
+- **Include it in a Meron backup.** [Export a backup](/docs/backup-sync#backup) with **Include account passwords** turned on. A backup without passwords leaves out your secret key.
+
+Anyone with the file and its passphrase can read your encrypted mail and sign as you. Don’t send it by email.
+
+### Read encrypted mail on another device
+
+Each device needs your secret key. Export it and choose **Use my existing key…** on the other device. If you use [device sync](/docs/backup-sync#sync), you can turn on **OpenPGP own keys** on both devices instead.
+
+### Replace a key or turn off encryption
+
+**Replace key** creates or imports a new key and keeps the old one, so your earlier mail stays readable. Turning off **End-to-end encryption** also keeps your key.
+
+**Delete key** is different. Mail encrypted to that key can no longer be opened, unless you have a copy.
+
+</PostSection>
+
+<PostSection>
+
+## If a message won’t open
+
+- **“This message is encrypted to a key Meron doesn’t have”:** the sender used a different key, often one from an app you used before. Export that key from the other app and import it in the account’s settings.
+- **“This message was changed after it was sent, or is damaged”:** Meron won’t show the content because it can’t be trusted. Ask the sender to send it again.
+- **“Part of this message is encrypted”:** Meron doesn’t open mail that mixes encrypted and plain parts, since attackers have used it to steal encrypted text.
+
+</PostSection>
+
+<PostSection>
+
+## What encryption doesn’t cover
+
+Meron stores decrypted mail in its encrypted database on your device, so you can search it and see it in notifications. Someone using your unlocked device can read it. An [AI assistant](/docs/mcp) that you’ve allowed to read the account can read it too.
+
+</PostSection>

@@ -1,0 +1,71 @@
+---
+title: "Błędy pęku kluczy w systemie Linux"
+summary: "Napraw błędy „the keychain holds no store key” i „encrypted with a different key”, gdy Meron nie może otworzyć swoich danych."
+section: "Rozwiązywanie problemów"
+order: 2
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Meron szyfruje pocztę, którą przechowuje na Twoim komputerze. Klucz do tych danych znajduje się w systemowym pęku kluczy, takim jak GNOME Keyring lub KWallet. Jeśli Meron nie może uzyskać klucza, nie otworzy danych i może pojawić się jeden z tych błędów:
+
+```text
+the keychain holds no store key for the existing encrypted store
+```
+
+```text
+meron.db is encrypted with a different key
+```
+
+Twoja poczta nadal jest na serwerze dostawcy. Nie usuwaj jeszcze plików Meron, bo często wystarczy odblokować pęk kluczy.
+
+</PostSection>
+
+<PostSection>
+
+## Odblokowywanie pęku kluczy
+
+Pęk kluczy zwykle odblokowuje się, gdy wpisujesz hasło podczas logowania do systemu. Może pozostać zablokowany, jeśli logujesz się odciskiem palca lub kluczem sprzętowym albo jeśli komputer loguje się automatycznie.
+
+1. Całkowicie zamknij Meron, także w zasobniku systemowym.
+2. Wyloguj się i zaloguj ponownie za pomocą hasła. Pęk kluczy możesz też odblokować w aplikacji takiej jak **Hasła i klucze** lub **KWalletManager**.
+3. Uruchom Meron. Jeśli system poprosi o hasło do pęku kluczy, wpisz je.
+
+Zaktualizuj też Meron. Wersje starsze niż 0.5.3 mogły zrezygnować, zanim udało się odblokować pęk kluczy.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Jeśli klucz przepadł
+
+Jeśli pęk kluczy został zresetowany lub zastąpiony, klucz mógł zostać utracony. Jeśli masz kopię zapasową starego pęku kluczy, przywróć ją. W przeciwnym razie Meron musi zacząć od nowa z nowymi danymi.
+
+**To usuwa Twoją konfigurację z Meron.** Trzeba będzie ponownie dodać konta lub przywrócić [kopię zapasową](/docs/backup-sync#backup). Poczty z sekcji **Foldery lokalne** nie da się otworzyć bez starego klucza, chyba że masz [jej kopię zapasową](/docs/backup-sync#local-folders). To samo dotyczy [kluczy prywatnych OpenPGP](/docs/openpgp#backup).
+
+Zamknij Meron, a potem zmień nazwę jego folderu danych, zamiast go usuwać, na wypadek gdyby stary klucz później się odnalazł.
+
+W przypadku Flatpaka:
+
+```sh
+mv ~/.var/app/jp.nonbili.meron/config/meron \
+  ~/.var/app/jp.nonbili.meron/config/meron-old
+```
+
+W przypadku innych instalacji:
+
+```sh
+mv ~/.config/meron ~/.config/meron-old
+```
+
+Uruchom Meron, a potem przywróć kopię zapasową lub dodaj konta.
+
+</PostSection>
+
+<PostSection>
+
+## Jeśli błąd się powtarza
+
+[Zgłoś problem](https://github.com/nonbili/meron/issues/new) i podaj wersję Meron, sposób instalacji, dystrybucję Linuksa, środowisko graficzne oraz sposób logowania do systemu. Dołącz pełną treść błędu, ale najpierw usuń z niej dane osobowe.
+
+</PostSection>

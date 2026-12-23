@@ -1,0 +1,102 @@
+---
+title: "Kalendrite, ülesannete ja kontaktide ühendamine"
+summary: "Sünkrooni Google'i, Nextcloudi, Fastmaili, iCloudi ja teiste CalDAV- või CardDAV-serveritega või hoia kõike oma seadmes."
+section: "Kalender ja ülesanded"
+order: 0
+---
+
+<PostSection>
+
+Meron saab sünkroonida sinu kalendreid, ülesannete loendeid ja aadressiraamatuid Google'iga või mis tahes serveriga, mis toetab CalDAV-i ja CardDAV-i. Seda teevad nii Nextcloud, Fastmail kui ka iCloud. Meronis tehtud muudatused salvestatakse serverisse, nii et need jõuavad ka sinu teistesse seadmetesse.
+
+Sa ei pea midagi ühendama. Ilma kontota jäävad sündmused, ülesanded ja kontaktid sinu seadmesse.
+
+<BlogImage
+  src="/screenshots/calendar.webp"
+  darkSrc="/screenshots/calendar-dark.webp"
+  alt="Kalendri külgpaneel Meronis Kanbani tahvli kõrval, kus on väike kuuvaade ja 7 päeva kava"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="calendars">
+
+## Ühenda kalender
+
+Ava **Seaded → Kalendrid ja ülesanded**. Kasuta jaotises **Kontod** üht järgmistest:
+
+- **Leia e-posti konto kalendrid** otsib kalendriserverit, mis kuulub mõne sinu e-posti konto juurde. Proovi kõigepealt seda.
+- **Logi sisse teenusega Google** ühendab Google'i kalendri. Google küsib täielikku juurdepääsu sinu kalendritele, sest Meronil on seda ühendamiseks vaja.
+- **Lisa konto** võimaldab CalDAV-serveri, kasutajanime ja parooli ise sisestada.
+
+Seejärel vali, milliseid kalendreid sünkroonida. Kui serveris on ka ülesannete loendeid, kuvatakse need samas kohas.
+
+iCloud ja Fastmail vajavad siin [rakenduse parooli](/docs/add-account#app-passwords), mitte sinu tavalist parooli. Nextcloudi ja teiste enda majutatud serverite puhul sisesta serveri aadress, näiteks `cloud.example.com`.
+
+Seda, kui sageli kontot sünkroonitakse, saad muuta valikuga **Sünkrooni**. Kohe värskendamiseks vali **Sünkrooni kohe**.
+
+### Kalendrid, mida sa ei saa muuta
+
+Mõni jagatud kalender on kirjutuskaitstud. Selle sündmusi näed Meronis, kuid muuta neid ei saa.
+
+</PostSection>
+
+<PostSection>
+
+## Vali, kuhu kutsed lähevad
+
+Kui võtad kutse vastu, lisab Meron sündmuse kalendrisse, mis on valitud seades **Lisa vastu võetud kutsed kalendrisse**. Vali sünkroonitud kalender, et näha neid sündmusi ka oma teistes seadmetes.
+
+Et näha kutseid kalendris enne vastamist, lülita sisse **Lisa kutsed kalendrisse automaatselt**. Korraldajale ei anta sellest teada enne, kui vastad.
+
+Teavituste kohta loe lehelt [Kalendri ja ülesannete meeldetuletused](/docs/reminders).
+
+</PostSection>
+
+<PostSection id="contacts">
+
+## Ühenda aadressiraamat
+
+1. Ava **Kontaktid**.
+2. Ava ülaosas olev menüü ja vali **Halda aadressiraamatuid…**.
+3. Vali e-posti konto ja seejärel **Otsi aadressiraamatut**. Muu serveri jaoks vali **Sisesta server** ning tipi selle CardDAV-aadress, kasutajanimi ja parool.
+
+Gmaili konto puhul avab Meron Google'i sisselogimislehe, kus saad ühendada Google'i kontaktid.
+
+</PostSection>
+
+<PostSection id="files">
+
+## Teisalda sündmusi ja kontakte failidega
+
+Andmeid saab teisaldada ka ilma kontot ühendamata:
+
+- **Kalendrid:** vali kalendris **Impordi .ics…** või **Ekspordi kalender…**.
+- **Kontaktid:** ava **Halda aadressiraamatuid…** ja vali jaotises **Kohalik aadressiraamat** kas **Impordi vCard…** või **Ekspordi vCard…**. E-posti aadressita kontaktid jäetakse vahele.
+
+</PostSection>
+
+<PostSection>
+
+## Katkesta konto ühendus
+
+Kalendrikonto eemaldamine või aadressiraamatu ühenduse katkestamine kustutab selle andmed ainult sellest seadmest. Serverisse jääb kõik alles.
+
+**Kustuta kalender** on teistsugune. See kustutab kalendri ja selle sündmused serverist nii sinu kui ka kõigi jaoks, kellega seda jagad.
+
+</PostSection>
+
+<PostSection>
+
+## Kui midagi ei sünkroonita
+
+- **Serverit ei leita:** otsi CalDAV- või CardDAV-aadress teenusepakkuja abilehtedelt ja sisesta see ise.
+- **Parooli ei võeta vastu:** kasuta rakenduse parooli, kui teenusepakkuja seda nõuab. Kui muutsid hiljuti parooli, vali kalendrikonto juures **Uuenda parooli**.
+- **Google palub uuesti ühendada:** vali **Ühendage uuesti** ja logi sisse sama Google'i kontoga.
+- **Sündmused on puudu:** kontrolli, kas nende kalender on konto all valitud.
+
+Sündmused, ülesanded ja kontaktid, mis jäävad sinu seadmesse, lisatakse [varukoopiatesse](/docs/backup-sync#backup).
+
+</PostSection>

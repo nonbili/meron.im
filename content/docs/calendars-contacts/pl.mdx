@@ -1,0 +1,102 @@
+---
+title: "Łączenie kalendarzy, zadań i kontaktów"
+summary: "Synchronizuj dane z Google, Nextcloud, Fastmail, iCloud i innymi serwerami CalDAV lub CardDAV albo przechowuj wszystko na swoim urządzeniu."
+section: "Kalendarz i zadania"
+order: 0
+---
+
+<PostSection>
+
+Meron może synchronizować kalendarze, listy zadań i książki adresowe z Google lub z dowolnym serwerem, który obsługuje CalDAV i CardDAV. Należą do nich Nextcloud, Fastmail i iCloud. Zmiany wprowadzone w Meron są zapisywane na serwerze, więc trafiają też na Twoje pozostałe urządzenia.
+
+Nie musisz niczego łączyć. Bez konta wydarzenia, zadania i kontakty pozostają na Twoim urządzeniu.
+
+<BlogImage
+  src="/screenshots/calendar.webp"
+  darkSrc="/screenshots/calendar-dark.webp"
+  alt="Panel boczny kalendarza w Meron obok tablicy Kanban, z małą siatką miesiąca i planem na 7 dni"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="calendars">
+
+## Łączenie kalendarza
+
+Otwórz **Ustawienia → Kalendarze i zadania**. W sekcji **Konta** użyj jednej z opcji:
+
+- **Znajdź kalendarze konta pocztowego** szuka serwera kalendarza powiązanego z jednym z Twoich kont pocztowych. Zacznij od tej opcji.
+- **Zaloguj się przez Google** łączy Kalendarz Google. Google poprosi o pełny dostęp do Twoich kalendarzy, bo Meron potrzebuje go, aby się połączyć.
+- **Dodaj konto** pozwala samodzielnie wpisać serwer CalDAV, nazwę użytkownika i hasło.
+
+Następnie wybierz, które kalendarze synchronizować. Jeśli serwer ma też listy zadań, pojawią się w tym samym miejscu.
+
+iCloud i Fastmail wymagają tu [hasła do aplikacji](/docs/add-account#app-passwords), a nie zwykłego hasła. W przypadku Nextcloud i innych serwerów, które prowadzisz samodzielnie, wpisz adres serwera, na przykład `cloud.example.com`.
+
+W polu **Synchronizuj** możesz zmienić, jak często konto ma się synchronizować. Aby zaktualizować je od razu, wybierz **Synchronizuj teraz**.
+
+### Kalendarze, których nie możesz edytować
+
+Niektóre udostępnione kalendarze są tylko do odczytu. Widzisz ich wydarzenia w Meron, ale nie możesz ich zmieniać.
+
+</PostSection>
+
+<PostSection>
+
+## Gdzie trafiają zaproszenia
+
+Gdy akceptujesz zaproszenie, Meron dodaje wydarzenie do kalendarza wskazanego w pozycji **Dodawaj zaakceptowane zaproszenia do**. Wybierz synchronizowany kalendarz, aby widzieć te wydarzenia na pozostałych urządzeniach.
+
+Aby widzieć zaproszenia w kalendarzu, zanim na nie odpowiesz, włącz **Automatycznie dodawaj zaproszenia do kalendarza**. Organizator niczego się nie dowie, dopóki nie odpowiesz.
+
+Informacje o alertach znajdziesz na stronie [Przypomnienia o wydarzeniach i zadaniach](/docs/reminders).
+
+</PostSection>
+
+<PostSection id="contacts">
+
+## Łączenie książki adresowej
+
+1. Otwórz **Kontakty**.
+2. Otwórz menu u góry i wybierz **Zarządzaj książkami adresowymi…**.
+3. Wybierz konto pocztowe, a potem **Znajdź książkę adresową**. W przypadku innego serwera wybierz **Wpisz serwer** i podaj jego adres CardDAV, nazwę użytkownika i hasło.
+
+W przypadku konta Gmail Meron otworzy stronę logowania Google, na której połączysz Kontakty Google.
+
+</PostSection>
+
+<PostSection id="files">
+
+## Przenoszenie wydarzeń i kontaktów w plikach
+
+Dane możesz też przenieść bez łączenia konta:
+
+- **Kalendarze:** w kalendarzu wybierz **Importuj .ics…** lub **Eksportuj kalendarz…**.
+- **Kontakty:** w oknie **Zarządzaj książkami adresowymi…** wybierz **Importuj vCard…** lub **Eksportuj vCard…** w sekcji **Lokalna książka adresowa**. Kontakty bez adresu e-mail są pomijane.
+
+</PostSection>
+
+<PostSection>
+
+## Odłączanie konta
+
+Usunięcie konta kalendarza lub rozłączenie książki adresowej usuwa ich dane tylko z tego urządzenia. Na serwerze wszystko pozostaje.
+
+**Usuń kalendarz** działa inaczej. Usuwa kalendarz i jego wydarzenia na serwerze, zarówno u Ciebie, jak i u wszystkich osób, którym go udostępniasz.
+
+</PostSection>
+
+<PostSection>
+
+## Jeśli coś się nie synchronizuje
+
+- **Nie znaleziono serwera:** poszukaj adresu CalDAV lub CardDAV na stronach pomocy swojego dostawcy i wpisz go ręcznie.
+- **Hasło jest odrzucane:** użyj hasła do aplikacji, jeśli wymaga go Twój dostawca. Jeśli hasło zostało niedawno zmienione, wybierz **Zmień hasło** przy koncie kalendarza.
+- **Google prosi o ponowne połączenie:** wybierz **Połącz ponownie** i zaloguj się na to samo konto Google.
+- **Brakuje wydarzeń:** sprawdź, czy ich kalendarz jest zaznaczony pod kontem.
+
+Wydarzenia, zadania i kontakty, które pozostają na Twoim urządzeniu, są uwzględniane w [kopiach zapasowych](/docs/backup-sync#backup).
+
+</PostSection>

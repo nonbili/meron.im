@@ -1,0 +1,123 @@
+---
+title: "Kurulumunuzu yedekleyin ve eşitleyin"
+summary: "Hesaplarınızı ve ayarlarınızı bir dosyaya kaydedin, birden fazla cihazı eşit tutun ve Yerel klasörleri yedekleyin."
+section: "Hesaplar"
+order: 2
+---
+
+<PostSection>
+
+Meron, hesaplarınızı ve ayarlarınızı başka bir cihaza iki yolla taşıyabilir:
+
+- **[Yedek dosyası](#backup)** belirli bir andaki durumun kopyasıdır. Yeni bir cihaza geçmek veya bir sorundan sonra kurtarma yapmak için kullanın.
+- **[Cihaz eşitleme](#sync)** siz değişiklik yaptıkça birden fazla cihazı aynı durumda tutar.
+
+İkisi de sunucunuzdaki e-postaları içermez, çünkü her cihaz bunları yeniden indirir. **Yerel klasörler** içindeki e-postalar ise yalnızca bilgisayarınızda bulunur ve [ayrıca yedeklenmelidir](#local-folders).
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Yedek dosyası kaydedin
+
+1. **Ayarlar → Genel** yolunu açın ve **Veriler** bölümünü bulun.
+2. Masaüstünde **Yedek dosyası** yanındaki **Dışa aktar** seçeneğini seçin. Mobilde **Yedeği dışa aktar** seçeneğine dokunun.
+3. Geri yüklenen hesapların yeniden oturum açmadan bağlanmasını istiyorsanız **Hesap parolalarını dahil et** ayarını açın.
+4. Bir parola metni girin. Şifreleri dahil ettiğinizde zorunlu, diğer durumlarda isteğe bağlıdır.
+
+Yedek; hesaplarınızı, RSS akışlarınızı, kurallarınızı, etiketlerinizi ve ayarlarınızı içerir. Yalnızca bu cihazda tutulan görevler, takvim etkinlikleri ve kişiler de yedekte yer alır.
+
+[Gizli OpenPGP anahtarlarınız](/docs/openpgp#backup) yalnızca **Hesap parolalarını dahil et** ayarını açtığınızda eklenir. Bu anahtarlar olmadan, yedeği geri yüklediğiniz cihaz şifreli e-postalarınızı okuyamaz.
+
+Parola metnini güvenli bir yerde saklayın. Unutursanız yedeği hiç kimse açamaz.
+
+### Yedeği geri yükleyin
+
+**Ayarlar → Genel → Veriler** yolunu açın. Masaüstünde **Yedek dosyası** yanındaki **Geri yükle** seçeneğini seçin. Mobilde **Yedeği geri yükle** seçeneğine dokunun. Ardından dosyayı seçin. Masaüstünde alınan bir yedeği telefona, telefonda alınanı da masaüstüne geri yükleyebilirsiniz. Cihazda zaten bulunan hesaplar olduğu gibi bırakılır. Geri yüklenen temayı ve dili görmek için Meron'u yeniden başlatmanız gerekebilir.
+
+</PostSection>
+
+<PostSection id="local-folders">
+
+## Yerel klasörleri yedekleyin
+
+Masaüstünde **Yerel klasörler** içine taşıdığınız e-postalar sunucudan ayrılır; bu nedenle tek kopya bilgisayarınızda olabilir. Ne yedek dosyası ne de cihaz eşitleme bunları içerir.
+
+1. **Ayarlar** bölümünü açın ve **Yerel klasörler** seçeneğini seçin.
+2. **Yedeği dışa aktar** yanındaki **Kaydet** düğmesini seçin.
+3. Bir parola metni girin ve dosyayı başka bir sürücüde veya cihazda saklayın.
+
+Bunu düzenli olarak tekrarlayın. E-postaları geri getirmek için aynı yerde **Geri yükle** düğmesini seçin. Zaten sizde bulunan iletiler atlanır.
+
+</PostSection>
+
+<PostSection id="sync">
+
+## Cihazları eşit tutun
+
+Cihaz eşitleme için Meron hesabı gerekmez. Cihazlarınız, seçtiğiniz bir depolama alanı üzerinden şifreli veri paylaşır:
+
+- **WebDAV** masaüstünde, Android'de ve iOS'ta çalışır. Nextcloud gibi bir sunucu kullanın.
+- **Eşitlenen bir klasör** yalnızca bilgisayarlar arasında çalışır; örneğin Syncthing, Dropbox veya iCloud Drive ile.
+
+Depolama sağlayıcısı verileri okuyamaz.
+
+### İlk cihazı ayarlayın
+
+1. **Ayarlar → Gelişmiş → Eşitleme** yolunu açın.
+2. Masaüstünde **Depolama** altında **Klasör** veya **WebDAV** seçeneğini seçin. Klasörü seçin ya da WebDAV adresinizi, kullanıcı adınızı ve şifrenizi girin.
+3. **Bu cihazı eşitle** ayarını açın.
+
+### Başka bir cihaz ekleyin
+
+1. İlk cihazda **Cihaz ekle** seçeneğini seçin. Diğer cihaz katılana kadar Meron'u açık tutun.
+2. Yeni cihazda **Ayarlar → Gelişmiş → Eşitleme** yolunu açın ve **Bir eşitleme grubuna katıl** seçeneğini seçin.
+3. Katılma kodunu yapıştırın veya telefonda QR kodunu tarayın.
+4. Eşitlenen bir klasör kullanıyorsanız yeni bilgisayarda aynı klasörü seçin.
+
+WebDAV şifresini katılma koduna eklerseniz kodu gören herkes bu şifreyi elde eder.
+
+</PostSection>
+
+<PostSection>
+
+## Neyin eşitleneceğini seçin
+
+Her cihazın **Bu cihazda eşitlenecekler** altında kendi seçimleri vardır. Bir öğe yalnızca açık olduğu cihazlar arasında eşitlenir.
+
+E-posta hesapları, kurallar, RSS akışları, görevler ve uygulama ayarları dahil çoğu öğe baştan açıktır. Şu üçü ise siz açana kadar kapalıdır:
+
+- **Parolalar**, elle girdiğiniz e-posta, takvim ve kişi şifrelerini eşitler. Kapalıysa bunları her cihazda yeniden girersiniz.
+- **Kendi OpenPGP anahtarlarınız**, gizli anahtarlarınızı eşitler; böylece her cihaz şifreli e-postalarınızı okuyabilir.
+- **Görünüm**, temanızı, yazı tiplerinizi, metin boyutunu ve düzeni eşitler.
+
+Google ve Outlook oturumları hiçbir zaman eşitlenmez. Yeni cihazda kurulumu tamamlamak için hesabı **Ayarlar** bölümünde açın ve **Oturum aç** düğmesini seçin.
+
+Yalnızca bazı hesapları eşitlemek için **Hesaplar** altında **Seçili hesaplar** seçeneğini seçin. Sonradan eklediğiniz hesaplar, siz seçene kadar kendi cihazlarında kalır.
+
+### İletme kuralları
+
+Kurallar eşitlendiğinde, kurallara bağlı tüm iletmeleri tek bir cihaz gönderir; böylece her ileti yalnızca bir kez iletilir. Bu cihazı **İleten cihaz** altında seçin ve genellikle çalışır durumda olan bir cihaz belirleyin.
+
+</PostSection>
+
+<PostSection>
+
+## Bir hesabı veya cihazı kaldırın
+
+Eşitlenen bir hesabı kaldırdığınızda Meron, hesabın her yerden mi yoksa yalnızca bu cihazdan mı kaldırılacağını sorar.
+
+Bir cihazı kaybederseniz cihaz listesinde yanındaki **Kaldır** düğmesini seçin. Cihaz, bundan sonra eşitlenen hiçbir şeyi okuyamaz, ancak daha önce indirdikleri onda kalır. WebDAV sunucunuzun veya paylaşılan klasörünüzün şifresini ve eşitlediğiniz e-posta şifrelerini değiştirin.
+
+</PostSection>
+
+<PostSection>
+
+## Eşitleme çalışmıyorsa
+
+- **Bir cihaz onay bekliyor:** Meron'u zaten grupta olan bir cihazda açın.
+- **Katılma kodu reddediliyor:** kodların süresi dolar, bu yüzden yeni bir kod oluşturun. Eşitlenen klasöre ait bir kod telefonda çalışmaz. Bunun yerine grubu WebDAV ile kurun.
+- **Klasör bulunamıyor:** Dropbox, Syncthing veya kullandığınız diğer eşitleme uygulamasının çalıştığından ve klasörün taşınmadığından emin olun.
+- **Bir öğe görünmüyor:** her iki cihazda da **Bu cihazda eşitlenecekler** altında açık olduğundan emin olun.
+
+</PostSection>

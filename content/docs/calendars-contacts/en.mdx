@@ -1,0 +1,102 @@
+---
+title: "Connect calendars, tasks, and contacts"
+summary: "Sync with Google, Nextcloud, Fastmail, iCloud, and other CalDAV or CardDAV servers, or keep everything on your device."
+section: "Calendar and tasks"
+order: 0
+---
+
+<PostSection>
+
+Meron can sync your calendars, task lists, and address books with Google or with any server that supports CalDAV and CardDAV. Nextcloud, Fastmail, and iCloud all do. Changes you make in Meron are saved to the server, so your other devices get them too.
+
+You don’t have to connect anything. Without an account, your events, tasks, and contacts stay on your device.
+
+<BlogImage
+  src="/screenshots/calendar.webp"
+  darkSrc="/screenshots/calendar-dark.webp"
+  alt="Calendar side panel in Meron next to a Kanban board, showing a small month grid and a 7-day agenda"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="calendars">
+
+## Connect a calendar
+
+Open **Settings → Calendars & tasks**. Under **Accounts**, use one of these:
+
+- **Find calendars for a mail account** looks for a calendar server that belongs to one of your mail accounts. Try this first.
+- **Sign in with Google** connects Google Calendar. Google asks for full access to your calendars, because Meron needs it to connect.
+- **Add account** lets you enter a CalDAV server, username, and password yourself.
+
+Then choose which calendars to sync. If the server also has task lists, they appear in the same place.
+
+iCloud and Fastmail need an [app password](/docs/add-account#app-passwords) here, not your normal one. For Nextcloud and other servers you host, enter the server’s address, such as `cloud.example.com`.
+
+You can change how often an account syncs under **Sync every**, or choose **Sync now** to update it right away.
+
+### Calendars you can’t edit
+
+Some shared calendars are read-only. You can see their events in Meron, but not change them.
+
+</PostSection>
+
+<PostSection>
+
+## Choose where invitations go
+
+When you accept an invitation, Meron adds the event to the calendar under **Add accepted invitations to**. Choose a synced calendar to see these events on your other devices.
+
+To see invitations in your calendar before you answer, turn on **Add invitations to the calendar automatically**. The organizer isn’t told until you reply.
+
+For alerts, see [Calendar and task reminders](/docs/reminders).
+
+</PostSection>
+
+<PostSection id="contacts">
+
+## Connect an address book
+
+1. Open **Contacts**.
+2. Open the menu at the top and choose **Manage address books…**.
+3. Select a mail account and choose **Find address book**. For another server, choose **Enter server** and type its CardDAV address, username, and password.
+
+For a Gmail account, Meron opens Google’s sign-in page so you can connect Google Contacts.
+
+</PostSection>
+
+<PostSection id="files">
+
+## Move events and contacts with files
+
+You can also move data without connecting an account:
+
+- **Calendars:** in the calendar, choose **Import .ics…** or **Export calendar…**.
+- **Contacts:** in **Manage address books…**, choose **Import vCard…** or **Export vCard…** under **Local address book**. Contacts without an email address are skipped.
+
+</PostSection>
+
+<PostSection>
+
+## Disconnect an account
+
+Removing a calendar account or disconnecting an address book deletes its data from this device only. The server keeps everything.
+
+**Delete calendar** is different. It deletes the calendar and its events on the server, for you and everyone you share it with.
+
+</PostSection>
+
+<PostSection>
+
+## If something doesn’t sync
+
+- **No server is found:** look for the CalDAV or CardDAV address in your provider’s help pages, then enter it yourself.
+- **The password is refused:** use an app password if your provider requires one. If you changed your password recently, choose **Update password** on the calendar account.
+- **Google asks you to reconnect:** choose **Reconnect** and sign in with the same Google account.
+- **Events are missing:** check that their calendar is selected under the account.
+
+Events, tasks, and contacts that stay on your device are included in [backups](/docs/backup-sync#backup).
+
+</PostSection>

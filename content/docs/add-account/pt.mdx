@@ -1,0 +1,135 @@
+---
+title: "Adicionar uma conta de e-mail"
+summary: "Ligue uma conta Gmail, Outlook, iCloud, Yahoo ou qualquer conta IMAP, envie a partir de outros endereços e resolva problemas de início de sessão."
+section: "Contas"
+order: 0
+---
+
+<PostSection>
+
+O Meron funciona com o Gmail, o Outlook e qualquer fornecedor que ofereça IMAP e SMTP. Na maioria das contas, basta o seu endereço de e-mail e o início de sessão no navegador ou uma palavra-passe.
+
+- **Gmail ou Google Workspace:** [inicie sessão com o Google](#browser).
+- **Outlook.com, Hotmail ou Microsoft 365:** [inicie sessão com o Outlook](#browser).
+- **iCloud, Fastmail, Yahoo ou AOL:** use uma [palavra-passe de aplicação](#app-passwords).
+- **Proton Mail:** use o [Proton Mail Bridge](#proton) no computador.
+- **Exchange sem IMAP:** use o [DavMail](/docs/exchange-davmail) no computador.
+- **Qualquer outra conta:** use o seu [endereço de e-mail e a palavra-passe](#password).
+
+</PostSection>
+
+<PostSection>
+
+## Abrir o formulário da conta
+
+Quando inicia o Meron sem nenhuma conta, escolha **Adicionar conta**. Para adicionar outra mais tarde:
+
+- **No computador:** escolha **Mais → Adicionar conta** na barra lateral ou na barra de título.
+- **No Android e no iOS:** abra o menu de navegação, toque em **Adicionar** por baixo das suas contas e depois em **Adicionar conta**.
+
+</PostSection>
+
+<PostSection id="browser">
+
+## Iniciar sessão no Gmail ou no Outlook
+
+1. No computador, abra o separador **OAuth**. No telemóvel, permaneça no separador **Email**.
+2. Escolha **Iniciar sessão com Google** ou **Iniciar sessão com Outlook**.
+3. Conclua o início de sessão na página do fornecedor. Se a Google apresentar as permissões com caixas de verificação, mantenha a do Gmail selecionada. Sem ela, o Meron não consegue ler nem enviar o seu correio.
+
+O Meron nunca vê a sua palavra-passe da Google ou da Microsoft. Se uma conta profissional ou escolar for recusada, a sua organização poderá ter de aprovar o Meron ou ativar o IMAP.
+
+</PostSection>
+
+<PostSection id="password">
+
+## Usar um endereço de e-mail e uma palavra-passe
+
+1. No computador, abra o separador **IMAP / SMTP**. No telemóvel, permaneça no separador **Email**.
+2. Introduza o seu endereço de e-mail. O Meron procura as definições do servidor quando sai do campo. No telemóvel, também pode tocar em **Encontre configurações de e-mail**.
+3. Introduza a sua palavra-passe, ou uma [palavra-passe de aplicação](#app-passwords) se o seu fornecedor o exigir.
+4. Introduza o seu nome em **Nome do remetente (correio de saída)**. Os destinatários veem-no nas suas mensagens.
+5. Escolha **Gravar conta** no computador ou **Adicionar conta** no telemóvel.
+
+Se o endereço pertencer à Google ou à Microsoft, use antes o início de sessão no navegador. Isto inclui muitos domínios personalizados alojados no Google Workspace ou no Microsoft 365.
+
+</PostSection>
+
+<PostSection id="app-passwords">
+
+## Palavras-passe de aplicação
+
+Alguns fornecedores não aceitam a sua palavra-passe normal em aplicações de correio. Crie uma palavra-passe de aplicação nas definições de segurança da sua conta e cole-a no campo **Palavra-passe** do Meron.
+
+- **iCloud:** [Conta Apple](https://account.apple.com/account/manage)
+- **Fastmail:** [Palavras-passe de aplicação](https://app.fastmail.com/settings/security/apppassword)
+- **Yahoo:** [Palavras-passe de aplicação](https://login.yahoo.com/account/security/app-passwords)
+- **AOL:** [Palavras-passe de aplicação](https://login.aol.com/account/security/app-passwords)
+
+O Yahoo não disponibiliza palavras-passe de aplicação em todas as contas. Se a sua não tiver essa opção, ainda não a pode ligar ao Meron. Pode seguir [esta questão no GitHub](https://github.com/nonbili/meron/issues/319) para saber novidades sobre o início de sessão do Yahoo no navegador.
+
+</PostSection>
+
+<PostSection>
+
+## Introduzir os servidores manualmente
+
+Se o Meron não conseguir encontrar as suas definições, preenche uma sugestão para que a verifique. Abra **Definições avançadas do servidor** e introduza os valores indicados nas páginas de ajuda do seu fornecedor.
+
+- **IMAP:** normalmente a porta `993` com **TLS**, ou `143` com **STARTTLS**.
+- **SMTP:** normalmente a porta `465` com **TLS**, ou `587` com **STARTTLS**.
+- **Nome de utilizador:** normalmente o seu endereço de e-mail completo.
+
+Escolha **Nenhuma** como segurança apenas quando o servidor é executado no seu próprio computador. Caso contrário, a sua palavra-passe e o seu correio circulam sem encriptação.
+
+</PostSection>
+
+<PostSection id="proton">
+
+## Proton Mail
+
+Instale o [Proton Mail Bridge](https://proton.me/mail/bridge) no mesmo computador que o Meron e inicie sessão nele. Depois, adicione o seu endereço Proton no Meron com o nome de utilizador e a palavra-passe que o Bridge apresenta, e não com a sua palavra-passe do Proton. O Meron preenche as portas habituais do Bridge. Se as suas forem diferentes, altere-as em **Definições avançadas do servidor**.
+
+</PostSection>
+
+<PostSection id="aliases">
+
+## Enviar a partir de outro endereço
+
+Se a sua conta tiver endereços adicionais, adicione-os como aliases:
+
+1. Abra **Definições** e selecione a conta.
+2. Em **Aliases**, escolha **Adicionar alias**.
+3. Introduza o endereço e, se quiser, um nome.
+
+Quando responde a correio enviado para um alias, o Meron responde a partir desse endereço.
+
+No computador, um alias também pode enviar através de um servidor diferente. Isto é útil quando o correio de outro endereço é reencaminhado para esta conta. Escolha o botão **Enviar através de** junto ao alias e selecione outra conta ou **Servidor SMTP próprio**.
+
+</PostSection>
+
+<PostSection id="problems">
+
+## Se não conseguir iniciar sessão
+
+### A palavra-passe é recusada
+
+Verifique se o seu fornecedor exige uma [palavra-passe de aplicação](#app-passwords). Alguns fornecedores também mantêm o IMAP desligado até que o ative nas definições do webmail. Se a palavra-passe estiver certa, verifique o nome de utilizador em **Definições avançadas do servidor**. Alguns servidores esperam algo diferente do seu endereço de e-mail completo.
+
+### O Gmail liga-se, mas depois mostra um erro de início de sessão
+
+Remova a conta do Meron e adicione-a novamente, mantendo a permissão do Gmail selecionada na página da Google. Se o erro voltar a aparecer, [comunique-o](https://github.com/nonbili/meron/issues) e indique a versão do Meron e o sistema operativo.
+
+### Uma conta indica que é necessário reconectar
+
+O Meron deixou de ter um início de sessão válido para a conta. Isto pode acontecer depois de alterar a palavra-passe ou de retirar o acesso ao Meron. No computador, abra a conta em **Definições** e escolha **Reconectar**. No telemóvel, abra a conta a partir do menu de navegação e toque em **Reconectar**.
+
+### O Meron não consegue verificar o certificado do servidor
+
+É normal com um certificado autoassinado, como o que o Proton Mail Bridge usa. Compare a impressão digital **SHA-256** com a que o seu servidor deveria ter e escolha **Confiar e continuar** apenas se coincidirem. Se isto acontecer com um fornecedor de correio público, não continue. Algo na sua rede pode estar a intercetar a ligação.
+
+### A ligação excede o tempo limite
+
+Verifique primeiro os nomes e as portas dos servidores. Depois, experimente outra rede, já que algumas bloqueiam as portas de correio. Se precisar de um proxy, configure-o em **Proxy** nas definições do Meron.
+
+</PostSection>

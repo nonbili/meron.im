@@ -1,0 +1,102 @@
+---
+title: "连接日历、任务和联系人"
+summary: "与 Google、Nextcloud、Fastmail、iCloud 及其他 CalDAV 或 CardDAV 服务器同步，也可以将所有内容只保存在你的设备上。"
+section: "日历与任务"
+order: 0
+---
+
+<PostSection>
+
+Meron 可以将你的日历、任务列表和通讯录与 Google 或任何支持 CalDAV 和 CardDAV 的服务器同步。Nextcloud、Fastmail 和 iCloud 都支持。你在 Meron 中所做的更改会保存到服务器，因此其他设备也会同步更新。
+
+你也可以什么都不连接。没有账户时，你的活动、任务和联系人会保留在设备上。
+
+<BlogImage
+  src="/screenshots/calendar.webp"
+  darkSrc="/screenshots/calendar-dark.webp"
+  alt="Meron 中看板旁边的日历侧边面板，显示小型月历和 7 天日程"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="calendars">
+
+## 连接日历
+
+打开<Strong>设置 → 日历与任务</Strong>。在<Strong>账户</Strong>下，使用以下任一方式：
+
+- <Strong>查找邮件账户的日历</Strong>会查找与你的某个邮件账户对应的日历服务器。请先尝试这种方式。
+- <Strong>使用 Google 登录</Strong>会连接 Google 日历。Google 会请求对你日历的完整访问权限，因为 Meron 需要它才能连接。
+- <Strong>添加账户</Strong>可让你自行输入 CalDAV 服务器、用户名和密码。
+
+然后选择要同步的日历。如果服务器上还有任务列表，它们也会显示在同一位置。
+
+iCloud 和 Fastmail 在这里需要使用[应用专用密码](/docs/add-account#app-passwords)，而不是普通密码。对于 Nextcloud 和其他自行托管的服务器，请输入服务器的地址，例如 `cloud.example.com`。
+
+你可以在<Strong>同步频率</Strong>中更改账户的同步间隔，或选择<Strong>立即同步</Strong>马上更新。
+
+### 无法编辑的日历
+
+有些共享日历是只读的。你可以在 Meron 中查看其中的活动，但不能更改。
+
+</PostSection>
+
+<PostSection>
+
+## 选择邀请的添加位置
+
+接受邀请后，Meron 会将活动添加到<Strong>已接受的邀请添加到</Strong>中所选的日历。选择一个已同步的日历，即可在其他设备上看到这些活动。
+
+如果想在答复之前就在日历中看到邀请，请开启<Strong>自动将邀请添加到日历</Strong>。在你回复之前，组织者不会收到通知。
+
+有关提醒的说明，请参阅[日历与任务提醒](/docs/reminders)。
+
+</PostSection>
+
+<PostSection id="contacts">
+
+## 连接通讯录
+
+1. 打开<Strong>联系人</Strong>。
+2. 打开顶部的菜单，选择<Strong>管理通讯录…</Strong>。
+3. 选择一个邮件账户，然后选择<Strong>查找通讯录</Strong>。如果要使用其他服务器，请选择<Strong>输入服务器</Strong>，并输入 CardDAV 地址、用户名和密码。
+
+如果是 Gmail 账户，Meron 会打开 Google 的登录页面，供你连接 Google 通讯录。
+
+</PostSection>
+
+<PostSection id="files">
+
+## 通过文件迁移活动和联系人
+
+你也可以不连接账户，直接迁移数据：
+
+- <Strong>日历：</Strong>在日历中，选择<Strong>导入 .ics…</Strong> 或<Strong>导出日历…</Strong>。
+- <Strong>联系人：</Strong>在<Strong>管理通讯录…</Strong> 中，选择<Strong>本地通讯录</Strong>下的<Strong>导入 vCard…</Strong> 或<Strong>导出 vCard…</Strong>。没有邮箱地址的联系人会被跳过。
+
+</PostSection>
+
+<PostSection>
+
+## 断开账户连接
+
+移除日历账户或断开通讯录连接，只会从此设备上删除相应的数据。服务器上的内容会全部保留。
+
+<Strong>删除日历</Strong>则不同。它会在服务器上删除该日历及其中的活动，你和所有与你共享该日历的人都将无法再看到它。
+
+</PostSection>
+
+<PostSection>
+
+## 如果有内容没有同步
+
+- <Strong>找不到服务器：</Strong>在服务商的帮助页面中查找 CalDAV 或 CardDAV 地址，然后自行输入。
+- <Strong>密码被拒绝：</Strong>如果服务商有要求，请使用应用专用密码。如果你最近更改过密码，请在日历账户上选择<Strong>更新密码</Strong>。
+- <Strong>Google 要求重新连接：</Strong>选择<Strong>重新连接</Strong>，并使用同一个 Google 账户登录。
+- <Strong>缺少活动：</Strong>请确认已在账户下选中这些活动所属的日历。
+
+只保留在你设备上的活动、任务和联系人会包含在[备份](/docs/backup-sync#backup)中。
+
+</PostSection>

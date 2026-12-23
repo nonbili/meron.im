@@ -1,0 +1,135 @@
+---
+title: "Lägg till ett e-postkonto"
+summary: "Anslut Gmail, Outlook, iCloud, Yahoo eller ett annat IMAP-konto, skicka från andra adresser och lös inloggningsproblem."
+section: "Konton"
+order: 0
+---
+
+<PostSection>
+
+Meron fungerar med Gmail, Outlook och alla leverantörer som erbjuder IMAP och SMTP. För de flesta konton behöver du bara din e-postadress och antingen en inloggning i webbläsaren eller ett lösenord.
+
+- **Gmail eller Google Workspace:** [logga in med Google](#browser).
+- **Outlook.com, Hotmail eller Microsoft 365:** [logga in med Outlook](#browser).
+- **iCloud, Fastmail, Yahoo eller AOL:** använd ett [applösenord](#app-passwords).
+- **Proton Mail:** använd [Proton Mail Bridge](#proton) på datorn.
+- **Exchange utan IMAP:** använd [DavMail](/docs/exchange-davmail) på datorn.
+- **Allt annat:** använd din [e-postadress och ditt lösenord](#password).
+
+</PostSection>
+
+<PostSection>
+
+## Öppna kontoformuläret
+
+När du startar Meron utan några konton väljer du **Lägg till konto**. Så här lägger du till ett till senare:
+
+- **På datorn:** välj **Mer → Lägg till konto** i sidofältet eller namnlisten.
+- **På Android och iOS:** öppna navigeringsmenyn, tryck på **Lägg till** under dina konton och sedan på **Lägg till konto**.
+
+</PostSection>
+
+<PostSection id="browser">
+
+## Logga in på Gmail eller Outlook
+
+1. På datorn öppnar du fliken **OAuth**. På mobilen stannar du på fliken **E-post**.
+2. Välj **Logga in med Google** eller **Logga in med Outlook**.
+3. Slutför inloggningen på leverantörens sida. Om Google listar behörigheter med kryssrutor ska den för Gmail vara markerad. Utan den kan Meron inte läsa eller skicka din e-post.
+
+Meron ser aldrig ditt Google- eller Microsoft-lösenord. Om ett jobb- eller skolkonto nekas kan din organisation behöva godkänna Meron eller slå på IMAP.
+
+</PostSection>
+
+<PostSection id="password">
+
+## Använd e-postadress och lösenord
+
+1. På datorn öppnar du fliken **IMAP / SMTP**. På mobilen stannar du på fliken **E-post**.
+2. Ange din e-postadress. Meron letar upp serverinställningarna när du lämnar fältet. På mobilen kan du också trycka på **Hitta e-postinställningar**.
+3. Ange ditt lösenord, eller ett [applösenord](#app-passwords) om din leverantör kräver det.
+4. Ange ditt namn under **Avsändarnamn (utgående e-post)**. Mottagarna ser det i dina meddelanden.
+5. Välj **Spara konto** på datorn eller **Lägg till konto** på mobilen.
+
+Om adressen hör till Google eller Microsoft loggar du in via webbläsaren i stället. Det gäller även många egna domäner som ligger hos Google Workspace eller Microsoft 365.
+
+</PostSection>
+
+<PostSection id="app-passwords">
+
+## Applösenord
+
+Vissa leverantörer godtar inte ditt vanliga lösenord i e-postappar. Skapa ett applösenord i kontots säkerhetsinställningar och klistra in det i fältet **Lösenord** i Meron.
+
+- **iCloud:** [Apple Account](https://account.apple.com/account/manage)
+- **Fastmail:** [Applösenord](https://app.fastmail.com/settings/security/apppassword)
+- **Yahoo:** [Applösenord](https://login.yahoo.com/account/security/app-passwords)
+- **AOL:** [Applösenord](https://login.aol.com/account/security/app-passwords)
+
+Yahoo erbjuder inte applösenord för alla konton. Om ditt konto saknar alternativet kan du inte ansluta det till Meron än. Du kan följa [det här ärendet](https://github.com/nonbili/meron/issues/319) för nyheter om Yahoo-inloggning via webbläsaren.
+
+</PostSection>
+
+<PostSection>
+
+## Ange servrarna själv
+
+Om Meron inte hittar dina inställningar fyller appen i en gissning som du får kontrollera. Öppna **Avancerade serverinställningar** och ange värdena från leverantörens hjälpsidor.
+
+- **IMAP:** oftast port `993` med **TLS**, eller `143` med **STARTTLS**.
+- **SMTP:** oftast port `465` med **TLS**, eller `587` med **STARTTLS**.
+- **Användarnamn:** oftast din fullständiga e-postadress.
+
+Välj bara **Ingen** för säkerhet när servern körs på din egen dator. Annars skickas ditt lösenord och din e-post okrypterat.
+
+</PostSection>
+
+<PostSection id="proton">
+
+## Proton Mail
+
+Installera [Proton Mail Bridge](https://proton.me/mail/bridge) på samma dator som Meron och logga in i Bridge. Lägg sedan till din Proton-adress i Meron med användarnamnet och lösenordet som Bridge visar, inte ditt Proton-lösenord. Meron fyller i de portar som Bridge brukar använda. Om dina är annorlunda ändrar du dem under **Avancerade serverinställningar**.
+
+</PostSection>
+
+<PostSection id="aliases">
+
+## Skicka från en annan adress
+
+Om ditt konto har fler adresser lägger du till dem som alias:
+
+1. Öppna **Inställningar** och välj kontot.
+2. Under **Aliaser** väljer du **Lägg till alias**.
+3. Ange adressen och, om du vill, ett namn.
+
+När du svarar på e-post som skickats till ett alias svarar Meron från den adressen.
+
+På datorn kan ett alias också skicka via en annan server. Det är praktiskt när e-post från en annan adress vidarebefordras till det här kontot. Välj knappen **Skicka via** bredvid aliaset och sedan ett annat konto eller **Egen SMTP-server**.
+
+</PostSection>
+
+<PostSection id="problems">
+
+## Om du inte kan logga in
+
+### Lösenordet nekas
+
+Kontrollera om din leverantör kräver ett [applösenord](#app-passwords). Hos vissa leverantörer är IMAP dessutom avstängt tills du slår på det i webbmejlens inställningar. Om lösenordet är rätt tittar du på användarnamnet under **Avancerade serverinställningar**. Några servrar förväntar sig något annat än din fullständiga e-postadress.
+
+### Gmail ansluter men visar sedan ett inloggningsfel
+
+Ta bort kontot från Meron och lägg till det igen, och låt Gmail-behörigheten vara markerad på Googles sida. Om felet kommer tillbaka [rapporterar du det](https://github.com/nonbili/meron/issues) och anger din Meron-version och ditt operativsystem.
+
+### Ett konto behöver återanslutas
+
+Meron har inte längre någon fungerande inloggning för kontot. Det kan hända när du har bytt lösenord eller dragit tillbaka Merons åtkomst. På datorn öppnar du kontot i **Inställningar** och väljer **Återanslut**. På mobilen öppnar du kontot från navigeringsmenyn och trycker på **Återanslut**.
+
+### Meron kan inte verifiera serverns certifikat
+
+Det är väntat med ett självsignerat certifikat, som det Proton Mail Bridge använder. Jämför **SHA-256**-fingeravtrycket med det som din server ska ha och välj **Lita på och fortsätt** bara om de stämmer överens. Om du ser det här hos en allmän e-postleverantör ska du inte fortsätta. Det kan vara något i ditt nätverk som avlyssnar anslutningen.
+
+### Anslutningen tar för lång tid och avbryts
+
+Kontrollera först servernamnen och portarna. Prova sedan ett annat nätverk, eftersom vissa blockerar e-postportar. Om du behöver en proxy anger du den under **Proxy** i Merons inställningar.
+
+</PostSection>

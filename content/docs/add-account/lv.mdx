@@ -1,0 +1,135 @@
+---
+title: "E-pasta konta pievienošana"
+summary: "Pievienojiet Gmail, Outlook, iCloud, Yahoo vai jebkuru IMAP kontu, sūtiet no citām adresēm un novērsiet pierakstīšanās problēmas."
+section: "Konti"
+order: 0
+---
+
+<PostSection>
+
+Meron darbojas ar Gmail, Outlook un jebkuru pakalpojumu sniedzēju, kas piedāvā IMAP un SMTP. Vairumam kontu ir vajadzīga tikai e-pasta adrese un pierakstīšanās pārlūkā vai parole.
+
+- **Gmail vai Google Workspace:** [pierakstieties ar Google](#browser).
+- **Outlook.com, Hotmail vai Microsoft 365:** [pierakstieties ar Outlook](#browser).
+- **iCloud, Fastmail, Yahoo vai AOL:** izmantojiet [lietotnes paroli](#app-passwords).
+- **Proton Mail:** datorā izmantojiet [Proton Mail Bridge](#proton).
+- **Exchange bez IMAP:** datorā izmantojiet [DavMail](/docs/exchange-davmail).
+- **Viss pārējais:** izmantojiet savu [e-pasta adresi un paroli](#password).
+
+</PostSection>
+
+<PostSection>
+
+## Konta veidlapas atvēršana
+
+Ja, palaižot Meron, tajā vēl nav neviena konta, izvēlieties **Pievienot kontu**. Lai vēlāk pievienotu vēl vienu:
+
+- **Datorā:** sānjoslā vai virsrakstjoslā izvēlieties **Vairāk → Pievienot kontu**.
+- **Android un iOS ierīcēs:** atveriet navigācijas izvēlni, zem saviem kontiem pieskarieties **Pievienot** un pēc tam **Pievienot kontu**.
+
+</PostSection>
+
+<PostSection id="browser">
+
+## Pierakstīšanās Gmail vai Outlook
+
+1. Datorā atveriet cilni **OAuth**. Mobilajā ierīcē palieciet cilnē **E-pasts**.
+2. Izvēlieties **Pierakstīties ar Google** vai **Pierakstīties ar Outlook**.
+3. Pabeidziet pierakstīšanos pakalpojumu sniedzēja lapā. Ja Google rāda atļauju sarakstu ar izvēles rūtiņām, atstājiet atzīmētu Gmail atļauju. Bez tās Meron nevar lasīt un sūtīt jūsu pastu.
+
+Meron nekad neredz jūsu Google vai Microsoft paroli. Ja darba vai skolas konts tiek noraidīts, iespējams, jūsu organizācijai ir jāapstiprina Meron vai jāieslēdz IMAP.
+
+</PostSection>
+
+<PostSection id="password">
+
+## E-pasta adreses un paroles izmantošana
+
+1. Datorā atveriet cilni **IMAP / SMTP**. Mobilajā ierīcē palieciet cilnē **E-pasts**.
+2. Ievadiet savu e-pasta adresi. Kad pametat lauku, Meron sameklē servera iestatījumus. Mobilajā ierīcē varat arī pieskarties **Atrodiet pasta iestatījumus**.
+3. Ievadiet paroli vai, ja to prasa pakalpojumu sniedzējs, [lietotnes paroli](#app-passwords).
+4. Laukā **Sūtītāja vārds (izejošajam pastam)** ievadiet savu vārdu. Saņēmēji to redz jūsu ziņojumos.
+5. Datorā izvēlieties **Saglabāt kontu**, bet mobilajā ierīcē — **Pievienot kontu**.
+
+Ja adrese pieder Google vai Microsoft, izmantojiet pierakstīšanos pārlūkā. Tas attiecas arī uz daudziem pielāgotiem domēniem, ko mitina Google Workspace vai Microsoft 365.
+
+</PostSection>
+
+<PostSection id="app-passwords">
+
+## Lietotņu paroles
+
+Daži pakalpojumu sniedzēji pasta lietotnēs nepieņem parasto paroli. Izveidojiet lietotnes paroli sava konta drošības iestatījumos un ielīmējiet to Meron laukā **Parole**.
+
+- **iCloud:** [Apple konts](https://account.apple.com/account/manage)
+- **Fastmail:** [Lietotņu paroles](https://app.fastmail.com/settings/security/apppassword)
+- **Yahoo:** [Lietotņu paroles](https://login.yahoo.com/account/security/app-passwords)
+- **AOL:** [Lietotņu paroles](https://login.aol.com/account/security/app-passwords)
+
+Yahoo nepiedāvā lietotņu paroles visiem kontiem. Ja jūsu kontā šīs iespējas nav, pagaidām to nevar pievienot Meron. Jaunumiem par Yahoo pierakstīšanos pārlūkā varat sekot [šajā pieteikumā](https://github.com/nonbili/meron/issues/319).
+
+</PostSection>
+
+<PostSection>
+
+## Serveru ievadīšana pašam
+
+Ja Meron neatrod jūsu iestatījumus, tas aizpilda laukus ar minējumu, kas jums jāpārbauda. Atveriet **Papildu servera iestatījumi** un ievadiet vērtības no pakalpojumu sniedzēja palīdzības lapām.
+
+- **IMAP:** parasti ports `993` ar **TLS** vai `143` ar **STARTTLS**.
+- **SMTP:** parasti ports `465` ar **TLS** vai `587` ar **STARTTLS**.
+- **Lietotājvārds:** parasti jūsu pilnā e-pasta adrese.
+
+Drošības iestatījumā izvēlieties **Nav** tikai tad, ja serveris darbojas jūsu datorā. Citādi jūsu parole un pasts tiek pārsūtīti nešifrēti.
+
+</PostSection>
+
+<PostSection id="proton">
+
+## Proton Mail
+
+Instalējiet [Proton Mail Bridge](https://proton.me/mail/bridge) tajā pašā datorā, kurā ir Meron, un pierakstieties tajā. Pēc tam pievienojiet Meron savu Proton adresi ar lietotājvārdu un paroli, ko rāda Bridge, nevis ar savu Proton paroli. Meron aizpilda Bridge parastos portus. Ja jums tie atšķiras, nomainiet tos sadaļā **Papildu servera iestatījumi**.
+
+</PostSection>
+
+<PostSection id="aliases">
+
+## Sūtīšana no citas adreses
+
+Ja jūsu kontam ir papildu adreses, pievienojiet tās kā aizstājvārdus:
+
+1. Atveriet **Iestatījumi** un atlasiet kontu.
+2. Sadaļā **Aizstājvārdi** izvēlieties **Pievienot aizstājvārdu**.
+3. Ievadiet adresi un, ja vēlaties, vārdu.
+
+Kad atbildat uz pastu, kas nosūtīts uz aizstājvārdu, Meron atbildi sūta no šīs adreses.
+
+Datorā aizstājvārds var sūtīt arī caur citu serveri. Tas noder, ja uz šo kontu tiek pārsūtīts pasts no citas adreses. Izvēlieties pogu **Sūtīt caur** blakus aizstājvārdam un pēc tam atlasiet citu kontu vai **Savs SMTP serveris**.
+
+</PostSection>
+
+<PostSection id="problems">
+
+## Ja nevarat pierakstīties
+
+### Parole tiek noraidīta
+
+Pārbaudiet, vai pakalpojumu sniedzējs prasa [lietotnes paroli](#app-passwords). Pie dažiem pakalpojumu sniedzējiem arī IMAP ir izslēgts, līdz to ieslēdzat tīmekļa pasta iestatījumos. Ja parole ir pareiza, pārbaudiet lietotājvārdu sadaļā **Papildu servera iestatījumi**. Daži serveri gaida kaut ko citu, nevis pilno e-pasta adresi.
+
+### Gmail izveido savienojumu, bet pēc tam rāda pierakstīšanās kļūdu
+
+Noņemiet kontu no Meron un pievienojiet to vēlreiz, Google lapā atstājot atzīmētu Gmail atļauju. Ja kļūda atkārtojas, [ziņojiet par to](https://github.com/nonbili/meron/issues), norādot Meron versiju un operētājsistēmu.
+
+### Pie konta norādīts, ka tas jāpieslēdz vēlreiz
+
+Meron vairs nav derīgas pierakstīšanās šim kontam. Tā var notikt pēc paroles maiņas vai Meron piekļuves atsaukšanas. Datorā atveriet kontu sadaļā **Iestatījumi** un izvēlieties **Pieslēgt vēlreiz**. Mobilajā ierīcē atveriet kontu no navigācijas izvēlnes un pieskarieties **Pieslēgt vēlreiz**.
+
+### Meron nevar pārbaudīt servera sertifikātu
+
+Tas ir gaidāms, ja sertifikāts ir pašparakstīts, kā tas, ko izmanto Proton Mail Bridge. Salīdziniet **SHA-256** kontrolnospiedumu ar to, kādam jābūt jūsu serverim, un izvēlieties **Uzticēties un turpināt** tikai tad, ja tie sakrīt. Ja to redzat, lietojot publisku pasta pakalpojumu, neturpiniet. Iespējams, kaut kas jūsu tīklā pārtver savienojumu.
+
+### Savienojumam iestājas noildze
+
+Vispirms pārbaudiet serveru nosaukumus un portus. Pēc tam izmēģiniet citu tīklu, jo daži tīkli bloķē pasta portus. Ja jums vajadzīgs starpniekserveris, norādiet to Meron iestatījumos sadaļā **Starpniekserveris**.
+
+</PostSection>

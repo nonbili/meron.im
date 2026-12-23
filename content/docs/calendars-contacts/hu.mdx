@@ -1,0 +1,102 @@
+---
+title: "Naptárak, feladatok és névjegyek összekapcsolása"
+summary: "Szinkronizálj a Google-lel, a Nextclouddal, a Fastmaillel, az iClouddal és más CalDAV- vagy CardDAV-kiszolgálókkal, vagy tarts mindent az eszközödön."
+section: "Naptár és feladatok"
+order: 0
+---
+
+<PostSection>
+
+A Meron a Google-lel vagy bármely CalDAV-ot és CardDAV-ot támogató kiszolgálóval tudja szinkronizálni a naptáraidat, a feladatlistáidat és a névjegyzékeidet. Ilyen a Nextcloud, a Fastmail és az iCloud is. A Meronban végzett módosításaidat a kiszolgáló is elmenti, így a többi eszközödre is eljutnak.
+
+Nem kell semmit összekapcsolnod. Fiók nélkül az eseményeid, a feladataid és a névjegyeid az eszközödön maradnak.
+
+<BlogImage
+  src="/screenshots/calendar.webp"
+  darkSrc="/screenshots/calendar-dark.webp"
+  alt="A naptár oldalpanelje a Meronban egy Kanban-tábla mellett, kis havi nézettel és 7 napos programmal"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="calendars">
+
+## Naptár összekapcsolása
+
+Nyisd meg a **Beállítások → Naptárak és feladatok** részt. A **Fiókok** alatt használd ezek egyikét:
+
+- A **Naptárak keresése egy levelezési fiókhoz** olyan naptárkiszolgálót keres, amely valamelyik levelezőfiókodhoz tartozik. Először ezt próbáld meg.
+- A **Bejelentkezés ezzel: Google** a Google Naptárt kapcsolja össze. A Google teljes hozzáférést kér a naptáraidhoz, mert a Meronnak erre van szüksége a kapcsolódáshoz.
+- A **Fiók hozzáadása** lehetőségnél magad adhatod meg a CalDAV-kiszolgálót, a felhasználónevet és a jelszót.
+
+Ezután válaszd ki, mely naptárakat szeretnéd szinkronizálni. Ha a kiszolgálón feladatlisták is vannak, ugyanitt jelennek meg.
+
+Az iCloudhoz és a Fastmailhez itt [alkalmazásjelszó](/docs/add-account#app-passwords) kell, nem a szokásos jelszavad. A Nextcloudnál és más, saját üzemeltetésű kiszolgálóknál a kiszolgáló címét add meg, például `cloud.example.com`.
+
+A **Szinkronizálás ennyi időnként** beállítással módosíthatod, milyen gyakran szinkronizálódjon egy fiók, a **Szinkronizálás most** lehetőséggel pedig azonnal frissítheted.
+
+### Nem szerkeszthető naptárak
+
+Egyes megosztott naptárak csak olvashatók. Az eseményeiket láthatod a Meronban, de nem módosíthatod.
+
+</PostSection>
+
+<PostSection>
+
+## Hová kerüljenek a meghívók?
+
+Amikor elfogadsz egy meghívót, a Meron az **Elfogadott meghívók hozzáadása ide** beállításnál megadott naptárhoz adja hozzá az eseményt. Válassz szinkronizált naptárt, ha ezeket az eseményeket a többi eszközödön is látni szeretnéd.
+
+Ha már a válaszadás előtt látni szeretnéd a meghívókat a naptáradban, kapcsold be a **Meghívók automatikus hozzáadása a naptárhoz** beállítást. A szervező erről nem értesül, amíg nem válaszolsz.
+
+Az értesítésekről a [Naptár- és feladatemlékeztetők](/docs/reminders) oldalon olvashatsz.
+
+</PostSection>
+
+<PostSection id="contacts">
+
+## Névjegyzék összekapcsolása
+
+1. Nyisd meg a **Névjegyek** részt.
+2. Nyisd meg a felül lévő menüt, és válaszd a **Névjegyzékek kezelése…** lehetőséget.
+3. Válassz ki egy levelezőfiókot, majd a **Névjegyzék keresése** lehetőséget. Más kiszolgálóhoz válaszd a **Kiszolgáló megadása** lehetőséget, és írd be a CardDAV-címét, a felhasználónevet és a jelszót.
+
+Gmail-fióknál a Meron megnyitja a Google bejelentkezési oldalát, hogy összekapcsolhasd a Google Címtárat.
+
+</PostSection>
+
+<PostSection id="files">
+
+## Események és névjegyek átvitele fájlokkal
+
+Fiók összekapcsolása nélkül is átvihetsz adatokat:
+
+- **Naptárak:** a naptárban válaszd a **.ics fájl importálása…** vagy a **Naptár exportálása…** lehetőséget.
+- **Névjegyek:** a **Névjegyzékek kezelése…** ablakban, a **Helyi névjegyzék** alatt válaszd a **vCard-fájl importálása…** vagy a **vCard-fájl exportálása…** lehetőséget. Az e-mail-cím nélküli névjegyek kimaradnak.
+
+</PostSection>
+
+<PostSection>
+
+## Fiók leválasztása
+
+Ha eltávolítasz egy naptárfiókot, vagy leválasztasz egy névjegyzéket, az adatai csak erről az eszközről törlődnek. A kiszolgálón minden megmarad.
+
+A **Naptár törlése** más. A kiszolgálóról törli a naptárt és az eseményeit, nálad és mindenkinél, akivel megosztottad.
+
+</PostSection>
+
+<PostSection>
+
+## Ha valami nem szinkronizálódik
+
+- **Nem található kiszolgáló:** keresd meg a CalDAV- vagy CardDAV-címet a szolgáltatód súgóoldalain, majd add meg kézzel.
+- **A kiszolgáló elutasítja a jelszót:** használj alkalmazásjelszót, ha a szolgáltatód azt kéri. Ha nemrég megváltoztattad a jelszavadat, válaszd a naptárfióknál a **Jelszó frissítése** lehetőséget.
+- **A Google újrakapcsolódást kér:** válaszd az **Újrakapcsolódás** lehetőséget, és jelentkezz be ugyanazzal a Google-fiókkal.
+- **Hiányoznak események:** ellenőrizd, hogy a naptáruk ki van-e választva a fiók alatt.
+
+Az eszközödön maradó események, feladatok és névjegyek bekerülnek a [biztonsági mentésekbe](/docs/backup-sync#backup).
+
+</PostSection>

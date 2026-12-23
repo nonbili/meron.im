@@ -1,0 +1,102 @@
+---
+title: "Ligar calendários, tarefas e contactos"
+summary: "Sincronize com o Google, o Nextcloud, o Fastmail, o iCloud e outros servidores CalDAV ou CardDAV, ou mantenha tudo no seu dispositivo."
+section: "Calendário e tarefas"
+order: 0
+---
+
+<PostSection>
+
+O Meron pode sincronizar os seus calendários, listas de tarefas e livros de endereços com o Google ou com qualquer servidor compatível com CalDAV e CardDAV. É o caso do Nextcloud, do Fastmail e do iCloud. As alterações que faz no Meron são guardadas no servidor, por isso chegam também aos seus outros dispositivos.
+
+Não é obrigatório ligar nada. Sem uma conta, os seus eventos, tarefas e contactos ficam no seu dispositivo.
+
+<BlogImage
+  src="/screenshots/calendar.webp"
+  darkSrc="/screenshots/calendar-dark.webp"
+  alt="Painel lateral do calendário no Meron ao lado de um quadro Kanban, com uma pequena grelha mensal e uma agenda de 7 dias"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="calendars">
+
+## Ligar um calendário
+
+Abra **Definições → Calendários e tarefas**. Em **Contas**, use uma destas opções:
+
+- **Procurar calendários de uma conta de e-mail** procura um servidor de calendário associado a uma das suas contas de correio. Experimente esta primeiro.
+- **Iniciar sessão com Google** liga o Calendário Google. A Google pede acesso total aos seus calendários, porque o Meron precisa dele para se ligar.
+- **Adicionar conta** permite-lhe introduzir manualmente um servidor CalDAV, um nome de utilizador e uma palavra-passe.
+
+Depois, escolha os calendários que quer sincronizar. Se o servidor também tiver listas de tarefas, estas aparecem no mesmo local.
+
+O iCloud e o Fastmail precisam aqui de uma [palavra-passe de aplicação](/docs/add-account#app-passwords), e não da sua palavra-passe normal. No caso do Nextcloud e de outros servidores que aloje, introduza o endereço do servidor, como `cloud.example.com`.
+
+Pode alterar a frequência de sincronização de uma conta em **Sincronizar a cada**, ou escolher **Sincronizar agora** para a atualizar de imediato.
+
+### Calendários que não pode editar
+
+Alguns calendários partilhados são só de leitura. Pode ver os respetivos eventos no Meron, mas não alterá-los.
+
+</PostSection>
+
+<PostSection>
+
+## Escolher para onde vão os convites
+
+Quando aceita um convite, o Meron adiciona o evento ao calendário indicado em **Adicionar convites aceites a**. Escolha um calendário sincronizado para ver estes eventos nos seus outros dispositivos.
+
+Para ver os convites no seu calendário antes de responder, ative **Adicionar convites ao calendário automaticamente**. O organizador não é informado até que responda.
+
+Para saber mais sobre os alertas, consulte [Lembretes de calendário e tarefas](/docs/reminders).
+
+</PostSection>
+
+<PostSection id="contacts">
+
+## Ligar um livro de endereços
+
+1. Abra **Contactos**.
+2. Abra o menu no topo e escolha **Gerir livros de endereços…**.
+3. Selecione uma conta de correio e escolha **Procurar livro de endereços**. Para outro servidor, escolha **Introduzir servidor** e escreva o endereço CardDAV, o nome de utilizador e a palavra-passe.
+
+Para uma conta Gmail, o Meron abre a página de início de sessão da Google para que possa ligar os Contactos Google.
+
+</PostSection>
+
+<PostSection id="files">
+
+## Mover eventos e contactos com ficheiros
+
+Também pode mover dados sem ligar uma conta:
+
+- **Calendários:** no calendário, escolha **Importar .ics…** ou **Exportar calendário…**.
+- **Contactos:** em **Gerir livros de endereços…**, escolha **Importar vCard…** ou **Exportar vCard…** em **Livro de endereços local**. Os contactos sem endereço de e-mail são ignorados.
+
+</PostSection>
+
+<PostSection>
+
+## Desligar uma conta
+
+Remover uma conta de calendário ou desligar um livro de endereços elimina os respetivos dados apenas deste dispositivo. O servidor mantém tudo.
+
+**Eliminar calendário** é diferente. Elimina o calendário e os seus eventos no servidor, para si e para todas as pessoas com quem o partilha.
+
+</PostSection>
+
+<PostSection>
+
+## Se algo não sincronizar
+
+- **Nenhum servidor é encontrado:** procure o endereço CalDAV ou CardDAV nas páginas de ajuda do seu fornecedor e introduza-o manualmente.
+- **A palavra-passe é recusada:** use uma palavra-passe de aplicação se o seu fornecedor o exigir. Se alterou a palavra-passe recentemente, escolha **Atualizar palavra-passe** na conta de calendário.
+- **A Google pede-lhe que volte a ligar a conta:** escolha **Reconectar** e inicie sessão com a mesma conta Google.
+- **Faltam eventos:** verifique se o respetivo calendário está selecionado na conta.
+
+Os eventos, as tarefas e os contactos que ficam no seu dispositivo são incluídos nas [cópias de segurança](/docs/backup-sync#backup).
+
+</PostSection>

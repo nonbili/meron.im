@@ -1,0 +1,111 @@
+---
+title: "Email terenkripsi dengan OpenPGP"
+summary: "Aktifkan enkripsi ujung ke ujung, dapatkan dan verifikasi kunci kontak Anda, dan jaga keamanan kunci Anda sendiri."
+section: "Email"
+order: 3
+---
+
+<PostSection>
+
+Dengan OpenPGP, hanya Anda dan orang yang Anda kirimi yang dapat membaca pesan. Penyedia email Anda tidak bisa. OpenPGP dapat digunakan dengan aplikasi OpenPGP lain, seperti Thunderbird, GnuPG, dan Delta Chat, serta tersedia di Meron untuk desktop, Android, dan iOS.
+
+Enkripsi mencakup pesan, lampiran, dan subjeknya. Penyedia Anda tetap dapat melihat kepada siapa dan kapan Anda mengirim pesan.
+
+Setiap orang memiliki kunci yang terdiri dari dua bagian. **Kunci publik** Anda bagikan agar orang lain dapat mengenkripsi email untuk Anda. **Kunci rahasia** Anda simpan sendiri, karena kunci inilah yang membuka email tersebut.
+
+</PostSection>
+
+<PostSection id="turn-on">
+
+## Mengaktifkan enkripsi
+
+1. Buka **Pengaturan** dan pilih akun email Anda.
+2. Di bawah **Email terenkripsi**, aktifkan **Enkripsi ujung-ke-ujung**.
+3. Pilih **Buat kunci baru**, atau **Gunakan kunci saya yang sudah ada…** jika aplikasi lain sudah memiliki kunci untuk alamat ini.
+
+Untuk memakai kunci yang sudah ada, ekspor kunci itu dari aplikasi lain beserta bagian rahasianya. Meron menerima file kunci dari GnuPG dan Thunderbird, serta cadangan dari OpenKeychain. Meron meminta frasa sandi atau kode cadangan satu kali. Kunci yang disimpan di kunci keamanan atau kartu pintar tidak berfungsi di Meron.
+
+**Setelah itu, cadangkan kunci rahasia Anda.** Jika kunci ini hilang, tidak ada yang dapat memulihkan email yang dienkripsi dengannya. Lihat [Menjaga keamanan kunci Anda](#backup).
+
+</PostSection>
+
+<PostSection id="keys">
+
+## Mendapatkan kunci kontak Anda
+
+Anda memerlukan kunci setiap penerima sebelum dapat mengirim pesan terenkripsi. Meron mengumpulkan kunci dengan tiga cara:
+
+- **Dari email mereka.** Saat seseorang yang menggunakan OpenPGP mengirimi Anda email, Meron biasanya menemukan kunci mereka di pesan itu dan menyimpannya. Meron membagikan kunci Anda dengan cara yang sama di email yang Anda kirim.
+- **Dengan mencarinya.** Di jendela penulisan, klik gembok untuk mencari kunci yang belum ada. Secara default, Meron bertanya ke domain email penerima sendiri dan keys.openpgp.org. Server-server itu jadi mengetahui alamat yang Anda cari.
+- **Dari file.** Buka **Pengaturan → Email terenkripsi** dan pilih **Impor dari file…**.
+
+</PostSection>
+
+<PostSection>
+
+## Mengirim pesan terenkripsi
+
+Gembok di jendela penulisan menunjukkan apakah pesan akan dienkripsi. Meron mengaktifkannya sendiri jika memiliki kunci untuk setiap penerima, dan Anda dapat menonaktifkannya untuk satu pesan. Jika ingin memilih sendiri setiap kali, nonaktifkan **Enkripsi jika setiap penerima memiliki kunci** di **Pengaturan → Email terenkripsi**.
+
+- Pesan terenkripsi selalu ditandatangani, sehingga penerima dapat memeriksa bahwa pesan itu berasal dari Anda.
+- Balasan untuk email terenkripsi juga dienkripsi. Jika Anda menonaktifkannya untuk suatu balasan, Meron tidak menyertakan teks kutipan.
+- Jika salah satu penerima tidak memiliki kunci, Meron tidak dapat mengenkripsi pesan. Hapus penerima itu atau nonaktifkan enkripsi.
+
+Untuk menandatangani email Anda yang lain juga, aktifkan **Tandatangani email yang tidak dienkripsi** di pengaturan akun. Beberapa aplikasi email menampilkan tanda tangan sebagai lampiran.
+
+</PostSection>
+
+<PostSection id="verify">
+
+## Memverifikasi kunci kontak
+
+Kunci baru berstatus **Diketahui**. Artinya, Meron pernah melihatnya, bukan berarti kunci itu terbukti milik kontak Anda. Untuk email sensitif, verifikasi kuncinya:
+
+1. Pilih ikon gembok atau tanda tangan pada salah satu pesan mereka, lalu pilih untuk memverifikasi kuncinya. Anda juga dapat menemukan kunci itu di **Pengaturan → Email terenkripsi**.
+2. Bandingkan sidik jari dengan kontak Anda secara langsung, lewat telepon, atau di aplikasi perpesanan yang sudah Anda percayai. Jangan membandingkannya lewat email, karena pesan palsu akan mendatangkan balasan palsu.
+3. Jika cocok, pilih **Tandai sebagai terverifikasi**.
+
+Meron memberi tahu Anda jika kunci sebuah kontak berubah. Sering kali ini berarti perangkat atau aplikasi baru, tetapi bisa juga itu kunci milik orang lain. Verifikasi kunci baru sebelum Anda mengirim hal yang sensitif.
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Menjaga keamanan kunci Anda
+
+Simpan salinan kunci rahasia Anda di tempat selain perangkat ini. Ada dua cara:
+
+- **Ekspor kuncinya.** Di pengaturan akun, pilih **Ekspor** di samping **Kunci rahasia** dan buat frasa sandi minimal 8 karakter. Aplikasi OpenPGP lain juga dapat membuka file ini.
+- **Sertakan dalam cadangan Meron.** [Ekspor cadangan](/docs/backup-sync#backup) dengan **Sertakan kata sandi akun** diaktifkan. Cadangan tanpa kata sandi tidak memuat kunci rahasia Anda.
+
+Siapa pun yang memiliki file itu beserta frasa sandinya dapat membaca email terenkripsi Anda dan menandatangani atas nama Anda. Jangan mengirimkannya lewat email.
+
+### Membaca email terenkripsi di perangkat lain
+
+Setiap perangkat memerlukan kunci rahasia Anda. Ekspor kunci itu dan pilih **Gunakan kunci saya yang sudah ada…** di perangkat lain. Jika Anda menggunakan [sinkronisasi perangkat](/docs/backup-sync#sync), sebagai gantinya Anda dapat mengaktifkan **Kunci OpenPGP milik sendiri** di kedua perangkat.
+
+### Mengganti kunci atau menonaktifkan enkripsi
+
+**Ganti kunci** membuat atau mengimpor kunci baru dan tetap menyimpan yang lama, sehingga email Anda sebelumnya tetap dapat dibaca. Menonaktifkan **Enkripsi ujung-ke-ujung** juga tidak menghapus kunci Anda.
+
+**Hapus kunci** berbeda. Email yang dienkripsi dengan kunci itu tidak dapat dibuka lagi, kecuali Anda memiliki salinannya.
+
+</PostSection>
+
+<PostSection>
+
+## Jika pesan tidak dapat dibuka
+
+- **“Pesan ini dienkripsi ke kunci yang tidak dimiliki Meron”:** pengirim menggunakan kunci lain, sering kali kunci dari aplikasi yang dulu Anda pakai. Ekspor kunci itu dari aplikasi tersebut dan impor di pengaturan akun.
+- **“Pesan ini telah diubah setelah dikirim, atau rusak”:** Meron tidak menampilkan isinya karena tidak dapat dipercaya. Minta pengirim untuk mengirimkannya lagi.
+- **“Sebagian dari pesan ini dienkripsi”:** Meron tidak membuka email yang mencampur bagian terenkripsi dan tidak terenkripsi, karena penyerang pernah memanfaatkannya untuk mencuri teks terenkripsi.
+
+</PostSection>
+
+<PostSection>
+
+## Yang tidak dicakup enkripsi
+
+Meron menyimpan email yang sudah didekripsi di basis datanya yang terenkripsi di perangkat Anda, sehingga Anda dapat mencarinya dan melihatnya di notifikasi. Orang yang memakai perangkat Anda saat tidak terkunci dapat membacanya. [Asisten AI](/docs/mcp) yang Anda izinkan untuk membaca akun tersebut juga dapat membacanya.
+
+</PostSection>

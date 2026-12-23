@@ -1,0 +1,71 @@
+---
+title: "Linux'ta anahtarlık hataları"
+summary: "Meron verilerini açamadığında görülen “the keychain holds no store key” ve “encrypted with a different key” hatalarını giderin."
+section: "Sorun giderme"
+order: 2
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Meron, bilgisayarınızda sakladığı e-postaları şifreler. Bu verilerin anahtarı, GNOME Keyring veya KWallet gibi sistem anahtarlığınızda bulunur. Meron anahtarı alamazsa verilerinizi açamaz ve şu hatalardan birini görebilirsiniz:
+
+```text
+the keychain holds no store key for the existing encrypted store
+```
+
+```text
+meron.db is encrypted with a different key
+```
+
+E-postalarınız hâlâ sağlayıcınızın sunucusundadır. Meron'un dosyalarını henüz silmeyin, çünkü anahtarlığın kilidini açmak sorunu çoğu zaman çözer.
+
+</PostSection>
+
+<PostSection>
+
+## Anahtarlığınızın kilidini açın
+
+Anahtarlığın kilidi genellikle oturum açmak için şifrenizi yazdığınızda açılır. Parmak iziyle veya güvenlik anahtarıyla oturum açıyorsanız ya da bilgisayarınız otomatik olarak oturum açıyorsa kilitli kalabilir.
+
+1. Meron'dan, sistem tepsisi dahil, tamamen çıkın.
+2. Oturumu kapatın, ardından şifrenizle yeniden oturum açın. Anahtarlığın kilidini **Parolalar ve Anahtarlar** veya **KWalletManager** gibi bir uygulamada da açabilirsiniz.
+3. Meron'u başlatın. Sisteminiz anahtarlık şifresini sorarsa girin.
+
+Meron'u da güncelleyin. 0.5.3'ten önceki sürümler, siz anahtarlığın kilidini açmaya fırsat bulamadan denemeyi bırakabiliyordu.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Anahtar kaybolduysa
+
+Anahtarlığınızı sıfırladıysanız veya değiştirdiyseniz anahtar kaybolmuş olabilir. Eski anahtarlığın yedeği varsa geri yükleyin. Yoksa Meron'un yeni verilerle baştan başlaması gerekir.
+
+**Bu işlem kurulumunuzu Meron'dan kaldırır.** Hesaplarınızı yeniden eklemeniz veya bir [yedeği](/docs/backup-sync#backup) geri yüklemeniz gerekir. **Yerel klasörler** içindeki e-postalar, [bu e-postaların bir yedeği](/docs/backup-sync#local-folders) yoksa eski anahtar olmadan açılamaz. Aynı durum [gizli OpenPGP anahtarları](/docs/openpgp#backup) için de geçerlidir.
+
+Meron'dan çıkın; eski anahtarı ileride bulma ihtimalinize karşı veri klasörünü silmek yerine yeniden adlandırın.
+
+Flatpak için:
+
+```sh
+mv ~/.var/app/jp.nonbili.meron/config/meron \
+  ~/.var/app/jp.nonbili.meron/config/meron-old
+```
+
+Diğer kurulumlar için:
+
+```sh
+mv ~/.config/meron ~/.config/meron-old
+```
+
+Meron'u başlatın, ardından yedeğinizi geri yükleyin veya hesaplarınızı ekleyin.
+
+</PostSection>
+
+<PostSection>
+
+## Sorun tekrarlanıyorsa
+
+Meron sürümünüzü, onu nasıl kurduğunuzu, Linux dağıtımınızı, masaüstü ortamınızı ve nasıl oturum açtığınızı belirterek [sorunu bildirin](https://github.com/nonbili/meron/issues/new). Hatanın tamamını ekleyin, ancak önce kişisel bilgileri çıkarın.
+
+</PostSection>

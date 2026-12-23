@@ -1,0 +1,135 @@
+---
+title: "E-mail-fiók hozzáadása"
+summary: "Kapcsolj össze Gmail-, Outlook-, iCloud-, Yahoo- vagy bármilyen IMAP-fiókot a Meronnal, küldj más címekről, és hárítsd el a bejelentkezési problémákat."
+section: "Fiókok"
+order: 0
+---
+
+<PostSection>
+
+A Meron a Gmaillel, az Outlookkal és minden olyan szolgáltatóval működik, amely IMAP-ot és SMTP-t kínál. A legtöbb fiókhoz csak az e-mail-címedre van szükséged, valamint böngészős bejelentkezésre vagy jelszóra.
+
+- **Gmail vagy Google Workspace:** [jelentkezz be a Google-lel](#browser).
+- **Outlook.com, Hotmail vagy Microsoft 365:** [jelentkezz be az Outlookkal](#browser).
+- **iCloud, Fastmail, Yahoo vagy AOL:** használj [alkalmazásjelszót](#app-passwords).
+- **Proton Mail:** asztali gépen használd a [Proton Mail Bridge-et](#proton).
+- **Exchange IMAP nélkül:** asztali gépen használd a [DavMailt](/docs/exchange-davmail).
+- **Bármi más:** használd az [e-mail-címedet és a jelszavadat](#password).
+
+</PostSection>
+
+<PostSection>
+
+## A fiók űrlapjának megnyitása
+
+Ha a Meront úgy indítod el, hogy még nincs benne fiók, válaszd a **Fiók hozzáadása** lehetőséget. Ha később szeretnél újabbat hozzáadni:
+
+- **Asztali gépen:** válaszd a **Továbbiak → Fiók hozzáadása** lehetőséget az oldalsávon vagy a címsorban.
+- **Androidon és iOS-en:** nyisd meg a navigációs menüt, koppints a fiókjaid alatt a **Hozzáadás**, majd a **Fiók hozzáadása** lehetőségre.
+
+</PostSection>
+
+<PostSection id="browser">
+
+## Bejelentkezés a Gmailbe vagy az Outlookba
+
+1. Asztali gépen nyisd meg az **OAuth** lapot. Mobilon maradj a **Levelek** lapon.
+2. Válaszd a **Bejelentkezés ezzel: Google** vagy a **Bejelentkezés ezzel: Outlook** lehetőséget.
+3. Fejezd be a bejelentkezést a szolgáltató oldalán. Ha a Google jelölőnégyzetekkel sorolja fel az engedélyeket, hagyd bejelölve a Gmailre vonatkozót. A Meron enélkül nem tudja olvasni és küldeni a leveleidet.
+
+A Meron soha nem látja a Google- vagy Microsoft-jelszavadat. Ha egy munkahelyi vagy iskolai fiókot a rendszer elutasít, lehet, hogy a szervezetednek jóvá kell hagynia a Meront, vagy be kell kapcsolnia az IMAP-ot.
+
+</PostSection>
+
+<PostSection id="password">
+
+## E-mail-cím és jelszó használata
+
+1. Asztali gépen nyisd meg az **IMAP / SMTP** lapot. Mobilon maradj a **Levelek** lapon.
+2. Add meg az e-mail-címedet. Amikor kilépsz a mezőből, a Meron megkeresi a kiszolgáló beállításait. Mobilon a **Levelezési beállítások keresése** gombra is koppinthatsz.
+3. Add meg a jelszavadat, vagy ha a szolgáltatód azt kéri, egy [alkalmazásjelszót](#app-passwords).
+4. Írd be a nevedet a **Feladónév (kimenő levelek)** mezőbe. A címzettek ezt látják az üzeneteiden.
+5. Asztali gépen válaszd a **Fiók mentése**, mobilon a **Fiók hozzáadása** gombot.
+
+Ha a cím a Google-höz vagy a Microsofthoz tartozik, használd inkább a böngészős bejelentkezést. Ez sok olyan saját domainre is igaz, amelyet a Google Workspace vagy a Microsoft 365 szolgál ki.
+
+</PostSection>
+
+<PostSection id="app-passwords">
+
+## Alkalmazásjelszavak
+
+Egyes szolgáltatók nem fogadják el a szokásos jelszavadat a levelezőalkalmazásokban. Hozz létre egy alkalmazásjelszót a fiókod biztonsági beállításaiban, majd illeszd be a Meron **Jelszó** mezőjébe.
+
+- **iCloud:** [Apple-fiók](https://account.apple.com/account/manage)
+- **Fastmail:** [Alkalmazásjelszavak](https://app.fastmail.com/settings/security/apppassword)
+- **Yahoo:** [Alkalmazásjelszavak](https://login.yahoo.com/account/security/app-passwords)
+- **AOL:** [Alkalmazásjelszavak](https://login.aol.com/account/security/app-passwords)
+
+A Yahoo nem minden fióknál kínál alkalmazásjelszót. Ha a tiédnél nincs ilyen lehetőség, a fiókot egyelőre nem tudod összekapcsolni a Meronnal. A böngészős Yahoo-bejelentkezés fejleményeit [ebben a hibajegyben](https://github.com/nonbili/meron/issues/319) követheted.
+
+</PostSection>
+
+<PostSection>
+
+## A kiszolgálók kézi megadása
+
+Ha a Meron nem találja a beállításaidat, kitölti a mezőket feltételezett értékekkel, amelyeket neked kell ellenőrizned. Nyisd meg a **Speciális kiszolgálóbeállítások** részt, és írd be a szolgáltatód súgóoldalain szereplő értékeket.
+
+- **IMAP:** általában a `993`-as port **TLS** titkosítással, vagy a `143`-as **STARTTLS** titkosítással.
+- **SMTP:** általában a `465`-ös port **TLS** titkosítással, vagy az `587`-es **STARTTLS** titkosítással.
+- **Felhasználónév:** általában a teljes e-mail-címed.
+
+A titkosításnál csak akkor válaszd a **Nincs** lehetőséget, ha a kiszolgáló a saját számítógépeden fut. Máskülönben a jelszavad és a leveleid titkosítatlanul utaznak.
+
+</PostSection>
+
+<PostSection id="proton">
+
+## Proton Mail
+
+Telepítsd a [Proton Mail Bridge-et](https://proton.me/mail/bridge) ugyanarra a számítógépre, amelyen a Meron fut, és jelentkezz be benne. Ezután add hozzá a Proton-címedet a Meronhoz azzal a felhasználónévvel és jelszóval, amelyet a Bridge mutat, ne a Proton-jelszavaddal. A Meron kitölti a Bridge szokásos portjait. Ha nálad mások a portok, módosítsd őket a **Speciális kiszolgálóbeállítások** részben.
+
+</PostSection>
+
+<PostSection id="aliases">
+
+## Küldés másik címről
+
+Ha a fiókodhoz további címek is tartoznak, add hozzá őket álnévként:
+
+1. Nyisd meg a **Beállítások** ablakot, és válaszd ki a fiókot.
+2. Az **Álnevek** alatt válaszd az **Álnév hozzáadása** lehetőséget.
+3. Add meg a címet, és ha szeretnéd, egy nevet is.
+
+Ha egy álnévre érkezett levélre válaszolsz, a Meron arról a címről küldi a választ.
+
+Asztali gépen egy álnév másik kiszolgálón keresztül is küldhet. Ez akkor hasznos, ha egy másik cím leveleit ebbe a fiókba továbbítod. Válaszd az álnév melletti **Küldés ezen keresztül** gombot, majd egy másik fiókot vagy a **Saját SMTP-kiszolgáló** lehetőséget.
+
+</PostSection>
+
+<PostSection id="problems">
+
+## Ha nem tudsz bejelentkezni
+
+### A kiszolgáló elutasítja a jelszót
+
+Nézd meg, hogy a szolgáltatód [alkalmazásjelszót](#app-passwords) kér-e. Egyes szolgáltatóknál az IMAP is ki van kapcsolva, amíg a webes felület beállításaiban be nem kapcsolod. Ha a jelszó helyes, ellenőrizd a felhasználónevet a **Speciális kiszolgálóbeállítások** részben. Néhány kiszolgáló nem a teljes e-mail-címedet várja.
+
+### A Gmail kapcsolódik, majd bejelentkezési hibát mutat
+
+Távolítsd el a fiókot a Meronból, majd add hozzá újra úgy, hogy a Google oldalán bejelölve hagyod a Gmail-engedélyt. Ha a hiba visszatér, [jelentsd be](https://github.com/nonbili/meron/issues), és írd meg a Meron verzióját és az operációs rendszeredet.
+
+### Egy fiók azt jelzi, hogy újra kell kapcsolódni
+
+A Meronnak már nincs működő bejelentkezése ehhez a fiókhoz. Ez előfordulhat, ha megváltoztattad a jelszavadat, vagy visszavontad a Meron hozzáférését. Asztali gépen nyisd meg a fiókot a **Beállítások** ablakban, és válaszd az **Újrakapcsolódás** lehetőséget. Mobilon nyisd meg a fiókot a navigációs menüből, és koppints az **Újrakapcsolódás** gombra.
+
+### A Meron nem tudja ellenőrizni a kiszolgáló tanúsítványát
+
+Önaláírt tanúsítványnál, amilyet például a Proton Mail Bridge használ, ez várható. Hasonlítsd össze az **SHA-256** ujjlenyomatot azzal, amellyel a kiszolgálódnak rendelkeznie kell, és csak akkor válaszd a **Megbízom benne és folytatom** gombot, ha egyeznek. Ha nyilvános levelezőszolgáltatónál látod ezt, ne folytasd. Lehet, hogy valami lehallgatja a kapcsolatot a hálózatodon.
+
+### A kapcsolat időtúllépés miatt megszakad
+
+Először ellenőrizd a kiszolgálók nevét és a portokat. Ezután próbálj meg egy másik hálózatot, mert némelyik letiltja a levelezési portokat. Ha proxyra van szükséged, a Meron beállításaiban, a **Proxy** résznél adhatod meg.
+
+</PostSection>

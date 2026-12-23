@@ -1,0 +1,71 @@
+---
+title: "Nyckelringsfel på Linux"
+summary: "Åtgärda ”the keychain holds no store key” och ”encrypted with a different key” när Meron inte kan öppna sina data."
+section: "Felsökning"
+order: 2
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Meron krypterar den e-post som lagras på din dator. Nyckeln till dessa data finns i systemets nyckelring, till exempel GNOME Keyring eller KWallet. Om Meron inte kommer åt nyckeln går det inte att öppna dina data, och du kan få se något av de här felen:
+
+```text
+the keychain holds no store key for the existing encrypted store
+```
+
+```text
+meron.db is encrypted with a different key
+```
+
+Din e-post finns kvar på leverantörens server. Ta inte bort Merons filer än, eftersom det ofta räcker att låsa upp nyckelringen för att lösa problemet.
+
+</PostSection>
+
+<PostSection>
+
+## Lås upp nyckelringen
+
+Nyckelringen låses oftast upp när du skriver ditt lösenord för att logga in. Den kan förbli låst om du loggar in med fingeravtryck eller en säkerhetsnyckel, eller om datorn loggar in automatiskt.
+
+1. Avsluta Meron helt, även från systemfältet.
+2. Logga ut och logga sedan in igen med ditt lösenord. Du kan också låsa upp nyckelringen i en app som **Lösenord och nycklar** eller **KWalletManager**.
+3. Starta Meron. Om systemet frågar efter nyckelringens lösenord anger du det.
+
+Uppdatera även Meron. Versioner före 0.5.3 kunde ge upp innan du hann låsa upp nyckelringen.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Om nyckeln är borta
+
+Om du har nollställt eller bytt ut din nyckelring kan nyckeln vara förlorad. Om du har en säkerhetskopia av den gamla nyckelringen återställer du den. Annars måste Meron börja om med nya data.
+
+**Det här tar bort dina konton och inställningar från Meron.** Du behöver lägga till dina konton igen eller återställa en [säkerhetskopia](/docs/backup-sync#backup). E-post i **Lokala mappar** går inte att öppna utan den gamla nyckeln, om du inte har [en säkerhetskopia av den](/docs/backup-sync#local-folders). Detsamma gäller [hemliga OpenPGP-nycklar](/docs/openpgp#backup).
+
+Avsluta Meron och byt sedan namn på appens datamapp i stället för att ta bort den, ifall du hittar den gamla nyckeln senare.
+
+För Flatpak:
+
+```sh
+mv ~/.var/app/jp.nonbili.meron/config/meron \
+  ~/.var/app/jp.nonbili.meron/config/meron-old
+```
+
+För andra installationer:
+
+```sh
+mv ~/.config/meron ~/.config/meron-old
+```
+
+Starta Meron och återställ sedan din säkerhetskopia eller lägg till dina konton.
+
+</PostSection>
+
+<PostSection>
+
+## Om det fortsätter att hända
+
+[Rapportera problemet](https://github.com/nonbili/meron/issues/new) och ange din Meron-version, hur du installerade appen, din Linux-distribution, din skrivbordsmiljö och hur du loggar in. Ta med hela felmeddelandet, men ta först bort alla personuppgifter.
+
+</PostSection>

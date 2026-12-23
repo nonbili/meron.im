@@ -1,0 +1,123 @@
+---
+title: "A beállításaid mentése és szinkronizálása"
+summary: "Mentsd fájlba a fiókjaidat és a beállításaidat, tarts szinkronban több eszközt, és készíts biztonsági mentést a Helyi mappákról."
+section: "Fiókok"
+order: 2
+---
+
+<PostSection>
+
+A Meron kétféleképpen tudja átvinni a fiókjaidat és a beállításaidat egy másik eszközre:
+
+- **[A biztonsági mentés fájlja](#backup)** egy adott pillanat másolata. Akkor használd, ha új eszközre váltasz, vagy egy hiba után helyre kell állítanod mindent.
+- **[Az eszközszinkronizálás](#sync)** több eszközt tart összhangban, miközben módosításokat végzel.
+
+Egyik sem tartalmazza a kiszolgálón lévő leveleidet, mert azokat minden eszköz újra letölti. A **Helyi mappák** levelei csak a számítógépeden léteznek, és [külön biztonsági mentést](#local-folders) igényelnek.
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Biztonsági mentés fájlba
+
+1. Nyisd meg a **Beállítások → Általános** részt, és keresd meg az **Adatok** szakaszt.
+2. Asztali gépen válaszd a(z) **Biztonsági mentési fájl** melletti **Exportálás** gombot. Mobilon koppints a(z) **Biztonsági mentés exportálása** elemre.
+3. Kapcsold be a **Fiókjelszavak belefoglalása** beállítást, ha azt szeretnéd, hogy a helyreállított fiókok újbóli bejelentkezés nélkül kapcsolódjanak.
+4. Adj meg egy jelmondatot. Ha a jelszavakat is belefoglalod, kötelező, egyébként nem.
+
+A biztonsági mentés a fiókjaidat, az RSS-hírcsatornáidat, a szabályaidat, a címkéidet és a beállításaidat tartalmazza. Benne vannak azok a feladatok, naptáresemények és névjegyek is, amelyeket csak ez az eszköz tárol.
+
+A [titkos OpenPGP-kulcsaid](/docs/openpgp#backup) csak akkor kerülnek bele, ha bekapcsolod a **Fiókjelszavak belefoglalása** beállítást. Nélkülük a helyreállított eszköz nem tudja elolvasni a titkosított leveleidet.
+
+Tartsd a jelmondatot biztonságos helyen. Ha elfelejted, senki sem tudja megnyitni a mentést.
+
+### Biztonsági mentés helyreállítása
+
+Nyisd meg a **Beállítások → Általános → Adatok** részt. Asztali gépen válaszd a(z) **Biztonsági mentési fájl** melletti **Helyreállítás** gombot. Mobilon koppints a(z) **Biztonsági mentés helyreállítása** elemre. Ezután jelöld ki a fájlt. Az asztali gépen készült mentést telefonon is helyreállíthatod, és fordítva. Az eszközön már meglévő fiókok nem változnak. Előfordulhat, hogy a helyreállított téma és nyelv csak a Meron újraindítása után jelenik meg.
+
+</PostSection>
+
+<PostSection id="local-folders">
+
+## A Helyi mappák biztonsági mentése
+
+Azok a levelek, amelyeket asztali gépen a **Helyi mappák** közé helyezel át, lekerülnek a kiszolgálóról, így lehet, hogy az egyetlen példányuk a számítógépeden van. Sem a biztonsági mentés fájlja, sem az eszközszinkronizálás nem tartalmazza őket.
+
+1. Nyisd meg a **Beállítások** ablakot, és válaszd a **Helyi mappák** lehetőséget.
+2. A **Biztonsági mentés exportálása** mellett válaszd a **Mentés** gombot.
+3. Adj meg egy jelmondatot, és tárold a fájlt egy másik meghajtón vagy eszközön.
+
+Ezt rendszeresen ismételd meg. A levelek visszaállításához ugyanitt válaszd a **Helyreállítás** lehetőséget. A már meglévő üzeneteket a Meron kihagyja.
+
+</PostSection>
+
+<PostSection id="sync">
+
+## Eszközök szinkronban tartása
+
+Az eszközszinkronizáláshoz nincs szükség Meron-fiókra. Az eszközeid egy általad választott tárhelyen keresztül osztanak meg egymással titkosított adatokat:
+
+- **A WebDAV** asztali gépen, Androidon és iOS-en működik. Használj egy kiszolgálót, például a Nextcloudot.
+- **A szinkronizált mappa** csak számítógépek között működik, például Syncthinggel, Dropboxszal vagy iCloud Drive-val.
+
+A tárhelyszolgáltató nem tudja elolvasni az adatokat.
+
+### Az első eszköz beállítása
+
+1. Nyisd meg a **Beállítások → Speciális → Szinkronizálás** részt.
+2. Asztali gépen a **Tárhely** alatt válaszd a **Mappa** vagy a **WebDAV** lehetőséget. Jelöld ki a mappát, vagy add meg a WebDAV-címedet, a felhasználónevedet és a jelszavadat.
+3. Kapcsold be az **Eszköz szinkronizálása** beállítást.
+
+### Újabb eszköz hozzáadása
+
+1. Az első eszközön válaszd az **Eszköz hozzáadása** lehetőséget. Hagyd nyitva a Meront, amíg a másik eszköz nem csatlakozott.
+2. Az új eszközön nyisd meg a **Beállítások → Speciális → Szinkronizálás** részt, és válaszd a **Csatlakozás szinkronizálási csoporthoz** lehetőséget.
+3. Illeszd be a csatlakozási kódot, vagy telefonon olvasd be a QR-kódot.
+4. Ha szinkronizált mappát használsz, az új számítógépen is ugyanazt a mappát jelöld ki.
+
+Ha a csatlakozási kódba a WebDAV-jelszót is belefoglalod, mindenki megkapja a jelszót, aki látja a kódot.
+
+</PostSection>
+
+<PostSection>
+
+## Mit szinkronizáljon a Meron?
+
+Minden eszköznek saját beállításai vannak a **Mit szinkronizáljon ezen az eszközön** alatt. Egy elem csak azok között az eszközök között szinkronizálódik, amelyeken be van kapcsolva.
+
+A legtöbb elem kezdettől be van kapcsolva, köztük a levelezőfiókok, a szabályok, az RSS-hírcsatornák, a feladatok és az alkalmazásbeállítások. Ez a három ki van kapcsolva, amíg be nem kapcsolod:
+
+- **Jelszavak**: a beírt levelezési, naptár- és névjegyjelszavaidat szinkronizálja. Enélkül minden eszközön újra meg kell adnod őket.
+- **Saját OpenPGP-kulcsok**: a titkos kulcsaidat szinkronizálja, így minden eszköz el tudja olvasni a titkosított leveleidet.
+- **Megjelenés**: a témát, a betűtípusokat, a szövegméretet és az elrendezést szinkronizálja.
+
+A Google- és Outlook-bejelentkezések soha nem szinkronizálódnak. Az új eszközön nyisd meg a fiókot a **Beállítások** ablakban, és a beállítás befejezéséhez válaszd a **Bejelentkezés** lehetőséget.
+
+Ha csak néhány fiókot szeretnél szinkronizálni, a **Fiókok** alatt válaszd a **Kiválasztott fiókok** lehetőséget. A később hozzáadott fiókok a saját eszközükön maradnak, amíg ki nem választod őket.
+
+### Továbbítási szabályok
+
+Ha a szabályok szinkronizálódnak, minden szabály szerinti továbbítást egyetlen eszköz küld el, így minden üzenet csak egyszer lesz továbbítva. Ezt a **Továbbító eszköz** alatt választhatod ki. Olyat válassz, amely általában be van kapcsolva.
+
+</PostSection>
+
+<PostSection>
+
+## Fiók vagy eszköz eltávolítása
+
+Ha eltávolítasz egy szinkronizált fiókot, a Meron megkérdezi, hogy mindenhonnan vagy csak erről az eszközről távolítsa-e el.
+
+Ha elveszítesz egy eszközt, válaszd mellette az **Eltávolítás** lehetőséget az eszközök listájában. Az ezután szinkronizált adatokat már nem tudja elolvasni, de amit korábban letöltött, az megmarad rajta. Változtasd meg a WebDAV-kiszolgálód vagy a megosztott mappád jelszavát, valamint minden levelezési jelszót, amelyet szinkronizáltál.
+
+</PostSection>
+
+<PostSection>
+
+## Ha a szinkronizálás nem működik
+
+- **Egy eszköz megerősítésre vár:** nyisd meg a Meront egy olyan eszközön, amely már a csoport tagja.
+- **A Meron elutasítja a csatlakozási kódot:** a kódok lejárnak, ezért hozz létre egy újat. A szinkronizált mappához készült kód telefonon nem működik. Ilyenkor WebDAV-val állítsd be a csoportot.
+- **A mappa nem található:** ellenőrizd, hogy fut-e a Dropbox, a Syncthing vagy a másik szinkronizáló alkalmazásod, és hogy a mappa nem került-e máshová.
+- **Egy elem nem jelenik meg:** ellenőrizd, hogy mindkét eszközön be van-e kapcsolva a **Mit szinkronizáljon ezen az eszközön** alatt.
+
+</PostSection>

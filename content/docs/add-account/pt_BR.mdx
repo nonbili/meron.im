@@ -1,0 +1,135 @@
+---
+title: "Adicionar uma conta de e-mail"
+summary: "Conecte Gmail, Outlook, iCloud, Yahoo ou qualquer conta IMAP, envie de outros endereços e resolva problemas de login."
+section: "Contas"
+order: 0
+---
+
+<PostSection>
+
+O Meron funciona com o Gmail, o Outlook e qualquer provedor que ofereça IMAP e SMTP. Na maioria das contas, você só precisa do seu endereço de e-mail e de um login pelo navegador ou de uma senha.
+
+- **Gmail ou Google Workspace:** [entre com o Google](#browser).
+- **Outlook.com, Hotmail ou Microsoft 365:** [entre com o Outlook](#browser).
+- **iCloud, Fastmail, Yahoo ou AOL:** use uma [senha de app](#app-passwords).
+- **Proton Mail:** use o [Proton Mail Bridge](#proton) no desktop.
+- **Exchange sem IMAP:** use o [DavMail](/docs/exchange-davmail) no desktop.
+- **Qualquer outra conta:** use seu [endereço de e-mail e sua senha](#password).
+
+</PostSection>
+
+<PostSection>
+
+## Abrir o formulário da conta
+
+Ao iniciar o Meron sem nenhuma conta, escolha **Adicionar conta**. Para adicionar outra depois:
+
+- **No desktop:** escolha **Mais → Adicionar conta** na barra lateral ou na barra de título.
+- **No Android e no iOS:** abra a gaveta de navegação, toque em **Adicionar** abaixo das suas contas e depois em **Adicionar conta**.
+
+</PostSection>
+
+<PostSection id="browser">
+
+## Entrar no Gmail ou no Outlook
+
+1. No desktop, abra a aba **OAuth**. No celular, continue na aba **E-mail**.
+2. Escolha **Entrar com Google** ou **Entrar com Outlook**.
+3. Conclua o login na página do provedor. Se o Google listar as permissões com caixas de seleção, mantenha a do Gmail marcada. Sem ela, o Meron não consegue ler nem enviar seus e-mails.
+
+O Meron nunca vê sua senha do Google ou da Microsoft. Se uma conta corporativa ou escolar for recusada, talvez sua organização precise aprovar o Meron ou ativar o IMAP.
+
+</PostSection>
+
+<PostSection id="password">
+
+## Usar um endereço de e-mail e uma senha
+
+1. No desktop, abra a aba **IMAP / SMTP**. No celular, continue na aba **E-mail**.
+2. Digite seu endereço de e-mail. O Meron procura as configurações do servidor quando você sai do campo. No celular, você também pode tocar em **Encontre configurações de e-mail**.
+3. Digite sua senha, ou uma [senha de app](#app-passwords) se o seu provedor exigir.
+4. Digite seu nome em **Nome do remetente (e-mails enviados)**. Os destinatários veem esse nome nas suas mensagens.
+5. Escolha **Salvar Conta** no desktop ou **Adicionar conta** no celular.
+
+Se o endereço for do Google ou da Microsoft, use o login pelo navegador. Isso inclui muitos domínios personalizados hospedados no Google Workspace ou no Microsoft 365.
+
+</PostSection>
+
+<PostSection id="app-passwords">
+
+## Senhas de app
+
+Alguns provedores não aceitam sua senha normal em aplicativos de e-mail. Crie uma senha de app nas configurações de segurança da sua conta e cole-a no campo **Senha** do Meron.
+
+- **iCloud:** [Conta Apple](https://account.apple.com/account/manage)
+- **Fastmail:** [Senhas de app](https://app.fastmail.com/settings/security/apppassword)
+- **Yahoo:** [Senhas de app](https://login.yahoo.com/account/security/app-passwords)
+- **AOL:** [Senhas de app](https://login.aol.com/account/security/app-passwords)
+
+O Yahoo não oferece senhas de app em todas as contas. Se a sua não tiver essa opção, ainda não dá para conectá-la ao Meron. Você pode acompanhar [esta issue](https://github.com/nonbili/meron/issues/319) para saber das novidades sobre o login do Yahoo pelo navegador.
+
+</PostSection>
+
+<PostSection>
+
+## Informar os servidores manualmente
+
+Se o Meron não encontrar suas configurações, ele preenche uma sugestão para você conferir. Abra **Configurações avançadas do servidor** e digite os valores indicados nas páginas de ajuda do seu provedor.
+
+- **IMAP:** geralmente porta `993` com **TLS**, ou `143` com **STARTTLS**.
+- **SMTP:** geralmente porta `465` com **TLS**, ou `587` com **STARTTLS**.
+- **Nome de usuário:** geralmente seu endereço de e-mail completo.
+
+Escolha **Nenhuma** como segurança somente quando o servidor roda no seu próprio computador. Caso contrário, sua senha e seus e-mails trafegam sem criptografia.
+
+</PostSection>
+
+<PostSection id="proton">
+
+## Proton Mail
+
+Instale o [Proton Mail Bridge](https://proton.me/mail/bridge) no mesmo computador que o Meron e entre nele. Depois, adicione seu endereço Proton no Meron com o nome de usuário e a senha que o Bridge mostra, e não com a sua senha do Proton. O Meron preenche as portas padrão do Bridge. Se as suas forem diferentes, altere-as em **Configurações avançadas do servidor**.
+
+</PostSection>
+
+<PostSection id="aliases">
+
+## Enviar de outro endereço
+
+Se a sua conta tiver endereços extras, adicione-os como aliases:
+
+1. Abra **Configurações** e selecione a conta.
+2. Em **Aliases**, escolha **Adicionar alias**.
+3. Digite o endereço e, se quiser, um nome.
+
+Quando você responde a um e-mail enviado para um alias, o Meron responde usando esse endereço.
+
+No desktop, um alias também pode enviar por um servidor diferente. Isso ajuda quando os e-mails de outro endereço são encaminhados para esta conta. Escolha o botão **Enviar via** ao lado do alias e selecione outra conta ou **Servidor SMTP próprio**.
+
+</PostSection>
+
+<PostSection id="problems">
+
+## Se você não conseguir entrar
+
+### A senha é recusada
+
+Verifique se o seu provedor exige uma [senha de app](#app-passwords). Alguns provedores também deixam o IMAP desativado até que você o ative nas configurações do webmail. Se a senha estiver certa, confira o nome de usuário em **Configurações avançadas do servidor**. Alguns servidores esperam algo diferente do seu endereço de e-mail completo.
+
+### O Gmail conecta e depois mostra um erro de login
+
+Remova a conta do Meron e adicione-a de novo, mantendo a permissão do Gmail marcada na página do Google. Se o erro voltar, [relate o problema](https://github.com/nonbili/meron/issues) e informe a versão do Meron e o sistema operacional.
+
+### Uma conta avisa que precisa ser reconectada
+
+O Meron não tem mais um login válido para a conta. Isso pode acontecer depois que você altera a senha ou revoga o acesso do Meron. No desktop, abra a conta em **Configurações** e escolha **Reconectar**. No celular, abra a conta pela gaveta de navegação e toque em **Reconectar**.
+
+### O Meron não consegue verificar o certificado do servidor
+
+Isso é esperado com um certificado autoassinado, como o que o Proton Mail Bridge usa. Compare a impressão digital **SHA-256** com a que o seu servidor deveria ter e escolha **Confiar e continuar** somente se forem iguais. Se isso acontecer com um provedor de e-mail público, não continue. Algo na sua rede pode estar interceptando a conexão.
+
+### O tempo da conexão se esgota
+
+Primeiro, confira os nomes e as portas dos servidores. Depois, tente outra rede, já que algumas bloqueiam portas de e-mail. Se você precisar de um proxy, configure-o em **Proxy** nas configurações do Meron.
+
+</PostSection>

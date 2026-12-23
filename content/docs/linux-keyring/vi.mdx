@@ -1,0 +1,71 @@
+---
+title: "Lỗi chùm khóa trên Linux"
+summary: "Khắc phục lỗi “the keychain holds no store key” và “encrypted with a different key” khi Meron không thể mở dữ liệu của mình."
+section: "Khắc phục sự cố"
+order: 2
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Meron mã hóa thư được lưu trên máy tính của bạn. Khóa mở dữ liệu đó nằm trong chùm khóa (keyring) của hệ thống, chẳng hạn GNOME Keyring hoặc KWallet. Nếu không lấy được khóa, Meron không thể mở dữ liệu, và bạn có thể thấy một trong các lỗi sau:
+
+```text
+the keychain holds no store key for the existing encrypted store
+```
+
+```text
+meron.db is encrypted with a different key
+```
+
+Thư của bạn vẫn còn trên máy chủ của nhà cung cấp. Đừng vội xóa các tệp của Meron, vì mở khóa chùm khóa thường sẽ khắc phục được sự cố.
+
+</PostSection>
+
+<PostSection>
+
+## Mở khóa chùm khóa
+
+Chùm khóa thường được mở khóa khi bạn nhập mật khẩu để đăng nhập. Nó có thể vẫn bị khóa nếu bạn đăng nhập bằng vân tay hoặc khóa bảo mật, hoặc nếu máy tính tự động đăng nhập.
+
+1. Thoát hoàn toàn Meron, kể cả khỏi khay hệ thống.
+2. Đăng xuất, rồi đăng nhập lại bằng mật khẩu của bạn. Bạn cũng có thể mở khóa chùm khóa trong một ứng dụng như **Mật khẩu và Chìa khóa** hoặc **KWalletManager**.
+3. Mở Meron. Nếu hệ thống hỏi mật khẩu chùm khóa, hãy nhập mật khẩu đó.
+
+Hãy cập nhật cả Meron. Các phiên bản trước 0.5.3 có thể bỏ cuộc trước khi bạn kịp mở khóa chùm khóa.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Nếu khóa không còn
+
+Nếu bạn đã đặt lại hoặc thay chùm khóa, khóa có thể đã mất. Nếu bạn có bản sao lưu của chùm khóa cũ, hãy khôi phục nó. Nếu không, Meron cần bắt đầu lại với dữ liệu mới.
+
+**Việc này xóa thiết lập của bạn khỏi Meron.** Bạn sẽ cần thêm lại các tài khoản hoặc khôi phục [bản sao lưu](/docs/backup-sync#backup). Thư trong **Thư mục cục bộ** không thể mở được nếu không có khóa cũ, trừ khi bạn có [bản sao lưu của thư đó](/docs/backup-sync#local-folders). Điều này cũng đúng với [khóa bí mật OpenPGP](/docs/openpgp#backup).
+
+Thoát Meron, rồi đổi tên thư mục dữ liệu thay vì xóa, phòng khi sau này bạn tìm lại được khóa cũ.
+
+Với Flatpak:
+
+```sh
+mv ~/.var/app/jp.nonbili.meron/config/meron \
+  ~/.var/app/jp.nonbili.meron/config/meron-old
+```
+
+Với các cách cài đặt khác:
+
+```sh
+mv ~/.config/meron ~/.config/meron-old
+```
+
+Mở Meron, rồi khôi phục bản sao lưu hoặc thêm các tài khoản của bạn.
+
+</PostSection>
+
+<PostSection>
+
+## Nếu lỗi vẫn tiếp diễn
+
+[Báo cáo sự cố](https://github.com/nonbili/meron/issues/new) kèm theo phiên bản Meron, cách bạn cài đặt, bản phân phối Linux, môi trường máy tính và cách bạn đăng nhập. Hãy gửi kèm toàn bộ thông báo lỗi, và xóa mọi thông tin cá nhân trước khi gửi.
+
+</PostSection>

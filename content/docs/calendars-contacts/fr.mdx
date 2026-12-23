@@ -1,0 +1,102 @@
+---
+title: "Connecter des calendriers, des tâches et des contacts"
+summary: "Synchronisez avec Google, Nextcloud, Fastmail, iCloud et d’autres serveurs CalDAV ou CardDAV, ou gardez tout sur votre appareil."
+section: "Calendrier et tâches"
+order: 0
+---
+
+<PostSection>
+
+Meron peut synchroniser vos calendriers, listes de tâches et carnets d’adresses avec Google ou avec tout serveur prenant en charge CalDAV et CardDAV. C’est le cas de Nextcloud, Fastmail et iCloud. Les modifications que vous faites dans Meron sont enregistrées sur le serveur : vos autres appareils les reçoivent donc aussi.
+
+Vous n’êtes pas obligé de connecter quoi que ce soit. Sans compte, vos événements, tâches et contacts restent sur votre appareil.
+
+<BlogImage
+  src="/screenshots/calendar.webp"
+  darkSrc="/screenshots/calendar-dark.webp"
+  alt="Panneau latéral du calendrier dans Meron à côté d’un tableau Kanban, avec une petite grille mensuelle et un agenda sur 7 jours"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="calendars">
+
+## Connecter un calendrier
+
+Ouvrez **Paramètres → Calendriers et tâches**. Sous **Comptes**, utilisez l’une de ces options :
+
+- **Rechercher les agendas d’un compte de messagerie** recherche un serveur de calendrier associé à l’un de vos comptes de messagerie. Commencez par cette option.
+- **Se connecter avec Google** connecte Google Agenda. Google demande un accès complet à vos calendriers, car Meron en a besoin pour se connecter.
+- **Ajouter un compte** vous permet de saisir vous-même un serveur CalDAV, un nom d’utilisateur et un mot de passe.
+
+Choisissez ensuite les calendriers à synchroniser. Si le serveur contient aussi des listes de tâches, elles apparaissent au même endroit.
+
+iCloud et Fastmail exigent ici un [mot de passe d’application](/docs/add-account#app-passwords), et non votre mot de passe habituel. Pour Nextcloud et les autres serveurs que vous hébergez, saisissez l’adresse du serveur, par exemple `cloud.example.com`.
+
+Vous pouvez modifier la fréquence de synchronisation d’un compte sous **Synchroniser**, ou choisir **Synchroniser maintenant** pour le mettre à jour immédiatement.
+
+### Calendriers que vous ne pouvez pas modifier
+
+Certains calendriers partagés sont en lecture seule. Vous pouvez voir leurs événements dans Meron, mais pas les modifier.
+
+</PostSection>
+
+<PostSection>
+
+## Choisir où vont les invitations
+
+Lorsque vous acceptez une invitation, Meron ajoute l’événement au calendrier indiqué sous **Ajouter les invitations acceptées à**. Choisissez un calendrier synchronisé pour voir ces événements sur vos autres appareils.
+
+Pour voir les invitations dans votre calendrier avant d’y répondre, activez **Ajouter automatiquement les invitations au calendrier**. L’organisateur n’est pas informé tant que vous n’avez pas répondu.
+
+Pour les alertes, consultez [Rappels de calendrier et de tâches](/docs/reminders).
+
+</PostSection>
+
+<PostSection id="contacts">
+
+## Connecter un carnet d’adresses
+
+1. Ouvrez **Contacts**.
+2. Ouvrez le menu en haut et choisissez **Gérer les carnets d’adresses…**.
+3. Sélectionnez un compte de messagerie et choisissez **Trouver le carnet d’adresses**. Pour un autre serveur, choisissez **Saisir un serveur** et indiquez son adresse CardDAV, votre nom d’utilisateur et votre mot de passe.
+
+Pour un compte Gmail, Meron ouvre la page de connexion de Google afin que vous puissiez connecter Google Contacts.
+
+</PostSection>
+
+<PostSection id="files">
+
+## Transférer des événements et des contacts avec des fichiers
+
+Vous pouvez aussi transférer des données sans connecter de compte :
+
+- **Calendriers** : dans le calendrier, choisissez **Importer .ics…** ou **Exporter le calendrier…**.
+- **Contacts** : dans **Gérer les carnets d’adresses…**, choisissez **Importer une vCard…** ou **Exporter en vCard…** sous **Carnet d’adresses local**. Les contacts sans adresse e-mail sont ignorés.
+
+</PostSection>
+
+<PostSection>
+
+## Déconnecter un compte
+
+Supprimer un compte de calendrier ou déconnecter un carnet d’adresses efface ses données de cet appareil uniquement. Le serveur conserve tout.
+
+**Supprimer le calendrier** est différent. Cette action supprime le calendrier et ses événements sur le serveur, pour vous et pour toutes les personnes avec qui vous le partagez.
+
+</PostSection>
+
+<PostSection>
+
+## Si quelque chose ne se synchronise pas
+
+- **Aucun serveur n’est trouvé** : cherchez l’adresse CalDAV ou CardDAV dans les pages d’aide de votre fournisseur, puis saisissez-la vous-même.
+- **Le mot de passe est refusé** : utilisez un mot de passe d’application si votre fournisseur l’exige. Si vous avez changé votre mot de passe récemment, choisissez **Modifier le mot de passe** sur le compte de calendrier.
+- **Google vous demande de vous reconnecter** : choisissez **Reconnecter** et connectez-vous avec le même compte Google.
+- **Des événements manquent** : vérifiez que leur calendrier est sélectionné sous le compte.
+
+Les événements, tâches et contacts qui restent sur votre appareil sont inclus dans les [sauvegardes](/docs/backup-sync#backup).
+
+</PostSection>

@@ -1,0 +1,111 @@
+---
+title: "Titkosított e-mail OpenPGP-vel"
+summary: "Kapcsold be a végpontok közötti titkosítást, szerezd be és ellenőrizd a partnereid kulcsait, és tartsd biztonságban a sajátodat."
+section: "Levelezés"
+order: 3
+---
+
+<PostSection>
+
+Az OpenPGP-vel csak te és azok olvashatják el az üzeneteket, akikkel levelezel. A levelezőszolgáltatód nem. Más OpenPGP-alkalmazásokkal, például a Thunderbirddel, a GnuPG-vel és a Delta Chattel is működik, és a Meronban asztali gépen, Androidon és iOS-en is elérhető.
+
+A titkosítás az üzenetre, a mellékleteire és a tárgyára terjed ki. A szolgáltatód továbbra is látja, hogy kinek és mikor írtál.
+
+Mindenkinek van egy kulcsa, amely két részből áll. A **nyilvános kulcsot** megosztod másokkal, hogy titkosított levelet küldhessenek neked. A **titkos kulcsot** megtartod magadnak, mert az nyitja meg ezeket a leveleket.
+
+</PostSection>
+
+<PostSection id="turn-on">
+
+## A titkosítás bekapcsolása
+
+1. Nyisd meg a **Beállítások** ablakot, és válaszd ki a levelezőfiókodat.
+2. A **Titkosított e-mail** alatt kapcsold be a **Végpontok közötti titkosítás** beállítást.
+3. Válaszd az **Új kulcs létrehozása** lehetőséget, vagy a **Meglévő kulcs használata…** lehetőséget, ha egy másik alkalmazásban már van kulcsod ehhez a címhez.
+
+Meglévő kulcs áthozásához exportáld azt a másik alkalmazásból a titkos résszel együtt. A Meron elfogadja a GnuPG és a Thunderbird kulcsfájljait, valamint az OpenKeychain biztonsági mentéseit. A jelmondatot vagy a biztonsági mentési kódot egyszer kéri el. A biztonsági kulcson vagy intelligens kártyán tárolt kulcsok nem működnek a Meronban.
+
+**Ezután készíts biztonsági mentést a titkos kulcsodról.** Ha elveszíted, senki sem tudja visszanyerni a vele titkosított leveleket. Lásd: [A kulcsod biztonságban tartása](#backup).
+
+</PostSection>
+
+<PostSection id="keys">
+
+## A partnereid kulcsainak beszerzése
+
+Titkosított üzenetet csak akkor küldhetsz, ha minden címzetthez van kulcsod. A Meron háromféleképpen gyűjti a kulcsokat:
+
+- **A leveleikből.** Ha olyasvalaki ír neked, aki OpenPGP-t használ, a Meron általában megtalálja a kulcsát az üzenetben, és elmenti. A te kulcsodat ugyanígy osztja meg az elküldött leveleidben.
+- **Kereséssel.** Levélíráskor kattints a lakatra a hiányzó kulcsok kereséséhez. A Meron alapértelmezés szerint a címzett saját levelezési domainjét és a keys.openpgp.org kiszolgálót kérdezi meg. Ezek a kiszolgálók megtudják, hogy melyik címet keresed.
+- **Fájlból.** Nyisd meg a **Beállítások → Titkosított e-mail** részt, és válaszd az **Importálás fájlból…** lehetőséget.
+
+</PostSection>
+
+<PostSection>
+
+## Titkosított üzenet küldése
+
+A levélíró ablakban a lakat mutatja, hogy az üzenet titkosítva lesz-e. A Meron magától bekapcsolja, ha minden címzetthez van kulcsa, te pedig egy-egy üzenetnél kikapcsolhatod. Ha inkább minden alkalommal magad döntenél, kapcsold ki a **Titkosítás, ha minden címzettnek van kulcsa** beállítást a **Beállítások → Titkosított e-mail** részben.
+
+- A titkosított üzenetek mindig alá vannak írva, így a címzettek ellenőrizhetik, hogy tőled származnak.
+- A titkosított levelekre adott válaszok is titkosítottak. Ha egy válasznál ezt kikapcsolod, a Meron kihagyja az idézett szöveget.
+- Ha akár egy címzettnek nincs kulcsa, a Meron nem tudja titkosítani az üzenetet. Távolítsd el az illetőt, vagy kapcsold ki a titkosítást.
+
+Ha a többi leveledet is alá szeretnéd írni, kapcsold be a **Titkosítatlan levelek aláírása** beállítást a fiók beállításaiban. Egyes levelezőalkalmazások az aláírást mellékletként jelenítik meg.
+
+</PostSection>
+
+<PostSection id="verify">
+
+## Egy partner kulcsának ellenőrzése
+
+Az új kulcs állapota **Ismert**. Ez azt jelenti, hogy a Meron már látta, nem pedig azt, hogy bizonyítottan a partneredé. Bizalmas levelezéshez ellenőrizd:
+
+1. Válaszd a lakat vagy az aláírás ikonját a partnered egyik üzenetén, majd a kulcs ellenőrzését. A kulcsot a **Beállítások → Titkosított e-mail** részben is megtalálod.
+2. Hasonlítsátok össze az ujjlenyomatokat személyesen, telefonon vagy egy olyan üzenetküldőben, amelyben már megbízol. E-mailben ne tegyétek, mert egy hamisított üzenetre hamisított válasz érkezne.
+3. Ha egyeznek, válaszd a **Megjelölés ellenőrzöttként** lehetőséget.
+
+A Meron szól, ha egy partnered kulcsa megváltozik. Ez gyakran új eszközt vagy alkalmazást jelent, de az is lehet, hogy a kulcs valaki másé. Mielőtt bármi bizalmasat küldenél, ellenőrizd az új kulcsot.
+
+</PostSection>
+
+<PostSection id="backup">
+
+## A kulcsod biztonságban tartása
+
+Ments el egy másolatot a titkos kulcsodról valahová ezen az eszközön kívül. Ezt kétféleképpen teheted meg:
+
+- **Exportáld a kulcsot.** A fiók beállításaiban válaszd a **Titkos kulcs** melletti **Exportálás** gombot, és adj meg egy legalább 8 karakteres jelmondatot. Ezt a fájlt más OpenPGP-alkalmazások is meg tudják nyitni.
+- **Vedd bele egy Meron-mentésbe.** [Exportálj biztonsági mentést](/docs/backup-sync#backup) úgy, hogy bekapcsolod a **Fiókjelszavak belefoglalása** beállítást. A jelszavak nélküli mentés nem tartalmazza a titkos kulcsodat.
+
+Bárki, akinél megvan a fájl és a jelmondata, elolvashatja a titkosított leveleidet, és aláírhat a nevedben. Ne küldd el e-mailben.
+
+### Titkosított levelek olvasása másik eszközön
+
+Minden eszköznek szüksége van a titkos kulcsodra. Exportáld, majd a másik eszközön válaszd a **Meglévő kulcs használata…** lehetőséget. Ha [eszközszinkronizálást](/docs/backup-sync#sync) használsz, ehelyett mindkét eszközön bekapcsolhatod a **Saját OpenPGP-kulcsok** beállítást.
+
+### Kulcs cseréje vagy a titkosítás kikapcsolása
+
+A **Kulcs cseréje** új kulcsot hoz létre vagy importál, és megtartja a régit, így a korábbi leveleid olvashatók maradnak. A **Végpontok közötti titkosítás** kikapcsolásakor is megmarad a kulcsod.
+
+A **Kulcs törlése** más. Az adott kulccsal titkosított leveleket többé nem lehet megnyitni, hacsak nincs másolatod a kulcsról.
+
+</PostSection>
+
+<PostSection>
+
+## Ha egy üzenet nem nyílik meg
+
+- **„Ez az üzenet olyan kulcsra van titkosítva, amellyel a Meron nem rendelkezik”:** a feladó másik kulcsot használt, gyakran egy korábban használt alkalmazásodból valót. Exportáld azt a kulcsot a másik alkalmazásból, és importáld a fiók beállításaiban.
+- **„Ez az üzenet a küldés után megváltozott, vagy sérült”:** a Meron nem jeleníti meg a tartalmat, mert nem lehet megbízni benne. Kérd meg a feladót, hogy küldje el újra.
+- **„Az üzenet egy része titkosított”:** a Meron nem nyitja meg azokat a leveleket, amelyekben titkosított és titkosítatlan részek keverednek, mert támadók ezt már kihasználták titkosított szövegek ellopására.
+
+</PostSection>
+
+<PostSection>
+
+## Mire nem terjed ki a titkosítás?
+
+A Meron a visszafejtett leveleket az eszközödön lévő titkosított adatbázisában tárolja, hogy kereshess bennük, és az értesítésekben is láthasd őket. Aki a feloldott eszközödet használja, elolvashatja őket. Az az [MI-asszisztens](/docs/mcp) is elolvashatja őket, amelynek engedélyezted a fiók olvasását.
+
+</PostSection>

@@ -1,0 +1,102 @@
+---
+title: "Kết nối lịch, công việc và danh bạ"
+summary: "Đồng bộ với Google, Nextcloud, Fastmail, iCloud và các máy chủ CalDAV hoặc CardDAV khác, hoặc giữ mọi thứ trên thiết bị của bạn."
+section: "Lịch và công việc"
+order: 0
+---
+
+<PostSection>
+
+Meron có thể đồng bộ lịch, danh sách công việc và sổ địa chỉ của bạn với Google hoặc với bất kỳ máy chủ nào hỗ trợ CalDAV và CardDAV. Nextcloud, Fastmail và iCloud đều hỗ trợ. Những thay đổi bạn thực hiện trong Meron được lưu lên máy chủ, nên các thiết bị khác của bạn cũng nhận được.
+
+Bạn không bắt buộc phải kết nối gì cả. Nếu không có tài khoản, các sự kiện, công việc và liên hệ của bạn sẽ nằm trên thiết bị.
+
+<BlogImage
+  src="/screenshots/calendar.webp"
+  darkSrc="/screenshots/calendar-dark.webp"
+  alt="Bảng lịch bên cạnh bảng Kanban trong Meron, hiển thị lưới tháng thu nhỏ và lịch trình 7 ngày"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="calendars">
+
+## Kết nối lịch
+
+Mở **Thiết lập → Lịch & công việc**. Trong phần **Tài khoản**, dùng một trong các cách sau:
+
+- **Tìm lịch cho tài khoản email** tìm máy chủ lịch đi kèm một trong các tài khoản thư của bạn. Hãy thử cách này trước.
+- **Đăng nhập bằng Google** kết nối Google Calendar. Google yêu cầu toàn quyền truy cập lịch của bạn, vì Meron cần quyền này để kết nối.
+- **Thêm tài khoản** cho phép bạn tự nhập máy chủ CalDAV, tên người dùng và mật khẩu.
+
+Sau đó, chọn những lịch cần đồng bộ. Nếu máy chủ cũng có danh sách công việc, chúng sẽ xuất hiện ở cùng chỗ đó.
+
+Với iCloud và Fastmail, bạn cần dùng [mật khẩu ứng dụng](/docs/add-account#app-passwords) ở đây, không phải mật khẩu thông thường. Với Nextcloud và các máy chủ khác do bạn tự vận hành, hãy nhập địa chỉ của máy chủ, chẳng hạn `cloud.example.com`.
+
+Bạn có thể thay đổi tần suất đồng bộ của tài khoản trong **Đồng bộ mỗi**, hoặc chọn **Đồng bộ ngay** để cập nhật ngay lập tức.
+
+### Những lịch bạn không thể sửa
+
+Một số lịch được chia sẻ là chỉ đọc. Bạn có thể xem sự kiện của chúng trong Meron nhưng không thể thay đổi.
+
+</PostSection>
+
+<PostSection>
+
+## Chọn nơi thêm lời mời
+
+Khi bạn chấp nhận một lời mời, Meron thêm sự kiện vào lịch được chọn trong **Thêm lời mời đã chấp nhận vào**. Hãy chọn một lịch được đồng bộ để thấy các sự kiện này trên những thiết bị khác của bạn.
+
+Để thấy lời mời trong lịch trước khi trả lời, hãy bật **Tự động thêm lời mời vào lịch**. Người tổ chức không được thông báo cho đến khi bạn trả lời.
+
+Về cảnh báo, xem [Lời nhắc lịch và công việc](/docs/reminders).
+
+</PostSection>
+
+<PostSection id="contacts">
+
+## Kết nối sổ địa chỉ
+
+1. Mở **Danh bạ**.
+2. Mở menu ở trên cùng và chọn **Quản lý sổ địa chỉ…**.
+3. Chọn một tài khoản thư và chọn **Tìm sổ địa chỉ**. Với máy chủ khác, chọn **Nhập máy chủ** rồi nhập địa chỉ CardDAV, tên người dùng và mật khẩu.
+
+Với tài khoản Gmail, Meron mở trang đăng nhập của Google để bạn kết nối Google Contacts.
+
+</PostSection>
+
+<PostSection id="files">
+
+## Chuyển sự kiện và liên hệ bằng tệp
+
+Bạn cũng có thể chuyển dữ liệu mà không cần kết nối tài khoản:
+
+- **Lịch:** trong phần lịch, chọn **Nhập .ics…** hoặc **Xuất lịch…**.
+- **Danh bạ:** trong **Quản lý sổ địa chỉ…**, chọn **Nhập vCard…** hoặc **Xuất vCard…** ở phần **Sổ địa chỉ cục bộ**. Những liên hệ không có địa chỉ email sẽ bị bỏ qua.
+
+</PostSection>
+
+<PostSection>
+
+## Ngắt kết nối tài khoản
+
+Việc xóa một tài khoản lịch hoặc ngắt kết nối một sổ địa chỉ chỉ xóa dữ liệu của nó khỏi thiết bị này. Máy chủ vẫn giữ mọi thứ.
+
+**Xóa lịch** thì khác. Thao tác này xóa lịch và các sự kiện của lịch trên máy chủ, đối với bạn và tất cả những người bạn chia sẻ lịch cùng.
+
+</PostSection>
+
+<PostSection>
+
+## Nếu có mục không đồng bộ
+
+- **Không tìm thấy máy chủ:** tìm địa chỉ CalDAV hoặc CardDAV trong trang trợ giúp của nhà cung cấp, rồi tự nhập.
+- **Mật khẩu bị từ chối:** dùng mật khẩu ứng dụng nếu nhà cung cấp yêu cầu. Nếu gần đây bạn đã đổi mật khẩu, chọn **Cập nhật mật khẩu** trên tài khoản lịch.
+- **Google yêu cầu bạn kết nối lại:** chọn **Kết nối lại** và đăng nhập bằng đúng tài khoản Google đó.
+- **Thiếu sự kiện:** kiểm tra xem lịch chứa các sự kiện đó đã được chọn trong tài khoản chưa.
+
+Các sự kiện, công việc và liên hệ chỉ nằm trên thiết bị của bạn được đưa vào [bản sao lưu](/docs/backup-sync#backup).
+
+</PostSection>

@@ -1,0 +1,111 @@
+---
+title: "Szyfrowanie poczty z OpenPGP"
+summary: "Włącz szyfrowanie end-to-end, zdobądź i zweryfikuj klucze swoich kontaktów i zadbaj o bezpieczeństwo własnego klucza."
+section: "Poczta"
+order: 3
+---
+
+<PostSection>
+
+Dzięki OpenPGP wiadomość możecie przeczytać tylko Ty i osoby, z którymi korespondujesz. Twój dostawca poczty nie może tego zrobić. Szyfrowanie działa z innymi aplikacjami OpenPGP, takimi jak Thunderbird, GnuPG i Delta Chat, i jest dostępne w Meron na komputerze, Androidzie i iOS.
+
+Szyfrowane są treść wiadomości, załączniki i temat. Dostawca nadal widzi, do kogo i kiedy piszesz.
+
+Każda osoba ma klucz złożony z dwóch części. **Klucz publiczny** udostępniasz, aby inni mogli szyfrować pocztę do Ciebie. **Klucz prywatny** zachowujesz dla siebie, bo to on otwiera tę pocztę.
+
+</PostSection>
+
+<PostSection id="turn-on">
+
+## Włączanie szyfrowania
+
+1. Otwórz **Ustawienia** i wybierz swoje konto pocztowe.
+2. W sekcji **Zaszyfrowana poczta** włącz **Szyfrowanie end-to-end**.
+3. Wybierz **Utwórz nowy klucz** lub **Użyj istniejącego klucza…**, jeśli inna aplikacja ma już klucz dla tego adresu.
+
+Aby przenieść istniejący klucz, wyeksportuj go z drugiej aplikacji razem z częścią prywatną. Meron przyjmuje pliki kluczy z GnuPG i Thunderbirda oraz kopie zapasowe z OpenKeychain. O hasło szyfrujące lub kod kopii zapasowej zapyta tylko raz. Klucze przechowywane na kluczu sprzętowym lub karcie inteligentnej nie działają w Meron.
+
+**Zaraz potem utwórz kopię zapasową klucza prywatnego.** Jeśli go stracisz, nikt nie odzyska poczty zaszyfrowanej do tego klucza. Zobacz [Jak zadbać o bezpieczeństwo klucza](#backup).
+
+</PostSection>
+
+<PostSection id="keys">
+
+## Zdobywanie kluczy kontaktów
+
+Aby wysłać zaszyfrowaną wiadomość, potrzebujesz klucza każdego odbiorcy. Meron zbiera klucze na trzy sposoby:
+
+- **Z wiadomości.** Gdy pisze do Ciebie ktoś, kto używa OpenPGP, Meron zwykle znajduje w wiadomości jego klucz i go zapisuje. W ten sam sposób udostępnia Twój klucz w poczcie, którą wysyłasz.
+- **Przez wyszukiwanie.** W edytorze wiadomości kliknij kłódkę, aby wyszukać brakujące klucze. Domyślnie Meron pyta domenę pocztową odbiorcy oraz keys.openpgp.org. Te serwery dowiadują się, jakiego adresu szukasz.
+- **Z pliku.** Otwórz **Ustawienia → Zaszyfrowana poczta** i wybierz **Importuj z pliku…**.
+
+</PostSection>
+
+<PostSection>
+
+## Wysyłanie zaszyfrowanej wiadomości
+
+Kłódka w edytorze pokazuje, czy wiadomość zostanie zaszyfrowana. Meron sam włącza szyfrowanie, gdy ma klucz każdego odbiorcy, a Ty możesz je wyłączyć dla pojedynczej wiadomości. Jeśli wolisz decydować za każdym razem, wyłącz **Szyfruj, gdy każdy odbiorca ma klucz** w **Ustawienia → Zaszyfrowana poczta**.
+
+- Zaszyfrowane wiadomości są zawsze podpisywane, aby odbiorcy mogli sprawdzić, że pochodzą od Ciebie.
+- Odpowiedzi na zaszyfrowaną pocztę też są szyfrowane. Jeśli wyłączysz szyfrowanie odpowiedzi, Meron pominie w niej cytowany tekst.
+- Jeśli brakuje klucza choćby jednego odbiorcy, Meron nie może zaszyfrować wiadomości. Usuń tę osobę lub wyłącz szyfrowanie.
+
+Aby podpisywać także pozostałą pocztę, włącz **Podpisuj niezaszyfrowaną pocztę** w ustawieniach konta. Niektóre aplikacje pocztowe pokazują podpis jako załącznik.
+
+</PostSection>
+
+<PostSection id="verify">
+
+## Weryfikowanie klucza kontaktu
+
+Nowy klucz ma status **Znany**. Oznacza to, że Meron już go widział, a nie że na pewno należy do Twojego kontaktu. Jeśli wysyłasz poufne wiadomości, zweryfikuj go:
+
+1. Wybierz ikonę kłódki lub podpisu przy jednej z wiadomości od tej osoby i wybierz weryfikację klucza. Klucz znajdziesz też w **Ustawienia → Zaszyfrowana poczta**.
+2. Porównaj odciski kluczy ze swoim kontaktem osobiście, przez telefon lub w komunikatorze, któremu już ufasz. Nie porównuj ich e-mailem, bo na sfałszowaną wiadomość przyjdzie sfałszowana odpowiedź.
+3. Jeśli są zgodne, wybierz **Oznacz jako zweryfikowany**.
+
+Meron informuje, gdy klucz kontaktu się zmieni. Często oznacza to nowe urządzenie lub aplikację, ale może to też być klucz kogoś innego. Zweryfikuj nowy klucz, zanim wyślesz coś poufnego.
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Jak zadbać o bezpieczeństwo klucza
+
+Zapisz kopię klucza prywatnego poza tym urządzeniem. Możesz to zrobić na dwa sposoby:
+
+- **Wyeksportuj klucz.** W ustawieniach konta wybierz **Eksportuj** obok pozycji **Klucz prywatny** i ustaw hasło szyfrujące o długości co najmniej 8 znaków. Ten plik otworzą też inne aplikacje OpenPGP.
+- **Dołącz go do kopii zapasowej Meron.** [Wyeksportuj kopię zapasową](/docs/backup-sync#backup) z włączoną opcją **Dołącz hasła kont**. Kopia bez haseł nie zawiera klucza prywatnego.
+
+Każdy, kto ma ten plik i jego hasło szyfrujące, może czytać Twoją zaszyfrowaną pocztę i podpisywać się jako Ty. Nie wysyłaj go e-mailem.
+
+### Czytanie zaszyfrowanej poczty na innym urządzeniu
+
+Każde urządzenie potrzebuje Twojego klucza prywatnego. Wyeksportuj go i wybierz **Użyj istniejącego klucza…** na drugim urządzeniu. Jeśli korzystasz z [synchronizacji urządzeń](/docs/backup-sync#sync), możesz zamiast tego włączyć **Własne klucze OpenPGP** na obu urządzeniach.
+
+### Zastępowanie klucza lub wyłączanie szyfrowania
+
+**Zastąp klucz** tworzy lub importuje nowy klucz i zachowuje stary, więc wcześniejszą pocztę nadal można przeczytać. Wyłączenie opcji **Szyfrowanie end-to-end** również nie usuwa klucza.
+
+**Usuń klucz** działa inaczej. Poczty zaszyfrowanej do tego klucza nie da się już otworzyć, chyba że masz jego kopię.
+
+</PostSection>
+
+<PostSection>
+
+## Jeśli wiadomość się nie otwiera
+
+- **„Ta wiadomość została zaszyfrowana kluczem, którego Meron nie posiada”:** nadawca użył innego klucza, często z aplikacji używanej przez Ciebie wcześniej. Wyeksportuj ten klucz z tamtej aplikacji i zaimportuj go w ustawieniach konta.
+- **„Ta wiadomość została zmieniona po wysłaniu lub jest uszkodzona”:** Meron nie pokazuje treści, bo nie można jej ufać. Poproś nadawcę o ponowne wysłanie wiadomości.
+- **„Część tej wiadomości jest zaszyfrowana”:** Meron nie otwiera poczty, w której części zaszyfrowane są zmieszane ze zwykłymi, bo atakujący wykorzystywali ją do wykradania zaszyfrowanego tekstu.
+
+</PostSection>
+
+<PostSection>
+
+## Czego szyfrowanie nie obejmuje
+
+Meron przechowuje odszyfrowaną pocztę w swojej zaszyfrowanej bazie danych na Twoim urządzeniu, aby można było ją przeszukiwać i widzieć w powiadomieniach. Może ją przeczytać osoba korzystająca z Twojego odblokowanego urządzenia. Może ją też przeczytać [asystent AI](/docs/mcp), któremu zezwolisz na czytanie konta.
+
+</PostSection>

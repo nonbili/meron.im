@@ -1,0 +1,111 @@
+---
+title: "Email mã hóa với OpenPGP"
+summary: "Bật mã hóa đầu cuối, lấy và xác minh khóa của người liên hệ, và giữ an toàn cho khóa của chính bạn."
+section: "Thư"
+order: 3
+---
+
+<PostSection>
+
+Với OpenPGP, chỉ bạn và những người bạn trao đổi thư mới đọc được nội dung. Nhà cung cấp thư của bạn thì không. OpenPGP hoạt động với các ứng dụng OpenPGP khác như Thunderbird, GnuPG và Delta Chat, và có trong Meron trên máy tính, Android và iOS.
+
+Mã hóa bảo vệ nội dung thư, tệp đính kèm và chủ đề. Nhà cung cấp của bạn vẫn thấy được bạn viết cho ai và vào lúc nào.
+
+Mỗi người có một khóa gồm hai phần. Bạn chia sẻ **khóa công khai** để người khác có thể mã hóa thư gửi cho bạn. Bạn giữ **khóa bí mật** cho riêng mình, vì khóa này mở được những thư đó.
+
+</PostSection>
+
+<PostSection id="turn-on">
+
+## Bật mã hóa
+
+1. Mở **Thiết lập** và chọn tài khoản thư của bạn.
+2. Trong phần **Email mã hóa**, bật **Mã hóa đầu cuối**.
+3. Chọn **Tạo khóa mới**, hoặc **Dùng khóa hiện có của tôi…** nếu một ứng dụng khác đã có khóa cho địa chỉ này.
+
+Để đưa khóa hiện có vào Meron, hãy xuất khóa từ ứng dụng kia kèm cả phần bí mật. Meron chấp nhận tệp khóa từ GnuPG và Thunderbird, cùng bản sao lưu từ OpenKeychain. Meron chỉ hỏi cụm mật khẩu hoặc mã sao lưu một lần. Khóa lưu trên khóa bảo mật hoặc thẻ thông minh không dùng được trong Meron.
+
+**Tiếp theo, hãy sao lưu khóa bí mật của bạn.** Nếu bạn làm mất khóa, không ai có thể khôi phục thư đã mã hóa bằng khóa đó. Xem [Giữ an toàn cho khóa của bạn](#backup).
+
+</PostSection>
+
+<PostSection id="keys">
+
+## Lấy khóa của người liên hệ
+
+Bạn cần có khóa của tất cả người nhận thì mới gửi được thư mã hóa. Meron thu thập khóa theo ba cách:
+
+- **Từ thư của họ.** Khi một người dùng OpenPGP viết thư cho bạn, Meron thường tìm thấy khóa của họ trong thư và lưu lại. Meron cũng chia sẻ khóa của bạn theo cách đó trong thư bạn gửi.
+- **Bằng cách tra cứu.** Trong cửa sổ soạn thư, nhấp vào biểu tượng ổ khóa để tra cứu các khóa còn thiếu. Theo mặc định, Meron hỏi tên miền thư của chính người nhận và keys.openpgp.org. Các máy chủ đó sẽ biết bạn đang tìm địa chỉ nào.
+- **Từ tệp.** Mở **Thiết lập → Email mã hóa** và chọn **Nhập từ tệp…**.
+
+</PostSection>
+
+<PostSection>
+
+## Gửi thư mã hóa
+
+Biểu tượng ổ khóa trong cửa sổ soạn thư cho biết thư có được mã hóa hay không. Meron tự bật mã hóa khi có khóa của tất cả người nhận, và bạn có thể tắt cho từng thư. Nếu muốn tự chọn mỗi lần, hãy tắt **Mã hóa khi mọi người nhận đều có khóa** trong **Thiết lập → Email mã hóa**.
+
+- Thư mã hóa luôn được ký, nên người nhận có thể kiểm tra rằng thư do bạn gửi.
+- Thư trả lời cho thư mã hóa cũng được mã hóa. Nếu bạn tắt mã hóa cho một thư trả lời, Meron sẽ bỏ phần văn bản trích dẫn.
+- Nếu có một người nhận không có khóa, Meron không thể mã hóa thư. Hãy bỏ người đó ra hoặc tắt mã hóa.
+
+Để ký cả những thư khác, hãy bật **Ký thư không mã hóa** trong thiết lập của tài khoản. Một số ứng dụng thư hiển thị chữ ký dưới dạng tệp đính kèm.
+
+</PostSection>
+
+<PostSection id="verify">
+
+## Xác minh khóa của người liên hệ
+
+Khóa mới được tính là **Đã biết**. Điều đó có nghĩa là Meron đã thấy khóa này, không phải là khóa đã được chứng minh thuộc về người liên hệ của bạn. Với thư nhạy cảm, hãy xác minh khóa:
+
+1. Chọn biểu tượng ổ khóa hoặc chữ ký trên một thư của họ và chọn xác minh khóa của họ. Bạn cũng có thể tìm khóa trong **Thiết lập → Email mã hóa**.
+2. So sánh vân tay với người liên hệ khi gặp trực tiếp, qua cuộc gọi, hoặc trong một ứng dụng nhắn tin mà bạn đã tin cậy. Đừng so sánh qua email, vì nếu thư là giả mạo thì thư trả lời cũng sẽ là giả mạo.
+3. Nếu chúng khớp nhau, chọn **Đánh dấu là đã xác minh**.
+
+Meron cho bạn biết khi khóa của người liên hệ thay đổi. Thường thì họ chỉ dùng thiết bị hoặc ứng dụng mới, nhưng đó cũng có thể là khóa của người khác. Hãy xác minh khóa mới trước khi gửi bất cứ điều gì nhạy cảm.
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Giữ an toàn cho khóa của bạn
+
+Hãy lưu một bản sao khóa bí mật ở nơi khác ngoài thiết bị này. Bạn có thể làm theo hai cách:
+
+- **Xuất khóa.** Trong thiết lập của tài khoản, chọn **Xuất** bên cạnh **Khóa bí mật** và đặt cụm mật khẩu có ít nhất 8 ký tự. Các ứng dụng OpenPGP khác cũng mở được tệp này.
+- **Đưa khóa vào bản sao lưu Meron.** [Xuất bản sao lưu](/docs/backup-sync#backup) khi đã bật **Bao gồm mật khẩu tài khoản**. Bản sao lưu không có mật khẩu sẽ không chứa khóa bí mật của bạn.
+
+Bất kỳ ai có tệp này và cụm mật khẩu của nó đều có thể đọc thư mã hóa của bạn và ký dưới danh nghĩa của bạn. Đừng gửi tệp qua email.
+
+### Đọc thư mã hóa trên thiết bị khác
+
+Mỗi thiết bị đều cần khóa bí mật của bạn. Hãy xuất khóa và chọn **Dùng khóa hiện có của tôi…** trên thiết bị kia. Nếu bạn dùng [đồng bộ thiết bị](/docs/backup-sync#sync), bạn có thể bật **Khóa OpenPGP của bạn** trên cả hai thiết bị thay cho cách này.
+
+### Thay khóa hoặc tắt mã hóa
+
+**Thay thế khóa** tạo hoặc nhập một khóa mới và giữ lại khóa cũ, nên bạn vẫn đọc được thư trước đây. Tắt **Mã hóa đầu cuối** cũng giữ nguyên khóa của bạn.
+
+**Xóa khóa** thì khác. Thư đã mã hóa bằng khóa đó sẽ không thể mở được nữa, trừ khi bạn có một bản sao.
+
+</PostSection>
+
+<PostSection>
+
+## Nếu không mở được thư
+
+- **“Thư này được mã hóa bằng một khóa mà Meron không có”:** người gửi đã dùng một khóa khác, thường là khóa từ một ứng dụng bạn từng dùng. Hãy xuất khóa đó từ ứng dụng kia và nhập vào trong thiết lập của tài khoản.
+- **“Thư này đã bị thay đổi sau khi gửi hoặc bị hỏng”:** Meron không hiển thị nội dung vì không thể tin cậy được. Hãy đề nghị người gửi gửi lại.
+- **“Một phần của thư này được mã hóa”:** Meron không mở thư lẫn lộn phần mã hóa và phần không mã hóa, vì kẻ tấn công từng lợi dụng loại thư này để đánh cắp văn bản mã hóa.
+
+</PostSection>
+
+<PostSection>
+
+## Những gì mã hóa không bảo vệ
+
+Meron lưu thư đã giải mã trong cơ sở dữ liệu được mã hóa trên thiết bị của bạn, để bạn có thể tìm kiếm và xem thư trong thông báo. Người dùng thiết bị đã mở khóa của bạn có thể đọc được thư. [Trợ lý AI](/docs/mcp) mà bạn cho phép đọc tài khoản cũng đọc được.
+
+</PostSection>

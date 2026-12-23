@@ -1,0 +1,135 @@
+---
+title: "E-posta hesabı ekleyin"
+summary: "Gmail, Outlook, iCloud, Yahoo veya herhangi bir IMAP hesabını bağlayın, başka adreslerden gönderin ve oturum açma sorunlarını giderin."
+section: "Hesaplar"
+order: 0
+---
+
+<PostSection>
+
+Meron; Gmail, Outlook ve IMAP ile SMTP sunan tüm sağlayıcılarla çalışır. Çoğu hesap için yalnızca e-posta adresiniz ve tarayıcıda oturum açmanız ya da bir şifre yeterlidir.
+
+- **Gmail veya Google Workspace:** [Google ile oturum açın](#browser).
+- **Outlook.com, Hotmail veya Microsoft 365:** [Outlook ile oturum açın](#browser).
+- **iCloud, Fastmail, Yahoo veya AOL:** [uygulama şifresi](#app-passwords) kullanın.
+- **Proton Mail:** masaüstünde [Proton Mail Bridge](#proton) kullanın.
+- **IMAP sunmayan Exchange:** masaüstünde [DavMail](/docs/exchange-davmail) kullanın.
+- **Diğer tüm hesaplar:** [e-posta adresinizi ve şifrenizi](#password) kullanın.
+
+</PostSection>
+
+<PostSection>
+
+## Hesap formunu açın
+
+Meron'u hiç hesap yokken başlattığınızda **Hesap ekle** seçeneğini seçin. Daha sonra başka bir hesap eklemek için:
+
+- **Masaüstünde:** kenar çubuğundan veya başlık çubuğundan **Daha fazla → Hesap ekle** yolunu seçin.
+- **Android ve iOS'ta:** gezinme çekmecesini açın, hesaplarınızın altındaki **Ekle** düğmesine, ardından **Hesap ekle** seçeneğine dokunun.
+
+</PostSection>
+
+<PostSection id="browser">
+
+## Gmail veya Outlook'ta oturum açın
+
+1. Masaüstünde **OAuth** sekmesini açın. Mobilde **E-posta** sekmesinde kalın.
+2. **Google ile oturum aç** veya **Outlook ile oturum aç** seçeneğini seçin.
+3. Oturum açma işlemini sağlayıcının sayfasında tamamlayın. Google izinleri onay kutularıyla listeliyorsa Gmail izninin işaretini kaldırmayın. Bu izin olmadan Meron e-postalarınızı okuyamaz ve gönderemez.
+
+Meron, Google veya Microsoft şifrenizi hiçbir zaman görmez. İş veya okul hesabınız reddedilirse kuruluşunuzun Meron'u onaylaması veya IMAP'i açması gerekebilir.
+
+</PostSection>
+
+<PostSection id="password">
+
+## E-posta adresi ve şifre kullanın
+
+1. Masaüstünde **IMAP / SMTP** sekmesini açın. Mobilde **E-posta** sekmesinde kalın.
+2. E-posta adresinizi girin. Alandan çıktığınızda Meron sunucu ayarlarını arar. Mobilde **Posta ayarlarını bulun** seçeneğine de dokunabilirsiniz.
+3. Şifrenizi veya sağlayıcınız istiyorsa bir [uygulama şifresi](#app-passwords) girin.
+4. **Gönderen Adı (giden posta)** alanına adınızı girin. Alıcılar iletilerinizde bu adı görür.
+5. Masaüstünde **Hesabı Kaydet**, mobilde **Hesap ekle** seçeneğini seçin.
+
+Adres Google'a veya Microsoft'a aitse bunun yerine tarayıcıda oturum açın. Google Workspace veya Microsoft 365 üzerinde barındırılan birçok özel alan adı da buna dahildir.
+
+</PostSection>
+
+<PostSection id="app-passwords">
+
+## Uygulama şifreleri
+
+Bazı sağlayıcılar, e-posta uygulamalarında normal şifrenizi kabul etmez. Hesabınızın güvenlik ayarlarında bir uygulama şifresi oluşturun, ardından bunu Meron'daki **Şifre** alanına yapıştırın.
+
+- **iCloud:** [Apple Hesabı](https://account.apple.com/account/manage)
+- **Fastmail:** [Uygulama şifreleri](https://app.fastmail.com/settings/security/apppassword)
+- **Yahoo:** [Uygulama şifreleri](https://login.yahoo.com/account/security/app-passwords)
+- **AOL:** [Uygulama şifreleri](https://login.aol.com/account/security/app-passwords)
+
+Yahoo, uygulama şifresini her hesapta sunmaz. Sizin hesabınızda bu seçenek yoksa hesabı henüz Meron'a bağlayamazsınız. Yahoo'da tarayıcıyla oturum açma konusundaki gelişmeler için [bu kaydı](https://github.com/nonbili/meron/issues/319) takip edebilirsiniz.
+
+</PostSection>
+
+<PostSection>
+
+## Sunucuları kendiniz girin
+
+Meron ayarlarınızı bulamazsa denetlemeniz için tahmini değerler doldurur. **Gelişmiş sunucu ayarları** bölümünü açın ve sağlayıcınızın yardım sayfalarındaki değerleri girin.
+
+- **IMAP:** genellikle **TLS** ile `993` veya **STARTTLS** ile `143` numaralı bağlantı noktası.
+- **SMTP:** genellikle **TLS** ile `465` veya **STARTTLS** ile `587` numaralı bağlantı noktası.
+- **Kullanıcı Adı:** genellikle e-posta adresinizin tamamı.
+
+Güvenlik için **Yok** seçeneğini yalnızca sunucu kendi bilgisayarınızda çalışıyorsa seçin. Aksi halde şifreniz ve e-postalarınız şifrelenmeden iletilir.
+
+</PostSection>
+
+<PostSection id="proton">
+
+## Proton Mail
+
+[Proton Mail Bridge](https://proton.me/mail/bridge) uygulamasını Meron ile aynı bilgisayara yükleyin ve uygulamada oturum açın. Ardından Proton adresinizi, Proton şifrenizle değil Bridge'in gösterdiği kullanıcı adı ve şifreyle Meron'a ekleyin. Meron, Bridge'in olağan bağlantı noktalarını doldurur. Sizinkiler farklıysa **Gelişmiş sunucu ayarları** altında değiştirin.
+
+</PostSection>
+
+<PostSection id="aliases">
+
+## Başka bir adresten gönderin
+
+Hesabınızın ek adresleri varsa bunları takma ad olarak ekleyin:
+
+1. **Ayarlar** bölümünü açın ve hesabı seçin.
+2. **Takma Adlar** altında **Takma ad ekle** seçeneğini seçin.
+3. Adresi ve isterseniz bir ad girin.
+
+Takma ada gönderilen bir e-postayı yanıtladığınızda Meron yanıtı o adresten gönderir.
+
+Masaüstünde bir takma ad, farklı bir sunucu üzerinden de gönderim yapabilir. Bu, başka bir adresin e-postaları bu hesaba yönlendirildiğinde işe yarar. Takma adın yanındaki **Şunun üzerinden gönder** düğmesini, ardından başka bir hesabı veya **Kendi SMTP sunucusu** seçeneğini seçin.
+
+</PostSection>
+
+<PostSection id="problems">
+
+## Oturum açamıyorsanız
+
+### Şifre reddediliyor
+
+Sağlayıcınızın [uygulama şifresi](#app-passwords) isteyip istemediğini kontrol edin. Bazı sağlayıcılar da siz web postası ayarlarından açana kadar IMAP'i kapalı tutar. Şifre doğruysa **Gelişmiş sunucu ayarları** altındaki kullanıcı adına bakın. Birkaç sunucu, e-posta adresinizin tamamından farklı bir şey bekler.
+
+### Gmail bağlanıyor, ardından oturum açma hatası gösteriyor
+
+Hesabı Meron'dan kaldırıp yeniden ekleyin ve Google'ın sayfasında Gmail izninin işaretini kaldırmayın. Hata tekrarlanırsa Meron sürümünüzü ve işletim sisteminizi belirterek [bildirin](https://github.com/nonbili/meron/issues).
+
+### Bir hesap yeniden bağlanması gerektiğini söylüyor
+
+Meron'un bu hesap için artık geçerli bir oturumu yoktur. Bu durum, şifrenizi değiştirdikten veya Meron'un erişimini geri çektikten sonra ortaya çıkabilir. Masaüstünde hesabı **Ayarlar** bölümünde açın ve **Yeniden bağlan** düğmesini seçin. Mobilde hesabı gezinme çekmecesinden açın ve **Yeniden bağlan** düğmesine dokunun.
+
+### Meron sunucunun sertifikasını doğrulayamıyor
+
+Proton Mail Bridge'in kullandığı gibi kendinden imzalı sertifikalarda bu beklenen bir durumdur. **SHA-256** parmak izini sunucunuzda olması gerekenle karşılaştırın ve yalnızca eşleşiyorlarsa **Güven ve devam et** seçeneğini seçin. Bunu herkese açık bir e-posta sağlayıcısında görüyorsanız devam etmeyin. Ağınızdaki bir şey bağlantının arasına giriyor olabilir.
+
+### Bağlantı zaman aşımına uğruyor
+
+Önce sunucu adlarını ve bağlantı noktalarını kontrol edin. Ardından başka bir ağ deneyin; bazı ağlar e-posta bağlantı noktalarını engeller. Proxy kullanmanız gerekiyorsa Meron ayarlarındaki **Proxy** bölümünden ayarlayın.
+
+</PostSection>

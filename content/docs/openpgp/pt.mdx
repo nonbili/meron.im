@@ -1,0 +1,111 @@
+---
+title: "Correio encriptado com OpenPGP"
+summary: "Ative a encriptação ponto a ponto, obtenha e verifique as chaves dos seus contactos e mantenha a sua própria chave segura."
+section: "Correio"
+order: 3
+---
+
+<PostSection>
+
+Com o OpenPGP, só você e as pessoas a quem escreve podem ler uma mensagem. O seu fornecedor de correio não pode. Funciona com outras aplicações OpenPGP, como o Thunderbird, o GnuPG e o Delta Chat, e está disponível no Meron para computador, Android e iOS.
+
+A encriptação abrange a mensagem, os anexos e o assunto. O seu fornecedor continua a poder ver a quem escreveu e quando.
+
+Cada pessoa tem uma chave com duas partes. Partilha a **chave pública** para que outros possam encriptar o correio que lhe enviam. Guarda a **chave secreta** só para si, porque é ela que abre esse correio.
+
+</PostSection>
+
+<PostSection id="turn-on">
+
+## Ativar a encriptação
+
+1. Abra **Definições** e selecione a sua conta de correio.
+2. Em **Correio encriptado**, ative **Encriptação ponto a ponto**.
+3. Escolha **Criar nova chave**, ou **Utilizar a minha chave existente…** se outra aplicação já tiver uma chave para este endereço.
+
+Para trazer uma chave existente, exporte-a da outra aplicação com a parte secreta. O Meron aceita ficheiros de chave do GnuPG e do Thunderbird, e cópias de segurança do OpenKeychain. Pede uma única vez a frase-passe ou o código da cópia de segurança. As chaves guardadas numa chave de segurança ou num smartcard não funcionam no Meron.
+
+**A seguir, faça uma cópia de segurança da sua chave secreta.** Se a perder, ninguém poderá recuperar o correio encriptado para essa chave. Consulte [Manter a sua chave segura](#backup).
+
+</PostSection>
+
+<PostSection id="keys">
+
+## Obter as chaves dos seus contactos
+
+Precisa de uma chave para cada destinatário antes de poder enviar uma mensagem encriptada. O Meron reúne chaves de três formas:
+
+- **A partir do correio deles.** Quando alguém que usa OpenPGP lhe escreve, o Meron normalmente encontra a chave dessa pessoa na mensagem e guarda-a. O Meron partilha a sua da mesma forma no correio que envia.
+- **Procurando-as.** No editor de mensagens, clique no cadeado para procurar as chaves em falta. Por predefinição, o Meron consulta o domínio de correio do próprio destinatário e o keys.openpgp.org. Esses servidores ficam a saber que endereço está a procurar.
+- **A partir de um ficheiro.** Abra **Definições → Correio encriptado** e escolha **Importar de ficheiro…**.
+
+</PostSection>
+
+<PostSection>
+
+## Enviar uma mensagem encriptada
+
+O cadeado no editor de mensagens mostra se uma mensagem será encriptada. O Meron ativa-o sozinho quando tem uma chave para cada destinatário, e pode desativá-lo para uma única mensagem. Se preferir escolher sempre, desative **Encriptar quando todos os destinatários tiverem chave** em **Definições → Correio encriptado**.
+
+- As mensagens encriptadas são sempre assinadas, para que os destinatários possam confirmar que vieram de si.
+- As respostas a correio encriptado também são encriptadas. Se desativar a encriptação numa resposta, o Meron deixa de fora o texto citado.
+- Se um destinatário não tiver chave, o Meron não consegue encriptar a mensagem. Remova essa pessoa ou desative a encriptação.
+
+Para assinar também o restante correio, ative **Assinar correio não encriptado** nas definições da conta. Algumas aplicações de correio mostram a assinatura como um anexo.
+
+</PostSection>
+
+<PostSection id="verify">
+
+## Verificar a chave de um contacto
+
+Uma chave nova é considerada **Conhecida**. Isso significa que o Meron já a viu, não que esteja provado que pertence ao seu contacto. Para correio sensível, verifique-a:
+
+1. Selecione o ícone de cadeado ou de assinatura numa das mensagens dessa pessoa e escolha a opção para verificar a chave. Também pode encontrar a chave em **Definições → Correio encriptado**.
+2. Compare as impressões digitais com o seu contacto pessoalmente, numa chamada ou numa aplicação de mensagens em que já confie. Não as compare por e-mail, porque uma mensagem forjada traria uma resposta forjada.
+3. Se coincidirem, escolha **Marcar como verificada**.
+
+O Meron avisa-o quando a chave de um contacto muda. Muitas vezes, trata-se de um novo dispositivo ou de uma nova aplicação, mas também pode ser a chave de outra pessoa. Verifique a nova chave antes de enviar algo sensível.
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Manter a sua chave segura
+
+Guarde uma cópia da sua chave secreta noutro local que não este dispositivo. Pode fazê-lo de duas formas:
+
+- **Exportar a chave.** Nas definições da conta, escolha **Exportar** junto a **Chave secreta** e defina uma frase-passe com pelo menos 8 caracteres. Outras aplicações OpenPGP também conseguem abrir este ficheiro.
+- **Incluí-la numa cópia de segurança do Meron.** [Exporte uma cópia de segurança](/docs/backup-sync#backup) com **Incluir as palavras-passe das contas** ativado. Uma cópia de segurança sem palavras-passe não inclui a sua chave secreta.
+
+Qualquer pessoa com o ficheiro e a respetiva frase-passe pode ler o seu correio encriptado e assinar em seu nome. Não o envie por e-mail.
+
+### Ler correio encriptado noutro dispositivo
+
+Cada dispositivo precisa da sua chave secreta. Exporte-a e escolha **Utilizar a minha chave existente…** no outro dispositivo. Se usar a [sincronização entre dispositivos](/docs/backup-sync#sync), pode, em alternativa, ativar **Chaves próprias OpenPGP** em ambos os dispositivos.
+
+### Substituir uma chave ou desativar a encriptação
+
+**Substituir chave** cria ou importa uma nova chave e mantém a antiga, para que o seu correio anterior continue legível. Desativar **Encriptação ponto a ponto** também mantém a sua chave.
+
+**Eliminar chave** é diferente. O correio encriptado para essa chave deixa de poder ser aberto, a menos que tenha uma cópia.
+
+</PostSection>
+
+<PostSection>
+
+## Se uma mensagem não abrir
+
+- **“Esta mensagem está encriptada para uma chave que o Meron não tem”:** o remetente usou uma chave diferente, muitas vezes a de uma aplicação que usava antes. Exporte essa chave da outra aplicação e importe-a nas definições da conta.
+- **“Esta mensagem foi alterada após o envio ou está danificada”:** o Meron não mostra o conteúdo porque não é de confiança. Peça ao remetente que a envie novamente.
+- **“Parte desta mensagem está encriptada”:** o Meron não abre correio que misture partes encriptadas e não encriptadas, porque já houve atacantes a usá-lo para roubar texto encriptado.
+
+</PostSection>
+
+<PostSection>
+
+## O que a encriptação não abrange
+
+O Meron guarda o correio desencriptado na sua base de dados encriptada, no seu dispositivo, para que possa pesquisá-lo e vê-lo nas notificações. Quem usar o seu dispositivo desbloqueado pode lê-lo. Um [assistente de IA](/docs/mcp) que tenha autorizado a ler a conta também o pode ler.
+
+</PostSection>

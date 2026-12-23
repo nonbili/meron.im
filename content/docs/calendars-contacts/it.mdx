@@ -1,0 +1,102 @@
+---
+title: "Collega calendari, attività e contatti"
+summary: "Sincronizza con Google, Nextcloud, Fastmail, iCloud e altri server CalDAV o CardDAV, oppure tieni tutto sul tuo dispositivo."
+section: "Calendario e attività"
+order: 0
+---
+
+<PostSection>
+
+Meron può sincronizzare i tuoi calendari, elenchi di attività e rubriche con Google o con qualsiasi server che supporti CalDAV e CardDAV. Nextcloud, Fastmail e iCloud li supportano tutti. Le modifiche che fai in Meron vengono salvate sul server, quindi arrivano anche agli altri tuoi dispositivi.
+
+Non sei obbligato a collegare nulla. Senza un account, eventi, attività e contatti restano sul tuo dispositivo.
+
+<BlogImage
+  src="/screenshots/calendar.webp"
+  darkSrc="/screenshots/calendar-dark.webp"
+  alt="Pannello laterale del calendario in Meron accanto a una bacheca Kanban, con una piccola griglia mensile e un’agenda di 7 giorni"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="calendars">
+
+## Collega un calendario
+
+Apri **Impostazioni → Calendari e attività**. Sotto **Account**, usa una di queste opzioni:
+
+- **Trova i calendari di un account di posta** cerca un server di calendario associato a uno dei tuoi account di posta. Prova prima questa.
+- **Accedi con Google** collega Google Calendar. Google chiede l’accesso completo ai tuoi calendari, perché Meron ne ha bisogno per collegarsi.
+- **Aggiungi account** ti permette di inserire manualmente un server CalDAV, il nome utente e la password.
+
+Poi scegli quali calendari sincronizzare. Se il server ha anche elenchi di attività, compaiono nello stesso punto.
+
+iCloud e Fastmail richiedono qui una [password per le app](/docs/add-account#app-passwords), non quella normale. Per Nextcloud e altri server ospitati da te, inserisci l’indirizzo del server, ad esempio `cloud.example.com`.
+
+Puoi cambiare la frequenza di sincronizzazione di un account in **Sincronizza ogni**, oppure scegliere **Sincronizza ora** per aggiornarlo subito.
+
+### Calendari che non puoi modificare
+
+Alcuni calendari condivisi sono di sola lettura. Puoi vederne gli eventi in Meron, ma non modificarli.
+
+</PostSection>
+
+<PostSection>
+
+## Scegli dove vanno gli inviti
+
+Quando accetti un invito, Meron aggiunge l’evento al calendario indicato in **Aggiungi gli inviti accettati a**. Scegli un calendario sincronizzato per vedere questi eventi sugli altri tuoi dispositivi.
+
+Per vedere gli inviti nel calendario prima di rispondere, attiva **Aggiungi automaticamente gli inviti al calendario**. L’organizzatore non viene informato finché non rispondi.
+
+Per gli avvisi, vedi [Promemoria di calendario e attività](/docs/reminders).
+
+</PostSection>
+
+<PostSection id="contacts">
+
+## Collega una rubrica
+
+1. Apri **Contatti**.
+2. Apri il menu in alto e scegli **Gestisci rubriche…**.
+3. Seleziona un account di posta e scegli **Trova rubrica**. Per un altro server, scegli **Inserisci server** e digita il suo indirizzo CardDAV, il nome utente e la password.
+
+Per un account Gmail, Meron apre la pagina di accesso di Google per permetterti di collegare Google Contatti.
+
+</PostSection>
+
+<PostSection id="files">
+
+## Trasferisci eventi e contatti con i file
+
+Puoi trasferire i dati anche senza collegare un account:
+
+- **Calendari:** nel calendario, scegli **Importa .ics…** o **Esporta calendario…**.
+- **Contatti:** in **Gestisci rubriche…**, scegli **Importa vCard…** o **Esporta vCard…** sotto **Rubrica locale**. I contatti senza indirizzo e-mail vengono saltati.
+
+</PostSection>
+
+<PostSection>
+
+## Scollega un account
+
+Se rimuovi un account di calendario o scolleghi una rubrica, i suoi dati vengono eliminati solo da questo dispositivo. Il server conserva tutto.
+
+**Elimina calendario** è diverso. Elimina il calendario e i suoi eventi dal server, per te e per tutte le persone con cui lo condividi.
+
+</PostSection>
+
+<PostSection>
+
+## Se qualcosa non si sincronizza
+
+- **Non viene trovato nessun server:** cerca l’indirizzo CalDAV o CardDAV nelle pagine di assistenza del tuo provider, poi inseriscilo manualmente.
+- **La password viene rifiutata:** usa una password per le app se il tuo provider la richiede. Se hai cambiato la password di recente, scegli **Aggiorna password** nell’account di calendario.
+- **Google ti chiede di ricollegarti:** scegli **Riconnettiti** e accedi con lo stesso account Google.
+- **Mancano degli eventi:** controlla che il loro calendario sia selezionato sotto l’account.
+
+Gli eventi, le attività e i contatti che restano sul tuo dispositivo sono inclusi nei [backup](/docs/backup-sync#backup).
+
+</PostSection>

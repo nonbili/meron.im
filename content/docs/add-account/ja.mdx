@@ -1,0 +1,135 @@
+---
+title: "メールアカウントを追加する"
+summary: "Gmail、Outlook、iCloud、Yahoo などの IMAP アカウントを接続する方法、別のアドレスから送信する方法、サインインの問題を解決する方法を説明します。"
+section: "アカウント"
+order: 0
+---
+
+<PostSection>
+
+Meron は、Gmail や Outlook のほか、IMAP と SMTP に対応したメールサービスで使えます。ほとんどのアカウントでは、メールアドレスのほかに、ブラウザーでのサインインかパスワードがあれば追加できます。
+
+- <Strong>Gmail、Google Workspace:</Strong> [Google でサインイン](#browser)します。
+- <Strong>Outlook.com、Hotmail、Microsoft 365:</Strong> [Outlook でサインイン](#browser)します。
+- <Strong>iCloud、Fastmail、Yahoo、AOL:</Strong> [アプリパスワード](#app-passwords)を使います。
+- <Strong>Proton Mail:</Strong> デスクトップで [Proton Mail Bridge](#proton) を使います。
+- <Strong>IMAP を使えない Exchange:</Strong> デスクトップで [DavMail](/docs/exchange-davmail) を使います。
+- <Strong>その他のサービス:</Strong> [メールアドレスとパスワード](#password)を使います。
+
+</PostSection>
+
+<PostSection>
+
+## アカウントの追加画面を開く
+
+アカウントが 1 つもない状態で Meron を起動した場合は、<Strong>アカウントを追加</Strong>を選びます。あとから別のアカウントを追加するには、次のようにします。
+
+- <Strong>デスクトップ:</Strong> サイドバーまたはタイトルバーから<Strong>その他 → アカウントを追加</Strong>を選びます。
+- <Strong>Android と iOS:</Strong> ナビゲーションドロワーを開き、アカウントの下にある<Strong>追加</Strong>をタップしてから、<Strong>アカウントを追加</Strong>をタップします。
+
+</PostSection>
+
+<PostSection id="browser">
+
+## Gmail または Outlook にサインインする
+
+1. デスクトップでは、<Strong>OAuth</Strong> タブを開きます。モバイルでは、<Strong>メール</Strong>タブのまま進みます。
+2. <Strong>Google でサインイン</Strong>または <Strong>Outlook でサインイン</Strong>を選びます。
+3. サービス側のページでサインインを完了します。Google の画面に権限のチェックボックスが並んでいる場合は、Gmail の権限を選択したままにしてください。この権限がないと、Meron はメールを読むことも送ることもできません。
+
+Google や Microsoft のパスワードが Meron に渡ることはありません。職場や学校のアカウントが拒否される場合は、組織側で Meron を承認するか、IMAP を有効にする必要があるかもしれません。
+
+</PostSection>
+
+<PostSection id="password">
+
+## メールアドレスとパスワードを使う
+
+1. デスクトップでは、<Strong>IMAP / SMTP</Strong> タブを開きます。モバイルでは、<Strong>メール</Strong>タブのまま進みます。
+2. メールアドレスを入力します。入力欄から離れると、Meron がサーバー設定を検索します。モバイルでは、<Strong>メール設定の検索</Strong>をタップして検索することもできます。
+3. パスワードを入力します。サービスによっては、代わりに[アプリパスワード](#app-passwords)が必要です。
+4. <Strong>送信者名 (送信メール)</Strong> に自分の名前を入力します。この名前は、受信者に届くメールに表示されます。
+5. デスクトップでは<Strong>アカウントを保存</Strong>、モバイルでは<Strong>アカウントを追加</Strong>を選びます。
+
+Google または Microsoft のアドレスの場合は、ブラウザーでサインインしてください。Google Workspace や Microsoft 365 で運用されている独自ドメインの多くも同様です。
+
+</PostSection>
+
+<PostSection id="app-passwords">
+
+## アプリパスワード
+
+サービスによっては、メールアプリで通常のパスワードを使えません。アカウントのセキュリティ設定でアプリパスワードを作成し、Meron の<Strong>パスワード</Strong>欄に貼り付けてください。
+
+- <Strong>iCloud:</Strong> [Apple Account](https://account.apple.com/account/manage)
+- <Strong>Fastmail:</Strong> [アプリパスワード](https://app.fastmail.com/settings/security/apppassword)
+- <Strong>Yahoo:</Strong> [アプリパスワード](https://login.yahoo.com/account/security/app-passwords)
+- <Strong>AOL:</Strong> [アプリパスワード](https://login.aol.com/account/security/app-passwords)
+
+Yahoo では、アプリパスワードを使えないアカウントもあります。設定に項目が見当たらない場合、そのアカウントはまだ Meron に接続できません。Yahoo のブラウザーサインインへの対応状況は、[こちらの issue](https://github.com/nonbili/meron/issues/319) で確認できます。
+
+</PostSection>
+
+<PostSection>
+
+## サーバーを手動で入力する
+
+設定が見つからない場合、Meron は推測した値を入力します。内容が正しいか確認してください。<Strong>詳細なサーバー設定</Strong>を開き、メールサービスのヘルプページに記載されている値を入力します。
+
+- <Strong>IMAP:</Strong> 通常は <Strong>TLS</Strong> でポート `993`、または <Strong>STARTTLS</Strong> でポート `143` です。
+- <Strong>SMTP:</Strong> 通常は <Strong>TLS</Strong> でポート `465`、または <Strong>STARTTLS</Strong> でポート `587` です。
+- <Strong>ユーザー名:</Strong> 通常は完全なメールアドレスです。
+
+暗号化で<Strong>なし</Strong>を選ぶのは、サーバーが自分のコンピューター上で動いている場合だけにしてください。それ以外の場合、パスワードとメールが暗号化されずに送信されます。
+
+</PostSection>
+
+<PostSection id="proton">
+
+## Proton Mail
+
+Meron と同じコンピューターに [Proton Mail Bridge](https://proton.me/mail/bridge) をインストールし、Bridge にサインインします。次に、Meron に Proton のアドレスを追加します。このとき、Proton のパスワードではなく、Bridge に表示されるユーザー名とパスワードを使ってください。ポートには Bridge の標準の値が自動で入力されます。お使いの Bridge のポートが異なる場合は、<Strong>詳細なサーバー設定</Strong>で変更してください。
+
+</PostSection>
+
+<PostSection id="aliases">
+
+## 別のアドレスから送信する
+
+アカウントに追加のアドレスがある場合は、エイリアスとして登録します。
+
+1. <Strong>設定</Strong>を開き、アカウントを選びます。
+2. <Strong>エイリアス</Strong>の下にある<Strong>エイリアスを追加</Strong>を選びます。
+3. アドレスを入力し、必要に応じて名前も入力します。
+
+エイリアス宛てに届いたメールに返信すると、そのアドレスから送信されます。
+
+デスクトップでは、エイリアスごとに別のサーバーから送信することもできます。別のアドレス宛てのメールをこのアカウントに転送している場合に便利です。エイリアスの横にある<Strong>送信経由</Strong>ボタンを選び、別のアカウントまたは<Strong>専用の SMTP サーバー</Strong>を選択します。
+
+</PostSection>
+
+<PostSection id="problems">
+
+## サインインできない場合
+
+### パスワードが拒否される
+
+お使いのサービスで[アプリパスワード](#app-passwords)が必要かどうかを確認してください。Web メールの設定で有効にするまで IMAP がオフになっているサービスもあります。パスワードが正しい場合は、<Strong>詳細なサーバー設定</Strong>のユーザー名を確認してください。完全なメールアドレス以外のユーザー名を求めるサーバーもあります。
+
+### Gmail に接続したあと、サインインエラーが表示される
+
+Meron からアカウントを削除し、追加し直してください。このとき、Google のページで Gmail の権限を選択したままにします。エラーが再び表示される場合は、Meron のバージョンとお使いの OS を添えて[報告してください](https://github.com/nonbili/meron/issues)。
+
+### アカウントの再接続を求められる
+
+Meron がそのアカウントにサインインできなくなっています。パスワードを変更したあとや、Meron のアクセス権を取り消したあとに起こることがあります。デスクトップでは、<Strong>設定</Strong>でアカウントを開き、<Strong>再接続</Strong>を選びます。モバイルでは、ナビゲーションドロワーからアカウントを開き、<Strong>再接続</Strong>をタップします。
+
+### サーバーの証明書を検証できない
+
+Proton Mail Bridge などが使う自己署名証明書では、この表示が出るのは正常です。<Strong>SHA-256</Strong> フィンガープリントをサーバーの正しい値と比べ、一致する場合にのみ<Strong>信頼して続行</Strong>を選んでください。一般のメールサービスでこの表示が出た場合は、続行しないでください。ネットワーク上の何かが通信を傍受している可能性があります。
+
+### 接続がタイムアウトする
+
+まず、サーバー名とポートを確認してください。次に、別のネットワークで試してください。メール用のポートをブロックしているネットワークもあります。プロキシが必要な場合は、Meron の設定の<Strong>プロキシ</Strong>で指定します。
+
+</PostSection>

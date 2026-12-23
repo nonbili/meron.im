@@ -1,0 +1,123 @@
+---
+title: "Back up and sync your setup"
+summary: "Save your accounts and settings to a file, keep several devices in sync, and back up Local Folders."
+section: "Accounts"
+order: 2
+---
+
+<PostSection>
+
+Meron can carry your accounts and settings to another device in two ways:
+
+- **[A backup file](#backup)** is a copy from one moment. Use it to move to a new device or recover after a problem.
+- **[Device sync](#sync)** keeps several devices matching as you make changes.
+
+Neither includes the mail on your server, because each device downloads that again. Mail in **Local Folders** exists only on your computer and needs [its own backup](#local-folders).
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Save a backup file
+
+1. Open **Settings → General** and find **Data**.
+2. On desktop, choose **Export** next to **Backup file**. On mobile, tap **Export backup**.
+3. Turn on **Include account passwords** if you want restored accounts to connect without signing in again.
+4. Enter a passphrase. It’s required when you include passwords and optional otherwise.
+
+A backup contains your accounts, RSS feeds, rules, tags, and settings. It also has the tasks, calendar events, and contacts that are kept only on this device.
+
+Your [secret OpenPGP keys](/docs/openpgp#backup) are included only when you turn on **Include account passwords**. Without them, a restored device can’t read your encrypted mail.
+
+Keep the passphrase somewhere safe. If you forget it, nobody can open the backup.
+
+### Restore a backup
+
+Open **Settings → General → Data**. On desktop, choose **Restore** next to **Backup file**. On mobile, tap **Restore backup**. Then select the file. You can restore a desktop backup on a phone, and the other way round. Accounts already on the device are left as they are. You may need to restart Meron to see the restored theme and language.
+
+</PostSection>
+
+<PostSection id="local-folders">
+
+## Back up Local Folders
+
+Mail you move to **Local Folders** on desktop leaves the server, so your computer may hold the only copy. Neither the backup file nor device sync includes it.
+
+1. Open **Settings** and select **Local Folders**.
+2. Next to **Export backup**, choose **Save**.
+3. Enter a passphrase, and store the file on another drive or device.
+
+Repeat this regularly. To bring the mail back, choose **Restore** in the same place. Messages you already have are skipped.
+
+</PostSection>
+
+<PostSection id="sync">
+
+## Keep devices in sync
+
+Device sync doesn’t need a Meron account. Your devices share encrypted data through storage you choose:
+
+- **WebDAV** works on desktop, Android, and iOS. Use a server such as Nextcloud.
+- **A synced folder** works between computers only, for example with Syncthing, Dropbox, or iCloud Drive.
+
+The storage provider can’t read the data.
+
+### Set up the first device
+
+1. Open **Settings → Advanced → Sync**.
+2. On desktop, choose **Folder** or **WebDAV** under **Storage**. Select the folder, or enter your WebDAV address, username, and password.
+3. Turn on **Sync this device**.
+
+### Add another device
+
+1. On the first device, choose **Add a device**. Keep Meron open until the other device has joined.
+2. On the new device, open **Settings → Advanced → Sync** and choose **Join a sync group**.
+3. Paste the join code, or scan the QR code on a phone.
+4. If you use a synced folder, select the same folder on the new computer.
+
+If you include the WebDAV password in the join code, anyone who sees the code gets that password.
+
+</PostSection>
+
+<PostSection>
+
+## Choose what to sync
+
+Each device has its own choices under **What to sync on this device**. An item syncs only between the devices where it’s turned on.
+
+Most items are on from the start, including mail accounts, rules, RSS feeds, tasks, and app settings. These three are off until you turn them on:
+
+- **Passwords** syncs the mail, calendar, and contacts passwords you typed. Without it, you enter them again on each device.
+- **OpenPGP own keys** syncs your secret keys, so every device can read your encrypted mail.
+- **Appearance** syncs your theme, fonts, text size, and layout.
+
+Google and Outlook sign-ins never sync. On a new device, open the account in **Settings** and choose **Sign in** to finish setting it up.
+
+To sync only some accounts, choose **Selected accounts** under **Accounts**. Accounts you add later stay on their own device until you select them.
+
+### Forwarding rules
+
+When rules sync, one device sends all rule-based forwards, so each message is forwarded only once. Choose it under **Forwarding device**, and pick one that’s usually running.
+
+</PostSection>
+
+<PostSection>
+
+## Remove an account or a device
+
+When you remove a synced account, Meron asks whether to remove it everywhere or only on this device.
+
+If you lose a device, choose **Remove** next to it in the list of devices. It can’t read anything synced after that, but it keeps what it already downloaded. Change the password for your WebDAV server or shared folder, and any mail passwords you synced.
+
+</PostSection>
+
+<PostSection>
+
+## If sync doesn’t work
+
+- **A device is waiting for confirmation:** open Meron on a device that’s already in the group.
+- **The join code is refused:** codes expire, so generate a new one. A code for a synced folder doesn’t work on a phone. Set up the group with WebDAV instead.
+- **The folder isn’t found:** check that Dropbox, Syncthing, or your other sync app is running, and that the folder hasn’t moved.
+- **An item doesn’t appear:** check that it’s turned on under **What to sync on this device** on both devices.
+
+</PostSection>

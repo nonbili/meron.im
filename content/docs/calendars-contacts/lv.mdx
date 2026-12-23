@@ -1,0 +1,102 @@
+---
+title: "Kalendāru, uzdevumu un kontaktu pievienošana"
+summary: "Sinhronizējiet ar Google, Nextcloud, Fastmail, iCloud un citiem CalDAV vai CardDAV serveriem vai glabājiet visu savā ierīcē."
+section: "Kalendārs un uzdevumi"
+order: 0
+---
+
+<PostSection>
+
+Meron var sinhronizēt jūsu kalendārus, uzdevumu sarakstus un adrešu grāmatas ar Google vai jebkuru serveri, kas atbalsta CalDAV un CardDAV. To dara gan Nextcloud, gan Fastmail, gan iCloud. Meron veiktās izmaiņas tiek saglabātas serverī, tāpēc tās nonāk arī citās jūsu ierīcēs.
+
+Nekas nav obligāti jāpievieno. Bez konta jūsu notikumi, uzdevumi un kontakti paliek ierīcē.
+
+<BlogImage
+  src="/screenshots/calendar.webp"
+  darkSrc="/screenshots/calendar-dark.webp"
+  alt="Kalendāra sānu panelis lietotnē Meron blakus Kanban tāfelei, kurā redzams neliels mēneša režģis un 7 dienu plāns"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="calendars">
+
+## Kalendāra pievienošana
+
+Atveriet **Iestatījumi → Kalendāri un uzdevumi**. Sadaļā **Konti** izmantojiet kādu no šīm iespējām:
+
+- **Atrast e-pasta konta kalendārus** meklē kalendāra serveri, kas pieder kādam no jūsu pasta kontiem. Vispirms izmēģiniet šo.
+- **Pierakstīties ar Google** pievieno Google kalendāru. Google prasa pilnu piekļuvi jūsu kalendāriem, jo Meron tā ir vajadzīga, lai izveidotu savienojumu.
+- **Pievienot kontu** ļauj pašam ievadīt CalDAV serveri, lietotājvārdu un paroli.
+
+Pēc tam izvēlieties, kurus kalendārus sinhronizēt. Ja serverī ir arī uzdevumu saraksti, tie parādās turpat.
+
+iCloud un Fastmail šeit vajadzīga [lietotnes parole](/docs/add-account#app-passwords), nevis parastā. Nextcloud un citiem serveriem, ko mitināt pats, ievadiet servera adresi, piemēram, `cloud.example.com`.
+
+Iestatījumā **Sinhronizēt ik pēc** varat mainīt, cik bieži konts tiek sinhronizēts, bet, lai to atjauninātu uzreiz, izvēlieties **Sinhronizēt tagad**.
+
+### Kalendāri, kurus nevar rediģēt
+
+Daži koplietotie kalendāri ir tikai lasāmi. To notikumus Meron var redzēt, bet ne mainīt.
+
+</PostSection>
+
+<PostSection>
+
+## Ielūgumu kalendāra izvēle
+
+Kad pieņemat ielūgumu, Meron pievieno notikumu kalendāram, kas norādīts iestatījumā **Pievienot pieņemtos ielūgumus**. Izvēlieties sinhronizētu kalendāru, lai šos notikumus redzētu arī citās ierīcēs.
+
+Lai ielūgumus redzētu kalendārā, pirms esat atbildējis, ieslēdziet **Automātiski pievienot ielūgumus kalendāram**. Organizators par to neuzzina, līdz atbildat.
+
+Par brīdinājumiem lasiet lapā [Kalendāra un uzdevumu atgādinājumi](/docs/reminders).
+
+</PostSection>
+
+<PostSection id="contacts">
+
+## Adrešu grāmatas pievienošana
+
+1. Atveriet **Kontakti**.
+2. Atveriet izvēlni augšpusē un izvēlieties **Pārvaldīt adrešu grāmatas…**.
+3. Atlasiet pasta kontu un izvēlieties **Atrast adrešu grāmatu**. Citam serverim izvēlieties **Ievadīt serveri** un ierakstiet tā CardDAV adresi, lietotājvārdu un paroli.
+
+Gmail kontam Meron atver Google pierakstīšanās lapu, lai jūs varētu pievienot Google kontaktpersonas.
+
+</PostSection>
+
+<PostSection id="files">
+
+## Notikumu un kontaktu pārnešana ar failiem
+
+Datus varat pārnest arī bez konta pievienošanas:
+
+- **Kalendāri:** kalendārā izvēlieties **Importēt .ics…** vai **Eksportēt kalendāru…**.
+- **Kontakti:** logā **Pārvaldīt adrešu grāmatas…** izvēlieties **Importēt vCard…** vai **Eksportēt vCard…** sadaļā **Lokālā adrešu grāmata**. Kontakti bez e-pasta adreses tiek izlaisti.
+
+</PostSection>
+
+<PostSection>
+
+## Konta atvienošana
+
+Noņemot kalendāra kontu vai atvienojot adrešu grāmatu, tās dati tiek dzēsti tikai no šīs ierīces. Serverī viss paliek.
+
+**Dzēst kalendāru** darbojas citādi. Tas dzēš kalendāru un tā notikumus serverī gan jums, gan visiem, ar ko to kopīgojat.
+
+</PostSection>
+
+<PostSection>
+
+## Ja kaut kas netiek sinhronizēts
+
+- **Serveris netiek atrasts:** sameklējiet CalDAV vai CardDAV adresi pakalpojumu sniedzēja palīdzības lapās un ievadiet to pats.
+- **Parole tiek noraidīta:** izmantojiet lietotnes paroli, ja to prasa pakalpojumu sniedzējs. Ja nesen mainījāt paroli, pie kalendāra konta izvēlieties **Atjaunināt paroli**.
+- **Google lūdz atkārtoti izveidot savienojumu:** izvēlieties **Pieslēgt vēlreiz** un pierakstieties ar to pašu Google kontu.
+- **Trūkst notikumu:** pārbaudiet, vai zem konta ir atlasīts to kalendārs.
+
+Notikumi, uzdevumi un kontakti, kas paliek jūsu ierīcē, tiek iekļauti [dublējumos](/docs/backup-sync#backup).
+
+</PostSection>

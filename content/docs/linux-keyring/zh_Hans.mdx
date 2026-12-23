@@ -1,0 +1,71 @@
+---
+title: "Linux 上的密钥环错误"
+summary: "解决 Meron 无法打开数据时出现的“the keychain holds no store key”和“encrypted with a different key”错误。"
+section: "故障排查"
+order: 2
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Meron 会加密存储在你电脑上的邮件。这些数据的密钥保存在系统密钥环中，例如 GNOME Keyring 或 KWallet。如果 Meron 无法取得密钥，就无法打开你的数据，你可能会看到以下某个错误：
+
+```text
+the keychain holds no store key for the existing encrypted store
+```
+
+```text
+meron.db is encrypted with a different key
+```
+
+你的邮件仍在服务商的服务器上。请先不要删除 Meron 的文件，因为解锁密钥环通常就能解决问题。
+
+</PostSection>
+
+<PostSection>
+
+## 解锁密钥环
+
+通常，当你输入密码登录系统时，密钥环就会解锁。如果你使用指纹或安全密钥登录，或者电脑设置了自动登录，密钥环可能仍处于锁定状态。
+
+1. 完全退出 Meron，包括从系统托盘中退出。
+2. 注销，然后使用密码重新登录。你也可以在<Strong>密码和密钥</Strong>或 <Strong>KWalletManager</Strong> 等应用中解锁密钥环。
+3. 启动 Meron。如果系统要求输入密钥环密码，请输入。
+
+同时请更新 Meron。0.5.3 之前的版本可能在你来得及解锁密钥环之前就放弃等待。
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## 如果密钥已丢失
+
+如果你重置或更换过密钥环，密钥可能已经丢失。如果有旧密钥环的备份，请恢复它。否则，Meron 需要使用新数据重新开始。
+
+<Strong>此操作会清除你在 Meron 中的配置。</Strong>你需要重新添加账户，或恢复[备份](/docs/backup-sync#backup)。没有旧密钥，就无法打开<Strong>本地文件夹</Strong>中的邮件，除非你有[这些邮件的备份](/docs/backup-sync#local-folders)。[OpenPGP 私钥](/docs/openpgp#backup)也是如此。
+
+退出 Meron，然后重命名它的数据文件夹，而不要删除，以防日后找到旧密钥。
+
+如果使用 Flatpak：
+
+```sh
+mv ~/.var/app/jp.nonbili.meron/config/meron \
+  ~/.var/app/jp.nonbili.meron/config/meron-old
+```
+
+如果使用其他安装方式：
+
+```sh
+mv ~/.config/meron ~/.config/meron-old
+```
+
+启动 Meron，然后恢复备份或添加账户。
+
+</PostSection>
+
+<PostSection>
+
+## 如果问题反复出现
+
+请[报告问题](https://github.com/nonbili/meron/issues/new)，并注明你的 Meron 版本、安装方式、Linux 发行版、桌面环境以及登录系统的方式。请附上完整的错误信息，并事先删除其中的个人信息。
+
+</PostSection>

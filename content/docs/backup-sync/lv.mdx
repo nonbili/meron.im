@@ -1,0 +1,123 @@
+---
+title: "Kontu un iestatījumu dublēšana un sinhronizācija"
+summary: "Saglabājiet kontus un iestatījumus failā, uzturiet vairākas ierīces sinhronizētas un dublējiet lokālās mapes."
+section: "Konti"
+order: 2
+---
+
+<PostSection>
+
+Meron var pārnest jūsu kontus un iestatījumus uz citu ierīci divos veidos:
+
+- **[Dublējuma fails](#backup)** ir viena brīža kopija. Izmantojiet to, lai pārietu uz jaunu ierīci vai atjaunotu datus pēc kļūmes.
+- **[Ierīču sinhronizācija](#sync)** uztur vairākas ierīces vienādas, kad kaut ko maināt.
+
+Neviens no šiem veidiem neietver pastu jūsu serverī, jo katra ierīce to lejupielādē no jauna. Pasts sadaļā **Lokālās mapes** ir tikai jūsu datorā, un tam vajadzīgs [savs dublējums](#local-folders).
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Dublējuma faila saglabāšana
+
+1. Atveriet **Iestatījumi → Vispārīgie** un atrodiet sadaļu **Dati**.
+2. Datorā izvēlieties **Eksportēt** blakus vienumam **Dublējuma fails**. Mobilajā ierīcē pieskarieties **Eksportēt dublējumu**.
+3. Ieslēdziet **Iekļaut kontu paroles**, ja vēlaties, lai atjaunotie konti izveidotu savienojumu bez atkārtotas pierakstīšanās.
+4. Ievadiet paroles frāzi. Tā ir obligāta, ja iekļaujat paroles, bet pārējos gadījumos nav.
+
+Dublējumā ir jūsu konti, RSS plūsmas, kārtulas, birkas un iestatījumi. Tajā ir arī uzdevumi, kalendāra notikumi un kontakti, kas glabājas tikai šajā ierīcē.
+
+Jūsu [privātās OpenPGP atslēgas](/docs/openpgp#backup) tiek iekļautas tikai tad, ja ieslēdzat **Iekļaut kontu paroles**. Bez tām atjaunotā ierīce nevar izlasīt jūsu šifrēto pastu.
+
+Glabājiet paroles frāzi drošā vietā. Ja to aizmirsīsiet, neviens nevarēs atvērt dublējumu.
+
+### Atjaunošana no dublējuma
+
+Atveriet **Iestatījumi → Vispārīgie → Dati**. Datorā izvēlieties **Atjaunot** blakus vienumam **Dublējuma fails**. Mobilajā ierīcē pieskarieties **Atjaunot no dublējuma**. Pēc tam atlasiet failu. Datorā izveidotu dublējumu var atjaunot tālrunī un otrādi. Konti, kas jau ir ierīcē, netiek mainīti. Lai redzētu atjaunoto motīvu un valodu, iespējams, Meron būs jārestartē.
+
+</PostSection>
+
+<PostSection id="local-folders">
+
+## Lokālo mapju dublēšana
+
+Pasts, ko datorā pārvietojat uz **Lokālās mapes**, tiek noņemts no servera, tāpēc vienīgā kopija var būt jūsu datorā. To neietver ne dublējuma fails, ne ierīču sinhronizācija.
+
+1. Atveriet **Iestatījumi** un atlasiet **Lokālās mapes**.
+2. Blakus **Eksportēt dublējumu** izvēlieties **Saglabāt**.
+3. Ievadiet paroles frāzi un glabājiet failu citā diskā vai ierīcē.
+
+Dariet to regulāri. Lai pastu atgūtu, turpat izvēlieties **Atjaunot**. Ziņojumi, kas jums jau ir, tiek izlaisti.
+
+</PostSection>
+
+<PostSection id="sync">
+
+## Ierīču sinhronizēšana
+
+Ierīču sinhronizācijai Meron konts nav vajadzīgs. Jūsu ierīces kopīgo šifrētus datus jūsu izvēlētā glabāšanas vietā:
+
+- **WebDAV** darbojas datorā, Android un iOS ierīcēs. Izmantojiet serveri, piemēram, Nextcloud.
+- **Sinhronizēta mape** darbojas tikai starp datoriem, piemēram, ar Syncthing, Dropbox vai iCloud Drive.
+
+Glabāšanas pakalpojuma sniedzējs datus nevar izlasīt.
+
+### Pirmās ierīces iestatīšana
+
+1. Atveriet **Iestatījumi → Papildu → Sinhronizācija**.
+2. Datorā sadaļā **Glabāšanas vieta** izvēlieties **Mape** vai **WebDAV**. Atlasiet mapi vai ievadiet savu WebDAV adresi, lietotājvārdu un paroli.
+3. Ieslēdziet **Sinhronizēt šo ierīci**.
+
+### Vēl vienas ierīces pievienošana
+
+1. Pirmajā ierīcē izvēlieties **Pievienot ierīci**. Turiet Meron atvērtu, līdz otra ierīce ir pievienojusies.
+2. Jaunajā ierīcē atveriet **Iestatījumi → Papildu → Sinhronizācija** un izvēlieties **Pievienoties sinhronizācijas grupai**.
+3. Ielīmējiet pievienošanās kodu vai tālrunī noskenējiet QR kodu.
+4. Ja izmantojat sinhronizētu mapi, jaunajā datorā atlasiet to pašu mapi.
+
+Ja pievienošanās kodā iekļaujat WebDAV paroli, to iegūst ikviens, kurš redz kodu.
+
+</PostSection>
+
+<PostSection>
+
+## Sinhronizējamo datu izvēle
+
+Katrai ierīcei sadaļā **Ko sinhronizēt šajā ierīcē** ir sava izvēle. Vienums tiek sinhronizēts tikai starp tām ierīcēm, kurās tas ir ieslēgts.
+
+Lielākā daļa vienumu ir ieslēgti jau sākumā, tostarp pasta konti, kārtulas, RSS plūsmas, uzdevumi un lietotnes iestatījumi. Šie trīs ir izslēgti, līdz tos ieslēdzat:
+
+- **Paroles** sinhronizē jūsu ievadītās pasta, kalendāra un kontaktu paroles. Bez tā paroles katrā ierīcē jāievada no jauna.
+- **Jūsu OpenPGP atslēgas** sinhronizē jūsu privātās atslēgas, lai katra ierīce varētu izlasīt jūsu šifrēto pastu.
+- **Izskats** sinhronizē motīvu, fontus, teksta izmēru un izkārtojumu.
+
+Google un Outlook pierakstīšanās dati nekad netiek sinhronizēti. Jaunajā ierīcē atveriet kontu sadaļā **Iestatījumi** un izvēlieties **Pierakstīties**, lai pabeigtu iestatīšanu.
+
+Lai sinhronizētu tikai dažus kontus, sadaļā **Konti** izvēlieties **Atlasītie konti**. Vēlāk pievienotie konti paliek savā ierīcē, līdz tos atlasāt.
+
+### Pārsūtīšanas kārtulas
+
+Ja kārtulas tiek sinhronizētas, visu pārsūtīšanu pēc kārtulām veic viena ierīce, tāpēc katrs ziņojums tiek pārsūtīts tikai vienreiz. Izvēlieties to sadaļā **Pārsūtīšanas ierīce** un ņemiet tādu, kas parasti ir ieslēgta.
+
+</PostSection>
+
+<PostSection>
+
+## Konta vai ierīces noņemšana
+
+Kad noņemat sinhronizētu kontu, Meron jautā, vai to noņemt visur vai tikai šajā ierīcē.
+
+Ja pazaudējat ierīci, ierīču sarakstā blakus tai izvēlieties **Noņemt**. Tā nevarēs izlasīt neko, kas tiks sinhronizēts pēc tam, bet jau lejupielādētais tajā paliks. Nomainiet sava WebDAV servera vai koplietotās mapes paroli, kā arī visas sinhronizētās pasta paroles.
+
+</PostSection>
+
+<PostSection>
+
+## Ja sinhronizācija nedarbojas
+
+- **Ierīce gaida apstiprinājumu:** atveriet Meron ierīcē, kas jau ir grupā.
+- **Pievienošanās kods tiek noraidīts:** kodiem beidzas derīgums, tāpēc izveidojiet jaunu. Sinhronizētas mapes kods tālrunī nedarbojas. Tā vietā iestatiet grupu ar WebDAV.
+- **Mape nav atrasta:** pārbaudiet, vai Dropbox, Syncthing vai cita jūsu sinhronizācijas lietotne darbojas un vai mape nav pārvietota.
+- **Kāds vienums neparādās:** pārbaudiet, vai tas abās ierīcēs ir ieslēgts sadaļā **Ko sinhronizēt šajā ierīcē**.
+
+</PostSection>

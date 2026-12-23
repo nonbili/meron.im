@@ -1,0 +1,123 @@
+---
+title: "Mencadangkan dan menyinkronkan pengaturan Anda"
+summary: "Simpan akun dan pengaturan Anda ke file, jaga beberapa perangkat tetap sinkron, dan cadangkan Folder Lokal."
+section: "Akun"
+order: 2
+---
+
+<PostSection>
+
+Meron dapat membawa akun dan pengaturan Anda ke perangkat lain dengan dua cara:
+
+- **[File cadangan](#backup)** adalah salinan dari satu waktu tertentu. Gunakan untuk pindah ke perangkat baru atau memulihkan setelah terjadi masalah.
+- **[Sinkronisasi perangkat](#sync)** menjaga beberapa perangkat tetap sama setiap kali Anda membuat perubahan.
+
+Keduanya tidak menyertakan email di server Anda, karena setiap perangkat mengunduhnya lagi. Email di **Folder Lokal** hanya ada di komputer Anda dan memerlukan [cadangannya sendiri](#local-folders).
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Menyimpan file cadangan
+
+1. Buka **Pengaturan → Umum** dan cari **Data**.
+2. Di desktop, pilih **Ekspor** di samping **File cadangan**. Di ponsel, ketuk **Ekspor cadangan**.
+3. Aktifkan **Sertakan kata sandi akun** jika Anda ingin akun yang dipulihkan terhubung tanpa perlu masuk lagi.
+4. Masukkan frasa sandi. Frasa sandi wajib jika Anda menyertakan kata sandi, dan opsional jika tidak.
+
+Cadangan berisi akun, feed RSS, aturan, tag, dan pengaturan Anda. Cadangan juga memuat tugas, acara kalender, dan kontak yang hanya disimpan di perangkat ini.
+
+[Kunci rahasia OpenPGP](/docs/openpgp#backup) Anda hanya disertakan jika Anda mengaktifkan **Sertakan kata sandi akun**. Tanpa kunci itu, perangkat yang dipulihkan tidak dapat membaca email terenkripsi Anda.
+
+Simpan frasa sandi di tempat yang aman. Jika Anda lupa, tidak ada yang dapat membuka cadangan tersebut.
+
+### Memulihkan cadangan
+
+Buka **Pengaturan → Umum → Data**. Di desktop, pilih **Pulihkan** di samping **File cadangan**. Di ponsel, ketuk **Pulihkan cadangan**. Lalu pilih filenya. Anda dapat memulihkan cadangan desktop di ponsel, dan sebaliknya. Akun yang sudah ada di perangkat dibiarkan apa adanya. Anda mungkin perlu memulai ulang Meron untuk melihat tema dan bahasa yang dipulihkan.
+
+</PostSection>
+
+<PostSection id="local-folders">
+
+## Mencadangkan Folder Lokal
+
+Email yang Anda pindahkan ke **Folder Lokal** di desktop tidak lagi ada di server, sehingga komputer Anda mungkin menyimpan satu-satunya salinan. Email ini tidak disertakan dalam file cadangan maupun sinkronisasi perangkat.
+
+1. Buka **Pengaturan** dan pilih **Folder lokal**.
+2. Di samping **Ekspor cadangan**, pilih **Simpan**.
+3. Masukkan frasa sandi, lalu simpan file di drive atau perangkat lain.
+
+Ulangi ini secara berkala. Untuk mengembalikan emailnya, pilih **Pulihkan** di tempat yang sama. Pesan yang sudah Anda miliki akan dilewati.
+
+</PostSection>
+
+<PostSection id="sync">
+
+## Menjaga perangkat tetap sinkron
+
+Sinkronisasi perangkat tidak memerlukan akun Meron. Perangkat Anda berbagi data terenkripsi melalui penyimpanan yang Anda pilih:
+
+- **WebDAV** berfungsi di desktop, Android, dan iOS. Gunakan server seperti Nextcloud.
+- **Folder tersinkron** hanya berfungsi antarkomputer, misalnya dengan Syncthing, Dropbox, atau iCloud Drive.
+
+Penyedia penyimpanan tidak dapat membaca datanya.
+
+### Menyiapkan perangkat pertama
+
+1. Buka **Pengaturan → Lanjutan → Sinkronisasi**.
+2. Di desktop, pilih **Folder** atau **WebDAV** di bawah **Penyimpanan**. Pilih foldernya, atau masukkan alamat WebDAV, nama pengguna, dan kata sandi Anda.
+3. Aktifkan **Sinkronkan perangkat ini**.
+
+### Menambahkan perangkat lain
+
+1. Di perangkat pertama, pilih **Tambahkan perangkat**. Biarkan Meron tetap terbuka sampai perangkat lain bergabung.
+2. Di perangkat baru, buka **Pengaturan → Lanjutan → Sinkronisasi** dan pilih **Gabung ke grup sinkronisasi**.
+3. Tempelkan kode gabung, atau pindai kode QR di ponsel.
+4. Jika Anda menggunakan folder tersinkron, pilih folder yang sama di komputer baru.
+
+Jika Anda menyertakan kata sandi WebDAV dalam kode gabung, siapa pun yang melihat kode itu mendapatkan kata sandi tersebut.
+
+</PostSection>
+
+<PostSection>
+
+## Memilih yang disinkronkan
+
+Setiap perangkat memiliki pilihannya sendiri di bawah **Yang disinkronkan di perangkat ini**. Suatu item hanya disinkronkan di antara perangkat yang mengaktifkannya.
+
+Sebagian besar item aktif sejak awal, termasuk akun email, aturan, feed RSS, tugas, dan pengaturan aplikasi. Tiga item berikut nonaktif sampai Anda mengaktifkannya:
+
+- **Kata sandi** menyinkronkan kata sandi email, kalender, dan kontak yang Anda ketik. Tanpa ini, Anda harus memasukkannya lagi di setiap perangkat.
+- **Kunci OpenPGP milik sendiri** menyinkronkan kunci rahasia Anda, sehingga setiap perangkat dapat membaca email terenkripsi Anda.
+- **Tampilan** menyinkronkan tema, font, ukuran teks, dan tata letak Anda.
+
+Sesi masuk Google dan Outlook tidak pernah disinkronkan. Di perangkat baru, buka akun di **Pengaturan** dan pilih **Masuk** untuk menyelesaikan penyiapannya.
+
+Untuk menyinkronkan sebagian akun saja, pilih **Akun yang dipilih** di bawah **Akun**. Akun yang Anda tambahkan kemudian tetap berada di perangkatnya sendiri sampai Anda memilihnya.
+
+### Aturan penerusan
+
+Saat aturan disinkronkan, satu perangkat mengirim semua penerusan berdasarkan aturan, sehingga setiap pesan hanya diteruskan satu kali. Pilih perangkatnya di bawah **Perangkat penerus**, dan pilih yang biasanya selalu berjalan.
+
+</PostSection>
+
+<PostSection>
+
+## Menghapus akun atau perangkat
+
+Saat Anda menghapus akun yang disinkronkan, Meron menanyakan apakah akun itu akan dihapus di semua perangkat atau hanya di perangkat ini.
+
+Jika Anda kehilangan perangkat, pilih **Hapus** di sampingnya dalam daftar perangkat. Perangkat itu tidak dapat membaca apa pun yang disinkronkan setelahnya, tetapi tetap menyimpan yang sudah diunduh. Ganti kata sandi server WebDAV atau folder bersama Anda, serta kata sandi email yang pernah Anda sinkronkan.
+
+</PostSection>
+
+<PostSection>
+
+## Jika sinkronisasi tidak berfungsi
+
+- **Perangkat menunggu konfirmasi:** buka Meron di perangkat yang sudah ada di dalam grup.
+- **Kode gabung ditolak:** kode memiliki masa berlaku, jadi buat yang baru. Kode untuk folder tersinkron tidak berfungsi di ponsel. Siapkan grup dengan WebDAV sebagai gantinya.
+- **Folder tidak ditemukan:** pastikan Dropbox, Syncthing, atau aplikasi sinkronisasi Anda yang lain sedang berjalan, dan foldernya tidak dipindahkan.
+- **Suatu item tidak muncul:** pastikan item itu aktif di bawah **Yang disinkronkan di perangkat ini** di kedua perangkat.
+
+</PostSection>

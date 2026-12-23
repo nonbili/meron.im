@@ -1,0 +1,135 @@
+---
+title: "E-posti konto lisamine"
+summary: "Ühenda Gmaili, Outlooki, iCloudi, Yahoo või mis tahes IMAP-konto, saada kirju teistelt aadressidelt ja lahenda sisselogimisprobleeme."
+section: "Kontod"
+order: 0
+---
+
+<PostSection>
+
+Meron töötab Gmaili, Outlooki ja iga teenusepakkujaga, kes võimaldab kasutada IMAP-i ja SMTP-d. Enamiku kontode jaoks on vaja ainult e-posti aadressi ning kas brauseris sisselogimist või parooli.
+
+- **Gmail või Google Workspace:** [logi sisse Google'i kaudu](#browser).
+- **Outlook.com, Hotmail või Microsoft 365:** [logi sisse Outlooki kaudu](#browser).
+- **iCloud, Fastmail, Yahoo või AOL:** kasuta [rakenduse parooli](#app-passwords).
+- **Proton Mail:** kasuta arvutis [Proton Mail Bridge'i](#proton).
+- **Exchange ilma IMAP-ita:** kasuta arvutis [DavMaili](/docs/exchange-davmail).
+- **Kõik muud:** kasuta oma [e-posti aadressi ja parooli](#password).
+
+</PostSection>
+
+<PostSection>
+
+## Ava konto lisamise vorm
+
+Kui käivitad Meroni ja ühtegi kontot veel pole, vali **Lisa konto**. Hiljem uue konto lisamiseks:
+
+- **Arvutis:** vali külgribalt või tiitliribalt **Rohkem → Lisa konto**.
+- **Androidis ja iOS-is:** ava navigeerimissahtel, puuduta kontode all nuppu **Lisa** ja seejärel **Lisa konto**.
+
+</PostSection>
+
+<PostSection id="browser">
+
+## Logi sisse Gmaili või Outlooki
+
+1. Arvutis ava vahekaart **OAuth**. Mobiilis jää vahekaardile **E-post**.
+2. Vali **Logi sisse teenusega Google** või **Logi sisse teenusega Outlook**.
+3. Vii sisselogimine lõpule teenusepakkuja lehel. Kui Google kuvab õiguste loendi märkeruutudega, jäta Gmaili õigus märgituks. Ilma selleta ei saa Meron sinu kirju lugeda ega saata.
+
+Meron ei näe kunagi sinu Google'i ega Microsofti parooli. Kui töö- või koolikontoga sisselogimine lükatakse tagasi, peab sinu organisatsioon võib-olla Meroni heaks kiitma või IMAP-i sisse lülitama.
+
+</PostSection>
+
+<PostSection id="password">
+
+## Kasuta e-posti aadressi ja parooli
+
+1. Arvutis ava vahekaart **IMAP / SMTP**. Mobiilis jää vahekaardile **E-post**.
+2. Sisesta oma e-posti aadress. Kui väljalt lahkud, otsib Meron serveri seaded üles. Mobiilis võid puudutada ka nuppu **Otsige üles meiliseaded**.
+3. Sisesta oma parool või [rakenduse parool](#app-passwords), kui teenusepakkuja seda nõuab.
+4. Sisesta väljale **Saatja nimi (väljuv meil)** oma nimi. Adressaadid näevad seda sinu kirjadel.
+5. Vali arvutis **Salvesta konto** või mobiilis **Lisa konto**.
+
+Kui aadress kuulub Google'ile või Microsoftile, logi selle asemel sisse brauseris. See kehtib ka paljude oma domeenide kohta, mida majutab Google Workspace või Microsoft 365.
+
+</PostSection>
+
+<PostSection id="app-passwords">
+
+## Rakenduse paroolid
+
+Mõned teenusepakkujad ei luba meilirakendustes sinu tavalist parooli kasutada. Loo oma konto turvaseadetes rakenduse parool ja kleebi see Meroni väljale **Parool**.
+
+- **iCloud:** [Apple'i konto](https://account.apple.com/account/manage)
+- **Fastmail:** [Rakenduse paroolid](https://app.fastmail.com/settings/security/apppassword)
+- **Yahoo:** [Rakenduse paroolid](https://login.yahoo.com/account/security/app-passwords)
+- **AOL:** [Rakenduse paroolid](https://login.aol.com/account/security/app-passwords)
+
+Yahoo ei paku rakenduse paroole igal kontol. Kui sinu kontol seda valikut pole, ei saa sa seda praegu veel Meroniga ühendada. Yahoo brauseris sisselogimise arengut saad jälgida [selles teemas](https://github.com/nonbili/meron/issues/319).
+
+</PostSection>
+
+<PostSection>
+
+## Sisesta serverid ise
+
+Kui Meron ei leia sinu seadeid, täidab ta väljad oletatavate väärtustega, mille pead ise üle kontrollima. Ava **Serveri täpsemad seaded** ja sisesta väärtused teenusepakkuja abilehtedelt.
+
+- **IMAP:** tavaliselt port `993` ja **TLS** või port `143` ja **STARTTLS**.
+- **SMTP:** tavaliselt port `465` ja **TLS** või port `587` ja **STARTTLS**.
+- **Kasutajanimi:** tavaliselt sinu täielik e-posti aadress.
+
+Vali turvalisuse jaoks **Puudub** ainult siis, kui server töötab sinu enda arvutis. Muidu liiguvad sinu parool ja kirjad krüpteerimata.
+
+</PostSection>
+
+<PostSection id="proton">
+
+## Proton Mail
+
+Paigalda [Proton Mail Bridge](https://proton.me/mail/bridge) samasse arvutisse, kus on Meron, ja logi sellesse sisse. Seejärel lisa Meronis oma Protoni aadress, kasutades kasutajanime ja parooli, mida näitab Bridge, mitte oma Protoni parooli. Meron täidab Bridge'i tavapärased pordid ise. Kui sinu omad on teistsugused, muuda neid jaotises **Serveri täpsemad seaded**.
+
+</PostSection>
+
+<PostSection id="aliases">
+
+## Saada kirju teiselt aadressilt
+
+Kui sinu kontol on lisaaadresse, lisa need aliastena:
+
+1. Ava **Seaded** ja vali konto.
+2. Vali jaotises **Aliased** nupp **Lisa alias**.
+3. Sisesta aadress ja soovi korral nimi.
+
+Kui vastad aliasele saadetud kirjale, saadab Meron vastuse sellelt aadressilt.
+
+Arvutis saab aliase kirju saata ka teise serveri kaudu. Sellest on abi siis, kui mõne teise aadressi kirjad suunatakse edasi sellele kontole. Vali aliase kõrval nupp **Saada kaudu** ja seejärel mõni teine konto või **Oma SMTP-server**.
+
+</PostSection>
+
+<PostSection id="problems">
+
+## Kui sa ei saa sisse logida
+
+### Parooli ei võeta vastu
+
+Kontrolli, kas teenusepakkuja nõuab [rakenduse parooli](#app-passwords). Mõnel teenusepakkujal on ka IMAP välja lülitatud, kuni selle veebiposti seadetes sisse lülitad. Kui parool on õige, vaata üle kasutajanimi jaotises **Serveri täpsemad seaded**. Mõni server ootab midagi muud kui sinu täielikku e-posti aadressi.
+
+### Gmail ühendub, kuid näitab seejärel sisselogimisviga
+
+Eemalda konto Meronist ja lisa see uuesti, jättes Google'i lehel Gmaili õiguse märgituks. Kui viga kordub, [teata sellest](https://github.com/nonbili/meron/issues) ning lisa oma Meroni versioon ja operatsioonisüsteem.
+
+### Konto juures on teade, et see tuleb uuesti ühendada
+
+Meronil pole enam selle konto jaoks kehtivat sisselogimist. See võib juhtuda pärast parooli muutmist või Meroni juurdepääsu tühistamist. Arvutis ava konto jaotises **Seaded** ja vali **Ühendage uuesti**. Mobiilis ava konto navigeerimissahtlist ja puuduta **Ühendage uuesti**.
+
+### Meron ei saa serveri sertifikaati kontrollida
+
+See on ootuspärane iseallkirjastatud sertifikaadi puhul, nagu seda kasutab näiteks Proton Mail Bridge. Võrdle **SHA-256** sõrmejälge sellega, mis sinu serveril peaks olema, ja vali **Usalda ja jätka** ainult siis, kui need kattuvad. Kui näed seda avaliku meiliteenuse puhul, ära jätka. Miski sinu võrgus võib ühendust pealt kuulata.
+
+### Ühendus aegub
+
+Kontrolli esmalt serverite nimesid ja porte. Seejärel proovi mõnda teist võrku, sest osa võrke blokeerib meiliporte. Kui vajad puhverserverit, määra see Meroni seadetes jaotises **Puhverserver**.
+
+</PostSection>

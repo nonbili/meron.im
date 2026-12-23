@@ -1,0 +1,123 @@
+---
+title: "Säkerhetskopiera och synkronisera dina inställningar"
+summary: "Spara dina konton och inställningar i en fil, håll flera enheter synkroniserade och säkerhetskopiera Lokala mappar."
+section: "Konton"
+order: 2
+---
+
+<PostSection>
+
+Meron kan föra över dina konton och inställningar till en annan enhet på två sätt:
+
+- **[En säkerhetskopia](#backup)** är en kopia från ett visst tillfälle. Använd den för att flytta till en ny enhet eller återställa efter ett problem.
+- **[Enhetssynkronisering](#sync)** håller flera enheter lika medan du gör ändringar.
+
+Ingen av dem innehåller e-posten på din server, eftersom varje enhet laddar ner den på nytt. E-post i **Lokala mappar** finns bara på din dator och behöver [en egen säkerhetskopia](#local-folders).
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Spara en säkerhetskopia
+
+1. Öppna **Inställningar → Allmänt** och leta upp **Data**.
+2. På datorn väljer du **Exportera** bredvid **Säkerhetskopiefil**. På mobilen trycker du på **Exportera säkerhetskopia**.
+3. Slå på **Inkludera kontolösenord** om du vill att återställda konton ska ansluta utan att du behöver logga in igen.
+4. Ange en lösenfras. Den krävs när du tar med lösenord och är annars valfri.
+
+En säkerhetskopia innehåller dina konton, RSS-flöden, regler, taggar och inställningar. Den har också med de uppgifter, kalenderhändelser och kontakter som bara finns på den här enheten.
+
+Dina [hemliga OpenPGP-nycklar](/docs/openpgp#backup) tas bara med när du slår på **Inkludera kontolösenord**. Utan dem kan en återställd enhet inte läsa din krypterade e-post.
+
+Förvara lösenfrasen på ett säkert ställe. Om du glömmer den kan ingen öppna säkerhetskopian.
+
+### Återställ en säkerhetskopia
+
+Öppna **Inställningar → Allmänt → Data**. På datorn väljer du **Återställ** bredvid **Säkerhetskopiefil**. På mobilen trycker du på **Återställ säkerhetskopia**. Välj sedan filen. Du kan återställa en säkerhetskopia från datorn på en telefon och tvärtom. Konton som redan finns på enheten lämnas som de är. Du kan behöva starta om Meron för att se det återställda temat och språket.
+
+</PostSection>
+
+<PostSection id="local-folders">
+
+## Säkerhetskopiera Lokala mappar
+
+E-post som du flyttar till **Lokala mappar** på datorn försvinner från servern, så din dator kan ha den enda kopian. Den tas varken med i säkerhetskopian ovan eller i enhetssynkroniseringen.
+
+1. Öppna **Inställningar** och välj **Lokala mappar**.
+2. Bredvid **Exportera säkerhetskopia** väljer du **Spara**.
+3. Ange en lösenfras och förvara filen på en annan disk eller enhet.
+
+Upprepa det här regelbundet. För att få tillbaka e-posten väljer du **Återställ** på samma ställe. Meddelanden som du redan har hoppas över.
+
+</PostSection>
+
+<PostSection id="sync">
+
+## Håll enheter synkroniserade
+
+Enhetssynkronisering kräver inget Meron-konto. Dina enheter delar krypterade data via en lagringsplats som du väljer:
+
+- **WebDAV** fungerar på dator, Android och iOS. Använd en server som Nextcloud.
+- **En synkroniserad mapp** fungerar bara mellan datorer, till exempel med Syncthing, Dropbox eller iCloud Drive.
+
+Lagringsleverantören kan inte läsa innehållet.
+
+### Konfigurera den första enheten
+
+1. Öppna **Inställningar → Avancerat → Synkronisering**.
+2. På datorn väljer du **Mapp** eller **WebDAV** under **Lagring**. Välj mappen, eller ange din WebDAV-adress, ditt användarnamn och ditt lösenord.
+3. Slå på **Synkronisera den här enheten**.
+
+### Lägg till en enhet till
+
+1. På den första enheten väljer du **Lägg till en enhet**. Ha Meron öppet tills den andra enheten har gått med.
+2. På den nya enheten öppnar du **Inställningar → Avancerat → Synkronisering** och väljer **Gå med i en synkroniseringsgrupp**.
+3. Klistra in anslutningskoden, eller skanna QR-koden på en telefon.
+4. Om du använder en synkroniserad mapp väljer du samma mapp på den nya datorn.
+
+Om du tar med WebDAV-lösenordet i anslutningskoden får alla som ser koden det lösenordet.
+
+</PostSection>
+
+<PostSection>
+
+## Välj vad som ska synkroniseras
+
+Varje enhet har sina egna val under **Vad som ska synkroniseras på den här enheten**. Ett objekt synkroniseras bara mellan de enheter där det är påslaget.
+
+Det mesta är på från början, bland annat e-postkonton, regler, RSS-flöden, uppgifter och appinställningar. De här tre är av tills du slår på dem:
+
+- **Lösenord** synkroniserar de lösenord för e-post, kalender och kontakter som du har skrivit in. Utan det får du ange dem igen på varje enhet.
+- **Egna OpenPGP-nycklar** synkroniserar dina hemliga nycklar, så att alla enheter kan läsa din krypterade e-post.
+- **Utseende** synkroniserar tema, typsnitt, textstorlek och layout.
+
+Google- och Outlook-inloggningar synkroniseras aldrig. På en ny enhet öppnar du kontot i **Inställningar** och väljer **Logga in** för att slutföra konfigurationen.
+
+Om du bara vill synkronisera vissa konton väljer du **Valda konton** under **Konton**. Konton som du lägger till senare stannar på sin egen enhet tills du väljer dem.
+
+### Regler för vidarebefordring
+
+När regler synkroniseras skickar en enda enhet allt som regler vidarebefordrar, så att varje meddelande bara vidarebefordras en gång. Välj enheten under **Vidarebefordringsenhet**, och ta en som oftast är igång.
+
+</PostSection>
+
+<PostSection>
+
+## Ta bort ett konto eller en enhet
+
+När du tar bort ett synkroniserat konto frågar Meron om det ska tas bort överallt eller bara på den här enheten.
+
+Om du blir av med en enhet väljer du **Ta bort** bredvid den i listan över enheter. Den kan inte läsa något som synkroniseras efter det, men den behåller det som redan har laddats ner. Byt lösenord för din WebDAV-server eller delade mapp, och byt även de e-postlösenord som du har synkroniserat.
+
+</PostSection>
+
+<PostSection>
+
+## Om synkroniseringen inte fungerar
+
+- **En enhet väntar på bekräftelse:** öppna Meron på en enhet som redan är med i gruppen.
+- **Anslutningskoden nekas:** koder går ut, så skapa en ny. En kod för en synkroniserad mapp fungerar inte på en telefon. Konfigurera gruppen med WebDAV i stället.
+- **Mappen hittas inte:** kontrollera att Dropbox, Syncthing eller din andra synkroniseringsapp är igång och att mappen inte har flyttats.
+- **Ett objekt visas inte:** kontrollera att det är påslaget under **Vad som ska synkroniseras på den här enheten** på båda enheterna.
+
+</PostSection>

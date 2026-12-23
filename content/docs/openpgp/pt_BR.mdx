@@ -1,0 +1,111 @@
+---
+title: "E-mail criptografado com OpenPGP"
+summary: "Ative a criptografia de ponta a ponta, obtenha e verifique as chaves dos seus contatos e mantenha sua própria chave segura."
+section: "E-mail"
+order: 3
+---
+
+<PostSection>
+
+Com o OpenPGP, só você e as pessoas para quem você escreve podem ler uma mensagem. Seu provedor de e-mail não pode. Ele funciona com outros aplicativos OpenPGP, como Thunderbird, GnuPG e Delta Chat, e está disponível no Meron para desktop, Android e iOS.
+
+A criptografia abrange a mensagem, os anexos e o assunto. Seu provedor ainda pode ver para quem você escreveu e quando.
+
+Cada pessoa tem uma chave com duas partes. Você compartilha a **chave pública** para que outras pessoas possam criptografar os e-mails enviados a você. A **chave secreta** fica só com você, porque é ela que abre esses e-mails.
+
+</PostSection>
+
+<PostSection id="turn-on">
+
+## Ativar a criptografia
+
+1. Abra **Configurações** e selecione sua conta de e-mail.
+2. Em **E-mail criptografado**, ative **Criptografia de ponta a ponta**.
+3. Escolha **Criar nova chave**, ou **Usar minha chave existente…** se outro aplicativo já tiver uma chave para este endereço.
+
+Para trazer uma chave existente, exporte-a do outro aplicativo com a parte secreta. O Meron aceita arquivos de chave do GnuPG e do Thunderbird, e backups do OpenKeychain. Ele pede a senha longa ou o código do backup uma única vez. Chaves armazenadas em uma chave de segurança ou em um smartcard não funcionam no Meron.
+
+**Em seguida, faça backup da sua chave secreta.** Se você a perder, ninguém poderá recuperar os e-mails criptografados para ela. Veja [Manter sua chave segura](#backup).
+
+</PostSection>
+
+<PostSection id="keys">
+
+## Obter as chaves dos seus contatos
+
+Você precisa de uma chave para cada destinatário antes de poder enviar uma mensagem criptografada. O Meron reúne chaves de três maneiras:
+
+- **Pelos e-mails deles.** Quando alguém que usa OpenPGP escreve para você, o Meron geralmente encontra a chave dessa pessoa na mensagem e a salva. O Meron compartilha a sua da mesma forma nos e-mails que você envia.
+- **Procurando por elas.** No editor de mensagens, clique no cadeado para procurar as chaves que faltam. Por padrão, o Meron consulta o próprio domínio de e-mail do destinatário e o keys.openpgp.org. Esses servidores ficam sabendo qual endereço você está procurando.
+- **De um arquivo.** Abra **Configurações → E-mail criptografado** e escolha **Importar de arquivo…**.
+
+</PostSection>
+
+<PostSection>
+
+## Enviar uma mensagem criptografada
+
+O cadeado no editor de mensagens mostra se a mensagem será criptografada. O Meron o ativa sozinho quando tem uma chave para cada destinatário, e você pode desativá-lo para uma única mensagem. Se preferir escolher a cada vez, desative **Criptografar quando todos os destinatários tiverem chave** em **Configurações → E-mail criptografado**.
+
+- Mensagens criptografadas são sempre assinadas, para que os destinatários possam conferir que vieram de você.
+- Respostas a e-mails criptografados também são criptografadas. Se você desativar isso em uma resposta, o Meron deixa de fora o texto citado.
+- Se um destinatário não tiver chave, o Meron não consegue criptografar a mensagem. Remova essa pessoa ou desative a criptografia.
+
+Para assinar também seus outros e-mails, ative **Assinar e-mails não criptografados** nas configurações da conta. Alguns aplicativos de e-mail mostram a assinatura como um anexo.
+
+</PostSection>
+
+<PostSection id="verify">
+
+## Verificar a chave de um contato
+
+Uma chave nova é considerada **Conhecida**. Isso significa que o Meron já a viu, não que esteja comprovado que ela pertence ao seu contato. Para e-mails sensíveis, verifique-a:
+
+1. Selecione o ícone de cadeado ou de assinatura em uma das mensagens dessa pessoa e escolha a opção de verificar a chave dela. Você também encontra a chave em **Configurações → E-mail criptografado**.
+2. Compare as impressões digitais com seu contato pessoalmente, em uma ligação ou em um aplicativo de mensagens em que você já confia. Não as compare por e-mail, porque uma mensagem forjada traria uma resposta forjada.
+3. Se forem iguais, escolha **Marcar como verificada**.
+
+O Meron avisa quando a chave de um contato muda. Muitas vezes isso indica um novo dispositivo ou aplicativo, mas também pode ser a chave de outra pessoa. Verifique a nova chave antes de enviar algo sensível.
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Manter sua chave segura
+
+Guarde uma cópia da sua chave secreta em outro lugar que não seja este dispositivo. Você pode fazer isso de duas maneiras:
+
+- **Exportar a chave.** Nas configurações da conta, escolha **Exportar** ao lado de **Chave secreta** e defina uma senha longa com pelo menos 8 caracteres. Outros aplicativos OpenPGP também conseguem abrir esse arquivo.
+- **Incluí-la em um backup do Meron.** [Exporte um backup](/docs/backup-sync#backup) com **Incluir as senhas das contas** ativado. Um backup sem senhas deixa de fora sua chave secreta.
+
+Qualquer pessoa com o arquivo e a senha longa dele pode ler seus e-mails criptografados e assinar em seu nome. Não o envie por e-mail.
+
+### Ler e-mails criptografados em outro dispositivo
+
+Cada dispositivo precisa da sua chave secreta. Exporte-a e escolha **Usar minha chave existente…** no outro dispositivo. Se você usa a [sincronização entre dispositivos](/docs/backup-sync#sync), pode, em vez disso, ativar **Chaves próprias OpenPGP** nos dois dispositivos.
+
+### Substituir uma chave ou desativar a criptografia
+
+**Substituir chave** cria ou importa uma nova chave e mantém a antiga, para que seus e-mails anteriores continuem legíveis. Desativar a **Criptografia de ponta a ponta** também mantém sua chave.
+
+**Excluir chave** é diferente. Os e-mails criptografados para essa chave não podem mais ser abertos, a menos que você tenha uma cópia.
+
+</PostSection>
+
+<PostSection>
+
+## Se uma mensagem não abrir
+
+- **“Esta mensagem foi criptografada para uma chave que o Meron não possui”:** o remetente usou uma chave diferente, muitas vezes a de um aplicativo que você usava antes. Exporte essa chave do outro aplicativo e importe-a nas configurações da conta.
+- **“Esta mensagem foi alterada após o envio ou está corrompida”:** o Meron não mostra o conteúdo porque ele não é confiável. Peça ao remetente que a envie de novo.
+- **“Parte desta mensagem está criptografada”:** o Meron não abre e-mails que misturam partes criptografadas e não criptografadas, já que invasores usaram isso para roubar texto criptografado.
+
+</PostSection>
+
+<PostSection>
+
+## O que a criptografia não abrange
+
+O Meron armazena os e-mails descriptografados no banco de dados criptografado dele, no seu dispositivo, para que você possa pesquisá-los e vê-los nas notificações. Quem usar seu dispositivo desbloqueado pode lê-los. Um [assistente de IA](/docs/mcp) que você tenha autorizado a ler a conta também pode.
+
+</PostSection>

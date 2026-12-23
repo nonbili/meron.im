@@ -1,0 +1,135 @@
+---
+title: "Add an email account"
+summary: "Connect Gmail, Outlook, iCloud, Yahoo, or any IMAP account, send from other addresses, and fix sign-in problems."
+section: "Accounts"
+order: 0
+---
+
+<PostSection>
+
+Meron works with Gmail, Outlook, and any provider that offers IMAP and SMTP. For most accounts, you only need your email address and either a browser sign-in or a password.
+
+- **Gmail or Google Workspace:** [sign in with Google](#browser).
+- **Outlook.com, Hotmail, or Microsoft 365:** [sign in with Outlook](#browser).
+- **iCloud, Fastmail, Yahoo, or AOL:** use an [app password](#app-passwords).
+- **Proton Mail:** use [Proton Mail Bridge](#proton) on desktop.
+- **Exchange without IMAP:** use [DavMail](/docs/exchange-davmail) on desktop.
+- **Anything else:** use your [email address and password](#password).
+
+</PostSection>
+
+<PostSection>
+
+## Open the account form
+
+When you start Meron without any accounts, choose **Add account**. To add another one later:
+
+- **On desktop:** choose **More → Add account** in the sidebar or title bar.
+- **On Android and iOS:** open the navigation drawer, tap **Add** under your accounts, then tap **Add account**.
+
+</PostSection>
+
+<PostSection id="browser">
+
+## Sign in to Gmail or Outlook
+
+1. On desktop, open the **OAuth** tab. On mobile, stay on the **Mail** tab.
+2. Choose **Sign in with Google** or **Sign in with Outlook**.
+3. Finish signing in on the provider’s page. If Google lists permissions with checkboxes, keep the Gmail one selected. Meron can’t read or send your mail without it.
+
+Meron never sees your Google or Microsoft password. If a work or school account is refused, your organization may need to approve Meron or turn on IMAP.
+
+</PostSection>
+
+<PostSection id="password">
+
+## Use an email address and password
+
+1. On desktop, open the **IMAP / SMTP** tab. On mobile, stay on the **Mail** tab.
+2. Enter your email address. Meron looks up the server settings when you leave the field. On mobile, you can also tap **Find mail settings**.
+3. Enter your password, or an [app password](#app-passwords) if your provider requires one.
+4. Enter your name under **Sender Name (outgoing mail)**. Recipients see it on your messages.
+5. Choose **Save Account** on desktop, or **Add account** on mobile.
+
+If the address belongs to Google or Microsoft, use the browser sign-in instead. This includes many custom domains hosted by Google Workspace or Microsoft 365.
+
+</PostSection>
+
+<PostSection id="app-passwords">
+
+## App passwords
+
+Some providers don’t accept your normal password in mail apps. Create an app password in your account’s security settings, then paste it into Meron’s **Password** field.
+
+- **iCloud:** [Apple Account](https://account.apple.com/account/manage)
+- **Fastmail:** [App passwords](https://app.fastmail.com/settings/security/apppassword)
+- **Yahoo:** [App passwords](https://login.yahoo.com/account/security/app-passwords)
+- **AOL:** [App passwords](https://login.aol.com/account/security/app-passwords)
+
+Yahoo doesn’t offer app passwords on every account. If yours doesn’t have the option, you can’t connect it to Meron yet. You can follow [this issue](https://github.com/nonbili/meron/issues/319) for updates on Yahoo browser sign-in.
+
+</PostSection>
+
+<PostSection>
+
+## Enter the servers yourself
+
+If Meron can’t find your settings, it fills in a guess for you to check. Open **Advanced server settings** and enter the values from your provider’s help pages.
+
+- **IMAP:** usually port `993` with **TLS**, or `143` with **STARTTLS**.
+- **SMTP:** usually port `465` with **TLS**, or `587` with **STARTTLS**.
+- **Username:** usually your full email address.
+
+Choose **None** for security only when the server runs on your own computer. Otherwise, your password and mail travel unencrypted.
+
+</PostSection>
+
+<PostSection id="proton">
+
+## Proton Mail
+
+Install [Proton Mail Bridge](https://proton.me/mail/bridge) on the same computer as Meron and sign in to it. Then add your Proton address in Meron with the username and password that Bridge shows, not your Proton password. Meron fills in Bridge’s usual ports. If yours are different, change them under **Advanced server settings**.
+
+</PostSection>
+
+<PostSection id="aliases">
+
+## Send from another address
+
+If your account has extra addresses, add them as aliases:
+
+1. Open **Settings** and select the account.
+2. Under **Aliases**, choose **Add alias**.
+3. Enter the address and, if you like, a name.
+
+When you reply to mail sent to an alias, Meron replies from that address.
+
+On desktop, an alias can also send through a different server. This helps when mail from another address is forwarded to this account. Choose the **Send through** button next to the alias, then select another account or **Its own SMTP server**.
+
+</PostSection>
+
+<PostSection id="problems">
+
+## If you can’t sign in
+
+### The password is refused
+
+Check whether your provider needs an [app password](#app-passwords). Some providers also keep IMAP turned off until you enable it in their webmail settings. If the password is right, look at the username under **Advanced server settings**. A few servers expect something other than your full email address.
+
+### Gmail connects, then shows a sign-in error
+
+Remove the account from Meron and add it again, keeping the Gmail permission selected on Google’s page. If the error comes back, [report it](https://github.com/nonbili/meron/issues) and include your Meron version and operating system.
+
+### An account says it needs reconnecting
+
+Meron no longer has a working sign-in for the account. This can happen after you change your password or withdraw Meron’s access. On desktop, open the account in **Settings** and choose **Reconnect**. On mobile, open the account from the navigation drawer and tap **Reconnect**.
+
+### Meron can’t verify the server’s certificate
+
+This is expected with a self-signed certificate, such as the one Proton Mail Bridge uses. Compare the **SHA-256** fingerprint with the one your server should have, and choose **Trust and continue** only if they match. If you see this with a public mail provider, don’t continue. Something on your network may be intercepting the connection.
+
+### The connection times out
+
+Check the server names and ports first. Then try another network, since some block mail ports. If you need a proxy, set one under **Proxy** in Meron’s settings.
+
+</PostSection>

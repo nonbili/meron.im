@@ -1,0 +1,71 @@
+---
+title: "Errori del portachiavi su Linux"
+summary: "Risolvi gli errori «the keychain holds no store key» e «encrypted with a different key» quando Meron non riesce ad aprire i suoi dati."
+section: "Risoluzione dei problemi"
+order: 2
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Meron cifra la posta che conserva sul tuo computer. La chiave di quei dati si trova nel portachiavi di sistema, come GNOME Keyring o KWallet. Se Meron non riesce a ottenere la chiave, non può aprire i tuoi dati e potresti vedere uno di questi errori:
+
+```text
+the keychain holds no store key for the existing encrypted store
+```
+
+```text
+meron.db is encrypted with a different key
+```
+
+La tua posta è ancora sul server del tuo provider. Non eliminare ancora i file di Meron, perché spesso basta sbloccare il portachiavi per risolvere il problema.
+
+</PostSection>
+
+<PostSection>
+
+## Sblocca il portachiavi
+
+Di solito il portachiavi si sblocca quando digiti la password per accedere al computer. Può restare bloccato se accedi con l’impronta digitale o una chiave di sicurezza, o se il computer effettua l’accesso automaticamente.
+
+1. Chiudi completamente Meron, anche dall’area di notifica.
+2. Esci dalla sessione, poi accedi di nuovo con la password. Puoi anche sbloccare il portachiavi in un’app come **Password e chiavi** o **KWalletManager**.
+3. Avvia Meron. Se il sistema chiede la password del portachiavi, inseriscila.
+
+Aggiorna anche Meron. Le versioni precedenti alla 0.5.3 potevano rinunciare prima che avessi il tempo di sbloccare il portachiavi.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Se la chiave non c’è più
+
+Se hai reimpostato o sostituito il portachiavi, la chiave potrebbe essere andata persa. Se hai un backup del vecchio portachiavi, ripristinalo. Altrimenti Meron deve ripartire con dati nuovi.
+
+**Questa operazione rimuove la tua configurazione da Meron.** Dovrai aggiungere di nuovo i tuoi account o ripristinare un [backup](/docs/backup-sync#backup). La posta nelle **Cartelle locali** non può essere aperta senza la vecchia chiave, a meno che tu non ne abbia [un backup](/docs/backup-sync#local-folders). Lo stesso vale per le [chiavi segrete OpenPGP](/docs/openpgp#backup).
+
+Chiudi Meron, poi rinomina la sua cartella dei dati invece di eliminarla, nel caso in cui ritrovassi la vecchia chiave in seguito.
+
+Per Flatpak:
+
+```sh
+mv ~/.var/app/jp.nonbili.meron/config/meron \
+  ~/.var/app/jp.nonbili.meron/config/meron-old
+```
+
+Per le altre installazioni:
+
+```sh
+mv ~/.config/meron ~/.config/meron-old
+```
+
+Avvia Meron, poi ripristina il backup o aggiungi i tuoi account.
+
+</PostSection>
+
+<PostSection>
+
+## Se il problema si ripete
+
+[Segnala il problema](https://github.com/nonbili/meron/issues/new) indicando la versione di Meron, come l’hai installato, la tua distribuzione Linux, l’ambiente desktop e il modo in cui accedi al computer. Includi l’errore completo, dopo aver rimosso eventuali dati personali.
+
+</PostSection>

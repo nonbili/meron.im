@@ -1,0 +1,123 @@
+---
+title: "Een back-up maken en je configuratie synchroniseren"
+summary: "Bewaar je accounts en instellingen in een bestand, houd meerdere apparaten gelijk en maak een back-up van Lokale mappen."
+section: "Accounts"
+order: 2
+---
+
+<PostSection>
+
+Meron kan je accounts en instellingen op twee manieren naar een ander apparaat overbrengen:
+
+- **[Een back-upbestand](#backup)** is een kopie van één moment. Gebruik het om over te stappen op een nieuw apparaat of om na een probleem alles te herstellen.
+- **[Apparaatsynchronisatie](#sync)** houdt meerdere apparaten gelijk terwijl je wijzigingen maakt.
+
+Geen van beide bevat de mail op je server, omdat elk apparaat die zelf opnieuw downloadt. Mail in **Lokale mappen** staat alleen op je computer en heeft [een eigen back-up](#local-folders) nodig.
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Een back-upbestand opslaan
+
+1. Open **Instellingen → Algemeen** en ga naar **Gegevens**.
+2. Kies op desktop **Exporteren** naast **Back-upbestand**. Tik op mobiel op **Back-up exporteren**.
+3. Schakel **Accountwachtwoorden opnemen** in als je wilt dat herstelde accounts verbinding maken zonder dat je opnieuw hoeft in te loggen.
+4. Voer een wachtwoordzin in. Die is verplicht als je wachtwoorden opneemt en anders optioneel.
+
+Een back-up bevat je accounts, RSS-feeds, regels, tags en instellingen. Ook de taken, agenda-afspraken en contacten die alleen op dit apparaat staan, zitten erin.
+
+Je [geheime OpenPGP-sleutels](/docs/openpgp#backup) worden alleen opgenomen als je **Accountwachtwoorden opnemen** inschakelt. Zonder die sleutels kan een hersteld apparaat je versleutelde mail niet lezen.
+
+Bewaar de wachtwoordzin op een veilige plek. Als je hem vergeet, kan niemand de back-up openen.
+
+### Een back-up herstellen
+
+Open **Instellingen → Algemeen → Gegevens**. Kies op desktop **Herstellen** naast **Back-upbestand**. Tik op mobiel op **Back-up herstellen**. Selecteer daarna het bestand. Je kunt een back-up van desktop op een telefoon herstellen en andersom. Accounts die al op het apparaat staan, blijven zoals ze zijn. Mogelijk moet je Meron opnieuw starten om het herstelde thema en de herstelde taal te zien.
+
+</PostSection>
+
+<PostSection id="local-folders">
+
+## Een back-up maken van Lokale mappen
+
+Mail die je op desktop naar **Lokale mappen** verplaatst, verdwijnt van de server, dus mogelijk staat de enige kopie op je computer. Het back-upbestand en apparaatsynchronisatie bevatten deze mail geen van beide.
+
+1. Open **Instellingen** en selecteer **Lokale mappen**.
+2. Kies **Opslaan** naast **Back-up exporteren**.
+3. Voer een wachtwoordzin in en bewaar het bestand op een andere schijf of een ander apparaat.
+
+Herhaal dit regelmatig. Wil je de mail terugzetten, kies dan **Herstellen** op dezelfde plek. Berichten die je al hebt, worden overgeslagen.
+
+</PostSection>
+
+<PostSection id="sync">
+
+## Apparaten gelijk houden
+
+Voor apparaatsynchronisatie heb je geen Meron-account nodig. Je apparaten delen versleutelde gegevens via opslag die je zelf kiest:
+
+- **WebDAV** werkt op desktop, Android en iOS. Gebruik een server zoals Nextcloud.
+- **Een gesynchroniseerde map** werkt alleen tussen computers, bijvoorbeeld met Syncthing, Dropbox of iCloud Drive.
+
+De opslagprovider kan de gegevens niet lezen.
+
+### Het eerste apparaat instellen
+
+1. Open **Instellingen → Geavanceerd → Synchronisatie**.
+2. Kies op desktop **Map** of **WebDAV** onder **Opslag**. Selecteer de map, of voer je WebDAV-adres, gebruikersnaam en wachtwoord in.
+3. Schakel **Dit apparaat synchroniseren** in.
+
+### Nog een apparaat toevoegen
+
+1. Kies op het eerste apparaat **Apparaat toevoegen**. Houd Meron open totdat het andere apparaat is toegevoegd.
+2. Open op het nieuwe apparaat **Instellingen → Geavanceerd → Synchronisatie** en kies **Deelnemen aan een synchronisatiegroep**.
+3. Plak de koppelcode, of scan op een telefoon de QR-code.
+4. Gebruik je een gesynchroniseerde map, selecteer dan dezelfde map op de nieuwe computer.
+
+Als je het WebDAV-wachtwoord in de koppelcode opneemt, krijgt iedereen die de code ziet dat wachtwoord.
+
+</PostSection>
+
+<PostSection>
+
+## Kiezen wat je synchroniseert
+
+Elk apparaat heeft zijn eigen keuzes onder **Wat op dit apparaat gesynchroniseerd wordt**. Een onderdeel wordt alleen gesynchroniseerd tussen de apparaten waarop het is ingeschakeld.
+
+De meeste onderdelen staan vanaf het begin aan, waaronder e-mailaccounts, regels, RSS-feeds, taken en app-instellingen. Deze drie staan uit totdat je ze inschakelt:
+
+- **Wachtwoorden** synchroniseert de wachtwoorden voor mail, agenda en contacten die je hebt ingevoerd. Zonder deze optie voer je ze op elk apparaat opnieuw in.
+- **Eigen OpenPGP-sleutels** synchroniseert je geheime sleutels, zodat elk apparaat je versleutelde mail kan lezen.
+- **Weergave** synchroniseert je thema, lettertypen, tekstgrootte en indeling.
+
+Aanmeldingen bij Google en Outlook worden nooit gesynchroniseerd. Open op een nieuw apparaat het account in **Instellingen** en kies **Inloggen** om het instellen af te ronden.
+
+Wil je maar een deel van je accounts synchroniseren, kies dan **Geselecteerde accounts** onder **Accounts**. Accounts die je later toevoegt, blijven op hun eigen apparaat totdat je ze selecteert.
+
+### Doorstuurregels
+
+Als regels worden gesynchroniseerd, verstuurt één apparaat alle berichten die door regels worden doorgestuurd, zodat elk bericht maar één keer wordt doorgestuurd. Kies dat apparaat onder **Doorstuurapparaat** en neem er een dat meestal aanstaat.
+
+</PostSection>
+
+<PostSection>
+
+## Een account of apparaat verwijderen
+
+Als je een gesynchroniseerd account verwijdert, vraagt Meron of je het overal of alleen op dit apparaat wilt verwijderen.
+
+Ben je een apparaat kwijt, kies dan **Verwijderen** ernaast in de lijst met apparaten. Het kan niets meer lezen van wat daarna wordt gesynchroniseerd, maar houdt wat het al heeft gedownload. Wijzig het wachtwoord van je WebDAV-server of gedeelde map, en de mailwachtwoorden die je hebt gesynchroniseerd.
+
+</PostSection>
+
+<PostSection>
+
+## Als synchroniseren niet werkt
+
+- **Een apparaat wacht op bevestiging:** open Meron op een apparaat dat al in de groep zit.
+- **De koppelcode wordt geweigerd:** codes verlopen, dus maak een nieuwe. Een code voor een gesynchroniseerde map werkt niet op een telefoon. Stel de groep dan in met WebDAV.
+- **De map wordt niet gevonden:** controleer of Dropbox, Syncthing of je andere synchronisatie-app actief is en of de map niet is verplaatst.
+- **Een onderdeel verschijnt niet:** controleer of het op beide apparaten is ingeschakeld onder **Wat op dit apparaat gesynchroniseerd wordt**.
+
+</PostSection>

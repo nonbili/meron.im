@@ -1,0 +1,123 @@
+---
+title: "Einrichtung sichern und synchronisieren"
+summary: "Speichern Sie Ihre Konten und Einstellungen in einer Datei, halten Sie mehrere Geräte auf demselben Stand und sichern Sie Lokale Ordner."
+section: "Konten"
+order: 2
+---
+
+<PostSection>
+
+Meron kann Ihre Konten und Einstellungen auf zwei Wegen auf ein anderes Gerät bringen:
+
+- **[Eine Sicherungsdatei](#backup)** ist eine Kopie von einem bestimmten Zeitpunkt. Nutzen Sie sie, um auf ein neues Gerät umzuziehen oder nach einem Problem alles wiederherzustellen.
+- **[Die Gerätesynchronisierung](#sync)** hält mehrere Geräte auf demselben Stand, während Sie Änderungen vornehmen.
+
+Keine von beiden enthält die E-Mails auf Ihrem Server, denn die lädt jedes Gerät selbst neu herunter. E-Mails in **Lokale Ordner** gibt es nur auf Ihrem Computer. Sie brauchen [eine eigene Sicherung](#local-folders).
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Eine Sicherungsdatei speichern
+
+1. Öffnen Sie **Einstellungen → Allgemein** und suchen Sie den Abschnitt **Daten**.
+2. Wählen Sie auf dem Desktop neben **Sicherungsdatei** die Option **Exportieren**. Tippen Sie auf Mobilgeräten auf **Sicherung exportieren**.
+3. Schalten Sie **Konto-Passwörter einschließen** ein, wenn sich wiederhergestellte Konten ohne erneute Anmeldung verbinden sollen.
+4. Geben Sie eine Passphrase ein. Sie ist erforderlich, wenn Sie Passwörter einschließen, und sonst optional.
+
+Eine Sicherung enthält Ihre Konten, RSS-Feeds, Regeln, Tags und Einstellungen. Außerdem enthält sie die Aufgaben, Kalendertermine und Kontakte, die nur auf diesem Gerät gespeichert sind.
+
+Ihre [geheimen OpenPGP-Schlüssel](/docs/openpgp#backup) sind nur enthalten, wenn Sie **Konto-Passwörter einschließen** einschalten. Ohne sie kann ein wiederhergestelltes Gerät Ihre verschlüsselten E-Mails nicht lesen.
+
+Bewahren Sie die Passphrase an einem sicheren Ort auf. Wenn Sie sie vergessen, kann niemand die Sicherung öffnen.
+
+### Eine Sicherung wiederherstellen
+
+Öffnen Sie **Einstellungen → Allgemein → Daten**. Wählen Sie auf dem Desktop neben **Sicherungsdatei** die Option **Wiederherstellen**. Tippen Sie auf Mobilgeräten auf **Sicherung wiederherstellen**. Wählen Sie dann die Datei aus. Sie können eine Desktop-Sicherung auf einem Smartphone wiederherstellen und umgekehrt. Konten, die auf dem Gerät bereits vorhanden sind, bleiben unverändert. Möglicherweise müssen Sie Meron neu starten, damit das wiederhergestellte Design und die Sprache erscheinen.
+
+</PostSection>
+
+<PostSection id="local-folders">
+
+## Lokale Ordner sichern
+
+E-Mails, die Sie auf dem Desktop in **Lokale Ordner** verschieben, verlassen den Server. Ihr Computer hat dann möglicherweise die einzige Kopie. Weder die Sicherungsdatei noch die Gerätesynchronisierung enthält sie.
+
+1. Öffnen Sie **Einstellungen** und wählen Sie **Lokale Ordner** aus.
+2. Wählen Sie neben **Sicherung exportieren** die Option **Speichern**.
+3. Geben Sie eine Passphrase ein und bewahren Sie die Datei auf einem anderen Laufwerk oder Gerät auf.
+
+Wiederholen Sie das regelmäßig. Um die E-Mails zurückzuholen, wählen Sie an derselben Stelle **Wiederherstellen**. Nachrichten, die Sie bereits haben, werden übersprungen.
+
+</PostSection>
+
+<PostSection id="sync">
+
+## Geräte synchron halten
+
+Für die Gerätesynchronisierung brauchen Sie kein Meron-Konto. Ihre Geräte tauschen verschlüsselte Daten über einen Speicher aus, den Sie selbst wählen:
+
+- **WebDAV** funktioniert auf Desktop, Android und iOS. Verwenden Sie einen Server wie Nextcloud.
+- **Ein synchronisierter Ordner** funktioniert nur zwischen Computern, zum Beispiel mit Syncthing, Dropbox oder iCloud Drive.
+
+Der Speicheranbieter kann die Daten nicht lesen.
+
+### Das erste Gerät einrichten
+
+1. Öffnen Sie **Einstellungen → Erweitert → Synchronisierung**.
+2. Wählen Sie auf dem Desktop unter **Speicherort** entweder **Ordner** oder **WebDAV**. Wählen Sie den Ordner aus oder geben Sie Ihre WebDAV-Adresse, Ihren Benutzernamen und Ihr Passwort ein.
+3. Schalten Sie **Dieses Gerät synchronisieren** ein.
+
+### Ein weiteres Gerät hinzufügen
+
+1. Wählen Sie auf dem ersten Gerät **Gerät hinzufügen**. Lassen Sie Meron geöffnet, bis das andere Gerät beigetreten ist.
+2. Öffnen Sie auf dem neuen Gerät **Einstellungen → Erweitert → Synchronisierung** und wählen Sie **Einer Synchronisierungsgruppe beitreten**.
+3. Fügen Sie den Beitrittscode ein oder scannen Sie auf einem Smartphone den QR-Code.
+4. Wenn Sie einen synchronisierten Ordner verwenden, wählen Sie auf dem neuen Computer denselben Ordner aus.
+
+Wenn Sie das WebDAV-Passwort in den Beitrittscode aufnehmen, erhält jeder, der den Code sieht, dieses Passwort.
+
+</PostSection>
+
+<PostSection>
+
+## Auswählen, was synchronisiert wird
+
+Jedes Gerät hat unter **Auf diesem Gerät zu synchronisieren** seine eigene Auswahl. Ein Element wird nur zwischen den Geräten synchronisiert, auf denen es eingeschaltet ist.
+
+Das meiste ist von Anfang an eingeschaltet, darunter E-Mail-Konten, Regeln, RSS-Feeds, Aufgaben und App-Einstellungen. Diese drei sind ausgeschaltet, bis Sie sie einschalten:
+
+- **Passwörter** synchronisiert die Passwörter für E-Mail, Kalender und Kontakte, die Sie eingegeben haben. Ohne diese Option geben Sie sie auf jedem Gerät neu ein.
+- **Eigene OpenPGP-Schlüssel** synchronisiert Ihre geheimen Schlüssel, sodass jedes Gerät Ihre verschlüsselten E-Mails lesen kann.
+- **Aussehen** synchronisiert Design, Schriftarten, Textgröße und Layout.
+
+Google- und Outlook-Anmeldungen werden nie synchronisiert. Öffnen Sie das Konto auf einem neuen Gerät in den **Einstellungen** und wählen Sie **Anmelden**, um die Einrichtung abzuschließen.
+
+Um nur einige Konten zu synchronisieren, wählen Sie unter **Konten** die Option **Ausgewählte Konten**. Konten, die Sie später hinzufügen, bleiben auf ihrem eigenen Gerät, bis Sie sie auswählen.
+
+### Regeln zum Weiterleiten
+
+Wenn Regeln synchronisiert werden, sendet ein einziges Gerät alle Weiterleitungen, die durch Regeln ausgelöst werden. So wird jede Nachricht nur einmal weitergeleitet. Wählen Sie es unter **Weiterleitungsgerät** aus, am besten eines, das meistens läuft.
+
+</PostSection>
+
+<PostSection>
+
+## Ein Konto oder Gerät entfernen
+
+Wenn Sie ein synchronisiertes Konto entfernen, fragt Meron, ob es überall oder nur auf diesem Gerät entfernt werden soll.
+
+Wenn Sie ein Gerät verlieren, wählen Sie in der Geräteliste daneben **Entfernen**. Es kann dann nichts mehr lesen, was danach synchronisiert wird, behält aber, was es bereits heruntergeladen hat. Ändern Sie das Passwort für Ihren WebDAV-Server oder den gemeinsamen Ordner sowie alle E-Mail-Passwörter, die Sie synchronisiert haben.
+
+</PostSection>
+
+<PostSection>
+
+## Wenn die Synchronisierung nicht funktioniert
+
+- **Ein Gerät wartet auf Bestätigung:** Öffnen Sie Meron auf einem Gerät, das bereits zur Gruppe gehört.
+- **Der Beitrittscode wird abgelehnt:** Codes laufen ab, erzeugen Sie also einen neuen. Ein Code für einen synchronisierten Ordner funktioniert nicht auf einem Smartphone. Richten Sie die Gruppe stattdessen mit WebDAV ein.
+- **Der Ordner wird nicht gefunden:** Prüfen Sie, ob Dropbox, Syncthing oder Ihre andere Synchronisierungs-App läuft und ob der Ordner noch am selben Ort liegt.
+- **Ein Element erscheint nicht:** Prüfen Sie, ob es auf beiden Geräten unter **Auf diesem Gerät zu synchronisieren** eingeschaltet ist.
+
+</PostSection>

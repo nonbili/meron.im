@@ -1,0 +1,71 @@
+---
+title: "Kesalahan keyring di Linux"
+summary: "Atasi kesalahan “the keychain holds no store key” dan “encrypted with a different key” saat Meron tidak dapat membuka datanya."
+section: "Pemecahan Masalah"
+order: 2
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Meron mengenkripsi email yang disimpannya di komputer Anda. Kunci untuk data itu ada di keyring sistem Anda, seperti GNOME Keyring atau KWallet. Jika tidak bisa mendapatkan kunci itu, Meron tidak dapat membuka data Anda, dan Anda mungkin melihat salah satu kesalahan berikut:
+
+```text
+the keychain holds no store key for the existing encrypted store
+```
+
+```text
+meron.db is encrypted with a different key
+```
+
+Email Anda masih ada di server penyedia Anda. Jangan hapus file Meron dulu, karena membuka kunci keyring sering kali menyelesaikan masalah ini.
+
+</PostSection>
+
+<PostSection>
+
+## Membuka kunci keyring
+
+Keyring biasanya terbuka saat Anda mengetik kata sandi untuk masuk. Keyring dapat tetap terkunci jika Anda masuk dengan sidik jari atau kunci keamanan, atau jika komputer Anda masuk secara otomatis.
+
+1. Tutup Meron sepenuhnya, termasuk dari baki sistem.
+2. Keluar dari sesi Anda, lalu masuk lagi dengan kata sandi. Anda juga dapat membuka kunci keyring di aplikasi seperti **Kata Sandi dan Kunci** atau **KWalletManager**.
+3. Buka Meron. Jika sistem meminta kata sandi keyring, masukkan.
+
+Perbarui Meron juga. Versi sebelum 0.5.3 bisa berhenti mencoba sebelum Anda sempat membuka kunci keyring.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Jika kuncinya hilang
+
+Jika Anda mengatur ulang atau mengganti keyring, kuncinya mungkin hilang. Jika Anda memiliki cadangan keyring lama, pulihkan cadangan itu. Jika tidak, Meron perlu memulai lagi dengan data baru.
+
+**Langkah ini menghapus pengaturan Anda dari Meron.** Anda perlu menambahkan akun lagi atau memulihkan [cadangan](/docs/backup-sync#backup). Email di **Folder Lokal** tidak dapat dibuka tanpa kunci lama, kecuali Anda memiliki [cadangan email tersebut](/docs/backup-sync#local-folders). Hal yang sama berlaku untuk [kunci rahasia OpenPGP](/docs/openpgp#backup).
+
+Tutup Meron, lalu ganti nama folder datanya alih-alih menghapusnya, untuk berjaga-jaga jika Anda menemukan kunci lama nanti.
+
+Untuk Flatpak:
+
+```sh
+mv ~/.var/app/jp.nonbili.meron/config/meron \
+  ~/.var/app/jp.nonbili.meron/config/meron-old
+```
+
+Untuk instalasi lainnya:
+
+```sh
+mv ~/.config/meron ~/.config/meron-old
+```
+
+Buka Meron, lalu pulihkan cadangan atau tambahkan akun Anda.
+
+</PostSection>
+
+<PostSection>
+
+## Jika terus terjadi
+
+[Laporkan masalahnya](https://github.com/nonbili/meron/issues/new) dengan menyertakan versi Meron, cara Anda memasangnya, distribusi Linux, lingkungan desktop, dan cara Anda masuk ke komputer. Sertakan pesan kesalahan lengkapnya, dan hapus dulu semua detail pribadi.
+
+</PostSection>

@@ -1,0 +1,111 @@
+---
+title: "Krüpteeritud e-post OpenPGP-ga"
+summary: "Lülita sisse otsast lõpuni krüptimine, hangi ja kinnita oma kontaktide võtmed ning hoia enda võtit turvaliselt."
+section: "E-post"
+order: 3
+---
+
+<PostSection>
+
+OpenPGP puhul saavad kirja lugeda ainult sina ja inimesed, kellele kirjutad. Sinu meiliteenuse pakkuja ei saa. See töötab koos teiste OpenPGP rakendustega, näiteks Thunderbirdi, GnuPG ja Delta Chatiga, ning on Meronis saadaval arvutis, Androidis ja iOS-is.
+
+Krüpteeritakse kirja sisu, manused ja teema. Teenusepakkuja näeb endiselt, kellele ja millal sa kirjutasid.
+
+Igal inimesel on võti, millel on kaks osa. **Avalikku võtit** jagad teistega, et nad saaksid sulle krüpteeritud kirju saata. **Salajase võtme** hoiad enda teada, sest see avab need kirjad.
+
+</PostSection>
+
+<PostSection id="turn-on">
+
+## Lülita krüpteerimine sisse
+
+1. Ava **Seaded** ja vali oma e-posti konto.
+2. Lülita jaotises **Krüpteeritud e-post** sisse **Otsast lõpuni krüptimine**.
+3. Vali **Loo uus võti** või **Kasuta olemasolevat võtit…**, kui sul on mõnes teises rakenduses selle aadressi jaoks juba võti.
+
+Olemasoleva võtme ületoomiseks ekspordi see teisest rakendusest koos salajase osaga. Meron võtab vastu GnuPG ja Thunderbirdi võtmefaile ning OpenKeychaini varukoopiaid. Paroolifraasi või varunduskoodi küsib ta ühe korra. Turvavõtmel või kiipkaardil hoitavad võtmed Meronis ei tööta.
+
+**Järgmisena varunda oma salajane võti.** Kui sa selle kaotad, ei saa keegi sellele krüpteeritud kirju taastada. Vaata jaotist [Hoia oma võtit turvaliselt](#backup).
+
+</PostSection>
+
+<PostSection id="keys">
+
+## Hangi oma kontaktide võtmed
+
+Krüpteeritud kirja saatmiseks on sul vaja iga adressaadi võtit. Meron kogub võtmeid kolmel viisil:
+
+- **Nende kirjadest.** Kui sulle kirjutab keegi, kes kasutab OpenPGP-d, leiab Meron tavaliselt kirjast tema võtme ja salvestab selle. Samamoodi jagab Meron sinu võtit sinu saadetavates kirjades.
+- **Otsides.** Klõpsa kirja koostamisel tabalukku, et puuduvaid võtmeid otsida. Vaikimisi küsib Meron neid adressaadi enda meilidomeenist ja keys.openpgp.org-ist. Need serverid saavad teada, millist aadressi sa otsid.
+- **Failist.** Ava **Seaded → Krüpteeritud e-post** ja vali **Impordi failist…**.
+
+</PostSection>
+
+<PostSection>
+
+## Saada krüpteeritud kiri
+
+Kirja koostamisel näitab tabalukk, kas kiri krüpteeritakse. Meron lülitab krüpteerimise ise sisse, kui tal on iga adressaadi võti, ja sina saad selle üksiku kirja puhul välja lülitada. Kui soovid iga kord ise valida, lülita jaotises **Seaded → Krüpteeritud e-post** välja **Krüpteeri, kui igal saajal on võti**.
+
+- Krüpteeritud kirjad on alati allkirjastatud, nii et adressaadid saavad kontrollida, et need tulid sinult.
+- Ka vastused krüpteeritud kirjadele krüpteeritakse. Kui lülitad selle vastuse puhul välja, jätab Meron tsiteeritud teksti ära.
+- Kui kas või ühel adressaadil pole võtit, ei saa Meron kirja krüpteerida. Eemalda see inimene või lülita krüpteerimine välja.
+
+Et allkirjastada ka muud kirjad, lülita konto seadetes sisse **Allkirjasta krüpteerimata kirjad**. Mõni meilirakendus kuvab allkirja manusena.
+
+</PostSection>
+
+<PostSection id="verify">
+
+## Kinnita kontakti võti
+
+Uue võtme olek on **Teadaolev**. See tähendab, et Meron on võtit näinud, mitte et see on tõestatult sinu kontakti oma. Tundlike kirjade jaoks kinnita see:
+
+1. Vali kontakti mõne kirja juures tabaluku või allkirja ikoon ja seejärel tema võtme kinnitamine. Võtme leiad ka jaotisest **Seaded → Krüpteeritud e-post**.
+2. Võrrelge sõrmejälgi kohtudes, kõne ajal või sõnumirakenduses, mida juba usaldad. Ära tee seda e-posti teel, sest võltsitud kirjale tuleks ka võltsitud vastus.
+3. Kui need kattuvad, vali **Märgi kinnitatuks**.
+
+Meron annab teada, kui kontakti võti muutub. Sageli tähendab see uut seadet või rakendust, kuid see võib olla ka kellegi teise võti. Kinnita uus võti, enne kui midagi tundlikku saadad.
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Hoia oma võtit turvaliselt
+
+Salvesta oma salajase võtme koopia kuhugi mujale kui sellesse seadmesse. Seda saab teha kahel viisil:
+
+- **Ekspordi võti.** Vali konto seadetes valiku **Salajane võti** kõrval **Ekspordi** ja määra vähemalt 8 märgi pikkune paroolifraas. Seda faili saavad avada ka teised OpenPGP rakendused.
+- **Lisa see Meroni varukoopiasse.** [Ekspordi varukoopia](/docs/backup-sync#backup) nii, et **Kaasa kontode paroolid** on sisse lülitatud. Paroolideta varukoopias sinu salajast võtit pole.
+
+Igaüks, kellel on see fail ja selle paroolifraas, saab lugeda sinu krüpteeritud kirju ja sinu nimel allkirjastada. Ära saada seda e-postiga.
+
+### Loe krüpteeritud kirju teises seadmes
+
+Iga seade vajab sinu salajast võtit. Ekspordi see ja vali teises seadmes **Kasuta olemasolevat võtit…**. Kui kasutad [seadmete sünkroonimist](/docs/backup-sync#sync), võid selle asemel mõlemas seadmes sisse lülitada **Enda OpenPGP võtmed**.
+
+### Asenda võti või lülita krüpteerimine välja
+
+**Asenda võti** loob või impordib uue võtme ja jätab vana alles, nii et sinu varasemad kirjad jäävad loetavaks. Ka siis, kui lülitad välja valiku **Otsast lõpuni krüptimine**, jääb sinu võti alles.
+
+**Kustuta võti** on teistsugune. Sellele võtmele krüpteeritud kirju ei saa enam avada, välja arvatud juhul, kui sul on võtmest koopia.
+
+</PostSection>
+
+<PostSection>
+
+## Kui kiri ei avane
+
+- **„See kiri on krüpteeritud võtmele, mida Meronil pole“:** saatja kasutas teist võtit, sageli mõnest sinu varem kasutatud rakendusest pärit võtit. Ekspordi see võti teisest rakendusest ja impordi konto seadetes.
+- **„Seda kirja muudeti pärast saatmist või see on kahjustatud“:** Meron ei näita sisu, sest seda ei saa usaldada. Palu saatjal kiri uuesti saata.
+- **„Osa sellest kirjast on krüpteeritud“:** Meron ei ava kirju, milles on segamini krüpteeritud ja krüpteerimata osad, sest ründajad on neid kasutanud krüpteeritud teksti varastamiseks.
+
+</PostSection>
+
+<PostSection>
+
+## Mida krüpteerimine ei kaitse
+
+Meron hoiab dekrüpteeritud kirju sinu seadmes oma krüpteeritud andmebaasis, et saaksid neist otsida ja näha neid teavitustes. Neid saab lugeda igaüks, kes kasutab sinu lukustamata seadet. Neid saab lugeda ka [tehisintellekti assistent](/docs/mcp), kellele oled lubanud konto lugemise.
+
+</PostSection>

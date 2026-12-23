@@ -1,0 +1,71 @@
+---
+title: "Errores del llavero en Linux"
+summary: "Soluciona los errores «the keychain holds no store key» y «encrypted with a different key» cuando Meron no puede abrir sus datos."
+section: "Solución de problemas"
+order: 2
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Meron cifra el correo que guarda en tu ordenador. La clave de esos datos está en el llavero de tu sistema, como GNOME Keyring o KWallet. Si Meron no puede obtener la clave, no puede abrir tus datos y es posible que veas uno de estos errores:
+
+```text
+the keychain holds no store key for the existing encrypted store
+```
+
+```text
+meron.db is encrypted with a different key
+```
+
+Tu correo sigue en el servidor de tu proveedor. No elimines todavía los archivos de Meron, porque desbloquear el llavero suele resolver el problema.
+
+</PostSection>
+
+<PostSection>
+
+## Desbloquear el llavero
+
+El llavero suele desbloquearse cuando escribes tu contraseña para iniciar sesión en el ordenador. Puede quedarse bloqueado si inicias sesión con la huella dactilar o una llave de seguridad, o si el ordenador inicia sesión automáticamente.
+
+1. Cierra Meron por completo, incluido desde la bandeja del sistema.
+2. Cierra la sesión y vuelve a iniciarla con tu contraseña. También puedes desbloquear el llavero en una aplicación como **Contraseñas y claves** o **KWalletManager**.
+3. Inicia Meron. Si el sistema te pide la contraseña del llavero, introdúcela.
+
+Actualiza también Meron. Las versiones anteriores a la 0.5.3 podían desistir antes de que te diera tiempo a desbloquear el llavero.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Si la clave ya no está
+
+Si has restablecido o reemplazado el llavero, puede que la clave se haya perdido. Si tienes una copia de seguridad del llavero anterior, restáurala. Si no, Meron tiene que empezar de nuevo con datos nuevos.
+
+**Esto elimina tu configuración de Meron.** Tendrás que volver a añadir tus cuentas o restaurar una [copia de seguridad](/docs/backup-sync#backup). El correo de **Carpetas locales** no se puede abrir sin la clave anterior, a menos que tengas [una copia de seguridad de ese correo](/docs/backup-sync#local-folders). Lo mismo ocurre con las [claves secretas de OpenPGP](/docs/openpgp#backup).
+
+Cierra Meron y cambia el nombre de su carpeta de datos en lugar de eliminarla, por si más adelante encuentras la clave anterior.
+
+Para Flatpak:
+
+```sh
+mv ~/.var/app/jp.nonbili.meron/config/meron \
+  ~/.var/app/jp.nonbili.meron/config/meron-old
+```
+
+Para otras instalaciones:
+
+```sh
+mv ~/.config/meron ~/.config/meron-old
+```
+
+Inicia Meron y restaura tu copia de seguridad o añade tus cuentas.
+
+</PostSection>
+
+<PostSection>
+
+## Si sigue ocurriendo
+
+[Informa del problema](https://github.com/nonbili/meron/issues/new) e indica tu versión de Meron, cómo la instalaste, tu distribución de Linux, tu entorno de escritorio y cómo inicias sesión en el ordenador. Incluye el error completo, pero elimina antes cualquier dato personal.
+
+</PostSection>

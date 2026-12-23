@@ -1,0 +1,71 @@
+---
+title: "Linux でのキーリングのエラー"
+summary: "Meron がデータを開けないときに表示される「the keychain holds no store key」と「encrypted with a different key」の解決方法を説明します。"
+section: "トラブルシューティング"
+order: 2
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Meron は、コンピューターに保存するメールを暗号化します。そのデータの鍵は、GNOME キーリングや KWallet など、システムのキーリングに保管されています。鍵を取得できないと Meron はデータを開けず、次のいずれかのエラーが表示されることがあります。
+
+```text
+the keychain holds no store key for the existing encrypted store
+```
+
+```text
+meron.db is encrypted with a different key
+```
+
+メールはメールサービスのサーバーに残っています。キーリングのロックを解除するだけで直ることが多いので、Meron のファイルはまだ削除しないでください。
+
+</PostSection>
+
+<PostSection>
+
+## キーリングのロックを解除する
+
+通常、キーリングのロックは、パスワードを入力してログインすると解除されます。指紋やセキュリティキーでログインした場合や、自動ログインを使っている場合は、ロックされたままになることがあります。
+
+1. システムトレイからも終了して、Meron を完全に終了します。
+2. ログアウトし、パスワードを使ってログインし直します。<Strong>パスワードと鍵</Strong>や <Strong>KWalletManager</Strong> などのアプリでロックを解除することもできます。
+3. Meron を起動します。キーリングのパスワードを求められたら入力します。
+
+Meron もアップデートしてください。0.5.3 より前のバージョンでは、キーリングのロックを解除する前に Meron が処理を打ち切ることがありました。
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## 鍵が失われた場合
+
+キーリングをリセットしたり置き換えたりした場合、鍵が失われている可能性があります。古いキーリングのバックアップがあれば、復元してください。ない場合は、新しいデータで Meron を最初から使い始める必要があります。
+
+<Strong>この操作を行うと、Meron の設定内容がなくなります。</Strong> アカウントを追加し直すか、[バックアップ](/docs/backup-sync#backup)を復元する必要があります。<Strong>ローカルフォルダ</Strong>のメールは、[専用のバックアップ](/docs/backup-sync#local-folders)がない限り、古い鍵なしでは開けません。[OpenPGP の秘密鍵](/docs/openpgp#backup)も同様です。
+
+Meron を終了し、データフォルダーの名前を変更します。あとで古い鍵が見つかる場合に備えて、削除はしないでください。
+
+Flatpak の場合:
+
+```sh
+mv ~/.var/app/jp.nonbili.meron/config/meron \
+  ~/.var/app/jp.nonbili.meron/config/meron-old
+```
+
+その他のインストール方法の場合:
+
+```sh
+mv ~/.config/meron ~/.config/meron-old
+```
+
+Meron を起動し、バックアップを復元するか、アカウントを追加します。
+
+</PostSection>
+
+<PostSection>
+
+## 繰り返し発生する場合
+
+Meron のバージョン、インストール方法、Linux ディストリビューション、デスクトップ環境、ログイン方法を添えて、[問題を報告してください](https://github.com/nonbili/meron/issues/new)。エラーは全文を記載し、個人情報は事前に取り除いてください。
+
+</PostSection>

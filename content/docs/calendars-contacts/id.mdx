@@ -1,0 +1,102 @@
+---
+title: "Menghubungkan kalender, tugas, dan kontak"
+summary: "Sinkronkan dengan Google, Nextcloud, Fastmail, iCloud, dan server CalDAV atau CardDAV lainnya, atau simpan semuanya di perangkat Anda."
+section: "Kalender dan Tugas"
+order: 0
+---
+
+<PostSection>
+
+Meron dapat menyinkronkan kalender, daftar tugas, dan buku alamat Anda dengan Google atau dengan server apa pun yang mendukung CalDAV dan CardDAV. Nextcloud, Fastmail, dan iCloud mendukungnya. Perubahan yang Anda buat di Meron disimpan ke server, sehingga perangkat Anda yang lain juga mendapatkannya.
+
+Anda tidak harus menghubungkan apa pun. Tanpa akun, acara, tugas, dan kontak Anda tetap berada di perangkat Anda.
+
+<BlogImage
+  src="/screenshots/calendar.webp"
+  darkSrc="/screenshots/calendar-dark.webp"
+  alt="Panel samping kalender di Meron di sebelah papan Kanban, menampilkan kisi bulan kecil dan agenda 7 hari"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="calendars">
+
+## Menghubungkan kalender
+
+Buka **Pengaturan → Kalender & tugas**. Di bawah **Akun**, gunakan salah satu dari ini:
+
+- **Cari kalender untuk akun email** mencari server kalender yang terkait dengan salah satu akun email Anda. Coba ini dulu.
+- **Masuk dengan Google** menghubungkan Google Kalender. Google meminta akses penuh ke kalender Anda, karena Meron memerlukannya untuk terhubung.
+- **Tambah akun** memungkinkan Anda memasukkan sendiri server CalDAV, nama pengguna, dan kata sandi.
+
+Lalu pilih kalender yang ingin disinkronkan. Jika server juga memiliki daftar tugas, daftar itu muncul di tempat yang sama.
+
+iCloud dan Fastmail memerlukan [kata sandi aplikasi](/docs/add-account#app-passwords) di sini, bukan kata sandi biasa Anda. Untuk Nextcloud dan server lain yang Anda hosting sendiri, masukkan alamat server, misalnya `cloud.example.com`.
+
+Anda dapat mengubah seberapa sering akun disinkronkan di **Sinkronkan setiap**, atau memilih **Sinkronkan sekarang** untuk langsung memperbaruinya.
+
+### Kalender yang tidak dapat Anda edit
+
+Beberapa kalender bersama hanya dapat dibaca. Anda dapat melihat acaranya di Meron, tetapi tidak dapat mengubahnya.
+
+</PostSection>
+
+<PostSection>
+
+## Memilih tujuan undangan
+
+Saat Anda menerima undangan, Meron menambahkan acara ke kalender yang dipilih di **Tambahkan undangan yang diterima ke**. Pilih kalender yang disinkronkan agar acara ini terlihat di perangkat Anda yang lain.
+
+Untuk melihat undangan di kalender sebelum Anda menjawab, aktifkan **Tambahkan undangan ke kalender secara otomatis**. Penyelenggara tidak diberi tahu sampai Anda membalas.
+
+Untuk peringatan, lihat [Pengingat kalender dan tugas](/docs/reminders).
+
+</PostSection>
+
+<PostSection id="contacts">
+
+## Menghubungkan buku alamat
+
+1. Buka **Kontak**.
+2. Buka menu di bagian atas dan pilih **Kelola buku alamat…**.
+3. Pilih akun email, lalu pilih **Cari buku alamat**. Untuk server lain, pilih **Masukkan server** dan ketik alamat CardDAV, nama pengguna, dan kata sandinya.
+
+Untuk akun Gmail, Meron membuka halaman masuk Google agar Anda dapat menghubungkan Google Kontak.
+
+</PostSection>
+
+<PostSection id="files">
+
+## Memindahkan acara dan kontak dengan file
+
+Anda juga dapat memindahkan data tanpa menghubungkan akun:
+
+- **Kalender:** di kalender, pilih **Impor .ics…** atau **Ekspor kalender…**.
+- **Kontak:** di **Kelola buku alamat…**, pilih **Impor vCard…** atau **Ekspor vCard…** di bawah **Buku alamat lokal**. Kontak tanpa alamat email akan dilewati.
+
+</PostSection>
+
+<PostSection>
+
+## Memutuskan akun
+
+Menghapus akun kalender atau memutuskan buku alamat hanya menghapus datanya dari perangkat ini. Server tetap menyimpan semuanya.
+
+**Hapus kalender** berbeda. Tindakan ini menghapus kalender beserta acaranya di server, baik untuk Anda maupun semua orang yang Anda beri akses ke kalender itu.
+
+</PostSection>
+
+<PostSection>
+
+## Jika ada yang tidak tersinkron
+
+- **Server tidak ditemukan:** cari alamat CalDAV atau CardDAV di halaman bantuan penyedia Anda, lalu masukkan sendiri.
+- **Kata sandi ditolak:** gunakan kata sandi aplikasi jika penyedia Anda mewajibkannya. Jika Anda baru saja mengganti kata sandi, pilih **Perbarui kata sandi** pada akun kalender.
+- **Google meminta Anda menghubungkan ulang:** pilih **Sambungkan ulang** dan masuk dengan akun Google yang sama.
+- **Ada acara yang hilang:** pastikan kalendernya dipilih di bawah akun tersebut.
+
+Acara, tugas, dan kontak yang tetap berada di perangkat Anda disertakan dalam [cadangan](/docs/backup-sync#backup).
+
+</PostSection>

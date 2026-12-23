@@ -1,0 +1,71 @@
+---
+title: "Linux 上的鑰匙圈錯誤"
+summary: "解決 Meron 無法開啟資料時出現的「the keychain holds no store key」與「encrypted with a different key」錯誤。"
+section: "疑難排解"
+order: 2
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Meron 會將儲存在你電腦上的郵件加密。這些資料的金鑰存放在系統鑰匙圈中，例如 GNOME 鑰匙圈或 KWallet。如果 Meron 無法取得金鑰，就無法開啟你的資料，你可能會看到下列其中一則錯誤：
+
+```text
+the keychain holds no store key for the existing encrypted store
+```
+
+```text
+meron.db is encrypted with a different key
+```
+
+你的郵件仍在服務商的伺服器上。請先不要刪除 Meron 的檔案，因為解鎖鑰匙圈通常就能解決問題。
+
+</PostSection>
+
+<PostSection>
+
+## 解鎖鑰匙圈
+
+通常在你輸入密碼登入系統時，鑰匙圈就會解鎖。如果你用指紋或實體安全金鑰登入，或電腦設為自動登入，鑰匙圈可能仍處於鎖定狀態。
+
+1. 完全結束 Meron，也要從系統匣中關閉。
+2. 登出，然後用密碼重新登入。你也可以在<Strong>密碼及加密金鑰</Strong>或 <Strong>KWalletManager</Strong> 等應用程式中解鎖鑰匙圈。
+3. 啟動 Meron。如果系統要求輸入鑰匙圈密碼，請輸入。
+
+也請更新 Meron。0.5.3 之前的版本可能在你來得及解鎖鑰匙圈之前就放棄等待。
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## 如果金鑰已遺失
+
+如果你重設或更換過鑰匙圈，金鑰可能已經遺失。如果有舊鑰匙圈的備份，請將它還原。否則，Meron 必須以全新的資料重新開始。
+
+<Strong>這會清除你在 Meron 中的設定。</Strong>你需要再次新增帳戶，或還原[備份](/docs/backup-sync#backup)。沒有舊金鑰就無法開啟<Strong>本機資料夾</Strong>中的郵件，除非你有[這些郵件的備份](/docs/backup-sync#local-folders)。[OpenPGP 私密金鑰](/docs/openpgp#backup)也是如此。
+
+結束 Meron，然後將它存放資料的資料夾重新命名，不要刪除，以備日後找到舊金鑰時使用。
+
+如果使用 Flatpak：
+
+```sh
+mv ~/.var/app/jp.nonbili.meron/config/meron \
+  ~/.var/app/jp.nonbili.meron/config/meron-old
+```
+
+如果使用其他安裝方式：
+
+```sh
+mv ~/.config/meron ~/.config/meron-old
+```
+
+啟動 Meron，然後還原備份或新增帳戶。
+
+</PostSection>
+
+<PostSection>
+
+## 如果問題持續發生
+
+請[回報問題](https://github.com/nonbili/meron/issues/new)，並附上你的 Meron 版本、安裝方式、Linux 發行版、桌面環境，以及登入系統的方式。請附上完整的錯誤訊息，並先移除其中的個人資訊。
+
+</PostSection>

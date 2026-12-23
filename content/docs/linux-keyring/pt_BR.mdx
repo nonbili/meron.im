@@ -1,0 +1,71 @@
+---
+title: "Erros do chaveiro no Linux"
+summary: "Resolva os erros “the keychain holds no store key” e “encrypted with a different key” quando o Meron não consegue abrir os dados dele."
+section: "Solução de problemas"
+order: 2
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+O Meron criptografa os e-mails que armazena no seu computador. A chave desses dados fica no chaveiro do sistema, como o GNOME Keyring ou o KWallet. Se o Meron não conseguir obter a chave, não consegue abrir seus dados, e você pode ver um destes erros:
+
+```text
+the keychain holds no store key for the existing encrypted store
+```
+
+```text
+meron.db is encrypted with a different key
+```
+
+Seus e-mails continuam no servidor do seu provedor. Não exclua os arquivos do Meron ainda, porque desbloquear o chaveiro muitas vezes resolve o problema.
+
+</PostSection>
+
+<PostSection>
+
+## Desbloquear o chaveiro
+
+O chaveiro geralmente é desbloqueado quando você digita sua senha para fazer login. Ele pode continuar bloqueado se você faz login com impressão digital ou chave de segurança, ou se o computador faz login automaticamente.
+
+1. Feche o Meron completamente, inclusive na bandeja do sistema.
+2. Encerre a sessão e faça login de novo com sua senha. Você também pode desbloquear o chaveiro em um aplicativo como **Senhas e chaves** ou **KWalletManager**.
+3. Inicie o Meron. Se o sistema pedir a senha do chaveiro, digite-a.
+
+Atualize também o Meron. Versões anteriores à 0.5.3 podiam desistir antes que você tivesse tempo de desbloquear o chaveiro.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Se a chave se perdeu
+
+Se você redefiniu ou substituiu o chaveiro, a chave pode ter se perdido. Se tiver um backup do chaveiro antigo, restaure-o. Caso contrário, o Meron precisa recomeçar com dados novos.
+
+**Isso remove sua configuração do Meron.** Você precisará adicionar suas contas de novo ou restaurar um [backup](/docs/backup-sync#backup). Os e-mails em **Pastas locais** não podem ser abertos sem a chave antiga, a menos que você tenha [um backup deles](/docs/backup-sync#local-folders). O mesmo vale para as [chaves secretas OpenPGP](/docs/openpgp#backup).
+
+Feche o Meron e renomeie a pasta de dados dele em vez de excluí-la, caso você encontre a chave antiga depois.
+
+Para o Flatpak:
+
+```sh
+mv ~/.var/app/jp.nonbili.meron/config/meron \
+  ~/.var/app/jp.nonbili.meron/config/meron-old
+```
+
+Para outras instalações:
+
+```sh
+mv ~/.config/meron ~/.config/meron-old
+```
+
+Inicie o Meron e restaure seu backup ou adicione suas contas.
+
+</PostSection>
+
+<PostSection>
+
+## Se continuar acontecendo
+
+[Relate o problema](https://github.com/nonbili/meron/issues/new) informando a versão do Meron, como você o instalou, sua distribuição Linux, seu ambiente de desktop e como você faz login. Inclua o erro completo e remova antes quaisquer dados pessoais.
+
+</PostSection>

@@ -1,0 +1,71 @@
+---
+title: "Schlüsselbund-Fehler unter Linux"
+summary: "Beheben Sie „the keychain holds no store key“ und „encrypted with a different key“, wenn Meron seine Daten nicht öffnen kann."
+section: "Fehlerbehebung"
+order: 2
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Meron verschlüsselt die E-Mails, die es auf Ihrem Computer speichert. Der Schlüssel zu diesen Daten liegt im Schlüsselbund Ihres Systems, zum Beispiel in GNOME Keyring oder KWallet. Wenn Meron nicht an den Schlüssel kommt, kann es Ihre Daten nicht öffnen, und Sie sehen möglicherweise einen dieser Fehler:
+
+```text
+the keychain holds no store key for the existing encrypted store
+```
+
+```text
+meron.db is encrypted with a different key
+```
+
+Ihre E-Mails sind weiterhin auf dem Server Ihres Anbieters. Löschen Sie die Dateien von Meron noch nicht, denn oft genügt es, den Schlüsselbund zu entsperren.
+
+</PostSection>
+
+<PostSection>
+
+## Den Schlüsselbund entsperren
+
+Der Schlüsselbund wird normalerweise entsperrt, wenn Sie beim Anmelden Ihr Passwort eingeben. Er kann gesperrt bleiben, wenn Sie sich mit einem Fingerabdruck oder Sicherheitsschlüssel anmelden oder wenn Ihr Computer Sie automatisch anmeldet.
+
+1. Beenden Sie Meron vollständig, auch im Infobereich.
+2. Melden Sie sich ab und dann mit Ihrem Passwort wieder an. Sie können den Schlüsselbund auch in einer App wie **Passwörter und Verschlüsselung** oder **KWalletManager** entsperren.
+3. Starten Sie Meron. Wenn Ihr System nach dem Passwort für den Schlüsselbund fragt, geben Sie es ein.
+
+Aktualisieren Sie auch Meron. Versionen vor 0.5.3 konnten aufgeben, bevor Sie Zeit hatten, den Schlüsselbund zu entsperren.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Wenn der Schlüssel weg ist
+
+Wenn Sie Ihren Schlüsselbund zurückgesetzt oder ersetzt haben, ist der Schlüssel möglicherweise verloren. Falls Sie eine Sicherung des alten Schlüsselbunds haben, stellen Sie sie wieder her. Andernfalls muss Meron mit neuen Daten von vorn beginnen.
+
+**Damit wird Ihre Einrichtung aus Meron entfernt.** Sie müssen Ihre Konten erneut hinzufügen oder eine [Sicherung](/docs/backup-sync#backup) wiederherstellen. E-Mails in **Lokale Ordner** lassen sich ohne den alten Schlüssel nicht öffnen, es sei denn, Sie haben [eine Sicherung davon](/docs/backup-sync#local-folders). Dasselbe gilt für [geheime OpenPGP-Schlüssel](/docs/openpgp#backup).
+
+Beenden Sie Meron und benennen Sie dann seinen Datenordner um, statt ihn zu löschen, falls Sie den alten Schlüssel später doch noch finden.
+
+Für Flatpak:
+
+```sh
+mv ~/.var/app/jp.nonbili.meron/config/meron \
+  ~/.var/app/jp.nonbili.meron/config/meron-old
+```
+
+Für andere Installationen:
+
+```sh
+mv ~/.config/meron ~/.config/meron-old
+```
+
+Starten Sie Meron und stellen Sie dann Ihre Sicherung wieder her oder fügen Sie Ihre Konten hinzu.
+
+</PostSection>
+
+<PostSection>
+
+## Wenn es immer wieder passiert
+
+[Melden Sie das Problem](https://github.com/nonbili/meron/issues/new) und geben Sie Ihre Meron-Version, die Installationsmethode, Ihre Linux-Distribution, Ihre Desktop-Umgebung und die Art Ihrer Anmeldung an. Fügen Sie die vollständige Fehlermeldung bei und entfernen Sie vorher alle persönlichen Angaben.
+
+</PostSection>

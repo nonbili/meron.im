@@ -1,0 +1,111 @@
+---
+title: "Krypterad e-post med OpenPGP"
+summary: "Slå på totalsträckskryptering, hämta och verifiera dina kontakters nycklar och förvara din egen nyckel säkert."
+section: "E-post"
+order: 3
+---
+
+<PostSection>
+
+Med OpenPGP kan bara du och de du skriver till läsa ett meddelande. Din e-postleverantör kan det inte. Det fungerar med andra OpenPGP-appar, till exempel Thunderbird, GnuPG och Delta Chat, och finns i Meron på dator, Android och iOS.
+
+Krypteringen omfattar meddelandet, dess bilagor och dess ämne. Din leverantör kan fortfarande se vem du skrev till och när.
+
+Varje person har en nyckel med två delar. Den **offentliga nyckeln** delar du med dig av så att andra kan kryptera e-post till dig. Den **hemliga nyckeln** behåller du för dig själv, eftersom den öppnar den e-posten.
+
+</PostSection>
+
+<PostSection id="turn-on">
+
+## Slå på kryptering
+
+1. Öppna **Inställningar** och välj ditt e-postkonto.
+2. Under **Krypterad e-post** slår du på **Totalsträckskryptering**.
+3. Välj **Skapa en ny nyckel**, eller **Använd min befintliga nyckel…** om en annan app redan har en nyckel för adressen.
+
+För att ta med en befintlig nyckel exporterar du den från den andra appen med dess hemliga del. Meron godtar nyckelfiler från GnuPG och Thunderbird samt säkerhetskopior från OpenKeychain. Appen frågar en gång efter lösenfrasen eller säkerhetskopieringskoden. Nycklar som lagras på en säkerhetsnyckel eller ett smartkort fungerar inte i Meron.
+
+**Säkerhetskopiera din hemliga nyckel härnäst.** Om du förlorar den kan ingen återskapa den e-post som krypterats till den. Se [Förvara din nyckel säkert](#backup).
+
+</PostSection>
+
+<PostSection id="keys">
+
+## Hämta dina kontakters nycklar
+
+Du behöver en nyckel för varje mottagare innan du kan skicka ett krypterat meddelande. Meron samlar in nycklar på tre sätt:
+
+- **Från deras e-post.** När någon som använder OpenPGP skriver till dig hittar Meron oftast personens nyckel i meddelandet och sparar den. Meron delar din nyckel på samma sätt i den e-post du skickar.
+- **Genom att söka upp dem.** Klicka på låset i skrivfönstret för att söka upp nycklar som saknas. Som standard frågar Meron mottagarens egen e-postdomän och keys.openpgp.org. De servrarna får veta vilken adress du söker efter.
+- **Från en fil.** Öppna **Inställningar → Krypterad e-post** och välj **Importera från fil…**.
+
+</PostSection>
+
+<PostSection>
+
+## Skicka ett krypterat meddelande
+
+Låset i skrivfönstret visar om ett meddelande kommer att krypteras. Meron slår på krypteringen av sig självt när det finns en nyckel för varje mottagare, och du kan stänga av den för ett enskilt meddelande. Om du hellre vill välja varje gång stänger du av **Kryptera när alla mottagare har en nyckel** i **Inställningar → Krypterad e-post**.
+
+- Krypterade meddelanden är alltid signerade, så att mottagarna kan kontrollera att de kommer från dig.
+- Svar på krypterad e-post krypteras också. Om du stänger av det för ett svar utelämnar Meron den citerade texten.
+- Om en mottagare saknar nyckel kan Meron inte kryptera meddelandet. Ta bort den personen eller stäng av krypteringen.
+
+Om du även vill signera din övriga e-post slår du på **Signera okrypterad e-post** i kontots inställningar. Vissa e-postappar visar signaturen som en bilaga.
+
+</PostSection>
+
+<PostSection id="verify">
+
+## Verifiera en kontakts nyckel
+
+En ny nyckel räknas som **Känd**. Det betyder att Meron har sett den, inte att det är bevisat att den tillhör din kontakt. Verifiera den om du ska skicka känslig e-post:
+
+1. Välj lås- eller signaturikonen på ett av kontaktens meddelanden och välj att verifiera nyckeln. Du hittar också nyckeln i **Inställningar → Krypterad e-post**.
+2. Jämför fingeravtrycken med din kontakt när ni träffas, i ett samtal eller i en meddelandeapp som du redan litar på. Jämför dem inte via e-post, eftersom ett förfalskat meddelande skulle ge ett förfalskat svar.
+3. Om de stämmer överens väljer du **Markera som verifierad**.
+
+Meron säger till när en kontakts nyckel ändras. Ofta beror det på en ny enhet eller app, men det kan också vara någon annans nyckel. Verifiera den nya nyckeln innan du skickar något känsligt.
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Förvara din nyckel säkert
+
+Spara en kopia av din hemliga nyckel någon annanstans än på den här enheten. Det kan du göra på två sätt:
+
+- **Exportera nyckeln.** I kontots inställningar väljer du **Exportera** bredvid **Hemlig nyckel** och anger en lösenfras på minst 8 tecken. Andra OpenPGP-appar kan också öppna filen.
+- **Ta med den i en säkerhetskopia från Meron.** [Exportera en säkerhetskopia](/docs/backup-sync#backup) med **Inkludera kontolösenord** påslaget. En säkerhetskopia utan lösenord innehåller inte din hemliga nyckel.
+
+Den som har filen och dess lösenfras kan läsa din krypterade e-post och signera som du. Skicka den inte med e-post.
+
+### Läs krypterad e-post på en annan enhet
+
+Varje enhet behöver din hemliga nyckel. Exportera den och välj **Använd min befintliga nyckel…** på den andra enheten. Om du använder [enhetssynkronisering](/docs/backup-sync#sync) kan du i stället slå på **Egna OpenPGP-nycklar** på båda enheterna.
+
+### Ersätt en nyckel eller stäng av kryptering
+
+**Ersätt nyckel** skapar eller importerar en ny nyckel och behåller den gamla, så att din tidigare e-post går att läsa även i fortsättningen. Din nyckel finns också kvar om du stänger av **Totalsträckskryptering**.
+
+**Ta bort nyckel** är annorlunda. E-post som krypterats till den nyckeln går då inte längre att öppna, om du inte har en kopia.
+
+</PostSection>
+
+<PostSection>
+
+## Om ett meddelande inte går att öppna
+
+- **”Detta meddelande är krypterat för en nyckel som Meron inte har”:** avsändaren använde en annan nyckel, ofta en från en app som du använt tidigare. Exportera den nyckeln från den andra appen och importera den i kontots inställningar.
+- **”Detta meddelande ändrades efter att det skickades eller är skadat”:** Meron visar inte innehållet eftersom det inte går att lita på. Be avsändaren att skicka det igen.
+- **”En del av detta meddelande är krypterad”:** Meron öppnar inte e-post som blandar krypterade och okrypterade delar, eftersom angripare har använt sådan e-post för att stjäla krypterad text.
+
+</PostSection>
+
+<PostSection>
+
+## Vad krypteringen inte skyddar
+
+Meron lagrar dekrypterad e-post i sin krypterade databas på din enhet, så att du kan söka i den och se den i aviseringar. Någon som använder din olåsta enhet kan läsa den. En [AI-assistent](/docs/mcp) som du har gett tillåtelse att läsa kontot kan också läsa den.
+
+</PostSection>

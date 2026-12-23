@@ -1,0 +1,123 @@
+---
+title: "Kontode ja seadete varundamine ja sünkroonimine"
+summary: "Salvesta kontod ja seaded faili, hoia mitu seadet sünkroonis ja varunda kohalikud kaustad."
+section: "Kontod"
+order: 2
+---
+
+<PostSection>
+
+Meron saab sinu kontod ja seaded teise seadmesse viia kahel viisil:
+
+- **[Varukoopiafail](#backup)** on koopia ühest hetkest. Kasuta seda uuele seadmele üleminekuks või probleemi järel taastamiseks.
+- **[Seadmete sünkroonimine](#sync)** hoiab mitu seadet ühtsena ka siis, kui midagi muudad.
+
+Kumbki ei sisalda serveris olevaid kirju, sest iga seade laadib need uuesti alla. Kaustas **Kohalikud kaustad** olevad kirjad on ainult sinu arvutis ja vajavad [eraldi varukoopiat](#local-folders).
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Salvesta varukoopiafail
+
+1. Ava **Seaded → Üldine** ja leia jaotis **Andmed**.
+2. Arvutis vali **Varukoopia fail** kõrval **Ekspordi**. Mobiilis puuduta valikut **Ekspordi varukoopia**.
+3. Lülita sisse **Kaasa kontode paroolid**, kui soovid, et taastatud kontod ühenduksid ilma uuesti sisse logimata.
+4. Sisesta paroolifraas. See on kohustuslik, kui kaasad paroolid, ja muul juhul valikuline.
+
+Varukoopia sisaldab sinu kontosid, RSS-vooge, reegleid, silte ja seadeid. Selles on ka ülesanded, kalendrisündmused ja kontaktid, mida hoitakse ainult selles seadmes.
+
+Sinu [salajased OpenPGP võtmed](/docs/openpgp#backup) lisatakse ainult siis, kui lülitad sisse **Kaasa kontode paroolid**. Ilma nendeta ei saa taastatud seade sinu krüpteeritud kirju lugeda.
+
+Hoia paroolifraasi kindlas kohas. Kui sa selle unustad, ei saa keegi varukoopiat avada.
+
+### Taasta varukoopiast
+
+Ava **Seaded → Üldine → Andmed**. Arvutis vali **Varukoopia fail** kõrval **Taasta**. Mobiilis puuduta valikut **Taasta varukoopiast**. Seejärel vali fail. Arvutis tehtud varukoopia saab taastada telefonis ja vastupidi. Seadmes juba olevad kontod jäävad muutmata. Taastatud teema ja keele nägemiseks tuleb Meron võib-olla taaskäivitada.
+
+</PostSection>
+
+<PostSection id="local-folders">
+
+## Varunda kohalikud kaustad
+
+Kirjad, mille teisaldad arvutis kausta **Kohalikud kaustad**, eemaldatakse serverist, nii et ainus koopia võib olla sinu arvutis. Neid ei sisalda ei varukoopiafail ega seadmete sünkroonimine.
+
+1. Ava **Seaded** ja vali **Kohalikud kaustad**.
+2. Vali valiku **Ekspordi varukoopia** kõrval **Salvesta**.
+3. Sisesta paroolifraas ja hoia faili teisel kettal või teises seadmes.
+
+Korda seda regulaarselt. Kirjade tagasitoomiseks vali samas kohas **Taasta**. Juba olemasolevad kirjad jäetakse vahele.
+
+</PostSection>
+
+<PostSection id="sync">
+
+## Hoia seadmed sünkroonis
+
+Seadmete sünkroonimiseks pole Meroni kontot vaja. Sinu seadmed jagavad krüpteeritud andmeid sinu valitud salvestuskoha kaudu:
+
+- **WebDAV** töötab arvutis, Androidis ja iOS-is. Kasuta mõnda serverit, näiteks Nextcloudi.
+- **Sünkroonitud kaust** töötab ainult arvutite vahel, näiteks Syncthingi, Dropboxi või iCloud Drive'i abil.
+
+Salvestusteenuse pakkuja ei saa andmeid lugeda.
+
+### Seadista esimene seade
+
+1. Ava **Seaded → Täpsemad → Sünkroonimine**.
+2. Arvutis vali jaotises **Salvestuskoht** kas **Kaust** või **WebDAV**. Vali kaust või sisesta oma WebDAV-i aadress, kasutajanimi ja parool.
+3. Lülita sisse **Sünkrooni seda seadet**.
+
+### Lisa veel üks seade
+
+1. Vali esimeses seadmes **Lisa seade**. Hoia Meron avatuna, kuni teine seade on liitunud.
+2. Ava uues seadmes **Seaded → Täpsemad → Sünkroonimine** ja vali **Liitu sünkroonimisrühmaga**.
+3. Kleebi liitumiskood või skanni telefonis QR-kood.
+4. Kui kasutad sünkroonitud kausta, vali uues arvutis sama kaust.
+
+Kui lisad liitumiskoodi WebDAV-i parooli, saab selle parooli igaüks, kes koodi näeb.
+
+</PostSection>
+
+<PostSection>
+
+## Vali, mida sünkroonida
+
+Igal seadmel on jaotises **Mida selles seadmes sünkroonida** oma valikud. Üksust sünkroonitakse ainult nende seadmete vahel, kus see on sisse lülitatud.
+
+Enamik üksusi on algusest peale sisse lülitatud, sealhulgas e-posti kontod, reeglid, RSS-vood, ülesanded ja rakenduse seaded. Need kolm on väljas, kuni sa need sisse lülitad:
+
+- **Paroolid** sünkroonib sinu sisestatud e-posti, kalendri ja kontaktide paroolid. Ilma selleta pead need igas seadmes uuesti sisestama.
+- **Enda OpenPGP võtmed** sünkroonib sinu salajased võtmed, nii et iga seade saab lugeda sinu krüpteeritud kirju.
+- **Välimus** sünkroonib teema, fondid, teksti suuruse ja paigutuse.
+
+Google'i ja Outlooki sisselogimisi ei sünkroonita kunagi. Ava uues seadmes konto jaotises **Seaded** ja vali seadistamise lõpetamiseks **Logi sisse**.
+
+Kui soovid sünkroonida ainult mõnda kontot, vali jaotises **Kontod** valik **Valitud kontodele**. Hiljem lisatud kontod jäävad oma seadmesse, kuni sa need välja valid.
+
+### Edastamisreeglid
+
+Kui reegleid sünkroonitakse, saadab kõik reeglipõhised edastused üks seade, nii et iga kiri edastatakse ainult üks kord. Vali see jaotises **Edastav seade** ja eelista seadet, mis tavaliselt töötab.
+
+</PostSection>
+
+<PostSection>
+
+## Eemalda konto või seade
+
+Kui eemaldad sünkroonitud konto, küsib Meron, kas eemaldada see kõikjalt või ainult sellest seadmest.
+
+Kui kaotad seadme, vali seadmete loendis selle kõrval **Eemalda**. See ei saa lugeda midagi, mis sünkroonitakse pärast seda, kuid juba allalaaditu jääb sinna alles. Muuda oma WebDAV-serveri või jagatud kausta parool ja kõik sünkroonitud e-posti paroolid.
+
+</PostSection>
+
+<PostSection>
+
+## Kui sünkroonimine ei tööta
+
+- **Seade ootab kinnitust:** ava Meron seadmes, mis on juba rühmas.
+- **Liitumiskoodi ei võeta vastu:** koodid aeguvad, seega loo uus. Sünkroonitud kausta kood ei tööta telefonis. Seadista rühm selle asemel WebDAV-iga.
+- **Kausta ei leita:** kontrolli, kas Dropbox, Syncthing või mõni muu sinu sünkroonimisrakendus töötab ja et kausta pole teisaldatud.
+- **Üksust pole näha:** kontrolli, kas see on mõlemas seadmes jaotises **Mida selles seadmes sünkroonida** sisse lülitatud.
+
+</PostSection>

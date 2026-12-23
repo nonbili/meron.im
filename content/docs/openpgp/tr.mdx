@@ -1,0 +1,111 @@
+---
+title: "OpenPGP ile şifreli e-posta"
+summary: "Uçtan uca şifrelemeyi açın, kişilerinizin anahtarlarını alıp doğrulayın ve kendi anahtarınızı güvende tutun."
+section: "Posta"
+order: 3
+---
+
+<PostSection>
+
+OpenPGP ile bir iletiyi yalnızca siz ve yazıştığınız kişiler okuyabilir. E-posta sağlayıcınız okuyamaz. Thunderbird, GnuPG ve Delta Chat gibi diğer OpenPGP uygulamalarıyla birlikte çalışır; Meron'da masaüstü, Android ve iOS'ta kullanılabilir.
+
+Şifreleme; iletiyi, eklerini ve konusunu kapsar. Sağlayıcınız kime ve ne zaman yazdığınızı yine de görebilir.
+
+Herkesin iki parçalı bir anahtarı vardır. Başkalarının size gönderdiği e-postaları şifreleyebilmesi için **genel anahtarı** paylaşırsınız. **Gizli anahtarı** ise kendinize saklarsınız, çünkü bu e-postaları o açar.
+
+</PostSection>
+
+<PostSection id="turn-on">
+
+## Şifrelemeyi açın
+
+1. **Ayarlar** bölümünü açın ve e-posta hesabınızı seçin.
+2. **Şifreli e-posta** altında **Uçtan uca şifreleme** ayarını açın.
+3. **Yeni anahtar oluştur** seçeneğini, başka bir uygulamada bu adres için zaten bir anahtar varsa **Mevcut anahtarımı kullan…** seçeneğini seçin.
+
+Mevcut bir anahtarı getirmek için onu diğer uygulamadan gizli kısmıyla birlikte dışa aktarın. Meron, GnuPG ve Thunderbird'ün anahtar dosyalarını ve OpenKeychain yedeklerini kabul eder. Parola metnini veya yedekleme kodunu bir kez sorar. Güvenlik anahtarında veya akıllı kartta saklanan anahtarlar Meron'da çalışmaz.
+
+**Ardından gizli anahtarınızı yedekleyin.** Onu kaybederseniz bu anahtara şifrelenmiş e-postaları hiç kimse kurtaramaz. Bkz. [Anahtarınızı güvende tutun](#backup).
+
+</PostSection>
+
+<PostSection id="keys">
+
+## Kişilerinizin anahtarlarını alın
+
+Şifreli bir ileti gönderebilmek için her alıcının anahtarına ihtiyacınız vardır. Meron anahtarları üç yolla toplar:
+
+- **E-postalarından.** OpenPGP kullanan biri size yazdığında Meron genellikle anahtarını iletide bulur ve kaydeder. Meron, gönderdiğiniz e-postalarda sizin anahtarınızı da aynı şekilde paylaşır.
+- **Arayarak.** Eksik anahtarları aramak için ileti düzenleyicide kilide tıklayın. Meron varsayılan olarak alıcının kendi e-posta alan adına ve keys.openpgp.org'a sorar. Bu sunucular hangi adresi aradığınızı öğrenir.
+- **Dosyadan.** **Ayarlar → Şifreli e-posta** yolunu açın ve **Dosyadan içe aktar…** seçeneğini seçin.
+
+</PostSection>
+
+<PostSection>
+
+## Şifreli ileti gönderin
+
+İleti düzenleyicideki kilit, iletinin şifrelenip şifrelenmeyeceğini gösterir. Meron, her alıcı için bir anahtarı olduğunda şifrelemeyi kendiliğinden açar; siz de tek bir ileti için kapatabilirsiniz. Her seferinde kendiniz seçmek isterseniz **Ayarlar → Şifreli e-posta** bölümünde **Her alıcının bir anahtarı olduğunda şifrele** ayarını kapatın.
+
+- Şifreli iletiler her zaman imzalanır; böylece alıcılar bunların sizden geldiğini denetleyebilir.
+- Şifreli e-postalara verilen yanıtlar da şifrelenir. Bir yanıtta şifrelemeyi kapatırsanız Meron alıntılanan metni eklemez.
+- Alıcılardan birinin anahtarı yoksa Meron iletiyi şifreleyemez. O kişiyi çıkarın veya şifrelemeyi kapatın.
+
+Diğer e-postalarınızı da imzalamak için hesabın ayarlarında **Şifrelenmemiş e-postaları imzala** ayarını açın. Bazı e-posta uygulamaları imzayı ek olarak gösterir.
+
+</PostSection>
+
+<PostSection id="verify">
+
+## Bir kişinin anahtarını doğrulayın
+
+Yeni bir anahtar **Bilinen** sayılır. Bu, Meron'un anahtarı daha önce gördüğü anlamına gelir; kişinize ait olduğunun kanıtlandığı anlamına gelmez. Hassas yazışmalar için anahtarı doğrulayın:
+
+1. Kişinin iletilerinden birindeki kilit veya imza simgesini seçin ve anahtarını doğrulama seçeneğini belirleyin. Anahtarı **Ayarlar → Şifreli e-posta** bölümünde de bulabilirsiniz.
+2. Parmak izlerini kişinizle yüz yüze, bir aramada veya zaten güvendiğiniz bir mesajlaşma uygulamasında karşılaştırın. Bunu e-postayla yapmayın, çünkü sahte bir iletiye sahte bir yanıt gelir.
+3. Eşleşiyorlarsa **Doğrulanmış olarak işaretle** seçeneğini seçin.
+
+Meron, bir kişinin anahtarı değiştiğinde size bildirir. Bu çoğu zaman yeni bir cihaz veya uygulama demektir, ancak başka birinin anahtarı da olabilir. Hassas bir şey göndermeden önce yeni anahtarı doğrulayın.
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Anahtarınızı güvende tutun
+
+Gizli anahtarınızın bir kopyasını bu cihazdan başka bir yerde saklayın. Bunu iki şekilde yapabilirsiniz:
+
+- **Anahtarı dışa aktarın.** Hesabın ayarlarında **Gizli anahtar** yanındaki **Dışa aktar** düğmesini seçin ve en az 8 karakterlik bir parola metni belirleyin. Bu dosyayı diğer OpenPGP uygulamaları da açabilir.
+- **Meron yedeğine dahil edin.** **Hesap parolalarını dahil et** açıkken [bir yedek dışa aktarın](/docs/backup-sync#backup). Şifre içermeyen bir yedekte gizli anahtarınız bulunmaz.
+
+Dosyaya ve parola metnine sahip olan herkes şifreli e-postalarınızı okuyabilir ve sizin adınıza imza atabilir. Dosyayı e-postayla göndermeyin.
+
+### Şifreli e-postaları başka bir cihazda okuyun
+
+Her cihazın gizli anahtarınıza ihtiyacı vardır. Anahtarı dışa aktarın ve diğer cihazda **Mevcut anahtarımı kullan…** seçeneğini seçin. [Cihaz eşitleme](/docs/backup-sync#sync) kullanıyorsanız bunun yerine her iki cihazda **Kendi OpenPGP anahtarlarınız** seçeneğini açabilirsiniz.
+
+### Anahtarı değiştirin veya şifrelemeyi kapatın
+
+**Anahtarı değiştir**, yeni bir anahtar oluşturur veya içe aktarır ve eskisini saklar; böylece önceki e-postalarınız okunabilir kalır. **Uçtan uca şifreleme** ayarını kapatmak da anahtarınızı silmez.
+
+**Anahtarı sil** ise farklıdır. Bir kopyanız yoksa o anahtara şifrelenmiş e-postalar artık açılamaz.
+
+</PostSection>
+
+<PostSection>
+
+## Bir ileti açılmıyorsa
+
+- **“Bu ileti Meron'da bulunmayan bir anahtara şifrelenmiş”:** gönderen farklı bir anahtar kullanmıştır; bu çoğu zaman daha önce kullandığınız bir uygulamanın anahtarıdır. O anahtarı diğer uygulamadan dışa aktarın ve hesabın ayarlarında içe aktarın.
+- **“Bu ileti gönderildikten sonra değiştirilmiş veya hasar görmüş”:** içeriğe güvenilemeyeceği için Meron onu göstermez. Gönderenden iletiyi yeniden göndermesini isteyin.
+- **“Bu iletinin bir kısmı şifreli”:** Meron, şifreli ve şifresiz kısımları bir arada bulunduran e-postaları açmaz, çünkü saldırganlar bu yöntemi şifreli metinleri çalmak için kullanmıştır.
+
+</PostSection>
+
+<PostSection>
+
+## Şifrelemenin kapsamadıkları
+
+Meron, şifresi çözülmüş e-postaları cihazınızdaki şifreli veritabanında saklar; böylece bunlarda arama yapabilir ve bunları bildirimlerde görebilirsiniz. Kilidi açık cihazınızı kullanan biri bu e-postaları okuyabilir. Hesabı okumasına izin verdiğiniz bir [yapay zeka asistanı](/docs/mcp) da okuyabilir.
+
+</PostSection>

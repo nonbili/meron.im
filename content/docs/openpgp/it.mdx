@@ -1,0 +1,111 @@
+---
+title: "Email cifrate con OpenPGP"
+summary: "Attiva la crittografia end-to-end, ottieni e verifica le chiavi dei tuoi contatti e tieni al sicuro la tua chiave."
+section: "Posta"
+order: 3
+---
+
+<PostSection>
+
+Con OpenPGP, solo tu e le persone a cui scrivi potete leggere un messaggio. Il tuo provider di posta non può. Funziona con altre app OpenPGP, come Thunderbird, GnuPG e Delta Chat, ed è disponibile in Meron su desktop, Android e iOS.
+
+La cifratura protegge il messaggio, i suoi allegati e l’oggetto. Il tuo provider può comunque vedere a chi hai scritto e quando.
+
+Ogni persona ha una chiave composta da due parti. Condividi la **chiave pubblica** in modo che gli altri possano cifrare la posta destinata a te. Tieni per te la **chiave segreta**, perché è quella che apre quella posta.
+
+</PostSection>
+
+<PostSection id="turn-on">
+
+## Attiva la cifratura
+
+1. Apri **Impostazioni** e seleziona il tuo account di posta.
+2. Sotto **Email cifrata**, attiva **Crittografia end-to-end**.
+3. Scegli **Crea una nuova chiave**, oppure **Usa la mia chiave esistente…** se un’altra app ha già una chiave per questo indirizzo.
+
+Per importare una chiave esistente, esportala dall’altra app con la sua parte segreta. Meron accetta i file di chiave di GnuPG e Thunderbird e i backup di OpenKeychain. Chiede la passphrase o il codice di backup una sola volta. Le chiavi memorizzate su una chiave di sicurezza o una smartcard non funzionano in Meron.
+
+**Subito dopo, fai un backup della tua chiave segreta.** Se la perdi, nessuno può recuperare la posta cifrata con quella chiave. Vedi [Tieni al sicuro la tua chiave](#backup).
+
+</PostSection>
+
+<PostSection id="keys">
+
+## Ottieni le chiavi dei tuoi contatti
+
+Prima di poter inviare un messaggio cifrato ti serve una chiave per ogni destinatario. Meron raccoglie le chiavi in tre modi:
+
+- **Dai loro messaggi.** Quando ti scrive qualcuno che usa OpenPGP, di solito Meron trova la sua chiave nel messaggio e la salva. Allo stesso modo, Meron condivide la tua nella posta che invii.
+- **Cercandole.** Nella finestra di composizione, fai clic sul lucchetto per cercare le chiavi mancanti. Per impostazione predefinita, Meron interroga il dominio di posta del destinatario e keys.openpgp.org. Quei server vengono a sapere quale indirizzo stai cercando.
+- **Da un file.** Apri **Impostazioni → Email cifrata** e scegli **Importa da file…**.
+
+</PostSection>
+
+<PostSection>
+
+## Invia un messaggio cifrato
+
+Il lucchetto nella finestra di composizione indica se un messaggio verrà cifrato. Meron lo attiva da sé quando ha una chiave per ogni destinatario, e puoi disattivarlo per un singolo messaggio. Se preferisci scegliere ogni volta, disattiva **Cifra quando ogni destinatario ha una chiave** in **Impostazioni → Email cifrata**.
+
+- I messaggi cifrati sono sempre firmati, così i destinatari possono controllare che provengano da te.
+- Anche le risposte alla posta cifrata vengono cifrate. Se disattivi la cifratura per una risposta, Meron omette il testo citato.
+- Se un destinatario non ha una chiave, Meron non può cifrare il messaggio. Rimuovi quella persona o disattiva la cifratura.
+
+Per firmare anche il resto della posta, attiva **Firma i messaggi non cifrati** nelle impostazioni dell’account. Alcune app di posta mostrano la firma come allegato.
+
+</PostSection>
+
+<PostSection id="verify">
+
+## Verifica la chiave di un contatto
+
+Una nuova chiave viene considerata **Nota**. Significa che Meron l’ha già vista, non che sia dimostrato che appartenga al tuo contatto. Per la posta sensibile, verificala:
+
+1. Seleziona l’icona del lucchetto o della firma su uno dei suoi messaggi e scegli di verificare la chiave. Puoi trovare la chiave anche in **Impostazioni → Email cifrata**.
+2. Confronta le impronte con il tuo contatto di persona, in chiamata o in un’app di messaggistica di cui ti fidi già. Non confrontarle via e-mail, perché a un messaggio falsificato seguirebbe una risposta falsificata.
+3. Se corrispondono, scegli **Segna come verificata**.
+
+Meron ti avvisa quando la chiave di un contatto cambia. Spesso si tratta di un nuovo dispositivo o di una nuova app, ma potrebbe anche essere la chiave di qualcun altro. Verifica la nuova chiave prima di inviare qualsiasi contenuto sensibile.
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Tieni al sicuro la tua chiave
+
+Salva una copia della tua chiave segreta in un posto diverso da questo dispositivo. Puoi farlo in due modi:
+
+- **Esporta la chiave.** Nelle impostazioni dell’account, scegli **Esporta** accanto a **Chiave segreta** e imposta una passphrase di almeno 8 caratteri. Anche altre app OpenPGP possono aprire questo file.
+- **Includila in un backup di Meron.** [Esporta un backup](/docs/backup-sync#backup) con **Includi le password degli account** attivato. Un backup senza password non contiene la tua chiave segreta.
+
+Chiunque abbia il file e la sua passphrase può leggere la tua posta cifrata e firmare a tuo nome. Non inviarlo via e-mail.
+
+### Leggi la posta cifrata su un altro dispositivo
+
+Ogni dispositivo ha bisogno della tua chiave segreta. Esportala e scegli **Usa la mia chiave esistente…** sull’altro dispositivo. Se usi la [sincronizzazione dei dispositivi](/docs/backup-sync#sync), puoi invece attivare **Proprie chiavi OpenPGP** su entrambi i dispositivi.
+
+### Sostituisci una chiave o disattiva la cifratura
+
+**Sostituisci chiave** crea o importa una nuova chiave e conserva quella vecchia, così la posta precedente resta leggibile. Anche disattivando **Crittografia end-to-end** la tua chiave viene conservata.
+
+**Elimina chiave** è diverso. La posta cifrata con quella chiave non può più essere aperta, a meno che tu non ne abbia una copia.
+
+</PostSection>
+
+<PostSection>
+
+## Se un messaggio non si apre
+
+- **«Questo messaggio è cifrato per una chiave che Meron non possiede»:** il mittente ha usato una chiave diversa, spesso quella di un’app che usavi in precedenza. Esporta quella chiave dall’altra app e importala nelle impostazioni dell’account.
+- **«Questo messaggio è stato modificato dopo l'invio o è danneggiato»:** Meron non mostra il contenuto perché non è affidabile. Chiedi al mittente di inviarlo di nuovo.
+- **«Parte di questo messaggio è cifrata»:** Meron non apre la posta che mescola parti cifrate e non cifrate, perché alcuni aggressori l’hanno usata per sottrarre testo cifrato.
+
+</PostSection>
+
+<PostSection>
+
+## Cosa non protegge la cifratura
+
+Meron conserva la posta decifrata nel suo database cifrato sul tuo dispositivo, così puoi cercarla e vederla nelle notifiche. Chi usa il tuo dispositivo sbloccato può leggerla. Può leggerla anche un [assistente IA](/docs/mcp) a cui hai consentito di leggere l’account.
+
+</PostSection>

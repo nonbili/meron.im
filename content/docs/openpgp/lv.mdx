@@ -1,0 +1,111 @@
+---
+title: "Šifrēts e-pasts ar OpenPGP"
+summary: "Ieslēdziet pilnīgu šifrēšanu, iegūstiet un pārbaudiet savu kontaktu atslēgas un glabājiet savu atslēgu drošībā."
+section: "Pasts"
+order: 3
+---
+
+<PostSection>
+
+Ar OpenPGP ziņojumu varat izlasīt tikai jūs un cilvēki, kuriem rakstāt. Jūsu pasta pakalpojumu sniedzējs to nevar. Tas ir saderīgs ar citām OpenPGP lietotnēm, piemēram, Thunderbird, GnuPG un Delta Chat, un lietotnē Meron ir pieejams datorā, Android un iOS ierīcēs.
+
+Šifrēšana aptver ziņojumu, tā pielikumus un tematu. Pakalpojumu sniedzējs joprojām redz, kam un kad rakstījāt.
+
+Katram cilvēkam ir atslēga, kas sastāv no divām daļām. **Publisko atslēgu** jūs kopīgojat, lai citi varētu jums sūtīt šifrētu pastu. **Privāto atslēgu** paturat pie sevis, jo ar to šis pasts tiek atvērts.
+
+</PostSection>
+
+<PostSection id="turn-on">
+
+## Šifrēšanas ieslēgšana
+
+1. Atveriet **Iestatījumi** un atlasiet savu pasta kontu.
+2. Sadaļā **Šifrēts e-pasts** ieslēdziet **Pilnīga šifrēšana**.
+3. Izvēlieties **Izveidot jaunu atslēgu** vai, ja citā lietotnē jums jau ir atslēga šai adresei, **Izmantot esošo atslēgu…**.
+
+Lai pārnestu esošu atslēgu, eksportējiet to no otras lietotnes kopā ar privāto daļu. Meron pieņem GnuPG un Thunderbird atslēgu failus, kā arī OpenKeychain dublējumus. Paroles frāzi vai dublējuma kodu tas prasa vienreiz. Atslēgas, kas glabājas drošības atslēgā vai viedkartē, Meron nedarbojas.
+
+**Pēc tam izveidojiet savas privātās atslēgas dublējumu.** Ja to pazaudēsiet, neviens nevarēs atgūt ar to šifrēto pastu. Skatiet sadaļu [Atslēgas glabāšana drošībā](#backup).
+
+</PostSection>
+
+<PostSection id="keys">
+
+## Kontaktu atslēgu iegūšana
+
+Lai nosūtītu šifrētu ziņojumu, jums vajadzīga katra saņēmēja atslēga. Meron iegūst atslēgas trīs veidos:
+
+- **No viņu pasta.** Kad jums raksta kāds, kurš lieto OpenPGP, Meron parasti atrod viņa atslēgu ziņojumā un to saglabā. Jūsu atslēgu Meron tāpat kopīgo jūsu sūtītajā pastā.
+- **Meklējot.** Rakstīšanas logā noklikšķiniet uz slēdzenes, lai sameklētu trūkstošās atslēgas. Pēc noklusējuma Meron vaicā paša saņēmēja pasta domēnam un keys.openpgp.org. Šie serveri uzzina, kuru adresi meklējat.
+- **No faila.** Atveriet **Iestatījumi → Šifrēts e-pasts** un izvēlieties **Importēt no faila…**.
+
+</PostSection>
+
+<PostSection>
+
+## Šifrēta ziņojuma sūtīšana
+
+Slēdzene rakstīšanas logā rāda, vai ziņojums tiks šifrēts. Meron to ieslēdz pats, ja tam ir katra saņēmēja atslēga, un atsevišķam ziņojumam varat to izslēgt. Ja vēlaties katru reizi izvēlēties pats, sadaļā **Iestatījumi → Šifrēts e-pasts** izslēdziet **Šifrēt, kad katram saņēmējam ir atslēga**.
+
+- Šifrēti ziņojumi vienmēr ir parakstīti, lai saņēmēji varētu pārbaudīt, ka tie ir no jums.
+- Arī atbildes uz šifrētu pastu tiek šifrētas. Ja atbildei to izslēdzat, Meron izlaiž citēto tekstu.
+- Ja kaut vienam saņēmējam nav atslēgas, Meron nevar šifrēt ziņojumu. Noņemiet šo saņēmēju vai izslēdziet šifrēšanu.
+
+Lai parakstītu arī pārējo pastu, konta iestatījumos ieslēdziet **Parakstīt nešifrētas vēstules**. Dažas pasta lietotnes parakstu rāda kā pielikumu.
+
+</PostSection>
+
+<PostSection id="verify">
+
+## Kontakta atslēgas pārbaude
+
+Jaunas atslēgas statuss ir **Zināma**. Tas nozīmē, ka Meron to ir redzējis, nevis to, ka ir pierādīts, ka tā pieder jūsu kontaktam. Ja sūtāt sensitīvu pastu, pārbaudiet to:
+
+1. Kādā no kontakta ziņojumiem atlasiet slēdzenes vai paraksta ikonu un izvēlieties pārbaudīt viņa atslēgu. Atslēgu varat atrast arī sadaļā **Iestatījumi → Šifrēts e-pasts**.
+2. Salīdziniet kontrolnospiedumus ar kontaktu klātienē, zvana laikā vai ziņapmaiņas lietotnē, kurai jau uzticaties. Nesalīdziniet tos pa e-pastu, jo uz viltotu ziņojumu pienāktu viltota atbilde.
+3. Ja tie sakrīt, izvēlieties **Atzīmēt kā apstiprinātu**.
+
+Meron jums paziņo, ja kontakta atslēga mainās. Bieži tas nozīmē jaunu ierīci vai lietotni, taču tā var būt arī kāda cita atslēga. Pirms sūtāt ko sensitīvu, pārbaudiet jauno atslēgu.
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Atslēgas glabāšana drošībā
+
+Saglabājiet savas privātās atslēgas kopiju kaut kur citur, nevis šajā ierīcē. To var izdarīt divos veidos:
+
+- **Eksportējiet atslēgu.** Konta iestatījumos blakus **Privātā atslēga** izvēlieties **Eksportēt** un iestatiet vismaz 8 rakstzīmes garu paroles frāzi. Šo failu var atvērt arī citas OpenPGP lietotnes.
+- **Iekļaujiet to Meron dublējumā.** [Eksportējiet dublējumu](/docs/backup-sync#backup) ar ieslēgtu **Iekļaut kontu paroles**. Dublējumā bez parolēm jūsu privātās atslēgas nav.
+
+Ikviens, kam ir šis fails un tā paroles frāze, var lasīt jūsu šifrēto pastu un parakstīties jūsu vārdā. Nesūtiet to pa e-pastu.
+
+### Šifrēta pasta lasīšana citā ierīcē
+
+Katrai ierīcei vajadzīga jūsu privātā atslēga. Eksportējiet to un otrā ierīcē izvēlieties **Izmantot esošo atslēgu…**. Ja izmantojat [ierīču sinhronizāciju](/docs/backup-sync#sync), tā vietā abās ierīcēs varat ieslēgt **Jūsu OpenPGP atslēgas**.
+
+### Atslēgas aizstāšana vai šifrēšanas izslēgšana
+
+**Aizstāt atslēgu** izveido vai importē jaunu atslēgu un saglabā veco, tāpēc agrākais pasts paliek lasāms. Arī izslēdzot **Pilnīga šifrēšana**, jūsu atslēga tiek saglabāta.
+
+**Dzēst atslēgu** darbojas citādi. Ar šo atslēgu šifrēto pastu vairs nevar atvērt, ja vien jums nav tās kopijas.
+
+</PostSection>
+
+<PostSection>
+
+## Ja ziņojumu nevar atvērt
+
+- **“Šis ziņojums ir šifrēts ar atslēgu, kuras nav Meron krātuvē”:** sūtītājs izmantoja citu atslēgu, bieži vien no lietotnes, ko lietojāt agrāk. Eksportējiet šo atslēgu no otras lietotnes un importējiet to konta iestatījumos.
+- **“Šis ziņojums tika mainīts pēc nosūtīšanas vai ir bojāts”:** Meron nerāda saturu, jo tam nevar uzticēties. Palūdziet sūtītājam to nosūtīt vēlreiz.
+- **“Daļa no šī ziņojuma ir šifrēta”:** Meron neatver pastu, kurā sajauktas šifrētas un nešifrētas daļas, jo uzbrucēji to ir izmantojuši šifrēta teksta zagšanai.
+
+</PostSection>
+
+<PostSection>
+
+## Ko šifrēšana neaptver
+
+Meron glabā atšifrēto pastu savā šifrētajā datubāzē jūsu ierīcē, lai jūs varētu tajā meklēt un redzēt to paziņojumos. To var izlasīt ikviens, kurš lieto jūsu atbloķēto ierīci. To var izlasīt arī [MI asistents](/docs/mcp), kuram esat atļāvis lasīt šo kontu.
+
+</PostSection>

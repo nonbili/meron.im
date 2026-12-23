@@ -1,0 +1,111 @@
+---
+title: "Verschlüsselte E-Mails mit OpenPGP"
+summary: "Schalten Sie die Ende-zu-Ende-Verschlüsselung ein, holen und verifizieren Sie die Schlüssel Ihrer Kontakte und bewahren Sie Ihren eigenen Schlüssel sicher auf."
+section: "E-Mail"
+order: 3
+---
+
+<PostSection>
+
+Mit OpenPGP können nur Sie und die Personen, denen Sie schreiben, eine Nachricht lesen. Ihr E-Mail-Anbieter kann es nicht. Das funktioniert auch mit anderen OpenPGP-Apps wie Thunderbird, GnuPG und Delta Chat und ist in Meron auf Desktop, Android und iOS verfügbar.
+
+Verschlüsselt werden die Nachricht, ihre Anhänge und ihr Betreff. Ihr Anbieter sieht weiterhin, wem Sie wann geschrieben haben.
+
+Jede Person hat einen Schlüssel aus zwei Teilen. Den **öffentlichen Schlüssel** geben Sie weiter, damit andere E-Mails an Sie verschlüsseln können. Den **geheimen Schlüssel** behalten Sie für sich, denn er öffnet diese E-Mails.
+
+</PostSection>
+
+<PostSection id="turn-on">
+
+## Verschlüsselung einschalten
+
+1. Öffnen Sie **Einstellungen** und wählen Sie Ihr E-Mail-Konto aus.
+2. Schalten Sie unter **Verschlüsselte E-Mail** die Option **Ende-zu-Ende-Verschlüsselung** ein.
+3. Wählen Sie **Neuen Schlüssel erstellen** oder, wenn eine andere App bereits einen Schlüssel für diese Adresse hat, **Vorhandenen Schlüssel verwenden…**.
+
+Um einen vorhandenen Schlüssel zu übernehmen, exportieren Sie ihn aus der anderen App mit seinem geheimen Teil. Meron akzeptiert Schlüsseldateien aus GnuPG und Thunderbird sowie Sicherungen aus OpenKeychain. Es fragt einmal nach der Passphrase oder dem Sicherungscode. Schlüssel, die auf einem Sicherheitsschlüssel oder einer Smartcard gespeichert sind, funktionieren in Meron nicht.
+
+**Sichern Sie als Nächstes Ihren geheimen Schlüssel.** Wenn Sie ihn verlieren, kann niemand die damit verschlüsselten E-Mails wiederherstellen. Siehe [Ihren Schlüssel sicher aufbewahren](#backup).
+
+</PostSection>
+
+<PostSection id="keys">
+
+## Die Schlüssel Ihrer Kontakte holen
+
+Sie brauchen für jeden Empfänger einen Schlüssel, bevor Sie eine verschlüsselte Nachricht senden können. Meron sammelt Schlüssel auf drei Wegen:
+
+- **Aus ihren E-Mails.** Wenn Ihnen jemand schreibt, der OpenPGP nutzt, findet Meron den Schlüssel meist in der Nachricht und speichert ihn. Genauso gibt Meron Ihren Schlüssel in den E-Mails weiter, die Sie senden.
+- **Durch Nachschlagen.** Klicken Sie im Verfassen-Fenster auf das Schloss, um fehlende Schlüssel nachzuschlagen. Standardmäßig fragt Meron bei der E-Mail-Domain des Empfängers und bei keys.openpgp.org nach. Diese Server erfahren, nach welcher Adresse Sie suchen.
+- **Aus einer Datei.** Öffnen Sie **Einstellungen → Verschlüsselte E-Mail** und wählen Sie **Aus Datei importieren…**.
+
+</PostSection>
+
+<PostSection>
+
+## Eine verschlüsselte Nachricht senden
+
+Das Schloss im Verfassen-Fenster zeigt, ob eine Nachricht verschlüsselt wird. Meron schaltet die Verschlüsselung von selbst ein, wenn es für jeden Empfänger einen Schlüssel hat, und Sie können sie für einzelne Nachrichten ausschalten. Wenn Sie lieber jedes Mal selbst entscheiden möchten, schalten Sie unter **Einstellungen → Verschlüsselte E-Mail** die Option **Verschlüsseln, wenn jeder Empfänger einen Schlüssel hat** aus.
+
+- Verschlüsselte Nachrichten sind immer signiert, damit Empfänger prüfen können, dass sie von Ihnen stammen.
+- Antworten auf verschlüsselte E-Mails werden ebenfalls verschlüsselt. Wenn Sie das für eine Antwort ausschalten, lässt Meron den zitierten Text weg.
+- Fehlt für einen Empfänger der Schlüssel, kann Meron die Nachricht nicht verschlüsseln. Entfernen Sie die Person oder schalten Sie die Verschlüsselung aus.
+
+Um auch Ihre übrigen E-Mails zu signieren, schalten Sie in den Einstellungen des Kontos **Unverschlüsselte E-Mails signieren** ein. Manche E-Mail-Apps zeigen die Signatur als Anhang an.
+
+</PostSection>
+
+<PostSection id="verify">
+
+## Den Schlüssel eines Kontakts verifizieren
+
+Ein neuer Schlüssel gilt als **Bekannt**. Das heißt, dass Meron ihn gesehen hat, nicht, dass er nachweislich Ihrem Kontakt gehört. Verifizieren Sie ihn, wenn es um vertrauliche E-Mails geht:
+
+1. Wählen Sie das Schloss- oder Signatursymbol an einer Nachricht der Person und dann die Option zum Verifizieren ihres Schlüssels. Sie finden den Schlüssel auch unter **Einstellungen → Verschlüsselte E-Mail**.
+2. Vergleichen Sie die Fingerabdrücke mit Ihrem Kontakt persönlich, per Anruf oder über einen Messenger, dem Sie bereits vertrauen. Vergleichen Sie sie nicht per E-Mail, denn auf eine gefälschte Nachricht käme auch eine gefälschte Antwort.
+3. Wenn sie übereinstimmen, wählen Sie **Als verifiziert markieren**.
+
+Meron weist Sie darauf hin, wenn sich der Schlüssel eines Kontakts ändert. Oft steckt ein neues Gerät oder eine neue App dahinter, es könnte aber auch der Schlüssel einer anderen Person sein. Verifizieren Sie den neuen Schlüssel, bevor Sie etwas Vertrauliches senden.
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Ihren Schlüssel sicher aufbewahren
+
+Speichern Sie eine Kopie Ihres geheimen Schlüssels an einem anderen Ort als auf diesem Gerät. Dafür gibt es zwei Möglichkeiten:
+
+- **Den Schlüssel exportieren.** Wählen Sie in den Einstellungen des Kontos neben **Geheimer Schlüssel** die Option **Exportieren** und legen Sie eine Passphrase mit mindestens 8 Zeichen fest. Auch andere OpenPGP-Apps können diese Datei öffnen.
+- **Den Schlüssel in eine Meron-Sicherung aufnehmen.** [Exportieren Sie eine Sicherung](/docs/backup-sync#backup) und schalten Sie dabei **Konto-Passwörter einschließen** ein. Eine Sicherung ohne Passwörter enthält Ihren geheimen Schlüssel nicht.
+
+Wer die Datei und ihre Passphrase hat, kann Ihre verschlüsselten E-Mails lesen und in Ihrem Namen signieren. Senden Sie die Datei nicht per E-Mail.
+
+### Verschlüsselte E-Mails auf einem anderen Gerät lesen
+
+Jedes Gerät braucht Ihren geheimen Schlüssel. Exportieren Sie ihn und wählen Sie auf dem anderen Gerät **Vorhandenen Schlüssel verwenden…**. Wenn Sie die [Gerätesynchronisierung](/docs/backup-sync#sync) nutzen, können Sie stattdessen auf beiden Geräten **Eigene OpenPGP-Schlüssel** einschalten.
+
+### Einen Schlüssel ersetzen oder die Verschlüsselung ausschalten
+
+**Schlüssel ersetzen** erstellt oder importiert einen neuen Schlüssel und behält den alten, sodass Ihre bisherigen E-Mails lesbar bleiben. Auch wenn Sie die **Ende-zu-Ende-Verschlüsselung** ausschalten, bleibt Ihr Schlüssel erhalten.
+
+Bei **Schlüssel löschen** ist das anders. E-Mails, die mit diesem Schlüssel verschlüsselt wurden, lassen sich dann nicht mehr öffnen, es sei denn, Sie haben eine Kopie.
+
+</PostSection>
+
+<PostSection>
+
+## Wenn sich eine Nachricht nicht öffnen lässt
+
+- **„Diese Nachricht ist für einen Schlüssel verschlüsselt, den Meron nicht besitzt“:** Der Absender hat einen anderen Schlüssel verwendet, oft einen aus einer App, die Sie früher genutzt haben. Exportieren Sie diesen Schlüssel aus der anderen App und importieren Sie ihn in den Einstellungen des Kontos.
+- **„Diese Nachricht wurde nach dem Senden geändert oder ist beschädigt“:** Meron zeigt den Inhalt nicht an, weil er nicht vertrauenswürdig ist. Bitten Sie den Absender, die Nachricht noch einmal zu senden.
+- **„Ein Teil dieser Nachricht ist verschlüsselt“:** Meron öffnet keine E-Mails, die verschlüsselte und unverschlüsselte Teile mischen, weil Angreifer auf diese Weise schon verschlüsselten Text gestohlen haben.
+
+</PostSection>
+
+<PostSection>
+
+## Was die Verschlüsselung nicht abdeckt
+
+Meron speichert entschlüsselte E-Mails in seiner verschlüsselten Datenbank auf Ihrem Gerät, damit Sie sie durchsuchen und in Benachrichtigungen sehen können. Wer Ihr entsperrtes Gerät benutzt, kann sie lesen. Auch ein [KI-Assistent](/docs/mcp), dem Sie das Lesen des Kontos erlaubt haben, kann sie lesen.
+
+</PostSection>

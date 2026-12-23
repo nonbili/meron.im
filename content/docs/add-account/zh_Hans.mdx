@@ -1,0 +1,135 @@
+---
+title: "添加邮件账户"
+summary: "连接 Gmail、Outlook、iCloud、Yahoo 或任何 IMAP 账户，使用其他地址发信，并解决登录问题。"
+section: "账户"
+order: 0
+---
+
+<PostSection>
+
+Meron 支持 Gmail、Outlook，以及任何提供 IMAP 和 SMTP 的邮件服务商。对大多数账户来说，你只需要邮箱地址，再加上浏览器登录或密码即可。
+
+- <Strong>Gmail 或 Google Workspace：</Strong>[使用 Google 登录](#browser)。
+- <Strong>Outlook.com、Hotmail 或 Microsoft 365：</Strong>[使用 Outlook 登录](#browser)。
+- <Strong>iCloud、Fastmail、Yahoo 或 AOL：</Strong>使用[应用专用密码](#app-passwords)。
+- <Strong>Proton Mail：</Strong>在桌面端使用 [Proton Mail Bridge](#proton)。
+- <Strong>不支持 IMAP 的 Exchange：</Strong>在桌面端使用 [DavMail](/docs/exchange-davmail)。
+- <Strong>其他服务商：</Strong>使用[邮箱地址和密码](#password)。
+
+</PostSection>
+
+<PostSection>
+
+## 打开添加账户界面
+
+如果启动 Meron 时还没有任何账户，请选择<Strong>添加账户</Strong>。以后要再添加账户时：
+
+- <Strong>在桌面端：</Strong>从侧边栏或标题栏选择<Strong>更多 → 添加账户</Strong>。
+- <Strong>在 Android 和 iOS 上：</Strong>打开导航抽屉，点击账户下方的<Strong>添加</Strong>，再点击<Strong>添加账户</Strong>。
+
+</PostSection>
+
+<PostSection id="browser">
+
+## 登录 Gmail 或 Outlook
+
+1. 在桌面端，打开 <Strong>OAuth</Strong> 标签页。在移动端，留在<Strong>邮件</Strong>标签页即可。
+2. 选择<Strong>使用 Google 登录</Strong>或<Strong>使用 Outlook 登录</Strong>。
+3. 在服务商的页面上完成登录。如果 Google 以复选框列出各项权限，请保持勾选 Gmail 权限。没有这项权限，Meron 无法读取或发送你的邮件。
+
+Meron 不会接触到你的 Google 或 Microsoft 密码。如果工作或学校账户被拒绝，可能需要由你所在的组织批准 Meron 或开启 IMAP。
+
+</PostSection>
+
+<PostSection id="password">
+
+## 使用邮箱地址和密码
+
+1. 在桌面端，打开 <Strong>IMAP / SMTP</Strong> 标签页。在移动端，留在<Strong>邮件</Strong>标签页即可。
+2. 输入邮箱地址。离开输入框后，Meron 会自动查找服务器设置。在移动端，也可以点击<Strong>查找邮件设置</Strong>。
+3. 输入密码。如果服务商有要求，请改用[应用专用密码](#app-passwords)。
+4. 在<Strong>发件人名称 (发件)</Strong> 中输入你的名字。收件人会在你的邮件中看到它。
+5. 在桌面端选择<Strong>保存账户</Strong>，在移动端选择<Strong>添加账户</Strong>。
+
+如果该地址属于 Google 或 Microsoft，请改用浏览器登录。许多由 Google Workspace 或 Microsoft 365 托管的自定义域名邮箱也是如此。
+
+</PostSection>
+
+<PostSection id="app-passwords">
+
+## 应用专用密码
+
+有些服务商不允许在邮件应用中使用普通密码。请在账户的安全设置中创建一个应用专用密码，然后粘贴到 Meron 的<Strong>密码</Strong>栏中。
+
+- <Strong>iCloud：</Strong>[Apple 账户](https://account.apple.com/account/manage)
+- <Strong>Fastmail：</Strong>[应用专用密码](https://app.fastmail.com/settings/security/apppassword)
+- <Strong>Yahoo：</Strong>[应用专用密码](https://login.yahoo.com/account/security/app-passwords)
+- <Strong>AOL：</Strong>[应用专用密码](https://login.aol.com/account/security/app-passwords)
+
+并非每个 Yahoo 账户都能使用应用专用密码。如果你的账户没有这个选项，目前还无法将它连接到 Meron。你可以关注[这个 issue](https://github.com/nonbili/meron/issues/319)，了解 Yahoo 浏览器登录的进展。
+
+</PostSection>
+
+<PostSection>
+
+## 手动输入服务器
+
+如果 Meron 找不到你的设置，会先填入推测的值供你核对。请打开<Strong>高级服务器设置</Strong>，输入服务商帮助页面中提供的值。
+
+- <Strong>IMAP：</Strong>通常使用端口 `993` 和 <Strong>TLS</Strong>，或端口 `143` 和 <Strong>STARTTLS</Strong>。
+- <Strong>SMTP：</Strong>通常使用端口 `465` 和 <Strong>TLS</Strong>，或端口 `587` 和 <Strong>STARTTLS</Strong>。
+- <Strong>用户名：</Strong>通常是完整的邮箱地址。
+
+只有当服务器运行在你自己的电脑上时，才可以将安全性设为<Strong>无</Strong>。否则，你的密码和邮件会在未加密的情况下传输。
+
+</PostSection>
+
+<PostSection id="proton">
+
+## Proton Mail
+
+在运行 Meron 的同一台电脑上安装 [Proton Mail Bridge](https://proton.me/mail/bridge) 并登录。然后在 Meron 中添加你的 Proton 地址，使用 Bridge 显示的用户名和密码，而不是你的 Proton 密码。Meron 会填入 Bridge 的常用端口。如果你的端口不同，请在<Strong>高级服务器设置</Strong>中修改。
+
+</PostSection>
+
+<PostSection id="aliases">
+
+## 使用其他地址发信
+
+如果你的账户还有其他地址，可以将它们添加为别名：
+
+1. 打开<Strong>设置</Strong>并选择该账户。
+2. 在<Strong>别名</Strong>下，选择<Strong>添加别名</Strong>。
+3. 输入地址，也可以填写一个名称。
+
+回复发送到别名的邮件时，Meron 会使用该别名地址回复。
+
+在桌面端，别名还可以通过其他服务器发信。如果你把另一个地址的邮件转发到了此账户，这个功能会很有用。选择别名旁的<Strong>发送方式</Strong>按钮，然后选择另一个账户或<Strong>自己的 SMTP 服务器</Strong>。
+
+</PostSection>
+
+<PostSection id="problems">
+
+## 如果无法登录
+
+### 密码被拒绝
+
+请确认你的服务商是否要求使用[应用专用密码](#app-passwords)。有些服务商默认关闭 IMAP，需要你在网页邮箱的设置中开启。如果密码正确，请检查<Strong>高级服务器设置</Strong>中的用户名。少数服务器要求的用户名不是完整的邮箱地址。
+
+### Gmail 连接后显示登录错误
+
+从 Meron 中移除该账户，然后重新添加，并在 Google 的页面上保持勾选 Gmail 权限。如果错误再次出现，请[报告问题](https://github.com/nonbili/meron/issues)，并附上你的 Meron 版本和操作系统。
+
+### 账户提示需要重新连接
+
+Meron 对该账户的登录已失效。更改密码或撤销 Meron 的访问权限后，可能会出现这种情况。在桌面端，请在<Strong>设置</Strong>中打开该账户并选择<Strong>重新连接</Strong>。在移动端，请从导航抽屉打开该账户并点击<Strong>重新连接</Strong>。
+
+### Meron 无法验证服务器的证书
+
+如果服务器使用自签名证书（例如 Proton Mail Bridge），出现此提示属于正常现象。请将 <Strong>SHA-256</Strong> 指纹与服务器应有的指纹进行核对，仅在两者一致时选择<Strong>信任并继续</Strong>。如果在使用公共邮件服务商时看到此提示，请不要继续。你的网络中可能有东西正在拦截连接。
+
+### 连接超时
+
+请先检查服务器名称和端口。然后换一个网络试试，因为有些网络会屏蔽邮件端口。如果需要使用代理，请在 Meron 设置的<Strong>代理</Strong>中进行设置。
+
+</PostSection>

@@ -1,0 +1,71 @@
+---
+title: "Võtmerõnga vead Linuxis"
+summary: "Lahenda vead „the keychain holds no store key“ ja „encrypted with a different key“, kui Meron ei saa oma andmeid avada."
+section: "Tõrkeotsing"
+order: 2
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Meron krüpteerib sinu arvutis hoitavad kirjad. Nende andmete võti on süsteemi võtmerõngas, näiteks GNOME Keyringis või KWalletis. Kui Meron võtit kätte ei saa, ei saa ta oma andmeid avada ja võid näha üht neist vigadest:
+
+```text
+the keychain holds no store key for the existing encrypted store
+```
+
+```text
+meron.db is encrypted with a different key
+```
+
+Sinu kirjad on endiselt teenusepakkuja serveris. Ära Meroni faile veel kustuta, sest sageli lahendab probleemi võtmerõnga avamine.
+
+</PostSection>
+
+<PostSection>
+
+## Ava võtmerõngas
+
+Tavaliselt avaneb võtmerõngas siis, kui sisestad sisselogimisel parooli. See võib jääda lukku, kui logid sisse sõrmejälje või turvavõtmega või kui arvuti logib sisse automaatselt.
+
+1. Sulge Meron täielikult, ka süsteemisalves.
+2. Logi välja ja seejärel parooliga uuesti sisse. Võtmerõnga saad avada ka mõnes rakenduses, näiteks **Paroolid ja võtmed** või **KWalletManager**.
+3. Käivita Meron. Kui süsteem küsib võtmerõnga parooli, sisesta see.
+
+Uuenda ka Meronit. Enne 0.5.3 ilmunud versioonid võisid loobuda, enne kui jõudsid võtmerõnga avada.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Kui võti on kadunud
+
+Kui lähtestasid või asendasid võtmerõnga, võib võti olla kadunud. Kui sul on vana võtmerõnga varukoopia, taasta see. Muidu peab Meron alustama uuesti uute andmetega.
+
+**See eemaldab sinu kontod ja seaded Meronist.** Pead oma kontod uuesti lisama või taastama [varukoopia](/docs/backup-sync#backup). Kaustas **Kohalikud kaustad** olevaid kirju ei saa ilma vana võtmeta avada, välja arvatud juhul, kui sul on [nende varukoopia](/docs/backup-sync#local-folders). Sama kehtib [salajaste OpenPGP võtmete](/docs/openpgp#backup) kohta.
+
+Sulge Meron ja nimeta selle andmekaust kustutamise asemel ümber juhuks, kui vana võtme hiljem üles leiad.
+
+Flatpaki puhul:
+
+```sh
+mv ~/.var/app/jp.nonbili.meron/config/meron \
+  ~/.var/app/jp.nonbili.meron/config/meron-old
+```
+
+Muude paigalduste puhul:
+
+```sh
+mv ~/.config/meron ~/.config/meron-old
+```
+
+Käivita Meron ja seejärel taasta varukoopia või lisa oma kontod.
+
+</PostSection>
+
+<PostSection>
+
+## Kui see kordub
+
+[Teata probleemist](https://github.com/nonbili/meron/issues/new) ja lisa Meroni versioon, paigaldusviis, Linuxi distributsioon, töölauakeskkond ja see, kuidas sa sisse logid. Lisa kogu veateade, kuid eemalda enne sellest isikuandmed.
+
+</PostSection>

@@ -1,0 +1,123 @@
+---
+title: "Fazer backup e sincronizar sua configuração"
+summary: "Salve suas contas e configurações em um arquivo, mantenha vários dispositivos sincronizados e faça backup das Pastas locais."
+section: "Contas"
+order: 2
+---
+
+<PostSection>
+
+O Meron pode levar suas contas e configurações para outro dispositivo de duas maneiras:
+
+- **[Um arquivo de backup](#backup)** é uma cópia de um determinado momento. Use-o para mudar para um novo dispositivo ou se recuperar de um problema.
+- **[A sincronização entre dispositivos](#sync)** mantém vários dispositivos iguais conforme você faz alterações.
+
+Nenhuma delas inclui os e-mails que estão no servidor, porque cada dispositivo os baixa de novo. Os e-mails em **Pastas locais** existem somente no seu computador e precisam de [um backup próprio](#local-folders).
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Salvar um arquivo de backup
+
+1. Abra **Configurações → Geral** e localize **Dados**.
+2. No desktop, escolha **Exportar** ao lado de **Arquivo de backup**. No celular, toque em **Exportar backup**.
+3. Ative **Incluir as senhas das contas** se quiser que as contas restauradas se conectem sem precisar entrar de novo.
+4. Digite uma senha longa. Ela é obrigatória quando você inclui senhas e opcional nos demais casos.
+
+Um backup contém suas contas, feeds RSS, regras, tags e configurações. Ele também tem as tarefas, os eventos de calendário e os contatos mantidos somente neste dispositivo.
+
+Suas [chaves secretas OpenPGP](/docs/openpgp#backup) são incluídas somente quando você ativa **Incluir as senhas das contas**. Sem elas, um dispositivo restaurado não consegue ler seus e-mails criptografados.
+
+Guarde a senha longa em um lugar seguro. Se você a esquecer, ninguém poderá abrir o backup.
+
+### Restaurar um backup
+
+Abra **Configurações → Geral → Dados**. No desktop, escolha **Restaurar** ao lado de **Arquivo de backup**. No celular, toque em **Restaurar backup**. Depois, selecione o arquivo. Você pode restaurar um backup do desktop em um celular, e vice-versa. As contas que já estão no dispositivo ficam como estão. Talvez seja preciso reiniciar o Meron para ver o tema e o idioma restaurados.
+
+</PostSection>
+
+<PostSection id="local-folders">
+
+## Fazer backup das Pastas locais
+
+Os e-mails que você move para **Pastas locais** no desktop saem do servidor, então seu computador pode ter a única cópia. Nem o arquivo de backup nem a sincronização entre dispositivos os incluem.
+
+1. Abra **Configurações** e selecione **Pastas locais**.
+2. Ao lado de **Exportar backup**, escolha **Salvar**.
+3. Digite uma senha longa e guarde o arquivo em outra unidade ou dispositivo.
+
+Repita isso regularmente. Para recuperar os e-mails, escolha **Restaurar** no mesmo lugar. As mensagens que você já tem são ignoradas.
+
+</PostSection>
+
+<PostSection id="sync">
+
+## Manter os dispositivos sincronizados
+
+A sincronização entre dispositivos não precisa de uma conta Meron. Seus dispositivos compartilham dados criptografados por meio de um armazenamento que você escolhe:
+
+- **WebDAV** funciona no desktop, Android e iOS. Use um servidor como o Nextcloud.
+- **Uma pasta sincronizada** funciona somente entre computadores, por exemplo com Syncthing, Dropbox ou iCloud Drive.
+
+O provedor de armazenamento não consegue ler os dados.
+
+### Configurar o primeiro dispositivo
+
+1. Abra **Configurações → Avançado → Sincronização**.
+2. No desktop, escolha **Pasta** ou **WebDAV** em **Armazenamento**. Selecione a pasta ou digite o endereço WebDAV, o nome de usuário e a senha.
+3. Ative **Sincronizar este dispositivo**.
+
+### Adicionar outro dispositivo
+
+1. No primeiro dispositivo, escolha **Adicionar um dispositivo**. Mantenha o Meron aberto até que o outro dispositivo tenha entrado no grupo.
+2. No novo dispositivo, abra **Configurações → Avançado → Sincronização** e escolha **Entrar em um grupo de sincronização**.
+3. Cole o código de entrada ou, em um celular, escaneie o código QR.
+4. Se você usa uma pasta sincronizada, selecione a mesma pasta no novo computador.
+
+Se você incluir a senha do WebDAV no código de entrada, qualquer pessoa que vir o código terá acesso a essa senha.
+
+</PostSection>
+
+<PostSection>
+
+## Escolher o que sincronizar
+
+Cada dispositivo tem as próprias opções em **O que sincronizar neste dispositivo**. Um item é sincronizado somente entre os dispositivos em que está ativado.
+
+A maioria dos itens já vem ativada, incluindo contas de e-mail, regras, feeds RSS, tarefas e configurações do aplicativo. Estes três ficam desativados até você ativá-los:
+
+- **Senhas** sincroniza as senhas de e-mail, calendário e contatos que você digitou. Sem isso, você precisa digitá-las de novo em cada dispositivo.
+- **Chaves próprias OpenPGP** sincroniza suas chaves secretas, para que todos os dispositivos possam ler seus e-mails criptografados.
+- **Aparência** sincroniza o tema, as fontes, o tamanho do texto e o layout.
+
+Os logins do Google e do Outlook nunca são sincronizados. Em um novo dispositivo, abra a conta em **Configurações** e escolha **Entrar** para concluir a configuração.
+
+Para sincronizar somente algumas contas, escolha **Contas selecionadas** em **Contas**. As contas que você adicionar depois ficam no próprio dispositivo até você selecioná-las.
+
+### Regras de encaminhamento
+
+Quando as regras são sincronizadas, um único dispositivo envia todos os encaminhamentos feitos por regras, para que cada mensagem seja encaminhada só uma vez. Escolha-o em **Dispositivo de encaminhamento**, de preferência um que costume ficar em execução.
+
+</PostSection>
+
+<PostSection>
+
+## Remover uma conta ou um dispositivo
+
+Quando você remove uma conta sincronizada, o Meron pergunta se deve removê-la em todos os lugares ou somente neste dispositivo.
+
+Se você perder um dispositivo, escolha **Remover** ao lado dele na lista de dispositivos. Ele não consegue ler nada que for sincronizado depois disso, mas mantém o que já baixou. Altere a senha do seu servidor WebDAV ou da pasta compartilhada, e também as senhas de e-mail que você sincronizou.
+
+</PostSection>
+
+<PostSection>
+
+## Se a sincronização não funcionar
+
+- **Um dispositivo está aguardando confirmação:** abra o Meron em um dispositivo que já esteja no grupo.
+- **O código de entrada é recusado:** os códigos expiram, então gere um novo. Um código para uma pasta sincronizada não funciona em um celular. Nesse caso, configure o grupo com WebDAV.
+- **A pasta não é encontrada:** verifique se o Dropbox, o Syncthing ou outro aplicativo de sincronização que você usa está em execução e se a pasta não mudou de lugar.
+- **Um item não aparece:** verifique se ele está ativado em **O que sincronizar neste dispositivo** nos dois dispositivos.
+
+</PostSection>

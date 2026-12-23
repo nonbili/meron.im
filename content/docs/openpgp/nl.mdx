@@ -1,0 +1,111 @@
+---
+title: "Versleutelde e-mail met OpenPGP"
+summary: "Schakel end-to-end-versleuteling in, verzamel en verifieer de sleutels van je contacten en houd je eigen sleutel veilig."
+section: "Mail"
+order: 3
+---
+
+<PostSection>
+
+Met OpenPGP kunnen alleen jij en de mensen aan wie je schrijft een bericht lezen. Je mailprovider kan dat niet. Het werkt samen met andere OpenPGP-apps, zoals Thunderbird, GnuPG en Delta Chat, en is in Meron beschikbaar op desktop, Android en iOS.
+
+De versleuteling geldt voor het bericht, de bijlagen en het onderwerp. Je provider kan nog wel zien aan wie je hebt geschreven en wanneer.
+
+Iedereen heeft een sleutel die uit twee delen bestaat. De **publieke sleutel** deel je, zodat anderen mail aan jou kunnen versleutelen. De **geheime sleutel** houd je voor jezelf, want die opent die mail.
+
+</PostSection>
+
+<PostSection id="turn-on">
+
+## Versleuteling inschakelen
+
+1. Open **Instellingen** en selecteer je e-mailaccount.
+2. Schakel onder **Versleutelde e-mail** de optie **End-to-end-versleuteling** in.
+3. Kies **Een nieuwe sleutel maken**, of **Mijn bestaande sleutel gebruiken…** als een andere app al een sleutel voor dit adres heeft.
+
+Wil je een bestaande sleutel overnemen, exporteer die dan uit de andere app met het geheime deel erbij. Meron accepteert sleutelbestanden van GnuPG en Thunderbird en back-ups van OpenKeychain. Het vraagt één keer om de wachtwoordzin of back-upcode. Sleutels die op een beveiligingssleutel of smartcard staan, werken niet in Meron.
+
+**Maak hierna een back-up van je geheime sleutel.** Als je die kwijtraakt, kan niemand de mail herstellen die ervoor is versleuteld. Zie [Je sleutel veilig houden](#backup).
+
+</PostSection>
+
+<PostSection id="keys">
+
+## De sleutels van je contacten verzamelen
+
+Je hebt van elke ontvanger een sleutel nodig voordat je een versleuteld bericht kunt versturen. Meron verzamelt sleutels op drie manieren:
+
+- **Uit hun mail.** Als iemand die OpenPGP gebruikt je schrijft, vindt Meron de sleutel meestal in het bericht en slaat die op. Op dezelfde manier deelt Meron jouw sleutel in de mail die je verstuurt.
+- **Door ze op te zoeken.** Klik in het opstelvenster op het slotje om ontbrekende sleutels op te zoeken. Standaard vraagt Meron ze op bij het maildomein van de ontvanger en bij keys.openpgp.org. Die servers komen te weten welk adres je zoekt.
+- **Uit een bestand.** Open **Instellingen → Versleutelde e-mail** en kies **Importeren uit bestand…**.
+
+</PostSection>
+
+<PostSection>
+
+## Een versleuteld bericht versturen
+
+Het slotje in het opstelvenster laat zien of een bericht wordt versleuteld. Meron zet de versleuteling vanzelf aan als het van elke ontvanger een sleutel heeft, en je kunt die voor een afzonderlijk bericht uitzetten. Wil je liever elke keer zelf kiezen, zet dan **Versleutelen wanneer elke ontvanger een sleutel heeft** uit in **Instellingen → Versleutelde e-mail**.
+
+- Versleutelde berichten zijn altijd ondertekend, zodat ontvangers kunnen controleren dat ze van jou komen.
+- Antwoorden op versleutelde mail worden ook versleuteld. Als je dat voor een antwoord uitzet, laat Meron de geciteerde tekst weg.
+- Als één ontvanger geen sleutel heeft, kan Meron het bericht niet versleutelen. Verwijder die persoon of zet de versleuteling uit.
+
+Wil je ook je andere mail ondertekenen, schakel dan **Onversleutelde e-mail ondertekenen** in bij de instellingen van het account. Sommige mailapps tonen de handtekening als bijlage.
+
+</PostSection>
+
+<PostSection id="verify">
+
+## De sleutel van een contact verifiëren
+
+Een nieuwe sleutel geldt als **Bekend**. Dat betekent dat Meron de sleutel heeft gezien, niet dat bewezen is dat die van je contact is. Verifieer de sleutel als het om gevoelige mail gaat:
+
+1. Selecteer het slot- of handtekeningpictogram bij een van de berichten van je contact en kies de optie om de sleutel te verifiëren. Je vindt de sleutel ook in **Instellingen → Versleutelde e-mail**.
+2. Vergelijk de vingerafdrukken met je contact, persoonlijk, telefonisch of in een berichtenapp die je al vertrouwt. Doe dat niet per e-mail, want op een vervalst bericht volgt ook een vervalst antwoord.
+3. Komen ze overeen, kies dan **Markeren als geverifieerd**.
+
+Meron laat het je weten als de sleutel van een contact verandert. Vaak komt dat door een nieuw apparaat of een nieuwe app, maar het kan ook de sleutel van iemand anders zijn. Verifieer de nieuwe sleutel voordat je iets gevoeligs verstuurt.
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Je sleutel veilig houden
+
+Bewaar een kopie van je geheime sleutel op een andere plek dan dit apparaat. Dat kan op twee manieren:
+
+- **Exporteer de sleutel.** Kies in de instellingen van het account **Exporteren** naast **Geheime sleutel** en stel een wachtwoordzin van minstens 8 tekens in. Andere OpenPGP-apps kunnen dit bestand ook openen.
+- **Neem de sleutel op in een Meron-back-up.** [Exporteer een back-up](/docs/backup-sync#backup) met **Accountwachtwoorden opnemen** ingeschakeld. Een back-up zonder wachtwoorden bevat je geheime sleutel niet.
+
+Iedereen die het bestand en de wachtwoordzin heeft, kan je versleutelde mail lezen en namens jou ondertekenen. Verstuur het bestand niet per e-mail.
+
+### Versleutelde mail op een ander apparaat lezen
+
+Elk apparaat heeft je geheime sleutel nodig. Exporteer die en kies **Mijn bestaande sleutel gebruiken…** op het andere apparaat. Gebruik je [apparaatsynchronisatie](/docs/backup-sync#sync), dan kun je in plaats daarvan op beide apparaten **Eigen OpenPGP-sleutels** inschakelen.
+
+### Een sleutel vervangen of versleuteling uitschakelen
+
+Met **Sleutel vervangen** maak of importeer je een nieuwe sleutel. De oude blijft bewaard, zodat je eerdere mail leesbaar blijft. Ook als je **End-to-end-versleuteling** uitschakelt, blijft je sleutel bewaard.
+
+**Sleutel verwijderen** is iets anders. Mail die voor die sleutel is versleuteld, kan dan niet meer worden geopend, tenzij je een kopie hebt.
+
+</PostSection>
+
+<PostSection>
+
+## Als een bericht niet opent
+
+- **“Dit bericht is versleuteld voor een sleutel die Meron niet heeft”:** de afzender heeft een andere sleutel gebruikt, vaak een uit een app die je eerder gebruikte. Exporteer die sleutel uit de andere app en importeer hem in de instellingen van het account.
+- **“Dit bericht is gewijzigd nadat het is verzonden of is beschadigd”:** Meron toont de inhoud niet, omdat die niet te vertrouwen is. Vraag de afzender het bericht opnieuw te sturen.
+- **“Een deel van dit bericht is versleuteld”:** Meron opent geen mail waarin versleutelde en onversleutelde delen door elkaar staan, omdat aanvallers zulke mail hebben gebruikt om versleutelde tekst te stelen.
+
+</PostSection>
+
+<PostSection>
+
+## Wat versleuteling niet beschermt
+
+Meron bewaart ontsleutelde mail in zijn versleutelde database op je apparaat, zodat je erin kunt zoeken en de mail in meldingen kunt zien. Iemand die je ontgrendelde apparaat gebruikt, kan die mail lezen. Een [AI-assistent](/docs/mcp) die je toestemming hebt gegeven om het account te lezen, kan dat ook.
+
+</PostSection>

@@ -1,0 +1,123 @@
+---
+title: "備份與同步你的設定"
+summary: "將帳戶與設定儲存成檔案、讓多部裝置保持同步，並備份本機資料夾。"
+section: "帳戶"
+order: 2
+---
+
+<PostSection>
+
+你可以透過兩種方式，將 Meron 的帳戶與設定帶到另一部裝置：
+
+- <Strong>[備份檔案](#backup)</Strong>是某個時間點的副本。適合用來轉移到新裝置，或在發生問題後復原。
+- <Strong>[裝置同步](#sync)</Strong>會在你進行變更時，讓多部裝置保持一致。
+
+兩者都不包含伺服器上的郵件，因為每部裝置都會重新下載。<Strong>本機資料夾</Strong>中的郵件只存在你的電腦上，需要[另外備份](#local-folders)。
+
+</PostSection>
+
+<PostSection id="backup">
+
+## 儲存備份檔案
+
+1. 開啟<Strong>設定 → 一般</Strong>，找到<Strong>資料</Strong>。
+2. 在桌面版，選擇<Strong>備份檔案</Strong>旁的<Strong>匯出</Strong>。在行動裝置上，點一下<Strong>匯出備份</Strong>。
+3. 如果希望還原後的帳戶不必重新登入就能連線，請開啟<Strong>包含帳號密碼</Strong>。
+4. 輸入通關密語。包含密碼時必須設定，否則可以省略。
+
+備份包含你的帳戶、RSS 訂閱源、規則、標籤與設定，也包含只存放在這部裝置上的任務、行事曆活動與聯絡人。
+
+只有在開啟<Strong>包含帳號密碼</Strong>時，才會包含你的 [OpenPGP 私密金鑰](/docs/openpgp#backup)。少了私密金鑰，還原後的裝置就無法讀取你的加密郵件。
+
+請將通關密語存放在安全的地方。如果忘記，任何人都無法開啟該備份。
+
+### 還原備份
+
+開啟<Strong>設定 → 一般 → 資料</Strong>。在桌面版，選擇<Strong>備份檔案</Strong>旁的<Strong>還原</Strong>。在行動裝置上，點一下<Strong>還原備份</Strong>。然後選取檔案。你可以在手機上還原桌面版的備份，反過來也行。裝置上已有的帳戶會維持原狀。你可能需要重新啟動 Meron，才會看到還原的佈景主題與語言。
+
+</PostSection>
+
+<PostSection id="local-folders">
+
+## 備份本機資料夾
+
+在桌面版上移到<Strong>本機資料夾</Strong>的郵件會從伺服器移除，因此你的電腦可能存有唯一的副本。備份檔案與裝置同步都不包含這些郵件。
+
+1. 開啟<Strong>設定</Strong>並選取<Strong>本機資料夾</Strong>。
+2. 在<Strong>匯出備份</Strong>旁選擇<Strong>儲存</Strong>。
+3. 輸入通關密語，並將檔案存放在另一個磁碟或裝置上。
+
+請定期重複這項操作。若要取回郵件，請在同一個地方選擇<Strong>還原</Strong>。已有的郵件會略過。
+
+</PostSection>
+
+<PostSection id="sync">
+
+## 讓裝置保持同步
+
+裝置同步不需要 Meron 帳戶。你的裝置會透過你選擇的儲存位置共享加密資料：
+
+- <Strong>WebDAV</Strong> 可在桌面版、Android 與 iOS 上使用。請使用 Nextcloud 之類的伺服器。
+- <Strong>同步資料夾</Strong>只能在電腦之間使用，例如透過 Syncthing、Dropbox 或 iCloud Drive。
+
+儲存服務的供應商無法讀取這些資料。
+
+### 設定第一部裝置
+
+1. 開啟<Strong>設定 → 進階 → 同步</Strong>。
+2. 在桌面版上，於<Strong>儲存位置</Strong>選擇<Strong>資料夾</Strong>或 <Strong>WebDAV</Strong>。選取資料夾，或輸入你的 WebDAV 網址、使用者名稱與密碼。
+3. 開啟<Strong>同步此裝置</Strong>。
+
+### 新增另一部裝置
+
+1. 在第一部裝置上選擇<Strong>新增裝置</Strong>。在另一部裝置加入之前，請讓 Meron 保持開啟。
+2. 在新裝置上，開啟<Strong>設定 → 進階 → 同步</Strong>，然後選擇<Strong>加入同步群組</Strong>。
+3. 貼上加入碼，或用手機掃描 QR 碼。
+4. 如果使用同步資料夾，請在新電腦上選取同一個資料夾。
+
+如果你在加入碼中包含 WebDAV 密碼，任何看到加入碼的人都會取得該密碼。
+
+</PostSection>
+
+<PostSection>
+
+## 選擇要同步的項目
+
+每部裝置都能在<Strong>此裝置要同步的項目</Strong>底下各自設定。每個項目只會在已開啟該項目的裝置之間同步。
+
+大多數項目一開始就已開啟，包括郵件帳戶、規則、RSS 訂閱源、任務與應用程式設定。下列三項預設為關閉，需要由你開啟：
+
+- <Strong>密碼</Strong>會同步你輸入過的郵件、行事曆與聯絡人密碼。若未開啟，你必須在每部裝置上重新輸入。
+- <Strong>OpenPGP 自有金鑰</Strong>會同步你的私密金鑰，讓每部裝置都能讀取你的加密郵件。
+- <Strong>外觀</Strong>會同步你的佈景主題、字體、文字大小與版面配置。
+
+Google 與 Outlook 的登入資訊絕不會同步。在新裝置上，請在<Strong>設定</Strong>中開啟該帳戶，然後選擇<Strong>登入</Strong>以完成設定。
+
+若只想同步部分帳戶，請在<Strong>帳戶</Strong>底下選擇<Strong>所選帳號</Strong>。之後新增的帳戶會留在各自的裝置上，直到你選取它們為止。
+
+### 轉寄規則
+
+同步規則時，所有依規則轉寄的郵件都由同一部裝置寄出，因此每封郵件只會轉寄一次。請在<Strong>轉寄裝置</Strong>底下選擇一部經常執行 Meron 的裝置。
+
+</PostSection>
+
+<PostSection>
+
+## 移除帳戶或裝置
+
+移除已同步的帳戶時，Meron 會詢問要從所有裝置移除，還是只從這部裝置移除。
+
+如果裝置遺失，請在裝置清單中選擇它旁邊的<Strong>移除</Strong>。之後同步的內容它都無法讀取，但已下載的內容仍會留在該裝置上。請變更 WebDAV 伺服器或共用資料夾的密碼，以及你同步過的所有郵件密碼。
+
+</PostSection>
+
+<PostSection>
+
+## 如果同步無法運作
+
+- <Strong>裝置正在等待確認：</Strong>在已加入群組的裝置上開啟 Meron。
+- <Strong>加入碼遭到拒絕：</Strong>加入碼會過期，請產生新的加入碼。同步資料夾的加入碼無法在手機上使用。請改用 WebDAV 設定群組。
+- <Strong>找不到資料夾：</Strong>請確認 Dropbox、Syncthing 或其他同步應用程式正在執行，而且資料夾沒有移動過。
+- <Strong>某個項目沒有出現：</Strong>請確認兩部裝置的<Strong>此裝置要同步的項目</Strong>底下都已開啟該項目。
+
+</PostSection>

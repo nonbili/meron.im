@@ -1,0 +1,102 @@
+---
+title: "Takvimleri, görevleri ve kişileri bağlayın"
+summary: "Google, Nextcloud, Fastmail, iCloud ve diğer CalDAV veya CardDAV sunucularıyla eşitleyin ya da her şeyi cihazınızda tutun."
+section: "Takvim ve görevler"
+order: 0
+---
+
+<PostSection>
+
+Meron; takvimlerinizi, görev listelerinizi ve adres defterlerinizi Google ile veya CalDAV ve CardDAV destekleyen herhangi bir sunucuyla eşitleyebilir. Nextcloud, Fastmail ve iCloud bunları destekler. Meron'da yaptığınız değişiklikler sunucuya kaydedilir, böylece diğer cihazlarınıza da ulaşır.
+
+Hiçbir şey bağlamak zorunda değilsiniz. Hesap bağlamazsanız etkinlikleriniz, görevleriniz ve kişileriniz cihazınızda kalır.
+
+<BlogImage
+  src="/screenshots/calendar.webp"
+  darkSrc="/screenshots/calendar-dark.webp"
+  alt="Meron'da bir Kanban panosunun yanında, küçük bir ay görünümü ve 7 günlük ajanda gösteren takvim yan paneli"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="calendars">
+
+## Takvim bağlayın
+
+**Ayarlar → Takvimler ve görevler** yolunu açın. **Hesaplar** altında şunlardan birini kullanın:
+
+- **Bir e-posta hesabının takvimlerini bul**, e-posta hesaplarınızdan birine ait bir takvim sunucusu arar. Önce bunu deneyin.
+- **Google ile oturum aç**, Google Takvim'i bağlar. Google, takvimlerinize tam erişim izni ister, çünkü Meron'un bağlanmak için buna ihtiyacı vardır.
+- **Hesap ekle**, CalDAV sunucusunu, kullanıcı adını ve şifreyi kendiniz girmenizi sağlar.
+
+Ardından eşitlenecek takvimleri seçin. Sunucuda görev listeleri de varsa aynı yerde görünürler.
+
+iCloud ve Fastmail burada normal şifrenizi değil, bir [uygulama şifresi](/docs/add-account#app-passwords) ister. Nextcloud ve kendi barındırdığınız diğer sunucular için `cloud.example.com` gibi bir sunucu adresi girin.
+
+Bir hesabın ne sıklıkta eşitleneceğini **Eşitleme sıklığı** altında değiştirebilir veya hemen güncellemek için **Şimdi eşitle** seçeneğini seçebilirsiniz.
+
+### Düzenleyemediğiniz takvimler
+
+Paylaşılan bazı takvimler salt okunurdur. Etkinliklerini Meron'da görebilir, ancak değiştiremezsiniz.
+
+</PostSection>
+
+<PostSection>
+
+## Davetlerin nereye ekleneceğini seçin
+
+Bir daveti kabul ettiğinizde Meron, etkinliği **Kabul edilen davetleri ekle** altındaki takvime ekler. Bu etkinlikleri diğer cihazlarınızda da görmek için eşitlenen bir takvim seçin.
+
+Davetleri yanıtlamadan önce takviminizde görmek için **Davetleri takvime otomatik ekle** ayarını açın. Siz yanıtlayana kadar düzenleyene bilgi verilmez.
+
+Uyarılar için [Takvim ve görev hatırlatıcıları](/docs/reminders) sayfasına bakın.
+
+</PostSection>
+
+<PostSection id="contacts">
+
+## Adres defteri bağlayın
+
+1. **Kişiler** bölümünü açın.
+2. Üstteki menüyü açın ve **Adres defterlerini yönet…** seçeneğini seçin.
+3. Bir e-posta hesabı belirleyin ve **Adres defterini bul** seçeneğini seçin. Başka bir sunucu için **Sunucu gir** seçeneğini seçip CardDAV adresini, kullanıcı adını ve şifreyi yazın.
+
+Gmail hesaplarında Meron, Google Kişiler'i bağlayabilmeniz için Google'ın oturum açma sayfasını açar.
+
+</PostSection>
+
+<PostSection id="files">
+
+## Etkinlikleri ve kişileri dosyalarla taşıyın
+
+Verileri hesap bağlamadan da taşıyabilirsiniz:
+
+- **Takvimler:** takvimde **.ics içe aktar…** veya **Takvimi dışa aktar…** seçeneğini seçin.
+- **Kişiler:** **Adres defterlerini yönet…** bölümünde **Yerel adres defteri** altındaki **vCard içe aktar…** veya **vCard dışa aktar…** seçeneğini seçin. E-posta adresi olmayan kişiler atlanır.
+
+</PostSection>
+
+<PostSection>
+
+## Bir hesabın bağlantısını kesin
+
+Bir takvim hesabını kaldırmak veya bir adres defterinin bağlantısını kesmek, verilerini yalnızca bu cihazdan siler. Sunucudaki her şey yerinde kalır.
+
+**Takvimi sil** ise farklıdır. Takvimi ve etkinliklerini, hem sizin hem de paylaştığınız herkes için sunucudan siler.
+
+</PostSection>
+
+<PostSection>
+
+## Bir şey eşitlenmiyorsa
+
+- **Sunucu bulunamıyor:** sağlayıcınızın yardım sayfalarında CalDAV veya CardDAV adresini arayın, ardından kendiniz girin.
+- **Şifre reddediliyor:** sağlayıcınız istiyorsa uygulama şifresi kullanın. Şifrenizi yakın zamanda değiştirdiyseniz takvim hesabında **Parolayı güncelle** seçeneğini seçin.
+- **Google yeniden bağlanmanızı istiyor:** **Yeniden bağlan** düğmesini seçin ve aynı Google hesabıyla oturum açın.
+- **Etkinlikler eksik:** ait oldukları takvimin hesabın altında seçili olduğundan emin olun.
+
+Cihazınızda kalan etkinlikler, görevler ve kişiler [yedeklere](/docs/backup-sync#backup) dahil edilir.
+
+</PostSection>

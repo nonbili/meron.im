@@ -1,0 +1,123 @@
+---
+title: "Sao lưu và đồng bộ thiết lập của bạn"
+summary: "Lưu tài khoản và thiết lập vào một tệp, giữ nhiều thiết bị đồng bộ với nhau và sao lưu Thư mục cục bộ."
+section: "Tài khoản"
+order: 2
+---
+
+<PostSection>
+
+Meron có thể chuyển tài khoản và thiết lập của bạn sang thiết bị khác theo hai cách:
+
+- **[Tệp sao lưu](#backup)** là bản sao tại một thời điểm. Hãy dùng cách này để chuyển sang thiết bị mới hoặc khôi phục sau sự cố.
+- **[Đồng bộ thiết bị](#sync)** giữ cho nhiều thiết bị khớp với nhau mỗi khi bạn thay đổi.
+
+Cả hai đều không bao gồm thư trên máy chủ, vì mỗi thiết bị sẽ tự tải lại thư đó. Thư trong **Thư mục cục bộ** chỉ có trên máy tính của bạn và cần [bản sao lưu riêng](#local-folders).
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Lưu tệp sao lưu
+
+1. Mở **Thiết lập → Chung** và tìm phần **Dữ liệu**.
+2. Trên máy tính, chọn **Xuất** bên cạnh **Tệp sao lưu**. Trên di động, chạm vào **Xuất bản sao lưu**.
+3. Bật **Bao gồm mật khẩu tài khoản** nếu bạn muốn các tài khoản được khôi phục kết nối mà không cần đăng nhập lại.
+4. Nhập cụm mật khẩu. Cụm mật khẩu là bắt buộc khi bạn đưa mật khẩu vào, và không bắt buộc trong trường hợp còn lại.
+
+Bản sao lưu chứa tài khoản, nguồn tin RSS, quy tắc, thẻ và thiết lập của bạn. Bản sao lưu cũng có các công việc, sự kiện lịch và liên hệ chỉ được lưu trên thiết bị này.
+
+[Khóa bí mật OpenPGP](/docs/openpgp#backup) của bạn chỉ được đưa vào khi bạn bật **Bao gồm mật khẩu tài khoản**. Không có khóa này, thiết bị được khôi phục không thể đọc thư mã hóa của bạn.
+
+Hãy giữ cụm mật khẩu ở nơi an toàn. Nếu bạn quên, không ai có thể mở bản sao lưu.
+
+### Khôi phục bản sao lưu
+
+Mở **Thiết lập → Chung → Dữ liệu**. Trên máy tính, chọn **Khôi phục** bên cạnh **Tệp sao lưu**. Trên di động, chạm vào **Khôi phục bản sao lưu**. Sau đó chọn tệp. Bạn có thể khôi phục bản sao lưu từ máy tính trên điện thoại và ngược lại. Các tài khoản đã có trên thiết bị được giữ nguyên. Bạn có thể cần khởi động lại Meron để thấy giao diện và ngôn ngữ đã khôi phục.
+
+</PostSection>
+
+<PostSection id="local-folders">
+
+## Sao lưu Thư mục cục bộ
+
+Thư bạn chuyển vào **Thư mục cục bộ** trên máy tính sẽ rời khỏi máy chủ, nên máy tính của bạn có thể đang giữ bản duy nhất. Cả tệp sao lưu lẫn đồng bộ thiết bị đều không bao gồm thư này.
+
+1. Mở **Thiết lập** và chọn **Thư mục cục bộ**.
+2. Bên cạnh **Xuất bản sao lưu**, chọn **Lưu**.
+3. Nhập cụm mật khẩu và cất tệp trên một ổ đĩa hoặc thiết bị khác.
+
+Hãy lặp lại việc này thường xuyên. Để đưa thư trở lại, chọn **Khôi phục** ở cùng chỗ đó. Những thư bạn đã có sẽ được bỏ qua.
+
+</PostSection>
+
+<PostSection id="sync">
+
+## Giữ các thiết bị đồng bộ
+
+Đồng bộ thiết bị không cần tài khoản Meron. Các thiết bị của bạn chia sẻ dữ liệu đã mã hóa qua nơi lưu trữ do bạn chọn:
+
+- **WebDAV** hoạt động trên máy tính, Android và iOS. Hãy dùng một máy chủ như Nextcloud.
+- **Thư mục được đồng bộ** chỉ hoạt động giữa các máy tính, ví dụ qua Syncthing, Dropbox hoặc iCloud Drive.
+
+Nhà cung cấp nơi lưu trữ không thể đọc dữ liệu.
+
+### Thiết lập thiết bị đầu tiên
+
+1. Mở **Thiết lập → Nâng cao → Đồng bộ**.
+2. Trên máy tính, chọn **Thư mục** hoặc **WebDAV** trong phần **Nơi lưu trữ**. Chọn thư mục, hoặc nhập địa chỉ WebDAV, tên người dùng và mật khẩu của bạn.
+3. Bật **Đồng bộ thiết bị này**.
+
+### Thêm thiết bị khác
+
+1. Trên thiết bị đầu tiên, chọn **Thêm thiết bị**. Giữ Meron mở cho đến khi thiết bị kia đã tham gia.
+2. Trên thiết bị mới, mở **Thiết lập → Nâng cao → Đồng bộ** và chọn **Tham gia nhóm đồng bộ**.
+3. Dán mã tham gia, hoặc quét mã QR nếu là điện thoại.
+4. Nếu bạn dùng thư mục được đồng bộ, hãy chọn cùng thư mục đó trên máy tính mới.
+
+Nếu bạn đưa mật khẩu WebDAV vào mã tham gia, bất kỳ ai thấy mã cũng có được mật khẩu đó.
+
+</PostSection>
+
+<PostSection>
+
+## Chọn nội dung cần đồng bộ
+
+Mỗi thiết bị có lựa chọn riêng trong phần **Nội dung cần đồng bộ trên thiết bị này**. Một mục chỉ được đồng bộ giữa các thiết bị đã bật mục đó.
+
+Hầu hết các mục được bật ngay từ đầu, gồm cả tài khoản thư, quy tắc, nguồn tin RSS, công việc và cài đặt ứng dụng. Ba mục sau sẽ tắt cho đến khi bạn bật:
+
+- **Mật khẩu** đồng bộ các mật khẩu thư, lịch và danh bạ mà bạn đã nhập. Nếu không bật, bạn phải nhập lại chúng trên từng thiết bị.
+- **Khóa OpenPGP của bạn** đồng bộ các khóa bí mật, nên mọi thiết bị đều đọc được thư mã hóa của bạn.
+- **Giao diện** đồng bộ chủ đề, phông chữ, cỡ chữ và bố cục của bạn.
+
+Thông tin đăng nhập Google và Outlook không bao giờ được đồng bộ. Trên thiết bị mới, mở tài khoản trong **Thiết lập** và chọn **Đăng nhập** để hoàn tất thiết lập.
+
+Để chỉ đồng bộ một số tài khoản, chọn **Tài khoản đã chọn** trong phần **Tài khoản**. Những tài khoản bạn thêm sau này chỉ nằm trên thiết bị đã thêm chúng cho đến khi bạn chọn chúng.
+
+### Quy tắc chuyển tiếp
+
+Khi quy tắc được đồng bộ, một thiết bị sẽ gửi tất cả thư chuyển tiếp theo quy tắc, nên mỗi thư chỉ được chuyển tiếp một lần. Chọn thiết bị đó trong phần **Thiết bị chuyển tiếp**, và nên chọn thiết bị thường xuyên chạy.
+
+</PostSection>
+
+<PostSection>
+
+## Xóa tài khoản hoặc thiết bị
+
+Khi bạn xóa một tài khoản đã đồng bộ, Meron hỏi bạn muốn xóa ở mọi nơi hay chỉ trên thiết bị này.
+
+Nếu bạn làm mất một thiết bị, chọn **Gỡ** bên cạnh thiết bị đó trong danh sách thiết bị. Thiết bị đó không thể đọc bất cứ thứ gì được đồng bộ sau thời điểm này, nhưng vẫn giữ những gì đã tải về. Hãy đổi mật khẩu của máy chủ WebDAV hoặc thư mục dùng chung, cùng mọi mật khẩu thư bạn đã đồng bộ.
+
+</PostSection>
+
+<PostSection>
+
+## Nếu đồng bộ không hoạt động
+
+- **Thiết bị đang chờ xác nhận:** mở Meron trên một thiết bị đã có trong nhóm.
+- **Mã tham gia bị từ chối:** mã sẽ hết hạn, vì vậy hãy tạo mã mới. Mã dành cho thư mục được đồng bộ không dùng được trên điện thoại. Thay vào đó, hãy thiết lập nhóm bằng WebDAV.
+- **Không tìm thấy thư mục:** kiểm tra xem Dropbox, Syncthing hoặc ứng dụng đồng bộ khác của bạn có đang chạy không, và thư mục có bị chuyển đi nơi khác không.
+- **Một mục không xuất hiện:** kiểm tra xem mục đó đã được bật trong phần **Nội dung cần đồng bộ trên thiết bị này** trên cả hai thiết bị chưa.
+
+</PostSection>

@@ -1,0 +1,102 @@
+---
+title: "캘린더, 작업, 연락처 연결하기"
+summary: "Google, Nextcloud, Fastmail, iCloud 및 기타 CalDAV 또는 CardDAV 서버와 동기화하거나, 모든 데이터를 기기에만 보관할 수 있습니다."
+section: "캘린더 및 작업"
+order: 0
+---
+
+<PostSection>
+
+Meron은 캘린더, 작업 목록, 주소록을 Google이나 CalDAV와 CardDAV를 지원하는 모든 서버와 동기화할 수 있습니다. Nextcloud, Fastmail, iCloud가 모두 이를 지원합니다. Meron에서 변경한 내용은 서버에 저장되므로 다른 기기에도 반영됩니다.
+
+반드시 연결해야 하는 것은 아닙니다. 계정이 없으면 일정, 작업, 연락처는 기기에만 보관됩니다.
+
+<BlogImage
+  src="/screenshots/calendar.webp"
+  darkSrc="/screenshots/calendar-dark.webp"
+  alt="칸반 보드 옆에 열린 Meron의 캘린더 사이드 패널. 작은 월간 달력과 7일간의 일정 목록이 표시되어 있음"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="calendars">
+
+## 캘린더 연결하기
+
+<Strong>설정 → 캘린더 및 작업</Strong>을 여세요. <Strong>계정</Strong>에서 다음 중 하나를 사용하세요.
+
+- <Strong>메일 계정의 캘린더 찾기</Strong>는 메일 계정에 딸린 캘린더 서버를 찾습니다. 먼저 이 방법을 시도해 보세요.
+- <Strong>Google 계정으로 로그인</Strong>은 Google Calendar를 연결합니다. Meron이 연결하는 데 필요하므로 Google에서 캘린더에 대한 전체 접근 권한을 요청합니다.
+- <Strong>계정 추가</Strong>에서는 CalDAV 서버, 사용자 이름, 비밀번호를 직접 입력할 수 있습니다.
+
+그런 다음 동기화할 캘린더를 선택하세요. 서버에 작업 목록도 있으면 같은 곳에 표시됩니다.
+
+iCloud와 Fastmail에서는 평소 쓰는 비밀번호가 아니라 [앱 비밀번호](/docs/add-account#app-passwords)가 필요합니다. Nextcloud나 직접 호스팅하는 다른 서버라면 `cloud.example.com`과 같은 서버 주소를 입력하세요.
+
+<Strong>동기화 간격</Strong>에서 계정을 얼마나 자주 동기화할지 변경하거나, <Strong>지금 동기화</Strong>를 선택해 바로 업데이트할 수 있습니다.
+
+### 편집할 수 없는 캘린더
+
+일부 공유 캘린더는 읽기 전용입니다. Meron에서 일정을 볼 수는 있지만 변경할 수는 없습니다.
+
+</PostSection>
+
+<PostSection>
+
+## 초대를 추가할 캘린더 선택하기
+
+초대를 수락하면 Meron이 <Strong>수락한 초대를 추가할 캘린더</Strong>에서 선택한 캘린더에 일정을 추가합니다. 다른 기기에서도 이 일정을 보려면 동기화되는 캘린더를 선택하세요.
+
+응답하기 전에 초대를 캘린더에서 보려면 <Strong>초대를 캘린더에 자동으로 추가</Strong>를 켜세요. 회신하기 전까지는 주최자에게 알려지지 않습니다.
+
+알림에 대해서는 [캘린더 및 작업 알림](/docs/reminders)을 참고하세요.
+
+</PostSection>
+
+<PostSection id="contacts">
+
+## 주소록 연결하기
+
+1. <Strong>연락처</Strong>를 여세요.
+2. 상단의 메뉴를 열고 <Strong>주소록 관리…</Strong>를 선택하세요.
+3. 메일 계정을 선택하고 <Strong>주소록 찾기</Strong>를 선택하세요. 다른 서버라면 <Strong>서버 입력</Strong>을 선택하고 CardDAV 주소, 사용자 이름, 비밀번호를 입력하세요.
+
+Gmail 계정이라면 Google Contacts를 연결할 수 있도록 Meron이 Google 로그인 페이지를 엽니다.
+
+</PostSection>
+
+<PostSection id="files">
+
+## 파일로 일정과 연락처 옮기기
+
+계정을 연결하지 않고도 데이터를 옮길 수 있습니다.
+
+- <Strong>캘린더:</Strong> 캘린더에서 <Strong>.ics 가져오기…</Strong> 또는 <Strong>캘린더 내보내기…</Strong>를 선택하세요.
+- <Strong>연락처:</Strong> <Strong>주소록 관리…</Strong>의 <Strong>로컬 주소록</Strong>에서 <Strong>vCard 가져오기…</Strong> 또는 <Strong>vCard 내보내기…</Strong>를 선택하세요. 이메일 주소가 없는 연락처는 건너뜁니다.
+
+</PostSection>
+
+<PostSection>
+
+## 계정 연결 해제하기
+
+캘린더 계정을 제거하거나 주소록 연결을 해제하면 이 기기에 있는 데이터만 삭제됩니다. 서버의 데이터는 모두 그대로 남습니다.
+
+<Strong>캘린더 삭제</Strong>는 다릅니다. 서버에 있는 캘린더와 일정이 삭제되며, 나뿐 아니라 캘린더를 공유한 모든 사람에게서도 사라집니다.
+
+</PostSection>
+
+<PostSection>
+
+## 동기화되지 않는 항목이 있는 경우
+
+- <Strong>서버를 찾을 수 없을 때:</Strong> 서비스 제공업체의 도움말 페이지에서 CalDAV 또는 CardDAV 주소를 찾아 직접 입력하세요.
+- <Strong>비밀번호가 거부될 때:</Strong> 서비스 제공업체가 요구한다면 앱 비밀번호를 사용하세요. 최근에 비밀번호를 변경했다면 캘린더 계정에서 <Strong>비밀번호 업데이트</Strong>를 선택하세요.
+- <Strong>Google에서 다시 연결하라고 할 때:</Strong> <Strong>다시 연결</Strong>을 선택하고 같은 Google 계정으로 로그인하세요.
+- <Strong>일정이 보이지 않을 때:</Strong> 계정에서 해당 캘린더가 선택되어 있는지 확인하세요.
+
+기기에만 보관된 일정, 작업, 연락처는 [백업](/docs/backup-sync#backup)에 포함됩니다.
+
+</PostSection>

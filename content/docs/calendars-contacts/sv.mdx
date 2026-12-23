@@ -1,0 +1,102 @@
+---
+title: "Anslut kalendrar, uppgifter och kontakter"
+summary: "Synkronisera med Google, Nextcloud, Fastmail, iCloud och andra CalDAV- eller CardDAV-servrar, eller behåll allt på din enhet."
+section: "Kalender och uppgifter"
+order: 0
+---
+
+<PostSection>
+
+Meron kan synkronisera dina kalendrar, uppgiftslistor och adressböcker med Google eller med vilken server som helst som stöder CalDAV och CardDAV. Det gör Nextcloud, Fastmail och iCloud. Ändringar som du gör i Meron sparas på servern, så att dina andra enheter också får dem.
+
+Du behöver inte ansluta något. Utan ett konto stannar dina händelser, uppgifter och kontakter på din enhet.
+
+<BlogImage
+  src="/screenshots/calendar.webp"
+  darkSrc="/screenshots/calendar-dark.webp"
+  alt="Kalenderns sidopanel i Meron bredvid en Kanban-tavla, med ett litet månadsrutnät och en 7-dagarsagenda"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="calendars">
+
+## Anslut en kalender
+
+Öppna **Inställningar → Kalendrar och uppgifter**. Under **Konton** använder du något av följande:
+
+- **Hitta kalendrar för ett e-postkonto** letar efter en kalenderserver som hör till ett av dina e-postkonton. Prova det här först.
+- **Logga in med Google** ansluter Google Kalender. Google ber om fullständig åtkomst till dina kalendrar, eftersom Meron behöver den för att ansluta.
+- **Lägg till konto** låter dig ange en CalDAV-server, ett användarnamn och ett lösenord själv.
+
+Välj sedan vilka kalendrar som ska synkroniseras. Om servern också har uppgiftslistor visas de på samma ställe.
+
+iCloud och Fastmail kräver ett [applösenord](/docs/add-account#app-passwords) här, inte ditt vanliga lösenord. För Nextcloud och andra servrar som du driver själv anger du serverns adress, till exempel `cloud.example.com`.
+
+Du kan ändra hur ofta ett konto synkroniseras under **Synkronisera**, eller välja **Synkronisera nu** för att uppdatera det direkt.
+
+### Kalendrar som du inte kan redigera
+
+Vissa delade kalendrar är skrivskyddade. Du kan se händelserna i Meron men inte ändra dem.
+
+</PostSection>
+
+<PostSection>
+
+## Välj var inbjudningar hamnar
+
+När du accepterar en inbjudan lägger Meron till händelsen i kalendern under **Lägg till accepterade inbjudningar i**. Välj en synkroniserad kalender för att se händelserna på dina andra enheter.
+
+Om du vill se inbjudningar i kalendern innan du svarar slår du på **Lägg till inbjudningar i kalendern automatiskt**. Arrangören får inte veta något förrän du svarar.
+
+Läs om påminnelser i [Påminnelser för kalender och uppgifter](/docs/reminders).
+
+</PostSection>
+
+<PostSection id="contacts">
+
+## Anslut en adressbok
+
+1. Öppna **Kontakter**.
+2. Öppna menyn högst upp och välj **Hantera adressböcker…**.
+3. Välj ett e-postkonto och välj **Hitta adressbok**. För en annan server väljer du **Ange server** och skriver in CardDAV-adressen, användarnamnet och lösenordet.
+
+För ett Gmail-konto öppnar Meron Googles inloggningssida så att du kan ansluta Google Kontakter.
+
+</PostSection>
+
+<PostSection id="files">
+
+## Flytta händelser och kontakter med filer
+
+Du kan också flytta data utan att ansluta ett konto:
+
+- **Kalendrar:** i kalendern väljer du **Importera .ics…** eller **Exportera kalender…**.
+- **Kontakter:** i **Hantera adressböcker…** väljer du **Importera vCard…** eller **Exportera vCard…** under **Lokal adressbok**. Kontakter utan e-postadress hoppas över.
+
+</PostSection>
+
+<PostSection>
+
+## Koppla från ett konto
+
+När du tar bort ett kalenderkonto eller kopplar från en adressbok raderas dess data bara från den här enheten. Allt finns kvar på servern.
+
+**Radera kalender** är annorlunda. Det raderar kalendern och dess händelser på servern, för dig och alla du delar den med.
+
+</PostSection>
+
+<PostSection>
+
+## Om något inte synkroniseras
+
+- **Ingen server hittas:** leta efter CalDAV- eller CardDAV-adressen på leverantörens hjälpsidor och ange den själv.
+- **Lösenordet nekas:** använd ett applösenord om din leverantör kräver det. Om du nyligen har bytt lösenord väljer du **Uppdatera lösenord** för kalenderkontot.
+- **Google ber dig att återansluta:** välj **Återanslut** och logga in med samma Google-konto.
+- **Händelser saknas:** kontrollera att deras kalender är vald under kontot.
+
+Händelser, uppgifter och kontakter som stannar på din enhet tas med i [säkerhetskopior](/docs/backup-sync#backup).
+
+</PostSection>

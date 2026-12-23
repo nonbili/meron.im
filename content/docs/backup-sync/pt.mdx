@@ -1,0 +1,123 @@
+---
+title: "Fazer cópia de segurança e sincronizar a sua configuração"
+summary: "Guarde as suas contas e definições num ficheiro, mantenha vários dispositivos sincronizados e faça cópias de segurança das Pastas locais."
+section: "Contas"
+order: 2
+---
+
+<PostSection>
+
+O Meron pode levar as suas contas e definições para outro dispositivo de duas formas:
+
+- **[Um ficheiro de cópia de segurança](#backup)** é uma cópia de um determinado momento. Use-o para mudar para um novo dispositivo ou para recuperar de um problema.
+- **[A sincronização entre dispositivos](#sync)** mantém vários dispositivos iguais à medida que faz alterações.
+
+Nenhuma delas inclui o correio que está no servidor, porque cada dispositivo volta a transferi-lo. O correio em **Pastas locais** existe apenas no seu computador e precisa da [sua própria cópia de segurança](#local-folders).
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Guardar um ficheiro de cópia de segurança
+
+1. Abra **Definições → Geral** e procure **Dados**.
+2. No computador, escolha **Exportar** junto a **Ficheiro de cópia de segurança**. No telemóvel, toque em **Exportar cópia de segurança**.
+3. Ative **Incluir as palavras-passe das contas** se quiser que as contas restauradas se liguem sem ter de iniciar sessão novamente.
+4. Introduza uma frase-passe. É obrigatória quando inclui palavras-passe e opcional nos restantes casos.
+
+Uma cópia de segurança contém as suas contas, feeds RSS, regras, etiquetas e definições. Inclui também as tarefas, os eventos de calendário e os contactos guardados apenas neste dispositivo.
+
+As suas [chaves secretas OpenPGP](/docs/openpgp#backup) só são incluídas quando ativa **Incluir as palavras-passe das contas**. Sem elas, um dispositivo restaurado não consegue ler o seu correio encriptado.
+
+Guarde a frase-passe num local seguro. Se a esquecer, ninguém poderá abrir a cópia de segurança.
+
+### Restaurar uma cópia de segurança
+
+Abra **Definições → Geral → Dados**. No computador, escolha **Restaurar** junto a **Ficheiro de cópia de segurança**. No telemóvel, toque em **Restaurar cópia de segurança**. Depois, selecione o ficheiro. Pode restaurar num telemóvel uma cópia de segurança feita no computador, e vice-versa. As contas que já estão no dispositivo ficam como estão. Pode ter de reiniciar o Meron para ver o tema e o idioma restaurados.
+
+</PostSection>
+
+<PostSection id="local-folders">
+
+## Fazer cópia de segurança das Pastas locais
+
+O correio que move para **Pastas locais** no computador sai do servidor, por isso o seu computador pode ter a única cópia. Nem o ficheiro de cópia de segurança nem a sincronização entre dispositivos o incluem.
+
+1. Abra **Definições** e selecione **Pastas locais**.
+2. Junto a **Exportar cópia de segurança**, escolha **Gravar**.
+3. Introduza uma frase-passe e guarde o ficheiro noutra unidade ou noutro dispositivo.
+
+Repita isto regularmente. Para recuperar o correio, escolha **Restaurar** no mesmo local. As mensagens que já tem são ignoradas.
+
+</PostSection>
+
+<PostSection id="sync">
+
+## Manter os dispositivos sincronizados
+
+A sincronização entre dispositivos não precisa de uma conta Meron. Os seus dispositivos partilham dados encriptados através de um armazenamento à sua escolha:
+
+- **WebDAV** funciona no computador, no Android e no iOS. Use um servidor como o Nextcloud.
+- **Uma pasta sincronizada** funciona apenas entre computadores, por exemplo com o Syncthing, o Dropbox ou o iCloud Drive.
+
+O fornecedor de armazenamento não consegue ler os dados.
+
+### Configurar o primeiro dispositivo
+
+1. Abra **Definições → Avançado → Sincronização**.
+2. No computador, escolha **Pasta** ou **WebDAV** em **Armazenamento**. Selecione a pasta ou introduza o endereço WebDAV, o nome de utilizador e a palavra-passe.
+3. Ative **Sincronizar este dispositivo**.
+
+### Adicionar outro dispositivo
+
+1. No primeiro dispositivo, escolha **Adicionar um dispositivo**. Mantenha o Meron aberto até o outro dispositivo ter aderido.
+2. No novo dispositivo, abra **Definições → Avançado → Sincronização** e escolha **Aderir a um grupo de sincronização**.
+3. Cole o código de adesão ou, num telemóvel, leia o código QR.
+4. Se usar uma pasta sincronizada, selecione a mesma pasta no novo computador.
+
+Se incluir a palavra-passe do WebDAV no código de adesão, qualquer pessoa que veja o código fica com essa palavra-passe.
+
+</PostSection>
+
+<PostSection>
+
+## Escolher o que sincronizar
+
+Cada dispositivo tem as suas próprias opções em **O que sincronizar neste dispositivo**. Um item só é sincronizado entre os dispositivos em que está ativado.
+
+A maioria dos itens está ativada desde o início, incluindo contas de correio, regras, feeds RSS, tarefas e definições da aplicação. Estes três estão desativados até que os ative:
+
+- **Palavras-passe** sincroniza as palavras-passe de correio, calendário e contactos que introduziu. Sem esta opção, tem de as introduzir novamente em cada dispositivo.
+- **Chaves próprias OpenPGP** sincroniza as suas chaves secretas, para que todos os dispositivos possam ler o seu correio encriptado.
+- **Aparência** sincroniza o tema, os tipos de letra, o tamanho do texto e a disposição.
+
+Os inícios de sessão da Google e do Outlook nunca são sincronizados. Num novo dispositivo, abra a conta em **Definições** e escolha **Iniciar sessão** para concluir a configuração.
+
+Para sincronizar apenas algumas contas, escolha **Contas selecionadas** em **Contas**. As contas que adicionar mais tarde ficam no respetivo dispositivo até as selecionar.
+
+### Regras de reencaminhamento
+
+Quando as regras são sincronizadas, um único dispositivo envia todos os reencaminhamentos feitos por regras, para que cada mensagem seja reencaminhada apenas uma vez. Escolha-o em **Dispositivo de reencaminhamento**, dando preferência a um que esteja normalmente em execução.
+
+</PostSection>
+
+<PostSection>
+
+## Remover uma conta ou um dispositivo
+
+Quando remove uma conta sincronizada, o Meron pergunta se pretende removê-la em todo o lado ou apenas neste dispositivo.
+
+Se perder um dispositivo, escolha **Remover** junto a ele na lista de dispositivos. Deixa de poder ler o que for sincronizado a partir daí, mas mantém o que já transferiu. Altere a palavra-passe do seu servidor WebDAV ou da pasta partilhada, bem como as palavras-passe de correio que tenha sincronizado.
+
+</PostSection>
+
+<PostSection>
+
+## Se a sincronização não funcionar
+
+- **Um dispositivo está a aguardar confirmação:** abra o Meron num dispositivo que já esteja no grupo.
+- **O código de adesão é recusado:** os códigos expiram, por isso gere um novo. Um código para uma pasta sincronizada não funciona num telemóvel. Nesse caso, configure o grupo com WebDAV.
+- **A pasta não é encontrada:** verifique se o Dropbox, o Syncthing ou a outra aplicação de sincronização que usa está em execução e se a pasta não mudou de sítio.
+- **Um item não aparece:** verifique se está ativado em **O que sincronizar neste dispositivo** em ambos os dispositivos.
+
+</PostSection>

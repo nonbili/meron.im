@@ -1,0 +1,71 @@
+---
+title: "Atslēgu saišķa kļūdas operētājsistēmā Linux"
+summary: "Novērsiet kļūdas “the keychain holds no store key” un “encrypted with a different key”, ja Meron nevar atvērt savus datus."
+section: "Problēmu novēršana"
+order: 2
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Meron šifrē pastu, ko glabā jūsu datorā. Šo datu atslēga atrodas sistēmas atslēgu saišķī, piemēram, GNOME Keyring vai KWallet. Ja Meron nevar iegūt atslēgu, tas nevar atvērt savus datus, un jūs varat redzēt kādu no šīm kļūdām:
+
+```text
+the keychain holds no store key for the existing encrypted store
+```
+
+```text
+meron.db is encrypted with a different key
+```
+
+Jūsu pasts joprojām ir pakalpojumu sniedzēja serverī. Pagaidām nedzēsiet Meron failus, jo problēmu bieži atrisina atslēgu saišķa atbloķēšana.
+
+</PostSection>
+
+<PostSection>
+
+## Atslēgu saišķa atbloķēšana
+
+Atslēgu saišķis parasti tiek atbloķēts, kad pierakstoties ievadāt paroli. Tas var palikt bloķēts, ja pierakstāties ar pirkstu nospiedumu vai drošības atslēgu vai ja dators pierakstās automātiski.
+
+1. Pilnībā aizveriet Meron, arī sistēmas teknē.
+2. Izrakstieties un pēc tam vēlreiz pierakstieties ar paroli. Atslēgu saišķi varat atbloķēt arī tādā lietotnē kā **Paroles un atslēgas** vai **KWalletManager**.
+3. Palaidiet Meron. Ja sistēma prasa atslēgu saišķa paroli, ievadiet to.
+
+Atjauniniet arī Meron. Versijas pirms 0.5.3 varēja pārtraukt mēģinājumu, pirms paguvāt atbloķēt atslēgu saišķi.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Ja atslēga ir zudusi
+
+Ja atiestatījāt vai nomainījāt atslēgu saišķi, atslēga var būt zudusi. Ja jums ir vecā atslēgu saišķa dublējums, atjaunojiet to. Citādi Meron jāsāk no jauna ar jauniem datiem.
+
+**Tas noņem jūsu kontus un iestatījumus no Meron.** Jums būs vēlreiz jāpievieno konti vai jāatjauno [dublējums](/docs/backup-sync#backup). Pastu sadaļā **Lokālās mapes** bez vecās atslēgas nevar atvērt, ja vien jums nav [tā dublējuma](/docs/backup-sync#local-folders). Tas pats attiecas uz [privātajām OpenPGP atslēgām](/docs/openpgp#backup).
+
+Aizveriet Meron un pēc tam pārdēvējiet tā datu mapi, nevis dzēsiet to, ja nu vēlāk atrodat veco atslēgu.
+
+Flatpak versijai:
+
+```sh
+mv ~/.var/app/jp.nonbili.meron/config/meron \
+  ~/.var/app/jp.nonbili.meron/config/meron-old
+```
+
+Citām instalācijām:
+
+```sh
+mv ~/.config/meron ~/.config/meron-old
+```
+
+Palaidiet Meron un pēc tam atjaunojiet dublējumu vai pievienojiet kontus.
+
+</PostSection>
+
+<PostSection>
+
+## Ja tas atkārtojas
+
+[Ziņojiet par problēmu](https://github.com/nonbili/meron/issues/new), norādot Meron versiju, instalēšanas veidu, Linux distribūciju, darbvirsmas vidi un to, kā pierakstāties. Pievienojiet pilnu kļūdas tekstu, bet vispirms izdzēsiet no tā personas datus.
+
+</PostSection>

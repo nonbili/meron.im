@@ -1,0 +1,123 @@
+---
+title: "备份和同步你的设置"
+summary: "将账户和设置保存到文件，让多台设备保持同步，并备份本地文件夹。"
+section: "账户"
+order: 2
+---
+
+<PostSection>
+
+你可以通过两种方式将 Meron 的账户和设置带到另一台设备：
+
+- <Strong>[备份文件](#backup)</Strong>是某一时刻的副本。适合在换用新设备或出现问题后恢复时使用。
+- <Strong>[设备同步](#sync)</Strong>会在你进行更改时，让多台设备保持一致。
+
+两者都不包含服务器上的邮件，因为每台设备都会重新下载这些邮件。<Strong>本地文件夹</Strong>中的邮件只存在于你的电脑上，需要[单独备份](#local-folders)。
+
+</PostSection>
+
+<PostSection id="backup">
+
+## 保存备份文件
+
+1. 打开<Strong>设置 → 常规</Strong>，找到<Strong>数据</Strong>。
+2. 在桌面端，选择<Strong>备份文件</Strong>旁边的<Strong>导出</Strong>。在移动端，点击<Strong>导出备份</Strong>。
+3. 如果希望恢复后的账户无需重新登录即可连接，请开启<Strong>包含账户密码</Strong>。
+4. 输入密码短语。如果包含密码，则必须设置密码短语，否则可以不设。
+
+备份包含你的账户、RSS 订阅源、规则、标签和设置，还包含仅保存在此设备上的任务、日历活动和联系人。
+
+只有开启<Strong>包含账户密码</Strong>，备份才会包含你的 [OpenPGP 私钥](/docs/openpgp#backup)。没有私钥，恢复后的设备就无法阅读你的加密邮件。
+
+请妥善保管密码短语。如果忘记，任何人都无法打开该备份。
+
+### 恢复备份
+
+打开<Strong>设置 → 常规 → 数据</Strong>。在桌面端，选择<Strong>备份文件</Strong>旁边的<Strong>恢复</Strong>。在移动端，点击<Strong>恢复备份</Strong>。然后选择文件。你可以在手机上恢复桌面端的备份，反之亦可。设备上已有的账户会保持原样。你可能需要重启 Meron，才能看到恢复后的主题和语言。
+
+</PostSection>
+
+<PostSection id="local-folders">
+
+## 备份本地文件夹
+
+在桌面端移至<Strong>本地文件夹</Strong>的邮件会从服务器上移除，因此你的电脑上可能存有唯一的副本。备份文件和设备同步都不包含这些邮件。
+
+1. 打开<Strong>设置</Strong>并选择<Strong>本地文件夹</Strong>。
+2. 在<Strong>导出备份</Strong>旁，选择<Strong>保存</Strong>。
+3. 输入密码短语，并将文件存放在另一个硬盘或设备上。
+
+请定期重复此操作。要找回邮件，请在同一位置选择<Strong>恢复</Strong>。已有的邮件会被跳过。
+
+</PostSection>
+
+<PostSection id="sync">
+
+## 让设备保持同步
+
+设备同步不需要 Meron 账户。你的设备通过你选择的存储位置共享加密数据：
+
+- <Strong>WebDAV</Strong> 可用于桌面端、Android 和 iOS。请使用 Nextcloud 等服务器。
+- <Strong>同步文件夹</Strong>只能在电脑之间使用，例如通过 Syncthing、Dropbox 或 iCloud Drive。
+
+存储服务商无法读取这些数据。
+
+### 设置第一台设备
+
+1. 打开<Strong>设置 → 高级 → 同步</Strong>。
+2. 在桌面端，在<Strong>存储位置</Strong>中选择<Strong>文件夹</Strong>或 <Strong>WebDAV</Strong>。选择文件夹，或输入 WebDAV 地址、用户名和密码。
+3. 开启<Strong>同步此设备</Strong>。
+
+### 添加另一台设备
+
+1. 在第一台设备上，选择<Strong>添加设备</Strong>。在另一台设备加入之前，请保持 Meron 开启。
+2. 在新设备上，打开<Strong>设置 → 高级 → 同步</Strong>，然后选择<Strong>加入同步组</Strong>。
+3. 粘贴加入码，或用手机扫描二维码。
+4. 如果使用同步文件夹，请在新电脑上选择同一个文件夹。
+
+如果在加入码中包含 WebDAV 密码，任何看到该加入码的人都会得到这个密码。
+
+</PostSection>
+
+<PostSection>
+
+## 选择要同步的内容
+
+每台设备都可以在<Strong>此设备上要同步的内容</Strong>中单独选择。每个项目只会在开启了该项目的设备之间同步。
+
+大多数项目默认开启，包括邮件账户、规则、RSS 订阅源、任务和应用设置。以下三项默认关闭，需要你手动开启：
+
+- <Strong>密码</Strong>会同步你输入过的邮件、日历和联系人密码。如果不开启，你需要在每台设备上重新输入。
+- <Strong>OpenPGP 自有密钥</Strong>会同步你的私钥，让每台设备都能阅读你的加密邮件。
+- <Strong>外观</Strong>会同步你的主题、字体、文字大小和布局。
+
+Google 和 Outlook 的登录信息永远不会同步。在新设备上，请在<Strong>设置</Strong>中打开该账户，然后选择<Strong>登录</Strong>以完成设置。
+
+如果只想同步部分账户，请在<Strong>账户</Strong>下选择<Strong>所选账户</Strong>。之后添加的账户在你选中之前，只会保留在各自的设备上。
+
+### 转发规则
+
+同步规则时，所有由规则触发的转发都由一台设备发送，因此每封邮件只会转发一次。请在<Strong>转发设备</Strong>中选择一台经常运行的设备。
+
+</PostSection>
+
+<PostSection>
+
+## 移除账户或设备
+
+移除已同步的账户时，Meron 会询问是在所有设备上移除，还是仅在此设备上移除。
+
+如果设备丢失，请在设备列表中选择它旁边的<Strong>移除</Strong>。此后同步的内容它都无法读取，但已经下载的内容仍会留在该设备上。请更改 WebDAV 服务器或共享文件夹的密码，以及你同步过的所有邮件密码。
+
+</PostSection>
+
+<PostSection>
+
+## 如果同步不起作用
+
+- <Strong>设备正在等待确认：</Strong>在已加入同步组的设备上打开 Meron。
+- <Strong>加入码被拒绝：</Strong>加入码会过期，请生成新的加入码。同步文件夹的加入码不能在手机上使用。请改用 WebDAV 设置同步组。
+- <Strong>找不到文件夹：</Strong>请确认 Dropbox、Syncthing 或其他同步应用正在运行，并且该文件夹没有被移动。
+- <Strong>某个项目没有出现：</Strong>请确认两台设备的<Strong>此设备上要同步的内容</Strong>中都已开启该项目。
+
+</PostSection>

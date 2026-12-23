@@ -1,0 +1,102 @@
+---
+title: "カレンダー、タスク、連絡先を接続する"
+summary: "Google、Nextcloud、Fastmail、iCloud などの CalDAV・CardDAV サーバーと同期できます。すべてをデバイスだけに保存することもできます。"
+section: "カレンダーとタスク"
+order: 0
+---
+
+<PostSection>
+
+Meron では、カレンダー、タスクリスト、アドレス帳を、Google や CalDAV・CardDAV 対応のサーバーと同期できます。Nextcloud、Fastmail、iCloud はいずれも対応しています。Meron での変更はサーバーに保存されるので、ほかのデバイスにも反映されます。
+
+接続は必須ではありません。アカウントがない場合、予定、タスク、連絡先はデバイスに保存されます。
+
+<BlogImage
+  src="/screenshots/calendar.webp"
+  darkSrc="/screenshots/calendar-dark.webp"
+  alt="Meron のカンバンボードの横に表示されたカレンダーのサイドパネル。小さな月間カレンダーと 7 日間の予定一覧が表示されている"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="calendars">
+
+## カレンダーを接続する
+
+<Strong>設定 → カレンダーとタスク</Strong>を開きます。<Strong>アカウント</Strong>で、次のいずれかを使います。
+
+- <Strong>メールアカウントのカレンダーを探す</Strong>では、メールアカウントに対応するカレンダーサーバーを探します。まずはこの方法を試してください。
+- <Strong>Google でサインイン</Strong>では、Google カレンダーを接続します。接続に必要なため、Google の画面でカレンダーへのフルアクセスを求められます。
+- <Strong>アカウントを追加</Strong>では、CalDAV サーバー、ユーザー名、パスワードを自分で入力できます。
+
+続いて、同期するカレンダーを選びます。サーバーにタスクリストもある場合は、同じ場所に表示されます。
+
+iCloud と Fastmail では、通常のパスワードではなく[アプリパスワード](/docs/add-account#app-passwords)が必要です。Nextcloud など自分で運用しているサーバーでは、`cloud.example.com` のようなサーバーのアドレスを入力します。
+
+アカウントを同期する頻度は<Strong>同期間隔</Strong>で変更できます。すぐに更新するには<Strong>今すぐ同期</Strong>を選びます。
+
+### 編集できないカレンダー
+
+共有カレンダーの中には読み取り専用のものがあります。Meron で予定を見ることはできますが、変更はできません。
+
+</PostSection>
+
+<PostSection>
+
+## 招待の追加先を選ぶ
+
+招待を承諾すると、<Strong>承諾した招待の追加先</Strong>で選んだカレンダーに予定が追加されます。ほかのデバイスでもこれらの予定を見るには、同期しているカレンダーを選んでください。
+
+返答する前から招待をカレンダーに表示するには、<Strong>招待を自動でカレンダーに追加</Strong>をオンにします。返信するまで、主催者には何も通知されません。
+
+通知については、[カレンダーとタスクのリマインダー](/docs/reminders)をご覧ください。
+
+</PostSection>
+
+<PostSection id="contacts">
+
+## アドレス帳を接続する
+
+1. <Strong>連絡先</Strong>を開きます。
+2. 上部のメニューを開き、<Strong>アドレス帳を管理…</Strong> を選びます。
+3. メールアカウントを選び、<Strong>アドレス帳を検索</Strong>を選びます。別のサーバーを使う場合は、<Strong>サーバーを入力</Strong>を選び、CardDAV のアドレス、ユーザー名、パスワードを入力します。
+
+Gmail アカウントの場合は、Google のサインインページが開き、Google コンタクトを接続できます。
+
+</PostSection>
+
+<PostSection id="files">
+
+## 予定と連絡先をファイルで移す
+
+アカウントを接続せずにデータを移すこともできます。
+
+- <Strong>カレンダー:</Strong> カレンダーで <Strong>.ics をインポート…</Strong> または<Strong>カレンダーをエクスポート…</Strong> を選びます。
+- <Strong>連絡先:</Strong> <Strong>アドレス帳を管理…</Strong> を開き、<Strong>ローカルのアドレス帳</Strong>の下にある <Strong>vCard をインポート…</Strong> または <Strong>vCard をエクスポート…</Strong> を選びます。メールアドレスのない連絡先はスキップされます。
+
+</PostSection>
+
+<PostSection>
+
+## アカウントの接続を解除する
+
+カレンダーアカウントを削除したり、アドレス帳の接続を解除したりしても、データが消えるのはこのデバイスからだけです。サーバーにはすべて残ります。
+
+<Strong>カレンダーを削除</Strong>は違います。サーバー上のカレンダーとその予定が削除され、自分だけでなく、共有相手全員からも消えます。
+
+</PostSection>
+
+<PostSection>
+
+## 同期されない場合
+
+- <Strong>サーバーが見つからない:</Strong> お使いのサービスのヘルプページで CalDAV または CardDAV のアドレスを調べ、自分で入力してください。
+- <Strong>パスワードが拒否される:</Strong> サービスで求められている場合は、アプリパスワードを使ってください。最近パスワードを変更した場合は、カレンダーアカウントで<Strong>パスワードを更新</Strong>を選びます。
+- <Strong>Google の再接続を求められる:</Strong> <Strong>再接続</Strong>を選び、同じ Google アカウントでサインインしてください。
+- <Strong>予定が表示されない:</Strong> アカウントの下で、その予定のカレンダーが選択されていることを確認してください。
+
+デバイスだけに保存されている予定、タスク、連絡先は、[バックアップ](/docs/backup-sync#backup)に含まれます。
+
+</PostSection>

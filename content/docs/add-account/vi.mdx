@@ -1,0 +1,135 @@
+---
+title: "Thêm tài khoản email"
+summary: "Kết nối Gmail, Outlook, iCloud, Yahoo hoặc bất kỳ tài khoản IMAP nào, gửi thư từ các địa chỉ khác và khắc phục sự cố đăng nhập."
+section: "Tài khoản"
+order: 0
+---
+
+<PostSection>
+
+Meron hoạt động với Gmail, Outlook và mọi nhà cung cấp có hỗ trợ IMAP và SMTP. Với hầu hết tài khoản, bạn chỉ cần địa chỉ email, cùng với đăng nhập qua trình duyệt hoặc mật khẩu.
+
+- **Gmail hoặc Google Workspace:** [đăng nhập bằng Google](#browser).
+- **Outlook.com, Hotmail hoặc Microsoft 365:** [đăng nhập bằng Outlook](#browser).
+- **iCloud, Fastmail, Yahoo hoặc AOL:** dùng [mật khẩu ứng dụng](#app-passwords).
+- **Proton Mail:** dùng [Proton Mail Bridge](#proton) trên máy tính.
+- **Exchange không có IMAP:** dùng [DavMail](/docs/exchange-davmail) trên máy tính.
+- **Các dịch vụ khác:** dùng [địa chỉ email và mật khẩu](#password) của bạn.
+
+</PostSection>
+
+<PostSection>
+
+## Mở biểu mẫu tài khoản
+
+Khi bạn mở Meron mà chưa có tài khoản nào, hãy chọn **Thêm tài khoản**. Để thêm tài khoản khác sau này:
+
+- **Trên máy tính:** chọn **Thêm → Thêm tài khoản** ở thanh bên hoặc thanh tiêu đề.
+- **Trên Android và iOS:** mở ngăn điều hướng, chạm **Thêm** bên dưới các tài khoản của bạn, rồi chạm **Thêm tài khoản**.
+
+</PostSection>
+
+<PostSection id="browser">
+
+## Đăng nhập vào Gmail hoặc Outlook
+
+1. Trên máy tính, mở thẻ **OAuth**. Trên di động, cứ ở nguyên thẻ **Email**.
+2. Chọn **Đăng nhập bằng Google** hoặc **Đăng nhập bằng Outlook**.
+3. Hoàn tất đăng nhập trên trang của nhà cung cấp. Nếu Google liệt kê các quyền kèm hộp kiểm, hãy giữ nguyên lựa chọn quyền Gmail. Không có quyền này, Meron không thể đọc hay gửi thư của bạn.
+
+Meron không bao giờ thấy mật khẩu Google hoặc Microsoft của bạn. Nếu tài khoản cơ quan hoặc trường học bị từ chối, có thể tổ chức của bạn cần phê duyệt Meron hoặc bật IMAP.
+
+</PostSection>
+
+<PostSection id="password">
+
+## Dùng địa chỉ email và mật khẩu
+
+1. Trên máy tính, mở thẻ **IMAP / SMTP**. Trên di động, cứ ở nguyên thẻ **Email**.
+2. Nhập địa chỉ email của bạn. Meron sẽ tìm cài đặt máy chủ khi bạn rời khỏi ô nhập. Trên di động, bạn cũng có thể chạm **Tìm cài đặt thư**.
+3. Nhập mật khẩu, hoặc [mật khẩu ứng dụng](#app-passwords) nếu nhà cung cấp của bạn yêu cầu.
+4. Nhập tên của bạn vào **Tên người gửi (thư gửi đi)**. Người nhận sẽ thấy tên này trên thư của bạn.
+5. Chọn **Lưu Tài khoản** trên máy tính, hoặc **Thêm tài khoản** trên di động.
+
+Nếu địa chỉ thuộc Google hoặc Microsoft, hãy đăng nhập qua trình duyệt thay vì dùng mật khẩu. Điều này cũng áp dụng cho nhiều tên miền riêng được Google Workspace hoặc Microsoft 365 lưu trữ.
+
+</PostSection>
+
+<PostSection id="app-passwords">
+
+## Mật khẩu ứng dụng
+
+Một số nhà cung cấp không chấp nhận mật khẩu thông thường trong ứng dụng thư. Hãy tạo mật khẩu ứng dụng trong phần cài đặt bảo mật của tài khoản, rồi dán vào ô **Mật khẩu** của Meron.
+
+- **iCloud:** [Tài khoản Apple](https://account.apple.com/account/manage)
+- **Fastmail:** [Mật khẩu ứng dụng](https://app.fastmail.com/settings/security/apppassword)
+- **Yahoo:** [Mật khẩu ứng dụng](https://login.yahoo.com/account/security/app-passwords)
+- **AOL:** [Mật khẩu ứng dụng](https://login.aol.com/account/security/app-passwords)
+
+Yahoo không cung cấp mật khẩu ứng dụng cho mọi tài khoản. Nếu tài khoản của bạn không có tùy chọn này, bạn chưa thể kết nối nó với Meron. Bạn có thể theo dõi [vấn đề này](https://github.com/nonbili/meron/issues/319) để biết tin mới về việc đăng nhập Yahoo qua trình duyệt.
+
+</PostSection>
+
+<PostSection>
+
+## Tự nhập máy chủ
+
+Nếu không tìm thấy cài đặt của bạn, Meron sẽ điền các giá trị phỏng đoán để bạn kiểm tra. Mở **Cài đặt máy chủ nâng cao** và nhập các giá trị trong trang trợ giúp của nhà cung cấp.
+
+- **IMAP:** thường là cổng `993` với **TLS**, hoặc `143` với **STARTTLS**.
+- **SMTP:** thường là cổng `465` với **TLS**, hoặc `587` với **STARTTLS**.
+- **Tên đăng nhập:** thường là địa chỉ email đầy đủ của bạn.
+
+Chỉ chọn **Không** cho phần bảo mật khi máy chủ chạy trên chính máy tính của bạn. Nếu không, mật khẩu và thư của bạn sẽ được truyền đi mà không mã hóa.
+
+</PostSection>
+
+<PostSection id="proton">
+
+## Proton Mail
+
+Cài đặt [Proton Mail Bridge](https://proton.me/mail/bridge) trên cùng máy tính với Meron và đăng nhập vào đó. Sau đó, thêm địa chỉ Proton của bạn vào Meron bằng tên đăng nhập và mật khẩu mà Bridge hiển thị, không phải mật khẩu Proton của bạn. Meron tự điền các cổng thông thường của Bridge. Nếu cổng của bạn khác, hãy đổi trong **Cài đặt máy chủ nâng cao**.
+
+</PostSection>
+
+<PostSection id="aliases">
+
+## Gửi từ địa chỉ khác
+
+Nếu tài khoản của bạn có thêm địa chỉ khác, hãy thêm chúng làm bí danh:
+
+1. Mở **Thiết lập** và chọn tài khoản.
+2. Trong phần **Bí danh**, chọn **Thêm bí danh**.
+3. Nhập địa chỉ và, nếu muốn, một tên.
+
+Khi bạn trả lời thư gửi đến một bí danh, Meron sẽ trả lời từ địa chỉ đó.
+
+Trên máy tính, bí danh cũng có thể gửi qua một máy chủ khác. Cách này hữu ích khi thư từ một địa chỉ khác được chuyển tiếp đến tài khoản này. Chọn nút **Gửi qua** bên cạnh bí danh, rồi chọn một tài khoản khác hoặc **Máy chủ SMTP riêng**.
+
+</PostSection>
+
+<PostSection id="problems">
+
+## Nếu bạn không đăng nhập được
+
+### Mật khẩu bị từ chối
+
+Kiểm tra xem nhà cung cấp của bạn có yêu cầu [mật khẩu ứng dụng](#app-passwords) không. Một số nhà cung cấp cũng tắt IMAP cho đến khi bạn bật trong phần cài đặt webmail của họ. Nếu mật khẩu đúng, hãy xem lại tên đăng nhập trong **Cài đặt máy chủ nâng cao**. Một vài máy chủ yêu cầu giá trị khác với địa chỉ email đầy đủ của bạn.
+
+### Gmail kết nối được, rồi báo lỗi đăng nhập
+
+Xóa tài khoản khỏi Meron rồi thêm lại, và giữ nguyên lựa chọn quyền Gmail trên trang của Google. Nếu lỗi lại xuất hiện, hãy [báo lỗi](https://github.com/nonbili/meron/issues) kèm theo phiên bản Meron và hệ điều hành của bạn.
+
+### Tài khoản báo cần kết nối lại
+
+Thông tin đăng nhập mà Meron có cho tài khoản này không còn dùng được. Điều này có thể xảy ra sau khi bạn đổi mật khẩu hoặc thu hồi quyền truy cập của Meron. Trên máy tính, mở tài khoản trong **Thiết lập** và chọn **Kết nối lại**. Trên di động, mở tài khoản từ ngăn điều hướng và chạm **Kết nối lại**.
+
+### Meron không thể xác minh chứng chỉ của máy chủ
+
+Điều này là bình thường với chứng chỉ tự ký, chẳng hạn chứng chỉ mà Proton Mail Bridge sử dụng. Hãy so sánh vân tay **SHA-256** với vân tay mà máy chủ của bạn lẽ ra phải có, và chỉ chọn **Tin cậy và tiếp tục** nếu chúng khớp nhau. Nếu bạn thấy thông báo này với một nhà cung cấp thư công cộng, đừng tiếp tục. Có thể có thứ gì đó trên mạng của bạn đang chặn bắt kết nối.
+
+### Kết nối hết thời gian chờ
+
+Trước tiên, hãy kiểm tra tên máy chủ và cổng. Sau đó thử một mạng khác, vì một số mạng chặn các cổng thư. Nếu bạn cần proxy, hãy đặt trong phần **Proxy** ở thiết lập của Meron.
+
+</PostSection>

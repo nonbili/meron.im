@@ -1,0 +1,71 @@
+---
+title: "Keyring errors on Linux"
+summary: "Fix “the keychain holds no store key” and “encrypted with a different key” when Meron can’t open its data."
+section: "Troubleshooting"
+order: 2
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Meron encrypts the mail it stores on your computer. The key to that data is in your system keyring, such as GNOME Keyring or KWallet. If Meron can’t get the key, it can’t open your data, and you may see one of these errors:
+
+```text
+the keychain holds no store key for the existing encrypted store
+```
+
+```text
+meron.db is encrypted with a different key
+```
+
+Your mail is still on your provider’s server. Don’t delete Meron’s files yet, because unlocking the keyring often fixes the problem.
+
+</PostSection>
+
+<PostSection>
+
+## Unlock your keyring
+
+The keyring usually unlocks when you type your password to log in. It can stay locked if you log in with a fingerprint or a security key, or if your computer logs in automatically.
+
+1. Quit Meron completely, including from the system tray.
+2. Log out, then log in again with your password. You can also unlock the keyring in an app such as **Passwords and Keys** or **KWalletManager**.
+3. Start Meron. If your system asks for the keyring password, enter it.
+
+Update Meron as well. Versions before 0.5.3 could give up before you had time to unlock the keyring.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## If the key is gone
+
+If you reset or replaced your keyring, the key may be lost. If you have a backup of the old keyring, restore it. Otherwise, Meron needs to start again with new data.
+
+**This removes your setup from Meron.** You’ll need to add your accounts again or restore a [backup](/docs/backup-sync#backup). Mail in **Local Folders** can’t be opened without the old key, unless you have [a backup of that mail](/docs/backup-sync#local-folders). The same is true of [OpenPGP secret keys](/docs/openpgp#backup).
+
+Quit Meron, then rename its data folder instead of deleting it, in case you find the old key later.
+
+For Flatpak:
+
+```sh
+mv ~/.var/app/jp.nonbili.meron/config/meron \
+  ~/.var/app/jp.nonbili.meron/config/meron-old
+```
+
+For other installations:
+
+```sh
+mv ~/.config/meron ~/.config/meron-old
+```
+
+Start Meron, then restore your backup or add your accounts.
+
+</PostSection>
+
+<PostSection>
+
+## If it keeps happening
+
+[Report the problem](https://github.com/nonbili/meron/issues/new) with your Meron version, how you installed it, your Linux distribution, your desktop environment, and how you log in. Include the full error, and remove any personal details first.
+
+</PostSection>

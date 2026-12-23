@@ -1,0 +1,102 @@
+---
+title: "Agenda’s, taken en contacten verbinden"
+summary: "Synchroniseer met Google, Nextcloud, Fastmail, iCloud en andere CalDAV- of CardDAV-servers, of houd alles op je apparaat."
+section: "Agenda en taken"
+order: 0
+---
+
+<PostSection>
+
+Meron kan je agenda’s, takenlijsten en adresboeken synchroniseren met Google of met elke server die CalDAV en CardDAV ondersteunt. Dat geldt voor Nextcloud, Fastmail en iCloud. Wijzigingen die je in Meron maakt, worden op de server opgeslagen, zodat je andere apparaten ze ook krijgen.
+
+Je hoeft niets te verbinden. Zonder account blijven je afspraken, taken en contacten op je apparaat.
+
+<BlogImage
+  src="/screenshots/calendar.webp"
+  darkSrc="/screenshots/calendar-dark.webp"
+  alt="Agenda-zijpaneel in Meron naast een Kanban-bord, met een klein maandoverzicht en een 7-daagse agenda"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="calendars">
+
+## Een agenda verbinden
+
+Open **Instellingen → Agenda’s en taken**. Gebruik onder **Accounts** een van deze opties:
+
+- **Agenda’s van een e-mailaccount zoeken** zoekt een agendaserver die bij een van je e-mailaccounts hoort. Probeer dit eerst.
+- **Aanmelden met Google** verbindt Google Agenda. Google vraagt om volledige toegang tot je agenda’s, omdat Meron die nodig heeft om verbinding te maken.
+- Met **Account toevoegen** voer je zelf een CalDAV-server, gebruikersnaam en wachtwoord in.
+
+Kies daarna welke agenda’s je wilt synchroniseren. Heeft de server ook takenlijsten, dan verschijnen die op dezelfde plek.
+
+iCloud en Fastmail vereisen hier een [app-wachtwoord](/docs/add-account#app-passwords), niet je gewone wachtwoord. Voer voor Nextcloud en andere servers die je zelf host het adres van de server in, zoals `cloud.example.com`.
+
+Onder **Synchroniseren** kun je wijzigen hoe vaak een account wordt gesynchroniseerd. Kies **Nu synchroniseren** om het meteen bij te werken.
+
+### Agenda’s die je niet kunt bewerken
+
+Sommige gedeelde agenda’s zijn alleen-lezen. Je kunt de afspraken erin bekijken in Meron, maar niet wijzigen.
+
+</PostSection>
+
+<PostSection>
+
+## Kiezen waar uitnodigingen terechtkomen
+
+Als je een uitnodiging accepteert, voegt Meron de afspraak toe aan de agenda onder **Geaccepteerde uitnodigingen toevoegen aan**. Kies een gesynchroniseerde agenda om deze afspraken ook op je andere apparaten te zien.
+
+Wil je uitnodigingen in je agenda zien voordat je antwoordt, schakel dan **Uitnodigingen automatisch aan de agenda toevoegen** in. De organisator krijgt niets te horen totdat je antwoordt.
+
+Lees over meldingen in [Herinneringen voor agenda en taken](/docs/reminders).
+
+</PostSection>
+
+<PostSection id="contacts">
+
+## Een adresboek verbinden
+
+1. Open **Contacten**.
+2. Open het menu bovenaan en kies **Adresboeken beheren…**.
+3. Selecteer een e-mailaccount en kies **Adresboek zoeken**. Kies voor een andere server **Server invoeren** en typ het CardDAV-adres, de gebruikersnaam en het wachtwoord.
+
+Bij een Gmail-account opent Meron de inlogpagina van Google, zodat je Google Contacten kunt verbinden.
+
+</PostSection>
+
+<PostSection id="files">
+
+## Afspraken en contacten overzetten met bestanden
+
+Je kunt gegevens ook overzetten zonder een account te verbinden:
+
+- **Agenda’s:** kies in de agenda **.ics importeren…** of **Agenda exporteren…**.
+- **Contacten:** kies in **Adresboeken beheren…** onder **Lokaal adresboek** de optie **vCard importeren…** of **vCard exporteren…**. Contacten zonder e-mailadres worden overgeslagen.
+
+</PostSection>
+
+<PostSection>
+
+## Een account loskoppelen
+
+Als je een agenda-account verwijdert of een adresboek loskoppelt, worden de gegevens alleen van dit apparaat verwijderd. Op de server blijft alles staan.
+
+**Agenda verwijderen** is iets anders. Daarmee verwijder je de agenda en de afspraken erin van de server, voor jezelf en voor iedereen met wie je de agenda deelt.
+
+</PostSection>
+
+<PostSection>
+
+## Als iets niet wordt gesynchroniseerd
+
+- **Er wordt geen server gevonden:** zoek het CalDAV- of CardDAV-adres op de hulppagina’s van je provider en voer het zelf in.
+- **Het wachtwoord wordt geweigerd:** gebruik een app-wachtwoord als je provider dat vereist. Heb je je wachtwoord onlangs gewijzigd, kies dan **Wachtwoord bijwerken** bij het agenda-account.
+- **Google vraagt je opnieuw te verbinden:** kies **Opnieuw verbinden** en log in met hetzelfde Google-account.
+- **Er ontbreken afspraken:** controleer of de agenda waarin ze staan onder het account is geselecteerd.
+
+Afspraken, taken en contacten die op je apparaat blijven, worden opgenomen in [back-ups](/docs/backup-sync#backup).
+
+</PostSection>

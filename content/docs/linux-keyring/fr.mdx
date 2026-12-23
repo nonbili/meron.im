@@ -1,0 +1,71 @@
+---
+title: "Erreurs de trousseau sous Linux"
+summary: "Corrigez les erreurs « the keychain holds no store key » et « encrypted with a different key » lorsque Meron ne peut pas ouvrir ses données."
+section: "Dépannage"
+order: 2
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Meron chiffre les e-mails qu’il conserve sur votre ordinateur. La clé de ces données se trouve dans le trousseau de votre système, comme GNOME Keyring ou KWallet. Si Meron ne peut pas obtenir la clé, il ne peut pas ouvrir vos données et l’une de ces erreurs peut s’afficher :
+
+```text
+the keychain holds no store key for the existing encrypted store
+```
+
+```text
+meron.db is encrypted with a different key
+```
+
+Vos e-mails sont toujours sur le serveur de votre fournisseur. Ne supprimez pas encore les fichiers de Meron, car déverrouiller le trousseau suffit souvent à résoudre le problème.
+
+</PostSection>
+
+<PostSection>
+
+## Déverrouiller votre trousseau
+
+Le trousseau se déverrouille généralement lorsque vous saisissez votre mot de passe pour ouvrir votre session. Il peut rester verrouillé si vous ouvrez votre session avec une empreinte digitale ou une clé de sécurité, ou si votre ordinateur l’ouvre automatiquement.
+
+1. Quittez complètement Meron, y compris depuis la zone de notification.
+2. Fermez votre session, puis rouvrez-la avec votre mot de passe. Vous pouvez aussi déverrouiller le trousseau dans une application comme **Mots de passe et clés** ou **KWalletManager**.
+3. Démarrez Meron. Si votre système demande le mot de passe du trousseau, saisissez-le.
+
+Mettez aussi Meron à jour. Les versions antérieures à la 0.5.3 pouvaient abandonner avant que vous ayez eu le temps de déverrouiller le trousseau.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Si la clé a disparu
+
+Si vous avez réinitialisé ou remplacé votre trousseau, la clé est peut-être perdue. Si vous avez une sauvegarde de l’ancien trousseau, restaurez-la. Sinon, Meron doit repartir avec de nouvelles données.
+
+**Cette opération supprime votre configuration de Meron.** Vous devrez ajouter de nouveau vos comptes ou restaurer une [sauvegarde](/docs/backup-sync#backup). Les e-mails des **Dossiers locaux** ne peuvent pas être ouverts sans l’ancienne clé, sauf si vous en avez [une sauvegarde](/docs/backup-sync#local-folders). Il en va de même pour les [clés secrètes OpenPGP](/docs/openpgp#backup).
+
+Quittez Meron, puis renommez son dossier de données au lieu de le supprimer, au cas où vous retrouveriez l’ancienne clé plus tard.
+
+Pour Flatpak :
+
+```sh
+mv ~/.var/app/jp.nonbili.meron/config/meron \
+  ~/.var/app/jp.nonbili.meron/config/meron-old
+```
+
+Pour les autres installations :
+
+```sh
+mv ~/.config/meron ~/.config/meron-old
+```
+
+Démarrez Meron, puis restaurez votre sauvegarde ou ajoutez vos comptes.
+
+</PostSection>
+
+<PostSection>
+
+## Si le problème persiste
+
+[Signalez le problème](https://github.com/nonbili/meron/issues/new) en indiquant votre version de Meron, la façon dont vous l’avez installé, votre distribution Linux, votre environnement de bureau et la manière dont vous ouvrez votre session. Joignez l’erreur complète, après en avoir retiré toute information personnelle.
+
+</PostSection>

@@ -21,7 +21,7 @@ export type DocSection = {
 const contentDirectory = path.join(process.cwd(), "content/docs");
 
 // Sections shown first and last, by their English name. The rest follow alphabetically in between.
-const leadingSections = ["Mail", "Calendar and tasks", "Mobile"];
+const leadingSections = ["Accounts", "Mail", "Calendar and tasks", "Mobile"];
 const trailingSections = ["Community", "About"];
 
 function compareSections(a: string, b: string): number {
@@ -88,16 +88,17 @@ export function getDocPages(locale: Locale = defaultLocale): readonly DocPage[] 
 }
 
 export function getDocSections(locale: Locale = defaultLocale): readonly DocSection[] {
-  const groups = new Map<string, DocPage[]>();
+  // Group by English section name, so a page not translated yet stays with its section.
+  const groups = new Map<string, DocSection>();
   for (const page of getDocPages(locale)) {
-    const existing = groups.get(page.section);
-    if (existing) {
-      existing.push(page);
-    } else {
-      groups.set(page.section, [page]);
-    }
+    const section = readDoc(page.slug, defaultLocale)!.doc.section;
+    const group = groups.get(section) ?? { title: page.section, pages: [] };
+    // Prefer a translated title over an untranslated page's English one.
+    if (group.title === section) group.title = page.section;
+    group.pages.push(page);
+    groups.set(section, group);
   }
-  return Array.from(groups.entries()).map(([title, pages]) => ({ title, pages }));
+  return Array.from(groups.values());
 }
 
 export function getDocMetadata(doc: DocPage, locale?: Locale): Metadata {

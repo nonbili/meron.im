@@ -1,0 +1,71 @@
+---
+title: "Sleutelhangerfouten op Linux"
+summary: "Los “the keychain holds no store key” en “encrypted with a different key” op als Meron zijn gegevens niet kan openen."
+section: "Probleemoplossing"
+order: 2
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+Meron versleutelt de mail die het op je computer bewaart. De sleutel van die gegevens zit in de sleutelhanger van je systeem, zoals GNOME Keyring of KWallet. Als Meron niet bij de sleutel kan, kan het je gegevens niet openen en zie je mogelijk een van deze fouten:
+
+```text
+the keychain holds no store key for the existing encrypted store
+```
+
+```text
+meron.db is encrypted with a different key
+```
+
+Je mail staat nog op de server van je provider. Verwijder de bestanden van Meron nog niet, want vaak is het probleem opgelost zodra je de sleutelhanger ontgrendelt.
+
+</PostSection>
+
+<PostSection>
+
+## Je sleutelhanger ontgrendelen
+
+De sleutelhanger wordt meestal ontgrendeld als je je wachtwoord typt om in te loggen. Hij kan vergrendeld blijven als je inlogt met een vingerafdruk of beveiligingssleutel, of als je computer automatisch inlogt.
+
+1. Sluit Meron volledig af, ook vanuit het systeemvak.
+2. Log uit en log weer in met je wachtwoord. Je kunt de sleutelhanger ook ontgrendelen in een app zoals **Wachtwoorden en sleutels** of **KWalletManager**.
+3. Start Meron. Vraagt je systeem om het wachtwoord van de sleutelhanger, voer het dan in.
+
+Werk ook Meron bij. Versies vóór 0.5.3 konden het opgeven voordat je tijd had om de sleutelhanger te ontgrendelen.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Als de sleutel weg is
+
+Als je je sleutelhanger hebt gereset of vervangen, kan de sleutel verloren zijn. Heb je een back-up van de oude sleutelhanger, zet die dan terug. Anders moet Meron opnieuw beginnen met nieuwe gegevens.
+
+**Hiermee verdwijnt je configuratie uit Meron.** Je moet je accounts opnieuw toevoegen of een [back-up](/docs/backup-sync#backup) herstellen. Mail in **Lokale mappen** kan niet worden geopend zonder de oude sleutel, tenzij je [er een back-up van](/docs/backup-sync#local-folders) hebt. Hetzelfde geldt voor [geheime OpenPGP-sleutels](/docs/openpgp#backup).
+
+Sluit Meron af en hernoem daarna de gegevensmap in plaats van die te verwijderen, voor het geval je de oude sleutel later terugvindt.
+
+Voor Flatpak:
+
+```sh
+mv ~/.var/app/jp.nonbili.meron/config/meron \
+  ~/.var/app/jp.nonbili.meron/config/meron-old
+```
+
+Voor andere installaties:
+
+```sh
+mv ~/.config/meron ~/.config/meron-old
+```
+
+Start Meron en herstel daarna je back-up of voeg je accounts toe.
+
+</PostSection>
+
+<PostSection>
+
+## Als het blijft gebeuren
+
+[Meld het probleem](https://github.com/nonbili/meron/issues/new) en vermeld je Meron-versie, hoe je Meron hebt geïnstalleerd, je Linux-distributie, je desktopomgeving en hoe je inlogt. Voeg de volledige foutmelding toe en verwijder eerst alle persoonlijke gegevens.
+
+</PostSection>

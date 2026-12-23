@@ -1,0 +1,102 @@
+---
+title: "Conectar calendarios, tareas y contactos"
+summary: "Sincroniza con Google, Nextcloud, Fastmail, iCloud y otros servidores CalDAV o CardDAV, o guárdalo todo en tu dispositivo."
+section: "Calendario y tareas"
+order: 0
+---
+
+<PostSection>
+
+Meron puede sincronizar tus calendarios, listas de tareas y libretas de direcciones con Google o con cualquier servidor compatible con CalDAV y CardDAV. Nextcloud, Fastmail e iCloud lo son. Los cambios que haces en Meron se guardan en el servidor, así que también llegan a tus demás dispositivos.
+
+No es obligatorio conectar nada. Sin una cuenta, tus eventos, tareas y contactos se quedan en tu dispositivo.
+
+<BlogImage
+  src="/screenshots/calendar.webp"
+  darkSrc="/screenshots/calendar-dark.webp"
+  alt="Panel lateral del calendario en Meron junto a un tablero Kanban, con una pequeña cuadrícula mensual y una agenda de 7 días"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="calendars">
+
+## Conectar un calendario
+
+Abre **Ajustes → Calendarios y tareas**. En **Cuentas**, usa una de estas opciones:
+
+- **Buscar calendarios de una cuenta de correo** busca un servidor de calendario que corresponda a una de tus cuentas de correo. Prueba primero con esta.
+- **Iniciar sesión con Google** conecta Google Calendar. Google pide acceso completo a tus calendarios, porque Meron lo necesita para conectarse.
+- **Añadir cuenta** te permite introducir manualmente un servidor CalDAV, un nombre de usuario y una contraseña.
+
+Después, elige qué calendarios sincronizar. Si el servidor también tiene listas de tareas, aparecen en el mismo lugar.
+
+iCloud y Fastmail necesitan aquí una [contraseña de aplicación](/docs/add-account#app-passwords), no la habitual. Para Nextcloud y otros servidores que alojes tú, introduce la dirección del servidor, por ejemplo `cloud.example.com`.
+
+Puedes cambiar la frecuencia con la que se sincroniza una cuenta en **Sincronizar cada**, o elegir **Sincronizar ahora** para actualizarla al momento.
+
+### Calendarios que no puedes editar
+
+Algunos calendarios compartidos son de solo lectura. Puedes ver sus eventos en Meron, pero no modificarlos.
+
+</PostSection>
+
+<PostSection>
+
+## Elegir adónde van las invitaciones
+
+Cuando aceptas una invitación, Meron añade el evento al calendario indicado en **Añadir invitaciones aceptadas a**. Elige un calendario sincronizado para ver estos eventos en tus demás dispositivos.
+
+Para ver las invitaciones en tu calendario antes de responder, activa **Añadir invitaciones al calendario automáticamente**. El organizador no recibe ningún aviso hasta que respondas.
+
+Para los avisos, consulta [Recordatorios de calendario y tareas](/docs/reminders).
+
+</PostSection>
+
+<PostSection id="contacts">
+
+## Conectar una libreta de direcciones
+
+1. Abre **Contactos**.
+2. Abre el menú de la parte superior y elige **Gestionar libretas de direcciones…**.
+3. Selecciona una cuenta de correo y elige **Buscar libreta de direcciones**. Para otro servidor, elige **Introducir servidor** y escribe su dirección CardDAV, el nombre de usuario y la contraseña.
+
+Para una cuenta de Gmail, Meron abre la página de inicio de sesión de Google para que puedas conectar Contactos de Google.
+
+</PostSection>
+
+<PostSection id="files">
+
+## Trasladar eventos y contactos con archivos
+
+También puedes trasladar datos sin conectar una cuenta:
+
+- **Calendarios:** en el calendario, elige **Importar .ics…** o **Exportar calendario…**.
+- **Contactos:** en **Gestionar libretas de direcciones…**, elige **Importar vCard…** o **Exportar vCard…** en **Libreta de direcciones local**. Los contactos sin dirección de correo se omiten.
+
+</PostSection>
+
+<PostSection>
+
+## Desconectar una cuenta
+
+Al quitar una cuenta de calendario o desconectar una libreta de direcciones, sus datos se eliminan solo de este dispositivo. El servidor lo conserva todo.
+
+**Eliminar calendario** es distinto. Elimina el calendario y sus eventos del servidor, para ti y para todas las personas con las que lo compartes.
+
+</PostSection>
+
+<PostSection>
+
+## Si algo no se sincroniza
+
+- **No se encuentra ningún servidor:** busca la dirección CalDAV o CardDAV en las páginas de ayuda de tu proveedor e introdúcela manualmente.
+- **Se rechaza la contraseña:** usa una contraseña de aplicación si tu proveedor la exige. Si has cambiado la contraseña hace poco, elige **Cambiar contraseña** en la cuenta de calendario.
+- **Google te pide que vuelvas a conectarte:** elige **Reconectar** e inicia sesión con la misma cuenta de Google.
+- **Faltan eventos:** comprueba que su calendario esté seleccionado en la cuenta.
+
+Los eventos, las tareas y los contactos que se quedan en tu dispositivo se incluyen en las [copias de seguridad](/docs/backup-sync#backup).
+
+</PostSection>

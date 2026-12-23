@@ -1,0 +1,123 @@
+---
+title: "Sauvegarder et synchroniser votre configuration"
+summary: "Enregistrez vos comptes et vos paramètres dans un fichier, gardez plusieurs appareils synchronisés et sauvegardez les Dossiers locaux."
+section: "Comptes"
+order: 2
+---
+
+<PostSection>
+
+Meron peut transférer vos comptes et vos paramètres vers un autre appareil de deux façons :
+
+- **[Un fichier de sauvegarde](#backup)** est une copie prise à un moment donné. Utilisez-le pour passer à un nouvel appareil ou pour récupérer vos données après un problème.
+- **[La synchronisation des appareils](#sync)** garde plusieurs appareils identiques au fil de vos modifications.
+
+Aucune des deux n’inclut les e-mails de votre serveur, car chaque appareil les télécharge à nouveau. Les e-mails des **Dossiers locaux** n’existent que sur votre ordinateur et ont besoin de [leur propre sauvegarde](#local-folders).
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Enregistrer un fichier de sauvegarde
+
+1. Ouvrez **Paramètres → Général** et trouvez **Données**.
+2. Sur ordinateur, choisissez **Exporter** à côté de **Fichier de sauvegarde**. Sur mobile, appuyez sur **Exporter la sauvegarde**.
+3. Activez **Inclure les mots de passe des comptes** si vous voulez que les comptes restaurés se connectent sans nouvelle authentification.
+4. Saisissez une phrase secrète. Elle est obligatoire si vous incluez les mots de passe, et facultative sinon.
+
+Une sauvegarde contient vos comptes, flux RSS, règles, étiquettes et paramètres. Elle contient aussi les tâches, événements de calendrier et contacts conservés uniquement sur cet appareil.
+
+Vos [clés secrètes OpenPGP](/docs/openpgp#backup) ne sont incluses que si vous activez **Inclure les mots de passe des comptes**. Sans elles, un appareil restauré ne peut pas lire vos e-mails chiffrés.
+
+Conservez la phrase secrète en lieu sûr. Si vous l’oubliez, personne ne peut ouvrir la sauvegarde.
+
+### Restaurer une sauvegarde
+
+Ouvrez **Paramètres → Général → Données**. Sur ordinateur, choisissez **Restaurer** à côté de **Fichier de sauvegarde**. Sur mobile, appuyez sur **Restaurer la sauvegarde**. Sélectionnez ensuite le fichier. Vous pouvez restaurer une sauvegarde d’ordinateur sur un téléphone, et inversement. Les comptes déjà présents sur l’appareil restent tels quels. Il peut être nécessaire de redémarrer Meron pour voir le thème et la langue restaurés.
+
+</PostSection>
+
+<PostSection id="local-folders">
+
+## Sauvegarder les Dossiers locaux
+
+Les e-mails que vous déplacez vers **Dossiers locaux** sur ordinateur quittent le serveur : votre ordinateur en détient donc peut-être la seule copie. Ni le fichier de sauvegarde ni la synchronisation des appareils ne les incluent.
+
+1. Ouvrez **Paramètres** et sélectionnez **Dossiers locaux**.
+2. À côté de **Exporter la sauvegarde**, choisissez **Enregistrer**.
+3. Saisissez une phrase secrète et conservez le fichier sur un autre disque ou un autre appareil.
+
+Recommencez régulièrement. Pour récupérer les e-mails, choisissez **Restaurer** au même endroit. Les messages que vous avez déjà sont ignorés.
+
+</PostSection>
+
+<PostSection id="sync">
+
+## Garder vos appareils synchronisés
+
+La synchronisation des appareils ne nécessite pas de compte Meron. Vos appareils partagent des données chiffrées par l’intermédiaire du stockage de votre choix :
+
+- **WebDAV** fonctionne sur ordinateur, Android et iOS. Utilisez un serveur comme Nextcloud.
+- **Un dossier synchronisé** fonctionne uniquement entre ordinateurs, par exemple avec Syncthing, Dropbox ou iCloud Drive.
+
+Le fournisseur de stockage ne peut pas lire les données.
+
+### Configurer le premier appareil
+
+1. Ouvrez **Paramètres → Avancé → Synchronisation**.
+2. Sur ordinateur, choisissez **Dossier** ou **WebDAV** sous **Stockage**. Sélectionnez le dossier, ou saisissez votre adresse WebDAV, votre nom d’utilisateur et votre mot de passe.
+3. Activez **Synchroniser cet appareil**.
+
+### Ajouter un autre appareil
+
+1. Sur le premier appareil, choisissez **Ajouter un appareil**. Gardez Meron ouvert jusqu’à ce que l’autre appareil ait rejoint le groupe.
+2. Sur le nouvel appareil, ouvrez **Paramètres → Avancé → Synchronisation** et choisissez **Rejoindre un groupe de synchronisation**.
+3. Collez le code d’association, ou scannez le code QR sur un téléphone.
+4. Si vous utilisez un dossier synchronisé, sélectionnez le même dossier sur le nouvel ordinateur.
+
+Si vous incluez le mot de passe WebDAV dans le code d’association, toute personne qui voit le code obtient ce mot de passe.
+
+</PostSection>
+
+<PostSection>
+
+## Choisir ce qui est synchronisé
+
+Chaque appareil a ses propres choix sous **Éléments à synchroniser sur cet appareil**. Un élément ne se synchronise qu’entre les appareils où il est activé.
+
+La plupart des éléments sont activés dès le départ, notamment les comptes de messagerie, les règles, les flux RSS, les tâches et les paramètres de l’application. Ces trois-là restent désactivés tant que vous ne les activez pas :
+
+- **Mots de passe** synchronise les mots de passe de messagerie, de calendrier et de contacts que vous avez saisis. Sans cette option, vous les saisissez à nouveau sur chaque appareil.
+- **Vos clés OpenPGP** synchronise vos clés secrètes, afin que chaque appareil puisse lire vos e-mails chiffrés.
+- **Apparence** synchronise votre thème, vos polices, la taille du texte et la mise en page.
+
+Les connexions Google et Outlook ne sont jamais synchronisées. Sur un nouvel appareil, ouvrez le compte dans **Paramètres** et choisissez **Se connecter** pour terminer sa configuration.
+
+Pour ne synchroniser que certains comptes, choisissez **Comptes sélectionnés** sous **Comptes**. Les comptes que vous ajoutez par la suite restent sur leur propre appareil jusqu’à ce que vous les sélectionniez.
+
+### Règles de transfert
+
+Lorsque les règles sont synchronisées, un seul appareil envoie tous les transferts déclenchés par des règles, afin que chaque message ne soit transféré qu’une fois. Choisissez-le sous **Appareil de transfert**, de préférence un appareil généralement en marche.
+
+</PostSection>
+
+<PostSection>
+
+## Supprimer un compte ou un appareil
+
+Lorsque vous supprimez un compte synchronisé, Meron demande s’il faut le supprimer partout ou uniquement sur cet appareil.
+
+Si vous perdez un appareil, choisissez **Supprimer** à côté de celui-ci dans la liste des appareils. Il ne peut plus rien lire de ce qui est synchronisé ensuite, mais il garde ce qu’il a déjà téléchargé. Changez le mot de passe de votre serveur WebDAV ou de votre dossier partagé, ainsi que tous les mots de passe de messagerie que vous avez synchronisés.
+
+</PostSection>
+
+<PostSection>
+
+## Si la synchronisation ne fonctionne pas
+
+- **Un appareil attend une confirmation** : ouvrez Meron sur un appareil qui fait déjà partie du groupe.
+- **Le code d’association est refusé** : les codes expirent, générez-en donc un nouveau. Un code pour un dossier synchronisé ne fonctionne pas sur un téléphone. Dans ce cas, configurez plutôt le groupe avec WebDAV.
+- **Le dossier est introuvable** : vérifiez que Dropbox, Syncthing ou votre autre application de synchronisation est en cours d’exécution et que le dossier n’a pas été déplacé.
+- **Un élément n’apparaît pas** : vérifiez qu’il est activé sous **Éléments à synchroniser sur cet appareil** sur les deux appareils.
+
+</PostSection>

@@ -1,0 +1,71 @@
+---
+title: "Kulcstartóhibák Linuxon"
+summary: "Hárítsd el a „the keychain holds no store key” és az „encrypted with a different key” hibát, ha a Meron nem tudja megnyitni az adatait."
+section: "Hibaelhárítás"
+order: 2
+---
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+A Meron titkosítja a számítógépeden tárolt leveleket. Az adatok kulcsát a rendszered kulcstartója őrzi, például a GNOME Keyring vagy a KWallet. Ha a Meron nem jut hozzá a kulcshoz, nem tudja megnyitni az adatait, és a következő hibák egyikét láthatod:
+
+```text
+the keychain holds no store key for the existing encrypted store
+```
+
+```text
+meron.db is encrypted with a different key
+```
+
+A leveleid továbbra is megvannak a szolgáltatód kiszolgálóján. Egyelőre ne töröld a Meron fájljait, mert a kulcstartó feloldása gyakran megoldja a problémát.
+
+</PostSection>
+
+<PostSection>
+
+## A kulcstartó feloldása
+
+A kulcstartó általában akkor oldódik fel, amikor bejelentkezéskor beírod a jelszavadat. Zárolva maradhat, ha ujjlenyomattal vagy biztonsági kulccsal jelentkezel be, vagy ha a számítógéped automatikusan bejelentkeztet.
+
+1. Lépj ki teljesen a Meronból, a rendszertálcáról is.
+2. Jelentkezz ki, majd jelentkezz be újra a jelszavaddal. A kulcstartót egy alkalmazásban is feloldhatod, például a **Jelszavak és kulcsok** vagy a **KWalletManager** segítségével.
+3. Indítsd el a Meront. Ha a rendszer a kulcstartó jelszavát kéri, add meg.
+
+Frissítsd a Meront is. A 0.5.3 előtti verziók feladhatták a próbálkozást, mielőtt lett volna időd feloldani a kulcstartót.
+
+</PostSection>
+
+<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+
+## Ha a kulcs elveszett
+
+Ha alaphelyzetbe állítottad vagy lecserélted a kulcstartódat, a kulcs elveszhetett. Ha van biztonsági mentésed a régi kulcstartóról, állítsd vissza. Ellenkező esetben a Meronnak új adatokkal kell újrakezdenie.
+
+**Ezzel a fiókjaid és a beállításaid törlődnek a Meronból.** Újra hozzá kell adnod a fiókjaidat, vagy helyre kell állítanod egy [biztonsági mentést](/docs/backup-sync#backup). A **Helyi mappák** levelei a régi kulcs nélkül nem nyithatók meg, hacsak nincs [róluk biztonsági mentésed](/docs/backup-sync#local-folders). Ugyanez igaz a [titkos OpenPGP-kulcsokra](/docs/openpgp#backup) is.
+
+Lépj ki a Meronból, majd törlés helyett nevezd át az adatmappáját, hátha később megtalálod a régi kulcsot.
+
+Flatpak esetén:
+
+```sh
+mv ~/.var/app/jp.nonbili.meron/config/meron \
+  ~/.var/app/jp.nonbili.meron/config/meron-old
+```
+
+Más telepítéseknél:
+
+```sh
+mv ~/.config/meron ~/.config/meron-old
+```
+
+Indítsd el a Meront, majd állítsd helyre a biztonsági mentésedet, vagy add hozzá a fiókjaidat.
+
+</PostSection>
+
+<PostSection>
+
+## Ha a hiba újra és újra előfordul
+
+[Jelentsd be a hibát](https://github.com/nonbili/meron/issues/new), és írd meg a Meron verzióját, a telepítés módját, a Linux-disztribúciódat, az asztali környezetedet, és azt, hogyan jelentkezel be. Mellékeld a teljes hibaüzenetet, de előtte távolíts el belőle minden személyes adatot.
+
+</PostSection>

@@ -1,0 +1,111 @@
+---
+title: "E-mails chiffrés avec OpenPGP"
+summary: "Activez le chiffrement de bout en bout, obtenez et vérifiez les clés de vos contacts, et gardez votre propre clé en lieu sûr."
+section: "Courrier"
+order: 3
+---
+
+<PostSection>
+
+Avec OpenPGP, seuls vous et les personnes à qui vous écrivez pouvez lire un message. Votre fournisseur de messagerie ne le peut pas. Ce système fonctionne avec d’autres applications OpenPGP, comme Thunderbird, GnuPG et Delta Chat, et il est disponible dans Meron sur ordinateur, Android et iOS.
+
+Le chiffrement couvre le message, ses pièces jointes et son objet. Votre fournisseur peut toujours voir à qui vous avez écrit et quand.
+
+Chaque personne possède une clé en deux parties. Vous partagez la **clé publique** pour que les autres puissent chiffrer les e-mails qu’ils vous envoient. Vous gardez la **clé secrète** pour vous, car c’est elle qui ouvre ces e-mails.
+
+</PostSection>
+
+<PostSection id="turn-on">
+
+## Activer le chiffrement
+
+1. Ouvrez **Paramètres** et sélectionnez votre compte de messagerie.
+2. Sous **E-mail chiffré**, activez **Chiffrement de bout en bout**.
+3. Choisissez **Créer une nouvelle clé**, ou **Utiliser ma clé existante…** si une autre application possède déjà une clé pour cette adresse.
+
+Pour importer une clé existante, exportez-la depuis l’autre application avec sa partie secrète. Meron accepte les fichiers de clé de GnuPG et de Thunderbird, ainsi que les sauvegardes d’OpenKeychain. Il demande la phrase secrète ou le code de sauvegarde une seule fois. Les clés stockées sur une clé de sécurité ou une carte à puce ne fonctionnent pas dans Meron.
+
+**Sauvegardez ensuite votre clé secrète.** Si vous la perdez, personne ne pourra récupérer les e-mails chiffrés pour cette clé. Voir [Garder votre clé en lieu sûr](#backup).
+
+</PostSection>
+
+<PostSection id="keys">
+
+## Obtenir les clés de vos contacts
+
+Il vous faut une clé pour chaque destinataire avant de pouvoir envoyer un message chiffré. Meron les recueille de trois façons :
+
+- **Dans leurs e-mails.** Lorsqu’une personne qui utilise OpenPGP vous écrit, Meron trouve généralement sa clé dans le message et l’enregistre. Meron partage la vôtre de la même manière dans les e-mails que vous envoyez.
+- **En les recherchant.** Dans la fenêtre de rédaction, cliquez sur le cadenas pour rechercher les clés manquantes. Par défaut, Meron interroge le domaine de messagerie du destinataire et keys.openpgp.org. Ces serveurs apprennent quelle adresse vous recherchez.
+- **Depuis un fichier.** Ouvrez **Paramètres → E-mail chiffré** et choisissez **Importer depuis un fichier…**.
+
+</PostSection>
+
+<PostSection>
+
+## Envoyer un message chiffré
+
+Le cadenas de la fenêtre de rédaction indique si un message sera chiffré. Meron l’active de lui-même lorsqu’il possède une clé pour chaque destinataire, et vous pouvez le désactiver pour un message donné. Pour choisir à chaque fois, désactivez **Chiffrer lorsque chaque destinataire possède une clé** dans **Paramètres → E-mail chiffré**.
+
+- Les messages chiffrés sont toujours signés, afin que les destinataires puissent vérifier qu’ils viennent de vous.
+- Les réponses aux e-mails chiffrés sont chiffrées elles aussi. Si vous désactivez le chiffrement pour une réponse, Meron retire le texte cité.
+- Si un seul destinataire n’a pas de clé, Meron ne peut pas chiffrer le message. Retirez cette personne ou désactivez le chiffrement.
+
+Pour signer aussi vos autres e-mails, activez **Signer les e-mails non chiffrés** dans les paramètres du compte. Certaines applications de messagerie affichent la signature en pièce jointe.
+
+</PostSection>
+
+<PostSection id="verify">
+
+## Vérifier la clé d’un contact
+
+Une nouvelle clé est considérée comme **Connue**. Cela signifie que Meron l’a déjà vue, et non qu’il est prouvé qu’elle appartient à votre contact. Pour les échanges sensibles, vérifiez-la :
+
+1. Sélectionnez l’icône de cadenas ou de signature sur l’un de ses messages et choisissez de vérifier sa clé. Vous pouvez aussi trouver la clé dans **Paramètres → E-mail chiffré**.
+2. Comparez les empreintes avec votre contact en personne, lors d’un appel ou dans une messagerie instantanée à laquelle vous faites déjà confiance. Ne les comparez pas par e-mail, car un message falsifié entraînerait une réponse falsifiée.
+3. Si elles correspondent, choisissez **Marquer comme vérifiée**.
+
+Meron vous prévient lorsque la clé d’un contact change. Il s’agit souvent d’un nouvel appareil ou d’une nouvelle application, mais ce pourrait aussi être la clé de quelqu’un d’autre. Vérifiez la nouvelle clé avant d’envoyer quoi que ce soit de sensible.
+
+</PostSection>
+
+<PostSection id="backup">
+
+## Garder votre clé en lieu sûr
+
+Conservez une copie de votre clé secrète ailleurs que sur cet appareil. Vous pouvez le faire de deux façons :
+
+- **Exporter la clé.** Dans les paramètres du compte, choisissez **Exporter** à côté de **Clé secrète** et définissez une phrase secrète d’au moins 8 caractères. D’autres applications OpenPGP peuvent aussi ouvrir ce fichier.
+- **L’inclure dans une sauvegarde Meron.** [Exportez une sauvegarde](/docs/backup-sync#backup) en activant **Inclure les mots de passe des comptes**. Une sauvegarde sans mots de passe ne contient pas votre clé secrète.
+
+Toute personne qui possède le fichier et sa phrase secrète peut lire vos e-mails chiffrés et signer en votre nom. Ne l’envoyez pas par e-mail.
+
+### Lire les e-mails chiffrés sur un autre appareil
+
+Chaque appareil a besoin de votre clé secrète. Exportez-la et choisissez **Utiliser ma clé existante…** sur l’autre appareil. Si vous utilisez la [synchronisation des appareils](/docs/backup-sync#sync), vous pouvez plutôt activer **Vos clés OpenPGP** sur les deux appareils.
+
+### Remplacer une clé ou désactiver le chiffrement
+
+**Remplacer la clé** crée ou importe une nouvelle clé et conserve l’ancienne, afin que vos anciens e-mails restent lisibles. Désactiver **Chiffrement de bout en bout** conserve également votre clé.
+
+**Supprimer la clé** est différent. Les e-mails chiffrés pour cette clé ne peuvent plus être ouverts, sauf si vous en avez une copie.
+
+</PostSection>
+
+<PostSection>
+
+## Si un message ne s’ouvre pas
+
+- **« Ce message est chiffré pour une clé que Meron ne possède pas »** : l’expéditeur a utilisé une autre clé, souvent celle d’une application que vous utilisiez auparavant. Exportez cette clé depuis l’autre application et importez-la dans les paramètres du compte.
+- **« Ce message a été modifié après son envoi ou est endommagé »** : Meron n’affiche pas le contenu, car on ne peut pas s’y fier. Demandez à l’expéditeur de le renvoyer.
+- **« Une partie de ce message est chiffrée »** : Meron n’ouvre pas les e-mails qui mélangent des parties chiffrées et non chiffrées, car des attaquants s’en sont servis pour voler du texte chiffré.
+
+</PostSection>
+
+<PostSection>
+
+## Ce que le chiffrement ne couvre pas
+
+Meron conserve les e-mails déchiffrés dans sa base de données chiffrée sur votre appareil, afin que vous puissiez y faire des recherches et les voir dans les notifications. Une personne qui utilise votre appareil déverrouillé peut les lire. Un [assistant IA](/docs/mcp) que vous avez autorisé à lire le compte le peut aussi.
+
+</PostSection>

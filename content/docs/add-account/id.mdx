@@ -1,0 +1,135 @@
+---
+title: "Menambahkan akun email"
+summary: "Hubungkan Gmail, Outlook, iCloud, Yahoo, atau akun IMAP apa pun, kirim dari alamat lain, dan atasi masalah saat masuk."
+section: "Akun"
+order: 0
+---
+
+<PostSection>
+
+Meron dapat digunakan dengan Gmail, Outlook, dan penyedia mana pun yang menyediakan IMAP dan SMTP. Untuk sebagian besar akun, Anda hanya memerlukan alamat email, lalu masuk lewat browser atau memakai kata sandi.
+
+- **Gmail atau Google Workspace:** [masuk dengan Google](#browser).
+- **Outlook.com, Hotmail, atau Microsoft 365:** [masuk dengan Outlook](#browser).
+- **iCloud, Fastmail, Yahoo, atau AOL:** gunakan [kata sandi aplikasi](#app-passwords).
+- **Proton Mail:** gunakan [Proton Mail Bridge](#proton) di desktop.
+- **Exchange tanpa IMAP:** gunakan [DavMail](/docs/exchange-davmail) di desktop.
+- **Layanan lainnya:** gunakan [alamat email dan kata sandi](#password) Anda.
+
+</PostSection>
+
+<PostSection>
+
+## Membuka formulir akun
+
+Saat membuka Meron tanpa akun apa pun, pilih **Tambah akun**. Untuk menambahkan akun lain nanti:
+
+- **Di desktop:** pilih **Lainnya → Tambah akun** di bilah sisi atau bilah judul.
+- **Di Android dan iOS:** buka laci navigasi, ketuk **Tambah** di bawah akun Anda, lalu ketuk **Tambah akun**.
+
+</PostSection>
+
+<PostSection id="browser">
+
+## Masuk ke Gmail atau Outlook
+
+1. Di desktop, buka tab **OAuth**. Di ponsel, tetap di tab **Email**.
+2. Pilih **Masuk dengan Google** atau **Masuk dengan Outlook**.
+3. Selesaikan proses masuk di halaman penyedia. Jika Google menampilkan daftar izin dengan kotak centang, biarkan izin Gmail tetap tercentang. Tanpa izin itu, Meron tidak dapat membaca atau mengirim email Anda.
+
+Meron tidak pernah melihat kata sandi Google atau Microsoft Anda. Jika akun kantor atau sekolah ditolak, organisasi Anda mungkin perlu menyetujui Meron atau mengaktifkan IMAP.
+
+</PostSection>
+
+<PostSection id="password">
+
+## Menggunakan alamat email dan kata sandi
+
+1. Di desktop, buka tab **IMAP / SMTP**. Di ponsel, tetap di tab **Email**.
+2. Masukkan alamat email Anda. Meron mencari pengaturan server saat Anda meninggalkan kolom tersebut. Di ponsel, Anda juga dapat mengetuk **Cari pengaturan email**.
+3. Masukkan kata sandi Anda, atau [kata sandi aplikasi](#app-passwords) jika penyedia Anda mewajibkannya.
+4. Masukkan nama Anda di **Nama Pengirim (email keluar)**. Penerima melihat nama ini pada pesan Anda.
+5. Pilih **Simpan Akun** di desktop, atau **Tambah akun** di ponsel.
+
+Jika alamat tersebut milik Google atau Microsoft, masuklah lewat browser. Ini juga berlaku untuk banyak domain khusus yang dihosting oleh Google Workspace atau Microsoft 365.
+
+</PostSection>
+
+<PostSection id="app-passwords">
+
+## Kata sandi aplikasi
+
+Beberapa penyedia tidak menerima kata sandi biasa Anda di aplikasi email. Buat kata sandi aplikasi di pengaturan keamanan akun Anda, lalu tempelkan ke kolom **Kata Sandi** di Meron.
+
+- **iCloud:** [Akun Apple](https://account.apple.com/account/manage)
+- **Fastmail:** [Kata sandi aplikasi](https://app.fastmail.com/settings/security/apppassword)
+- **Yahoo:** [Kata sandi aplikasi](https://login.yahoo.com/account/security/app-passwords)
+- **AOL:** [Kata sandi aplikasi](https://login.aol.com/account/security/app-passwords)
+
+Yahoo tidak menyediakan kata sandi aplikasi di semua akun. Jika akun Anda tidak memiliki opsi ini, Anda belum dapat menghubungkannya ke Meron. Anda dapat mengikuti [isu ini](https://github.com/nonbili/meron/issues/319) untuk mengetahui perkembangan cara masuk ke Yahoo lewat browser.
+
+</PostSection>
+
+<PostSection>
+
+## Memasukkan server sendiri
+
+Jika tidak dapat menemukan pengaturan Anda, Meron mengisikan perkiraan untuk Anda periksa. Buka **Pengaturan server lanjutan** dan masukkan nilai dari halaman bantuan penyedia Anda.
+
+- **IMAP:** biasanya port `993` dengan **TLS**, atau `143` dengan **STARTTLS**.
+- **SMTP:** biasanya port `465` dengan **TLS**, atau `587` dengan **STARTTLS**.
+- **Nama Pengguna:** biasanya alamat email lengkap Anda.
+
+Pilih **Tidak ada** untuk keamanan hanya jika server berjalan di komputer Anda sendiri. Jika tidak, kata sandi dan email Anda dikirim tanpa enkripsi.
+
+</PostSection>
+
+<PostSection id="proton">
+
+## Proton Mail
+
+Pasang [Proton Mail Bridge](https://proton.me/mail/bridge) di komputer yang sama dengan Meron, lalu masuk ke aplikasi itu. Kemudian tambahkan alamat Proton Anda di Meron dengan nama pengguna dan kata sandi yang ditampilkan Bridge, bukan kata sandi Proton Anda. Meron mengisikan port yang biasa digunakan Bridge. Jika port Anda berbeda, ubah di **Pengaturan server lanjutan**.
+
+</PostSection>
+
+<PostSection id="aliases">
+
+## Mengirim dari alamat lain
+
+Jika akun Anda memiliki alamat tambahan, tambahkan sebagai alias:
+
+1. Buka **Pengaturan** dan pilih akunnya.
+2. Di bawah **Alias**, pilih **Tambah alias**.
+3. Masukkan alamat dan, jika mau, sebuah nama.
+
+Saat Anda membalas email yang dikirim ke sebuah alias, Meron membalas dari alamat tersebut.
+
+Di desktop, alias juga dapat mengirim melalui server lain. Ini berguna jika email dari alamat lain diteruskan ke akun ini. Pilih tombol **Kirim melalui** di samping alias, lalu pilih akun lain atau **Server SMTP sendiri**.
+
+</PostSection>
+
+<PostSection id="problems">
+
+## Jika Anda tidak dapat masuk
+
+### Kata sandi ditolak
+
+Periksa apakah penyedia Anda memerlukan [kata sandi aplikasi](#app-passwords). Beberapa penyedia juga menonaktifkan IMAP sampai Anda mengaktifkannya di pengaturan webmail mereka. Jika kata sandinya benar, periksa nama pengguna di **Pengaturan server lanjutan**. Beberapa server mengharapkan sesuatu selain alamat email lengkap Anda.
+
+### Gmail terhubung, lalu menampilkan kesalahan masuk
+
+Hapus akun dari Meron dan tambahkan lagi, dengan izin Gmail tetap tercentang di halaman Google. Jika kesalahan muncul lagi, [laporkan](https://github.com/nonbili/meron/issues) dan sertakan versi Meron serta sistem operasi Anda.
+
+### Akun menyatakan perlu dihubungkan ulang
+
+Meron tidak lagi memiliki sesi masuk yang berfungsi untuk akun tersebut. Ini dapat terjadi setelah Anda mengganti kata sandi atau mencabut akses Meron. Di desktop, buka akun di **Pengaturan** dan pilih **Hubungkan ulang**. Di ponsel, buka akun dari laci navigasi dan ketuk **Sambungkan ulang**.
+
+### Meron tidak dapat memverifikasi sertifikat server
+
+Ini wajar untuk sertifikat yang ditandatangani sendiri, seperti yang digunakan Proton Mail Bridge. Bandingkan sidik jari **SHA-256** dengan yang seharusnya dimiliki server Anda, dan pilih **Percayai dan lanjutkan** hanya jika keduanya cocok. Jika Anda melihat ini pada penyedia email publik, jangan lanjutkan. Sesuatu di jaringan Anda mungkin sedang menyadap koneksi tersebut.
+
+### Koneksi melewati batas waktu
+
+Periksa dulu nama server dan port-nya. Lalu coba jaringan lain, karena beberapa jaringan memblokir port email. Jika Anda memerlukan proksi, atur di **Proksi** dalam pengaturan Meron.
+
+</PostSection>

@@ -1,0 +1,102 @@
+---
+title: "連接行事曆、任務與聯絡人"
+summary: "與 Google、Nextcloud、Fastmail、iCloud 及其他 CalDAV 或 CardDAV 伺服器同步，或將所有內容只保留在你的裝置上。"
+section: "行事曆與任務"
+order: 0
+---
+
+<PostSection>
+
+Meron 可以將你的行事曆、任務清單與通訊錄，與 Google 或任何支援 CalDAV 和 CardDAV 的伺服器同步。Nextcloud、Fastmail 與 iCloud 都支援。你在 Meron 中所做的變更會儲存到伺服器，因此其他裝置也會收到。
+
+你不一定要連接任何服務。沒有帳戶時，你的活動、任務與聯絡人會留在裝置上。
+
+<BlogImage
+  src="/screenshots/calendar.webp"
+  darkSrc="/screenshots/calendar-dark.webp"
+  alt="Meron 看板旁的行事曆側邊面板，顯示小型月曆與 7 天的活動清單"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="calendars">
+
+## 連接行事曆
+
+開啟<Strong>設定 → 行事曆與任務</Strong>。在<Strong>帳號</Strong>底下，使用下列其中一種方式：
+
+- <Strong>尋找郵件帳戶的日曆</Strong>會尋找與你的郵件帳戶對應的行事曆伺服器。請先試試這個方式。
+- <Strong>使用 Google 登入</Strong>會連接 Google 日曆。Google 會要求行事曆的完整存取權，因為 Meron 需要這項權限才能連接。
+- <Strong>新增帳號</Strong>可讓你自行輸入 CalDAV 伺服器、使用者名稱與密碼。
+
+接著選擇要同步的行事曆。如果伺服器上也有任務清單，它們會顯示在同一個地方。
+
+iCloud 與 Fastmail 在這裡需要使用[應用程式專用密碼](/docs/add-account#app-passwords)，而不是一般密碼。若使用 Nextcloud 或其他自行架設的伺服器，請輸入伺服器的網址，例如 `cloud.example.com`。
+
+你可以在<Strong>同步頻率</Strong>變更帳戶的同步間隔，或選擇<Strong>立即同步</Strong>馬上更新。
+
+### 無法編輯的行事曆
+
+有些共用行事曆是唯讀的。你可以在 Meron 中查看其中的活動，但無法變更。
+
+</PostSection>
+
+<PostSection>
+
+## 選擇邀請要加入的行事曆
+
+當你接受邀請時，Meron 會將活動加入<Strong>已接受的邀請新增至</Strong>所選的行事曆。選擇已同步的行事曆，就能在其他裝置上看到這些活動。
+
+如果想在答覆前就在行事曆中看到邀請，請開啟<Strong>自動將邀請加入行事曆</Strong>。在你回覆之前，主辦人不會收到通知。
+
+關於提醒，請參閱[行事曆與任務提醒](/docs/reminders)。
+
+</PostSection>
+
+<PostSection id="contacts">
+
+## 連接通訊錄
+
+1. 開啟<Strong>聯絡人</Strong>。
+2. 開啟上方的選單，選擇<Strong>管理通訊錄…</Strong>。
+3. 選取郵件帳戶，然後選擇<Strong>尋找通訊錄</Strong>。若要使用其他伺服器，請選擇<Strong>輸入伺服器</Strong>，並輸入 CardDAV 網址、使用者名稱與密碼。
+
+如果是 Gmail 帳戶，Meron 會開啟 Google 的登入頁面，讓你連接 Google 通訊錄。
+
+</PostSection>
+
+<PostSection id="files">
+
+## 用檔案移轉活動與聯絡人
+
+你也可以不連接帳戶，直接移轉資料：
+
+- <Strong>行事曆：</Strong>在行事曆中，選擇<Strong>匯入 .ics…</Strong> 或<Strong>匯出行事曆…</Strong>。
+- <Strong>聯絡人：</Strong>在<Strong>管理通訊錄…</Strong> 中，選擇<Strong>本機通訊錄</Strong>底下的<Strong>匯入 vCard…</Strong> 或<Strong>匯出 vCard…</Strong>。沒有電子郵件地址的聯絡人會略過。
+
+</PostSection>
+
+<PostSection>
+
+## 中斷帳戶連接
+
+移除行事曆帳戶或中斷通訊錄的連接，只會從這部裝置刪除相關資料。伺服器上的所有內容都會保留。
+
+<Strong>刪除行事曆</Strong>則不同。它會從伺服器上刪除該行事曆及其中的活動，你和所有共用對象都將無法再看到它。
+
+</PostSection>
+
+<PostSection>
+
+## 如果有內容沒有同步
+
+- <Strong>找不到伺服器：</Strong>在服務商的說明頁面中查詢 CalDAV 或 CardDAV 網址，然後自行輸入。
+- <Strong>密碼遭到拒絕：</Strong>如果服務商有要求，請使用應用程式專用密碼。如果你最近變更過密碼，請在行事曆帳戶上選擇<Strong>更新密碼</Strong>。
+- <Strong>Google 要求重新連接：</Strong>選擇<Strong>重新連接</Strong>，並用同一個 Google 帳戶登入。
+- <Strong>缺少活動：</Strong>請確認已在帳戶底下選取這些活動所屬的行事曆。
+
+只留在你裝置上的活動、任務與聯絡人，都會包含在[備份](/docs/backup-sync#backup)中。
+
+</PostSection>

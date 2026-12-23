@@ -1,0 +1,96 @@
+---
+slug: "meron-0-6-9"
+version: "0.6.9"
+title: "A Meron 0.6.9 emodzsireakciókat és kiszolgálóprofilokat hoz"
+publishedAt: "2026-12-23"
+readingTime: "2 perc olvasás"
+summary: "Reagálj egy levélre bármilyen emodzsival, és nézd meg, ki reagált az egyes üzenetekre. Ha magad üzemelteted a Meront, mostantól elég egyszer hozzáadnod egy postafiókot, és használhatod asztali gépen, Androidon és böngészőben is."
+highlights:
+  - "Reagálj egy üzenetre bármilyen emodzsival, öt másodperces visszavonási lehetőséggel"
+  - "Válts az eszközödön lévő postafiókok és egy saját üzemeltetésű Meron-kiszolgáló között"
+  - "Kapj leküldéses értesítést a kiszolgálón lévő levelekről Androidon és böngészőben"
+  - "Nézd meg, mely üzeneteket továbbítottad már"
+image: "/screenshots/blog/meron-069-reactions.webp"
+releaseBadge: "Kiadás · v0.6.9"
+---
+
+<PostSection>
+
+## Amikor elég egy felfelé mutató hüvelykujj
+
+„Jöhet holnap egy gyors átnézés?” Nyisd meg Mira üzenetének menüjét, és válaszd a 👍 emodzsit. Még ha a beszélgetés tovább is halad, látni fogja, melyik kérdésre válaszoltál.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-reactions.webp"
+  darkSrc="/screenshots/blog/meron-069-reactions-dark.webp"
+  alt="Nyolc gyorsreakció és egy pluszgomb Mira üzenetén, amelyben a terv átnézésére hív, a korábbi üzeneten pedig egy felfelé mutató hüvelykujj"
+  width={2560}
+  height={1600}
+/>
+
+Asztali gépen az egérmutatót egy üzenet fölé is viheted, majd kattints az **Emodzsi küldése** gombra. Válassz a nyolc emodzsi közül, vagy a **+** gombbal keress egy másikat. Vidd az egérmutatót egy reakció fölé, hogy lásd, ki küldte.
+
+A reakciót **az üzenet minden résztvevője** megkapja. Öt másodperced van a **Visszavonás** lehetőségre, mielőtt a Meron elküldi. A Meron ugyanazt a reakcióformátumot használja, mint a Gmail. Akiknek a levelezőalkalmazása nem támogatja a reakciókat, helyette egy rövid levelet látnak.
+
+</PostSection>
+
+<PostSection>
+
+## Postafiók beállítása egyszer
+
+Add hozzá a munkahelyi postafiókodat egy stúdióban futó Meron-kiszolgálóhoz. Amikor egy új telefonon bejelentkezel erre a kiszolgálóra, a munkahelyi leveleid már ott várnak, a laptopodon elkezdett piszkozattal együtt. A személyes postafiókod külön marad a telefonon.
+
+A [meron-server](https://github.com/nonbili/meron/tree/server/v0.6.0/server) első kiadásával magadnak vagy egy csapatnak is üzemeltetheted a Meront. Mindenki a saját leveleihez jelentkezik be.
+
+A csatlakozáshoz nyisd meg asztali gépen a **Beállítások → Speciális → Profilok**, Androidon a **Beállítások → Speciális** részt. Válaszd a **Bejelentkezés Meron-kiszolgálóra** lehetőséget, és add meg a kiszolgáló címét. Bejelentkezés után a **Fiók hozzáadása** lehetőséggel adhatsz postafiókot a kiszolgálóhoz.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-profiles.webp"
+  darkSrc="/screenshots/blog/meron-069-profiles-dark.webp"
+  alt="Az asztali profilmenü, amelyben az Ez az eszköz van kiválasztva, és át lehet váltani a Studio Mail profilra"
+  width={2560}
+  height={1600}
+/>
+
+Ha asztali gépen vissza szeretnél váltani az **Ez az eszköz** profilra, kattints az oldalsávon a számítógép vagy a felhő ikonjára. Androidon koppints a profil nevére az oldalsáv tetején. iOS-en és más eszközökön nyisd meg a kiszolgáló címét egy böngészőben.
+
+<PlatformNote>A későbbi küldés és az OpenPGP a kiszolgálón lévő leveleknél még nem érhető el. A [kiszolgáló útmutatója](/docs/meron-server) bemutatja a beállítást, a Gmail- és Outlook.com-fiókok hozzáadását és a jelenlegi korlátokat.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Levélértesítések bezárt Meron mellett is
+
+Az új leveleket a kiszolgáló figyeli, így a Meron úgy tud értesíteni Androidon, hogy közben nem marad állandó értesítés a telefonodon.
+
+- **Androidon** a **Beállítások → Speciális → Kiszolgálói értesítések** résznél láthatod, hogyan jutnak el az értesítések a telefonodra. Ha az F-Droid-változatot használod, vagy a telefonodon nincsenek Google Play-szolgáltatások, telepíts egy [UnifiedPush-alkalmazást](https://unifiedpush.org/users/distributors/), például az ntfy-t.
+- **Böngészőben** engedélyezd az értesítéseket a **Beállítások → Általános** résznél, és kapcsold be az **Értesítés, ha nincs nyitott lap** beállítást. Így a böngésző az utolsó Meron-lap bezárása után is bejelentkezve marad.
+
+</PostSection>
+
+<PostSection>
+
+## Továbbítottam már azt a számlát?
+
+Mostantól az elküldött levelek átböngészése nélkül is ellenőrizheted. Keresd a nyilat az eredeti számlánál az időpont mellett. Akkor is megjelenik, ha egy másik levelezőalkalmazásban továbbítottad a számlát, amely beállítja az IMAP `$Forwarded` jelzőjét.
+
+</PostSection>
+
+<PostSection>
+
+## A 0.6.9 további újdonságai
+
+- A **Beérkező levelek** az első helyen áll a mappalistákban. Mobilon összecsukhatod a szülőmappákat, az oldalsáv **Hozzáadás** gombjával pedig intelligens mappát hozhatsz létre, fiókot adhatsz hozzá vagy kanbantáblát indíthatsz.
+- A [levelezési szabályok](/docs/mail-rules) mostantól minden olyan üzenetre lefutnak, amely akkor érkezett, amikor nem volt kapcsolatod. Korábban a Meron a legújabb 50 kivételével mindet kihagyhatta.
+- Kijavítottunk egy hibát, amely elrejthetett egy üzenetet a listából, ha az IMAP-kiszolgáló váratlan módon írta le a mellékleteit vagy a törzsét.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Szerezd be a Meron 0.6.9-et"
+  text="Töltsd le a Meront asztali gépre vagy mobilra. A Meron ingyenes és nyílt forráskódú."
+  download="Meron letöltése"
+  changelog="Változásnapló megtekintése"
+  github="GitHub-kiadások"
+/>

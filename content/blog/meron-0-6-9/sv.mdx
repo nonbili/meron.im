@@ -1,0 +1,96 @@
+---
+slug: "meron-0-6-9"
+version: "0.6.9"
+title: "Meron 0.6.9 lägger till emojireaktioner och serverprofiler"
+publishedAt: "2026-12-23"
+readingTime: "2 min läsning"
+summary: "Reagera på ett mejl med valfri emoji och se vem som har reagerat på varje meddelande. Om du driver Meron på en egen server kan du nu lägga till en brevlåda en enda gång och använda den på datorn, på Android och i webbläsaren."
+highlights:
+  - "Reagera på ett meddelande med valfri emoji, med fem sekunder att ångra dig"
+  - "Växla mellan brevlådor på din enhet och en Meron-server som du driver själv"
+  - "Få push-aviseringar om e-post på servern, på Android och i webbläsaren"
+  - "Se vilka meddelanden du redan har vidarebefordrat"
+image: "/screenshots/blog/meron-069-reactions.webp"
+releaseBadge: "Utgåva · v0.6.9"
+---
+
+<PostSection>
+
+## När en tumme upp räcker
+
+”Redo för en snabb genomgång i morgon?” Öppna menyn på Miras meddelande och välj 👍. Även om konversationen går vidare kan hon se vilken fråga du svarade på.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-reactions.webp"
+  darkSrc="/screenshots/blog/meron-069-reactions-dark.webp"
+  alt="Åtta snabbreaktioner och en plusknapp på Miras inbjudan att gå igenom designen, med en tumme upp på det tidigare meddelandet"
+  width={2560}
+  height={1600}
+/>
+
+På datorn kan du också hålla muspekaren över ett meddelande och klicka på **Reagera**. Välj en av de åtta emojierna eller **+** för att söka efter en annan. Håll muspekaren över en reaktion för att se vem som skickade den.
+
+En reaktion går till **alla i meddelandet**. Du har fem sekunder på dig att välja **Ångra** innan Meron skickar den. Meron använder samma reaktionsformat som Gmail. Personer vars e-postappar inte stöder reaktioner ser ett kort mejl i stället.
+
+</PostSection>
+
+<PostSection>
+
+## Ställ in en brevlåda en gång
+
+Lägg till din jobbrevlåda på en Meron-server i studion. När du loggar in på servern från en ny telefon finns din jobbmejl redan där, även utkastet som du började på i den bärbara datorn. Din privata brevlåda ligger kvar för sig på telefonen.
+
+Med den första versionen av [meron-server](https://github.com/nonbili/meron/tree/server/v0.6.0/server) kan du driva Meron för dig själv eller ett team. Var och en loggar in på sin egen e-post.
+
+För att ansluta öppnar du **Inställningar → Avancerat → Profiler** på datorn eller **Inställningar → Avancerat** på Android. Välj **Logga in på en Meron-server** och ange serverns adress. När du har loggat in använder du **Lägg till konto** för att lägga till en brevlåda på servern.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-profiles.webp"
+  darkSrc="/screenshots/blog/meron-069-profiles-dark.webp"
+  alt="Profilmenyn på datorn med Den här enheten vald och Studio Mail tillgänglig att växla till"
+  width={2560}
+  height={1600}
+/>
+
+För att växla tillbaka till **Den här enheten** på datorn klickar du på dator- eller molnikonen i sidofältet. På Android trycker du på profilnamnet högst upp i sidofältet. På iOS och andra enheter öppnar du serverns adress i en webbläsare.
+
+<PlatformNote>Skicka senare och OpenPGP är inte tillgängliga för e-post på servern än. [Serverguiden](/docs/meron-server) beskriver installationen, hur du lägger till Gmail- och Outlook.com-konton och vilka begränsningar som finns just nu.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Få aviseringar om e-post när Meron är stängt
+
+Servern håller koll på ny e-post, så Meron kan avisera dig på Android utan att en permanent avisering ligger kvar på telefonen.
+
+- **På Android** ser du under **Inställningar → Avancerat → Serveraviseringar** hur aviseringarna når din telefon. Om du använder F-Droid-bygget eller om telefonen saknar Google Play-tjänster installerar du en [UnifiedPush-app](https://unifiedpush.org/users/distributors/), till exempel ntfy.
+- **I webbläsaren** tillåter du aviseringar under **Inställningar → Allmänt** och slår på **Avisera när ingen flik är öppen**. Då förblir webbläsaren inloggad efter att du har stängt den sista Meron-fliken.
+
+</PostSection>
+
+<PostSection>
+
+## Har jag redan vidarebefordrat fakturan?
+
+Nu kan du kontrollera det utan att leta i Skickat. Titta efter pilen bredvid tiden på den ursprungliga fakturan. Den visas också om du vidarebefordrade fakturan i en annan e-postapp som sätter IMAP-flaggan `$Forwarded`.
+
+</PostSection>
+
+<PostSection>
+
+## Även i 0.6.9
+
+- **Inkorg** ligger först i mapplistor. På mobilen kan du fälla ihop överordnade mappar och använda **Lägg till** i sidofältet för att skapa en smart mapp, lägga till ett konto eller börja på en Kanban-tavla.
+- [E-postregler](/docs/mail-rules) körs nu på alla meddelanden som kom in medan du var frånkopplad. Tidigare kunde Meron hoppa över alla utom de 50 senaste.
+- Rättade ett fel som kunde dölja ett meddelande i listan om IMAP-servern beskrev dess bilagor eller innehåll på ett oväntat sätt.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Skaffa Meron 0.6.9"
+  text="Ladda ner Meron för dator eller mobil. Meron är gratis och har öppen källkod."
+  download="Ladda ner Meron"
+  changelog="Visa ändringslogg"
+  github="GitHub Releases"
+/>

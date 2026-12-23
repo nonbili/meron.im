@@ -1,0 +1,96 @@
+---
+slug: "meron-0-6-9"
+version: "0.6.9"
+title: "Meron 0.6.9 menghadirkan reaksi emoji dan profil server"
+publishedAt: "2026-12-23"
+readingTime: "2 mnt waktu baca"
+summary: "Beri reaksi pada email dengan emoji apa pun dan lihat siapa yang bereaksi pada setiap pesan. Jika Anda menghosting Meron sendiri, kini Anda cukup menambahkan kotak surat sekali untuk memakainya di desktop, Android, dan browser."
+highlights:
+  - "Beri reaksi pada pesan dengan emoji apa pun, dengan waktu lima detik untuk mengurungkannya"
+  - "Beralih antara kotak surat di perangkat Anda dan server Meron yang dihosting sendiri"
+  - "Dapatkan notifikasi push untuk email di server, di Android dan browser"
+  - "Lihat pesan mana yang sudah Anda teruskan"
+image: "/screenshots/blog/meron-069-reactions.webp"
+releaseBadge: "Rilis · v0.6.9"
+---
+
+<PostSection>
+
+## Saat jempol saja sudah cukup
+
+“Siap untuk tinjauan singkat besok?” Buka menu pada pesan Mira dan pilih 👍. Meskipun percakapan terus berlanjut, ia bisa melihat pertanyaan mana yang Anda jawab.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-reactions.webp"
+  darkSrc="/screenshots/blog/meron-069-reactions-dark.webp"
+  alt="Delapan reaksi cepat dan tombol plus pada ajakan Mira untuk meninjau desain, dengan reaksi jempol pada pesan sebelumnya"
+  width={2560}
+  height={1600}
+/>
+
+Di desktop, Anda juga bisa mengarahkan kursor ke pesan lalu mengeklik **Beri reaksi**. Pilih salah satu dari delapan emoji atau pilih **+** untuk mencari yang lain. Arahkan kursor ke sebuah reaksi untuk melihat siapa pengirimnya.
+
+Reaksi dikirim ke **semua orang di pesan itu**. Anda punya waktu lima detik untuk memilih **Urungkan** sebelum Meron mengirimnya. Meron memakai format reaksi yang sama dengan Gmail. Orang yang aplikasi emailnya tidak mendukung reaksi akan melihat email singkat sebagai gantinya.
+
+</PostSection>
+
+<PostSection>
+
+## Siapkan kotak surat cukup sekali
+
+Tambahkan kotak surat kerja Anda ke server Meron di studio. Saat Anda masuk ke server itu di ponsel baru, email kerja Anda sudah ada di sana, termasuk draf yang Anda mulai di laptop. Kotak surat pribadi Anda tetap terpisah di ponsel.
+
+Dengan rilis pertama [meron-server](https://github.com/nonbili/meron/tree/server/v0.6.0/server), Anda bisa menghosting Meron untuk diri sendiri atau tim. Setiap orang masuk ke emailnya masing-masing.
+
+Untuk terhubung, buka **Pengaturan → Lanjutan → Profil** di desktop atau **Pengaturan → Lanjutan** di Android. Pilih **Masuk ke server Meron** dan masukkan alamat server. Setelah masuk, gunakan **Tambah akun** untuk menambahkan kotak surat ke server.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-profiles.webp"
+  darkSrc="/screenshots/blog/meron-069-profiles-dark.webp"
+  alt="Menu profil di desktop dengan Perangkat ini terpilih dan Studio Mail tersedia sebagai pilihan lain"
+  width={2560}
+  height={1600}
+/>
+
+Untuk kembali ke **Perangkat ini** di desktop, klik ikon komputer atau awan di bilah samping. Di Android, ketuk nama profil di bagian atas bilah samping. Di iOS dan perangkat lain, buka alamat server di browser.
+
+<PlatformNote>Kirim nanti dan OpenPGP belum tersedia untuk email di server. [Panduan server](/docs/meron-server) membahas penyiapan, penambahan akun Gmail dan Outlook.com, serta keterbatasan saat ini.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Dapatkan pemberitahuan email saat Meron ditutup
+
+Server Anda memantau email baru, sehingga Meron bisa memberi tahu Anda di Android tanpa menyisakan notifikasi permanen di ponsel.
+
+- **Di Android**, periksa **Pengaturan → Lanjutan → Notifikasi server** untuk melihat bagaimana pemberitahuan sampai ke ponsel Anda. Jika Anda memakai build F-Droid atau ponsel Anda tidak memiliki layanan Google Play, pasang [aplikasi UnifiedPush](https://unifiedpush.org/users/distributors/) seperti ntfy.
+- **Di browser**, izinkan notifikasi di **Pengaturan → Umum** dan aktifkan **Beri tahu saat tidak ada tab yang terbuka**. Dengan begitu, browser tetap masuk setelah Anda menutup tab Meron terakhir.
+
+</PostSection>
+
+<PostSection>
+
+## Apakah faktur itu sudah saya teruskan?
+
+Kini Anda bisa memeriksanya tanpa membongkar email terkirim. Cari tanda panah di samping waktu pada faktur aslinya. Tanda itu juga muncul jika Anda meneruskan faktur di aplikasi email lain yang menetapkan flag IMAP `$Forwarded`.
+
+</PostSection>
+
+<PostSection>
+
+## Juga di 0.6.9
+
+- **Kotak Masuk** kini berada paling atas di daftar folder. Di ponsel, Anda bisa menciutkan folder induk dan memakai **Tambah** di bilah samping untuk membuat folder pintar, menambahkan akun, atau memulai papan Kanban.
+- [Aturan email](/docs/mail-rules) kini berjalan pada setiap pesan yang tiba saat Anda tidak terhubung. Sebelumnya, Meron bisa melewatkan semuanya kecuali 50 pesan terbaru.
+- Memperbaiki bug yang dapat menyembunyikan pesan dari daftar jika server IMAP menjelaskan lampiran atau isinya dengan cara yang tidak terduga.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Dapatkan Meron 0.6.9"
+  text="Unduh Meron untuk desktop atau seluler. Meron gratis dan bersumber terbuka."
+  download="Unduh Meron"
+  changelog="Lihat catatan perubahan"
+  github="Rilis GitHub"
+/>

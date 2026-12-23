@@ -1,0 +1,96 @@
+---
+slug: "meron-0-6-9"
+version: "0.6.9"
+title: "Meron 0.6.9 ajoute les réactions emoji et les profils de serveur"
+publishedAt: "2026-12-23"
+readingTime: "2 min de lecture"
+summary: "Réagissez à un e-mail avec l’emoji de votre choix et voyez qui a réagi à chaque message. Si vous hébergez Meron vous-même, vous pouvez désormais ajouter une boîte mail une seule fois et l’utiliser sur ordinateur, sur Android et dans un navigateur."
+highlights:
+  - "Réagir à un message avec n’importe quel emoji, avec cinq secondes pour annuler"
+  - "Passer des boîtes mail de votre appareil à celles d’un serveur Meron auto-hébergé"
+  - "Recevoir des notifications push pour le courrier du serveur, sur Android et dans un navigateur"
+  - "Voir quels messages vous avez déjà transférés"
+image: "/screenshots/blog/meron-069-reactions.webp"
+releaseBadge: "Publication · v0.6.9"
+---
+
+<PostSection>
+
+## Quand un pouce levé suffit
+
+« Prêt pour une relecture rapide demain ? » Ouvrez le menu du message de Mira et choisissez 👍. Même si la conversation se poursuit, elle voit à quelle question vous avez répondu.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-reactions.webp"
+  darkSrc="/screenshots/blog/meron-069-reactions-dark.webp"
+  alt="Huit réactions rapides et un bouton plus sur le message de Mira proposant une revue du design, avec un pouce levé sur le message précédent"
+  width={2560}
+  height={1600}
+/>
+
+Sur ordinateur, vous pouvez aussi survoler un message et cliquer sur **Réagir**. Choisissez l’un des huit emojis, ou **+** pour en chercher un autre. Survolez une réaction pour voir qui l’a envoyée.
+
+Une réaction est envoyée à **tous les participants du message**. Vous avez cinq secondes pour choisir **Annuler** avant que Meron ne l’envoie. Meron utilise le même format de réaction que Gmail. Les personnes dont l’application de messagerie ne prend pas en charge les réactions voient un court e-mail à la place.
+
+</PostSection>
+
+<PostSection>
+
+## Configurer une boîte mail une fois pour toutes
+
+Ajoutez votre boîte mail professionnelle à un serveur Meron installé au studio. Quand vous vous connectez à ce serveur depuis un nouveau téléphone, votre courrier professionnel est déjà là, y compris le brouillon commencé sur votre ordinateur portable. Votre boîte mail personnelle reste à part, sur le téléphone.
+
+Avec la première version de [meron-server](https://github.com/nonbili/meron/tree/server/v0.6.0/server), vous pouvez héberger Meron pour vous-même ou pour une équipe. Chaque personne se connecte à son propre courrier.
+
+Pour vous connecter, ouvrez **Paramètres → Avancé → Profils** sur ordinateur ou **Paramètres → Avancé** sur Android. Choisissez **Se connecter à un serveur Meron** et saisissez l’adresse du serveur. Une fois connecté, utilisez **Ajouter le compte** pour ajouter une boîte mail au serveur.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-profiles.webp"
+  darkSrc="/screenshots/blog/meron-069-profiles-dark.webp"
+  alt="Le menu des profils sur ordinateur, avec Cet appareil sélectionné et Studio Mail disponible"
+  width={2560}
+  height={1600}
+/>
+
+Pour revenir à **Cet appareil** sur ordinateur, cliquez sur l’icône d’ordinateur ou de nuage dans la barre latérale. Sur Android, touchez le nom du profil en haut de la barre latérale. Sur iOS et les autres appareils, ouvrez l’adresse du serveur dans un navigateur.
+
+<PlatformNote>L’envoi différé et OpenPGP ne sont pas encore disponibles pour le courrier du serveur. Le [guide du serveur](/docs/meron-server) explique l’installation, l’ajout de comptes Gmail et Outlook.com, et les limites actuelles.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Être averti des nouveaux e-mails même quand Meron est fermé
+
+Votre serveur surveille l’arrivée du courrier. Meron peut donc vous avertir sur Android sans laisser de notification permanente sur votre téléphone.
+
+- **Sur Android**, consultez **Paramètres → Avancé → Notifications du serveur** pour voir comment les alertes parviennent à votre téléphone. Si vous utilisez la version F-Droid ou si votre téléphone n’a pas les services Google Play, installez une [application UnifiedPush](https://unifiedpush.org/users/distributors/) comme ntfy.
+- **Dans un navigateur**, autorisez les notifications dans **Paramètres → Général** et activez **Notifier quand aucun onglet n'est ouvert**. Le navigateur reste alors connecté après la fermeture du dernier onglet Meron.
+
+</PostSection>
+
+<PostSection>
+
+## Ai-je déjà transféré cette facture ?
+
+Vous pouvez maintenant le vérifier sans fouiller dans les messages envoyés. Cherchez la flèche à côté de l’heure sur la facture d’origine. Elle apparaît aussi si vous avez transféré la facture depuis une autre application de messagerie qui définit l’indicateur IMAP `$Forwarded`.
+
+</PostSection>
+
+<PostSection>
+
+## Également dans la 0.6.9
+
+- **Boîte de réception** apparaît en premier dans les listes de dossiers. Sur mobile, vous pouvez replier les dossiers parents et utiliser **Ajouter** dans la barre latérale pour créer un dossier intelligent, ajouter un compte ou créer un tableau Kanban.
+- Les [règles de courrier](/docs/mail-rules) s’appliquent désormais à tous les messages arrivés pendant que vous étiez déconnecté. Auparavant, Meron pouvait ignorer tous les messages sauf les 50 plus récents.
+- Correction d’un bug qui pouvait masquer un message dans la liste si le serveur IMAP décrivait ses pièces jointes ou son contenu de façon inattendue.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Obtenir Meron 0.6.9"
+  text="Téléchargez Meron pour ordinateur ou mobile. Meron est gratuit et open source."
+  download="Télécharger Meron"
+  changelog="Voir le journal des modifications"
+  github="GitHub Releases"
+/>

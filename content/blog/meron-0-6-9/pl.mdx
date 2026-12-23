@@ -1,0 +1,96 @@
+---
+slug: "meron-0-6-9"
+version: "0.6.9"
+title: "Meron 0.6.9 wprowadza reakcje emoji i profile serwerów"
+publishedAt: "2026-12-23"
+readingTime: "2 min czytania"
+summary: "Zareaguj na e-mail dowolnym emoji i zobacz, kto zareagował na każdą wiadomość. Jeśli samodzielnie hostujesz Meron, możesz teraz dodać skrzynkę raz i korzystać z niej na komputerze, na Androidzie i w przeglądarce."
+highlights:
+  - "Reaguj na wiadomości dowolnym emoji i miej pięć sekund na cofnięcie"
+  - "Przełączaj się między skrzynkami na urządzeniu a własnym serwerem Meron"
+  - "Otrzymuj powiadomienia push o poczcie z serwera na Androidzie i w przeglądarce"
+  - "Sprawdzaj, które wiadomości zostały już przekazane dalej"
+image: "/screenshots/blog/meron-069-reactions.webp"
+releaseBadge: "Wydanie · v0.6.9"
+---
+
+<PostSection>
+
+## Gdy wystarczy kciuk w górę
+
+„Gotowi na szybki przegląd jutro?” Otwórz menu przy wiadomości Miry i wybierz 👍. Nawet jeśli rozmowa potoczy się dalej, Mira zobaczy, na które pytanie to odpowiedź.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-reactions.webp"
+  darkSrc="/screenshots/blog/meron-069-reactions-dark.webp"
+  alt="Osiem szybkich reakcji i przycisk plusa przy zaproszeniu Miry do przeglądu projektu, z kciukiem w górę przy wcześniejszej wiadomości"
+  width={2560}
+  height={1600}
+/>
+
+Na komputerze możesz też najechać kursorem na wiadomość i kliknąć **Zareaguj**. Wybierz jedno z ośmiu emoji albo **+**, aby wyszukać inne. Najedź kursorem na reakcję, aby zobaczyć, kto ją wysłał.
+
+Reakcja trafia do **wszystkich uczestników wiadomości**. Masz pięć sekund na wybranie **Cofnij**, zanim Meron ją wyśle. Meron używa tego samego formatu reakcji co Gmail. Osoby, których aplikacje pocztowe nie obsługują reakcji, zobaczą zamiast niej krótki e-mail.
+
+</PostSection>
+
+<PostSection>
+
+## Skonfiguruj skrzynkę raz
+
+Dodaj służbową skrzynkę do serwera Meron w studiu. Gdy zalogujesz się na ten serwer na nowym telefonie, służbowa poczta już tam będzie, razem z wersją roboczą zaczętą na laptopie. Prywatna skrzynka pozostaje osobno na telefonie.
+
+Dzięki pierwszemu wydaniu [meron-server](https://github.com/nonbili/meron/tree/server/v0.6.0/server) możesz hostować Meron dla siebie lub zespołu. Każda osoba loguje się do własnej poczty.
+
+Aby się połączyć, otwórz **Ustawienia → Zaawansowane → Profile** na komputerze lub **Ustawienia → Zaawansowane** na Androidzie. Wybierz **Zaloguj się na serwer Meron** i wpisz adres serwera. Po zalogowaniu użyj opcji **Dodaj konto**, aby dodać skrzynkę do serwera.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-profiles.webp"
+  darkSrc="/screenshots/blog/meron-069-profiles-dark.webp"
+  alt="Menu profili na komputerze z wybraną opcją To urządzenie i dostępnym do przełączenia profilem Studio Mail"
+  width={2560}
+  height={1600}
+/>
+
+Aby na komputerze wrócić do opcji **To urządzenie**, kliknij ikonę komputera lub chmury na pasku bocznym. Na Androidzie stuknij nazwę profilu u góry paska bocznego. Na iOS i innych urządzeniach otwórz adres serwera w przeglądarce.
+
+<PlatformNote>Wysyłanie później i OpenPGP nie są jeszcze dostępne dla poczty na serwerze. [Przewodnik po serwerze](/docs/meron-server) opisuje konfigurację, dodawanie kont Gmail i Outlook.com oraz obecne ograniczenia.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Powiadomienia o poczcie przy zamkniętym Meron
+
+Serwer czuwa nad nową pocztą, więc Meron może powiadamiać Cię na Androidzie bez stałego powiadomienia na telefonie.
+
+- **Na Androidzie** sprawdź w **Ustawienia → Zaawansowane → Powiadomienia z serwera**, jaką drogą powiadomienia docierają na telefon. Jeśli używasz wersji z F-Droid lub telefon nie ma Usług Google Play, zainstaluj [aplikację UnifiedPush](https://unifiedpush.org/users/distributors/), np. ntfy.
+- **W przeglądarce** zezwól na powiadomienia w **Ustawienia → Ogólne** i włącz **Powiadamiaj, gdy żadna karta nie jest otwarta**. Dzięki temu przeglądarka pozostanie zalogowana po zamknięciu ostatniej karty Meron.
+
+</PostSection>
+
+<PostSection>
+
+## Czy ta faktura została już przekazana dalej?
+
+Teraz sprawdzisz to bez przekopywania wysłanych wiadomości. Poszukaj strzałki obok godziny przy oryginalnej fakturze. Pojawia się także wtedy, gdy faktura została przekazana w innej aplikacji pocztowej, która ustawia flagę IMAP `$Forwarded`.
+
+</PostSection>
+
+<PostSection>
+
+## Również w 0.6.9
+
+- **Odebrane** są teraz na początku list folderów. Na urządzeniach mobilnych możesz zwijać foldery nadrzędne, a przyciskiem **Dodaj** na pasku bocznym utworzyć folder inteligentny, dodać konto lub założyć tablicę Kanban.
+- [Reguły poczty](/docs/mail-rules) działają teraz na każdej wiadomości, która nadeszła podczas braku połączenia. Wcześniej Meron mógł pominąć wszystkie poza 50 najnowszymi.
+- Naprawiono błąd, przez który wiadomość mogła nie pojawić się na liście, jeśli serwer IMAP opisał jej załączniki lub treść w nieoczekiwany sposób.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Pobierz Meron 0.6.9"
+  text="Pobierz Meron na komputer lub telefon. Meron jest darmowy i otwartoźródłowy."
+  download="Pobierz Meron"
+  changelog="Zobacz listę zmian"
+  github="Wydania na GitHubie"
+/>

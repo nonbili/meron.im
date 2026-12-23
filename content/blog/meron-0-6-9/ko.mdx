@@ -1,0 +1,96 @@
+---
+slug: "meron-0-6-9"
+version: "0.6.9"
+title: "Meron 0.6.9, 이모지 반응과 서버 프로필 추가"
+publishedAt: "2026-12-23"
+readingTime: "2분 분량"
+summary: "원하는 이모지로 이메일에 반응하고, 각 메시지에 누가 반응했는지 확인하세요. Meron을 직접 호스팅한다면 이제 메일함을 한 번만 추가해 데스크톱, Android, 브라우저에서 모두 사용할 수 있습니다."
+highlights:
+  - "원하는 이모지로 메시지에 반응하고 5초 안에 실행 취소"
+  - "기기에 있는 메일함과 직접 호스팅하는 Meron 서버 간 전환"
+  - "Android와 브라우저에서 서버 메일의 푸시 알림 받기"
+  - "이미 전달한 메시지 확인"
+image: "/screenshots/blog/meron-069-reactions.webp"
+releaseBadge: "릴리스 · v0.6.9"
+---
+
+<PostSection>
+
+## 엄지척 하나면 충분할 때
+
+“내일 간단히 검토할 수 있을까요?” Mira의 메시지에서 메뉴를 열고 👍를 선택하세요. 대화가 계속 이어져도 Mira는 어떤 질문에 대한 답인지 알 수 있습니다.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-reactions.webp"
+  darkSrc="/screenshots/blog/meron-069-reactions-dark.webp"
+  alt="디자인 검토를 제안하는 Mira의 메시지에 표시된 빠른 반응 8개와 더하기 버튼, 이전 메시지에 달린 엄지척"
+  width={2560}
+  height={1600}
+/>
+
+데스크톱에서는 메시지 위에 마우스를 올리고 <Strong>반응하기</Strong>를 클릭해도 됩니다. 이모지 8개 중 하나를 고르거나 <Strong>+</Strong>를 선택해 다른 이모지를 검색하세요. 반응 위에 마우스를 올리면 누가 보냈는지 볼 수 있습니다.
+
+반응은 <Strong>메시지에 포함된 모든 사람</Strong>에게 전송됩니다. Meron이 보내기 전 5초 동안 <Strong>실행 취소</Strong>를 선택할 수 있습니다. Meron은 Gmail과 같은 반응 형식을 사용합니다. 반응을 지원하지 않는 메일 앱을 쓰는 사람에게는 대신 짧은 이메일이 표시됩니다.
+
+</PostSection>
+
+<PostSection>
+
+## 메일함 설정은 한 번만
+
+스튜디오의 Meron 서버에 업무용 메일함을 추가하세요. 새 휴대전화에서 그 서버에 로그인하면 노트북에서 쓰기 시작한 초안까지 업무 메일이 이미 모두 준비되어 있습니다. 개인 메일함은 휴대전화에 따로 유지됩니다.
+
+[meron-server](https://github.com/nonbili/meron/tree/server/v0.6.0/server)의 첫 릴리스로 나만을 위해서나 팀을 위해 Meron을 호스팅할 수 있습니다. 각자 자신의 메일에 로그인합니다.
+
+연결하려면 데스크톱에서는 <Strong>설정 → 고급 → 프로필</Strong>을, Android에서는 <Strong>설정 → 고급</Strong>을 여세요. <Strong>Meron 서버에 로그인</Strong>을 선택하고 서버 주소를 입력합니다. 로그인한 다음에는 <Strong>계정 추가</Strong>로 서버에 메일함을 추가하세요.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-profiles.webp"
+  darkSrc="/screenshots/blog/meron-069-profiles-dark.webp"
+  alt="이 기기가 선택되어 있고 Studio Mail로 전환할 수 있는 데스크톱 프로필 메뉴"
+  width={2560}
+  height={1600}
+/>
+
+데스크톱에서 <Strong>이 기기</Strong>로 돌아가려면 사이드바의 컴퓨터 또는 구름 아이콘을 클릭하세요. Android에서는 사이드바 상단의 프로필 이름을 탭하세요. iOS와 그 밖의 기기에서는 브라우저에서 서버 주소를 여세요.
+
+<PlatformNote>서버 메일에서는 아직 나중에 보내기와 OpenPGP를 사용할 수 없습니다. 설치 방법, Gmail 및 Outlook.com 계정 추가, 현재 제한 사항은 [서버 가이드](/docs/meron-server)에서 확인하세요.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Meron을 닫아도 메일 알림 받기
+
+서버가 새 메일을 지켜보므로, Android에서 Meron은 휴대전화에 상시 알림을 띄워 두지 않고도 새 메일을 알려 줄 수 있습니다.
+
+- <Strong>Android에서</Strong>는 <Strong>설정 → 고급 → 서버 알림</Strong>에서 알림이 휴대전화에 어떻게 전달되는지 확인하세요. F-Droid 빌드를 사용하거나 휴대전화에 Google Play 서비스가 없다면 ntfy 같은 [UnifiedPush 앱](https://unifiedpush.org/users/distributors/)을 설치하세요.
+- <Strong>브라우저에서</Strong>는 <Strong>설정 → 일반</Strong>에서 알림을 허용하고 <Strong>탭이 열려 있지 않을 때도 알림</Strong>을 켜세요. 그러면 마지막 Meron 탭을 닫은 뒤에도 브라우저의 로그인 상태가 유지됩니다.
+
+</PostSection>
+
+<PostSection>
+
+## 그 청구서, 이미 전달했던가?
+
+이제 보낸편지함을 뒤지지 않아도 확인할 수 있습니다. 원래 청구서의 시간 옆에 화살표가 있는지 보세요. IMAP `$Forwarded` 플래그를 설정하는 다른 메일 앱에서 청구서를 전달한 경우에도 표시됩니다.
+
+</PostSection>
+
+<PostSection>
+
+## 0.6.9의 그 밖의 변경 사항
+
+- 폴더 목록에서 <Strong>받은편지함</Strong>이 맨 앞에 표시됩니다. 모바일에서는 상위 폴더를 접을 수 있고, 사이드바의 <Strong>추가</Strong>로 스마트 폴더를 만들거나 계정을 추가하거나 칸반 보드를 시작할 수 있습니다.
+- 이제 연결이 끊긴 동안 도착한 모든 메시지에 [메일 규칙](/docs/mail-rules)이 적용됩니다. 이전에는 Meron이 최신 50개를 제외한 나머지를 건너뛸 수 있었습니다.
+- IMAP 서버가 첨부 파일이나 본문을 예상치 못한 방식으로 설명할 때 메시지가 목록에서 숨겨질 수 있던 버그를 수정했습니다.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.6.9 받기"
+  text="데스크톱 또는 모바일용 Meron을 다운로드하세요. Meron은 무료 오픈소스입니다."
+  download="Meron 다운로드"
+  changelog="변경 이력 보기"
+  github="GitHub Releases"
+/>

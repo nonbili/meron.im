@@ -1,0 +1,96 @@
+---
+slug: "meron-0-6-9"
+version: "0.6.9"
+title: "Meron 0.6.9 bringt Emoji-Reaktionen und Serverprofile"
+publishedAt: "2026-12-23"
+readingTime: "2 Min. Lesezeit"
+summary: "Reagieren Sie mit einem beliebigen Emoji auf eine E-Mail und sehen Sie, wer auf welche Nachricht reagiert hat. Wenn Sie Meron selbst hosten, fügen Sie ein Postfach jetzt nur einmal hinzu und nutzen es auf dem Desktop, unter Android und im Browser."
+highlights:
+  - "Mit einem beliebigen Emoji auf eine Nachricht reagieren und es fünf Sekunden lang rückgängig machen können"
+  - "Zwischen den Postfächern auf Ihrem Gerät und einem selbst gehosteten Meron-Server wechseln"
+  - "Push-Benachrichtigungen für E-Mails auf dem Server erhalten, unter Android und im Browser"
+  - "Sehen, welche Nachrichten Sie bereits weitergeleitet haben"
+image: "/screenshots/blog/meron-069-reactions.webp"
+releaseBadge: "Release · v0.6.9"
+---
+
+<PostSection>
+
+## Wenn ein Daumen hoch genügt
+
+„Bereit für eine kurze Besprechung morgen?“ Öffnen Sie das Menü an Miras Nachricht und wählen Sie 👍. Auch wenn die Unterhaltung weitergeht, sieht sie, welche Frage Sie beantwortet haben.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-reactions.webp"
+  darkSrc="/screenshots/blog/meron-069-reactions-dark.webp"
+  alt="Acht Schnellreaktionen und eine Plus-Schaltfläche an Miras Einladung zur Designbesprechung, dazu ein Daumen hoch an der vorherigen Nachricht"
+  width={2560}
+  height={1600}
+/>
+
+Auf dem Desktop können Sie auch mit der Maus auf eine Nachricht zeigen und auf **Reagieren** klicken. Wählen Sie eines der acht Emojis oder suchen Sie über **+** nach einem anderen. Zeigen Sie auf eine Reaktion, um zu sehen, von wem sie stammt.
+
+Eine Reaktion geht an **alle Beteiligten der Nachricht**. Bevor Meron sie sendet, haben Sie fünf Sekunden Zeit, **Rückgängig** zu wählen. Meron verwendet dasselbe Reaktionsformat wie Gmail. Wer eine E-Mail-App ohne Unterstützung für Reaktionen nutzt, sieht stattdessen eine kurze E-Mail.
+
+</PostSection>
+
+<PostSection>
+
+## Ein Postfach nur einmal einrichten
+
+Fügen Sie Ihr Arbeitspostfach einem Meron-Server im Studio hinzu. Wenn Sie sich mit einem neuen Smartphone bei diesem Server anmelden, sind Ihre Arbeits-E-Mails schon da, auch der Entwurf, den Sie auf dem Laptop begonnen haben. Ihr privates Postfach bleibt davon getrennt auf dem Smartphone.
+
+Mit der ersten Version von [meron-server](https://github.com/nonbili/meron/tree/server/v0.6.0/server) können Sie Meron für sich selbst oder ein Team hosten. Jede Person meldet sich bei ihren eigenen E-Mails an.
+
+Öffnen Sie zum Verbinden **Einstellungen → Erweitert → Profile** auf dem Desktop oder **Einstellungen → Erweitert** unter Android. Wählen Sie **Bei einem Meron-Server anmelden** und geben Sie die Adresse des Servers ein. Sobald Sie angemeldet sind, fügen Sie dem Server mit **Konto hinzufügen** ein Postfach hinzu.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-profiles.webp"
+  darkSrc="/screenshots/blog/meron-069-profiles-dark.webp"
+  alt="Das Profilmenü auf dem Desktop: Dieses Gerät ist ausgewählt, Studio Mail steht zum Wechseln bereit"
+  width={2560}
+  height={1600}
+/>
+
+Um auf dem Desktop zu **Dieses Gerät** zurückzuwechseln, klicken Sie in der Seitenleiste auf das Computer- oder Wolkensymbol. Unter Android tippen Sie oben in der Seitenleiste auf den Profilnamen. Unter iOS und auf anderen Geräten öffnen Sie die Adresse des Servers im Browser.
+
+<PlatformNote>„Später senden“ und OpenPGP sind für E-Mails auf dem Server noch nicht verfügbar. Die [Serveranleitung](/docs/meron-server) beschreibt die Einrichtung, das Hinzufügen von Gmail- und Outlook.com-Konten und die aktuellen Einschränkungen.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Über neue E-Mails informiert, auch wenn Meron geschlossen ist
+
+Ihr Server achtet auf neue E-Mails. So kann Meron Sie unter Android benachrichtigen, ohne dass dauerhaft eine Benachrichtigung auf Ihrem Smartphone angezeigt wird.
+
+- **Unter Android** sehen Sie unter **Einstellungen → Erweitert → Server-Benachrichtigungen**, auf welchem Weg die Benachrichtigungen Ihr Smartphone erreichen. Wenn Sie den F-Droid-Build verwenden oder Ihrem Smartphone die Google Play-Dienste fehlen, installieren Sie eine [UnifiedPush-App](https://unifiedpush.org/users/distributors/) wie ntfy.
+- **Im Browser** erlauben Sie Benachrichtigungen unter **Einstellungen → Allgemein** und aktivieren **Benachrichtigen, wenn kein Tab offen ist**. Der Browser bleibt dann angemeldet, auch nachdem Sie den letzten Meron-Tab geschlossen haben.
+
+</PostSection>
+
+<PostSection>
+
+## Habe ich diese Rechnung schon weitergeleitet?
+
+Das sehen Sie jetzt, ohne „Gesendet“ zu durchsuchen. Achten Sie auf den Pfeil neben der Uhrzeit der ursprünglichen Rechnung. Er erscheint auch, wenn Sie die Rechnung in einer anderen E-Mail-App weitergeleitet haben, die das IMAP-Flag `$Forwarded` setzt.
+
+</PostSection>
+
+<PostSection>
+
+## Außerdem in 0.6.9
+
+- **Posteingang** steht in Ordnerlisten an erster Stelle. Auf Mobilgeräten können Sie übergeordnete Ordner einklappen und über **Hinzufügen** in der Seitenleiste einen intelligenten Ordner erstellen, ein Konto hinzufügen oder ein Kanban-Board anlegen.
+- [E-Mail-Regeln](/docs/mail-rules) werden jetzt auf jede Nachricht angewendet, die eingegangen ist, während Sie nicht verbunden waren. Bisher konnte Meron alle bis auf die neuesten 50 überspringen.
+- Ein Fehler wurde behoben, durch den eine Nachricht in der Liste fehlen konnte, wenn der IMAP-Server ihre Anhänge oder ihren Text auf unerwartete Weise beschrieb.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.6.9 herunterladen"
+  text="Laden Sie Meron für Desktop oder Mobilgeräte herunter. Meron ist kostenlos und Open Source."
+  download="Meron herunterladen"
+  changelog="Changelog ansehen"
+  github="GitHub Releases"
+/>

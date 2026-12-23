@@ -1,0 +1,96 @@
+---
+slug: "meron-0-6-9"
+version: "0.6.9"
+title: "Meron 0.6.9 新增表情符號回應與伺服器設定檔"
+publishedAt: "2026-12-23"
+readingTime: "2 分鐘閱讀"
+summary: "用任何表情符號回應郵件，並查看每封郵件有誰回應過。如果你自行架設 Meron，現在只要新增一次信箱，就能在桌面版、Android 和瀏覽器中使用。"
+highlights:
+  - "用任何表情符號回應郵件，五秒內可復原"
+  - "在裝置上的信箱與自架的 Meron 伺服器之間切換"
+  - "在 Android 和瀏覽器中接收伺服器郵件的推播通知"
+  - "查看哪些郵件已經轉寄過"
+image: "/screenshots/blog/meron-069-reactions.webp"
+releaseBadge: "發布 · v0.6.9"
+---
+
+<PostSection>
+
+## 一個讚就夠了
+
+「明天可以快速檢視一下嗎？」開啟 Mira 那封郵件的選單，選擇 👍。即使對話繼續進行，她也能看出你回答的是哪個問題。
+
+<BlogImage
+  src="/screenshots/blog/meron-069-reactions.webp"
+  darkSrc="/screenshots/blog/meron-069-reactions-dark.webp"
+  alt="Mira 邀請檢視設計的郵件上顯示八個快速表情符號和一個加號按鈕，前一封郵件上有一個讚"
+  width={2560}
+  height={1600}
+/>
+
+在桌面版中，你也可以將滑鼠停在郵件上，然後點擊<Strong>回應</Strong>。從八個表情符號中選一個，或選擇<Strong>+</Strong>搜尋其他表情符號。將滑鼠停在某個回應上，即可查看是誰傳送的。
+
+回應會傳送給<Strong>郵件中的所有人</Strong>。在 Meron 傳送之前，你有五秒可以選擇<Strong>復原</Strong>。Meron 使用與 Gmail 相同的回應格式。如果對方的郵件應用程式不支援表情符號回應，則會看到一封簡短的郵件。
+
+</PostSection>
+
+<PostSection>
+
+## 信箱只需設定一次
+
+把工作信箱新增到工作室的 Meron 伺服器。在新手機上登入該伺服器時，工作郵件已經在那裡了，包括你在筆記型電腦上開始撰寫的草稿。個人信箱則仍單獨保留在手機上。
+
+透過 [meron-server](https://github.com/nonbili/meron/tree/server/v0.6.0/server) 的首個版本，你可以為自己或團隊架設 Meron。每個人登入後看到的都是自己的郵件。
+
+若要連線，請在桌面版開啟<Strong>設定 → 進階 → 設定檔</Strong>，或在 Android 上開啟<Strong>設定 → 進階</Strong>。選擇<Strong>登入 Meron 伺服器</Strong>，然後輸入伺服器位址。登入後，使用<Strong>新增帳戶</Strong>將信箱新增到伺服器。
+
+<BlogImage
+  src="/screenshots/blog/meron-069-profiles.webp"
+  darkSrc="/screenshots/blog/meron-069-profiles-dark.webp"
+  alt="桌面版的設定檔選單，目前選取「此裝置」，可切換到 Studio Mail"
+  width={2560}
+  height={1600}
+/>
+
+若要在桌面版切換回<Strong>此裝置</Strong>，請點擊側邊欄中的電腦或雲朵圖示。在 Android 上，輕觸側邊欄頂端的設定檔名稱。在 iOS 和其他裝置上，請在瀏覽器中開啟伺服器位址。
+
+<PlatformNote>伺服器郵件目前還不支援稍後傳送和 OpenPGP。[伺服器指南](/docs/meron-server)說明如何架設伺服器、新增 Gmail 和 Outlook.com 帳戶，以及目前的限制。</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## 關閉 Meron 也能收到郵件提醒
+
+伺服器會留意新郵件，因此 Meron 可以在 Android 上提醒你，而不必在手機上保留一則常駐通知。
+
+- <Strong>在 Android 上</Strong>，前往<Strong>設定 → 進階 → 伺服器通知</Strong>，查看提醒透過什麼方式送達手機。如果你使用 F-Droid 版本，或手機沒有 Google Play 服務，請安裝 ntfy 這類 [UnifiedPush 應用程式](https://unifiedpush.org/users/distributors/)。
+- <Strong>在瀏覽器中</Strong>，前往<Strong>設定 → 一般</Strong>允許通知，並開啟<Strong>沒有開啟分頁時也通知</Strong>。這樣，關閉最後一個 Meron 分頁後，瀏覽器仍會保持登入狀態。
+
+</PostSection>
+
+<PostSection>
+
+## 那張發票我轉寄過了嗎？
+
+現在不必翻找寄件備份就能確認。看看原始發票郵件的時間旁邊有沒有箭頭。如果你是在其他會設定 IMAP `$Forwarded` 旗標的郵件應用程式中轉寄的，箭頭同樣會顯示。
+
+</PostSection>
+
+<PostSection>
+
+## 0.6.9 的其他改進
+
+- <Strong>收件匣</Strong>現在排在資料夾清單的最前面。在行動版中，你可以收合上層資料夾，並透過側邊欄中的<Strong>新增</Strong>建立智慧型資料夾、新增帳戶或建立看板。
+- [郵件規則](/docs/mail-rules)現在會處理中斷連線期間收到的每一封郵件。先前，Meron 可能只處理最新的 50 封，而略過其餘郵件。
+- 修正了一個問題：如果 IMAP 伺服器以非預期的方式描述郵件的附件或內文，該郵件可能不會顯示在清單中。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="取得 Meron 0.6.9"
+  text="下載桌面版或行動版 Meron。Meron 是一款免費且開源的軟體。"
+  download="下載 Meron"
+  changelog="檢視更新日誌"
+  github="GitHub Releases"
+/>

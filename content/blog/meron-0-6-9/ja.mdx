@@ -1,0 +1,96 @@
+---
+slug: "meron-0-6-9"
+version: "0.6.9"
+title: "Meron 0.6.9：絵文字リアクションとサーバープロファイルに対応"
+publishedAt: "2026-12-23"
+readingTime: "2分で読めます"
+summary: "好きな絵文字でメールにリアクションでき、各メッセージに誰がリアクションしたかも確認できます。Meron を自分でホストしている場合は、メールボックスを一度追加するだけで、デスクトップ、Android、ブラウザーから使えるようになりました。"
+highlights:
+  - "好きな絵文字でメッセージにリアクション（5 秒以内なら取り消し可能）"
+  - "端末上のメールボックスとセルフホストの Meron サーバーを切り替え"
+  - "サーバーのメールのプッシュ通知を Android とブラウザーで受信"
+  - "転送済みのメッセージがひと目でわかる"
+image: "/screenshots/blog/meron-069-reactions.webp"
+releaseBadge: "リリース · v0.6.9"
+---
+
+<PostSection>
+
+## 👍 だけで伝わるとき
+
+「明日、軽くレビューできますか？」Mira のメッセージのメニューを開き、👍 を選びます。会話が先に進んでも、どの質問への返事なのかが Mira に伝わります。
+
+<BlogImage
+  src="/screenshots/blog/meron-069-reactions.webp"
+  darkSrc="/screenshots/blog/meron-069-reactions-dark.webp"
+  alt="デザインレビューに誘う Mira のメッセージに表示された 8 つのクイックリアクションとプラスボタン。前のメッセージには 👍 が付いている"
+  width={2560}
+  height={1600}
+/>
+
+デスクトップでは、メッセージにマウスポインターを合わせて<Strong>リアクション</Strong>をクリックすることもできます。8 つの絵文字から選ぶか、<Strong>+</Strong>を選んでほかの絵文字を検索します。リアクションにポインターを合わせると、誰が送ったかがわかります。
+
+リアクションは<Strong>メッセージの全員</Strong>に送られます。Meron が送信するまでの 5 秒間は、<Strong>元に戻す</Strong>で取り消せます。Meron は Gmail と同じリアクション形式を使用しています。リアクションに対応していないメールアプリでは、代わりに短いメールとして表示されます。
+
+</PostSection>
+
+<PostSection>
+
+## メールボックスの設定は一度だけ
+
+スタジオの Meron サーバーに、仕事用のメールボックスを追加しましょう。新しいスマートフォンでそのサーバーにサインインすれば、仕事のメールはもう揃っています。ノートパソコンで書きかけた下書きもそのままです。個人用のメールボックスは、スマートフォン上で別に保たれます。
+
+[meron-server](https://github.com/nonbili/meron/tree/server/v0.6.0/server) の最初のリリースにより、自分用にもチーム用にも Meron をホストできるようになりました。それぞれが自分のメールにサインインします。
+
+接続するには、デスクトップでは<Strong>設定 → 詳細設定 → プロファイル</Strong>、Android では<Strong>設定 → 詳細設定</Strong>を開きます。<Strong>Meron サーバーにサインイン</Strong>を選び、サーバーのアドレスを入力します。サインインしたら、<Strong>アカウントを追加</Strong>でサーバーにメールボックスを追加できます。
+
+<BlogImage
+  src="/screenshots/blog/meron-069-profiles.webp"
+  darkSrc="/screenshots/blog/meron-069-profiles-dark.webp"
+  alt="デスクトップのプロファイルメニュー。「この端末」が選択され、Studio Mail に切り替えられる"
+  width={2560}
+  height={1600}
+/>
+
+デスクトップで<Strong>この端末</Strong>に戻すには、サイドバーのコンピューターまたは雲のアイコンをクリックします。Android では、サイドバー上部のプロファイル名をタップします。iOS などその他のデバイスでは、ブラウザーでサーバーのアドレスを開いてください。
+
+<PlatformNote>サーバーのメールでは、「後で送信」と OpenPGP はまだ利用できません。セットアップ、Gmail と Outlook.com のアカウントの追加、現在の制限については、[サーバーガイド](/docs/meron-server)をご覧ください。</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Meron を閉じていてもメールの通知が届く
+
+新着メールはサーバーが見守っているので、Android では通知を常駐させなくても Meron からお知らせできます。
+
+- <Strong>Android</Strong> では、<Strong>設定 → 詳細設定 → サーバーからの通知</Strong>で、通知がスマートフォンに届く経路を確認できます。F-Droid 版を使っている場合や、スマートフォンに Google Play 開発者サービスがない場合は、ntfy などの [UnifiedPush 対応アプリ](https://unifiedpush.org/users/distributors/)をインストールしてください。
+- <Strong>ブラウザー</Strong>では、<Strong>設定 → 一般</Strong>で通知を許可し、<Strong>タブを開いていないときも通知</Strong>をオンにします。これで、最後の Meron タブを閉じたあともブラウザーのサインイン状態が保たれます。
+
+</PostSection>
+
+<PostSection>
+
+## あの請求書、もう転送したっけ？
+
+送信済みフォルダを探さなくても確認できるようになりました。元の請求書の時刻の横に矢印があれば、転送済みです。IMAP の `$Forwarded` フラグを設定するほかのメールアプリで転送した場合にも表示されます。
+
+</PostSection>
+
+<PostSection>
+
+## 0.6.9 のその他の変更
+
+- フォルダ一覧で<Strong>受信トレイ</Strong>が先頭に表示されるようになりました。モバイルでは、親フォルダを折りたたんだり、サイドバーの<Strong>追加</Strong>からスマートフォルダーの作成、アカウントの追加、カンバンボードの作成を行ったりできます。
+- [メールルール](/docs/mail-rules)が、接続していないあいだに届いたすべてのメッセージに適用されるようになりました。以前は、最新の 50 件を除いてスキップされることがありました。
+- IMAP サーバーが添付ファイルや本文の情報を想定外の形式で返した場合に、メッセージが一覧に表示されないことがある不具合を修正しました。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.6.9 を入手"
+  text="デスクトップ版またはモバイル版の Meron をダウンロード。Meron は無料でオープンソースです。"
+  download="Meron をダウンロード"
+  changelog="更新履歴を見る"
+  github="GitHub リリース"
+/>

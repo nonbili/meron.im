@@ -1,0 +1,96 @@
+---
+slug: "meron-0-6-9"
+version: "0.6.9"
+title: "Meron 0.6.9 pievieno emocijzīmju reakcijas un serveru profilus"
+publishedAt: "2026-12-23"
+readingTime: "2 min lasīšanai"
+summary: "Reaģējiet uz e-pastu ar jebkuru emocijzīmi un redziet, kas reaģējis uz katru ziņojumu. Ja mitināt Meron paši, tagad varat pievienot pastkasti vienreiz un lietot to datorā, Android ierīcē un pārlūkā."
+highlights:
+  - "Reaģējiet uz ziņojumu ar jebkuru emocijzīmi, un piecas sekundes varat to atsaukt"
+  - "Pārslēdzieties starp pastkastēm savā ierīcē un pašmitinātu Meron serveri"
+  - "Saņemiet push paziņojumus par servera pastu Android ierīcē un pārlūkā"
+  - "Redziet, kurus ziņojumus jau esat pārsūtījuši"
+image: "/screenshots/blog/meron-069-reactions.webp"
+releaseBadge: "Laidiens · v0.6.9"
+---
+
+<PostSection>
+
+## Kad pietiek ar īkšķi uz augšu
+
+“Vai rīt esat gatavi ātrai apskatei?” Atveriet Miras ziņojuma izvēlni un izvēlieties 👍. Pat ja saruna turpinās, viņa redzēs, uz kuru jautājumu atbildējāt.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-reactions.webp"
+  darkSrc="/screenshots/blog/meron-069-reactions-dark.webp"
+  alt="Astoņas ātrās reakcijas un plusa poga pie Miras uzaicinājuma apskatīt dizainu, ar īkšķi uz augšu pie iepriekšējā ziņojuma"
+  width={2560}
+  height={1600}
+/>
+
+Datorā varat arī novietot kursoru virs ziņojuma un noklikšķināt uz **Reaģēt**. Izvēlieties vienu no astoņām emocijzīmēm vai **+**, lai sameklētu citu. Novietojiet kursoru virs reakcijas, lai redzētu, kas to nosūtījis.
+
+Reakcija tiek nosūtīta **visiem ziņojuma dalībniekiem**. Jums ir piecas sekundes, lai izvēlētos **Atsaukt**, pirms Meron to nosūta. Meron izmanto to pašu reakciju formātu, ko Gmail. Cilvēki, kuru pasta lietotnes neatbalsta reakcijas, tās vietā redz īsu e-pastu.
+
+</PostSection>
+
+<PostSection>
+
+## Iestatiet pastkasti vienreiz
+
+Pievienojiet darba pastkasti Meron serverim studijā. Kad šajā serverī pierakstīsieties no jauna tālruņa, darba pasts jau būs tur, arī melnraksts, ko sākāt rakstīt klēpjdatorā. Personīgā pastkaste paliek atsevišķi tālrunī.
+
+Ar pirmo [meron-server](https://github.com/nonbili/meron/tree/server/v0.6.0/server) laidienu varat mitināt Meron sev vai komandai. Katrs pierakstās savā pastā.
+
+Lai izveidotu savienojumu, datorā atveriet **Iestatījumi → Papildu → Profili** vai Android ierīcē **Iestatījumi → Papildu**. Izvēlieties **Pierakstīties Meron serverī** un ievadiet servera adresi. Kad esat pierakstījušies, izmantojiet **Pievienot kontu**, lai serverim pievienotu pastkasti.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-profiles.webp"
+  darkSrc="/screenshots/blog/meron-069-profiles-dark.webp"
+  alt="Profilu izvēlne datorā: atlasīta Šī ierīce, un var pārslēgties uz Studio Mail"
+  width={2560}
+  height={1600}
+/>
+
+Lai datorā pārslēgtos atpakaļ uz **Šī ierīce**, sānjoslā noklikšķiniet uz datora vai mākoņa ikonas. Android ierīcē pieskarieties profila nosaukumam sānjoslas augšdaļā. iOS un citās ierīcēs atveriet servera adresi pārlūkā.
+
+<PlatformNote>Sūtīšana vēlāk un OpenPGP servera pastam vēl nav pieejami. [Servera ceļvedī](/docs/meron-server) aprakstīta iestatīšana, Gmail un Outlook.com kontu pievienošana un pašreizējie ierobežojumi.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Saņemiet pasta paziņojumus, kad Meron ir aizvērts
+
+Jaunu pastu uzrauga serveris, tāpēc Meron var jums paziņot Android ierīcē, neatstājot tālrunī pastāvīgu paziņojumu.
+
+- **Android ierīcē** atveriet **Iestatījumi → Papildu → Servera paziņojumi**, lai redzētu, kā paziņojumi nonāk tālrunī. Ja lietojat F-Droid būvējumu vai tālrunī nav Google Play pakalpojumu, instalējiet [UnifiedPush lietotni](https://unifiedpush.org/users/distributors/), piemēram, ntfy.
+- **Pārlūkā** atļaujiet paziņojumus sadaļā **Iestatījumi → Vispārīgie** un ieslēdziet **Paziņot, ja nav atvērta neviena cilne**. Tad pārlūks paliek pierakstīts arī pēc pēdējās Meron cilnes aizvēršanas.
+
+</PostSection>
+
+<PostSection>
+
+## Vai es jau pārsūtīju to rēķinu?
+
+Tagad to var pārbaudīt, nerokoties nosūtītajās vēstulēs. Meklējiet bultiņu blakus laikam pie sākotnējā rēķina. Tā parādās arī tad, ja rēķinu pārsūtījāt citā pasta lietotnē, kas iestata IMAP karodziņu `$Forwarded`.
+
+</PostSection>
+
+<PostSection>
+
+## Vēl versijā 0.6.9
+
+- **Iesūtne** mapju sarakstos ir pirmajā vietā. Mobilajā ierīcē varat sakļaut vecākmapes un ar **Pievienot** sānjoslā izveidot viedo mapi, pievienot kontu vai sākt Kanban tāfeli.
+- [Pasta kārtulas](/docs/mail-rules) tagad tiek izpildītas visiem ziņojumiem, kas pienāca, kamēr nebija savienojuma. Iepriekš Meron varēja izlaist visus, izņemot 50 jaunākos.
+- Novērsta kļūda, kuras dēļ ziņojums varēja nebūt redzams sarakstā, ja IMAP serveris negaidītā veidā aprakstīja tā pielikumus vai saturu.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Iegūstiet Meron 0.6.9"
+  text="Lejupielādējiet Meron datoram vai mobilajai ierīcei. Meron ir bezmaksas un atvērtā koda programma."
+  download="Lejupielādēt Meron"
+  changelog="Skatīt izmaiņu žurnālu"
+  github="GitHub laidieni"
+/>

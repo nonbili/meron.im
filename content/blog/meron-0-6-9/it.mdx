@@ -1,0 +1,96 @@
+---
+slug: "meron-0-6-9"
+version: "0.6.9"
+title: "Meron 0.6.9 introduce le reazioni emoji e i profili server"
+publishedAt: "2026-12-23"
+readingTime: "2 min di lettura"
+summary: "Reagisci a un’email con qualsiasi emoji e scopri chi ha reagito a ogni messaggio. Se ospiti Meron in autonomia, ora puoi aggiungere una casella una sola volta e usarla su desktop, su Android e nel browser."
+highlights:
+  - "Reagisci a un messaggio con qualsiasi emoji, con cinque secondi per annullare"
+  - "Passa dalle caselle sul tuo dispositivo a un server Meron self-hosted e viceversa"
+  - "Ricevi notifiche push per la posta del server su Android e nel browser"
+  - "Scopri quali messaggi hai già inoltrato"
+image: "/screenshots/blog/meron-069-reactions.webp"
+releaseBadge: "Rilascio · v0.6.9"
+---
+
+<PostSection>
+
+## Quando basta un pollice in su
+
+«Tutto pronto per una revisione veloce domani?» Apri il menu del messaggio di Mira e scegli 👍. Anche se la conversazione va avanti, lei può vedere a quale domanda hai risposto.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-reactions.webp"
+  darkSrc="/screenshots/blog/meron-069-reactions-dark.webp"
+  alt="Otto reazioni rapide e un pulsante più sull’invito di Mira a rivedere il design, con un pollice in su sul messaggio precedente"
+  width={2560}
+  height={1600}
+/>
+
+Su desktop puoi anche passare il mouse su un messaggio e fare clic su **Reagisci**. Scegli una delle otto emoji oppure seleziona **+** per cercarne un’altra. Passa il mouse su una reazione per vedere chi l’ha inviata.
+
+La reazione arriva a **tutti i partecipanti al messaggio**. Hai cinque secondi per scegliere **Annulla** prima che Meron la invii. Meron usa lo stesso formato di reazione di Gmail. Chi usa un’app di posta che non supporta le reazioni vede invece una breve email.
+
+</PostSection>
+
+<PostSection>
+
+## Configura una casella una volta sola
+
+Aggiungi la tua casella di lavoro a un server Meron in studio. Quando accedi a quel server da un nuovo telefono, la posta di lavoro è già lì, compresa la bozza iniziata sul portatile. La tua casella personale resta separata, sul telefono.
+
+Con la prima versione di [meron-server](https://github.com/nonbili/meron/tree/server/v0.6.0/server) puoi ospitare Meron per te o per un team. Ogni persona accede alla propria posta.
+
+Per collegarti, apri **Impostazioni → Avanzate → Profili** su desktop o **Impostazioni → Avanzate** su Android. Scegli **Accedi a un server Meron** e inserisci l’indirizzo del server. Dopo l’accesso, usa **Aggiungi account** per aggiungere una casella al server.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-profiles.webp"
+  darkSrc="/screenshots/blog/meron-069-profiles-dark.webp"
+  alt="Il menu dei profili su desktop con Questo dispositivo selezionato e Studio Mail disponibile per il passaggio"
+  width={2560}
+  height={1600}
+/>
+
+Per tornare a **Questo dispositivo** su desktop, fai clic sull’icona del computer o della nuvola nella barra laterale. Su Android, tocca il nome del profilo in cima alla barra laterale. Su iOS e altri dispositivi, apri l’indirizzo del server in un browser.
+
+<PlatformNote>L’invio posticipato e OpenPGP non sono ancora disponibili per la posta del server. La [guida al server](/docs/meron-server) spiega la configurazione, come aggiungere account Gmail e Outlook.com e i limiti attuali.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Ricevi avvisi di posta anche con Meron chiuso
+
+Il server controlla l’arrivo di nuova posta, così Meron può avvisarti su Android senza lasciare una notifica permanente sul telefono.
+
+- **Su Android**, controlla **Impostazioni → Avanzate → Notifiche del server** per vedere come gli avvisi raggiungono il telefono. Se usi la versione F-Droid o il telefono non ha Google Play Services, installa un’[app UnifiedPush](https://unifiedpush.org/users/distributors/) come ntfy.
+- **Nel browser**, consenti le notifiche in **Impostazioni → Generale** e attiva **Notifica quando nessuna scheda è aperta**. In questo modo il browser resta connesso anche dopo la chiusura dell’ultima scheda di Meron.
+
+</PostSection>
+
+<PostSection>
+
+## Ho già inoltrato quella fattura?
+
+Ora puoi controllare senza frugare tra gli Inviati. Cerca la freccia accanto all’ora sulla fattura originale. Compare anche se hai inoltrato la fattura da un’altra app di posta che imposta il flag IMAP `$Forwarded`.
+
+</PostSection>
+
+<PostSection>
+
+## Inoltre in 0.6.9
+
+- **Posta in arrivo** è al primo posto negli elenchi di cartelle. Su mobile puoi comprimere le cartelle principali e usare **Aggiungi** nella barra laterale per creare una cartella smart, aggiungere un account o iniziare una bacheca Kanban.
+- Le [regole di posta](/docs/mail-rules) ora vengono applicate a tutti i messaggi arrivati mentre eri offline. In precedenza Meron poteva saltarli tutti tranne i 50 più recenti.
+- Corretto un bug che poteva nascondere un messaggio dall’elenco se il server IMAP ne descriveva gli allegati o il corpo in modo inatteso.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Scarica Meron 0.6.9"
+  text="Scarica Meron per desktop o mobile. Meron è gratuito e open source."
+  download="Scarica Meron"
+  changelog="Vedi il changelog"
+  github="GitHub Releases"
+/>

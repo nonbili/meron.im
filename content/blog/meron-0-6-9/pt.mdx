@@ -1,0 +1,96 @@
+---
+slug: "meron-0-6-9"
+version: "0.6.9"
+title: "O Meron 0.6.9 traz reações com emojis e perfis de servidor"
+publishedAt: "2026-12-23"
+readingTime: "2 min de leitura"
+summary: "Reaja a um e-mail com qualquer emoji e veja quem reagiu a cada mensagem. Se aloja o Meron por conta própria, pode agora adicionar uma caixa de correio uma só vez e usá-la no computador, no Android e no navegador."
+highlights:
+  - "Reagir a uma mensagem com qualquer emoji, com cinco segundos para desfazer"
+  - "Alternar entre as caixas de correio do seu dispositivo e um servidor Meron alojado por si"
+  - "Receber notificações push do correio do servidor no Android e no navegador"
+  - "Ver que mensagens já encaminhou"
+image: "/screenshots/blog/meron-069-reactions.webp"
+releaseBadge: "Lançamento · v0.6.9"
+---
+
+<PostSection>
+
+## Quando basta um polegar para cima
+
+“Tudo pronto para uma revisão rápida amanhã?” Abra o menu da mensagem da Mira e escolha 👍. Mesmo que a conversa avance, ela consegue ver a que pergunta respondeu.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-reactions.webp"
+  darkSrc="/screenshots/blog/meron-069-reactions-dark.webp"
+  alt="Oito reações rápidas e um botão de mais no convite da Mira para rever o design, com um polegar para cima na mensagem anterior"
+  width={2560}
+  height={1600}
+/>
+
+No computador, também pode passar o rato sobre uma mensagem e clicar em **Reagir**. Escolha um dos oito emojis ou selecione **+** para procurar outro. Passe o rato sobre uma reação para ver quem a enviou.
+
+Uma reação é enviada a **todos os participantes da mensagem**. Tem cinco segundos para escolher **Desfazer** antes de o Meron a enviar. O Meron usa o mesmo formato de reações do Gmail. As pessoas cujas aplicações de correio não suportam reações veem um pequeno e-mail em vez disso.
+
+</PostSection>
+
+<PostSection>
+
+## Configure uma caixa de correio uma só vez
+
+Adicione a sua caixa de correio de trabalho a um servidor Meron no estúdio. Quando iniciar sessão nesse servidor num telemóvel novo, o seu correio de trabalho já lá está, incluindo o rascunho que começou no portátil. A sua caixa de correio pessoal continua à parte, no telemóvel.
+
+Com a primeira versão do [meron-server](https://github.com/nonbili/meron/tree/server/v0.6.0/server), pode alojar o Meron para si ou para uma equipa. Cada pessoa inicia sessão no seu próprio correio.
+
+Para se ligar, abra **Definições → Avançado → Perfis** no computador ou **Definições → Avançado** no Android. Escolha **Iniciar sessão num servidor Meron** e introduza o endereço do servidor. Depois de iniciar sessão, use **Adicionar conta** para adicionar uma caixa de correio ao servidor.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-profiles.webp"
+  darkSrc="/screenshots/blog/meron-069-profiles-dark.webp"
+  alt="O menu de perfis no computador com Este dispositivo selecionado e Studio Mail disponível para alternar"
+  width={2560}
+  height={1600}
+/>
+
+Para voltar a **Este dispositivo** no computador, clique no ícone de computador ou de nuvem na barra lateral. No Android, toque no nome do perfil no topo da barra lateral. No iOS e noutros dispositivos, abra o endereço do servidor num navegador.
+
+<PlatformNote>O envio agendado e o OpenPGP ainda não estão disponíveis para o correio do servidor. O [guia do servidor](/docs/meron-server) explica a configuração, como adicionar contas do Gmail e do Outlook.com e as limitações atuais.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Receba alertas de correio com o Meron fechado
+
+O seu servidor está atento a novo correio, por isso o Meron pode avisá-lo no Android sem deixar uma notificação permanente no telemóvel.
+
+- **No Android**, consulte **Definições → Avançado → Notificações do servidor** para ver como os alertas chegam ao seu telemóvel. Se usa a versão do F-Droid ou o seu telemóvel não tem os serviços do Google Play, instale uma [aplicação UnifiedPush](https://unifiedpush.org/users/distributors/), como o ntfy.
+- **No navegador**, permita as notificações em **Definições → Geral** e ative **Notificar quando nenhum separador estiver aberto**. Assim, o navegador mantém a sessão iniciada depois de fechar o último separador do Meron.
+
+</PostSection>
+
+<PostSection>
+
+## Já encaminhei aquela fatura?
+
+Agora pode verificar sem vasculhar os Enviados. Procure a seta ao lado da hora na fatura original. Também aparece se encaminhou a fatura noutra aplicação de correio que defina o sinalizador IMAP `$Forwarded`.
+
+</PostSection>
+
+<PostSection>
+
+## Também na versão 0.6.9
+
+- **Caixa de entrada** surge em primeiro lugar nas listas de pastas. No telemóvel, pode recolher as pastas principais e usar **Adicionar** na barra lateral para criar uma pasta inteligente, adicionar uma conta ou iniciar um quadro Kanban.
+- As [regras de correio](/docs/mail-rules) são agora aplicadas a todas as mensagens que chegaram enquanto estava desligado. Antes, o Meron podia ignorar todas exceto as 50 mais recentes.
+- Corrigido um erro que podia ocultar uma mensagem da lista se o servidor IMAP descrevesse os anexos ou o corpo de forma inesperada.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Obtenha o Meron 0.6.9"
+  text="Descarregue o Meron para computador ou telemóvel. O Meron é gratuito e de código aberto."
+  download="Descarregar Meron"
+  changelog="Ver histórico de versões"
+  github="GitHub Releases"
+/>

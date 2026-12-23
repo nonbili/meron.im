@@ -1,0 +1,96 @@
+---
+slug: "meron-0-6-9"
+version: "0.6.9"
+title: "Meron 0.6.9 voegt emoji-reacties en serverprofielen toe"
+publishedAt: "2026-12-23"
+readingTime: "2 min leestijd"
+summary: "Reageer met elke gewenste emoji op een e-mail en zie wie op elk bericht heeft gereageerd. Host je Meron zelf, dan voeg je een mailbox nu één keer toe en gebruik je die op de desktop, op Android en in een browser."
+highlights:
+  - "Reageer met elke gewenste emoji op een bericht, met vijf seconden bedenktijd"
+  - "Wissel tussen mailboxen op je apparaat en een zelfgehoste Meron-server"
+  - "Ontvang pushmeldingen voor e-mail op de server, op Android en in een browser"
+  - "Zie welke berichten je al hebt doorgestuurd"
+image: "/screenshots/blog/meron-069-reactions.webp"
+releaseBadge: "Release · v0.6.9"
+---
+
+<PostSection>
+
+## Als een duim omhoog genoeg is
+
+‘Klaar voor een korte review morgen?’ Open het menu bij het bericht van Mira en kies 👍. Ook als het gesprek verdergaat, kan ze zien welke vraag je hebt beantwoord.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-reactions.webp"
+  darkSrc="/screenshots/blog/meron-069-reactions-dark.webp"
+  alt="Acht snelle reacties en een plusknop bij Mira’s uitnodiging om het ontwerp te bekijken, met een duim omhoog bij het eerdere bericht"
+  width={2560}
+  height={1600}
+/>
+
+Op de desktop kun je ook een bericht aanwijzen en op **Reageren met emoji** klikken. Kies een van de acht emoji’s of kies **+** om een andere te zoeken. Wijs een reactie aan om te zien wie die heeft gestuurd.
+
+Een reactie gaat naar **iedereen in het bericht**. Je hebt vijf seconden om **Ongedaan maken** te kiezen voordat Meron de reactie verstuurt. Meron gebruikt dezelfde indeling voor reacties als Gmail. Mensen met een mailapp die geen reacties ondersteunt, zien in plaats daarvan een kort e-mailbericht.
+
+</PostSection>
+
+<PostSection>
+
+## Stel een mailbox één keer in
+
+Voeg je werkmailbox toe aan een Meron-server in de studio. Als je op een nieuwe telefoon op die server inlogt, staat je werkmail er al, inclusief het concept dat je op je laptop bent begonnen. Je privémailbox blijft apart op de telefoon staan.
+
+Met de eerste release van [meron-server](https://github.com/nonbili/meron/tree/server/v0.6.0/server) kun je Meron hosten voor jezelf of voor een team. Iedereen logt in op de eigen e-mail.
+
+Open om verbinding te maken **Instellingen → Geavanceerd → Profielen** op de desktop of **Instellingen → Geavanceerd** op Android. Kies **Inloggen op een Meron-server** en voer het adres van de server in. Als je bent ingelogd, voeg je met **Account toevoegen** een mailbox aan de server toe.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-profiles.webp"
+  darkSrc="/screenshots/blog/meron-069-profiles-dark.webp"
+  alt="Het profielmenu op de desktop, met Dit apparaat geselecteerd en Studio Mail beschikbaar om naar te wisselen"
+  width={2560}
+  height={1600}
+/>
+
+Klik op de desktop op het computer- of wolkpictogram in de zijbalk om terug te gaan naar **Dit apparaat**. Tik op Android op de profielnaam boven aan de zijbalk. Open op iOS en andere apparaten het adres van de server in een browser.
+
+<PlatformNote>Later verzenden en OpenPGP zijn nog niet beschikbaar voor e-mail op de server. In de [serverhandleiding](/docs/meron-server) lees je over de installatie, het toevoegen van Gmail- en Outlook.com-accounts en de huidige beperkingen.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Krijg meldingen van e-mail als Meron gesloten is
+
+Je server let op nieuwe e-mail, zodat Meron je op Android kan waarschuwen zonder een permanente melding op je telefoon.
+
+- **Op Android** zie je bij **Instellingen → Geavanceerd → Servermeldingen** hoe meldingen je telefoon bereiken. Gebruik je de F-Droid-build of heeft je telefoon geen Google Play-services, installeer dan een [UnifiedPush-app](https://unifiedpush.org/users/distributors/) zoals ntfy.
+- **In een browser** sta je meldingen toe in **Instellingen → Algemeen** en zet je **Melden als er geen tabblad open is** aan. De browser blijft dan ingelogd nadat je het laatste Meron-tabblad hebt gesloten.
+
+</PostSection>
+
+<PostSection>
+
+## Had ik die factuur al doorgestuurd?
+
+Dat zie je nu zonder in Verzonden te hoeven zoeken. Let op de pijl naast de tijd bij de oorspronkelijke factuur. Die verschijnt ook als je de factuur hebt doorgestuurd in een andere mailapp die de IMAP-vlag `$Forwarded` instelt.
+
+</PostSection>
+
+<PostSection>
+
+## Verder in 0.6.9
+
+- **Postvak IN** staat bovenaan in mappenlijsten. Op mobiel kun je bovenliggende mappen inklappen en met **Toevoegen** in de zijbalk een slimme map maken, een account toevoegen of een Kanban-bord beginnen.
+- [Mailregels](/docs/mail-rules) worden nu toegepast op elk bericht dat binnenkwam terwijl je geen verbinding had. Voorheen kon Meron alles behalve de nieuwste 50 overslaan.
+- Een fout verholpen waardoor een bericht uit de lijst kon verdwijnen als de IMAP-server de bijlagen of de inhoud ervan op een onverwachte manier beschreef.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Download Meron 0.6.9"
+  text="Download Meron voor desktop of mobiel. Meron is gratis en open source."
+  download="Meron downloaden"
+  changelog="Bekijk changelog"
+  github="GitHub-releases"
+/>

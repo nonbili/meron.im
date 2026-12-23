@@ -1,0 +1,96 @@
+---
+slug: "meron-0-6-9"
+version: "0.6.9"
+title: "Meron 0.6.9, emoji tepkileri ve sunucu profilleri getiriyor"
+publishedAt: "2026-12-23"
+readingTime: "2 dk okuma süresi"
+summary: "Bir e-postaya istediğiniz emojiyle tepki verin ve her iletiye kimin tepki verdiğini görün. Meron'u kendiniz barındırıyorsanız artık bir posta kutusunu bir kez ekleyip masaüstünde, Android'de ve tarayıcıda kullanabilirsiniz."
+highlights:
+  - "Bir iletiye istediğiniz emojiyle tepki verin, geri almak için beş saniyeniz olsun"
+  - "Cihazınızdaki posta kutuları ile kendi barındırdığınız Meron sunucusu arasında geçiş yapın"
+  - "Sunucudaki postalar için Android'de ve tarayıcıda anlık bildirim alın"
+  - "Hangi iletileri zaten ilettiğinizi görün"
+image: "/screenshots/blog/meron-069-reactions.webp"
+releaseBadge: "Sürüm · v0.6.9"
+---
+
+<PostSection>
+
+## Bir başparmak yettiğinde
+
+“Yarın hızlı bir inceleme için hazır mısınız?” Mira'nın iletisindeki menüyü açın ve 👍 seçin. Konuşma ilerlese bile hangi soruyu yanıtladığınızı görebilir.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-reactions.webp"
+  darkSrc="/screenshots/blog/meron-069-reactions-dark.webp"
+  alt="Mira'nın tasarımı inceleme davetinde sekiz hızlı tepki ve bir artı düğmesi, önceki iletide ise bir başparmak yukarı tepkisi"
+  width={2560}
+  height={1600}
+/>
+
+Masaüstünde fare imlecini bir iletinin üzerine getirip **Tepki ver** düğmesine de tıklayabilirsiniz. Sekiz emojiden birini seçin veya başka birini aramak için **+** düğmesini kullanın. Kimin gönderdiğini görmek için imleci bir tepkinin üzerine getirin.
+
+Tepki, **iletideki herkese** gider. Meron göndermeden önce **Geri al** seçeneğini kullanmak için beş saniyeniz vardır. Meron, Gmail ile aynı tepki biçimini kullanır. Posta uygulaması tepkileri desteklemeyen kişiler bunun yerine kısa bir e-posta görür.
+
+</PostSection>
+
+<PostSection>
+
+## Posta kutusunu bir kez ayarlayın
+
+İş posta kutunuzu stüdyodaki bir Meron sunucusuna ekleyin. Yeni bir telefonda bu sunucuda oturum açtığınızda, dizüstü bilgisayarınızda başladığınız taslak dahil iş postalarınız zaten oradadır. Kişisel posta kutunuz telefonda ayrı kalır.
+
+[meron-server](https://github.com/nonbili/meron/tree/server/v0.6.0/server) projesinin ilk sürümüyle Meron'u kendiniz veya bir ekip için barındırabilirsiniz. Herkes kendi postasında oturum açar.
+
+Bağlanmak için masaüstünde **Ayarlar → Gelişmiş → Profiller**, Android'de **Ayarlar → Gelişmiş** yolunu açın. **Bir Meron sunucusunda oturum aç** seçeneğini seçip sunucunun adresini girin. Oturum açtıktan sonra sunucuya posta kutusu eklemek için **Hesap ekle** seçeneğini kullanın.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-profiles.webp"
+  darkSrc="/screenshots/blog/meron-069-profiles-dark.webp"
+  alt="Bu cihaz seçiliyken ve Studio Mail geçiş için hazırken masaüstü profil menüsü"
+  width={2560}
+  height={1600}
+/>
+
+Masaüstünde **Bu cihaz** profiline dönmek için kenar çubuğundaki bilgisayar veya bulut simgesine tıklayın. Android'de kenar çubuğunun üst kısmındaki profil adına dokunun. iOS'ta ve diğer cihazlarda sunucunun adresini bir tarayıcıda açın.
+
+<PlatformNote>Daha sonra gönderme ve OpenPGP, sunucudaki postalar için henüz kullanılamıyor. [Sunucu kılavuzu](/docs/meron-server) kurulumu, Gmail ve Outlook.com hesaplarını eklemeyi ve mevcut sınırlamaları anlatır.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Meron kapalıyken de posta bildirimi alın
+
+Yeni postaları sunucunuz izler. Böylece Meron, telefonunuzda kalıcı bir bildirim bırakmadan sizi Android'de haberdar edebilir.
+
+- **Android'de**, bildirimlerin telefonunuza nasıl ulaştığını görmek için **Ayarlar → Gelişmiş → Sunucu bildirimleri** bölümüne bakın. F-Droid derlemesini kullanıyorsanız veya telefonunuzda Google Play Hizmetleri yoksa ntfy gibi bir [UnifiedPush uygulaması](https://unifiedpush.org/users/distributors/) yükleyin.
+- **Tarayıcıda**, **Ayarlar → Genel** bölümünde bildirimlere izin verin ve **Açık sekme yokken bildir** seçeneğini açın. Böylece son Meron sekmesini kapattıktan sonra da tarayıcının oturumu açık kalır.
+
+</PostSection>
+
+<PostSection>
+
+## O faturayı zaten iletmiş miydim?
+
+Artık gönderilmiş postaları karıştırmadan kontrol edebilirsiniz. Asıl faturada saatin yanındaki oka bakın. Faturayı IMAP `$Forwarded` bayrağını ayarlayan başka bir posta uygulamasında ilettiyseniz de görünür.
+
+</PostSection>
+
+<PostSection>
+
+## 0.6.9'da ayrıca
+
+- **Gelen Kutusu** klasör listelerinde ilk sırada yer alıyor. Mobilde üst klasörleri daraltabilir, kenar çubuğundaki **Ekle** düğmesiyle akıllı klasör oluşturabilir, hesap ekleyebilir veya Kanban panosu başlatabilirsiniz.
+- [Posta kuralları](/docs/mail-rules) artık bağlantınız yokken gelen her iletide çalışıyor. Önceden Meron, en yeni 50 ileti dışındakilerin tümünü atlayabiliyordu.
+- IMAP sunucusu bir iletinin eklerini veya gövdesini beklenmedik biçimde tanımladığında iletinin listede görünmemesine yol açabilen bir hata düzeltildi.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.6.9'u Edinin"
+  text="Masaüstü veya mobil için Meron'u indirin. Meron ücretsiz ve açık kaynaklıdır."
+  download="Meron'u İndir"
+  changelog="Değişiklik Günlüğünü Gör"
+  github="GitHub Sürümleri"
+/>

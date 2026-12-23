@@ -1,0 +1,96 @@
+---
+slug: "meron-0-6-9"
+version: "0.6.9"
+title: "Meron 0.6.9 toob emoji-reaktsioonid ja serveriprofiilid"
+publishedAt: "2026-12-23"
+readingTime: "2 min lugemist"
+summary: "Reageeri kirjale mis tahes emojiga ja vaata, kes on igale kirjale reageerinud. Kui majutad Meroni ise, saad nüüd postkasti lisada ühe korra ja kasutada seda arvutis, Androidis ja brauseris."
+highlights:
+  - "Reageeri kirjale mis tahes emojiga ja võta see viie sekundi jooksul soovi korral tagasi"
+  - "Vaheta oma seadme postkastide ja enda majutatud Meroni serveri vahel"
+  - "Saa serveri kirjade kohta tõuketeavitusi Androidis ja brauseris"
+  - "Vaata, millised kirjad oled juba edastanud"
+image: "/screenshots/blog/meron-069-reactions.webp"
+releaseBadge: "Väljalase · v0.6.9"
+---
+
+<PostSection>
+
+## Kui piisab püstisest pöidlast
+
+„Kas homme sobib kiire ülevaatus?“ Ava Mira kirja menüü ja vali 👍. Isegi kui vestlus läheb edasi, näeb ta, millisele küsimusele sa vastasid.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-reactions.webp"
+  darkSrc="/screenshots/blog/meron-069-reactions-dark.webp"
+  alt="Kaheksa kiirreaktsiooni ja plussnupp Mira kirjal, milles ta kutsub kujundust üle vaatama, ning püstine pöial varasemal kirjal"
+  width={2560}
+  height={1600}
+/>
+
+Arvutis võid ka kursori kirja kohale viia ja klõpsata **Reageeri**. Vali üks kaheksast emojist või vajuta **+**, et otsida mõnda teist. Vii kursor reaktsiooni kohale, et näha, kes selle saatis.
+
+Reaktsioon läheb **kõigile kirja osalistele**. Sul on viis sekundit, et valida **Võta tagasi**, enne kui Meron selle saadab. Meron kasutab sama reaktsioonivormingut nagu Gmail. Need, kelle e-postirakendus reaktsioone ei toeta, näevad selle asemel lühikest kirja.
+
+</PostSection>
+
+<PostSection>
+
+## Seadista postkast üks kord
+
+Lisa oma tööpostkast stuudios asuvasse Meroni serverisse. Kui logid uues telefonis sellesse serverisse sisse, on töökirjad juba olemas, ka mustand, mida sülearvutis alustasid. Isiklik postkast jääb telefonis eraldi.
+
+[meron-serveri](https://github.com/nonbili/meron/tree/server/v0.6.0/server) esimese väljalaskega saad Meroni majutada endale või oma meeskonnale. Igaüks logib sisse oma kirjade juurde.
+
+Ühendamiseks ava arvutis **Seaded → Täpsemad → Profiilid** või Androidis **Seaded → Täpsemad**. Vali **Logi sisse Meroni serverisse** ja sisesta serveri aadress. Kui oled sisse loginud, vali **Lisa konto**, et lisada serverisse postkast.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-profiles.webp"
+  darkSrc="/screenshots/blog/meron-069-profiles-dark.webp"
+  alt="Arvuti profiilimenüü, kus on valitud See seade ja saab vahetada profiilile Studio Mail"
+  width={2560}
+  height={1600}
+/>
+
+Et minna arvutis tagasi valikule **See seade**, klõpsa külgribal arvuti- või pilveikooni. Androidis puuduta külgriba ülaosas profiili nime. iOS-is ja muudes seadmetes ava serveri aadress brauseris.
+
+<PlatformNote>Hiljem saatmine ja OpenPGP pole serveri kirjade jaoks veel saadaval. [Serveri juhend](/docs/meron-server) käsitleb seadistamist, Gmaili ja Outlook.com-i kontode lisamist ning praegusi piiranguid.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Saa kirjadest teada ka siis, kui Meron on suletud
+
+Server jälgib uusi kirju, nii et Meron saab sind Androidis teavitada, ilma et telefoni jääks püsiv teavitus.
+
+- **Androidis** vaata **Seaded → Täpsemad → Serveri teavitused**, et näha, kuidas teavitused telefoni jõuavad. Kui kasutad F-Droidi järku või telefonis pole Google Play teenuseid, paigalda [UnifiedPushi rakendus](https://unifiedpush.org/users/distributors/), näiteks ntfy.
+- **Brauseris** luba teavitused jaotises **Seaded → Üldine** ja lülita sisse **Teavita, kui ükski vaheleht pole avatud**. Nii jääb brauser sisselogituks ka pärast viimase Meroni vahelehe sulgemist.
+
+</PostSection>
+
+<PostSection>
+
+## Kas ma juba edastasin selle arve?
+
+Nüüd saad seda kontrollida ilma saadetud kirjades tuhnimata. Otsi algse arve juures kellaaja kõrvalt noolt. See ilmub ka siis, kui edastasid arve mõnes teises e-postirakenduses, mis määrab IMAP-i lipu `$Forwarded`.
+
+</PostSection>
+
+<PostSection>
+
+## Veel versioonis 0.6.9
+
+- **Postkast** on kaustaloendites esimene. Mobiilis saad ülemkaustu ahendada ning külgriba nupuga **Lisa** luua nutika kausta, lisada konto või alustada kanban-stendi.
+- [E-posti reeglid](/docs/mail-rules) rakenduvad nüüd kõigile kirjadele, mis saabusid ajal, mil ühendus puudus. Varem võis Meron kõik peale 50 uusima vahele jätta.
+- Parandatud viga, mis võis kirja loendist peita, kui IMAP-server kirjeldas selle manuseid või sisu ootamatul viisil.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Hangi Meron 0.6.9"
+  text="Laadi alla Meron töölaua- või mobiiliseadmele. Meron on tasuta ja avatud lähtekoodiga."
+  download="Laadi alla Meron"
+  changelog="Vaata muudatuste logi"
+  github="GitHubi väljalasked"
+/>

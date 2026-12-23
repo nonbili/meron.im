@@ -1,0 +1,96 @@
+---
+slug: "meron-0-6-9"
+version: "0.6.9"
+title: "Meron 0.6.9 thêm biểu cảm emoji và hồ sơ máy chủ"
+publishedAt: "2026-12-23"
+readingTime: "2 phút đọc"
+summary: "Bày tỏ cảm xúc với email bằng bất kỳ emoji nào và xem ai đã bày tỏ cảm xúc với từng thư. Nếu tự vận hành Meron, giờ đây bạn chỉ cần thêm hộp thư một lần để dùng trên máy tính, Android và trong trình duyệt."
+highlights:
+  - "Bày tỏ cảm xúc với thư bằng bất kỳ emoji nào, có năm giây để hoàn tác"
+  - "Chuyển đổi giữa các hộp thư trên thiết bị và máy chủ Meron tự vận hành"
+  - "Nhận thông báo đẩy cho thư trên máy chủ, trên Android và trong trình duyệt"
+  - "Biết những thư nào bạn đã chuyển tiếp"
+image: "/screenshots/blog/meron-069-reactions.webp"
+releaseBadge: "Phát hành · v0.6.9"
+---
+
+<PostSection>
+
+## Khi một ngón cái là đủ
+
+“Mai mình xem lại nhanh nhé?” Mở menu trên thư của Mira và chọn 👍. Dù cuộc trò chuyện có tiếp diễn, cô ấy vẫn thấy bạn đã trả lời câu hỏi nào.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-reactions.webp"
+  darkSrc="/screenshots/blog/meron-069-reactions-dark.webp"
+  alt="Tám biểu cảm nhanh và nút dấu cộng trên lời mời xem lại thiết kế của Mira, cùng một ngón cái giơ lên ở thư trước đó"
+  width={2560}
+  height={1600}
+/>
+
+Trên máy tính, bạn cũng có thể di chuột lên một thư rồi nhấp vào **Bày tỏ cảm xúc**. Chọn một trong tám emoji hoặc chọn **+** để tìm emoji khác. Di chuột lên một biểu cảm để xem ai đã gửi.
+
+Biểu cảm được gửi đến **tất cả mọi người trong thư**. Bạn có năm giây để chọn **Hoàn tác** trước khi Meron gửi đi. Meron dùng cùng định dạng biểu cảm với Gmail. Những người dùng ứng dụng thư không hỗ trợ biểu cảm sẽ thấy một email ngắn thay thế.
+
+</PostSection>
+
+<PostSection>
+
+## Thiết lập hộp thư chỉ một lần
+
+Thêm hộp thư công việc vào một máy chủ Meron ở studio. Khi bạn đăng nhập vào máy chủ đó trên điện thoại mới, thư công việc đã có sẵn, kể cả bản nháp bạn viết dở trên laptop. Hộp thư cá nhân vẫn tách riêng trên điện thoại.
+
+Với bản phát hành đầu tiên của [meron-server](https://github.com/nonbili/meron/tree/server/v0.6.0/server), bạn có thể vận hành Meron cho riêng mình hoặc cho cả nhóm. Mỗi người đăng nhập vào thư của riêng mình.
+
+Để kết nối, mở **Thiết lập → Nâng cao → Hồ sơ** trên máy tính hoặc **Thiết lập → Nâng cao** trên Android. Chọn **Đăng nhập vào máy chủ Meron** và nhập địa chỉ máy chủ. Sau khi đăng nhập, dùng **Thêm tài khoản** để thêm hộp thư vào máy chủ.
+
+<BlogImage
+  src="/screenshots/blog/meron-069-profiles.webp"
+  darkSrc="/screenshots/blog/meron-069-profiles-dark.webp"
+  alt="Menu hồ sơ trên máy tính với Thiết bị này đang được chọn và có thể chuyển sang Studio Mail"
+  width={2560}
+  height={1600}
+/>
+
+Để quay lại **Thiết bị này** trên máy tính, nhấp vào biểu tượng máy tính hoặc đám mây ở thanh bên. Trên Android, chạm vào tên hồ sơ ở đầu thanh bên. Trên iOS và các thiết bị khác, mở địa chỉ máy chủ trong trình duyệt.
+
+<PlatformNote>Gửi sau và OpenPGP chưa dùng được với thư trên máy chủ. [Hướng dẫn về máy chủ](/docs/meron-server) trình bày cách thiết lập, cách thêm tài khoản Gmail và Outlook.com cùng những hạn chế hiện tại.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Nhận thông báo thư khi Meron đã đóng
+
+Máy chủ theo dõi thư mới, nên Meron có thể báo cho bạn trên Android mà không cần giữ một thông báo thường trực trên điện thoại.
+
+- **Trên Android**, xem **Thiết lập → Nâng cao → Thông báo từ máy chủ** để biết thông báo đến điện thoại bằng cách nào. Nếu bạn dùng bản dựng F-Droid hoặc điện thoại không có Dịch vụ Google Play, hãy cài một [ứng dụng UnifiedPush](https://unifiedpush.org/users/distributors/) như ntfy.
+- **Trong trình duyệt**, cho phép thông báo ở **Thiết lập → Chung** và bật **Thông báo khi không có thẻ nào mở**. Nhờ vậy, trình duyệt vẫn giữ đăng nhập sau khi bạn đóng thẻ Meron cuối cùng.
+
+</PostSection>
+
+<PostSection>
+
+## Mình đã chuyển tiếp hóa đơn đó chưa nhỉ?
+
+Giờ bạn có thể kiểm tra mà không cần lục tìm trong thư đã gửi. Hãy tìm mũi tên bên cạnh thời gian trên hóa đơn gốc. Mũi tên cũng xuất hiện nếu bạn đã chuyển tiếp hóa đơn bằng một ứng dụng thư khác có đặt cờ IMAP `$Forwarded`.
+
+</PostSection>
+
+<PostSection>
+
+## Các thay đổi khác trong 0.6.9
+
+- **Hộp thư đến** đứng đầu trong danh sách thư mục. Trên di động, bạn có thể thu gọn thư mục cha và dùng **Thêm** ở thanh bên để tạo thư mục thông minh, thêm tài khoản hoặc bắt đầu một bảng Kanban.
+- [Quy tắc thư](/docs/mail-rules) giờ áp dụng cho mọi thư đến trong lúc bạn mất kết nối. Trước đây, Meron có thể bỏ qua tất cả trừ 50 thư mới nhất.
+- Sửa lỗi có thể khiến một thư bị ẩn khỏi danh sách nếu máy chủ IMAP mô tả tệp đính kèm hoặc nội dung của thư theo cách không ngờ tới.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Tải Meron 0.6.9"
+  text="Tải Meron cho máy tính hoặc di động. Meron hoàn toàn miễn phí và là mã nguồn mở."
+  download="Tải Meron"
+  changelog="Xem nhật ký thay đổi"
+  github="Bản phát hành GitHub"
+/>

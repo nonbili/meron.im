@@ -1,0 +1,147 @@
+---
+title: "Bir Meron sunucusunda oturum açın"
+summary: "Bir Meron sunucusunun sizin için tuttuğu e-postaları Android'de, masaüstünde veya tarayıcıda okuyun."
+section: "Kendi sunucunuz"
+order: 2
+---
+
+<PostSection>
+
+Meron sunucusu, üzerinde oturum açan kişilerin posta kutularını tutar ve e-postalarını onlar için senkronize eder. Meron uygulamasından bir sunucuda oturum açtığınızda sunucudaki e-postalar uygulamada açılır; uygulamanın kendisinin senkronize ettiği posta kutuları ise olduğu gibi kalır. İkisi arasında istediğiniz zaman geçiş yapabilirsiniz.
+
+Sunucu; bir aile, küçük bir ekip veya Meron'u kendine ait bir bilgisayarda çalıştıran herkes için uygundur: Oraya eklediğiniz posta kutuları sunucuda bir kez senkronize edilir ve oturum açtığınız her cihaz aynı e-postaları ve taslakları gösterir.
+
+<PlatformNote>Android ve masaüstü uygulamalarında, 0.6.9 sürümünden itibaren bir sunucuda oturum açılabilir. Diğer tüm cihazlarda sunucunun adresini bir web tarayıcısında açın.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Oturum açın
+
+1. **Ayarlar**'ı, ardından **Gelişmiş** bölümünü açın. Masaüstünde burada ayrıca **Profiller**'i seçin.
+2. **Bir Meron sunucusunda oturum aç** seçeneğini belirleyin.
+3. Sunucunun adresini girin (örneğin `https://mail.example.org`) ve **Devam**'ı seçin.
+4. Sunucunun hangisini istediğine bağlı olarak kullanıcı adınızı veya e-posta adresinizi, ardından şifrenizi girin.
+5. İsterseniz sunucuya uygulamada görünecek bir **Ad** verin. Sunucu yöneticisinin seçtiği adı, böyle bir ad yoksa sunucunun adresini kullanmak için bu alanı boş bırakın.
+6. **Oturum aç**'ı seçin.
+
+Uygulama, sunucudaki e-postalarla açılır. Oraya bir posta kutusu eklemek için, cihazınızdaki bir posta kutusunda yapacağınız gibi **Hesap ekle**'yi seçin. Android'de zaten bir hesabınız varsa bu seçenek, kenar çubuğundaki **Ekle** menüsündedir. Posta kutusunu cihazınız değil, sunucu tutar. Posta kutularının hangi e-posta sunucularında olabileceğine sunucunun yöneticisi karar verir: yalnızca kendi sunucularında veya herhangi birinde.
+
+Her cihaz kendine ait bir anahtarla oturum açar; bu nedenle bir cihazda oturumu kapatmak diğerlerindeki oturumları kapatmaz ve şifreniz cihazda saklanmaz.
+
+Web tarayıcısında sunucunun adresini açın ve orada oturum açın. Posta kutularını tarayıcıda da ekleyebilir, yeniden bağlayabilir ve kaldırabilirsiniz.
+
+</PostSection>
+
+<PostSection>
+
+## Gmail veya Outlook posta kutusu ekleyin
+
+Herhangi bir e-posta sunucusundaki posta kutularına izin veren bir sunucuda, Google'da veya Microsoft'ta oturum açarak Gmail ya da Outlook.com posta kutusu ekleyebilirsiniz:
+
+1. **Hesap ekle**'yi, ardından Gmail'i veya Outlook'u seçin.
+2. Açılan tarayıcıda oturum açın ve Meron'un e-postalarınıza erişmesine izin verin.
+3. Android ve masaüstü uygulamalarında posta kutusunu ekleme işlemini bundan sonra sunucu tamamlar. Android'de tarayıcı sizi Meron'a geri götürür.
+
+Meron'u web tarayıcısında kullanıyorsanız bir adım daha vardır. Erişime izin verdikten sonra tarayıcı `http://127.0.0.1` ile başlayan bir adrese gider ve bir hata sayfası gösterir. Bu beklenen bir durumdur. Adres çubuğundaki adresin tamamını kopyalayıp Meron'daki iletişim kutusuna yapıştırın.
+
+Sunucu, posta kutusunun oturum bilgilerini saklar ve süresi doldukça yeniler. Google veya Microsoft şifreniz hiçbir zaman sunucuya ya da uygulamaya ulaşmaz. Örneğin şifrenizi değiştirdikten sonra yeniden oturum açmak için posta kutusunun ayarlarını açın ve **Yeniden bağlan**'ı seçin.
+
+Android'de tarayıcıdan döndükten hemen sonra posta kutusu eklenemezse **Hesap ekle** adımından yeniden başlayın. Pil Tasarrufu, tarayıcıdan dönülürken uygulamayı kısa bir süre çevrimdışı tutabilir.
+
+</PostSection>
+
+<PostSection>
+
+## Yeni e-postalardan haberdar olun
+
+### Android'de
+
+Sunucu, yeni e-postaları telefonunuza anlık bildirim olarak iletebilir; böylece Meron açık değilken bile, uygulamanın arka planda uyanık kalmasına gerek olmadan haberdar olursunuz. **Ayarlar** › **Gelişmiş** bölümündeki **Sunucu bildirimleri** güncel durumu gösterir:
+
+- **… üzerinden iletiliyor**: Bildirimler, adı belirtilen uygulama üzerinden açıktır.
+- **Yeni postalardan haberdar olmak için ntfy gibi bir anlık bildirim uygulaması yükleyin**: Telefonun anlık bildirim almasının bir yolu yoktur. Meron'un çoğu derlemesi, anlık bildirimleri Google Play Hizmetleri üzerinden kendiliğinden alır. F-Droid derlemesi ve Google Play Hizmetleri olmayan telefonlar için ntfy gibi bir [UnifiedPush](https://unifiedpush.org/users/distributors/) uygulaması gerekir. Bir tane yükleyin, ardından Meron'u yeniden açın.
+- **Birden fazla anlık bildirim uygulaması yüklü**: Birini seçmek için dokunun.
+- **Meron bildirimleri kapalı**: Bildirimleri Android ayarlarında açmak için dokunun.
+- **Henüz … üzerinden bağlanılmadı**: Sunucu bu telefonu henüz kabul etmemiştir. Yeniden denemek için dokunun.
+
+Bildirimde gönderen, konu ve iletinin başlangıcı görünür. Bildirim, sunucuda yalnızca sizin telefonunuz için şifrelenir; bu nedenle aradaki anlık bildirim hizmeti onu okuyamaz.
+
+### Masaüstünde
+
+Masaüstü uygulaması, çalışırken ve ilgili sunucu açıkken o sunucudaki yeni e-postaları size bildirir. Bir sunucu açıkken bilgisayarınızdaki posta kutularına gelen yeni e-postalar için de bildirim almaya devam edersiniz.
+
+### Web tarayıcısında
+
+**Ayarlar** › **Genel** bölümünde bildirimlere izin verin. Bir Meron sekmesi açıkken yeni e-postalar tarayıcı bildirimi olarak görünür. Hiçbir sekme açık değilken de bildirim almak için **Açık sekme yokken bildir** ayarını da açın: Sunucu bu durumda yeni e-postaları telefona yaptığı gibi tarayıcıya da anlık bildirim olarak iletir ve ayar açık olduğu sürece o tarayıcıdaki oturumu açık tutar. Her ikisini de sonlandırmak için ayarı veya oturumu kapatın.
+
+### Sunucunun bildirimler için sakladıkları
+
+Sunucu, hiçbir cihazınızda oturum açık değilken posta kutularınızı denetleyebilmek için bunların şifrelerinin ve oturum bilgilerinin, sunucu yöneticisinin anahtarıyla açılabilen bir kopyasını saklar. Bildirimler için kayıtlı hiçbir telefonunuz veya tarayıcınız kalmadığında bu kopyayı siler: Bunun için her birinde bildirimleri kapatın veya oradaki oturumu kapatın.
+
+</PostSection>
+
+<PostSection>
+
+## Cihazınız ile sunucu arasında geçiş yapın
+
+Bir sunucuda oturum açtıktan sonra yan gezinme bölümünden geçiş yapabilirsiniz:
+
+- **Android'de** yan gezinme bölümünün üst kısmı neyin açık olduğunu gösterir: telefonunuzdaki posta kutuları için **Meron** veya sunucunun adı. Geçiş yapmak için buraya dokunun.
+- **Masaüstünde** yan gezinme bölümündeki bilgisayar veya bulut simgesine tıklayın, ardından **Bu cihaz**'ı veya bir sunucuyu seçin. Geçiş yaptığınızda ayrı ileti ve ileti oluşturma pencereleri kapanır.
+
+Cihazınız ve her sunucu, tema ve Kanban panoları gibi kendi ayarlarını tutar. Bir sunucuda, Android ve masaüstü uygulamalarının tema ve dil gibi ortak ayarları, o sunucuda oturum açmış tüm cihazlarınız arasında paylaşılır.
+
+</PostSection>
+
+<PostSection>
+
+## Düzenleyin, yeniden oturum açın veya oturumu kapatın
+
+**Ayarlar** › **Gelişmiş** bölümünü, masaüstünde ayrıca **Profiller**'i açın. Sunucunun yanındaki kalem simgesi **Sunucuyu düzenle** penceresini açar:
+
+- **Ad**: Uygulamanın sunucu için kullandığı adı değiştirin. Sunucunun kendi adına dönmek için bu alanı temizleyin, ardından **Kaydet**'i seçin.
+- **Sunucu adresi** ve **Kullanıcı adı**: Sunucu yeni bir adrese taşındıysa veya orada başka bir hesap kullanmak istiyorsanız bunları değiştirin ve şifrenizi girin. Profil, ayarlarını ve Kanban panolarını korur.
+- **Parola**: Oturumunuzun açık kalması için boş bırakın. Yeniden oturum açmak için şifrenizi girin.
+
+**Oturumu kapat**, bu cihazdaki oturumu kapatır. E-postalarınız sunucuda kalır. Bu seçenek Android'de **Sunucuyu düzenle** penceresindedir. Masaüstünde ise kalem simgesinin yanındaki düğmedir.
+
+Sunucu, örneğin şifreniz değiştiği veya yönetici hesabınızı kaldırdığı için cihazınızdaki oturumu kapatırsa uygulama cihazınızdaki posta kutularına döner ve size bunu bildirir. Sunucu, aynı ayarlarda **Oturum kapatıldı** olarak görünür. Android'de sunucuya dokunun. Masaüstünde yanındaki **Oturum aç** düğmesine tıklayın. Şifrenizi girin; kaldığınız yere dönersiniz.
+
+</PostSection>
+
+<PostSection>
+
+## Henüz çalışmayanlar
+
+Aşağıdakiler sunucudaki e-postalar için kullanılamaz:
+
+- **Daha sonra gönder**.
+- Şifreli e-posta (OpenPGP).
+- RSS akışları.
+- WebDAV veya paylaşılan bir klasör üzerinden cihazlar arasında senkronizasyon. Sunucu zaten cihazlarınızı eşit durumda tutar.
+- Yapay zekâ araçları için erişim (MCP).
+
+Birkaç sınırlama daha vardır:
+
+- Android widget'ları yalnızca telefonunuzdaki posta kutularını kapsar.
+- Uygulamalar, kendinden imzalı sertifika kullanan bir sunucuya bağlanamaz. Let's Encrypt gibi bir otoriteden alınmış sertifikası olan bir adres kullanın.
+- Sunucuya eklenen Outlook posta kutularında profil resmi görünmez.
+
+</PostSection>
+
+<PostSection>
+
+## Sunucu çalıştırın
+
+Sunucunun kurulumu, oturum açma seçenekleri ve kullanıcılarının hangi e-posta sunucularındaki posta kutularını ekleyebileceği [sunucunun README dosyasında](https://github.com/nonbili/meron/tree/main/server) anlatılır. Sunucuyu çalıştırmanın iki yolu vardır; ikisi de README'nin `deploy` klasöründedir:
+
+- **Kapsayıcıda**: `compose.yaml`, yayımlanan `ghcr.io/nonbili/meron-server` imajını amd64 ve arm64 üzerinde çalıştırır. Docker 28 veya üzeri ya da Podman gerekir.
+- **systemd hizmeti olarak**: `meron-server.service`, sunucuyu kendine ait bir kullanıcıyla çalıştırır; sistemin geri kalanı sunucu için salt okunurdur.
+
+Uygulamaların sunucunuz için göstereceği adı seçmek üzere `MERON_SERVER_NAME` değişkenini ayarlayın. Bildirimler için herhangi bir kurulum gerekmez. Anlık bildirimleri kapatmak için `MERON_SERVER_BACKGROUND=off` ayarını kullanın; bu durumda sunucu, bildirimler için hiç kimsenin posta kutusu şifrelerinin kopyasını da saklamaz.
+
+Linux'ta her kullanıcının e-postaları, yalnızca o kullanıcının dosyalarına erişebilen bir işlemde çalışır. Sunucuyu HTTPS arkasında tutun; veri klasörünü ve ana anahtarını ayrı ayrı yedekleyin: Anahtar olmadan veriler açılamaz. Yedekleme, geri yükleme ve yükseltme adımları README'de yer alır.
+
+</PostSection>

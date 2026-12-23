@@ -1,0 +1,147 @@
+---
+title: "Iniciar sesión en un servidor Meron"
+summary: "Lee el correo que un servidor Meron guarda para ti, en Android, en el escritorio o en un navegador."
+section: "Autoalojamiento"
+order: 2
+---
+
+<PostSection>
+
+Un servidor Meron guarda los buzones de las personas que inician sesión en él y sincroniza su correo por ellas. Inicia sesión en uno desde la aplicación Meron y su correo se abrirá en ella, mientras que los buzones que sincroniza la propia aplicación se quedan como están. Puedes cambiar entre ambos en cualquier momento.
+
+Un servidor es adecuado para un hogar, un equipo pequeño o cualquiera que ejecute Meron en un ordenador propio: los buzones que añades en él se sincronizan una sola vez, en el servidor, y todos los dispositivos desde los que inicias sesión muestran el mismo correo y los mismos borradores.
+
+<PlatformNote>El inicio de sesión en un servidor funciona en las aplicaciones de Android y de escritorio a partir de la versión 0.6.9. En cualquier otro dispositivo, abre la dirección del servidor en un navegador web.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Iniciar sesión
+
+1. Abre **Ajustes** y luego **Avanzado**. En el escritorio, elige además **Perfiles** ahí.
+2. Elige **Iniciar sesión en un servidor Meron**.
+3. Introduce la dirección del servidor, por ejemplo `https://mail.example.org`, y elige **Continuar**.
+4. Introduce tu nombre de usuario o tu dirección de correo, según lo que pida el servidor, y tu contraseña.
+5. Si quieres, ponle al servidor un **Nombre** para mostrarlo en la aplicación. Déjalo vacío para usar el nombre que eligió el administrador del servidor o, si no hay ninguno, su dirección.
+6. Elige **Iniciar sesión**.
+
+La aplicación se abre con el correo del servidor. Para añadir un buzón en él, elige **Añadir cuenta**, igual que harías con un buzón en tu dispositivo. En Android, si ya tienes una cuenta, esa opción está en **Añadir**, en la barra lateral. El buzón lo guarda el servidor, no tu dispositivo. Su administrador decide en qué servidores de correo pueden estar los buzones: solo en los suyos o en cualquiera.
+
+Cada dispositivo inicia sesión con su propia clave, así que cerrar sesión en uno no la cierra en los demás, y tu contraseña no se guarda en el dispositivo.
+
+En un navegador web, abre la dirección del servidor e inicia sesión ahí. En el navegador también puedes añadir, reconectar y eliminar buzones.
+
+</PostSection>
+
+<PostSection>
+
+## Añadir un buzón de Gmail u Outlook
+
+En un servidor que permite buzones de cualquier servidor de correo, puedes añadir un buzón de Gmail u Outlook.com iniciando sesión en Google o Microsoft:
+
+1. Elige **Añadir cuenta** y luego Gmail u Outlook.
+2. Inicia sesión en el navegador que se abre y permite que Meron acceda a tu correo.
+3. En las aplicaciones de Android y de escritorio, el servidor termina entonces de añadir el buzón. En Android, el navegador te lleva de vuelta a Meron.
+
+Si usas Meron en un navegador web, hay un paso más. Después de permitir el acceso, el navegador va a una dirección que empieza por `http://127.0.0.1` y muestra una página de error. Es lo esperado. Copia la dirección completa de la barra de direcciones y pégala en el cuadro de diálogo de Meron.
+
+El servidor guarda la autorización de acceso al buzón y la renueva cuando caduca. Tu contraseña de Google o Microsoft nunca llega al servidor ni a la aplicación. Para volver a iniciar sesión, por ejemplo después de cambiar la contraseña, abre los ajustes del buzón y elige **Reconectar**.
+
+Si en Android falla la adición del buzón justo después de volver del navegador, empieza de nuevo desde **Añadir cuenta**. Ahorro de batería puede mantener la aplicación sin conexión por un momento al volver del navegador.
+
+</PostSection>
+
+<PostSection>
+
+## Recibir avisos de correo nuevo
+
+### En Android
+
+Un servidor puede enviar el correo nuevo a tu teléfono mediante notificaciones push, así que recibes avisos aunque Meron no esté abierto y sin que la aplicación siga activa en segundo plano. En **Ajustes** › **Avanzado**, **Notificaciones del servidor** muestra cómo está la situación:
+
+- **Llegan a través de …**: las notificaciones están activadas, a través de la aplicación indicada.
+- **Instala una app de push, como ntfy, para recibir avisos de correo nuevo**: el teléfono no tiene forma de recibir notificaciones push. La mayoría de las versiones de Meron usan para ello los servicios de Google Play por sí solas. La versión de F-Droid y los teléfonos sin los servicios de Google Play necesitan una aplicación de [UnifiedPush](https://unifiedpush.org/users/distributors/), como ntfy. Instala una y vuelve a abrir Meron.
+- **Hay varias apps de push instaladas**: toca el aviso para elegir una.
+- **Las notificaciones de Meron están desactivadas**: toca el aviso para activarlas en los ajustes de Android.
+- **Aún sin conexión a través de …**: el servidor todavía no ha aceptado este teléfono. Toca el aviso para volver a intentarlo.
+
+La notificación muestra el remitente, el asunto y el principio del mensaje. Se cifra en el servidor solo para tu teléfono, así que el servicio push intermedio no puede leerla.
+
+### En el escritorio
+
+La aplicación de escritorio te avisa del correo nuevo de un servidor mientras está en ejecución con ese servidor abierto. Mientras hay un servidor abierto, sigues recibiendo avisos del correo nuevo de los buzones de tu ordenador.
+
+### En un navegador web
+
+Permite las notificaciones en **Ajustes** › **General**. Mientras haya una pestaña de Meron abierta, el correo nuevo aparece como notificación del navegador. Para recibir avisos sin ninguna pestaña abierta, activa también **Notificar cuando no haya ninguna pestaña abierta**: el servidor envía entonces el correo nuevo al navegador mediante notificaciones push, igual que a un teléfono, y mantiene la sesión de ese navegador iniciada mientras la opción esté activada. Desactívala o cierra sesión para poner fin a ambas cosas.
+
+### Qué guarda el servidor para las notificaciones
+
+Para consultar tus buzones mientras ninguno de tus dispositivos tiene la sesión iniciada, el servidor guarda una copia de sus contraseñas y autorizaciones de acceso que se puede descifrar con la clave de su administrador. Elimina esa copia cuando ya no queda ningún teléfono ni navegador tuyo registrado para recibir notificaciones: desactívalas en cada uno o cierra sesión en ellos.
+
+</PostSection>
+
+<PostSection>
+
+## Cambiar entre tu dispositivo y un servidor
+
+Cuando has iniciado sesión en un servidor, puedes cambiar desde la navegación lateral:
+
+- **En Android**, la parte superior de la navegación lateral muestra lo que está abierto: **Meron** para los buzones de tu teléfono, o el nombre del servidor. Tócalo para cambiar.
+- **En el escritorio**, haz clic en el icono de ordenador o de nube de la navegación lateral y elige **Este dispositivo** o un servidor. Las ventanas independientes de mensajes y de redacción se cierran al cambiar.
+
+Tu dispositivo y cada servidor conservan sus propios ajustes, como el tema y los tableros Kanban. En un servidor, los ajustes que tienen en común las aplicaciones de Android y de escritorio, como el tema y el idioma, se comparten entre todos tus dispositivos con sesión iniciada en él.
+
+</PostSection>
+
+<PostSection>
+
+## Editar, volver a iniciar sesión o cerrarla
+
+Abre **Ajustes** › **Avanzado** y, en el escritorio, **Perfiles**. El lápiz junto a un servidor abre **Editar servidor**:
+
+- **Nombre**: cambia cómo llama la aplicación al servidor. Bórralo para volver al nombre propio del servidor y luego elige **Guardar**.
+- **Dirección del servidor** y **Nombre de usuario**: si el servidor se ha trasladado a otra dirección, o quieres usar otra cuenta en él, cámbialos e introduce tu contraseña. El perfil conserva sus ajustes y sus tableros Kanban.
+- **Contraseña**: déjala vacía para mantener la sesión iniciada. Introdúcela para volver a iniciar sesión.
+
+**Cerrar sesión** cierra la sesión de este dispositivo. Tu correo permanece en el servidor. En Android, está en **Editar servidor**. En el escritorio, es el botón situado junto al lápiz.
+
+Si el servidor cierra la sesión de tu dispositivo, por ejemplo porque tu contraseña cambió o el administrador eliminó tu cuenta, la aplicación vuelve a los buzones de tu dispositivo y te avisa. El servidor muestra **Sesión cerrada** en esos mismos ajustes. En Android, tócalo. En el escritorio, haz clic en el botón **Iniciar sesión** que hay a su lado. Introduce tu contraseña y volverás a donde estabas.
+
+</PostSection>
+
+<PostSection>
+
+## Lo que aún no funciona
+
+Estas funciones no están disponibles para el correo de un servidor:
+
+- **Programar envío**.
+- Correo cifrado (OpenPGP).
+- Canales RSS.
+- Sincronización entre dispositivos mediante WebDAV o una carpeta compartida. El servidor ya mantiene tus dispositivos sincronizados.
+- Acceso para herramientas de IA (MCP).
+
+Hay algunas limitaciones más:
+
+- Los widgets de Android solo abarcan los buzones de tu teléfono.
+- Las aplicaciones no pueden conectarse a un servidor con un certificado autofirmado. Usa una dirección con un certificado de una autoridad como Let's Encrypt.
+- Los buzones de Outlook añadidos en un servidor no muestran foto de perfil.
+
+</PostSection>
+
+<PostSection>
+
+## Poner en marcha un servidor
+
+La configuración de un servidor, sus opciones de inicio de sesión y los servidores de correo en los que sus usuarios pueden añadir buzones se explican en el [README del servidor](https://github.com/nonbili/meron/tree/main/server). Hay dos formas de ejecutarlo, ambas en la carpeta `deploy` del README:
+
+- **En un contenedor**: `compose.yaml` ejecuta la imagen publicada, `ghcr.io/nonbili/meron-server`, para amd64 y arm64. Necesita Docker 28 o posterior, o Podman.
+- **Como servicio de systemd**: `meron-server.service` ejecuta el servidor con un usuario propio, para el que el resto del sistema es de solo lectura.
+
+Define `MERON_SERVER_NAME` para elegir el nombre que las aplicaciones muestran para tu servidor. Las notificaciones no requieren ninguna configuración. Para desactivar las notificaciones push, define `MERON_SERVER_BACKGROUND=off`; con ello, el servidor tampoco guarda para ellas ninguna copia de las contraseñas de los buzones de nadie.
+
+En Linux, el correo de cada usuario se gestiona en un proceso que solo puede acceder a los archivos de ese usuario. Mantén el servidor detrás de HTTPS y haz copias de seguridad de su carpeta de datos y de su clave maestra por separado: sin la clave, los datos no se pueden abrir. El README incluye los pasos para hacer copias de seguridad, restaurarlas y actualizar.
+
+</PostSection>

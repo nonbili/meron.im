@@ -1,0 +1,147 @@
+---
+title: "Bei einem Meron-Server anmelden"
+summary: "Lesen Sie E-Mails, die ein Meron-Server für Sie bereithält: unter Android, auf dem Desktop oder im Browser."
+section: "Self-Hosting"
+order: 2
+---
+
+<PostSection>
+
+Ein Meron-Server verwaltet Postfächer für die Personen, die sich bei ihm anmelden, und synchronisiert ihre E-Mails für sie. Wenn Sie sich in der Meron-App bei einem Server anmelden, öffnen sich dessen E-Mails in der App. Die Postfächer, die die App selbst synchronisiert, bleiben unverändert. Sie können jederzeit zwischen beiden wechseln.
+
+Ein Server eignet sich für einen Haushalt, ein kleines Team oder alle, die Meron auf einem eigenen Computer betreiben: Postfächer, die Sie dort hinzufügen, werden einmal auf dem Server synchronisiert, und jedes Gerät, auf dem Sie sich anmelden, zeigt dieselben E-Mails und Entwürfe.
+
+<PlatformNote>Die Anmeldung bei einem Server funktioniert in der Android- und der Desktop-App ab Version 0.6.9. Auf allen anderen Geräten öffnen Sie die Adresse des Servers in einem Webbrowser.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Anmelden
+
+1. Öffnen Sie **Einstellungen** und dann **Erweitert**. Auf dem Desktop wählen Sie dort zusätzlich **Profile**.
+2. Wählen Sie **Bei einem Meron-Server anmelden**.
+3. Geben Sie die Adresse des Servers ein, zum Beispiel `https://mail.example.org`, und wählen Sie **Weiter**.
+4. Geben Sie Ihren Benutzernamen oder Ihre E-Mail-Adresse ein, je nachdem, wonach der Server fragt, und dazu Ihr Passwort.
+5. Geben Sie dem Server bei Bedarf unter **Name** einen Namen, der in der App angezeigt wird. Wenn Sie das Feld leer lassen, wird der Name verwendet, den der Administrator des Servers gewählt hat, oder die Adresse, falls es keinen gibt.
+6. Wählen Sie **Anmelden**.
+
+Die App öffnet sich mit den E-Mails des Servers. Um dort ein Postfach hinzuzufügen, wählen Sie **Konto hinzufügen**, wie bei einem Postfach auf Ihrem Gerät. Unter Android finden Sie das in der Seitenleiste unter **Hinzufügen**, sobald Sie ein Konto haben. Das Postfach liegt dann auf dem Server, nicht auf Ihrem Gerät. Der Administrator des Servers legt fest, auf welchen Mailservern Postfächer liegen dürfen: nur auf seinen eigenen oder auf beliebigen.
+
+Jedes Gerät meldet sich mit einem eigenen Schlüssel an. Wenn Sie sich auf einem Gerät abmelden, bleiben die anderen daher angemeldet, und Ihr Passwort wird nicht auf dem Gerät gespeichert.
+
+In einem Webbrowser öffnen Sie die Adresse des Servers und melden sich dort an. Auch im Browser können Sie Postfächer hinzufügen, wieder verbinden und entfernen.
+
+</PostSection>
+
+<PostSection>
+
+## Ein Gmail- oder Outlook-Postfach hinzufügen
+
+Auf einem Server, der Postfächer auf beliebigen Mailservern zulässt, können Sie ein Postfach von Gmail oder Outlook.com hinzufügen, indem Sie sich bei Google oder Microsoft anmelden:
+
+1. Wählen Sie **Konto hinzufügen** und dann Gmail oder Outlook.
+2. Melden Sie sich in dem Browser an, der sich öffnet, und erlauben Sie Meron den Zugriff auf Ihre E-Mails.
+3. In der Android- und der Desktop-App schließt der Server das Hinzufügen des Postfachs dann ab. Unter Android bringt der Browser Sie zu Meron zurück.
+
+Wenn Sie Meron in einem Webbrowser verwenden, ist ein weiterer Schritt nötig. Nachdem Sie den Zugriff erlaubt haben, ruft der Browser eine Adresse auf, die mit `http://127.0.0.1` beginnt, und zeigt eine Fehlerseite an. Das ist normal. Kopieren Sie die vollständige Adresse aus der Adressleiste und fügen Sie sie in den Dialog in Meron ein.
+
+Der Server speichert die Anmeldung des Postfachs und erneuert sie, wenn sie abläuft. Ihr Google- oder Microsoft-Passwort gelangt nie zum Server oder zur App. Um sich erneut anzumelden, zum Beispiel nach einer Passwortänderung, öffnen Sie die Einstellungen des Postfachs und wählen **Wieder verbinden**.
+
+Wenn das Hinzufügen des Postfachs unter Android direkt nach der Rückkehr aus dem Browser fehlschlägt, beginnen Sie noch einmal bei **Konto hinzufügen**. Der Energiesparmodus kann die App bei der Rückkehr aus dem Browser kurzzeitig offline halten.
+
+</PostSection>
+
+<PostSection>
+
+## Über neue E-Mails benachrichtigt werden
+
+### Unter Android
+
+Ein Server kann neue E-Mails per Push an Ihr Smartphone senden. So werden Sie auch dann benachrichtigt, wenn Meron nicht geöffnet ist, ohne dass die App im Hintergrund aktiv bleiben muss. Unter **Einstellungen** › **Erweitert** zeigt **Server-Benachrichtigungen** den aktuellen Stand:
+
+- **Zugestellt über …**: Benachrichtigungen sind eingeschaltet und kommen über die genannte App.
+- **Installiere eine Push-App wie ntfy, um über neue Mails benachrichtigt zu werden**: Das Smartphone kann keine Push-Nachrichten empfangen. Die meisten Builds von Meron nutzen dafür von sich aus die Google Play-Dienste. Der F-Droid-Build und Smartphones ohne Google Play-Dienste benötigen eine [UnifiedPush](https://unifiedpush.org/users/distributors/)-App wie ntfy. Installieren Sie eine und öffnen Sie Meron dann erneut.
+- **Mehrere Push-Apps sind installiert**: Tippen Sie darauf, um eine auszuwählen.
+- **Benachrichtigungen für Meron sind aus**: Tippen Sie darauf, um sie in den Android-Einstellungen einzuschalten.
+- **Noch nicht über … verbunden**: Der Server hat dieses Smartphone noch nicht akzeptiert. Tippen Sie darauf, um es erneut zu versuchen.
+
+Die Benachrichtigung zeigt den Absender, den Betreff und den Anfang der Nachricht. Sie wird auf dem Server ausschließlich für Ihr Smartphone verschlüsselt, sodass der dazwischenliegende Push-Dienst sie nicht lesen kann.
+
+### Auf dem Desktop
+
+Die Desktop-App benachrichtigt Sie über neue E-Mails eines Servers, solange sie läuft und dieser Server geöffnet ist. Auch während ein Server geöffnet ist, werden Sie weiterhin über neue E-Mails in den Postfächern auf Ihrem Computer benachrichtigt.
+
+### In einem Webbrowser
+
+Erlauben Sie Benachrichtigungen unter **Einstellungen** › **Allgemein**. Solange ein Meron-Tab geöffnet ist, werden neue E-Mails als Browserbenachrichtigung angezeigt. Um auch ohne geöffneten Tab benachrichtigt zu werden, schalten Sie zusätzlich **Benachrichtigen, wenn kein Tab offen ist** ein: Der Server sendet neue E-Mails dann wie bei einem Smartphone per Push an den Browser und hält diesen Browser angemeldet, solange die Option eingeschaltet ist. Schalten Sie sie aus oder melden Sie sich ab, um beides zu beenden.
+
+### Was der Server für Benachrichtigungen speichert
+
+Um Ihre Postfächer abzurufen, während keines Ihrer Geräte angemeldet ist, speichert der Server eine Kopie ihrer Passwörter und Anmeldungen, die sich mit dem Schlüssel des Administrators öffnen lässt. Er löscht diese Kopie, sobald kein Smartphone und kein Browser von Ihnen mehr für Benachrichtigungen registriert ist: Schalten Sie sie auf jedem Gerät und in jedem Browser aus oder melden Sie sich dort ab.
+
+</PostSection>
+
+<PostSection>
+
+## Zwischen Ihrem Gerät und einem Server wechseln
+
+Wenn Sie sich bei einem Server angemeldet haben, können Sie über die Seitennavigation wechseln:
+
+- **Unter Android** sehen Sie oben in der Seitennavigation, was geöffnet ist: **Meron** für die Postfächer auf Ihrem Smartphone oder den Namen des Servers. Tippen Sie darauf, um zu wechseln.
+- **Auf dem Desktop** klicken Sie in der Seitennavigation auf das Computer- oder Wolkensymbol und wählen dann **Dieses Gerät** oder einen Server. Separate Nachrichten- und Verfassen-Fenster werden beim Wechsel geschlossen.
+
+Ihr Gerät und jeder Server haben eigene Einstellungen, zum Beispiel für das Design und die Kanban-Boards. Auf einem Server gelten Einstellungen, die die Android- und die Desktop-App gemeinsam haben, etwa Design und Sprache, für alle Ihre dort angemeldeten Geräte.
+
+</PostSection>
+
+<PostSection>
+
+## Bearbeiten, erneut anmelden oder abmelden
+
+Öffnen Sie **Einstellungen** › **Erweitert** und auf dem Desktop zusätzlich **Profile**. Der Stift neben einem Server öffnet **Server bearbeiten**:
+
+- **Name**: Ändern Sie, wie der Server in der App heißt. Leeren Sie das Feld, um zum eigenen Namen des Servers zurückzukehren, und wählen Sie dann **Speichern**.
+- **Serveradresse** und **Benutzername**: Wenn der Server eine neue Adresse hat oder Sie dort ein anderes Konto verwenden möchten, ändern Sie diese Angaben und geben Sie Ihr Passwort ein. Das Profil behält seine Einstellungen und Kanban-Boards.
+- **Passwort**: Lassen Sie das Feld leer, um angemeldet zu bleiben. Geben Sie das Passwort ein, um sich erneut anzumelden.
+
+**Abmelden** meldet dieses Gerät ab. Ihre E-Mails bleiben auf dem Server. Unter Android finden Sie die Option in **Server bearbeiten**. Auf dem Desktop ist es die Schaltfläche neben dem Stift.
+
+Wenn der Server Ihr Gerät abmeldet, zum Beispiel weil Ihr Passwort geändert wurde oder der Administrator Ihr Konto entfernt hat, kehrt die App zu den Postfächern auf Ihrem Gerät zurück und weist Sie darauf hin. In denselben Einstellungen steht beim Server dann **Abgemeldet**. Unter Android tippen Sie darauf. Auf dem Desktop klicken Sie auf die Schaltfläche **Anmelden** daneben. Geben Sie Ihr Passwort ein, und Sie sind wieder dort, wo Sie waren.
+
+</PostSection>
+
+<PostSection>
+
+## Was noch nicht funktioniert
+
+Für E-Mails auf einem Server ist Folgendes nicht verfügbar:
+
+- **Später senden**.
+- Verschlüsselte E-Mails (OpenPGP).
+- RSS-Feeds.
+- Synchronisierung zwischen Geräten über WebDAV oder einen gemeinsamen Ordner. Der Server hält Ihre Geräte bereits auf demselben Stand.
+- Zugriff für KI-Werkzeuge (MCP).
+
+Es gibt einige weitere Einschränkungen:
+
+- Android-Widgets berücksichtigen nur die Postfächer auf Ihrem Smartphone.
+- Die Apps können sich nicht mit einem Server verbinden, der ein selbstsigniertes Zertifikat verwendet. Verwenden Sie eine Adresse mit einem Zertifikat einer Zertifizierungsstelle wie Let's Encrypt.
+- Auf einem Server hinzugefügte Outlook-Postfächer zeigen kein Profilbild an.
+
+</PostSection>
+
+<PostSection>
+
+## Einen Server betreiben
+
+Wie Sie einen Server einrichten, welche Anmeldeoptionen es gibt und wie Sie festlegen, auf welchen Mailservern die Benutzer Postfächer hinzufügen dürfen, steht in der [README des Servers](https://github.com/nonbili/meron/tree/main/server). Es gibt zwei Möglichkeiten, ihn zu betreiben. Beide finden Sie im Ordner `deploy` der README:
+
+- **In einem Container**: `compose.yaml` führt das veröffentlichte Image `ghcr.io/nonbili/meron-server` für amd64 und arm64 aus. Dafür ist Docker 28 oder neuer oder Podman nötig.
+- **Als systemd-Dienst**: `meron-server.service` führt den Server unter einem eigenen Benutzer aus, der auf den Rest des Systems nur lesend zugreifen kann.
+
+Mit `MERON_SERVER_NAME` legen Sie den Namen fest, den die Apps für Ihren Server anzeigen. Für Benachrichtigungen müssen Sie nichts einrichten. Um Push-Nachrichten auszuschalten, setzen Sie `MERON_SERVER_BACKGROUND=off`. Der Server speichert dafür dann auch von niemandem mehr eine Kopie der Postfachpasswörter.
+
+Unter Linux werden die E-Mails jedes Benutzers in einem Prozess verarbeitet, der nur auf die Dateien dieses Benutzers zugreifen kann. Betreiben Sie den Server hinter HTTPS und sichern Sie seinen Datenordner und seinen Hauptschlüssel getrennt voneinander: Ohne den Schlüssel lassen sich die Daten nicht öffnen. Die Schritte zum Sichern, Wiederherstellen und Aktualisieren stehen in der README.
+
+</PostSection>

@@ -1,0 +1,147 @@
+---
+title: "Accedi a un server Meron"
+summary: "Leggi la posta che un server Meron conserva per te, su Android, su desktop o in un browser."
+section: "Self-hosting"
+order: 2
+---
+
+<PostSection>
+
+Un server Meron conserva le caselle di posta delle persone che vi accedono e ne sincronizza la posta per loro. Accedi a un server dall'app Meron e la sua posta si apre nell'app, mentre le caselle che l'app sincronizza da sé restano come sono. Puoi passare dall'uno all'altra in qualsiasi momento.
+
+Un server è adatto a una famiglia, a un piccolo team o a chiunque esegua Meron su un proprio computer: le caselle che vi aggiungi vengono sincronizzate una sola volta, sul server, e ogni dispositivo da cui accedi mostra la stessa posta e le stesse bozze.
+
+<PlatformNote>L'accesso a un server funziona nelle app Android e desktop a partire dalla versione 0.6.9. Su qualsiasi altro dispositivo, apri l'indirizzo del server in un browser web.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Accedi
+
+1. Apri **Impostazioni**, poi **Avanzate**. Su desktop, lì scegli anche **Profili**.
+2. Scegli **Accedi a un server Meron**.
+3. Inserisci l'indirizzo del server, ad esempio `https://mail.example.org`, e scegli **Continua**.
+4. Inserisci il tuo nome utente o indirizzo e-mail, a seconda di cosa chiede il server, e la tua password.
+5. Se vuoi, assegna al server un **Nome** da mostrare nell'app. Lascialo vuoto per usare il nome scelto dall'amministratore del server o, se non c'è, il suo indirizzo.
+6. Scegli **Accedi**.
+
+L'app si apre sulla posta del server. Per aggiungervi una casella, scegli **Aggiungi account**, come faresti per una casella sul tuo dispositivo. Su Android, se hai già un account, l'opzione si trova in **Aggiungi** nella barra laterale. A conservare la casella è il server, non il tuo dispositivo. Il suo amministratore decide su quali server di posta possono trovarsi le caselle: solo sui propri o su qualsiasi server.
+
+Ogni dispositivo accede con una chiave propria, quindi uscire su un dispositivo non disconnette gli altri, e la tua password non viene conservata sul dispositivo.
+
+In un browser web, apri l'indirizzo del server e accedi da lì. Anche nel browser puoi aggiungere, riconnettere e rimuovere caselle.
+
+</PostSection>
+
+<PostSection>
+
+## Aggiungi una casella Gmail o Outlook
+
+Su un server che consente caselle di qualsiasi server di posta, puoi aggiungere una casella Gmail o Outlook.com accedendo a Google o Microsoft:
+
+1. Scegli **Aggiungi account**, poi Gmail o Outlook.
+2. Accedi nel browser che si apre e consenti a Meron di accedere alla tua posta.
+3. Nelle app Android e desktop, il server completa quindi l'aggiunta della casella. Su Android, il browser ti riporta a Meron.
+
+Se usi Meron in un browser web, c'è un passaggio in più. Dopo che hai consentito l'accesso, il browser va a un indirizzo che inizia con `http://127.0.0.1` e mostra una pagina di errore. È normale. Copia l'intero indirizzo dalla barra degli indirizzi e incollalo nella finestra di dialogo di Meron.
+
+Il server conserva l'autorizzazione di accesso alla casella e la rinnova quando scade. La tua password Google o Microsoft non raggiunge mai il server né l'app. Per accedere di nuovo, ad esempio dopo aver cambiato la password, apri le impostazioni della casella e scegli **Riconnettiti**.
+
+Se su Android l'aggiunta della casella non riesce subito dopo il ritorno dal browser, ricomincia da **Aggiungi account**. Il Risparmio energetico può tenere l'app offline per un breve momento al ritorno dal browser.
+
+</PostSection>
+
+<PostSection>
+
+## Ricevi avvisi di nuova posta
+
+### Su Android
+
+Un server può inviare la nuova posta al tuo telefono tramite notifiche push, così ricevi gli avvisi anche quando Meron non è aperto, senza che l'app resti attiva in background. In **Impostazioni** › **Avanzate**, **Notifiche del server** mostra la situazione:
+
+- **Recapitate tramite …**: le notifiche sono attive, tramite l'app indicata.
+- **Installa un'app di push, come ntfy, per ricevere avvisi di nuova posta**: il telefono non ha modo di ricevere notifiche push. La maggior parte delle versioni di Meron usa da sé Google Play Services a questo scopo. La versione F-Droid e i telefoni senza Google Play Services richiedono un'app [UnifiedPush](https://unifiedpush.org/users/distributors/) come ntfy. Installane una, poi apri di nuovo Meron.
+- **Sono installate più app di push**: tocca la voce per sceglierne una.
+- **Le notifiche di Meron sono disattivate**: tocca la voce per attivarle nelle impostazioni di Android.
+- **Non ancora collegato tramite …**: il server non ha ancora accettato questo telefono. Tocca la voce per riprovare.
+
+La notifica mostra il mittente, l'oggetto e l'inizio del messaggio. Viene crittografata sul server solo per il tuo telefono, quindi il servizio push intermedio non può leggerla.
+
+### Su desktop
+
+L'app desktop ti avvisa della nuova posta di un server mentre è in esecuzione con quel server aperto. Mentre un server è aperto, continui a ricevere avvisi della nuova posta nelle caselle sul tuo computer.
+
+### In un browser web
+
+Consenti le notifiche in **Impostazioni** › **Generale**. Finché una scheda di Meron è aperta, la nuova posta appare come notifica del browser. Per ricevere avvisi senza schede aperte, attiva anche **Notifica quando nessuna scheda è aperta**: il server invia allora la nuova posta al browser tramite notifiche push, come fa con un telefono, e mantiene l'accesso di quel browser finché l'opzione è attiva. Disattivala, oppure esci, per interrompere entrambe le cose.
+
+### Cosa conserva il server per le notifiche
+
+Per controllare le tue caselle mentre nessun tuo dispositivo è connesso, il server conserva una copia delle loro password e autorizzazioni di accesso che la chiave del suo amministratore può decifrare. Elimina quella copia quando nessun tuo telefono o browser è più registrato per le notifiche: disattivale su ciascuno, oppure esci da lì.
+
+</PostSection>
+
+<PostSection>
+
+## Passa dal tuo dispositivo a un server e viceversa
+
+Dopo aver effettuato l'accesso a un server, puoi cambiare dalla navigazione laterale:
+
+- **Su Android**, la parte superiore della navigazione laterale mostra che cosa è aperto: **Meron** per le caselle sul tuo telefono, oppure il nome del server. Toccala per cambiare.
+- **Su desktop**, fai clic sull'icona del computer o della nuvola nella navigazione laterale, poi scegli **Questo dispositivo** o un server. Le finestre separate dei messaggi e di composizione si chiudono quando cambi.
+
+Il tuo dispositivo e ogni server mantengono le proprie impostazioni, come il tema e le bacheche Kanban. Su un server, le impostazioni che le app Android e desktop hanno in comune, come il tema e la lingua, sono condivise da tutti i tuoi dispositivi che vi hanno effettuato l'accesso.
+
+</PostSection>
+
+<PostSection>
+
+## Modifica, accedi di nuovo o esci
+
+Apri **Impostazioni** › **Avanzate** e, su desktop, **Profili**. La matita accanto a un server apre **Modifica server**:
+
+- **Nome**: cambia il nome con cui l'app indica il server. Cancellalo per tornare al nome proprio del server, poi scegli **Salva**.
+- **Indirizzo del server** e **Nome utente**: se il server si è spostato a un nuovo indirizzo, o vuoi usarvi un altro account, modificali e inserisci la password. Il profilo mantiene le sue impostazioni e le sue bacheche Kanban.
+- **Password**: lasciala vuota per mantenere l'accesso. Inseriscila per accedere di nuovo.
+
+**Esci** disconnette questo dispositivo. La tua posta resta sul server. Su Android, si trova in **Modifica server**. Su desktop, è il pulsante accanto alla matita.
+
+Se il server disconnette il tuo dispositivo, ad esempio perché la tua password è cambiata o l'amministratore ha rimosso il tuo account, l'app torna alle caselle sul tuo dispositivo e ti avvisa. Il server riporta **Disconnesso** nelle stesse impostazioni. Su Android, toccalo. Su desktop, fai clic sul pulsante **Accedi** accanto. Inserisci la password e ritrovi tutto dove l'avevi lasciato.
+
+</PostSection>
+
+<PostSection>
+
+## Cosa non funziona ancora
+
+Queste funzioni non sono disponibili per la posta su un server:
+
+- **Invia più tardi**.
+- E-mail crittografate (OpenPGP).
+- Feed RSS.
+- Sincronizzazione tra dispositivi tramite WebDAV o una cartella condivisa. Il server mantiene già allineati i tuoi dispositivi.
+- Accesso per gli strumenti di IA (MCP).
+
+Ci sono alcuni altri limiti:
+
+- I widget Android riguardano solo le caselle sul tuo telefono.
+- Le app non possono connettersi a un server con un certificato autofirmato. Usa un indirizzo con un certificato di un'autorità come Let's Encrypt.
+- Le caselle Outlook aggiunte su un server non mostrano l'immagine del profilo.
+
+</PostSection>
+
+<PostSection>
+
+## Gestisci un server
+
+La configurazione di un server, le sue opzioni di accesso e i server di posta su cui i suoi utenti possono aggiungere caselle sono descritti nel [README del server](https://github.com/nonbili/meron/tree/main/server). Ci sono due modi per eseguirlo, entrambi nella cartella `deploy` del README:
+
+- **In un container**: `compose.yaml` esegue l'immagine pubblicata, `ghcr.io/nonbili/meron-server`, per amd64 e arm64. Richiede Docker 28 o successivo, oppure Podman.
+- **Come servizio systemd**: `meron-server.service` esegue il server con un utente dedicato, per il quale il resto del sistema è in sola lettura.
+
+Imposta `MERON_SERVER_NAME` per scegliere il nome che le app mostrano per il tuo server. Le notifiche non richiedono alcuna configurazione. Per disattivare le notifiche push, imposta `MERON_SERVER_BACKGROUND=off`: in questo modo il server non conserva nemmeno, a tale scopo, alcuna copia delle password delle caselle di nessuno.
+
+Su Linux, la posta di ogni utente viene gestita in un processo che può accedere solo ai file di quell'utente. Tieni il server dietro HTTPS ed esegui il backup della sua cartella dei dati e della sua chiave principale separatamente: senza la chiave, i dati non possono essere aperti. Il README contiene i passaggi per eseguire il backup, il ripristino e l'aggiornamento.
+
+</PostSection>

@@ -1,0 +1,147 @@
+---
+title: "Se connecter à un serveur Meron"
+summary: "Lisez le courrier qu'un serveur Meron conserve pour vous, sur Android, sur ordinateur ou dans un navigateur."
+section: "Auto-hébergement"
+order: 2
+---
+
+<PostSection>
+
+Un serveur Meron conserve les boîtes mail des personnes qui s'y connectent et synchronise leur courrier pour elles. Connectez-vous à un serveur depuis l'application Meron : son courrier s'ouvre dans l'application, tandis que les boîtes mail que l'application synchronise elle-même restent telles quelles. Vous pouvez passer de l'un à l'autre à tout moment.
+
+Un serveur convient à un foyer, à une petite équipe ou à toute personne qui fait tourner Meron sur son propre ordinateur : les boîtes mail que vous y ajoutez sont synchronisées une seule fois, sur le serveur, et chaque appareil depuis lequel vous vous connectez affiche le même courrier et les mêmes brouillons.
+
+<PlatformNote>La connexion à un serveur fonctionne dans les applications Android et de bureau à partir de la version 0.6.9. Sur tout autre appareil, ouvrez l'adresse du serveur dans un navigateur web.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Se connecter
+
+1. Ouvrez **Paramètres**, puis **Avancé**. Sur ordinateur, choisissez-y également **Profils**.
+2. Choisissez **Se connecter à un serveur Meron**.
+3. Saisissez l'adresse du serveur, par exemple `https://mail.example.org`, puis choisissez **Continuer**.
+4. Saisissez votre nom d'utilisateur ou votre adresse e-mail, selon ce que le serveur demande, ainsi que votre mot de passe.
+5. Si vous le souhaitez, donnez au serveur un **Nom** à afficher dans l'application. Laissez ce champ vide pour utiliser le nom choisi par l'administrateur du serveur ou, à défaut, son adresse.
+6. Choisissez **Se connecter**.
+
+L'application s'ouvre sur le courrier du serveur. Pour y ajouter une boîte mail, choisissez **Ajouter le compte**, comme vous le feriez pour une boîte mail sur votre appareil. Sur Android, si vous avez déjà un compte, cette option se trouve sous **Ajouter** dans la barre latérale. C'est le serveur qui conserve la boîte mail, et non votre appareil. Son administrateur décide sur quels serveurs de messagerie les boîtes mail peuvent se trouver : uniquement les siens, ou n'importe lesquels.
+
+Chaque appareil se connecte avec sa propre clé : vous déconnecter sur un appareil ne déconnecte donc pas les autres, et votre mot de passe n'est pas conservé sur l'appareil.
+
+Dans un navigateur web, ouvrez l'adresse du serveur et connectez-vous. Vous pouvez aussi y ajouter, reconnecter et supprimer des boîtes mail.
+
+</PostSection>
+
+<PostSection>
+
+## Ajouter une boîte mail Gmail ou Outlook
+
+Sur un serveur qui autorise les boîtes mail de n'importe quel serveur de messagerie, vous pouvez ajouter une boîte mail Gmail ou Outlook.com en vous connectant chez Google ou Microsoft :
+
+1. Choisissez **Ajouter le compte**, puis Gmail ou Outlook.
+2. Connectez-vous dans le navigateur qui s'ouvre et autorisez Meron à accéder à votre courrier.
+3. Dans les applications Android et de bureau, le serveur termine alors l'ajout de la boîte mail. Sur Android, le navigateur vous ramène à Meron.
+
+Si vous utilisez Meron dans un navigateur web, il y a une étape de plus. Une fois que vous avez autorisé l'accès, le navigateur ouvre une adresse commençant par `http://127.0.0.1` et affiche une page d'erreur. C'est normal. Copiez l'adresse complète depuis la barre d'adresse et collez-la dans la boîte de dialogue de Meron.
+
+Le serveur conserve l'autorisation d'accès à la boîte mail et la renouvelle lorsqu'elle expire. Votre mot de passe Google ou Microsoft ne parvient jamais au serveur ni à l'application. Pour vous connecter de nouveau, par exemple après avoir changé votre mot de passe, ouvrez les paramètres de la boîte mail et choisissez **Reconnecter**.
+
+Si l'ajout de la boîte mail échoue sur Android juste après votre retour du navigateur, recommencez à partir de **Ajouter le compte**. L'Économiseur de batterie peut brièvement maintenir l'application hors ligne à son retour du navigateur.
+
+</PostSection>
+
+<PostSection>
+
+## Être averti des nouveaux e-mails
+
+### Sur Android
+
+Un serveur peut envoyer les nouveaux e-mails à votre téléphone par notification push : vous êtes ainsi averti même quand Meron n'est pas ouvert, sans que l'application reste active en arrière-plan. Dans **Paramètres** › **Avancé**, **Notifications du serveur** indique où en sont les choses :
+
+- **Transmises par …** : les notifications sont activées et passent par l'application indiquée.
+- **Installez une app de push, comme ntfy, pour être averti des nouveaux e-mails** : le téléphone n'a aucun moyen de recevoir des notifications push. La plupart des versions de Meron passent d'elles-mêmes par les services Google Play. La version F-Droid et les téléphones sans services Google Play ont besoin d'une application [UnifiedPush](https://unifiedpush.org/users/distributors/) comme ntfy. Installez-en une, puis rouvrez Meron.
+- **Plusieurs apps de push sont installées** : touchez cette ligne pour en choisir une.
+- **Les notifications de Meron sont désactivées** : touchez cette ligne pour les activer dans les paramètres d'Android.
+- **Pas encore connecté via …** : le serveur n'a pas encore accepté ce téléphone. Touchez cette ligne pour réessayer.
+
+La notification affiche l'expéditeur, l'objet et le début du message. Elle est chiffrée sur le serveur pour votre téléphone uniquement : le service push intermédiaire ne peut donc pas la lire.
+
+### Sur ordinateur
+
+L'application de bureau vous avertit des nouveaux e-mails d'un serveur tant qu'elle est en cours d'exécution et que ce serveur y est ouvert. Pendant qu'un serveur est ouvert, vous restez averti des nouveaux e-mails des boîtes mail de votre ordinateur.
+
+### Dans un navigateur web
+
+Autorisez les notifications dans **Paramètres** › **Général**. Tant qu'un onglet Meron est ouvert, les nouveaux e-mails s'affichent sous forme de notifications du navigateur. Pour être averti sans aucun onglet ouvert, activez aussi **Notifier quand aucun onglet n'est ouvert** : le serveur envoie alors les nouveaux e-mails au navigateur par notification push, comme il le fait pour un téléphone, et maintient ce navigateur connecté tant que l'option est activée. Désactivez-la ou déconnectez-vous pour mettre fin aux deux.
+
+### Ce que le serveur conserve pour les notifications
+
+Pour relever vos boîtes mail alors qu'aucun de vos appareils n'est connecté, le serveur conserve une copie de leurs mots de passe et autorisations d'accès, que la clé de son administrateur permet de déchiffrer. Il supprime cette copie dès qu'aucun de vos téléphones ou navigateurs n'est plus enregistré pour les notifications : désactivez-les sur chacun d'eux, ou déconnectez-vous-y.
+
+</PostSection>
+
+<PostSection>
+
+## Passer de votre appareil à un serveur
+
+Une fois connecté à un serveur, vous pouvez changer depuis la navigation latérale :
+
+- **Sur Android**, le haut de la navigation latérale indique ce qui est ouvert : **Meron** pour les boîtes mail de votre téléphone, ou le nom du serveur. Touchez-le pour changer.
+- **Sur ordinateur**, cliquez sur l'icône d'ordinateur ou de nuage dans la navigation latérale, puis choisissez **Cet appareil** ou un serveur. Les fenêtres de message et de rédaction séparées se ferment lors du changement.
+
+Votre appareil et chaque serveur gardent leurs propres paramètres, comme le thème et les tableaux Kanban. Sur un serveur, les paramètres communs aux applications Android et de bureau, comme le thème et la langue, sont partagés par tous vos appareils qui y sont connectés.
+
+</PostSection>
+
+<PostSection>
+
+## Modifier, se reconnecter ou se déconnecter
+
+Ouvrez **Paramètres** › **Avancé** puis, sur ordinateur, **Profils**. Le crayon à côté d'un serveur ouvre **Modifier le serveur** :
+
+- **Nom** : modifiez le nom que l'application donne au serveur. Effacez-le pour revenir au nom propre du serveur, puis choisissez **Enregistrer**.
+- **Adresse du serveur** et **Nom d’utilisateur** : si le serveur a changé d'adresse, ou si vous voulez y utiliser un autre compte, modifiez-les et saisissez votre mot de passe. Le profil garde ses paramètres et ses tableaux Kanban.
+- **Mot de passe** : laissez ce champ vide pour rester connecté. Saisissez votre mot de passe pour vous connecter de nouveau.
+
+**Se déconnecter** déconnecte cet appareil. Votre courrier reste sur le serveur. Sur Android, cette option se trouve dans **Modifier le serveur**. Sur ordinateur, c'est le bouton à côté du crayon.
+
+Si le serveur déconnecte votre appareil, par exemple parce que votre mot de passe a changé ou que l'administrateur a supprimé votre compte, l'application revient aux boîtes mail de votre appareil et vous en informe. Le serveur porte la mention **Déconnecté** dans ces mêmes paramètres. Sur Android, touchez-le. Sur ordinateur, cliquez sur le bouton **Se connecter** à côté de lui. Saisissez votre mot de passe, et vous retrouvez tout là où vous en étiez.
+
+</PostSection>
+
+<PostSection>
+
+## Ce qui ne fonctionne pas encore
+
+Ces fonctions ne sont pas disponibles pour le courrier d'un serveur :
+
+- **Envoyer plus tard**.
+- Les e-mails chiffrés (OpenPGP).
+- Les flux RSS.
+- La synchronisation entre appareils par WebDAV ou par un dossier partagé. Le serveur garde déjà vos appareils synchronisés.
+- L'accès pour les outils d'IA (MCP).
+
+Il existe quelques autres limites :
+
+- Les widgets Android ne couvrent que les boîtes mail de votre téléphone.
+- Les applications ne peuvent pas se connecter à un serveur doté d'un certificat autosigné. Utilisez une adresse dont le certificat provient d'une autorité comme Let's Encrypt.
+- Les boîtes mail Outlook ajoutées sur un serveur n'affichent pas de photo de profil.
+
+</PostSection>
+
+<PostSection>
+
+## Gérer un serveur
+
+La mise en place d'un serveur, ses options de connexion et les serveurs de messagerie sur lesquels ses utilisateurs peuvent ajouter des boîtes mail sont décrits dans le [README du serveur](https://github.com/nonbili/meron/tree/main/server). Il y a deux façons de l'exécuter, toutes deux dans le dossier `deploy` du README :
+
+- **Dans un conteneur** : `compose.yaml` exécute l'image publiée, `ghcr.io/nonbili/meron-server`, pour amd64 et arm64. Il faut Docker 28 ou ultérieur, ou Podman.
+- **En tant que service systemd** : `meron-server.service` exécute le serveur sous un utilisateur dédié, pour lequel le reste du système est en lecture seule.
+
+Définissez `MERON_SERVER_NAME` pour choisir le nom que les applications affichent pour votre serveur. Les notifications ne demandent aucune configuration. Pour désactiver les notifications push, définissez `MERON_SERVER_BACKGROUND=off` : le serveur ne conserve alors pas non plus de copie des mots de passe des boîtes mail de qui que ce soit à cette fin.
+
+Sous Linux, le courrier de chaque utilisateur est traité dans un processus qui ne peut accéder qu'aux fichiers de cet utilisateur. Gardez le serveur derrière HTTPS, et sauvegardez séparément son dossier de données et sa clé principale : sans la clé, les données ne peuvent pas être ouvertes. Le README détaille les étapes de sauvegarde, de restauration et de mise à niveau.
+
+</PostSection>

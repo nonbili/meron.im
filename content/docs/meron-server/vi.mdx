@@ -1,0 +1,147 @@
+---
+title: "Đăng nhập vào máy chủ Meron"
+summary: "Đọc thư mà máy chủ Meron lưu giữ cho bạn, trên Android, trên máy tính hoặc trong trình duyệt."
+section: "Tự lưu trữ"
+order: 2
+---
+
+<PostSection>
+
+Máy chủ Meron lưu giữ hộp thư của những người đăng nhập vào đó và đồng bộ thư cho họ. Khi bạn đăng nhập vào một máy chủ từ ứng dụng Meron, thư trên máy chủ sẽ mở trong ứng dụng, còn các hộp thư do chính ứng dụng đồng bộ vẫn giữ nguyên. Bạn có thể chuyển qua lại giữa hai bên bất cứ lúc nào.
+
+Máy chủ phù hợp với gia đình, nhóm nhỏ hoặc bất kỳ ai chạy Meron trên máy tính của riêng mình: các hộp thư bạn thêm vào đó chỉ được đồng bộ một lần trên máy chủ, và mọi thiết bị bạn đăng nhập đều hiển thị cùng thư và bản nháp.
+
+<PlatformNote>Tính năng đăng nhập vào máy chủ có trong ứng dụng Android và ứng dụng máy tính từ phiên bản 0.6.9. Trên các thiết bị khác, hãy mở địa chỉ của máy chủ trong trình duyệt web.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Đăng nhập
+
+1. Mở **Thiết lập**, rồi **Nâng cao**. Trên máy tính, chọn thêm **Hồ sơ** ở đó.
+2. Chọn **Đăng nhập vào máy chủ Meron**.
+3. Nhập địa chỉ của máy chủ, chẳng hạn `https://mail.example.org`, rồi chọn **Tiếp tục**.
+4. Nhập tên người dùng hoặc địa chỉ email, tùy theo máy chủ yêu cầu, và mật khẩu của bạn.
+5. Nếu muốn, hãy đặt **Tên** để hiển thị máy chủ trong ứng dụng. Để trống nếu muốn dùng tên do quản trị viên máy chủ chọn, hoặc địa chỉ của máy chủ nếu không có tên.
+6. Chọn **Đăng nhập**.
+
+Ứng dụng sẽ mở thư trên máy chủ. Để thêm hộp thư vào đó, chọn **Thêm tài khoản**, giống như khi thêm hộp thư trên thiết bị của bạn. Trên Android, nếu bạn đã có tài khoản, tùy chọn này nằm trong **Thêm** ở thanh bên. Hộp thư được lưu giữ trên máy chủ, không phải trên thiết bị của bạn. Quản trị viên máy chủ quyết định hộp thư có thể thuộc những máy chủ thư nào: chỉ các máy chủ của riêng họ, hoặc bất kỳ máy chủ nào.
+
+Mỗi thiết bị đăng nhập bằng một khóa riêng, nên đăng xuất trên một thiết bị không làm các thiết bị khác bị đăng xuất, và mật khẩu của bạn không được lưu trên thiết bị.
+
+Trong trình duyệt web, hãy mở địa chỉ của máy chủ và đăng nhập ở đó. Bạn cũng có thể thêm, kết nối lại và xóa hộp thư trong trình duyệt.
+
+</PostSection>
+
+<PostSection>
+
+## Thêm hộp thư Gmail hoặc Outlook
+
+Trên máy chủ cho phép hộp thư thuộc bất kỳ máy chủ thư nào, bạn có thể thêm hộp thư Gmail hoặc Outlook.com bằng cách đăng nhập với Google hoặc Microsoft:
+
+1. Chọn **Thêm tài khoản**, rồi chọn Gmail hoặc Outlook.
+2. Đăng nhập trong trình duyệt vừa mở ra và cho phép Meron truy cập thư của bạn.
+3. Trong ứng dụng Android và ứng dụng máy tính, máy chủ sau đó sẽ hoàn tất việc thêm hộp thư. Trên Android, trình duyệt đưa bạn trở lại Meron.
+
+Nếu bạn dùng Meron trong trình duyệt web, sẽ có thêm một bước. Sau khi bạn cho phép truy cập, trình duyệt chuyển đến một địa chỉ bắt đầu bằng `http://127.0.0.1` và hiển thị trang lỗi. Đây là điều bình thường. Hãy sao chép toàn bộ địa chỉ trên thanh địa chỉ và dán vào hộp thoại trong Meron.
+
+Máy chủ lưu thông tin đăng nhập của hộp thư và gia hạn khi thông tin đó hết hạn. Mật khẩu Google hoặc Microsoft của bạn không bao giờ đến máy chủ hay ứng dụng. Để đăng nhập lại, chẳng hạn sau khi bạn đổi mật khẩu, hãy mở thiết lập của hộp thư và chọn **Kết nối lại**.
+
+Nếu không thêm được hộp thư trên Android ngay sau khi bạn quay lại từ trình duyệt, hãy bắt đầu lại từ **Thêm tài khoản**. Trình tiết kiệm pin có thể khiến ứng dụng ngoại tuyến trong chốc lát khi quay lại từ trình duyệt.
+
+</PostSection>
+
+<PostSection>
+
+## Nhận thông báo thư mới
+
+### Trên Android
+
+Máy chủ có thể đẩy thư mới đến điện thoại của bạn, nên bạn vẫn nhận được thông báo ngay cả khi Meron không mở, mà ứng dụng không cần chạy liên tục trong nền. Trong **Thiết lập** › **Nâng cao**, mục **Thông báo từ máy chủ** cho biết tình trạng hiện tại:
+
+- **Được gửi qua …**: thông báo đang bật, qua ứng dụng được nêu tên.
+- **Cài một ứng dụng push, như ntfy, để nhận thông báo thư mới**: điện thoại không có cách nào để nhận thông báo đẩy. Hầu hết các bản dựng Meron tự gửi thông báo đẩy qua Dịch vụ Google Play. Bản dựng trên F-Droid và các điện thoại không có Dịch vụ Google Play cần một ứng dụng [UnifiedPush](https://unifiedpush.org/users/distributors/) như ntfy. Hãy cài một ứng dụng như vậy, rồi mở lại Meron.
+- **Có nhiều ứng dụng push được cài**: nhấn vào đó để chọn một ứng dụng.
+- **Thông báo của Meron đang tắt**: nhấn vào đó để bật trong phần cài đặt của Android.
+- **Chưa kết nối qua …**: máy chủ chưa chấp nhận điện thoại này. Nhấn vào đó để thử lại.
+
+Thông báo hiển thị người gửi, chủ đề và phần đầu của thư. Thông báo được mã hóa trên máy chủ dành riêng cho điện thoại của bạn, nên dịch vụ đẩy trung gian không thể đọc được.
+
+### Trên máy tính
+
+Ứng dụng máy tính thông báo cho bạn về thư mới trên một máy chủ khi ứng dụng đang chạy và đang mở máy chủ đó. Trong lúc mở một máy chủ, bạn vẫn nhận được thông báo thư mới trong các hộp thư trên máy tính của mình.
+
+### Trong trình duyệt web
+
+Cho phép thông báo trong **Thiết lập** › **Chung**. Khi có một thẻ Meron đang mở, thư mới hiện dưới dạng thông báo của trình duyệt. Để nhận thông báo khi không mở thẻ nào, hãy bật thêm **Thông báo khi không có thẻ nào mở**: khi đó máy chủ đẩy thư mới đến trình duyệt giống như với điện thoại, và giữ cho trình duyệt đó luôn đăng nhập chừng nào tùy chọn này còn bật. Tắt tùy chọn này hoặc đăng xuất để chấm dứt cả hai.
+
+### Những gì máy chủ lưu giữ để gửi thông báo
+
+Để kiểm tra hộp thư của bạn khi không có thiết bị nào của bạn đang đăng nhập, máy chủ giữ một bản sao mật khẩu và thông tin đăng nhập của các hộp thư đó, và khóa của quản trị viên máy chủ có thể mở được bản sao này. Máy chủ xóa bản sao đó khi không còn điện thoại hay trình duyệt nào của bạn đăng ký nhận thông báo: hãy tắt thông báo trên từng điện thoại, trình duyệt, hoặc đăng xuất ở đó.
+
+</PostSection>
+
+<PostSection>
+
+## Chuyển giữa thiết bị của bạn và máy chủ
+
+Khi đã đăng nhập vào một máy chủ, bạn có thể chuyển đổi từ thanh bên:
+
+- **Trên Android**, phần trên cùng của thanh bên cho biết nơi đang mở: **Meron** cho các hộp thư trên điện thoại của bạn, hoặc tên của máy chủ. Nhấn vào đó để chuyển.
+- **Trên máy tính**, nhấp vào biểu tượng máy tính hoặc đám mây ở thanh bên, rồi chọn **Thiết bị này** hoặc một máy chủ. Các cửa sổ thư và cửa sổ soạn thư riêng sẽ đóng khi bạn chuyển.
+
+Thiết bị của bạn và từng máy chủ có thiết lập riêng, chẳng hạn giao diện và các bảng Kanban. Trên một máy chủ, những thiết lập mà ứng dụng Android và ứng dụng máy tính đều có, như giao diện và ngôn ngữ, được dùng chung cho mọi thiết bị của bạn đã đăng nhập vào đó.
+
+</PostSection>
+
+<PostSection>
+
+## Chỉnh sửa, đăng nhập lại hoặc đăng xuất
+
+Mở **Thiết lập** › **Nâng cao**, và trên máy tính mở tiếp **Hồ sơ**. Biểu tượng bút chì bên cạnh một máy chủ sẽ mở **Sửa máy chủ**:
+
+- **Tên**: thay đổi tên mà ứng dụng dùng để gọi máy chủ. Xóa trống để quay về tên riêng của máy chủ, rồi chọn **Lưu**.
+- **Địa chỉ máy chủ** và **Tên người dùng**: nếu máy chủ chuyển sang địa chỉ mới, hoặc bạn muốn dùng tài khoản khác ở đó, hãy thay đổi các mục này và nhập mật khẩu. Hồ sơ vẫn giữ các thiết lập và bảng Kanban của nó.
+- **Mật khẩu**: để trống nếu muốn tiếp tục đăng nhập. Nhập mật khẩu để đăng nhập lại.
+
+**Đăng xuất** sẽ đăng xuất thiết bị này. Thư của bạn vẫn ở trên máy chủ. Trên Android, tùy chọn này nằm trong **Sửa máy chủ**. Trên máy tính, đó là nút bên cạnh biểu tượng bút chì.
+
+Nếu máy chủ đăng xuất thiết bị của bạn, chẳng hạn vì mật khẩu của bạn đã thay đổi hoặc quản trị viên đã xóa tài khoản của bạn, ứng dụng sẽ quay về các hộp thư trên thiết bị và báo cho bạn biết. Máy chủ hiển thị **Đã đăng xuất** trong cùng phần thiết lập đó. Trên Android, nhấn vào máy chủ. Trên máy tính, nhấp vào nút **Đăng nhập** bên cạnh. Nhập mật khẩu là bạn trở lại đúng chỗ cũ.
+
+</PostSection>
+
+<PostSection>
+
+## Những gì chưa hoạt động
+
+Các tính năng sau chưa dùng được cho thư trên máy chủ:
+
+- **Gửi sau**.
+- Email mã hóa (OpenPGP).
+- Nguồn tin RSS.
+- Đồng bộ giữa các thiết bị qua WebDAV hoặc thư mục dùng chung. Máy chủ vốn đã giữ cho các thiết bị của bạn khớp với nhau.
+- Quyền truy cập cho công cụ AI (MCP).
+
+Ngoài ra còn một vài hạn chế khác:
+
+- Tiện ích Android chỉ bao gồm các hộp thư trên điện thoại của bạn.
+- Các ứng dụng không thể kết nối với máy chủ dùng chứng chỉ tự ký. Hãy dùng địa chỉ có chứng chỉ do một tổ chức cấp chứng chỉ như Let's Encrypt phát hành.
+- Hộp thư Outlook được thêm trên máy chủ không hiển thị ảnh hồ sơ.
+
+</PostSection>
+
+<PostSection>
+
+## Vận hành máy chủ
+
+Cách thiết lập máy chủ, các tùy chọn đăng nhập và việc người dùng được thêm hộp thư thuộc những máy chủ thư nào đều được trình bày trong [README của máy chủ](https://github.com/nonbili/meron/tree/main/server). Có hai cách chạy máy chủ, cả hai đều nằm trong thư mục `deploy` bên cạnh README:
+
+- **Trong container**: `compose.yaml` chạy image đã phát hành, `ghcr.io/nonbili/meron-server`, cho amd64 và arm64. Cách này cần Docker 28 trở lên, hoặc Podman.
+- **Dưới dạng dịch vụ systemd**: `meron-server.service` chạy máy chủ bằng một người dùng riêng, và máy chủ chỉ có quyền đọc đối với phần còn lại của hệ thống.
+
+Đặt `MERON_SERVER_NAME` để chọn tên mà các ứng dụng hiển thị cho máy chủ của bạn. Thông báo không cần thiết lập gì thêm. Để tắt thông báo đẩy, hãy đặt `MERON_SERVER_BACKGROUND=off`; khi đó máy chủ cũng không giữ bản sao mật khẩu hộp thư của bất kỳ ai cho mục đích này.
+
+Trên Linux, thư của mỗi người dùng được xử lý trong một tiến trình chỉ truy cập được các tệp của người dùng đó. Hãy luôn đặt máy chủ sau HTTPS, và sao lưu riêng thư mục dữ liệu với khóa chính của máy chủ: không có khóa thì không thể mở dữ liệu. README có các bước sao lưu, khôi phục và nâng cấp.
+
+</PostSection>

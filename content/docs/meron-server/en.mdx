@@ -1,0 +1,147 @@
+---
+title: "Sign in to a Meron server"
+summary: "Read mail that a Meron server keeps for you, on Android, on desktop, or in a browser."
+section: "Self-hosting"
+order: 2
+---
+
+<PostSection>
+
+A Meron server keeps mailboxes for the people who sign in to it, and syncs their mail for them. Sign in to one from the Meron app and its mail opens in the app, while the mailboxes the app syncs itself stay as they are. You can switch between the two at any time.
+
+A server suits a household, a small team, or anyone who runs Meron on a computer of their own: mailboxes you add there are synced once on the server, and every device you sign in from shows the same mail and drafts.
+
+<PlatformNote>Signing in to a server works in the Android and desktop apps from version 0.6.9. On any other device, open the server's address in a web browser.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Sign in
+
+1. Open **Settings**, then **Advanced**. On desktop, also choose **Profiles** there.
+2. Choose **Sign in to a Meron server**.
+3. Enter the server's address, such as `https://mail.example.org`, and choose **Continue**.
+4. Enter your user name or email address, whichever the server asks for, and your password.
+5. Optionally, give the server a **Name** to show in the app. Leave it empty to use the name the server's administrator chose, or its address if there isn't one.
+6. Choose **Sign in**.
+
+The app opens on the server's mail. To add a mailbox there, choose **Add account**, as you would for a mailbox on your device. On Android, once you have an account, it's under **Add** in the side navigation. The server keeps the mailbox, not your device. Its administrator decides which mail servers mailboxes can be on: only their own, or any.
+
+Each device signs in with a key of its own, so signing out on one device doesn't sign out the others, and your password isn't kept on the device.
+
+In a web browser, open the server's address and sign in there. You can add, reconnect, and remove mailboxes in the browser too.
+
+</PostSection>
+
+<PostSection>
+
+## Add a Gmail or Outlook mailbox
+
+On a server that allows mailboxes on any mail server, you can add a Gmail or Outlook.com mailbox by signing in at Google or Microsoft:
+
+1. Choose **Add account**, then Gmail or Outlook.
+2. Sign in in the browser that opens, and allow Meron to access your mail.
+3. In the Android and desktop apps, the server then finishes adding the mailbox. On Android, the browser sends you back to Meron.
+
+If you use Meron in a web browser, there's one more step. After you allow access, the browser goes to an address starting with `http://127.0.0.1` and shows an error page. That's expected. Copy the whole address from the address bar and paste it into the dialog in Meron.
+
+The server keeps the mailbox's sign-in and renews it as it expires. Your Google or Microsoft password never reaches the server or the app. To sign in again, for example after you changed your password, open the mailbox's settings and choose **Reconnect**.
+
+If adding the mailbox fails on Android right after you come back from the browser, start again from **Add account**. Battery Saver can briefly keep the app offline as it returns from the browser.
+
+</PostSection>
+
+<PostSection>
+
+## Get notified of new mail
+
+### On Android
+
+A server can push new mail to your phone, so you're notified even when Meron isn't open, without the app staying awake in the background. In **Settings** › **Advanced**, **Server notifications** shows where things stand:
+
+- **Pushed through …**: notifications are on, through the app named.
+- **Install a push app, such as ntfy, to be notified of new mail**: the phone has no way to receive pushes. Most builds of Meron push through Google Play services by themselves. The F-Droid build, and phones without Google Play services, need a [UnifiedPush](https://unifiedpush.org/users/distributors/) app such as ntfy. Install one, then open Meron again.
+- **Several push apps are installed**: tap it to choose one.
+- **Notifications are off for Meron**: tap it to turn them on in Android's settings.
+- **Not connected through … yet**: the server hasn't accepted this phone yet. Tap it to try again.
+
+The notification shows the sender, subject, and the start of the message. It's encrypted on the server for your phone alone, so the push service in between can't read it.
+
+### On desktop
+
+The desktop app notifies you of a server's new mail while it's running with that server open. While a server is open, you're still notified of new mail in the mailboxes on your computer.
+
+### In a web browser
+
+Allow notifications in **Settings** › **General**. While a Meron tab is open, new mail shows as a browser notification. To be notified with no tab open, also turn on **Notify when no tab is open**: the server then pushes new mail to the browser as it does to a phone, and keeps that browser signed in while it's on. Turn it off, or sign out, to end both.
+
+### What the server keeps for notifications
+
+To check your mailboxes while no device of yours is signed in, the server keeps a copy of their passwords and sign-ins that its administrator's key can open. It deletes that copy once no phone or browser of yours is registered for notifications: turn them off on each one, or sign out there.
+
+</PostSection>
+
+<PostSection>
+
+## Switch between your device and a server
+
+When you've signed in to a server, you can switch from the side navigation:
+
+- **On Android**, the top of the side navigation shows what's open: **Meron** for the mailboxes on your phone, or the server's name. Tap it to switch.
+- **On desktop**, click the computer or cloud icon in the side navigation, then choose **This device** or a server. Separate message and composer windows close when you switch.
+
+Your device and each server keep their own settings, such as the theme and Kanban boards. On a server, settings that the Android and desktop apps have in common, such as the theme and language, are shared by all your devices signed in to it.
+
+</PostSection>
+
+<PostSection>
+
+## Edit, sign in again, or sign out
+
+Open **Settings** › **Advanced**, and on desktop **Profiles**. The pencil next to a server opens **Edit server**:
+
+- **Name**: change what the app calls the server. Clear it to go back to the server's own name, then choose **Save**.
+- **Server address** and **User name**: if the server moved to a new address, or you want to use another account there, change them and enter your password. The profile keeps its settings and Kanban boards.
+- **Password**: leave it empty to stay signed in. Enter it to sign in again.
+
+**Sign out** signs this device out. Your mail stays on the server. On Android, it's in **Edit server**. On desktop, it's the button next to the pencil.
+
+If the server signs your device out, for example because your password changed or the administrator removed your account, the app goes back to the mailboxes on your device and tells you. The server shows **Signed out** in the same settings. On Android, tap it. On desktop, click the **Sign in** button next to it. Enter your password, and you're back where you were.
+
+</PostSection>
+
+<PostSection>
+
+## What doesn't work yet
+
+These aren't available for mail on a server:
+
+- **Send later**.
+- Encrypted email (OpenPGP).
+- RSS feeds.
+- Syncing between devices through WebDAV or a shared folder. The server already keeps your devices in step.
+- Access for AI tools (MCP).
+
+There are a few other limits:
+
+- Android widgets cover only the mailboxes on your phone.
+- The apps can't connect to a server with a self-signed certificate. Use an address with a certificate from an authority such as Let's Encrypt.
+- Outlook mailboxes added on a server show no profile picture.
+
+</PostSection>
+
+<PostSection>
+
+## Run a server
+
+Setting up a server, its sign-in options, and which mail servers its users may add mailboxes on are covered in the [server's README](https://github.com/nonbili/meron/tree/main/server). There are two ways to run it, with the files in the `deploy` folder beside the README:
+
+- **In a container**: `compose.yaml` runs the published image, `ghcr.io/nonbili/meron-server`, for amd64 and arm64. It needs Docker 28 or later, or Podman.
+- **As a systemd service**: `meron-server.service` runs the server as a user of its own, with the rest of the system read-only to it.
+
+Set `MERON_SERVER_NAME` to choose the name the apps show for your server. Notifications need nothing set up. To turn off pushes, set `MERON_SERVER_BACKGROUND=off`, which also has the server keep no copy of anyone's mailbox passwords for them.
+
+On Linux, each user's mail runs in a process that can reach only that user's files. Keep the server behind HTTPS, and back up its data folder and its master key separately: without the key, the data can't be opened. The README has the steps to back up, restore, and upgrade.
+
+</PostSection>

@@ -1,0 +1,147 @@
+---
+title: "Bejelentkezés egy Meron-kiszolgálóra"
+summary: "Olvasd Androidon, asztali gépen vagy böngészőben azokat a leveleket, amelyeket egy Meron-kiszolgáló tárol neked."
+section: "Saját üzemeltetés"
+order: 2
+---
+
+<PostSection>
+
+A Meron-kiszolgáló postafiókokat tárol a rá bejelentkező felhasználóknak, és szinkronizálja a leveleiket. Ha a Meron alkalmazásból bejelentkezel egy ilyen kiszolgálóra, az ott lévő levelek megnyílnak az alkalmazásban, az alkalmazás által szinkronizált postafiókok pedig változatlanok maradnak. A kettő között bármikor válthatsz.
+
+A kiszolgáló jó választás egy háztartásnak, egy kis csapatnak vagy bárkinek, aki a saját számítógépén futtatja a Meront: az ott hozzáadott postafiókokat csak egyszer, a kiszolgálón kell szinkronizálni, és minden eszköz, amelyről bejelentkezel, ugyanazokat a leveleket és piszkozatokat mutatja.
+
+<PlatformNote>A kiszolgálóra az androidos és az asztali alkalmazásban a 0.6.9-es verziótól lehet bejelentkezni. Bármely más eszközön nyisd meg a kiszolgáló címét egy böngészőben.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Bejelentkezés
+
+1. Nyisd meg a **Beállítások**, majd a **Speciális** részt. Asztali gépen ezen belül válaszd a **Profilok** lehetőséget is.
+2. Válaszd a **Bejelentkezés Meron-kiszolgálóra** lehetőséget.
+3. Add meg a kiszolgáló címét, például `https://mail.example.org`, és válaszd a **Tovább** gombot.
+4. Add meg a felhasználónevedet vagy az e-mail-címedet, attól függően, hogy a kiszolgáló melyiket kéri, valamint a jelszavadat.
+5. Ha szeretnéd, a **Név** mezőben megadhatod, milyen néven jelenjen meg a kiszolgáló az alkalmazásban. Ha üresen hagyod, a kiszolgáló rendszergazdája által választott név jelenik meg, ennek hiányában pedig a kiszolgáló címe.
+6. Válaszd a **Bejelentkezés** gombot.
+
+Az alkalmazás a kiszolgálón lévő leveleknél nyílik meg. Ha postafiókot szeretnél ott hozzáadni, válaszd a **Fiók hozzáadása** lehetőséget, ugyanúgy, mint az eszközödön lévő postafiókoknál. Androidon, ha már van fiókod, ezt az oldalsáv **Hozzáadás** menüjében találod. A postafiókot a kiszolgáló tárolja, nem az eszközöd. A rendszergazda dönti el, hogy mely levelezőkiszolgálókon lehetnek a postafiókok: csak a sajátjain vagy bármelyiken.
+
+Minden eszköz saját kulccsal jelentkezik be, ezért ha az egyik eszközön kijelentkezel, a többin bejelentkezve maradsz, a jelszavadat pedig az eszköz nem tárolja.
+
+Webböngészőben nyisd meg a kiszolgáló címét, és ott jelentkezz be. A böngészőben is hozzáadhatsz, újrakapcsolhatsz és eltávolíthatsz postafiókokat.
+
+</PostSection>
+
+<PostSection>
+
+## Gmail- vagy Outlook-postafiók hozzáadása
+
+Ha a kiszolgáló bármely levelezőkiszolgálón lévő postafiókot engedélyez, Gmail- vagy Outlook.com-postafiókot is hozzáadhatsz úgy, hogy bejelentkezel a Google-nál vagy a Microsoftnál:
+
+1. Válaszd a **Fiók hozzáadása** lehetőséget, majd a Gmailt vagy az Outlookot.
+2. Jelentkezz be a megnyíló böngészőben, és engedélyezd, hogy a Meron hozzáférjen a leveleidhez.
+3. Az androidos és az asztali alkalmazásban ezután a kiszolgáló befejezi a postafiók hozzáadását. Androidon a böngésző visszavisz a Meronba.
+
+Ha webböngészőben használod a Meront, van még egy lépés. Miután engedélyezted a hozzáférést, a böngésző egy `http://127.0.0.1` kezdetű címre lép, és hibaoldalt jelenít meg. Ez így rendben van. Másold ki a teljes címet a címsorból, és illeszd be a Meron párbeszédablakába.
+
+A kiszolgáló tárolja a postafiók bejelentkezési engedélyét, és amikor lejár, megújítja. A Google- vagy Microsoft-jelszavad soha nem jut el sem a kiszolgálóhoz, sem az alkalmazáshoz. Ha újra be kell jelentkezned, például mert megváltoztattad a jelszavadat, nyisd meg a postafiók beállításait, és válaszd az **Újrakapcsolódás** lehetőséget.
+
+Ha Androidon közvetlenül a böngészőből való visszatérés után nem sikerül a postafiók hozzáadása, kezdd újra a **Fiók hozzáadása** lépéstől. Az Akkumulátorkímélő mód rövid ideig kapcsolat nélkül tarthatja az alkalmazást, amikor az visszatér a böngészőből.
+
+</PostSection>
+
+<PostSection>
+
+## Értesítés az új levelekről
+
+### Androidon
+
+A kiszolgáló leküldéses értesítést tud küldeni a telefonodra az új levelekről, így akkor is értesülsz róluk, ha a Meron nincs megnyitva, és az alkalmazásnak nem kell a háttérben ébren maradnia. A **Beállítások** › **Speciális** részen a **Kiszolgálói értesítések** mutatja az aktuális állapotot:
+
+- **Leküldés ezen keresztül: …**: az értesítések be vannak kapcsolva, és a megnevezett alkalmazáson keresztül érkeznek.
+- **Telepítsen egy leküldéses értesítési alkalmazást (például az ntfy-t), hogy értesítést kapjon az új levelekről**: a telefon jelenleg nem tud leküldéses értesítéseket fogadni. A Meron legtöbb változata ezt magától megoldja a Google Play-szolgáltatásokon keresztül. Az F-Droid-változathoz, valamint a Google Play-szolgáltatások nélküli telefonokhoz egy [UnifiedPush](https://unifiedpush.org/users/distributors/)-alkalmazás szükséges, például az ntfy. Telepíts egyet, majd nyisd meg újra a Meront.
+- **Több leküldéses értesítési alkalmazás van telepítve**: koppints rá, és válassz egyet.
+- **A Meron értesítései ki vannak kapcsolva**: koppints rá, és kapcsold be őket az Android beállításaiban.
+- **Még nem kapcsolódott ezen keresztül: …**: a kiszolgáló még nem fogadta el ezt a telefont. Koppints rá az újrapróbáláshoz.
+
+Az értesítés a feladót, a tárgyat és az üzenet elejét mutatja. A kiszolgáló kizárólag a te telefonod számára titkosítja, ezért a közvetítő leküldéses szolgáltatás nem tudja elolvasni.
+
+### Asztali gépen
+
+Az asztali alkalmazás akkor értesít egy kiszolgáló új leveleiről, amikor fut, és az a kiszolgáló van megnyitva benne. Amíg egy kiszolgáló van megnyitva, a számítógépeden lévő postafiókok új leveleiről is kapsz értesítést.
+
+### Webböngészőben
+
+Engedélyezd az értesítéseket a **Beállítások** › **Általános** részen. Amíg nyitva van egy Meron-lap, az új levelek böngészőértesítésként jelennek meg. Ha nyitott lap nélkül is szeretnél értesítést kapni, kapcsold be az **Értesítés, ha nincs nyitott lap** beállítást is: a kiszolgáló ekkor a telefonhoz hasonlóan a böngészőnek is leküldi az új levelek értesítéseit, és amíg a beállítás be van kapcsolva, bejelentkezve tartja azt a böngészőt. Ha kikapcsolod, vagy kijelentkezel, mindkettő megszűnik.
+
+### Mit tárol a kiszolgáló az értesítésekhez?
+
+Hogy akkor is ellenőrizni tudja a postafiókjaidat, amikor egyetlen eszközöd sincs bejelentkezve, a kiszolgáló másolatot tárol a jelszavaikról és bejelentkezési engedélyeikről, és ezt a másolatot a rendszergazda kulcsa meg tudja nyitni. A másolatot törli, amint egyetlen telefonod vagy böngésződ sincs értesítésekre regisztrálva: ehhez mindegyiken kapcsold ki az értesítéseket, vagy jelentkezz ki rajtuk.
+
+</PostSection>
+
+<PostSection>
+
+## Váltás az eszközöd és egy kiszolgáló között
+
+Ha már bejelentkeztél egy kiszolgálóra, az oldalsó navigációban válthatsz:
+
+- **Androidon** az oldalsó navigáció teteje mutatja, mi van megnyitva: a telefonodon lévő postafiókok esetén **Meron**, egyébként a kiszolgáló neve. Koppints rá a váltáshoz.
+- **Asztali gépen** kattints a számítógép vagy a felhő ikonjára az oldalsó navigációban, majd válaszd az **Ez az eszköz** lehetőséget vagy egy kiszolgálót. Váltáskor a különálló üzenet- és levélíró ablakok bezáródnak.
+
+Az eszközöd és minden egyes kiszolgáló saját beállításokat tárol, például a témát és a Kanban táblákat. Egy kiszolgálón az androidos és az asztali alkalmazás közös beállításai, például a téma és a nyelv, minden oda bejelentkezett eszközödön azonosak.
+
+</PostSection>
+
+<PostSection>
+
+## Szerkesztés, újbóli bejelentkezés vagy kijelentkezés
+
+Nyisd meg a **Beállítások** › **Speciális** részt, asztali gépen pedig azon belül a **Profilok** lehetőséget. A kiszolgáló melletti ceruza megnyitja a **Kiszolgáló szerkesztése** ablakot:
+
+- **Név**: itt módosíthatod, hogyan nevezze az alkalmazás a kiszolgálót. Ha vissza szeretnél térni a kiszolgáló saját nevéhez, töröld a mező tartalmát, majd válaszd a **Mentés** gombot.
+- **Kiszolgáló címe** és **Felhasználónév**: ha a kiszolgáló új címre költözött, vagy másik fiókot szeretnél használni rajta, módosítsd ezeket, és add meg a jelszavadat. A profil megtartja a beállításait és a Kanban tábláit.
+- **Jelszó**: hagyd üresen, ha bejelentkezve szeretnél maradni. Az újbóli bejelentkezéshez add meg.
+
+A **Kijelentkezés** ezt az eszközt jelentkezteti ki. A leveleid a kiszolgálón maradnak. Androidon a **Kiszolgáló szerkesztése** ablakban találod. Asztali gépen ez a ceruza melletti gomb.
+
+Ha a kiszolgáló kijelentkezteti az eszközödet, például mert megváltozott a jelszavad, vagy a rendszergazda eltávolította a fiókodat, az alkalmazás visszatér az eszközödön lévő postafiókokhoz, és tájékoztat erről. A kiszolgálónál ugyanezekben a beállításokban a **Kijelentkezve** felirat látható. Androidon koppints rá. Asztali gépen kattints a mellette lévő **Bejelentkezés** gombra. Add meg a jelszavadat, és ott folytathatod, ahol abbahagytad.
+
+</PostSection>
+
+<PostSection>
+
+## Ami még nem működik
+
+A kiszolgálón lévő leveleknél ezek nem érhetők el:
+
+- **Küldés később**.
+- Titkosított e-mail (OpenPGP).
+- RSS-hírcsatornák.
+- Eszközök közötti szinkronizálás WebDAV-on vagy megosztott mappán keresztül. A kiszolgáló eleve összhangban tartja az eszközeidet.
+- Hozzáférés MI-eszközök számára (MCP).
+
+Van még néhány korlátozás:
+
+- Az androidos widgetek csak a telefonodon lévő postafiókokat fedik le.
+- Az alkalmazások nem tudnak önaláírt tanúsítványt használó kiszolgálóhoz kapcsolódni. Olyan címet használj, amelynek a tanúsítványát egy hitelesítésszolgáltató, például a Let's Encrypt állította ki.
+- A kiszolgálón hozzáadott Outlook-postafiókoknál nem jelenik meg profilkép.
+
+</PostSection>
+
+<PostSection>
+
+## Kiszolgáló üzemeltetése
+
+A kiszolgáló beállítását, a bejelentkezési lehetőségeket, valamint azt, hogy a felhasználók mely levelezőkiszolgálókról adhatnak hozzá postafiókot, a [kiszolgáló README-fájlja](https://github.com/nonbili/meron/tree/main/server) ismerteti. Kétféleképpen futtathatod, mindkettő a README `deploy` mappájában található:
+
+- **Konténerben**: a `compose.yaml` a közzétett `ghcr.io/nonbili/meron-server` lemezképet futtatja, amd64-en és arm64-en. A Docker 28-as vagy újabb verziója, illetve Podman szükséges hozzá.
+- **systemd-szolgáltatásként**: a `meron-server.service` saját felhasználóval futtatja a kiszolgálót, amely a rendszer többi részét csak olvasni tudja.
+
+A `MERON_SERVER_NAME` változóval adhatod meg, milyen néven jelenjen meg a kiszolgálód az alkalmazásokban. Az értesítésekhez semmit sem kell beállítani. A leküldéses értesítések kikapcsolásához add meg a `MERON_SERVER_BACKGROUND=off` beállítást; ekkor a kiszolgáló az értesítésekhez senkinek a postafiókjelszavairól sem tárol másolatot.
+
+Linuxon minden felhasználó levelezése olyan folyamatban fut, amely csak az adott felhasználó fájljait éri el. A kiszolgálót mindig HTTPS mögött üzemeltesd, az adatmappájáról és a mesterkulcsáról pedig külön-külön készíts biztonsági mentést: a kulcs nélkül az adatok nem nyithatók meg. A biztonsági mentés, a visszaállítás és a frissítés lépéseit a README tartalmazza.
+
+</PostSection>

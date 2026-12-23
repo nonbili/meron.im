@@ -1,0 +1,147 @@
+---
+title: "Masuk ke server Meron"
+summary: "Baca email yang disimpan server Meron untuk Anda, di Android, di desktop, atau di browser."
+section: "Hosting mandiri"
+order: 2
+---
+
+<PostSection>
+
+Server Meron menyimpan kotak surat orang-orang yang masuk ke server itu dan menyinkronkan email untuk mereka. Masuklah ke sebuah server dari aplikasi Meron, dan emailnya akan terbuka di aplikasi, sementara kotak surat yang disinkronkan sendiri oleh aplikasi tetap seperti semula. Anda dapat beralih di antara keduanya kapan saja.
+
+Server cocok untuk keluarga, tim kecil, atau siapa pun yang menjalankan Meron di komputer miliknya sendiri: kotak surat yang Anda tambahkan di sana cukup disinkronkan sekali di server, dan setiap perangkat yang Anda gunakan untuk masuk menampilkan email dan draf yang sama.
+
+<PlatformNote>Masuk ke server dapat dilakukan di aplikasi Android dan desktop mulai versi 0.6.9. Di perangkat lain, buka alamat server di browser web.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Masuk
+
+1. Buka **Pengaturan**, lalu **Lanjutan**. Di desktop, pilih juga **Profil** di sana.
+2. Pilih **Masuk ke server Meron**.
+3. Masukkan alamat server, misalnya `https://mail.example.org`, lalu pilih **Lanjutkan**.
+4. Masukkan nama pengguna atau alamat email Anda, sesuai yang diminta server, beserta kata sandi Anda.
+5. Jika mau, isi **Nama** untuk menampilkan server di aplikasi. Biarkan kosong untuk menggunakan nama yang dipilih administrator server, atau alamatnya jika tidak ada nama.
+6. Pilih **Masuk**.
+
+Aplikasi akan terbuka pada email di server. Untuk menambahkan kotak surat di sana, pilih **Tambah akun**, seperti saat menambahkan kotak surat di perangkat Anda. Di Android, jika Anda sudah memiliki akun, opsi ini ada di bawah **Tambah** di bilah sisi. Kotak surat itu disimpan di server, bukan di perangkat Anda. Administrator server menentukan di server email mana saja kotak surat boleh berada: hanya di server miliknya sendiri, atau di server mana pun.
+
+Setiap perangkat masuk dengan kuncinya sendiri, jadi keluar di satu perangkat tidak mengeluarkan perangkat lainnya, dan kata sandi Anda tidak disimpan di perangkat.
+
+Di browser web, buka alamat server dan masuk di sana. Anda juga dapat menambahkan, menyambungkan ulang, dan menghapus kotak surat di browser.
+
+</PostSection>
+
+<PostSection>
+
+## Menambahkan kotak surat Gmail atau Outlook
+
+Di server yang mengizinkan kotak surat dari server email mana pun, Anda dapat menambahkan kotak surat Gmail atau Outlook.com dengan masuk di Google atau Microsoft:
+
+1. Pilih **Tambah akun**, lalu Gmail atau Outlook.
+2. Masuk di browser yang terbuka, dan izinkan Meron mengakses email Anda.
+3. Di aplikasi Android dan desktop, server kemudian menyelesaikan penambahan kotak surat. Di Android, browser membawa Anda kembali ke Meron.
+
+Jika Anda menggunakan Meron di browser web, ada satu langkah lagi. Setelah Anda mengizinkan akses, browser akan menuju alamat yang diawali `http://127.0.0.1` dan menampilkan halaman kesalahan. Ini wajar. Salin seluruh alamat dari bilah alamat dan tempelkan ke dialog di Meron.
+
+Server menyimpan kredensial masuk kotak surat dan memperbaruinya saat kedaluwarsa. Kata sandi Google atau Microsoft Anda tidak pernah sampai ke server maupun aplikasi. Untuk masuk lagi, misalnya setelah Anda mengganti kata sandi, buka pengaturan kotak surat dan pilih **Sambungkan ulang**.
+
+Jika penambahan kotak surat gagal di Android tepat setelah Anda kembali dari browser, mulai lagi dari **Tambah akun**. Penghemat Baterai dapat membuat aplikasi offline sebentar saat kembali dari browser.
+
+</PostSection>
+
+<PostSection>
+
+## Mendapat notifikasi email baru
+
+### Di Android
+
+Server dapat mengirim push email baru ke ponsel Anda, sehingga Anda mendapat notifikasi meskipun Meron tidak terbuka, tanpa aplikasi harus terus aktif di latar belakang. Di **Pengaturan** › **Lanjutan**, **Notifikasi server** menunjukkan status saat ini:
+
+- **Dikirim melalui …**: notifikasi aktif, melalui aplikasi yang disebutkan.
+- **Pasang aplikasi push, seperti ntfy, untuk mendapat notifikasi email baru**: ponsel tidak memiliki cara untuk menerima push. Sebagian besar build Meron mengirim push melalui layanan Google Play dengan sendirinya. Build F-Droid, dan ponsel tanpa layanan Google Play, memerlukan aplikasi [UnifiedPush](https://unifiedpush.org/users/distributors/) seperti ntfy. Pasang salah satunya, lalu buka Meron lagi.
+- **Beberapa aplikasi push terpasang**: ketuk untuk memilih salah satu.
+- **Notifikasi Meron nonaktif**: ketuk untuk mengaktifkannya di setelan Android.
+- **Belum terhubung melalui …**: server belum menerima ponsel ini. Ketuk untuk mencoba lagi.
+
+Notifikasi menampilkan pengirim, subjek, dan awal pesan. Isinya dienkripsi di server khusus untuk ponsel Anda, jadi layanan push yang menjadi perantara tidak dapat membacanya.
+
+### Di desktop
+
+Aplikasi desktop memberi tahu Anda tentang email baru di sebuah server selama aplikasi berjalan dan server itu sedang terbuka. Saat sebuah server terbuka, Anda tetap mendapat notifikasi email baru di kotak surat yang ada di komputer Anda.
+
+### Di browser web
+
+Izinkan notifikasi di **Pengaturan** › **Umum**. Selama ada tab Meron yang terbuka, email baru muncul sebagai notifikasi browser. Untuk mendapat notifikasi tanpa tab yang terbuka, aktifkan juga **Beri tahu saat tidak ada tab yang terbuka**: server lalu mengirim push email baru ke browser seperti ke ponsel, dan menjaga browser itu tetap masuk selama opsi ini aktif. Nonaktifkan opsi ini, atau keluar, untuk mengakhiri keduanya.
+
+### Yang disimpan server untuk notifikasi
+
+Untuk memeriksa kotak surat Anda saat tidak ada perangkat Anda yang sedang masuk, server menyimpan salinan kata sandi dan kredensial masuk kotak surat tersebut, yang dapat dibuka dengan kunci administrator server. Server menghapus salinan itu setelah tidak ada lagi ponsel atau browser Anda yang terdaftar untuk notifikasi: nonaktifkan notifikasi di masing-masing ponsel dan browser, atau keluar di sana.
+
+</PostSection>
+
+<PostSection>
+
+## Beralih antara perangkat Anda dan server
+
+Setelah masuk ke server, Anda dapat beralih dari navigasi samping:
+
+- **Di Android**, bagian atas navigasi samping menunjukkan apa yang sedang terbuka: **Meron** untuk kotak surat di ponsel Anda, atau nama server. Ketuk untuk beralih.
+- **Di desktop**, klik ikon komputer atau awan di navigasi samping, lalu pilih **Perangkat ini** atau sebuah server. Jendela pesan dan jendela penulisan yang terpisah akan ditutup saat Anda beralih.
+
+Perangkat Anda dan setiap server memiliki pengaturannya masing-masing, seperti tema dan papan Kanban. Di server, pengaturan yang sama-sama dimiliki aplikasi Android dan desktop, seperti tema dan bahasa, digunakan bersama oleh semua perangkat Anda yang masuk ke server itu.
+
+</PostSection>
+
+<PostSection>
+
+## Mengedit, masuk lagi, atau keluar
+
+Buka **Pengaturan** › **Lanjutan**, dan di desktop buka **Profil**. Ikon pensil di samping server membuka **Edit server**:
+
+- **Nama**: ubah nama yang digunakan aplikasi untuk server. Kosongkan untuk kembali ke nama asli server, lalu pilih **Simpan**.
+- **Alamat server** dan **Nama pengguna**: jika server pindah ke alamat baru, atau Anda ingin menggunakan akun lain di sana, ubah keduanya sesuai kebutuhan dan masukkan kata sandi Anda. Profil tetap mempertahankan pengaturan dan papan Kanban-nya.
+- **Kata sandi**: biarkan kosong untuk tetap masuk. Isi untuk masuk lagi.
+
+**Keluar** mengeluarkan perangkat ini dari server. Email Anda tetap berada di server. Di Android, opsi ini ada di **Edit server**. Di desktop, ini adalah tombol di samping ikon pensil.
+
+Jika server mengeluarkan perangkat Anda, misalnya karena kata sandi Anda berubah atau administrator menghapus akun Anda, aplikasi kembali ke kotak surat di perangkat Anda dan memberi tahu Anda. Server menampilkan status **Sudah keluar** di pengaturan yang sama. Di Android, ketuk server itu. Di desktop, klik tombol **Masuk** di sampingnya. Masukkan kata sandi Anda, dan Anda kembali ke keadaan semula.
+
+</PostSection>
+
+<PostSection>
+
+## Yang belum berfungsi
+
+Fitur-fitur ini belum tersedia untuk email di server:
+
+- **Kirim nanti**.
+- Email terenkripsi (OpenPGP).
+- Feed RSS.
+- Sinkronisasi antarperangkat melalui WebDAV atau folder bersama. Server sudah menjaga perangkat Anda tetap selaras.
+- Akses untuk alat AI (MCP).
+
+Ada beberapa batasan lain:
+
+- Widget Android hanya mencakup kotak surat di ponsel Anda.
+- Aplikasi tidak dapat terhubung ke server dengan sertifikat yang ditandatangani sendiri. Gunakan alamat dengan sertifikat dari otoritas seperti Let's Encrypt.
+- Kotak surat Outlook yang ditambahkan di server tidak menampilkan foto profil.
+
+</PostSection>
+
+<PostSection>
+
+## Menjalankan server
+
+Cara menyiapkan server, opsi masuknya, dan server email mana saja yang boleh digunakan penggunanya untuk menambahkan kotak surat dibahas di [README server](https://github.com/nonbili/meron/tree/main/server). Ada dua cara menjalankannya, keduanya ada di folder `deploy` di samping README:
+
+- **Di dalam container**: `compose.yaml` menjalankan image yang telah dipublikasikan, `ghcr.io/nonbili/meron-server`, untuk amd64 dan arm64. Cara ini memerlukan Docker 28 atau yang lebih baru, atau Podman.
+- **Sebagai layanan systemd**: `meron-server.service` menjalankan server sebagai penggunanya sendiri, dengan bagian lain dari sistem hanya dapat dibaca olehnya.
+
+Atur `MERON_SERVER_NAME` untuk memilih nama yang ditampilkan aplikasi untuk server Anda. Notifikasi tidak memerlukan penyiapan apa pun. Untuk menonaktifkan push, atur `MERON_SERVER_BACKGROUND=off`, yang juga membuat server tidak menyimpan salinan kata sandi kotak surat siapa pun untuk keperluan push.
+
+Di Linux, email setiap pengguna ditangani dalam proses yang hanya dapat menjangkau file milik pengguna itu. Tempatkan server di belakang HTTPS, dan cadangkan folder data serta kunci utamanya secara terpisah: tanpa kunci itu, data tidak dapat dibuka. README memuat langkah-langkah untuk mencadangkan, memulihkan, dan meningkatkan versi.
+
+</PostSection>

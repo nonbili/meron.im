@@ -1,0 +1,147 @@
+---
+title: "Inloggen op een Meron-server"
+summary: "Lees e-mail die een Meron-server voor je bijhoudt, op Android, op de desktop of in een browser."
+section: "Zelf hosten"
+order: 2
+---
+
+<PostSection>
+
+Een Meron-server beheert mailboxen voor de mensen die erop inloggen en synchroniseert hun e-mail voor hen. Log vanuit de Meron-app in op een server en de e-mail daarvan opent in de app, terwijl de mailboxen die de app zelf synchroniseert blijven zoals ze zijn. Je kunt op elk moment tussen de twee wisselen.
+
+Een server is geschikt voor een huishouden, een klein team of iedereen die Meron op een eigen computer draait: mailboxen die je daar toevoegt, worden één keer gesynchroniseerd, op de server, en elk apparaat waarop je inlogt, toont dezelfde e-mail en concepten.
+
+<PlatformNote>Inloggen op een server werkt in de Android- en desktopapp vanaf versie 0.6.9. Open op elk ander apparaat het adres van de server in een webbrowser.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Inloggen
+
+1. Open **Instellingen** en daarna **Geavanceerd**. Kies daar op de desktop ook **Profielen**.
+2. Kies **Inloggen op een Meron-server**.
+3. Voer het adres van de server in, zoals `https://mail.example.org`, en kies **Doorgaan**.
+4. Voer je gebruikersnaam of e-mailadres in, afhankelijk van waar de server om vraagt, en je wachtwoord.
+5. Geef de server desgewenst een **Naam** die in de app wordt getoond. Laat dit leeg om de naam te gebruiken die de beheerder van de server heeft gekozen, of het adres als er geen naam is.
+6. Kies **Inloggen**.
+
+De app opent met de e-mail van de server. Kies **Account toevoegen** om daar een mailbox toe te voegen, net zoals je dat voor een mailbox op je apparaat doet. Heb je op Android al een account, dan vind je dit onder **Toevoegen** in de zijbalk. De mailbox wordt op de server bewaard, niet op je apparaat. De beheerder van de server bepaalt op welke mailservers de mailboxen mogen staan: alleen op die van de beheerder zelf, of op elke mailserver.
+
+Elk apparaat logt in met een eigen sleutel. Als je op één apparaat uitlogt, blijven de andere dus ingelogd, en je wachtwoord wordt niet op het apparaat bewaard.
+
+Open in een webbrowser het adres van de server en log daar in. Ook in de browser kun je mailboxen toevoegen, opnieuw verbinden en verwijderen.
+
+</PostSection>
+
+<PostSection>
+
+## Een Gmail- of Outlook-mailbox toevoegen
+
+Op een server die mailboxen op elke mailserver toestaat, kun je een mailbox van Gmail of Outlook.com toevoegen door in te loggen bij Google of Microsoft:
+
+1. Kies **Account toevoegen** en daarna Gmail of Outlook.
+2. Log in in de browser die opent en geef Meron toegang tot je e-mail.
+3. In de Android- en desktopapp rondt de server het toevoegen van de mailbox daarna af. Op Android brengt de browser je terug naar Meron.
+
+Gebruik je Meron in een webbrowser, dan is er nog een stap nodig. Nadat je toegang hebt gegeven, gaat de browser naar een adres dat begint met `http://127.0.0.1` en zie je een foutpagina. Dat hoort zo. Kopieer het volledige adres uit de adresbalk en plak het in het dialoogvenster in Meron.
+
+De server bewaart de inloggegevens die toegang geven tot de mailbox en vernieuwt ze wanneer ze verlopen. Je Google- of Microsoft-wachtwoord komt nooit bij de server of de app terecht. Wil je opnieuw inloggen, bijvoorbeeld nadat je je wachtwoord hebt gewijzigd, open dan de instellingen van de mailbox en kies **Opnieuw verbinden**.
+
+Mislukt het toevoegen van de mailbox op Android direct nadat je uit de browser terugkomt, begin dan opnieuw bij **Account toevoegen**. Batterijbesparing kan de app bij terugkeer uit de browser even offline houden.
+
+</PostSection>
+
+<PostSection>
+
+## Meldingen van nieuwe e-mail krijgen
+
+### Op Android
+
+Een server kan nieuwe e-mail naar je telefoon pushen, zodat je ook een melding krijgt als Meron niet open is, zonder dat de app op de achtergrond actief blijft. In **Instellingen** › **Geavanceerd** zie je bij **Servermeldingen** hoe het ervoor staat:
+
+- **Bezorgd via …**: meldingen staan aan en komen binnen via de genoemde app.
+- **Installeer een push-app, zoals ntfy, om meldingen van nieuwe mail te krijgen**: de telefoon kan geen pushberichten ontvangen. De meeste builds van Meron pushen vanzelf via Google Play-services. De F-Droid-build en telefoons zonder Google Play-services hebben een [UnifiedPush](https://unifiedpush.org/users/distributors/)-app zoals ntfy nodig. Installeer er een en open Meron daarna opnieuw.
+- **Er zijn meerdere push-apps geïnstalleerd**: tik erop om er een te kiezen.
+- **Meldingen voor Meron staan uit**: tik erop om ze aan te zetten in de instellingen van Android.
+- **Nog niet verbonden via …**: de server heeft deze telefoon nog niet geaccepteerd. Tik erop om het opnieuw te proberen.
+
+De melding toont de afzender, het onderwerp en het begin van het bericht. Ze wordt op de server versleuteld voor alleen jouw telefoon, dus de tussenliggende pushdienst kan de inhoud niet lezen.
+
+### Op de desktop
+
+De desktopapp geeft meldingen van nieuwe e-mail op een server zolang de app draait en die server geopend is. Ook terwijl er een server geopend is, krijg je nog steeds meldingen van nieuwe e-mail in de mailboxen op je computer.
+
+### In een webbrowser
+
+Sta meldingen toe in **Instellingen** › **Algemeen**. Zolang er een tabblad met Meron open is, verschijnt nieuwe e-mail als browsermelding. Wil je ook meldingen krijgen als er geen tabblad open is, zet dan ook **Melden als er geen tabblad open is** aan: de server pusht nieuwe e-mail dan naar de browser, net als naar een telefoon, en houdt die browser ingelogd zolang de optie aanstaat. Zet de optie uit of log uit om beide te beëindigen.
+
+### Wat de server voor meldingen bewaart
+
+Om je mailboxen te controleren terwijl geen van je apparaten is ingelogd, bewaart de server een kopie van de wachtwoorden en inloggegevens ervan, die met de sleutel van de beheerder kan worden geopend. De server verwijdert die kopie zodra er geen telefoon of browser van jou meer is geregistreerd voor meldingen: zet de meldingen op elk daarvan uit, of log daar uit.
+
+</PostSection>
+
+<PostSection>
+
+## Wisselen tussen je apparaat en een server
+
+Als je op een server bent ingelogd, kun je wisselen via de zijnavigatie:
+
+- **Op Android** zie je bovenaan de zijnavigatie wat er geopend is: **Meron** voor de mailboxen op je telefoon, of de naam van de server. Tik erop om te wisselen.
+- **Op de desktop** klik je in de zijnavigatie op het computer- of wolkpictogram en kies je daarna **Dit apparaat** of een server. Losse vensters met berichten en opstelvensters worden gesloten als je wisselt.
+
+Je apparaat en elke server hebben hun eigen instellingen, zoals het thema en de Kanban-borden. Op een server worden instellingen die de Android- en desktopapp gemeen hebben, zoals het thema en de taal, gedeeld door al je apparaten die erop zijn ingelogd.
+
+</PostSection>
+
+<PostSection>
+
+## Bewerken, opnieuw inloggen of uitloggen
+
+Open **Instellingen** › **Geavanceerd** en op de desktop ook **Profielen**. Het potlood naast een server opent **Server bewerken**:
+
+- **Naam**: wijzig hoe de app de server noemt. Maak het veld leeg om terug te gaan naar de eigen naam van de server en kies daarna **Opslaan**.
+- **Serveradres** en **Gebruikersnaam**: is de server naar een nieuw adres verhuisd of wil je er een ander account gebruiken, wijzig deze dan en voer je wachtwoord in. Het profiel behoudt zijn instellingen en Kanban-borden.
+- **Wachtwoord**: laat dit leeg om ingelogd te blijven. Vul het in om opnieuw in te loggen.
+
+Met **Uitloggen** log je dit apparaat uit. Je e-mail blijft op de server staan. Op Android vind je de optie in **Server bewerken**. Op de desktop is het de knop naast het potlood.
+
+Als de server je apparaat uitlogt, bijvoorbeeld omdat je wachtwoord is gewijzigd of de beheerder je account heeft verwijderd, gaat de app terug naar de mailboxen op je apparaat en krijg je dat te zien. In dezelfde instellingen staat bij de server dan **Uitgelogd**. Tik daar op Android op. Klik op de desktop op de knop **Inloggen** ernaast. Voer je wachtwoord in en je bent weer waar je was.
+
+</PostSection>
+
+<PostSection>
+
+## Wat nog niet werkt
+
+Dit is niet beschikbaar voor e-mail op een server:
+
+- **Later verzenden**.
+- Versleutelde e-mail (OpenPGP).
+- RSS-feeds.
+- Synchroniseren tussen apparaten via WebDAV of een gedeelde map. De server houdt je apparaten al gelijk.
+- Toegang voor AI-tools (MCP).
+
+Er zijn nog een paar beperkingen:
+
+- Android-widgets tonen alleen de mailboxen op je telefoon.
+- De apps kunnen geen verbinding maken met een server met een zelfondertekend certificaat. Gebruik een adres met een certificaat van een certificeringsinstantie zoals Let’s Encrypt.
+- Outlook-mailboxen die op een server zijn toegevoegd, tonen geen profielfoto.
+
+</PostSection>
+
+<PostSection>
+
+## Een server draaien
+
+Het instellen van een server, de inlogopties en de mailservers waarop gebruikers mailboxen mogen toevoegen, worden beschreven in de [README van de server](https://github.com/nonbili/meron/tree/main/server). Je kunt de server op twee manieren draaien, allebei te vinden in de map `deploy` van de README:
+
+- **In een container**: `compose.yaml` draait de gepubliceerde image, `ghcr.io/nonbili/meron-server`, voor amd64 en arm64. Hiervoor is Docker 28 of nieuwer nodig, of Podman.
+- **Als systemd-service**: `meron-server.service` draait de server als een eigen gebruiker, die de rest van het systeem alleen kan lezen.
+
+Stel `MERON_SERVER_NAME` in om de naam te kiezen die de apps voor je server tonen. Voor meldingen hoef je niets in te stellen. Wil je pushberichten uitzetten, stel dan `MERON_SERVER_BACKGROUND=off` in. De server bewaart dan ook van niemand een kopie van de mailboxwachtwoorden voor dat doel.
+
+Op Linux wordt de e-mail van elke gebruiker verwerkt in een proces dat alleen bij de bestanden van die gebruiker kan. Zet de server achter HTTPS en maak afzonderlijke back-ups van de gegevensmap en de hoofdsleutel: zonder de sleutel kunnen de gegevens niet worden geopend. In de README staan de stappen voor het maken van back-ups, herstellen en upgraden.
+
+</PostSection>

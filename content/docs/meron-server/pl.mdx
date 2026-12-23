@@ -1,0 +1,147 @@
+---
+title: "Logowanie na serwer Meron"
+summary: "Czytaj pocztę, którą przechowuje dla Ciebie serwer Meron, na Androidzie, na komputerze lub w przeglądarce."
+section: "Własny serwer"
+order: 2
+---
+
+<PostSection>
+
+Serwer Meron przechowuje skrzynki pocztowe osób, które się na nim logują, i synchronizuje ich pocztę. Zaloguj się na taki serwer w aplikacji Meron, a jego poczta otworzy się w aplikacji. Skrzynki, które aplikacja synchronizuje sama, pozostaną bez zmian. W każdej chwili możesz przełączać się między jednym a drugim.
+
+Serwer sprawdzi się w domu, w małym zespole i u każdego, kto uruchamia Meron na własnym komputerze: dodane tam skrzynki są synchronizowane raz, na serwerze, a na każdym urządzeniu, na którym się zalogujesz, widać tę samą pocztę i te same wersje robocze.
+
+<PlatformNote>Logowanie na serwer działa w aplikacjach na Androida i na komputer od wersji 0.6.9. Na każdym innym urządzeniu otwórz adres serwera w przeglądarce.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Logowanie
+
+1. Otwórz **Ustawienia**, a potem **Zaawansowane**. Na komputerze wybierz tam jeszcze **Profile**.
+2. Wybierz **Zaloguj się na serwer Meron**.
+3. Wpisz adres serwera, na przykład `https://mail.example.org`, i wybierz **Dalej**.
+4. Wpisz nazwę użytkownika lub adres e-mail, zależnie od tego, o co prosi serwer, oraz hasło.
+5. Opcjonalnie wypełnij pole **Nazwa**, aby określić, jak serwer ma się nazywać w aplikacji. Jeśli zostawisz je puste, użyta będzie nazwa wybrana przez administratora serwera, a jeśli jej nie ma, adres serwera.
+6. Wybierz **Zaloguj się**.
+
+W aplikacji otworzy się poczta z serwera. Aby dodać tam skrzynkę, wybierz **Dodaj konto**, tak samo jak w przypadku skrzynki na swoim urządzeniu. Na Androidzie, jeśli masz już konto, ta opcja znajduje się w menu **Dodaj** na pasku bocznym. Skrzynkę przechowuje serwer, a nie Twoje urządzenie. O tym, na jakich serwerach poczty mogą znajdować się skrzynki, decyduje administrator: tylko na jego własnych albo na dowolnych.
+
+Każde urządzenie loguje się własnym kluczem, więc wylogowanie na jednym nie wylogowuje pozostałych, a Twoje hasło nie jest przechowywane na urządzeniu.
+
+W przeglądarce otwórz adres serwera i zaloguj się na nim. Tam również możesz dodawać skrzynki, łączyć je na nowo i usuwać.
+
+</PostSection>
+
+<PostSection>
+
+## Dodawanie skrzynki Gmail lub Outlook
+
+Na serwerze, który dopuszcza skrzynki na dowolnych serwerach poczty, możesz dodać skrzynkę Gmail lub Outlook.com, logując się w Google lub Microsoft:
+
+1. Wybierz **Dodaj konto**, a potem Gmail lub Outlook.
+2. Zaloguj się w przeglądarce, która się otworzy, i zezwól Meron na dostęp do swojej poczty.
+3. W aplikacjach na Androida i na komputer serwer sam dokończy wtedy dodawanie skrzynki. Na Androidzie przeglądarka przeniesie Cię z powrotem do Meron.
+
+Jeśli używasz Meron w przeglądarce, potrzebny jest jeszcze jeden krok. Gdy zezwolisz na dostęp, przeglądarka przejdzie pod adres zaczynający się od `http://127.0.0.1` i pokaże stronę błędu. Tak ma być. Skopiuj cały adres z paska adresu i wklej go w oknie dialogowym w Meron.
+
+Serwer przechowuje dane logowania do skrzynki i odnawia je, gdy wygasają. Twoje hasło do Google lub Microsoft nigdy nie trafia ani na serwer, ani do aplikacji. Aby zalogować się ponownie, na przykład po zmianie hasła, otwórz ustawienia skrzynki i wybierz **Połącz ponownie**.
+
+Jeśli na Androidzie nie uda się dodać skrzynki zaraz po powrocie z przeglądarki, zacznij od nowa od **Dodaj konto**. Oszczędzanie baterii może na krótko odciąć aplikację od sieci w chwili powrotu z przeglądarki.
+
+</PostSection>
+
+<PostSection>
+
+## Powiadomienia o nowej poczcie
+
+### Na Androidzie
+
+Serwer może wysyłać na telefon powiadomienia push o nowej poczcie, więc dowiesz się o niej nawet wtedy, gdy Meron nie jest otwarty, a aplikacja nie musi stale działać w tle. Bieżący stan pokazuje pozycja **Powiadomienia z serwera** w **Ustawienia** › **Zaawansowane**:
+
+- **Dostarczane przez …**: powiadomienia są włączone i przychodzą przez wskazaną aplikację.
+- **Zainstaluj aplikację push, np. ntfy, aby dostawać powiadomienia o nowej poczcie**: telefon nie ma jak odbierać powiadomień push. Większość wersji Meron sama odbiera je przez Usługi Google Play. Wersja z F-Droid oraz telefony bez Usług Google Play wymagają aplikacji [UnifiedPush](https://unifiedpush.org/users/distributors/), takiej jak ntfy. Zainstaluj ją, a potem ponownie otwórz Meron.
+- **Zainstalowano kilka aplikacji push**: dotknij, aby wybrać jedną z nich.
+- **Powiadomienia Meron są wyłączone**: dotknij, aby włączyć je w ustawieniach Androida.
+- **Jeszcze nie połączono przez …**: serwer nie przyjął jeszcze tego telefonu. Dotknij, aby spróbować ponownie.
+
+Powiadomienie pokazuje nadawcę, temat i początek wiadomości. Serwer szyfruje je wyłącznie dla Twojego telefonu, więc pośrednicząca usługa push nie może go odczytać.
+
+### Na komputerze
+
+Aplikacja na komputer powiadamia o nowej poczcie na serwerze, gdy jest uruchomiona i ma otwarty ten serwer. Gdy otwarty jest serwer, nadal otrzymujesz powiadomienia o nowej poczcie w skrzynkach na swoim komputerze.
+
+### W przeglądarce
+
+Zezwól na powiadomienia w **Ustawienia** › **Ogólne**. Gdy karta z Meron jest otwarta, o nowej poczcie informują powiadomienia przeglądarki. Aby otrzymywać je także bez otwartej karty, włącz również **Powiadamiaj, gdy żadna karta nie jest otwarta**: serwer będzie wtedy wysyłać powiadomienia push o nowej poczcie do przeglądarki, tak jak na telefon, a dopóki ta opcja jest włączona, przeglądarka pozostanie zalogowana. Aby zakończyć jedno i drugie, wyłącz tę opcję lub wyloguj się.
+
+### Co serwer przechowuje na potrzeby powiadomień
+
+Aby sprawdzać Twoje skrzynki, gdy żadne z Twoich urządzeń nie jest zalogowane, serwer przechowuje kopię haseł i danych logowania do nich, którą można otworzyć kluczem administratora serwera. Usuwa tę kopię, gdy żaden Twój telefon ani żadna przeglądarka nie są już zarejestrowane do powiadomień: wyłącz powiadomienia na każdym z nich lub się tam wyloguj.
+
+</PostSection>
+
+<PostSection>
+
+## Przełączanie między urządzeniem a serwerem
+
+Po zalogowaniu się na serwer możesz przełączać się na pasku bocznym:
+
+- **Na Androidzie** góra paska bocznego pokazuje, co jest otwarte: **Meron** w przypadku skrzynek na telefonie albo nazwę serwera. Dotknij jej, aby się przełączyć.
+- **Na komputerze** kliknij ikonę komputera lub chmury na pasku bocznym, a potem wybierz **To urządzenie** lub serwer. Osobne okna wiadomości i edytora zamykają się przy przełączaniu.
+
+Twoje urządzenie i każdy serwer mają własne ustawienia, takie jak motyw i tablice Kanban. Na serwerze ustawienia wspólne dla aplikacji na Androida i na komputer, takie jak motyw i język, obowiązują na wszystkich Twoich urządzeniach, które są na nim zalogowane.
+
+</PostSection>
+
+<PostSection>
+
+## Edycja, ponowne logowanie i wylogowanie
+
+Otwórz **Ustawienia** › **Zaawansowane**, a na komputerze także **Profile**. Ikona ołówka obok serwera otwiera okno **Edytuj serwer**:
+
+- **Nazwa**: zmień to, jak aplikacja nazywa serwer. Wyczyść pole, aby wrócić do własnej nazwy serwera, a potem wybierz **Zapisz**.
+- **Adres serwera** i **Nazwa użytkownika**: jeśli serwer przeniósł się pod nowy adres lub chcesz używać na nim innego konta, zmień je i wpisz hasło. Profil zachowa swoje ustawienia i tablice Kanban.
+- **Hasło**: zostaw pole puste, aby pozostać zalogowanym. Wpisz hasło, aby zalogować się ponownie.
+
+Przycisk **Wyloguj się** wylogowuje to urządzenie. Twoja poczta pozostaje na serwerze. Na Androidzie znajdziesz go w oknie **Edytuj serwer**, a na komputerze obok ołówka.
+
+Jeśli serwer wyloguje Twoje urządzenie, na przykład dlatego, że hasło się zmieniło lub administrator usunął Twoje konto, aplikacja wróci do skrzynek na urządzeniu i Cię o tym poinformuje. W tych samych ustawieniach przy serwerze widać wtedy **Wylogowano**. Na Androidzie dotknij tego napisu. Na komputerze kliknij obok niego przycisk **Zaloguj się**. Wpisz hasło, a wrócisz do miejsca, w którym przerwano pracę.
+
+</PostSection>
+
+<PostSection>
+
+## Co jeszcze nie działa
+
+W przypadku poczty na serwerze niedostępne są:
+
+- **Wyślij później**.
+- Szyfrowana poczta (OpenPGP).
+- Kanały RSS.
+- Synchronizacja między urządzeniami przez WebDAV lub udostępniony folder. Serwer i tak dba o to, aby Twoje urządzenia miały te same dane.
+- Dostęp dla narzędzi AI (MCP).
+
+Jest też kilka innych ograniczeń:
+
+- Widżety na Androidzie obejmują tylko skrzynki na telefonie.
+- Aplikacje nie mogą połączyć się z serwerem, który ma certyfikat z podpisem własnym. Użyj adresu z certyfikatem wystawionym przez urząd certyfikacji, taki jak Let's Encrypt.
+- Skrzynki Outlook dodane na serwerze nie pokazują zdjęcia profilowego.
+
+</PostSection>
+
+<PostSection>
+
+## Uruchamianie serwera
+
+Konfigurację serwera, opcje logowania oraz wybór serwerów poczty, z których użytkownicy mogą dodawać skrzynki, opisuje [README serwera](https://github.com/nonbili/meron/tree/main/server). Serwer można uruchomić na dwa sposoby, a pliki do obu znajdują się w folderze `deploy` opisanym w README:
+
+- **W kontenerze**: `compose.yaml` uruchamia opublikowany obraz `ghcr.io/nonbili/meron-server` dla amd64 i arm64. Wymaga Dockera w wersji 28 lub nowszej albo Podmana.
+- **Jako usługa systemd**: `meron-server.service` uruchamia serwer jako osobnego użytkownika, a reszta systemu jest dla niego dostępna tylko do odczytu.
+
+Ustaw `MERON_SERVER_NAME`, aby wybrać nazwę, pod którą aplikacje pokazują Twój serwer. Powiadomienia nie wymagają żadnej konfiguracji. Aby wyłączyć powiadomienia push, ustaw `MERON_SERVER_BACKGROUND=off`. Serwer nie będzie wtedy też przechowywać na ich potrzeby kopii haseł do niczyich skrzynek.
+
+W Linuksie poczta każdego użytkownika działa w procesie, który ma dostęp tylko do plików tego użytkownika. Trzymaj serwer za HTTPS i twórz kopie zapasowe jego folderu danych oraz klucza głównego oddzielnie: bez klucza danych nie da się otworzyć. README opisuje, jak tworzyć kopie zapasowe, przywracać je i aktualizować serwer.
+
+</PostSection>

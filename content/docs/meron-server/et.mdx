@@ -1,0 +1,147 @@
+---
+title: "Logi sisse Meroni serverisse"
+summary: "Loe Androidis, töölaual või brauseris kirju, mida Meroni server sinu eest hoiab."
+section: "Isemajutus"
+order: 2
+---
+
+<PostSection>
+
+Meroni server hoiab sinna sisse logivate inimeste postkaste ja sünkroonib nende eest kirju. Kui logid Meroni rakendusest serverisse sisse, avanevad serveri kirjad rakenduses, kuid postkastid, mida rakendus ise sünkroonib, jäävad endiseks. Saad nende kahe vahel igal ajal vahetada.
+
+Server sobib leibkonnale, väikesele meeskonnale või igaühele, kes käitab Meronit oma arvutis: sinna lisatud postkaste sünkroonitakse üks kord, serveris, ja iga seade, millest sisse logid, näitab samu kirju ja mustandeid.
+
+<PlatformNote>Serverisse saab sisse logida Androidi ja töölauarakenduses alates versioonist 0.6.9. Mis tahes muus seadmes ava serveri aadress veebibrauseris.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Logi sisse
+
+1. Ava **Seaded** ja seejärel **Täpsemad**. Töölaual vali seal ka **Profiilid**.
+2. Vali **Logi sisse Meroni serverisse**.
+3. Sisesta serveri aadress, näiteks `https://mail.example.org`, ja vali **Jätka**.
+4. Sisesta oma kasutajanimi või e-posti aadress, olenevalt sellest, kumba server küsib, ja parool.
+5. Soovi korral sisesta väljale **Nimi** nimi, mida rakendus serveri kohta näitab. Kui jätad välja tühjaks, kasutatakse serveri administraatori valitud nime või selle puudumisel serveri aadressi.
+6. Vali **Logi sisse**.
+
+Rakenduses avanevad serveri kirjad. Sinna postkasti lisamiseks vali **Lisa konto**, nagu teeksid seda oma seadmes oleva postkasti puhul. Kui sul on Androidis juba mõni konto, leiad selle valiku külgribal nupu **Lisa** alt. Postkasti hoiab server, mitte sinu seade. Serveri administraator otsustab, millistes meiliserverites võivad postkastid olla: ainult tema enda omades või mis tahes serverites.
+
+Iga seade logib sisse oma võtmega, nii et ühes seadmes väljalogimine ei logi teisi välja ja sinu parooli seadmes ei hoita.
+
+Veebibrauseris ava serveri aadress ja logi seal sisse. Ka brauseris saad postkaste lisada, uuesti ühendada ja eemaldada.
+
+</PostSection>
+
+<PostSection>
+
+## Lisa Gmaili või Outlooki postkast
+
+Serveris, mis lubab postkaste mis tahes meiliserverist, saad lisada Gmaili või Outlook.com-i postkasti, logides sisse Google'i või Microsofti juures:
+
+1. Vali **Lisa konto** ja seejärel Gmail või Outlook.
+2. Logi avanevas brauseris sisse ja luba Meronile juurdepääs oma kirjadele.
+3. Androidi ja töölauarakenduses viib server seejärel postkasti lisamise lõpule. Androidis suunab brauser sind tagasi Meronisse.
+
+Kui kasutad Meronit veebibrauseris, on vaja veel üht sammu. Kui oled juurdepääsu lubanud, läheb brauser aadressile, mille alguses on `http://127.0.0.1`, ja näitab vealehte. Nii peabki olema. Kopeeri aadressiribalt kogu aadress ja kleebi see Meroni dialoogi.
+
+Server hoiab postkasti sisselogimisandmeid ja uuendab neid nende aegumisel. Sinu Google'i või Microsofti parool ei jõua kunagi serverisse ega rakendusse. Uuesti sisselogimiseks, näiteks pärast parooli muutmist, ava postkasti seaded ja vali **Ühendage uuesti**.
+
+Kui postkasti lisamine Androidis kohe pärast brauserist naasmist nurjub, alusta uuesti valikust **Lisa konto**. Akusäästja võib brauserist naasmisel hoida rakendust hetkeks võrguühenduseta.
+
+</PostSection>
+
+<PostSection>
+
+## Saa uutest kirjadest teavitusi
+
+### Androidis
+
+Server saab saata uute kirjade kohta sinu telefoni tõuketeavitusi, nii et saad neist teada ka siis, kui Meron pole avatud, ilma et rakendus peaks taustal ärkvel püsima. Jaotises **Seaded** › **Täpsemad** näitab **Serveri teavitused** hetkeseisu:
+
+- **Edastab …**: teavitused on sisse lülitatud ja tulevad nimetatud rakenduse kaudu.
+- **Uute kirjade teavituste jaoks paigalda push-rakendus, näiteks ntfy**: telefonil pole võimalust tõuketeavitusi vastu võtta. Enamik Meroni järke kasutab selleks ise Google Play teenuseid. F-Droidi järk ja Google Play teenusteta telefonid vajavad [UnifiedPushi](https://unifiedpush.org/users/distributors/) rakendust, näiteks ntfy-d. Paigalda mõni neist ja ava Meron uuesti.
+- **Paigaldatud on mitu push-rakendust**: puuduta seda, et üks valida.
+- **Meroni teavitused on välja lülitatud**: puuduta seda, et need Androidi seadetes sisse lülitada.
+- **Rakenduse … kaudu pole veel ühendatud**: server pole seda telefoni veel vastu võtnud. Puuduta seda, et uuesti proovida.
+
+Teavitus näitab saatjat, teemat ja kirja algust. See krüpteeritakse serveris ainult sinu telefoni jaoks, nii et vahepealne tõuketeenus ei saa seda lugeda.
+
+### Töölaual
+
+Töölauarakendus teavitab sind serveri uutest kirjadest siis, kui rakendus töötab ja see server on avatud. Ka siis, kui mõni server on avatud, saad endiselt teavitusi oma arvutis olevate postkastide uutest kirjadest.
+
+### Veebibrauseris
+
+Luba teavitused jaotises **Seaded** › **Üldine**. Kui mõni Meroni vaheleht on avatud, kuvatakse uued kirjad brauseri teavitustena. Et saada teavitusi ka siis, kui ükski vaheleht pole avatud, lülita sisse ka **Teavita, kui ükski vaheleht pole avatud**: server saadab siis brauserile uute kirjade kohta tõuketeavitusi nagu telefonile ja hoiab selle brauseri sisselogituna, kuni valik on sees. Mõlema lõpetamiseks lülita see välja või logi välja.
+
+### Mida server teavituste jaoks hoiab
+
+Et kontrollida sinu postkaste ajal, mil ükski sinu seade pole sisse logitud, hoiab server nende paroolidest ja sisselogimisandmetest koopiat, mille saab avada serveri administraatori võtmega. Server kustutab selle koopia, kui ükski sinu telefon ega brauser pole enam teavituste jaoks registreeritud: lülita teavitused igaühes neist välja või logi seal välja.
+
+</PostSection>
+
+<PostSection>
+
+## Vaheta oma seadme ja serveri vahel
+
+Kui oled serverisse sisse loginud, saad vahetada külgnavigatsioonist:
+
+- **Androidis** näitab külgnavigatsiooni ülaosa, mis on avatud: **Meron** sinu telefonis olevate postkastide puhul või serveri nimi. Vahetamiseks puuduta seda.
+- **Töölaual** klõpsa külgnavigatsioonis arvuti- või pilveikooni ja vali seejärel **See seade** või mõni server. Eraldi kirja- ja koostamisaknad suletakse vahetamisel.
+
+Sinu seadmel ja igal serveril on oma seaded, näiteks teema ja Kanbani tahvlid. Serveris on Androidi ja töölauarakenduse ühised seaded, näiteks teema ja keel, ühised kõigile sinu seadmetele, mis on sinna sisse logitud.
+
+</PostSection>
+
+<PostSection>
+
+## Muuda, logi uuesti sisse või logi välja
+
+Ava **Seaded** › **Täpsemad** ja töölaual ka **Profiilid**. Serveri kõrval olev pliiats avab vaate **Muuda serverit**:
+
+- **Nimi**: muuda nime, mida rakendus serveri kohta kasutab. Serveri enda nime taastamiseks tühjenda väli ja vali seejärel **Salvesta**.
+- **Serveri aadress** ja **Kasutajanimi**: kui server on kolinud uuele aadressile või soovid seal kasutada teist kontot, muuda neid ja sisesta oma parool. Profiili seaded ja Kanbani tahvlid jäävad alles.
+- **Parool**: sisselogituks jäämiseks jäta see tühjaks. Uuesti sisselogimiseks sisesta parool.
+
+**Logi välja** logib välja selle seadme. Sinu kirjad jäävad serverisse. Androidis on see vaates **Muuda serverit**. Töölaual on see pliiatsi kõrval olev nupp.
+
+Kui server logib sinu seadme välja, näiteks sellepärast, et sinu parool muutus või administraator eemaldas sinu konto, läheb rakendus tagasi sinu seadmes olevate postkastide juurde ja annab sellest teada. Samades seadetes on serveri juures kirjas **Välja logitud**. Androidis puuduta seda. Töölaual klõpsa selle kõrval nuppu **Logi sisse**. Sisesta oma parool ja oled tagasi seal, kus pooleli jäid.
+
+</PostSection>
+
+<PostSection>
+
+## Mis veel ei tööta
+
+Serveris olevate kirjade puhul pole saadaval järgmine:
+
+- **Saada hiljem**.
+- Krüpteeritud e-kirjad (OpenPGP).
+- RSS-vood.
+- Seadmete vahel sünkroonimine WebDAV-i või jagatud kausta kaudu. Server hoiab sinu seadmed juba niigi ühtsena.
+- Tehisintellekti tööriistade juurdepääs (MCP).
+
+On veel mõned piirangud:
+
+- Androidi vidinad hõlmavad ainult sinu telefonis olevaid postkaste.
+- Rakendused ei saa ühendust serveriga, millel on iseallkirjastatud sertifikaat. Kasuta aadressi, millel on sertifitseerimisasutuse, näiteks Let's Encrypti sertifikaat.
+- Serverisse lisatud Outlooki postkastidel ei kuvata profiilipilti.
+
+</PostSection>
+
+<PostSection>
+
+## Käita serverit
+
+Serveri seadistamist, selle sisselogimisvõimalusi ja seda, millistest meiliserveritest võivad kasutajad postkaste lisada, kirjeldab [serveri README](https://github.com/nonbili/meron/tree/main/server). Serverit saab käitada kahel viisil, mõlemad on README kaustas `deploy`:
+
+- **Konteineris**: `compose.yaml` käitab avaldatud tõmmist `ghcr.io/nonbili/meron-server` amd64 ja arm64 jaoks. Selleks on vaja Dockeri versiooni 28 või uuemat või Podmani.
+- **systemd teenusena**: `meron-server.service` käitab serverit eraldi kasutajana, kellele on ülejäänud süsteem kirjutuskaitstud.
+
+Määra `MERON_SERVER_NAME`, et valida nimi, mida rakendused sinu serveri kohta näitavad. Teavituste jaoks pole vaja midagi seadistada. Tõuketeavituste väljalülitamiseks määra `MERON_SERVER_BACKGROUND=off`. Siis ei hoia server nende jaoks ka kellegi postkasti paroolide koopiat.
+
+Linuxis töödeldakse iga kasutaja kirju protsessis, mis pääseb ligi ainult selle kasutaja failidele. Hoia server HTTPS-i taga ning varunda selle andmekaust ja peavõti eraldi: ilma võtmeta ei saa andmeid avada. README-s on juhised varundamiseks, taastamiseks ja uuendamiseks.
+
+</PostSection>

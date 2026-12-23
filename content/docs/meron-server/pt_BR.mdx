@@ -1,0 +1,147 @@
+---
+title: "Entrar em um servidor Meron"
+summary: "Leia os e-mails que um servidor Meron guarda para você, no Android, no desktop ou em um navegador."
+section: "Auto-hospedagem"
+order: 2
+---
+
+<PostSection>
+
+Um servidor Meron guarda as caixas de e-mail das pessoas que entram nele e sincroniza os e-mails por elas. Entre em um servidor pelo aplicativo Meron e os e-mails dele abrem no aplicativo, enquanto as caixas de e-mail que o próprio aplicativo sincroniza continuam como estão. Você pode alternar entre os dois a qualquer momento.
+
+Um servidor é uma boa opção para uma família, uma equipe pequena ou qualquer pessoa que rode o Meron em um computador próprio: as caixas de e-mail que você adiciona lá são sincronizadas uma única vez, no servidor, e todos os dispositivos em que você entra mostram os mesmos e-mails e rascunhos.
+
+<PlatformNote>É possível entrar em um servidor nos aplicativos para Android e desktop a partir da versão 0.6.9. Em qualquer outro dispositivo, abra o endereço do servidor em um navegador.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Entrar
+
+1. Abra **Configurações** e depois **Avançado**. No desktop, escolha também **Perfis** ali.
+2. Escolha **Entrar em um servidor Meron**.
+3. Digite o endereço do servidor, como `https://mail.example.org`, e escolha **Continuar**.
+4. Digite seu nome de usuário ou endereço de e-mail, o que o servidor pedir, e sua senha.
+5. Se quiser, dê ao servidor um **Nome** para mostrar no aplicativo. Deixe o campo vazio para usar o nome escolhido pelo administrador do servidor ou, se não houver um, o endereço dele.
+6. Escolha **Entrar**.
+
+O aplicativo abre nos e-mails do servidor. Para adicionar uma caixa de e-mail lá, escolha **Adicionar conta**, como faria com uma caixa de e-mail no seu dispositivo. No Android, se você já tiver uma conta, essa opção fica em **Adicionar**, na barra lateral. Quem guarda a caixa de e-mail é o servidor, não o seu dispositivo. O administrador decide em quais servidores de e-mail as caixas podem estar: somente nos dele ou em qualquer um.
+
+Cada dispositivo entra com uma chave própria, então sair em um dispositivo não desconecta os outros, e sua senha não fica guardada no dispositivo.
+
+Em um navegador, abra o endereço do servidor e entre por lá. Você também pode adicionar, reconectar e remover caixas de e-mail no navegador.
+
+</PostSection>
+
+<PostSection>
+
+## Adicionar uma caixa de e-mail do Gmail ou do Outlook
+
+Em um servidor que permite caixas de e-mail de qualquer servidor de e-mail, você pode adicionar uma caixa do Gmail ou do Outlook.com fazendo login no Google ou na Microsoft:
+
+1. Escolha **Adicionar conta** e depois Gmail ou Outlook.
+2. Faça login no navegador que se abre e permita que o Meron acesse seus e-mails.
+3. Nos aplicativos para Android e desktop, o servidor então termina de adicionar a caixa de e-mail. No Android, o navegador leva você de volta ao Meron.
+
+Se você usa o Meron em um navegador, há mais uma etapa. Depois que você permite o acesso, o navegador vai para um endereço que começa com `http://127.0.0.1` e mostra uma página de erro. Isso é esperado. Copie o endereço completo da barra de endereços e cole-o na caixa de diálogo do Meron.
+
+O servidor guarda a autorização de acesso à caixa de e-mail e a renova conforme ela expira. Sua senha do Google ou da Microsoft nunca chega ao servidor nem ao aplicativo. Para fazer login de novo, por exemplo depois de alterar sua senha, abra as configurações da caixa de e-mail e escolha **Reconectar**.
+
+Se a adição da caixa de e-mail falhar no Android logo depois que você voltar do navegador, comece de novo em **Adicionar conta**. A Economia de bateria pode manter o aplicativo offline por um instante quando ele volta do navegador.
+
+</PostSection>
+
+<PostSection>
+
+## Receber notificações de novos e-mails
+
+### No Android
+
+Um servidor pode enviar notificações push de novos e-mails para o seu celular. Assim, você é avisado mesmo quando o Meron não está aberto, sem que o aplicativo fique ativo em segundo plano. Em **Configurações** › **Avançado**, **Notificações do servidor** mostra a situação atual:
+
+- **Entregues pelo …**: as notificações estão ativadas, por meio do aplicativo indicado.
+- **Instale um app de push, como o ntfy, para ser avisado de novos e-mails**: o celular não tem como receber notificações push. A maioria das versões do Meron as recebe pelo Google Play Services, sem precisar de mais nada. A versão do F-Droid e os celulares sem o Google Play Services precisam de um aplicativo [UnifiedPush](https://unifiedpush.org/users/distributors/), como o ntfy. Instale um e abra o Meron de novo.
+- **Há vários apps de push instalados**: toque para escolher um.
+- **As notificações do Meron estão desativadas**: toque para ativá-las nas configurações do Android.
+- **Ainda não conectado pelo …**: o servidor ainda não aceitou este celular. Toque para tentar de novo.
+
+A notificação mostra o remetente, o assunto e o início da mensagem. Ela é criptografada no servidor exclusivamente para o seu celular, então o serviço de push intermediário não consegue lê-la.
+
+### No desktop
+
+O aplicativo para desktop avisa sobre novos e-mails de um servidor enquanto está em execução com esse servidor aberto. Enquanto um servidor está aberto, você continua sendo avisado de novos e-mails nas caixas de e-mail do seu computador.
+
+### Em um navegador
+
+Permita as notificações em **Configurações** › **Geral**. Enquanto uma aba do Meron está aberta, os novos e-mails aparecem como notificações do navegador. Para ser avisado sem nenhuma aba aberta, ative também **Notificar quando nenhuma aba estiver aberta**: o servidor passa a enviar notificações push de novos e-mails para o navegador, como faz com um celular, e mantém esse navegador conectado enquanto a opção estiver ativada. Desative-a, ou saia, para encerrar as duas coisas.
+
+### O que o servidor guarda para as notificações
+
+Para verificar suas caixas de e-mail enquanto nenhum dispositivo seu está conectado, o servidor guarda uma cópia das senhas e autorizações de acesso delas, que a chave do administrador consegue abrir. Ele exclui essa cópia assim que nenhum celular ou navegador seu estiver registrado para receber notificações: desative-as em cada um deles ou saia por lá.
+
+</PostSection>
+
+<PostSection>
+
+## Alternar entre seu dispositivo e um servidor
+
+Depois de entrar em um servidor, você pode alternar pela navegação lateral:
+
+- **No Android**, o topo da navegação lateral mostra o que está aberto: **Meron** para as caixas de e-mail do seu celular, ou o nome do servidor. Toque ali para alternar.
+- **No desktop**, clique no ícone de computador ou de nuvem na navegação lateral e escolha **Este dispositivo** ou um servidor. As janelas separadas de mensagens e do editor são fechadas quando você alterna.
+
+Seu dispositivo e cada servidor mantêm as próprias configurações, como o tema e os quadros Kanban. Em um servidor, as configurações que os aplicativos para Android e desktop têm em comum, como o tema e o idioma, são compartilhadas por todos os seus dispositivos conectados a ele.
+
+</PostSection>
+
+<PostSection>
+
+## Editar, entrar de novo ou sair
+
+Abra **Configurações** › **Avançado** e, no desktop, **Perfis**. O lápis ao lado de um servidor abre **Editar servidor**:
+
+- **Nome**: altere como o aplicativo chama o servidor. Limpe o campo para voltar ao nome do próprio servidor e escolha **Salvar**.
+- **Endereço do servidor** e **Nome de usuário**: se o servidor mudou para um novo endereço, ou se você quer usar outra conta nele, altere-os e digite sua senha. O perfil mantém suas configurações e quadros Kanban.
+- **Senha**: deixe o campo vazio para continuar conectado. Digite a senha para entrar de novo.
+
+**Sair** desconecta este dispositivo. Seus e-mails continuam no servidor. No Android, a opção fica em **Editar servidor**. No desktop, é o botão ao lado do lápis.
+
+Se o servidor desconectar seu dispositivo, por exemplo porque sua senha mudou ou porque o administrador removeu sua conta, o aplicativo volta para as caixas de e-mail do dispositivo e avisa você. O servidor aparece como **Desconectado** nas mesmas configurações. No Android, toque nele. No desktop, clique no botão **Entrar** ao lado. Digite sua senha e você volta para onde estava.
+
+</PostSection>
+
+<PostSection>
+
+## O que ainda não funciona
+
+Isto não está disponível para os e-mails em um servidor:
+
+- **Enviar mais tarde**.
+- E-mail criptografado (OpenPGP).
+- Feeds RSS.
+- Sincronização entre dispositivos por WebDAV ou por uma pasta compartilhada. O servidor já mantém seus dispositivos sincronizados.
+- Acesso para ferramentas de IA (MCP).
+
+Há mais algumas limitações:
+
+- Os widgets do Android abrangem somente as caixas de e-mail do seu celular.
+- Os aplicativos não conseguem se conectar a um servidor com certificado autoassinado. Use um endereço com um certificado de uma autoridade como a Let's Encrypt.
+- As caixas de e-mail do Outlook adicionadas em um servidor não mostram foto de perfil.
+
+</PostSection>
+
+<PostSection>
+
+## Rodar um servidor
+
+A configuração de um servidor, as opções de login e os servidores de e-mail em que os usuários podem adicionar caixas de e-mail são explicados no [README do servidor](https://github.com/nonbili/meron/tree/main/server). Há duas formas de rodá-lo, ambas na pasta `deploy` do README:
+
+- **Em um contêiner**: `compose.yaml` executa a imagem publicada, `ghcr.io/nonbili/meron-server`, para amd64 e arm64. É preciso ter o Docker 28 ou posterior, ou o Podman.
+- **Como serviço do systemd**: `meron-server.service` executa o servidor com um usuário próprio, que só tem acesso de leitura ao restante do sistema.
+
+Defina `MERON_SERVER_NAME` para escolher o nome que os aplicativos mostram para o seu servidor. As notificações não precisam de nenhuma configuração. Para desativar as notificações push, defina `MERON_SERVER_BACKGROUND=off`, o que também faz com que o servidor não guarde, para esse fim, nenhuma cópia das senhas das caixas de e-mail de ninguém.
+
+No Linux, os e-mails de cada usuário são tratados em um processo que só consegue acessar os arquivos desse usuário. Mantenha o servidor atrás de HTTPS e faça backup da pasta de dados e da chave mestra separadamente: sem a chave, não é possível abrir os dados. O README traz as etapas para fazer backup, restaurar e atualizar.
+
+</PostSection>

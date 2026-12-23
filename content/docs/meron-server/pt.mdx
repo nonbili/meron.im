@@ -1,0 +1,147 @@
+---
+title: "Iniciar sessão num servidor Meron"
+summary: "Leia o correio que um servidor Meron guarda para si, no Android, no computador ou num navegador."
+section: "Alojamento próprio"
+order: 2
+---
+
+<PostSection>
+
+Um servidor Meron guarda as caixas de correio das pessoas que nele iniciam sessão e sincroniza o correio por elas. Inicie sessão num servidor a partir da aplicação Meron e o correio dele abre-se na aplicação, enquanto as caixas de correio que a própria aplicação sincroniza ficam como estão. Pode alternar entre os dois em qualquer altura.
+
+Um servidor é adequado para uma família, uma pequena equipa ou qualquer pessoa que execute o Meron num computador seu: as caixas de correio que lá adicionar são sincronizadas uma só vez, no servidor, e todos os dispositivos em que iniciar sessão mostram o mesmo correio e os mesmos rascunhos.
+
+<PlatformNote>É possível iniciar sessão num servidor nas aplicações para Android e para computador a partir da versão 0.6.9. Em qualquer outro dispositivo, abra o endereço do servidor num navegador.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Iniciar sessão
+
+1. Abra **Definições** e, em seguida, **Avançado**. No computador, escolha também **Perfis** nesse ecrã.
+2. Escolha **Iniciar sessão num servidor Meron**.
+3. Introduza o endereço do servidor, por exemplo `https://mail.example.org`, e escolha **Continuar**.
+4. Introduza o seu nome de utilizador ou endereço de e-mail, conforme o que o servidor pedir, e a sua palavra-passe.
+5. Se quiser, dê ao servidor um **Nome** para mostrar na aplicação. Deixe o campo vazio para usar o nome escolhido pelo administrador do servidor ou, se não houver nenhum, o endereço.
+6. Escolha **Iniciar sessão**.
+
+A aplicação abre no correio do servidor. Para lá adicionar uma caixa de correio, escolha **Adicionar conta**, tal como faria para uma caixa de correio no seu dispositivo. No Android, se já tiver uma conta, esta opção está em **Adicionar**, na barra lateral. É o servidor que guarda a caixa de correio, não o seu dispositivo. O administrador decide em que servidores de correio podem estar as caixas de correio: apenas nos dele ou em qualquer um.
+
+Cada dispositivo inicia sessão com uma chave própria, por isso terminar a sessão num dispositivo não a termina nos outros, e a sua palavra-passe não fica guardada no dispositivo.
+
+Num navegador, abra o endereço do servidor e inicie sessão aí. No navegador também pode adicionar, reconectar e remover caixas de correio.
+
+</PostSection>
+
+<PostSection>
+
+## Adicionar uma caixa de correio do Gmail ou do Outlook
+
+Num servidor que permita caixas de correio de qualquer servidor de correio, pode adicionar uma caixa de correio do Gmail ou do Outlook.com iniciando sessão na Google ou na Microsoft:
+
+1. Escolha **Adicionar conta** e, em seguida, Gmail ou Outlook.
+2. Inicie sessão no navegador que se abre e permita que o Meron aceda ao seu correio.
+3. Nas aplicações para Android e para computador, o servidor termina então de adicionar a caixa de correio. No Android, o navegador leva-o de volta ao Meron.
+
+Se utilizar o Meron num navegador, há mais um passo. Depois de permitir o acesso, o navegador vai para um endereço que começa por `http://127.0.0.1` e mostra uma página de erro. É normal. Copie o endereço completo da barra de endereço e cole-o na caixa de diálogo do Meron.
+
+O servidor guarda a autorização de acesso à caixa de correio e renova-a à medida que expira. A sua palavra-passe da Google ou da Microsoft nunca chega ao servidor nem à aplicação. Para iniciar sessão novamente, por exemplo depois de alterar a palavra-passe, abra as definições da caixa de correio e escolha **Reconectar**.
+
+Se não for possível adicionar a caixa de correio no Android logo depois de voltar do navegador, comece de novo em **Adicionar conta**. A Poupança de bateria pode manter a aplicação sem ligação por breves instantes quando esta regressa do navegador.
+
+</PostSection>
+
+<PostSection>
+
+## Receber notificações de novo correio
+
+### No Android
+
+Um servidor pode enviar notificações push de novo correio para o seu telemóvel, para que seja avisado mesmo quando o Meron não está aberto, sem que a aplicação fique ativa em segundo plano. Em **Definições** › **Avançado**, **Notificações do servidor** mostra o estado atual:
+
+- **Entregues através de …**: as notificações estão ligadas, através da aplicação indicada.
+- **Instale uma app de push, como o ntfy, para ser avisado de novo correio**: o telemóvel não tem forma de receber notificações push. A maioria das versões do Meron recebe-as através dos serviços do Google Play, sem precisar de mais nada. A versão do F-Droid e os telemóveis sem os serviços do Google Play precisam de uma aplicação [UnifiedPush](https://unifiedpush.org/users/distributors/), como o ntfy. Instale uma e abra novamente o Meron.
+- **Há várias apps de push instaladas**: toque para escolher uma.
+- **As notificações do Meron estão desligadas**: toque para as ligar nas definições do Android.
+- **Ainda sem ligação através de …**: o servidor ainda não aceitou este telemóvel. Toque para tentar novamente.
+
+A notificação mostra o remetente, o assunto e o início da mensagem. É encriptada no servidor exclusivamente para o seu telemóvel, por isso o serviço push intermediário não a consegue ler.
+
+### No computador
+
+A aplicação para computador avisa-o do novo correio de um servidor enquanto estiver em execução com esse servidor aberto. Enquanto um servidor está aberto, continua a ser avisado do novo correio nas caixas de correio do seu computador.
+
+### Num navegador
+
+Permita as notificações em **Definições** › **Geral**. Enquanto houver um separador do Meron aberto, o novo correio aparece como notificação do navegador. Para ser avisado sem nenhum separador aberto, ligue também **Notificar quando nenhum separador estiver aberto**: o servidor passa a enviar notificações push de novo correio para o navegador, tal como faz para um telemóvel, e mantém a sessão iniciada nesse navegador enquanto a opção estiver ligada. Desligue-a, ou termine a sessão, para acabar com ambas as coisas.
+
+### O que o servidor guarda para as notificações
+
+Para verificar as suas caixas de correio enquanto nenhum dos seus dispositivos tem sessão iniciada, o servidor guarda uma cópia das respetivas palavras-passe e autorizações de acesso, que a chave do administrador consegue abrir. Elimina essa cópia assim que nenhum telemóvel ou navegador seu estiver registado para receber notificações: desligue-as em cada um deles ou termine aí a sessão.
+
+</PostSection>
+
+<PostSection>
+
+## Alternar entre o seu dispositivo e um servidor
+
+Depois de iniciar sessão num servidor, pode alternar a partir da navegação lateral:
+
+- **No Android**, o topo da navegação lateral mostra o que está aberto: **Meron** para as caixas de correio do seu telemóvel, ou o nome do servidor. Toque aí para alternar.
+- **No computador**, clique no ícone de computador ou de nuvem na navegação lateral e escolha **Este dispositivo** ou um servidor. As janelas separadas de mensagens e do editor fecham-se quando alterna.
+
+O seu dispositivo e cada servidor mantêm as suas próprias definições, como o tema e os quadros Kanban. Num servidor, as definições comuns às aplicações para Android e para computador, como o tema e o idioma, são partilhadas por todos os seus dispositivos com sessão iniciada nele.
+
+</PostSection>
+
+<PostSection>
+
+## Editar, iniciar sessão novamente ou terminar sessão
+
+Abra **Definições** › **Avançado** e, no computador, **Perfis**. O lápis junto a um servidor abre **Editar servidor**:
+
+- **Nome**: altere o nome que a aplicação dá ao servidor. Limpe-o para voltar ao nome do próprio servidor e escolha **Gravar**.
+- **Endereço do servidor** e **Nome de utilizador**: se o servidor mudou para um novo endereço, ou se quiser utilizar outra conta nele, altere-os e introduza a sua palavra-passe. O perfil mantém as suas definições e os quadros Kanban.
+- **Palavra-passe**: deixe o campo vazio para manter a sessão iniciada. Introduza-a para iniciar sessão novamente.
+
+**Terminar sessão** termina a sessão neste dispositivo. O seu correio permanece no servidor. No Android, a opção está em **Editar servidor**. No computador, é o botão junto ao lápis.
+
+Se o servidor terminar a sessão do seu dispositivo, por exemplo porque a sua palavra-passe mudou ou porque o administrador removeu a sua conta, a aplicação volta às caixas de correio do dispositivo e avisa-o. O servidor aparece como **Sessão terminada** nas mesmas definições. No Android, toque nele. No computador, clique no botão **Iniciar sessão** ao lado. Introduza a sua palavra-passe e volta ao ponto onde estava.
+
+</PostSection>
+
+<PostSection>
+
+## O que ainda não funciona
+
+Isto não está disponível para o correio de um servidor:
+
+- **Enviar mais tarde**.
+- E-mail encriptado (OpenPGP).
+- Feeds RSS.
+- Sincronização entre dispositivos através de WebDAV ou de uma pasta partilhada. O servidor já mantém os seus dispositivos sincronizados.
+- Acesso para ferramentas de IA (MCP).
+
+Há mais algumas limitações:
+
+- Os widgets do Android abrangem apenas as caixas de correio do seu telemóvel.
+- As aplicações não conseguem ligar-se a um servidor com um certificado autoassinado. Utilize um endereço com um certificado de uma autoridade como a Let's Encrypt.
+- As caixas de correio do Outlook adicionadas num servidor não mostram fotografia de perfil.
+
+</PostSection>
+
+<PostSection>
+
+## Executar um servidor
+
+A configuração de um servidor, as opções de início de sessão e os servidores de correio em que os utilizadores podem adicionar caixas de correio estão explicados no [README do servidor](https://github.com/nonbili/meron/tree/main/server). Há duas formas de o executar, ambas na pasta `deploy` do README:
+
+- **Num contentor**: `compose.yaml` executa a imagem publicada, `ghcr.io/nonbili/meron-server`, para amd64 e arm64. Precisa do Docker 28 ou posterior, ou do Podman.
+- **Como serviço do systemd**: `meron-server.service` executa o servidor com um utilizador próprio, que só tem acesso de leitura ao resto do sistema.
+
+Defina `MERON_SERVER_NAME` para escolher o nome que as aplicações mostram para o seu servidor. As notificações não precisam de nenhuma configuração. Para desligar as notificações push, defina `MERON_SERVER_BACKGROUND=off`, o que também faz com que o servidor não guarde, para esse efeito, nenhuma cópia das palavras-passe das caixas de correio de ninguém.
+
+No Linux, o correio de cada utilizador é tratado num processo que só consegue aceder aos ficheiros desse utilizador. Mantenha o servidor atrás de HTTPS e faça cópias de segurança separadas da pasta de dados e da chave-mestra: sem a chave, não é possível abrir os dados. O README explica os passos para fazer cópias de segurança, restaurar e atualizar.
+
+</PostSection>

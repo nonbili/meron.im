@@ -1,0 +1,147 @@
+---
+title: "Pierakstīšanās Meron serverī"
+summary: "Lasiet pastu, ko jums glabā Meron serveris, Android ierīcē, datorā vai pārlūkā."
+section: "Savs serveris"
+order: 2
+---
+
+<PostSection>
+
+Meron serveris glabā pastkastes cilvēkiem, kuri tajā pierakstās, un sinhronizē viņu pastu. Pierakstieties serverī no Meron lietotnes, un tā pasts atvērsies lietotnē, bet pastkastes, kuras lietotne sinhronizē pati, paliks nemainītas. Starp tām varat pārslēgties jebkurā laikā.
+
+Serveris ir piemērots mājsaimniecībai, nelielai komandai vai ikvienam, kurš darbina Meron savā datorā: tur pievienotās pastkastes tiek sinhronizētas vienreiz, serverī, un katrā ierīcē, kurā pierakstāties, redzams tas pats pasts un tie paši melnraksti.
+
+<PlatformNote>Pierakstīšanās serverī darbojas Android un datora lietotnē, sākot ar versiju 0.6.9. Jebkurā citā ierīcē atveriet servera adresi pārlūkā.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Pierakstīšanās
+
+1. Atveriet **Iestatījumi** un pēc tam **Papildu**. Datorā tur izvēlieties arī **Profili**.
+2. Izvēlieties **Pierakstīties Meron serverī**.
+3. Ievadiet servera adresi, piemēram, `https://mail.example.org`, un izvēlieties **Turpināt**.
+4. Ievadiet lietotājvārdu vai e-pasta adresi atkarībā no tā, ko prasa serveris, un paroli.
+5. Ja vēlaties, aizpildiet lauku **Nosaukums**, lai norādītu, kā serveri saukt lietotnē. Ja to atstāsiet tukšu, tiks izmantots servera administratora izvēlētais nosaukums vai, ja tāda nav, servera adrese.
+6. Izvēlieties **Pierakstīties**.
+
+Lietotnē atvērsies servera pasts. Lai tur pievienotu pastkasti, izvēlieties **Pievienot kontu** tāpat kā pastkastei savā ierīcē. Android ierīcē, ja jums jau ir konts, šī iespēja atrodas sānjoslas izvēlnē **Pievienot**. Pastkasti glabā serveris, nevis jūsu ierīce. To, kuros pasta serveros pastkastes drīkst atrasties, nosaka administrators: tikai viņa paša serveros vai jebkuros.
+
+Katra ierīce pierakstās ar savu atslēgu, tāpēc, izrakstoties vienā ierīcē, pārējās paliek pierakstītas, un jūsu parole ierīcē netiek glabāta.
+
+Pārlūkā atveriet servera adresi un pierakstieties tur. Arī pārlūkā varat pievienot pastkastes, atkārtoti izveidot to savienojumu un tās noņemt.
+
+</PostSection>
+
+<PostSection>
+
+## Gmail vai Outlook pastkastes pievienošana
+
+Serverī, kas atļauj pastkastes jebkurā pasta serverī, varat pievienot Gmail vai Outlook.com pastkasti, pierakstoties Google vai Microsoft kontā:
+
+1. Izvēlieties **Pievienot kontu** un pēc tam Gmail vai Outlook.
+2. Pierakstieties pārlūkā, kas atveras, un atļaujiet Meron piekļūt savam pastam.
+3. Android un datora lietotnē serveris pēc tam pats pabeidz pastkastes pievienošanu. Android ierīcē pārlūks jūs aizved atpakaļ uz Meron.
+
+Ja lietojat Meron pārlūkā, vajadzīga vēl viena darbība. Pēc piekļuves atļaušanas pārlūks pāries uz adresi, kas sākas ar `http://127.0.0.1`, un parādīs kļūdas lapu. Tā tam jābūt. Nokopējiet visu adresi no adreses joslas un ielīmējiet to Meron dialoglodziņā.
+
+Serveris glabā pastkastes pierakstīšanās datus un atjauno tos, kad beidzas to derīgums. Jūsu Google vai Microsoft parole nekad nenonāk ne serverī, ne lietotnē. Lai pierakstītos vēlreiz, piemēram, pēc paroles maiņas, atveriet pastkastes iestatījumus un izvēlieties **Pieslēgt vēlreiz**.
+
+Ja Android ierīcē pastkasti neizdodas pievienot tūlīt pēc atgriešanās no pārlūka, sāciet vēlreiz ar **Pievienot kontu**. Akumulatora enerģijas taupīšanas režīms var uz īsu brīdi atstāt lietotni bezsaistē, kad tā atgriežas no pārlūka.
+
+</PostSection>
+
+<PostSection>
+
+## Paziņojumi par jaunām vēstulēm
+
+### Android ierīcē
+
+Serveris var sūtīt uz tālruni push paziņojumus par jaunām vēstulēm, tāpēc jūs par tām uzzināt arī tad, kad Meron nav atvērts, un lietotnei nav pastāvīgi jādarbojas fonā. Pašreizējo stāvokli rāda **Servera paziņojumi** sadaļā **Iestatījumi** › **Papildu**:
+
+- **Piegādā …**: paziņojumi ir ieslēgti un pienāk caur norādīto lietotni.
+- **Lai saņemtu paziņojumus par jaunām vēstulēm, instalējiet push lietotni, piemēram, ntfy**: tālrunim nav, ar ko saņemt push paziņojumus. Lielākā daļa Meron būvējumu tos saņem paši, izmantojot Google Play pakalpojumus. F-Droid būvējumam un tālruņiem bez Google Play pakalpojumiem vajadzīga [UnifiedPush](https://unifiedpush.org/users/distributors/) lietotne, piemēram, ntfy. Instalējiet to un pēc tam vēlreiz atveriet Meron.
+- **Instalētas vairākas push lietotnes**: pieskarieties, lai izvēlētos vienu no tām.
+- **Meron paziņojumi ir izslēgti**: pieskarieties, lai tos ieslēgtu Android iestatījumos.
+- **Vēl nav savienots caur …**: serveris šo tālruni vēl nav pieņēmis. Pieskarieties, lai mēģinātu vēlreiz.
+
+Paziņojumā redzams sūtītājs, temats un vēstules sākums. Serveris to šifrē tikai jūsu tālrunim, tāpēc push pakalpojums, caur kuru tas tiek sūtīts, nevar to izlasīt.
+
+### Datorā
+
+Datora lietotne paziņo par jaunām vēstulēm serverī, kamēr tā darbojas un tajā ir atvērts šis serveris. Kamēr ir atvērts serveris, jūs joprojām saņemat paziņojumus arī par jaunām vēstulēm pastkastēs savā datorā.
+
+### Pārlūkā
+
+Atļaujiet paziņojumus sadaļā **Iestatījumi** › **Vispārīgie**. Kamēr ir atvērta Meron cilne, par jaunām vēstulēm informē pārlūka paziņojumi. Lai tos saņemtu arī bez atvērtas cilnes, ieslēdziet arī **Paziņot, ja nav atvērta neviena cilne**: tad serveris sūta push paziņojumus par jaunām vēstulēm uz pārlūku tāpat kā uz tālruni, un, kamēr šis iestatījums ir ieslēgts, pārlūks paliek pierakstīts. Lai pārtrauktu abus, izslēdziet to vai izrakstieties.
+
+### Ko serveris glabā paziņojumu vajadzībām
+
+Lai pārbaudītu jūsu pastkastes, kad neviena jūsu ierīce nav pierakstīta, serveris glabā to paroļu un pierakstīšanās datu kopiju, ko var atvērt ar servera administratora atslēgu. Tas izdzēš šo kopiju, tiklīdz paziņojumiem vairs nav reģistrēts neviens jūsu tālrunis vai pārlūks: izslēdziet paziņojumus katrā no tiem vai izrakstieties tur.
+
+</PostSection>
+
+<PostSection>
+
+## Pārslēgšanās starp ierīci un serveri
+
+Kad esat pierakstījies serverī, varat pārslēgties sānjoslā:
+
+- **Android ierīcē** sānjoslas augšdaļā redzams, kas ir atvērts: **Meron**, ja tās ir pastkastes jūsu tālrunī, vai servera nosaukums. Pieskarieties tam, lai pārslēgtos.
+- **Datorā** noklikšķiniet uz datora vai mākoņa ikonas sānjoslā un pēc tam izvēlieties **Šī ierīce** vai serveri. Atsevišķie vēstuļu un rakstīšanas logi pārslēdzoties tiek aizvērti.
+
+Jūsu ierīcei un katram serverim ir savi iestatījumi, piemēram, motīvs un Kanban dēļi. Serverī tie iestatījumi, kas Android un datora lietotnei ir kopīgi, piemēram, motīvs un valoda, attiecas uz visām jūsu ierīcēm, kuras tajā ir pierakstītas.
+
+</PostSection>
+
+<PostSection>
+
+## Rediģēšana, atkārtota pierakstīšanās un izrakstīšanās
+
+Atveriet **Iestatījumi** › **Papildu** un datorā arī **Profili**. Zīmuļa ikona blakus serverim atver logu **Rediģēt serveri**:
+
+- **Nosaukums**: mainiet to, kā lietotne sauc serveri. Notīriet lauku, lai atgrieztos pie servera paša nosaukuma, un pēc tam izvēlieties **Saglabāt**.
+- **Servera adrese** un **Lietotājvārds**: ja serveris ir pārcelts uz jaunu adresi vai vēlaties tajā izmantot citu kontu, mainiet tos un ievadiet paroli. Profils saglabā savus iestatījumus un Kanban dēļus.
+- **Parole**: atstājiet lauku tukšu, lai paliktu pierakstīts. Ievadiet paroli, lai pierakstītos vēlreiz.
+
+Poga **Izrakstīties** izraksta šo ierīci. Jūsu pasts paliek serverī. Android ierīcē šī poga atrodas logā **Rediģēt serveri**, bet datorā — blakus zīmulim.
+
+Ja serveris izraksta jūsu ierīci, piemēram, tāpēc, ka mainījusies parole vai administrators ir noņēmis jūsu kontu, lietotne atgriežas pie pastkastēm jūsu ierīcē un jums par to paziņo. Tajos pašos iestatījumos pie servera ir redzams **Izrakstījies**. Android ierīcē pieskarieties šim uzrakstam. Datorā noklikšķiniet uz pogas **Pierakstīties** tam blakus. Ievadiet paroli, un varēsiet turpināt, kur palikāt.
+
+</PostSection>
+
+<PostSection>
+
+## Kas vēl nedarbojas
+
+Pastam serverī nav pieejams:
+
+- **Sūtīt vēlāk**.
+- Šifrēts e-pasts (OpenPGP).
+- RSS plūsmas.
+- Sinhronizācija starp ierīcēm, izmantojot WebDAV vai koplietotu mapi. Serveris jau tāpat uztur jūsu ierīcēs vienādus datus.
+- Piekļuve MI rīkiem (MCP).
+
+Ir arī daži citi ierobežojumi:
+
+- Android logrīki aptver tikai pastkastes jūsu tālrunī.
+- Lietotnes nevar izveidot savienojumu ar serveri, kuram ir pašparakstīts sertifikāts. Izmantojiet adresi ar sertifikātu, ko izsniegusi sertificēšanas iestāde, piemēram, Let's Encrypt.
+- Serverī pievienotajām Outlook pastkastēm netiek rādīts profila attēls.
+
+</PostSection>
+
+<PostSection>
+
+## Servera darbināšana
+
+Servera iestatīšana, pierakstīšanās iespējas un tas, kuros pasta serveros esošas pastkastes lietotāji drīkst pievienot, ir aprakstīts [servera README](https://github.com/nonbili/meron/tree/main/server). Serveri var darbināt divos veidos, un abiem vajadzīgie faili ir README minētajā mapē `deploy`:
+
+- **Konteinerā**: `compose.yaml` palaiž publicēto attēlu `ghcr.io/nonbili/meron-server`, kas paredzēts amd64 un arm64. Vajadzīgs Docker 28 vai jaunāka versija vai arī Podman.
+- **Kā systemd pakalpojums**: `meron-server.service` palaiž serveri ar atsevišķu lietotāju, un pārējā sistēma tam ir pieejama tikai lasīšanai.
+
+Iestatiet `MERON_SERVER_NAME`, lai izvēlētos nosaukumu, ar kādu lietotnes rāda jūsu serveri. Paziņojumiem nekas nav jāiestata. Lai izslēgtu push paziņojumus, iestatiet `MERON_SERVER_BACKGROUND=off`: tad serveris to vajadzībām arī neglabā neviena pastkastes paroļu kopijas.
+
+Linux sistēmā katra lietotāja pasts darbojas procesā, kas var piekļūt tikai šī lietotāja failiem. Turiet serveri aiz HTTPS un veidojiet tā datu mapes un galvenās atslēgas dublējumkopijas atsevišķi: bez atslēgas datus nevar atvērt. README ir aprakstīts, kā veidot dublējumkopijas, atjaunot datus un jaunināt serveri.
+
+</PostSection>

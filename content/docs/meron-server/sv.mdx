@@ -1,0 +1,147 @@
+---
+title: "Logga in på en Meron-server"
+summary: "Läs e-post som en Meron-server sköter åt dig, på Android, på datorn eller i en webbläsare."
+section: "Egen server"
+order: 2
+---
+
+<PostSection>
+
+En Meron-server har hand om brevlådor för dem som loggar in på den och synkroniserar deras e-post åt dem. När du loggar in på en server från Meron-appen öppnas serverns e-post i appen, medan brevlådorna som appen själv synkroniserar förblir som de är. Du kan växla mellan de två när som helst.
+
+En server passar ett hushåll, ett litet team eller den som kör Meron på en egen dator: brevlådor som du lägger till där synkroniseras en gång, på servern, och alla enheter du loggar in från visar samma e-post och utkast.
+
+<PlatformNote>Det går att logga in på en server i Android- och datorappen från och med version 0.6.9. På andra enheter öppnar du serverns adress i en webbläsare.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Logga in
+
+1. Öppna **Inställningar** och sedan **Avancerat**. På datorn väljer du även **Profiler** där.
+2. Välj **Logga in på en Meron-server**.
+3. Ange serverns adress, till exempel `https://mail.example.org`, och välj **Fortsätt**.
+4. Ange ditt användarnamn eller din e-postadress, beroende på vad servern frågar efter, och ditt lösenord.
+5. Om du vill kan du under **Namn** ange vad servern ska heta i appen. Lämna fältet tomt för att använda namnet som serverns administratör har valt, eller serverns adress om det inte finns något.
+6. Välj **Logga in**.
+
+Appen öppnas med serverns e-post. För att lägga till en brevlåda där väljer du **Lägg till konto**, precis som för en brevlåda på din enhet. På Android hittar du alternativet under **Lägg till** i sidofältet om du redan har ett konto. Brevlådan sparas på servern, inte på din enhet. Serverns administratör bestämmer vilka e-postservrar brevlådorna får finnas på: bara administratörens egna, eller vilka som helst.
+
+Varje enhet loggar in med en egen nyckel. Att du loggar ut på en enhet loggar därför inte ut de andra, och ditt lösenord sparas inte på enheten.
+
+I en webbläsare öppnar du serverns adress och loggar in där. Du kan lägga till, återansluta och ta bort brevlådor i webbläsaren också.
+
+</PostSection>
+
+<PostSection>
+
+## Lägg till en Gmail- eller Outlook-brevlåda
+
+På en server som tillåter brevlådor på vilken e-postserver som helst kan du lägga till en brevlåda från Gmail eller Outlook.com genom att logga in hos Google eller Microsoft:
+
+1. Välj **Lägg till konto** och sedan Gmail eller Outlook.
+2. Logga in i webbläsaren som öppnas och ge Meron åtkomst till din e-post.
+3. I Android- och datorappen lägger servern sedan till brevlådan. På Android skickar webbläsaren dig tillbaka till Meron.
+
+Om du använder Meron i en webbläsare krävs ett steg till. När du har gett åtkomst går webbläsaren till en adress som börjar med `http://127.0.0.1` och visar en felsida. Det är som det ska. Kopiera hela adressen från adressfältet och klistra in den i dialogrutan i Meron.
+
+Servern sparar brevlådans inloggning och förnyar den när den går ut. Ditt Google- eller Microsoft-lösenord når aldrig servern eller appen. För att logga in igen, till exempel när du har bytt lösenord, öppnar du brevlådans inställningar och väljer **Återanslut**.
+
+Om det inte går att lägga till brevlådan på Android precis när du har kommit tillbaka från webbläsaren börjar du om från **Lägg till konto**. Batterisparläget kan hålla appen offline en kort stund när den återvänder från webbläsaren.
+
+</PostSection>
+
+<PostSection>
+
+## Få aviseringar om ny e-post
+
+### På Android
+
+En server kan skicka push-aviseringar om ny e-post till din telefon, så att du får veta det även när Meron inte är öppet, utan att appen behöver vara aktiv i bakgrunden. I **Inställningar** › **Avancerat** visar **Serveraviseringar** hur det ligger till:
+
+- **Levereras via …**: aviseringar är på och kommer via appen som anges.
+- **Installera en push-app, till exempel ntfy, för att få aviseringar om ny e-post**: telefonen har inget sätt att ta emot push-aviseringar. De flesta byggen av Meron använder Google Play-tjänster för detta utan att du behöver göra något. F-Droid-bygget och telefoner utan Google Play-tjänster behöver en [UnifiedPush](https://unifiedpush.org/users/distributors/)-app, till exempel ntfy. Installera en och öppna sedan Meron igen.
+- **Flera push-appar är installerade**: tryck på texten för att välja en.
+- **Aviseringar för Meron är avstängda**: tryck på texten för att slå på dem i Androids inställningar.
+- **Inte ansluten via … än**: servern har inte godkänt den här telefonen än. Tryck på texten för att försöka igen.
+
+Aviseringen visar avsändaren, ämnet och början av meddelandet. Den krypteras på servern för enbart din telefon, så push-tjänsten däremellan kan inte läsa den.
+
+### På datorn
+
+Datorappen aviserar om ny e-post på en server medan appen körs och den servern är öppen. När en server är öppen får du fortfarande aviseringar om ny e-post i brevlådorna på din dator.
+
+### I en webbläsare
+
+Tillåt aviseringar i **Inställningar** › **Allmänt**. Så länge en flik med Meron är öppen visas ny e-post som en webbläsaravisering. Om du vill få aviseringar även utan någon öppen flik slår du också på **Avisera när ingen flik är öppen**: servern skickar då push-aviseringar om ny e-post till webbläsaren på samma sätt som till en telefon, och håller webbläsaren inloggad så länge alternativet är på. Stäng av det, eller logga ut, för att avsluta båda delarna.
+
+### Vad servern sparar för aviseringar
+
+För att kunna kontrollera dina brevlådor när ingen av dina enheter är inloggad sparar servern en kopia av deras lösenord och inloggningar som administratörens nyckel kan öppna. Servern raderar kopian när ingen telefon eller webbläsare som tillhör dig längre är registrerad för aviseringar: stäng av dem på var och en, eller logga ut där.
+
+</PostSection>
+
+<PostSection>
+
+## Växla mellan din enhet och en server
+
+När du har loggat in på en server kan du växla från sidonavigeringen:
+
+- **På Android** visas högst upp i sidonavigeringen vad som är öppet: **Meron** för brevlådorna på din telefon, eller serverns namn. Tryck där för att växla.
+- **På datorn** klickar du på dator- eller molnikonen i sidonavigeringen och väljer sedan **Den här enheten** eller en server. Separata meddelande- och skrivfönster stängs när du växlar.
+
+Din enhet och varje server har sina egna inställningar, till exempel tema och Kanban-tavlor. På en server delas de inställningar som Android- och datorappen har gemensamt, till exempel tema och språk, av alla dina enheter som är inloggade på den.
+
+</PostSection>
+
+<PostSection>
+
+## Redigera, logga in igen eller logga ut
+
+Öppna **Inställningar** › **Avancerat** och på datorn även **Profiler**. Pennan bredvid en server öppnar **Redigera server**:
+
+- **Namn**: ändra vad appen kallar servern. Töm fältet för att gå tillbaka till serverns eget namn och välj sedan **Spara**.
+- **Serveradress** och **Användarnamn**: om servern har flyttat till en ny adress, eller om du vill använda ett annat konto där, ändrar du dem och anger ditt lösenord. Profilen behåller sina inställningar och Kanban-tavlor.
+- **Lösenord**: lämna fältet tomt för att förbli inloggad. Fyll i det för att logga in igen.
+
+**Logga ut** loggar ut den här enheten. Din e-post finns kvar på servern. På Android finns alternativet i **Redigera server**. På datorn är det knappen bredvid pennan.
+
+Om servern loggar ut din enhet, till exempel för att ditt lösenord har ändrats eller för att administratören har tagit bort ditt konto, går appen tillbaka till brevlådorna på din enhet och meddelar dig. Servern visas som **Utloggad** i samma inställningar. På Android trycker du på den. På datorn klickar du på knappen **Logga in** bredvid. Ange ditt lösenord, så är du tillbaka där du var.
+
+</PostSection>
+
+<PostSection>
+
+## Det som inte fungerar än
+
+Det här är inte tillgängligt för e-post på en server:
+
+- **Skicka senare**.
+- Krypterad e-post (OpenPGP).
+- RSS-flöden.
+- Synkronisering mellan enheter via WebDAV eller en delad mapp. Servern håller redan dina enheter i fas.
+- Åtkomst för AI-verktyg (MCP).
+
+Det finns några andra begränsningar:
+
+- Android-widgetar omfattar bara brevlådorna på din telefon.
+- Apparna kan inte ansluta till en server med ett självsignerat certifikat. Använd en adress med ett certifikat från en certifikatutfärdare som Let’s Encrypt.
+- Outlook-brevlådor som har lagts till på en server visar ingen profilbild.
+
+</PostSection>
+
+<PostSection>
+
+## Kör en server
+
+Hur du konfigurerar en server, dess inloggningsalternativ och vilka e-postservrar användarna får lägga till brevlådor på beskrivs i [serverns README](https://github.com/nonbili/meron/tree/main/server). Det finns två sätt att köra den, båda i mappen `deploy` i README:
+
+- **I en container**: `compose.yaml` kör den publicerade avbildningen, `ghcr.io/nonbili/meron-server`, för amd64 och arm64. Det kräver Docker 28 eller senare, eller Podman.
+- **Som en systemd-tjänst**: `meron-server.service` kör servern som en egen användare, som bara har läsåtkomst till resten av systemet.
+
+Ange `MERON_SERVER_NAME` för att välja vilket namn apparna visar för din server. Aviseringar kräver ingen konfiguration. För att stänga av push-aviseringar anger du `MERON_SERVER_BACKGROUND=off`, vilket också gör att servern inte sparar någon kopia av någons brevlådelösenord för dem.
+
+På Linux hanteras varje användares e-post i en process som bara kommer åt den användarens filer. Ha servern bakom HTTPS och säkerhetskopiera dess datamapp och dess huvudnyckel var för sig: utan nyckeln går det inte att öppna data. I README finns stegen för att säkerhetskopiera, återställa och uppgradera.
+
+</PostSection>

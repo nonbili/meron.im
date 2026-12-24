@@ -3,6 +3,7 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { GITHUB_URL, CONTACT_EMAIL } from "@/lib/site";
 import { Locale, getTranslations, locales } from "@/lib/i18n";
+import { getPageMetadata } from "@/lib/metadata";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -15,17 +16,22 @@ export async function generateMetadata(
   const params = await props.params;
   const locale = params.locale as Locale;
   const { t } = getTranslations(locale);
-  return {
+  return getPageMetadata({
+    path: "/terms",
+    locale,
     title: `${t("terms.title")}: Meron`,
     description: "The terms for using Meron, including its license and warranty disclaimer.",
-  };
+  });
 }
 
-export default async function TermsOfService(
+export default async function LocalizedTermsPage(
   props: { params: Promise<{ locale: string }> }
 ) {
   const params = await props.params;
-  const locale = params.locale as Locale;
+  return <TermsOfService locale={params.locale as Locale} />;
+}
+
+export function TermsOfService({ locale }: { locale: Locale }) {
   const { t } = getTranslations(locale);
 
   return (

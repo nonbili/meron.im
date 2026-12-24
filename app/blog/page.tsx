@@ -1,16 +1,12 @@
-import type { Metadata } from "next";
 import { BlogIndex } from "@/components/BlogIndex";
+import { getPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = getPageMetadata({
+  path: "/blog",
   title: "Blog: Meron",
   description: "News and release notes for Meron.",
-  alternates: {
-    canonical: "/blog",
-    types: {
-      "application/rss+xml": "/feed.xml",
-    },
-  },
-};
+  feed: true,
+});
 
 export default function BlogIndexPage() {
   return <BlogIndex locale="en" />;

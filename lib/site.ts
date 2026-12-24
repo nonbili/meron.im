@@ -1,3 +1,4 @@
+export const SITE_URL = "https://meron.im";
 export const GITHUB_URL = "https://github.com/nonbili/meron";
 export const SITE_REPO_URL = "https://github.com/nonbili/meron.im";
 export const RELEASES_URL = "https://github.com/nonbili/meron/releases";

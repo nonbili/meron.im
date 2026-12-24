@@ -5,7 +5,8 @@ import { Nav } from "./Nav";
 import { Footer } from "./Footer";
 import { sharedMdxComponents } from "./MdxComponents";
 import { compileMdx } from "@/lib/mdx";
-import { getBlogSource, formatBlogDate, getBlogIndexStrings } from "@/lib/blog";
+import { JsonLd } from "./JsonLd";
+import { getBlogSource, getBlogJsonLd, formatBlogDate, getBlogIndexStrings } from "@/lib/blog";
 import { Locale, defaultLocale, localizePath } from "@/lib/i18n";
 import { GITHUB_URL, RELEASES_URL } from "@/lib/site";
 import { notFound } from "next/navigation";
@@ -41,6 +42,7 @@ export async function BlogPost({ slug, locale = defaultLocale }: { slug: string;
   };
   return (
     <>
+      <JsonLd data={getBlogJsonLd(post, locale)} />
       <Nav locale={locale} showLanguageSwitcher={true} />
       <main className="relative min-h-screen overflow-hidden bg-background text-foreground">
         <div className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[520px] w-full max-w-7xl -translate-x-1/2 bg-[radial-gradient(ellipse_at_top,var(--hero-glow),transparent_65%)]" />

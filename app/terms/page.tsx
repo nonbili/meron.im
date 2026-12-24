@@ -1,43 +1,15 @@
-"use client";
+import { defaultLocale, getTranslations } from "@/lib/i18n";
+import { getPageMetadata } from "@/lib/metadata";
+import { TermsOfService } from "../[locale]/terms/page";
 
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { locales, defaultLocale } from "@/lib/i18n";
+const { t } = getTranslations(defaultLocale);
 
-export default function RootTermsPage() {
-  const router = useRouter();
+export const metadata = getPageMetadata({
+  path: "/terms",
+  title: `${t("terms.title")}: Meron`,
+  description: "The terms for using Meron, including its license and warranty disclaimer.",
+});
 
-  useEffect(() => {
-    const languages = navigator.languages || [navigator.language];
-    let matchedLocale = defaultLocale;
-
-    for (const lang of languages) {
-      const cleanLang = lang.replace("-", "_");
-      
-      let matched = locales.find(
-        (loc) => loc.toLowerCase() === cleanLang.toLowerCase()
-      );
-      if (matched) {
-        matchedLocale = matched;
-        break;
-      }
-      
-      const prefix = cleanLang.split("_")[0];
-      matched = locales.find(
-        (loc) => loc.toLowerCase() === prefix.toLowerCase()
-      );
-      if (matched) {
-        matchedLocale = matched;
-        break;
-      }
-    }
-
-    router.replace(`/${matchedLocale}/terms`);
-  }, [router]);
-
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-background text-foreground">
-      <div className="h-6 w-6 animate-spin rounded-full border-2 border-accent border-t-transparent" />
-    </div>
-  );
+export default function TermsPage() {
+  return <TermsOfService locale={defaultLocale} />;
 }

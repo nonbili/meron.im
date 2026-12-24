@@ -1,18 +1,16 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ChangelogList } from "@/components/ChangelogList";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { getChangelogReleases } from "@/lib/changelog";
+import { getPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = getPageMetadata({
+  path: "/changelog",
   title: "Changelog: Meron",
-  description:
-    "See what is new in Meron for desktop and mobile, including the latest features, improvements, and fixes.",
-  alternates: {
-    canonical: "/changelog",
-  },
-};
+  description: "See what is new in Meron for desktop and mobile, including the latest features, improvements, and fixes.",
+  localized: false,
+});
 
 export default async function ChangelogPage() {
   const releases = await getChangelogReleases();

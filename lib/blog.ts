@@ -3,7 +3,9 @@ import path from "node:path";
 import matter from "gray-matter";
 import { cache } from "react";
 import type { Metadata } from "next";
-import { Locale, defaultLocale } from "./i18n";
+import { Locale, defaultLocale, localizePath } from "./i18n";
+import { getPageMetadata, languageTag } from "./metadata";
+import { SITE_URL } from "./site";
 export { formatBlogDate, getBlogIndexStrings } from "./blogStrings";
 
 export type BlogPost = {
@@ -67,24 +69,33 @@ export function getBlogPosts(locale: Locale = defaultLocale): readonly BlogPost[
 }
 
 export function getBlogMetadata(post: BlogPost, locale?: Locale): Metadata {
-  const url = `${locale ? `/${locale}` : ""}/blog/${post.slug}`;
-  const feedUrl = locale && locale !== defaultLocale ? `/${locale}/feed.xml` : "/feed.xml";
-  return {
+  return getPageMetadata({
+    path: `/blog/${post.slug}`,
+    locale,
     title: `${post.title}: Meron`,
+    socialTitle: post.title,
     description: post.summary,
-    alternates: {
-      canonical: url,
-      types: {
-        "application/rss+xml": feedUrl,
-      },
-    },
-    openGraph: {
-      title: post.title,
-      description: post.summary,
-      url: `https://meron.im${url}`,
-      type: "article",
-      publishedTime: `${post.publishedAt}T00:00:00Z`,
-    },
-    twitter: { card: "summary_large_image", title: post.title, description: post.summary, images: [post.image] },
+    image: post.image,
+    type: "article",
+    publishedTime: `${post.publishedAt}T00:00:00Z`,
+    feed: true,
+  });
+}
+
+export function getBlogJsonLd(post: BlogPost, locale: Locale) {
+  const url = new URL(localizePath(`/blog/${post.slug}`, locale), SITE_URL).href;
+  const organization = { "@type": "Organization", name: "Nonbili Inc.", url: SITE_URL };
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.summary,
+    image: new URL(post.image, SITE_URL).href,
+    datePublished: `${post.publishedAt}T00:00:00Z`,
+    inLanguage: languageTag(locale),
+    url,
+    mainEntityOfPage: url,
+    author: organization,
+    publisher: organization,
   };
 }

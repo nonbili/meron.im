@@ -8,10 +8,19 @@ import { LatestReleases } from "@/components/LatestReleases";
 import { Download } from "@/components/Download";
 import { Footer } from "@/components/Footer";
 import { ImageLightbox } from "@/components/ImageLightbox";
+import { JsonLd } from "@/components/JsonLd";
 import { Locale, getTranslations, locales } from "@/lib/i18n";
+import { getHomeMetadata, getSoftwareJsonLd } from "@/lib/metadata";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata(
+  props: { params: Promise<{ locale: string }> }
+) {
+  const { locale } = await props.params;
+  return getHomeMetadata(locale as Locale);
 }
 
 export function HomePage({ locale }: { locale: Locale }) {
@@ -19,6 +28,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 
   return (
     <>
+      <JsonLd data={getSoftwareJsonLd(locale)} />
       <Nav locale={locale} />
       <main className="screenshot-gallery overflow-x-clip">
         <Hero locale={locale} />

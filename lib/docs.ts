@@ -4,6 +4,7 @@ import matter from "gray-matter";
 import { cache } from "react";
 import type { Metadata } from "next";
 import { Locale, defaultLocale, getTranslations } from "./i18n";
+import { getPageMetadata } from "./metadata";
 
 export type DocPage = {
   slug: string;
@@ -102,19 +103,13 @@ export function getDocSections(locale: Locale = defaultLocale): readonly DocSect
 }
 
 export function getDocMetadata(doc: DocPage, locale?: Locale): Metadata {
-  const url = `${locale ? `/${locale}` : ""}/docs/${doc.slug}`;
   const { t } = getTranslations(locale ?? defaultLocale);
-  return {
+  return getPageMetadata({
+    path: `/docs/${doc.slug}`,
+    locale,
     title: `${doc.title}: Meron ${t("nav.docs")}`,
+    socialTitle: doc.title,
     description: doc.summary,
-    alternates: {
-      canonical: url,
-    },
-    openGraph: {
-      title: doc.title,
-      description: doc.summary,
-      url: `https://meron.im${url}`,
-      type: "article",
-    },
-  };
+    type: "article",
+  });
 }

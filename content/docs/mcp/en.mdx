@@ -49,13 +49,15 @@ Each assistant has its own settings format, so copy the address and the `Authori
 
 Reading is included for the accounts you select. Reading a message doesn't mark it read. Every other permission is off until you turn it on:
 
-- **Organize** marks messages read or unread, stars, tags, archives, moves, or moves them to Trash, within one account at a time. Moving to Trash never deletes permanently.
-- **Drafts** creates new plain-text drafts and updates them, for you to review and send in Meron.
+- **Organize** marks messages read or unread, stars, tags, archives, moves, or moves them to Trash, within one account at a time. It also creates folders, but doesn't rename or delete them. Moving to Trash never deletes permanently.
+- **Drafts** creates new drafts and updates them, for you to review and send in Meron. Drafts can be plain text or formatted, with headings, lists, links, and quotes, but not images or tables. An assistant that can run commands or make web requests can also attach files, up to 50 MB each. Updating a draft keeps its attachments, unless the assistant is asked to remove them.
 - **Send** sends plain-text email, replies, and forwards.
 - **Permanently delete** deletes selected messages or empties Trash, skipping Trash.
 - **Manage accounts** shows every account's settings, adds IMAP/SMTP accounts with a password, and changes sender names, aliases, signatures, and other account preferences, including pausing sync. It doesn't give access to messages.
 - **Manage app settings** reads and changes supported app-wide preferences, such as the default signature. It doesn't give access to messages.
 - **Manage mail rules** lists, creates, edits, tests, and runs [mail rules](/docs/mail-rules). See [Mail rules](#mail-rules) below before turning it on.
+
+With **Drafts** or **Send**, an assistant can write from the account's own address or any of its aliases, but no other address. It can also end a message with any of the account's signatures.
 
 **Manage accounts**, **Manage app settings**, and **Manage mail rules** apply to the whole app, so you can turn them on without selecting any accounts. Changes made with them take effect right away, without asking. New accounts an assistant creates aren't added to its selected accounts unless it has **All accounts, including future accounts**. Meron never returns passwords or other credentials.
 
@@ -69,7 +71,7 @@ To change what an assistant can do, choose **Edit client access**. Changes wait 
 
 For **Send** and **Permanently delete**, choose **Ask every time** or **Allow without asking**.
 
-With **Ask every time**, Meron shows each request in a dialog: the recipients, subject, and body of a message, or the exact messages to be deleted. Only you can approve it there. The assistant can't. Requests you don't answer expire after five minutes. Replies to encrypted mail are sent end-to-end encrypted, and only if every recipient has a key.
+With **Ask every time**, Meron shows each request in a dialog: the recipients, subject, and body of a message, and the alias it goes from if the assistant chose one, or the exact messages to be deleted. Only you can approve it there. The assistant can't. Requests you don't answer expire after five minutes. Replies to encrypted mail are sent end-to-end encrypted, and only if every recipient has a key.
 
 An assistant running a [mail rule](#mail-rules) on existing mail asks the same way.
 

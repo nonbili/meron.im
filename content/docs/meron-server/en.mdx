@@ -54,11 +54,23 @@ If adding the mailbox fails on Android right after you come back from the browse
 
 <PostSection>
 
+## Follow RSS feeds
+
+A server keeps RSS and Atom feeds too. Choose **Add account**, then **RSS**, and enter a feed's address. Your feeds, folders, and what you've read are the same on every device you sign in from. To bring feeds from another reader, import its OPML file in the feed account's settings.
+
+The server checks your feeds as often as the feed account's **Sync interval** says, even when Meron isn't open anywhere. New items notify you the same way new mail does: see [Get notified of new mail](#get-notified-of-new-mail). To stop them for a feed account, turn on **Mute notifications** in its settings. If the administrator has turned background work off, feeds are checked only while Meron is open.
+
+If you don't see **RSS** under **Add account**, the server runs an older version that doesn't keep feeds yet.
+
+</PostSection>
+
+<PostSection id="get-notified-of-new-mail">
+
 ## Get notified of new mail
 
 ### On Android
 
-A server can push new mail to your phone, so you're notified even when Meron isn't open, without the app staying awake in the background. In **Settings** › **Advanced**, **Server notifications** shows where things stand:
+A server can push new mail and new feed items to your phone, so you're notified even when Meron isn't open, without the app staying awake in the background. In **Settings** › **Advanced**, **Server notifications** shows where things stand:
 
 - **Pushed through …**: notifications are on, through the app named.
 - **Install a push app, such as ntfy, to be notified of new mail**: the phone has no way to receive pushes. Most builds of Meron push through Google Play services by themselves. The F-Droid build, and phones without Google Play services, need a [UnifiedPush](https://unifiedpush.org/users/distributors/) app such as ntfy. Install one, then open Meron again.
@@ -117,14 +129,12 @@ If the server signs your device out, for example because your password changed o
 
 These aren't available for mail on a server:
 
-- **Send later**.
 - Encrypted email (OpenPGP).
-- RSS feeds.
 - Syncing between devices through WebDAV or a shared folder. The server already keeps your devices in step.
-- Access for AI tools (MCP).
 
 There are a few other limits:
 
+- A server fetches feeds from public addresses only, unless its administrator allows private ones.
 - Android widgets cover only the mailboxes on your phone.
 - The apps can't connect to a server with a self-signed certificate. Use an address with a certificate from an authority such as Let's Encrypt.
 - Outlook mailboxes added on a server show no profile picture.

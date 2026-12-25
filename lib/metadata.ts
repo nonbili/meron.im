@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Locale, defaultLocale, getTranslations, locales, localizePath } from "./i18n";
 import { DOWNLOADS, GITHUB_URL, SITE_URL } from "./site";
 
-const defaultImage = "/screenshots/kanban-board.png";
+// WhatsApp drops preview images over 600 KB, so this is a small JPEG crop of the Kanban screenshot.
+const defaultImage = "/og.jpg";
 
 /** The BCP 47 tag for a locale, as `lang` and `hreflang` need it: zh_Hans is zh-Hans. */
 export const languageTag = (locale: Locale) => locale.replace("_", "-");

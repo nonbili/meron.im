@@ -36,9 +36,9 @@ Meron connects directly to your mail server for accounts you add on your phone. 
 
 Meron schedules a check every 15 minutes. Your phone needs a network connection, and Android may delay a check to save battery. To queue an extra check, tap **Refresh in background**.
 
-For faster alerts, turn on **Live mail push** and leave **Background sync** on. Meron keeps a connection open so your mail server can tell it when a message arrives. Background sync still checks for mail you missed while offline and keeps feeds, calendars, and tasks up to date.
+For faster alerts, turn on **Live push** and leave **Background sync** on. Meron keeps a connection open so your mail server and chat services can tell it when a message arrives. Background sync still checks for mail you missed while offline and keeps feeds, calendars, and tasks up to date.
 
-Live mail push uses extra battery and is off by default. While it runs, Android shows a silent **Meron live mail push** notification. To hide this notification and keep new-mail alerts, open Android's notification settings for Meron and turn off only the **Live mail push** channel.
+Live push uses extra battery and is off by default. If you add a chat account, Meron offers once to turn it on. While it runs, Android shows a silent **Meron live push** notification. To hide this notification and keep alerts for new messages, open Android's notification settings for Meron and turn off only the **Live push** channel.
 
 </PostSection>
 
@@ -50,7 +50,7 @@ Tap **Check for mail** until you see the interval you want. This controls how of
 
 In the background, Meron requests a check after your chosen interval, with a minimum wait of 15 minutes. So even if you select **Every 5 min**, the next background check can take 15 minutes or longer. iOS decides when it runs.
 
-Choosing **Off** stops the timer while the app is open. To stop background checks too, turn off **Background sync**. Live mail push is available only on Android.
+Choosing **Off** stops the timer while the app is open. To stop background checks too, turn off **Background sync**. Live push is available only on Android.
 
 </PostSection>
 
@@ -75,7 +75,7 @@ By default, Meron checks only the Inbox for new mail. If a server rule files rec
 
 To see all the folders you've enabled, open **Folder notifications** in the account's settings. Tap **Add folder** to include another folder or switch one off to stop checking it in the background.
 
-On Android, live mail push covers the Inbox and the first three folders you enable for each account. Meron checks any additional folders during background sync.
+On Android, live push covers the Inbox and the first three folders you enable for each account. Meron checks any additional folders during background sync.
 
 </PostSection>
 
@@ -91,7 +91,7 @@ Under **Sync & notifications**, tap **+** next to **Quiet hours** and set **From
 
 ## If alerts are late or missing
 
-- **Mail appears when you open Meron.** Check that **Background sync** is on. On iOS, also allow **Background App Refresh** for Meron. On Android, check whether battery restrictions are stopping live mail push.
+- **Mail appears when you open Meron.** Check that **Background sync** is on. On iOS, also allow **Background App Refresh** for Meron. On Android, check whether battery restrictions are stopping live push.
 - **Mail is up to date but you get no alert.** Tap **Enable notifications** if it appears under **Sync & notifications**. Check your phone's notification settings and Meron's **Quiet hours**.
 - **Only one account is affected.** Check **Mute notifications** in the account's settings. Resume a paused account or sign in again if prompted.
 

@@ -1,0 +1,115 @@
+---
+title: "Add a chat account"
+summary: "Use Telegram, Signal, and Matrix next to your mail: how to sign in, what each service supports, and when notifications arrive."
+section: "Accounts"
+order: 1
+---
+
+<PostSection>
+
+Meron can show your Telegram, Signal, and Matrix chats next to your mail. You need an existing account, since Meron can’t create one.
+
+To add a chat account:
+
+- **On desktop:** choose **More → Add account** in the sidebar or title bar, then open the **Chat** tab.
+- **On Android and iOS:** open the navigation drawer, tap **Add** under your accounts, then tap **Add account** and open the **Chat** tab.
+
+Then choose a service and follow the steps below.
+
+</PostSection>
+
+<PostSection id="telegram">
+
+## Sign in to Telegram
+
+1. On your phone, open Telegram and go to **Settings → Devices → Add Device**.
+2. Scan the QR code that Meron shows.
+3. If you use two-step verification, enter the password you set in Telegram. This isn’t the login code.
+
+To sign in without scanning, choose **Use a phone number**. Enter your number with its country code, then the code Telegram sends you.
+
+</PostSection>
+
+<PostSection id="signal">
+
+## Link Signal
+
+Meron joins your Signal account as a linked device, so you need Signal on your phone.
+
+1. On your phone, open Signal and go to **Settings → Linked devices → Link new device**.
+2. Scan the QR code that Meron shows.
+
+If Signal is on the same phone as Meron, show the code on another device’s screen. A phone can’t scan its own.
+
+Only messages from after you link Meron appear. Signal may unlink a device that stays disconnected for weeks, so open Meron from time to time.
+
+</PostSection>
+
+<PostSection id="matrix">
+
+## Sign in to Matrix
+
+1. Enter your homeserver, such as `matrix.org`, or your full Matrix ID, such as `@ada:example.org`.
+2. Sign in with your password or in the browser, depending on what your server offers.
+3. Enter your recovery key, or compare emoji with another device you’re signed in on. This verifies Meron and unlocks older encrypted messages.
+
+You can choose **Go on without it** and verify later, but older encrypted messages stay locked until then.
+
+</PostSection>
+
+<PostSection id="features">
+
+## What each service supports
+
+With all three, you can read and send messages, reply, edit, react, forward, mention people, send files, record voice messages, and search messages Meron has downloaded.
+
+- **Telegram:** loads older messages from before you signed in. Start a chat with a username, phone number, or `t.me` link, and send files up to 2 GB. Telegram chats in Meron aren’t end-to-end encrypted.
+- **Signal:** always end-to-end encrypted. Start a chat with a username, and send files up to 100 MB. To pin, archive, or mute chats, or leave a group, use your phone.
+- **Matrix:** end-to-end encrypted in rooms that have encryption turned on. Loads older messages, though encrypted ones need their keys. Start a chat with a Matrix ID or link. Your server sets the file size limit.
+
+Calls, stories, sending stickers, and Telegram secret chats aren’t supported.
+
+</PostSection>
+
+<PostSection id="boards">
+
+## Chats on boards and in smart folders
+
+You can put chats next to your mail:
+
+- **On a Kanban board:** choose **Add column**, then pick all chats of an account or one of its Matrix spaces.
+- **In a [smart folder](/docs/smart-folders):** pick all chats, a space, or single chats when you add or edit it. They’re listed with your mail by date. A smart folder with a search lists only mail.
+
+</PostSection>
+
+<PostSection id="notifications">
+
+## Notifications
+
+- **Desktop:** messages arrive while Meron is running, including in the system tray.
+- **Android:** messages arrive right away while Meron is open or **Live push** is on. Otherwise, they can take 15 minutes or longer. See [background sync](/docs/mobile-sync).
+- **iOS:** Meron connects to chats only while it’s open and doesn’t notify you about new chat messages. It loads what you missed when you open it again.
+
+To silence an account or stop it from connecting, open it in **Settings** and use **Mute notifications** or **Pause account**.
+
+</PostSection>
+
+<PostSection id="privacy">
+
+## Privacy
+
+Meron connects directly to each service and keeps your messages in an encrypted database on your device. Downloaded attachments are stored as files.
+
+If you use a proxy in Meron, Telegram and Matrix go through it. **Signal doesn’t**, and always connects directly.
+
+On a [Meron server](/docs/meron-server), only Matrix accounts are available, and only if the administrator turned chat on. The account is kept on the server, so whoever runs it could read its messages, including encrypted ones.
+
+</PostSection>
+
+<PostSection id="sign-out">
+
+## Sign out
+
+Open the account in **Settings** and choose **Sign out**. This removes its messages from Meron. They stay in the chat service.
+
+</PostSection>

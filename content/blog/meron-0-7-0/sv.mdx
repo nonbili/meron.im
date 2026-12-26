@@ -1,0 +1,122 @@
+---
+slug: "meron-0-7-0"
+version: "0.7.0"
+title: "Meron 0.7.0 lägger till chattar från Telegram, Signal och Matrix"
+publishedAt: "2026-12-26"
+readingTime: "3 min läsning"
+summary: "Lägg chattar och e-post sida vid sida på en Kanban-tavla eller följ ett projekt i en smart mapp. Du kan också ställa in påminnelser på mejl, tysta trådar och schemalägga snabbsvar."
+highlights:
+  - "Läs och svara på chattar i Telegram, Signal och Matrix på datorn, Android och iOS"
+  - "Samla projektets chattar och e-post på en tavla eller i en smart mapp"
+  - "Ställ in en påminnelse som tar dig tillbaka till ett mejl"
+  - "Låt en Meron-server skicka schemalagd e-post medan dina enheter är offline"
+image: "/screenshots/blog/meron-070-board.webp"
+releaseBadge: "Utgåva · v0.7.0"
+---
+
+<PostSection>
+
+## En plats för att följa ett projekt
+
+”Kan vi flytta designgenomgången till torsdag?” frågar Maya via mejl. Sedan frågar hon på Matrix om du kan skjuta fram starten med en halvtimme. Nu kan du se båda meddelandena sida vid sida innan du svarar.
+
+Meron 0.7.0 ger dig **Telegram, Signal och Matrix** på datorn, Android och iOS. Du kan läsa och svara på chattar för sig eller samla dem med tillhörande e-post.
+
+<BlogImage
+  src="/screenshots/blog/meron-070-board.webp"
+  alt="En Kanban-tavla med två inkorgar och en Matrix-kolumn som visar Mayas följdfråga om torsdagens genomgång"
+  width={2560}
+  height={1600}
+/>
+
+På en Kanban-tavla väljer du **Lägg till kolumn**. Välj **Alla** under ett chattkonto för att se det senaste meddelandet i varje chatt, eller välj ett Matrix-utrymme för att bara visa rummen i det. Välj sedan **Klar**.
+
+Föredrar du en enda lista? Skapa en [smart mapp](/docs/smart-folders) med projektets e-postmapp och bara de chattar du behöver. Meron listar dem tillsammans efter datum. Lämna sökfältet tomt, eftersom en sparad sökning bara visar e-post.
+
+</PostSection>
+
+<PostSection>
+
+## Anslut ditt första chattkonto
+
+På datorn väljer du **Mer → Lägg till konto**. På mobilen öppnar du navigeringsmenyn och trycker på **Lägg till → Lägg till konto**. Öppna fliken **Chatt** och välj den tjänst du redan använder.
+
+<BlogImage
+  src="/screenshots/blog/meron-070-chat-accounts.webp"
+  alt="Fliken Chatt i Lägg till konto erbjuder Telegram, Signal och Matrix"
+  width={2560}
+  height={1600}
+/>
+
+- **Telegram** — Skanna en QR-kod eller logga in med ditt telefonnummer.
+- **Signal** — Länka Meron från telefonen. Bara meddelanden som skickas efter att du har länkat enheten visas.
+- **Matrix** — Efter inloggning verifierar du Meron med en annan enhet eller anger din återställningsnyckel för att läsa äldre krypterade meddelanden.
+
+I alla tre tjänsterna kan du svara, reagera, omnämna någon, skicka en fil, spela in ett röstmeddelande eller söka i meddelanden som Meron har laddat ner. På datorn kan du öppna en chatt i ett eget fönster så att du har diskussionen framme medan du skriver ett mejl.
+
+<PlatformNote>På iOS hämtar Meron ikapp när du öppnar appen och skickar inga chattaviseringar. Se [guiden för chattkonton](/docs/chat-accounts) för aviseringsinställningar, filgränser och vad varje tjänst stöder.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Kom tillbaka till ett mejl i morgon
+
+Behöver du stämma av den nya tiden med ditt team i morgon? Öppna **Lägg till uppgift eller påminnelse** på Mayas mejl och välj **I morgon bitti** under **Påminn mig**. För en viss tidpunkt väljer du **Välj datum och tid…**.
+
+<BlogImage
+  src="/screenshots/blog/meron-070-reminder.webp"
+  alt="Menyn Påminn mig på ett mejl om en designgenomgång erbjuder senare i dag, i morgon bitti, på måndag morgon eller en egen tid"
+  width={2560}
+  height={1600}
+/>
+
+Mejlet ligger kvar i inkorgen. När [påminnelsen](/docs/reminders) visas väljer du den för att öppna konversationen. Du hittar också en länkad uppgift i **Uppgifter**, där du kan ändra tiden eller markera den som slutförd.
+
+Om konversationen har gått vidare tills dess väljer du **Svara** på det meddelande du vill besvara, eller sveper på det på mobilen. Snabbsvaret citerar bara det meddelandet.
+
+För att skicka senare väljer du **+ → Skicka senare**. När du är klar tystar **Tysta** aviseringar om nya svar utan att flytta tråden.
+
+</PostSection>
+
+<PostSection>
+
+## Skicka schemalagd e-post medan dina enheter är avstängda
+
+Om du [driver en Meron-server](https://github.com/nonbili/meron/tree/server/v0.7.0/server) kan du schemalägga ett svar från en serverbrevlåda, stänga av din bärbara dator och låta servern skicka det. Servern levererar också uppgifts- och kalenderpåminnelser samt kontrollerar RSS-flöden efter nya artiklar.
+
+Administratörer kan slå på **Matrix** med `MERON_SERVER_CHAT=on`. Servern förblir ansluten när du loggar ut och kan skicka push-aviseringar om nya meddelanden till Android. Alla som har tillgång till serverns data och huvudnyckel kan läsa de chattarna, även krypterade meddelanden. Telegram och Signal är bara tillgängliga på dina egna enheter.
+
+<PlatformNote>Säkerhetskopiera serverns data innan du uppgraderar. Om du använder Docker Compose ändrar du avbildstaggen från `0.6` till `0.7`. Tidigare versioner kan inte öppna de uppgraderade uppgifterna.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Granska ett färdigt utkast från din assistent
+
+[Merons MCP-verktyg](/docs/mcp) fungerar nu på en Meron-server såväl som på datorn. Du väljer vilka konton och behörigheter varje assistent får. Som standard kräver både att skicka och att permanent radera e-post ditt godkännande.
+
+Inför designgenomgången kan du be en assistent skriva ett utkast till svar till Maya med en punktlista som agenda, den senaste presentationen och din studiosignatur. Du kan ange från vilken adress eller vilket alias mejlet ska skickas. Assistenter som kan ladda upp filer kan bifoga upp till 50 MB per fil. Om du ber om ytterligare en ändring ligger bilagorna kvar. Med behörigheten **Ordna** kan en assistent också skapa mappar.
+
+</PostSection>
+
+<PostSection>
+
+## Även i den här utgåvan
+
+- Skrolla till slutet av en e-postmapp för att läsa in äldre meddelanden från servern.
+- På mobilen kan du spela in röstanteckningar i mejl och snabbsvar samt välja mottagare från enhetens kontakter.
+- På datorn väntar Meron nu på att utgående e-post har skickats klart innan appen avslutas.
+
+Se den [fullständiga ändringsloggen](/changelog) för resten av ändringarna.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Skaffa Meron 0.7.0"
+  text="Ladda ner Meron för dator eller mobil. Meron är gratis och har öppen källkod."
+  download="Ladda ner Meron"
+  changelog="Visa ändringslogg"
+  github="GitHub Releases"
+/>

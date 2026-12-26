@@ -1,0 +1,122 @@
+---
+slug: "meron-0-7-0"
+version: "0.7.0"
+title: "Meron 0.7.0 bringt Telegram-, Signal- und Matrix-Chats"
+publishedAt: "2026-12-26"
+readingTime: "3 Min. Lesezeit"
+summary: "Ordnen Sie Chats und E-Mails nebeneinander auf einem Kanban-Board an oder verfolgen Sie ein Projekt in einem intelligenten Ordner. Außerdem können Sie Erinnerungen für E-Mails festlegen, Unterhaltungen stummschalten und Schnellantworten zeitgesteuert senden."
+highlights:
+  - "Telegram-, Signal- und Matrix-Chats auf dem Desktop, unter Android und unter iOS lesen und beantworten"
+  - "Projekt-Chats und E-Mails auf einem Board oder in einem intelligenten Ordner zusammenfassen"
+  - "Eine Erinnerung festlegen, die Sie direkt zu einer E-Mail zurückführt"
+  - "Einen Meron-Server geplante E-Mails senden lassen, während Ihre Geräte offline sind"
+image: "/screenshots/blog/meron-070-board.webp"
+releaseBadge: "Release · v0.7.0"
+---
+
+<PostSection>
+
+## Ein Ort, um ein Projekt zu verfolgen
+
+„Könnten wir das Design-Review auf Donnerstag verschieben?“, fragt Maya per E-Mail. Dann fragt sie über Matrix, ob Sie den Beginn um eine halbe Stunde nach hinten schieben können. Jetzt sehen Sie beide Nachrichten nebeneinander, bevor Sie antworten.
+
+Meron 0.7.0 bringt **Telegram, Signal und Matrix** auf den Desktop sowie auf Android und iOS. Sie können Chats für sich allein lesen und beantworten oder sie mit den zugehörigen E-Mails zusammenfassen.
+
+<BlogImage
+  src="/screenshots/blog/meron-070-board.webp"
+  alt="Ein Kanban-Board mit zwei Posteingängen und einer Matrix-Spalte, die Mayas Nachfrage zum Review am Donnerstag zeigt"
+  width={2560}
+  height={1600}
+/>
+
+Wählen Sie auf einem Kanban-Board **Spalte hinzufügen**. Wählen Sie unter einem Chat-Konto **Alle**, um die neueste Nachricht aus jedem Chat zu sehen, oder wählen Sie einen Matrix-Space, um nur dessen Räume anzuzeigen. Wählen Sie dann **Fertig**.
+
+Bevorzugen Sie eine einzelne Liste? Erstellen Sie einen [intelligenten Ordner](/docs/smart-folders) mit dem E-Mail-Ordner Ihres Projekts und genau den Chats, die Sie brauchen. Meron listet sie gemeinsam nach Datum auf. Lassen Sie das Suchfeld leer, da eine gespeicherte Suche nur E-Mails zurückgibt.
+
+</PostSection>
+
+<PostSection>
+
+## Ihr erstes Chat-Konto verbinden
+
+Wählen Sie auf dem Desktop **Mehr → Konto hinzufügen**. Öffnen Sie auf Mobilgeräten das Navigationsmenü und tippen Sie auf **Hinzufügen → Konto hinzufügen**. Öffnen Sie den Tab **Chat** und wählen Sie den Dienst, den Sie bereits nutzen.
+
+<BlogImage
+  src="/screenshots/blog/meron-070-chat-accounts.webp"
+  alt="Der Tab Chat unter Konto hinzufügen bietet Telegram, Signal und Matrix an"
+  width={2560}
+  height={1600}
+/>
+
+- **Telegram** — Scannen Sie einen QR-Code oder melden Sie sich mit Ihrer Telefonnummer an.
+- **Signal** — Koppeln Sie Meron über Ihr Telefon. Es erscheinen nur Nachrichten, die nach dem Koppeln gesendet werden.
+- **Matrix** — Verifizieren Sie Meron nach der Anmeldung mit einem anderen Gerät oder geben Sie Ihren Wiederherstellungsschlüssel ein, um ältere verschlüsselte Nachrichten zu lesen.
+
+In allen drei Diensten können Sie antworten, reagieren, jemanden erwähnen, eine Datei senden, eine Sprachnachricht aufnehmen oder Nachrichten durchsuchen, die Meron heruntergeladen hat. Auf dem Desktop können Sie einen Chat in einem eigenen Fenster öffnen, um die Diskussion im Blick zu behalten, während Sie eine E-Mail schreiben.
+
+<PlatformNote>Unter iOS holt Meron Nachrichten nach, wenn Sie die App öffnen, und sendet keine Chat-Benachrichtigungen. In der [Anleitung für Chat-Konten](/docs/chat-accounts) finden Sie Informationen zu Benachrichtigungseinstellungen, Dateilimits und den unterstützten Funktionen der einzelnen Dienste.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Morgen zu einer E-Mail zurückkehren
+
+Müssen Sie die neue Uhrzeit morgen mit Ihrem Team abstimmen? Öffnen Sie bei Mayas E-Mail **Aufgabe oder Erinnerung hinzufügen** und wählen Sie unter **Erinnern** die Option **Morgen früh**. Für eine bestimmte Frist wählen Sie **Datum und Uhrzeit wählen…**.
+
+<BlogImage
+  src="/screenshots/blog/meron-070-reminder.webp"
+  alt="Das Menü Erinnern an einer E-Mail zum Design-Review bietet Später heute, Morgen früh, Montagmorgen oder einen eigenen Zeitpunkt an"
+  width={2560}
+  height={1600}
+/>
+
+Die E-Mail bleibt in Ihrem Posteingang. Wenn die [Erinnerung](/docs/reminders) erscheint, wählen Sie sie aus, um die Unterhaltung zu öffnen. Außerdem finden Sie eine verknüpfte Aufgabe unter **Aufgaben**, wo Sie sie neu planen oder als erledigt markieren können.
+
+Wenn die Unterhaltung bis dahin weitergegangen ist, wählen Sie **Antworten** bei der Nachricht, auf die Sie antworten möchten, oder wischen Sie auf Mobilgeräten darüber. Die Schnellantwort zitiert nur diese eine Nachricht.
+
+Um sie später zu senden, wählen Sie **+ → Später senden**. Wenn Sie fertig sind, schaltet **Stummschalten** Benachrichtigungen für neue Antworten stumm, ohne die Unterhaltung zu verschieben.
+
+</PostSection>
+
+<PostSection>
+
+## Geplante E-Mails senden, während Ihre Geräte aus sind
+
+Wenn Sie [einen Meron-Server hosten](https://github.com/nonbili/meron/tree/server/v0.7.0/server), können Sie eine Antwort aus einem Server-Postfach planen, Ihren Laptop herunterfahren und den Server das Senden übernehmen lassen. Der Server stellt außerdem Aufgaben- und Kalendererinnerungen zu und prüft RSS-Feeds auf neue Artikel.
+
+Administratoren können **Matrix** mit `MERON_SERVER_CHAT=on` aktivieren. Der Server bleibt verbunden, wenn Sie sich abmelden, und kann neue Nachrichten per Push an Android senden. Jeder, der Zugriff auf die Serverdaten und den Masterschlüssel hat, kann diese Chats lesen, einschließlich verschlüsselter Nachrichten. Telegram und Signal sind nur auf Ihren Geräten verfügbar.
+
+<PlatformNote>Sichern Sie Ihre Serverdaten vor dem Upgrade. Wenn Sie Docker Compose verwenden, ändern Sie das Image-Tag von `0.6` auf `0.7`. Ältere Versionen können die aktualisierten Daten nicht öffnen.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Einen vollständigen Entwurf Ihres Assistenten prüfen
+
+[Die MCP-Tools von Meron](/docs/mcp) funktionieren jetzt sowohl auf einem Meron-Server als auch auf dem Desktop. Sie legen fest, welche Konten und Berechtigungen jeder Assistent erhält. Standardmäßig erfordern das Senden von E-Mails und das endgültige Löschen Ihre Genehmigung.
+
+Für das Design-Review könnten Sie einen Assistenten bitten, eine Antwort an Maya zu entwerfen – mit einer stichpunktartigen Tagesordnung, den aktuellen Folien und Ihrer Studio-Signatur. Sie können angeben, von welcher Adresse oder welchem Alias gesendet werden soll. Assistenten, die Dateien hochladen können, können bis zu 50 MB pro Datei anhängen. Wenn Sie um eine weitere Überarbeitung bitten, bleiben die Anhänge erhalten. Mit der Berechtigung **Organisieren** kann ein Assistent außerdem Ordner erstellen.
+
+</PostSection>
+
+<PostSection>
+
+## Außerdem in diesem Release
+
+- Scrollen Sie ans Ende eines E-Mail-Ordners, um ältere Nachrichten vom Server zu laden.
+- Auf Mobilgeräten können Sie Sprachnotizen in E-Mails und Schnellantworten aufnehmen und Empfänger aus Ihren Gerätekontakten auswählen.
+- Auf dem Desktop wartet Meron vor dem Beenden jetzt darauf, dass ausgehende E-Mails vollständig gesendet wurden.
+
+Alle weiteren Änderungen finden Sie im [vollständigen Changelog](/changelog).
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.7.0 herunterladen"
+  text="Laden Sie Meron für Desktop oder Mobilgeräte herunter. Meron ist kostenlos und Open Source."
+  download="Meron herunterladen"
+  changelog="Changelog ansehen"
+  github="GitHub Releases"
+/>

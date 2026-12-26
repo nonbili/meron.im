@@ -1,0 +1,122 @@
+---
+slug: "meron-0-7-0"
+version: "0.7.0"
+title: "Meron 0.7.0 lisab Telegrami, Signali ja Matrixi vestlused"
+publishedAt: "2026-12-26"
+readingTime: "3 min lugemist"
+summary: "Pane vestlused ja e-post Kanbani tahvlil kõrvuti või jälgi projekti ühes nutikas kaustas. Lisaks saad kirjadele meeldetuletusi seada, vestluslõimi vaigistada ja kiirvastuseid ajastada."
+highlights:
+  - "Loe ja vasta Telegrami, Signali ja Matrixi vestlustele arvutis, Androidis ja iOS-is"
+  - "Koonda projekti vestlused ja kirjad tahvlile või nutikasse kausta"
+  - "Sea meeldetuletus, mis viib sind tagasi konkreetse kirja juurde"
+  - "Lase Meroni serveril ajastatud kirju saata ka siis, kui sinu seadmed on võrguühenduseta"
+image: "/screenshots/blog/meron-070-board.webp"
+releaseBadge: "Väljalase · v0.7.0"
+---
+
+<PostSection>
+
+## Üks koht projekti jälgimiseks
+
+„Kas saaksime kujunduse ülevaatuse neljapäevale tõsta?“ küsib Maya e-kirjas. Seejärel küsib ta Matrixis, kas algust saaks poole tunni võrra edasi lükata. Nüüd näed mõlemat sõnumit enne vastamist kõrvuti.
+
+Meron 0.7.0 toob **Telegrami, Signali ja Matrixi** arvutisse, Androidi ja iOS-i. Saad vestlusi lugeda ja neile vastata eraldi või koondada need seotud kirjadega.
+
+<BlogImage
+  src="/screenshots/blog/meron-070-board.webp"
+  alt="Kanbani tahvel kahe postkasti ja Matrixi veeruga, kus on näha Maya täpsustus neljapäevase ülevaatuse kohta"
+  width={2560}
+  height={1600}
+/>
+
+Kanbani tahvlil vali **Lisa veerg**. Vali vestluskonto alt **Kõik**, et näha iga vestluse uusimat sõnumit, või vali Matrixi kogukond, et kuvada ainult selle jututoad. Seejärel vali **Tehtud**.
+
+Eelistad üht loendit? Loo [nutikas kaust](/docs/smart-folders), kuhu lisad oma projekti kirjakausta ja ainult vajalikud vestlused. Meron järjestab need koos kuupäeva järgi. Jäta otsinguväli tühjaks, sest salvestatud otsing näitab ainult kirju.
+
+</PostSection>
+
+<PostSection>
+
+## Ühenda oma esimene vestluskonto
+
+Arvutis vali **Rohkem → Lisa konto**. Mobiilis ava navigeerimissahtel ja puuduta **Lisa → Lisa konto**. Ava vahekaart **Vestlus** ja vali teenus, mida juba kasutad.
+
+<BlogImage
+  src="/screenshots/blog/meron-070-chat-accounts.webp"
+  alt="Vahekaart Vestlus dialoogis Lisa konto, kus on valikud Telegram, Signal ja Matrix"
+  width={2560}
+  height={1600}
+/>
+
+- **Telegram** — skanni QR-kood või logi sisse telefoninumbriga.
+- **Signal** — lingi Meron oma telefonist. Nähtavale tulevad ainult pärast linkimist saadetud sõnumid.
+- **Matrix** — pärast sisselogimist kinnita Meron teise seadmega või sisesta taastevõti, et lugeda vanemaid krüpteeritud sõnumeid.
+
+Kõigis kolmes teenuses saad vastata, reageerida, inimesi mainida, faile saata, häälsõnumeid salvestada ja otsida Meroni alla laaditud sõnumitest. Arvutis saad vestluse avada eraldi aknas, et arutelu püsiks e-kirja kirjutamise ajal silme ees.
+
+<PlatformNote>iOS-is laadib Meron vahepealsed sõnumid rakenduse avamisel ega saada vestlusteavitusi. Vaata [vestluskontode juhendit](/docs/chat-accounts), et näha teavitusseadeid, failipiiranguid ja seda, mida iga teenus toetab.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Tule kirja juurde homme tagasi
+
+Pead uue aja homme meeskonnaga üle kinnitama? Ava Maya kirjal **Lisa ülesanne või meeldetuletus** ja vali jaotises **Tuleta meelde** valik **Homme hommikul**. Kindla tähtaja jaoks vali **Vali kuupäev ja kellaaeg…**.
+
+<BlogImage
+  src="/screenshots/blog/meron-070-reminder.webp"
+  alt="Menüü Tuleta meelde kujunduse ülevaatuse kirjal, mis pakub valikuid täna hiljem, homme hommikul, esmaspäeva hommikul või kohandatud aega"
+  width={2560}
+  height={1600}
+/>
+
+Kiri jääb sinu postkasti. Kui [meeldetuletus](/docs/reminders) ilmub, vali see vestluse avamiseks. Leiad seotud ülesande ka jaotisest **Ülesanded**, kus saad selle ümber ajastada või tehtuks märkida.
+
+Kui vestlus on vahepeal edasi läinud, vali sõnumil, millele tahad vastata, **Vasta** või libista seda mobiilis. Kiirvastus tsiteerib ainult seda sõnumit.
+
+Hiljem saatmiseks vali **+ → Saada hiljem**. Kui oled lõpetanud, vaigistab **Vaigista** uute vastuste teavitused ilma vestluslõime teisaldamata.
+
+</PostSection>
+
+<PostSection>
+
+## Saada ajastatud kirju, kui seadmed on välja lülitatud
+
+Kui [majutad Meroni serverit](https://github.com/nonbili/meron/tree/server/v0.7.0/server), saad ajastada vastuse serveri postkastist, sulgeda sülearvuti ja lasta serveril selle ära saata. Server edastab ka ülesannete ja kalendri meeldetuletusi ning kontrollib RSS-vooge uute artiklite suhtes.
+
+Administraatorid saavad lubada **Matrixi** muutujaga `MERON_SERVER_CHAT=on`. Server jääb ühendatuks ka pärast väljalogimist ja saab saata uued sõnumid tõuketeavitustena Androidi. Igaüks, kellel on juurdepääs serveri andmetele ja põhivõtmele, saab neid vestlusi lugeda, sealhulgas krüpteeritud sõnumeid. Telegram ja Signal on saadaval ainult sinu seadmetes.
+
+<PlatformNote>Tee enne uuendamist serveri andmetest varukoopia. Kui kasutad Docker Compose'i, muuda tõmmise silt `0.6` pealt `0.7` peale. Varasemad versioonid ei saa uuendatud andmeid avada.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Vaata üle abilise koostatud täielik mustand
+
+[Meroni MCP-tööriistad](/docs/mcp) töötavad nüüd lisaks arvutile ka Meroni serveris. Sina valid, millised kontod ja õigused iga abiline saab. Vaikimisi vajavad kirja saatmine ja jäädavalt kustutamine sinu kinnitust.
+
+Kujunduse ülevaatuseks võid paluda abilisel koostada Mayale vastusemustand koos punktloendina päevakorra, uusima esitluse ja sinu stuudio allkirjaga. Saad määrata, milliselt aadressilt või aliaselt kiri saata. Failide üleslaadimist toetavad abilised saavad lisada kuni 50 MB suuruseid manuseid faili kohta. Kui palud uut parandust, jäävad manused alles. Õigusega **Korrastamine** saab abiline ka kaustu luua.
+
+</PostSection>
+
+<PostSection>
+
+## Veel selles väljalaskes
+
+- Keri kirjakausta lõppu, et laadida serverist vanemaid kirju.
+- Mobiilis saad salvestada häälmärkmeid e-kirjadesse ja kiirvastustesse ning valida saajaid oma seadme kontaktidest.
+- Arvutis ootab Meron nüüd enne sulgumist, kuni väljuvate kirjade saatmine on lõppenud.
+
+Ülejäänud muudatusi vaata [täielikust muudatuste logist](/changelog).
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Hangi Meron 0.7.0"
+  text="Laadi alla Meron töölaua- või mobiiliseadmele. Meron on tasuta ja avatud lähtekoodiga."
+  download="Laadi alla Meron"
+  changelog="Vaata muudatuste logi"
+  github="GitHubi väljalasked"
+/>

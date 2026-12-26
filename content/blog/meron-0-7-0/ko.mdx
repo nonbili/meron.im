@@ -1,0 +1,122 @@
+---
+slug: "meron-0-7-0"
+version: "0.7.0"
+title: "Meron 0.7.0, Telegram, Signal, Matrix 채팅 추가"
+publishedAt: "2026-12-26"
+readingTime: "3분 분량"
+summary: "칸반 보드에서 채팅과 이메일을 나란히 보거나 스마트 폴더 하나로 프로젝트를 따라가세요. 이메일에 미리 알림을 설정하고, 스레드를 음소거하고, 빠른 답장을 예약 전송할 수도 있습니다."
+highlights:
+  - "데스크톱, Android, iOS에서 Telegram, Signal, Matrix 채팅 읽기 및 답장"
+  - "프로젝트 채팅과 메일을 보드나 스마트 폴더에 함께 모아 보기"
+  - "이메일로 바로 돌아올 수 있는 미리 알림 설정"
+  - "기기가 오프라인일 때도 Meron 서버가 예약 메일을 대신 전송"
+image: "/screenshots/blog/meron-070-board.webp"
+releaseBadge: "릴리스 · v0.7.0"
+---
+
+<PostSection>
+
+## 프로젝트를 한곳에서 따라가기
+
+“디자인 리뷰를 목요일로 옮길 수 있을까요?” Maya가 이메일로 묻습니다. 이어서 Matrix로 시작 시간을 30분 늦출 수 있는지 물어봅니다. 이제 답장하기 전에 두 메시지를 나란히 볼 수 있습니다.
+
+Meron 0.7.0은 데스크톱, Android, iOS에 <Strong>Telegram, Signal, Matrix</Strong>를 지원합니다. 채팅만 따로 읽고 답장하거나 관련 메일과 함께 묶어 볼 수 있습니다.
+
+<BlogImage
+  src="/screenshots/blog/meron-070-board.webp"
+  alt="받은편지함 두 개와 목요일 리뷰에 대한 Maya의 후속 메시지가 표시된 Matrix 열이 나란히 놓인 칸반 보드"
+  width={2560}
+  height={1600}
+/>
+
+칸반 보드에서 <Strong>열 추가</Strong>를 선택하세요. 채팅 계정 아래에서 <Strong>모두</Strong>를 고르면 각 채팅의 최신 메시지를 볼 수 있고, Matrix 스페이스를 고르면 해당 스페이스의 방만 표시됩니다. 선택을 마치면 <Strong>완료</Strong>를 누르세요.
+
+목록 하나로 보고 싶다면 프로젝트의 메일 폴더와 필요한 채팅만 담아 [스마트 폴더](/docs/smart-folders)를 만들어 보세요. Meron이 날짜순으로 함께 나열합니다. 저장된 검색은 메일만 반환하므로 검색란은 비워 두세요.
+
+</PostSection>
+
+<PostSection>
+
+## 첫 채팅 계정 연결하기
+
+데스크톱에서는 <Strong>더 보기 → 계정 추가</Strong>를 선택하세요. 모바일에서는 탐색 서랍을 열고 <Strong>추가 → 계정 추가</Strong>를 탭하세요. <Strong>채팅</Strong> 탭을 열고 이미 사용 중인 서비스를 선택하면 됩니다.
+
+<BlogImage
+  src="/screenshots/blog/meron-070-chat-accounts.webp"
+  alt="계정 추가의 채팅 탭에 Telegram, Signal, Matrix 선택지가 표시된 화면"
+  width={2560}
+  height={1600}
+/>
+
+- <Strong>Telegram</Strong> — QR 코드를 스캔하거나 전화번호로 로그인하세요.
+- <Strong>Signal</Strong> — 휴대전화에서 Meron을 연동하세요. 연동한 이후에 보낸 메시지만 표시됩니다.
+- <Strong>Matrix</Strong> — 로그인한 뒤 다른 기기로 Meron을 인증하거나 복구 키를 입력하면 이전의 암호화된 메시지도 읽을 수 있습니다.
+
+세 서비스 모두에서 답장, 반응, 멘션, 파일 보내기, 음성 메시지 녹음, Meron이 다운로드한 메시지 검색을 사용할 수 있습니다. 데스크톱에서는 채팅을 별도 창으로 열어 두고 대화를 보면서 이메일을 작성할 수 있습니다.
+
+<PlatformNote>iOS에서는 앱을 열 때 놓친 메시지를 불러오며 채팅 알림은 보내지 않습니다. 알림 설정, 파일 크기 제한, 서비스별 지원 기능은 [채팅 계정 가이드](/docs/chat-accounts)에서 확인하세요.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## 내일 다시 이메일로 돌아오기
+
+내일 팀과 새 일정을 확인해야 한다면 Maya의 이메일에서 <Strong>작업 또는 미리 알림 추가</Strong>를 열고 <Strong>나중에 알림</Strong> 아래의 <Strong>내일 오전</Strong>을 선택하세요. 특정 마감이 있다면 <Strong>날짜 및 시간 선택…</Strong>을 고르면 됩니다.
+
+<BlogImage
+  src="/screenshots/blog/meron-070-reminder.webp"
+  alt="디자인 리뷰 이메일의 나중에 알림 메뉴에 오늘 나중에, 내일 오전, 월요일 오전 또는 사용자 지정 시간 옵션이 표시된 화면"
+  width={2560}
+  height={1600}
+/>
+
+이메일은 받은편지함에 그대로 남습니다. [미리 알림](/docs/reminders)이 나타나면 선택해 대화를 바로 여세요. <Strong>작업</Strong>에도 연결된 작업이 생겨 일정을 다시 잡거나 완료 표시할 수 있습니다.
+
+그사이 대화가 더 이어졌다면 답하려는 메시지에서 <Strong>답장</Strong>을 선택하거나 모바일에서 스와이프하세요. 빠른 답장은 그 메시지만 인용합니다.
+
+나중에 보내려면 <Strong>+ → 나중에 보내기</Strong>를 선택하세요. 할 일이 끝나면 <Strong>음소거</Strong>로 스레드를 옮기지 않고도 새 답장 알림만 조용히 끌 수 있습니다.
+
+</PostSection>
+
+<PostSection>
+
+## 기기가 꺼져 있어도 예약 메일 보내기
+
+[Meron 서버를 호스팅](https://github.com/nonbili/meron/tree/server/v0.7.0/server)하고 있다면 서버 메일함에서 답장을 예약해 두고 노트북을 꺼도 서버가 알아서 전송합니다. 서버는 작업 및 캘린더 알림을 전달하고 RSS 피드의 새 글도 확인합니다.
+
+관리자는 `MERON_SERVER_CHAT=on`으로 <Strong>Matrix</Strong>를 켤 수 있습니다. 로그아웃해도 서버가 연결을 유지하며 Android로 새 메시지를 푸시할 수 있습니다. 서버 데이터와 마스터 키가 있는 사람은 암호화된 메시지를 포함해 해당 채팅을 읽을 수 있습니다. Telegram과 Signal은 사용자의 기기에서만 사용할 수 있습니다.
+
+<PlatformNote>업그레이드하기 전에 서버 데이터를 백업하세요. Docker Compose를 사용한다면 이미지 태그를 `0.6`에서 `0.7`로 바꾸세요. 이전 버전에서는 업그레이드된 데이터를 열 수 없습니다.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## 어시스턴트가 완성한 초안 검토하기
+
+[Meron의 MCP 도구](/docs/mcp)가 이제 데스크톱뿐 아니라 Meron 서버에서도 작동합니다. 각 어시스턴트에 어떤 계정과 권한을 줄지는 직접 선택합니다. 기본적으로 메일 보내기와 완전 삭제에는 사용자의 승인이 필요합니다.
+
+디자인 리뷰를 위해 글머리 기호 안건, 최신 슬라이드 자료, 스튜디오 서명이 담긴 Maya 앞 답장 초안을 어시스턴트에게 부탁할 수 있습니다. 보낼 주소나 별칭을 지정할 수 있으며, 파일을 업로드할 수 있는 어시스턴트는 파일당 최대 50MB까지 첨부할 수 있습니다. 수정을 다시 요청해도 첨부 파일은 그대로 유지됩니다. <Strong>정리</Strong> 권한이 있으면 어시스턴트가 폴더도 만들 수 있습니다.
+
+</PostSection>
+
+<PostSection>
+
+## 이 릴리스의 그 밖의 변경 사항
+
+- 메일 폴더 맨 아래로 스크롤하면 서버에서 이전 메시지를 불러옵니다.
+- 모바일에서 이메일과 빠른 답장에 음성 메모를 녹음하고 기기 연락처에서 받는 사람을 고를 수 있습니다.
+- 데스크톱에서 Meron은 이제 보내는 중인 메일이 전송을 마칠 때까지 기다린 뒤 종료합니다.
+
+나머지 변경 사항은 [전체 변경 이력](/changelog)에서 확인하세요.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.7.0 받기"
+  text="데스크톱 또는 모바일용 Meron을 다운로드하세요. Meron은 무료 오픈소스입니다."
+  download="Meron 다운로드"
+  changelog="변경 이력 보기"
+  github="GitHub Releases"
+/>

@@ -1,0 +1,122 @@
+---
+slug: "meron-0-7-0"
+version: "0.7.0"
+title: "O Meron 0.7.0 adiciona chats do Telegram, do Signal e do Matrix"
+publishedAt: "2026-12-26"
+readingTime: "3 min de leitura"
+summary: "Coloque chats e e-mail lado a lado num quadro Kanban ou acompanhe um projeto numa única pasta inteligente. Também pode definir lembretes em e-mails, silenciar conversas e agendar respostas rápidas."
+highlights:
+  - "Ler e responder a chats do Telegram, do Signal e do Matrix no computador, no Android e no iOS"
+  - "Agrupar os chats e o correio de um projeto num quadro ou numa pasta inteligente"
+  - "Definir um lembrete que o leva de volta a um e-mail"
+  - "Deixar um servidor Meron enviar correio agendado enquanto os seus dispositivos estão desligados"
+image: "/screenshots/blog/meron-070-board.webp"
+releaseBadge: "Lançamento · v0.7.0"
+---
+
+<PostSection>
+
+## Um só lugar para acompanhar um projeto
+
+“Podemos passar a revisão de design para quinta-feira?”, pergunta a Maya por e-mail. Depois, pergunta no Matrix se pode adiar o início em meia hora. Agora pode ver ambas as mensagens lado a lado antes de responder.
+
+O Meron 0.7.0 traz o **Telegram, o Signal e o Matrix** para o computador, o Android e o iOS. Pode ler e responder a chats em separado ou agrupá-los com o correio relacionado.
+
+<BlogImage
+  src="/screenshots/blog/meron-070-board.webp"
+  alt="Um quadro Kanban com duas caixas de entrada e uma coluna do Matrix que mostra a mensagem da Maya sobre a revisão de quinta-feira"
+  width={2560}
+  height={1600}
+/>
+
+Num quadro Kanban, escolha **Adicionar coluna**. Selecione **Todos** sob uma conta de chat para ver a última mensagem de cada conversa, ou escolha um espaço do Matrix para mostrar apenas as respetivas salas. Depois, escolha **Concluído**.
+
+Prefere uma única lista? Crie uma [pasta inteligente](/docs/smart-folders) com a pasta de correio do seu projeto e apenas os chats de que precisa. O Meron lista-os juntos por data. Deixe o campo de pesquisa vazio, uma vez que uma pesquisa guardada devolve apenas correio.
+
+</PostSection>
+
+<PostSection>
+
+## Ligue a sua primeira conta de chat
+
+No computador, escolha **Mais → Adicionar conta**. No telemóvel, abra o menu de navegação e toque em **Adicionar → Adicionar conta**. Abra o separador **Chat** e escolha o serviço que já utiliza.
+
+<BlogImage
+  src="/screenshots/blog/meron-070-chat-accounts.webp"
+  alt="O separador Chat em Adicionar conta disponibiliza o Telegram, o Signal e o Matrix"
+  width={2560}
+  height={1600}
+/>
+
+- **Telegram** — Leia um código QR ou inicie sessão com o seu número de telefone.
+- **Signal** — Associe o Meron a partir do seu telemóvel. Só aparecerão as mensagens enviadas após a associação.
+- **Matrix** — Depois de iniciar sessão, verifique o Meron com outro dispositivo ou introduza a sua chave de recuperação para ler mensagens encriptadas mais antigas.
+
+Nos três serviços, pode responder, reagir, mencionar alguém, enviar um ficheiro, gravar uma mensagem de voz ou pesquisar nas mensagens que o Meron transferiu. No computador, abra um chat na sua própria janela para manter a conversa à vista enquanto escreve um e-mail.
+
+<PlatformNote>No iOS, o Meron atualiza as mensagens quando abre a aplicação e não envia notificações de chat. Consulte o [guia de contas de chat](/docs/chat-accounts) para ver as definições de notificações, os limites de ficheiros e o que cada serviço suporta.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Volte a um e-mail amanhã
+
+Precisa de confirmar a nova hora com a sua equipa amanhã? Abra **Adicionar tarefa ou lembrete** no e-mail da Maya e escolha **Amanhã de manhã** em **Lembrar-me**. Para um prazo específico, escolha **Escolher data e hora…**.
+
+<BlogImage
+  src="/screenshots/blog/meron-070-reminder.webp"
+  alt="O menu Lembrar-me num e-mail de revisão de design oferece mais tarde hoje, amanhã de manhã, segunda-feira de manhã ou uma hora personalizada"
+  width={2560}
+  height={1600}
+/>
+
+O e-mail permanece na Caixa de entrada. Quando o [lembrete](/docs/reminders) aparecer, selecione-o para abrir a conversa. Também encontra uma tarefa associada em **Tarefas**, onde a pode reagendar ou marcar como concluída.
+
+Se a conversa já tiver avançado entretanto, escolha **Responder** na mensagem a que pretende responder, ou deslize-a no telemóvel. A resposta rápida cita apenas essa mensagem.
+
+Para a enviar mais tarde, escolha **+ → Enviar mais tarde**. Quando terminar, **Silenciar** desativa as notificações de novas respostas sem mover a conversa.
+
+</PostSection>
+
+<PostSection>
+
+## Envie correio agendado com os dispositivos desligados
+
+Se [alojar um servidor Meron](https://github.com/nonbili/meron/tree/server/v0.7.0/server), pode agendar uma resposta numa caixa de correio do servidor, desligar o portátil e deixar o servidor enviá-la. O servidor também envia lembretes de tarefas e de calendário e verifica feeds RSS para novos artigos.
+
+Os administradores podem ativar o **Matrix** com `MERON_SERVER_CHAT=on`. O servidor mantém-se ligado quando termina sessão e pode enviar novas mensagens por push para o Android. Qualquer pessoa com acesso aos dados e à chave mestra do servidor pode ler esses chats, incluindo mensagens encriptadas. O Telegram e o Signal estão disponíveis apenas nos seus dispositivos.
+
+<PlatformNote>Faça uma cópia de segurança dos dados do servidor antes de atualizar. Se utiliza Docker Compose, altere a etiqueta da imagem de `0.6` para `0.7`. As versões anteriores não conseguem abrir os dados atualizados.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Reveja um rascunho completo do seu assistente
+
+As [ferramentas MCP do Meron](/docs/mcp) funcionam agora tanto num servidor Meron como no computador. É o utilizador que escolhe que contas e permissões cada assistente recebe. Por predefinição, enviar correio e eliminá-lo definitivamente requerem a sua aprovação.
+
+Para a revisão de design, pode pedir a um assistente que redija uma resposta à Maya com uma ordem de trabalhos em lista, a apresentação mais recente e a assinatura do estúdio. Pode indicar a partir de que endereço ou alias pretende enviar. Os assistentes que conseguem carregar ficheiros podem anexar até 50 MB por ficheiro. Se pedir outra edição, os anexos mantêm-se no lugar. Com a permissão **Organizar**, um assistente também pode criar pastas.
+
+</PostSection>
+
+<PostSection>
+
+## Também nesta versão
+
+- Desloque até ao fim de uma pasta de correio para carregar mensagens mais antigas a partir do servidor.
+- No telemóvel, grave notas de voz em e-mails e respostas rápidas, e escolha destinatários a partir dos contactos do dispositivo.
+- No computador, o Meron aguarda agora que o correio a enviar termine de sair antes de fechar.
+
+Consulte o [histórico completo de versões](/changelog) para ver as restantes alterações.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Obtenha o Meron 0.7.0"
+  text="Descarregue o Meron para computador ou telemóvel. O Meron é gratuito e de código aberto."
+  download="Descarregar Meron"
+  changelog="Ver histórico de versões"
+  github="GitHub Releases"
+/>

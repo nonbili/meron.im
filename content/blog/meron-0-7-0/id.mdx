@@ -1,0 +1,122 @@
+---
+slug: "meron-0-7-0"
+version: "0.7.0"
+title: "Meron 0.7.0 menambahkan obrolan Telegram, Signal, dan Matrix"
+publishedAt: "2026-12-26"
+readingTime: "3 mnt waktu baca"
+summary: "Letakkan obrolan dan email berdampingan di papan Kanban atau ikuti proyek dalam satu folder pintar. Anda juga dapat menyetel pengingat pada email, membisukan utas, dan menjadwalkan balasan cepat."
+highlights:
+  - "Baca dan balas obrolan Telegram, Signal, dan Matrix di desktop, Android, dan iOS"
+  - "Kelompokkan obrolan dan email proyek di papan atau dalam folder pintar"
+  - "Setel pengingat yang membawa Anda kembali ke sebuah email"
+  - "Biarkan server Meron mengirim email terjadwal saat perangkat Anda offline"
+image: "/screenshots/blog/meron-070-board.webp"
+releaseBadge: "Rilis · v0.7.0"
+---
+
+<PostSection>
+
+## Satu tempat untuk mengikuti proyek
+
+“Bisakah kita memindahkan tinjauan desain ke hari Kamis?” tanya Maya lewat email. Lalu ia bertanya di Matrix apakah jam mulainya bisa diundur setengah jam. Kini Anda dapat melihat kedua pesan itu berdampingan sebelum membalas.
+
+Meron 0.7.0 menghadirkan **Telegram, Signal, dan Matrix** ke desktop, Android, dan iOS. Anda dapat membaca dan membalas obrolan secara terpisah atau mengelompokkannya bersama email yang terkait.
+
+<BlogImage
+  src="/screenshots/blog/meron-070-board.webp"
+  alt="Papan Kanban dengan dua kotak masuk dan satu kolom Matrix yang menampilkan pesan lanjutan Maya tentang tinjauan hari Kamis"
+  width={2560}
+  height={1600}
+/>
+
+Di papan Kanban, pilih **Tambah kolom**. Pilih **Semua** di bawah akun obrolan untuk melihat pesan terbaru di setiap obrolan, atau pilih space Matrix untuk menampilkan ruang-ruangnya saja. Lalu pilih **Selesai**.
+
+Lebih suka satu daftar saja? Buat [folder pintar](/docs/smart-folders) berisi folder email proyek Anda dan obrolan yang Anda perlukan saja. Meron mencantumkannya bersama menurut tanggal. Biarkan kolom pencarian kosong, karena pencarian tersimpan hanya menampilkan email.
+
+</PostSection>
+
+<PostSection>
+
+## Hubungkan akun obrolan pertama Anda
+
+Di desktop, pilih **Lainnya → Tambah akun**. Di ponsel, buka laci navigasi lalu ketuk **Tambah → Tambah akun**. Buka tab **Obrolan** dan pilih layanan yang sudah Anda gunakan.
+
+<BlogImage
+  src="/screenshots/blog/meron-070-chat-accounts.webp"
+  alt="Tab Obrolan di Tambah Akun menawarkan Telegram, Signal, dan Matrix"
+  width={2560}
+  height={1600}
+/>
+
+- **Telegram** — Pindai kode QR atau masuk dengan nomor telepon Anda.
+- **Signal** — Hubungkan Meron dari ponsel Anda. Hanya pesan yang dikirim setelah Anda menghubungkannya yang akan muncul.
+- **Matrix** — Setelah masuk, verifikasi Meron dengan perangkat lain atau masukkan kunci pemulihan Anda untuk membaca pesan terenkripsi yang lebih lama.
+
+Di ketiga layanan tersebut, Anda dapat membalas, bereaksi, menyebut seseorang, mengirim file, merekam pesan suara, atau mencari pesan yang telah diunduh Meron. Di desktop, buka obrolan di jendelanya sendiri agar diskusi tetap terlihat saat Anda menulis email.
+
+<PlatformNote>Di iOS, Meron menyusul pesan yang tertinggal saat Anda membuka aplikasi dan tidak mengirim notifikasi obrolan. Lihat [panduan akun obrolan](/docs/chat-accounts) untuk pengaturan notifikasi, batas ukuran file, dan apa yang didukung setiap layanan.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Kembali ke email besok
+
+Perlu memastikan waktu baru dengan tim Anda besok? Buka **Tambahkan tugas atau pengingat** pada email Maya dan pilih **Besok pagi** di bawah **Ingatkan saya**. Untuk tenggat waktu tertentu, pilih **Pilih tanggal dan waktu…**.
+
+<BlogImage
+  src="/screenshots/blog/meron-070-reminder.webp"
+  alt="Menu Ingatkan saya pada email tinjauan desain menawarkan nanti hari ini, besok pagi, Senin pagi, atau waktu khusus"
+  width={2560}
+  height={1600}
+/>
+
+Email tetap berada di Kotak Masuk Anda. Saat [pengingat](/docs/reminders) muncul, pilih untuk membuka percakapan. Anda juga akan menemukan tugas yang tertaut di **Tugas**, tempat Anda dapat menjadwalkannya ulang atau menandainya selesai.
+
+Jika percakapan sudah berlanjut saat itu, pilih **Balas** pada pesan yang ingin Anda jawab, atau geser pesan itu di ponsel. Balasan cepat hanya mengutip pesan tersebut.
+
+Untuk mengirimnya nanti, pilih **+ → Kirim nanti**. Setelah selesai, **Bisukan** mematikan notifikasi untuk balasan baru tanpa memindahkan utasnya.
+
+</PostSection>
+
+<PostSection>
+
+## Kirim email terjadwal saat perangkat Anda mati
+
+Jika Anda [menghosting server Meron](https://github.com/nonbili/meron/tree/server/v0.7.0/server), Anda dapat menjadwalkan balasan dari kotak surat server, mematikan laptop Anda, dan membiarkan server mengirimkannya. Server juga mengirimkan pengingat tugas dan kalender serta memeriksa feed RSS untuk artikel baru.
+
+Administrator dapat mengaktifkan **Matrix** dengan `MERON_SERVER_CHAT=on`. Server tetap terhubung saat Anda keluar dan dapat mengirim notifikasi pesan baru ke Android. Siapa pun yang memiliki data server dan kunci utamanya dapat membaca obrolan tersebut, termasuk pesan terenkripsi. Telegram dan Signal hanya tersedia di perangkat Anda.
+
+<PlatformNote>Cadangkan data server Anda sebelum meningkatkan versi. Jika Anda memakai Docker Compose, ubah tag image dari `0.6` ke `0.7`. Versi sebelumnya tidak dapat membuka data yang sudah ditingkatkan.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Tinjau draf lengkap dari asisten Anda
+
+[Alat MCP Meron](/docs/mcp) kini berfungsi di server Meron maupun di desktop. Anda menentukan akun dan izin apa saja yang didapat setiap asisten. Secara default, mengirim email dan menghapusnya secara permanen memerlukan persetujuan Anda.
+
+Untuk tinjauan desain, Anda dapat meminta asisten menyusun draf balasan kepada Maya berisi agenda berpoin, dek slide terbaru, dan tanda tangan studio Anda. Anda dapat menentukan alamat atau alias mana yang dipakai untuk mengirim. Asisten yang dapat mengunggah file dapat melampirkan hingga 50 MB per file. Jika Anda meminta suntingan lain, lampiran tetap di tempatnya. Dengan izin **Atur**, asisten juga dapat membuat folder.
+
+</PostSection>
+
+<PostSection>
+
+## Juga di rilis ini
+
+- Gulir ke akhir folder email untuk memuat pesan yang lebih lama dari server.
+- Di ponsel, rekam catatan suara di email dan balasan cepat, lalu pilih penerima dari kontak perangkat Anda.
+- Di desktop, Meron kini menunggu email keluar selesai dikirim sebelum ditutup.
+
+Lihat [catatan perubahan lengkap](/changelog) untuk perubahan lainnya.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Dapatkan Meron 0.7.0"
+  text="Unduh Meron untuk desktop atau seluler. Meron gratis dan bersumber terbuka."
+  download="Unduh Meron"
+  changelog="Lihat catatan perubahan"
+  github="Rilis GitHub"
+/>

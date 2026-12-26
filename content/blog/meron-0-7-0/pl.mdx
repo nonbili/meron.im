@@ -1,0 +1,122 @@
+---
+slug: "meron-0-7-0"
+version: "0.7.0"
+title: "Meron 0.7.0 dodaje czaty Telegram, Signal i Matrix"
+publishedAt: "2026-12-26"
+readingTime: "3 min czytania"
+summary: "Umieść czaty i pocztę obok siebie na tablicy Kanban lub śledź projekt w jednym folderze inteligentnym. Możesz też ustawiać przypomnienia o wiadomościach, wyciszać wątki i planować szybkie odpowiedzi."
+highlights:
+  - "Czytaj czaty z Telegrama, Signala i Matriksa oraz odpowiadaj na nie na komputerze, Androidzie i iOS"
+  - "Grupuj czaty i pocztę z jednego projektu na tablicy lub w folderze inteligentnym"
+  - "Ustaw przypomnienie, które przeniesie Cię z powrotem do wiadomości"
+  - "Pozwól serwerowi Meron wysyłać zaplanowaną pocztę, gdy Twoje urządzenia są offline"
+image: "/screenshots/blog/meron-070-board.webp"
+releaseBadge: "Wydanie · v0.7.0"
+---
+
+<PostSection>
+
+## Jedno miejsce do śledzenia projektu
+
+„Czy możemy przełożyć przegląd projektu na czwartek?” – pyta Maya w e-mailu. Chwilę później pisze na Matriksie, czy da się przesunąć początek spotkania o pół godziny. Teraz możesz zobaczyć obie wiadomości obok siebie, zanim odpowiesz.
+
+Meron 0.7.0 wprowadza **Telegram, Signal i Matrix** na komputer, Androida i iOS. Możesz czytać czaty i odpowiadać na nie osobno albo grupować je z powiązaną pocztą.
+
+<BlogImage
+  src="/screenshots/blog/meron-070-board.webp"
+  alt="Tablica Kanban z dwiema skrzynkami odbiorczymi i kolumną Matrix pokazującą kolejną wiadomość Mai w sprawie czwartkowego przeglądu"
+  width={2560}
+  height={1600}
+/>
+
+Na tablicy Kanban wybierz **Dodaj kolumnę**. Zaznacz **Wszystkie** pod kontem czatu, aby widzieć najnowszą wiadomość z każdego czatu, lub wybierz przestrzeń Matrix, aby pokazać tylko jej pokoje. Następnie wybierz **Gotowe**.
+
+Wolisz jedną listę? Utwórz [folder inteligentny](/docs/smart-folders) z folderem poczty danego projektu i tylko potrzebnymi czatami. Meron ułoży je razem według daty. Pozostaw pole wyszukiwania puste, ponieważ zapisane wyszukiwanie zwraca wyłącznie pocztę.
+
+</PostSection>
+
+<PostSection>
+
+## Połącz pierwsze konto czatu
+
+Na komputerze wybierz **Więcej → Dodaj konto**. Na urządzeniu mobilnym otwórz szufladę nawigacji i stuknij **Dodaj → Dodaj konto**. Otwórz kartę **Czat** i wybierz usługę, z której już korzystasz.
+
+<BlogImage
+  src="/screenshots/blog/meron-070-chat-accounts.webp"
+  alt="Karta Czat w oknie Dodaj konto oferująca Telegram, Signal i Matrix"
+  width={2560}
+  height={1600}
+/>
+
+- **Telegram** — zeskanuj kod QR lub zaloguj się numerem telefonu.
+- **Signal** — połącz Meron ze swojego telefonu. Pojawią się tylko wiadomości wysłane po połączeniu.
+- **Matrix** — po zalogowaniu zweryfikuj Meron na innym urządzeniu lub wpisz klucz przywracania, aby odczytać starsze zaszyfrowane wiadomości.
+
+We wszystkich trzech usługach możesz odpowiadać, reagować, wspominać o innych, wysyłać pliki, nagrywać wiadomości głosowe oraz przeszukiwać wiadomości pobrane przez Meron. Na komputerze otwórz czat w osobnym oknie, aby mieć rozmowę na widoku podczas pisania e-maila.
+
+<PlatformNote>Na iOS Meron nadrabia zaległości po otwarciu aplikacji i nie wysyła powiadomień o czatach. Zobacz [przewodnik po kontach czatu](/docs/chat-accounts), aby sprawdzić ustawienia powiadomień, limity plików oraz funkcje obsługiwane przez każdą usługę.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Wróć do wiadomości jutro
+
+Musisz jutro potwierdzić nową godzinę z zespołem? Otwórz **Dodaj zadanie lub przypomnienie** przy wiadomości Mai i wybierz **Jutro rano** w sekcji **Przypomnij mi**. Aby ustawić konkretny termin, wybierz **Wybierz datę i godzinę…**.
+
+<BlogImage
+  src="/screenshots/blog/meron-070-reminder.webp"
+  alt="Menu Przypomnij mi przy wiadomości o przeglądzie projektu z opcjami później dzisiaj, jutro rano, w poniedziałek rano lub własny termin"
+  width={2560}
+  height={1600}
+/>
+
+Wiadomość pozostaje w skrzynce odbiorczej. Gdy pojawi się [przypomnienie](/docs/reminders), wybierz je, aby otworzyć rozmowę. Powiązane zadanie znajdziesz też w sekcji **Zadania**, gdzie możesz zmienić jego termin lub oznaczyć je jako ukończone.
+
+Jeśli do tego czasu rozmowa potoczy się dalej, wybierz **Odpowiedz** przy wiadomości, na którą chcesz odpowiedzieć, lub przesuń ją palcem na telefonie. Szybka odpowiedź zacytuje tylko tę jedną wiadomość.
+
+Aby wysłać ją później, wybierz **+ → Wyślij później**. Gdy skończysz, opcja **Wycisz** wyciszy powiadomienia o nowych odpowiedziach bez przenoszenia wątku.
+
+</PostSection>
+
+<PostSection>
+
+## Wysyłaj zaplanowaną pocztę, gdy urządzenia są wyłączone
+
+Jeśli [samodzielnie hostujesz serwer Meron](https://github.com/nonbili/meron/tree/server/v0.7.0/server), możesz zaplanować odpowiedź ze skrzynki na serwerze, wyłączyć laptopa i pozwolić serwerowi ją wysłać. Serwer dostarcza także przypomnienia o zadaniach i wydarzeniach w kalendarzu oraz sprawdza kanały RSS pod kątem nowych artykułów.
+
+Administratorzy mogą włączyć obsługę **Matriksa** za pomocą `MERON_SERVER_CHAT=on`. Serwer pozostaje połączony po wylogowaniu i może wysyłać nowe wiadomości jako powiadomienia push na Androida. Każda osoba mająca dostęp do danych serwera i jego klucza głównego może czytać te czaty, w tym zaszyfrowane wiadomości. Telegram i Signal są dostępne wyłącznie na Twoich urządzeniach.
+
+<PlatformNote>Przed aktualizacją utwórz kopię zapasową danych serwera. Jeśli korzystasz z Docker Compose, zmień tag obrazu z `0.6` na `0.7`. Starsze wersje nie otworzą zaktualizowanych danych.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Przejrzyj gotową wersję roboczą od asystenta
+
+[Narzędzia MCP w Meron](/docs/mcp) działają teraz zarówno na serwerze Meron, jak i na komputerze. Ty decydujesz, jakie konta i uprawnienia otrzymuje każdy asystent. Domyślnie wysyłanie poczty i jej trwałe usuwanie wymagają Twojego zatwierdzenia.
+
+Przed przeglądem projektu możesz poprosić asystenta o przygotowanie wersji roboczej odpowiedzi do Mai z punktową agendą, najnowszą prezentacją i podpisem Twojego studia. Możesz wskazać adres lub alias, z którego ma zostać wysłana. Asystenci potrafiący przesyłać pliki mogą dodawać załączniki do 50 MB na plik. Jeśli poprosisz o kolejną poprawkę, załączniki pozostaną na miejscu. Z uprawnieniem **Porządkowanie** asystent może też tworzyć foldery.
+
+</PostSection>
+
+<PostSection>
+
+## Również w tym wydaniu
+
+- Przewiń do końca folderu poczty, aby załadować starsze wiadomości z serwera.
+- Na urządzeniach mobilnych nagrywaj notatki głosowe w e-mailach i szybkich odpowiedziach oraz wybieraj odbiorców z kontaktów w urządzeniu.
+- Na komputerze Meron czeka teraz z zamknięciem, aż wychodząca poczta zakończy wysyłanie.
+
+Zobacz [pełną listę zmian](/changelog), aby poznać pozostałe nowości.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Pobierz Meron 0.7.0"
+  text="Pobierz Meron na komputer lub telefon. Meron jest darmowy i otwartoźródłowy."
+  download="Pobierz Meron"
+  changelog="Zobacz listę zmian"
+  github="Wydania na GitHubie"
+/>

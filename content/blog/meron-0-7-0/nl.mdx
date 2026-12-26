@@ -1,0 +1,122 @@
+---
+slug: "meron-0-7-0"
+version: "0.7.0"
+title: "Meron 0.7.0 voegt chats van Telegram, Signal en Matrix toe"
+publishedAt: "2026-12-26"
+readingTime: "3 min leestijd"
+summary: "Zet chats en e-mail naast elkaar op een Kanban-bord of volg een project in één slimme map. Je kunt nu ook herinneringen instellen op e-mails, gesprekken dempen en snelle antwoorden inplannen."
+highlights:
+  - "Lees en beantwoord Telegram-, Signal- en Matrix-chats op desktop, Android en iOS"
+  - "Groepeer projectchats en e-mail op een bord of in een slimme map"
+  - "Stel een herinnering in die je terugbrengt naar een e-mail"
+  - "Laat een Meron-server ingeplande e-mail verzenden terwijl je apparaten offline zijn"
+image: "/screenshots/blog/meron-070-board.webp"
+releaseBadge: "Release · v0.7.0"
+---
+
+<PostSection>
+
+## Eén plek om een project te volgen
+
+‘Kunnen we de designreview naar donderdag verplaatsen?’ vraagt Maya per e-mail. Daarna vraagt ze op Matrix of je het begin een half uur kunt opschuiven. Nu zie je beide berichten naast elkaar voordat je antwoordt.
+
+Meron 0.7.0 brengt **Telegram, Signal en Matrix** naar desktop, Android en iOS. Je kunt chats op zichzelf lezen en beantwoorden, of ze groeperen met bijbehorende e-mail.
+
+<BlogImage
+  src="/screenshots/blog/meron-070-board.webp"
+  alt="Een Kanban-bord met twee postvakken en een Matrix-kolom met Maya’s vervolgbericht over de review van donderdag"
+  width={2560}
+  height={1600}
+/>
+
+Kies op een Kanban-bord voor **Kolom toevoegen**. Selecteer **Alle** onder een chataccount om het nieuwste bericht van elke chat te zien, of kies een Matrix-space om alleen de ruimtes daarvan te tonen. Kies daarna **Gereed**.
+
+Liever één lijst? Maak een [slimme map](/docs/smart-folders) met de mailmap van je project en alleen de chats die je nodig hebt. Meron zet ze samen op datum. Laat het zoekveld leeg, want een opgeslagen zoekopdracht toont alleen e-mail.
+
+</PostSection>
+
+<PostSection>
+
+## Koppel je eerste chataccount
+
+Kies op desktop **Meer → Account toevoegen**. Open op mobiel het navigatiemenu en tik op **Toevoegen → Account toevoegen**. Open het tabblad **Chat** en kies de dienst die je al gebruikt.
+
+<BlogImage
+  src="/screenshots/blog/meron-070-chat-accounts.webp"
+  alt="Het tabblad Chat in Account toevoegen biedt Telegram, Signal en Matrix"
+  width={2560}
+  height={1600}
+/>
+
+- **Telegram** — Scan een QR-code of log in met je telefoonnummer.
+- **Signal** — Koppel Meron vanaf je telefoon. Alleen berichten van na het koppelen verschijnen.
+- **Matrix** — Verifieer Meron na het inloggen met een ander apparaat of voer je herstelsleutel in om oudere versleutelde berichten te lezen.
+
+Bij alle drie de diensten kun je antwoorden, reageren met emoji, iemand vermelden, een bestand verzenden, een spraakbericht opnemen of zoeken in berichten die Meron heeft gedownload. Op desktop kun je een chat in een eigen venster openen, zodat je het gesprek in beeld houdt terwijl je een e-mail schrijft.
+
+<PlatformNote>Op iOS haalt Meron berichten in zodra je de app opent en verstuurt het geen chatmeldingen. Bekijk de [handleiding voor chataccounts](/docs/chat-accounts) voor meldingsinstellingen, bestandsgroottes en wat elke dienst ondersteunt.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Morgen terugkomen op een e-mail
+
+Moet je morgen de nieuwe tijd met je team overleggen? Open **Taak of herinnering toevoegen** bij Maya’s e-mail en kies **Morgenochtend** onder **Herinner mij**. Voor een specifieke deadline kies je **Datum en tijd kiezen…**.
+
+<BlogImage
+  src="/screenshots/blog/meron-070-reminder.webp"
+  alt="Het menu Herinner mij bij een e-mail over de designreview biedt later vandaag, morgenochtend, maandagochtend of een eigen tijdstip"
+  width={2560}
+  height={1600}
+/>
+
+De e-mail blijft in je Postvak IN. Wanneer de [herinnering](/docs/reminders) verschijnt, kies je die om het gesprek te openen. Je vindt ook een gekoppelde taak in **Taken**, waar je die opnieuw kunt inplannen of als voltooid kunt markeren.
+
+Als het gesprek intussen is verdergegaan, kies je **Beantwoorden** bij het bericht waarop je wilt reageren, of veeg je erop op mobiel. Het snelle antwoord citeert alleen dat bericht.
+
+Om het later te versturen, kies je **+ → Later verzenden**. Ben je klaar, dan zet **Dempen** meldingen voor nieuwe antwoorden stil zonder het gesprek te verplaatsen.
+
+</PostSection>
+
+<PostSection>
+
+## Ingeplande e-mail verzenden terwijl je apparaten uit staan
+
+Als je een [Meron-server host](https://github.com/nonbili/meron/tree/server/v0.7.0/server), kun je een antwoord inplannen vanuit een mailbox op de server, je laptop uitzetten en de server het laten versturen. De server bezorgt ook taak- en agendaherinneringen en controleert RSS-feeds op nieuwe artikelen.
+
+Beheerders kunnen **Matrix** inschakelen met `MERON_SERVER_CHAT=on`. De server blijft verbonden wanneer je uitlogt en kan nieuwe berichten via push naar Android sturen. Iedereen met de gegevens en hoofdsleutel van de server kan die chats lezen, inclusief versleutelde berichten. Telegram en Signal zijn alleen op je eigen apparaten beschikbaar.
+
+<PlatformNote>Maak een back-up van je servergegevens voordat je bijwerkt. Gebruik je Docker Compose, wijzig dan de imagetag van `0.6` naar `0.7`. Oudere versies kunnen de bijgewerkte gegevens niet openen.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Een compleet concept van je assistent nakijken
+
+[De MCP-tools van Meron](/docs/mcp) werken nu zowel op een Meron-server als op desktop. Jij bepaalt welke accounts en machtigingen elke assistent krijgt. Standaard vragen e-mail verzenden en definitief verwijderen om jouw goedkeuring.
+
+Voor de designreview kun je een assistent vragen een conceptantwoord aan Maya te schrijven met een agenda in opsommingstekens, de nieuwste presentatie en je studiohandtekening. Je kunt aangeven vanaf welk adres of welke alias er verzonden wordt. Assistenten die bestanden kunnen uploaden, kunnen bijlagen tot 50 MB per bestand toevoegen. Vraag je om nog een aanpassing, dan blijven de bijlagen staan. Met de machtiging **Organiseren** kan een assistent ook mappen aanmaken.
+
+</PostSection>
+
+<PostSection>
+
+## Verder in deze release
+
+- Scrol naar het einde van een mailmap om oudere berichten van de server te laden.
+- Op mobiel kun je spraakberichten opnemen in e-mails en snelle antwoorden, en ontvangers kiezen uit de contacten op je apparaat.
+- Op desktop wacht Meron nu tot uitgaande e-mail is verzonden voordat de app afsluit.
+
+Bekijk de [volledige changelog](/changelog) voor de overige wijzigingen.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Download Meron 0.7.0"
+  text="Download Meron voor desktop of mobiel. Meron is gratis en open source."
+  download="Meron downloaden"
+  changelog="Bekijk changelog"
+  github="GitHub-releases"
+/>

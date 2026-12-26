@@ -1,0 +1,122 @@
+---
+slug: "meron-0-7-0"
+version: "0.7.0"
+title: "Meron 0.7.0 新增 Telegram、Signal 和 Matrix 聊天"
+publishedAt: "2026-12-26"
+readingTime: "3 分钟阅读"
+summary: "在看板上将聊天与邮件并排查看，或在一个智能文件夹中跟进整个项目。你还可以为邮件设置提醒、将对话静音，以及定时发送快捷回复。"
+highlights:
+  - "在桌面端、Android 和 iOS 上阅读并回复 Telegram、Signal 和 Matrix 聊天"
+  - "将项目聊天与邮件汇集到看板或智能文件夹中"
+  - "设置能带你回到原邮件的提醒"
+  - "设备离线时，由 Meron 服务器代为发送定时邮件"
+image: "/screenshots/blog/meron-070-board.webp"
+releaseBadge: "发布 · v0.7.0"
+---
+
+<PostSection>
+
+## 在一处跟进整个项目
+
+“我们能把设计评审改到周四吗？”Maya 发邮件问道。紧接着她又在 Matrix 上问你能不能把开始时间往后推半小时。现在，你可以在回复前将这两条消息并排放在一起查看。
+
+Meron 0.7.0 将 <Strong>Telegram、Signal 和 Matrix</Strong> 带到了桌面端、Android 和 iOS。你可以单独阅读和回复聊天，也可以将它们与相关邮件组合在一起。
+
+<BlogImage
+  src="/screenshots/blog/meron-070-board.webp"
+  alt="看板上有两个收件箱列和一个 Matrix 列，Matrix 列中显示 Maya 关于周四评审的后续消息"
+  width={2560}
+  height={1600}
+/>
+
+在看板上，选择<Strong>添加列</Strong>。选取聊天账户下的<Strong>全部</Strong>可查看每个聊天的最新消息，或选取某个 Matrix 空间只显示其中的房间。然后选择<Strong>完成</Strong>。
+
+更喜欢单一列表？创建一个[智能文件夹](/docs/smart-folders)，加入你的项目邮件文件夹以及需要的聊天。Meron 会将它们按日期一起列出。请将搜索栏留空，因为已保存的搜索只返回邮件。
+
+</PostSection>
+
+<PostSection>
+
+## 连接你的第一个聊天账户
+
+在桌面端，选择<Strong>更多 → 添加账户</Strong>。在移动端，打开导航抽屉并轻触<Strong>添加 → 添加账户</Strong>。打开<Strong>聊天</Strong>标签页，然后选择你已在使用的服务。
+
+<BlogImage
+  src="/screenshots/blog/meron-070-chat-accounts.webp"
+  alt="添加账户中的聊天标签页提供 Telegram、Signal 和 Matrix 选项"
+  width={2560}
+  height={1600}
+/>
+
+- <Strong>Telegram</Strong> — 扫描二维码或使用电话号码登录。
+- <Strong>Signal</Strong> — 从手机关联 Meron。只会显示关联之后发送的消息。
+- <Strong>Matrix</Strong> — 登录后，使用另一台设备验证 Meron 或输入恢复密钥，即可阅读较早的加密消息。
+
+在这三项服务中，你都可以回复、表情回应、提及他人、发送文件、录制语音消息，或搜索 Meron 已下载的消息。在桌面端，你可以将聊天在独立窗口中打开，写邮件时也能随时查看讨论内容。
+
+<PlatformNote>在 iOS 上，Meron 会在你打开应用时同步错过的消息，且不会发送聊天通知。请参阅[聊天账户指南](/docs/chat-accounts)，了解通知设置、文件大小上限以及各项服务支持的功能。</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## 明天再回来处理这封邮件
+
+需要明天跟团队确认新时间？在 Maya 的邮件上打开<Strong>添加任务或提醒</Strong>，在<Strong>提醒我</Strong>下选择<Strong>明天上午</Strong>。如果需要指定具体截止时间，请选择<Strong>选择日期和时间…</Strong>。
+
+<BlogImage
+  src="/screenshots/blog/meron-070-reminder.webp"
+  alt="设计评审邮件上的提醒我菜单提供今天晚些时候、明天上午、周一上午或自定义时间"
+  width={2560}
+  height={1600}
+/>
+
+邮件仍会留在收件箱中。[提醒](/docs/reminders)出现时，点击它即可打开该对话。你也会在<Strong>任务</Strong>中看到一条关联任务，可以在那里重新安排时间或将其标为完成。
+
+如果到那时对话已经继续往下走，请在你想回复的那条消息上选择<Strong>回复</Strong>，或在移动端滑动该消息。快捷回复只会引用那一条消息。
+
+如需稍后再发，请选择<Strong>+ → 定时发送</Strong>。处理完毕后，使用<Strong>静音</Strong>即可屏蔽后续新回复的通知，同时无需移动该对话。
+
+</PostSection>
+
+<PostSection>
+
+## 设备关机也能发出定时邮件
+
+如果你[自托管 Meron 服务器](https://github.com/nonbili/meron/tree/server/v0.7.0/server)，可以在服务器邮箱中定时发送回复，随后关闭笔记本电脑，交由服务器按时发出。服务器还会推送任务和日历提醒，并检查 RSS 订阅源的新文章。
+
+管理员可以通过 `MERON_SERVER_CHAT=on` 开启 <Strong>Matrix</Strong>。即使你退出登录，服务器仍会保持连接，并能将新消息推送到 Android。任何拥有服务器数据和主密钥的人都可以读取这些聊天，包括加密消息。Telegram 和 Signal 仅可在你的设备上使用。
+
+<PlatformNote>升级前请先备份服务器数据。如果你使用 Docker Compose，请将镜像标签从 `0.6` 改为 `0.7`。旧版本无法打开升级后的数据。</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## 审阅助手写好的完整草稿
+
+[Meron 的 MCP 工具](/docs/mcp)现已同时支持 Meron 服务器和桌面端。你可以自主决定每个助手能访问哪些账户以及拥有哪些权限。默认情况下，发送邮件和永久删除邮件都需要经过你的批准。
+
+针对这次设计评审，你可以让助手起草一封给 Maya 的回复，附上项目符号议程、最新幻灯片以及工作室签名。你可以指定使用哪个地址或别名发件。能够上传文件的助手还可以添加附件，每个文件不超过 50 MB。如果你要求再次修改，附件会保留在原位。拥有<Strong>整理</Strong>权限后，助手还可以新建文件夹。
+
+</PostSection>
+
+<PostSection>
+
+## 本次发布的其他更新
+
+- 滚动到邮件文件夹底部即可从服务器加载更早的邮件。
+- 在移动端，可以在邮件和快捷回复中录制语音备注，并从设备通讯录中选取收件人。
+- 在桌面端，Meron 现在会等待正在发送的邮件发送完成后再退出。
+
+查看[完整更新日志](/changelog)了解其余变更。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="获取 Meron 0.7.0"
+  text="下载桌面端或移动端 Meron。Meron 是一款免费且开源的软件。"
+  download="下载 Meron"
+  changelog="查看更新日志"
+  github="GitHub Releases"
+/>

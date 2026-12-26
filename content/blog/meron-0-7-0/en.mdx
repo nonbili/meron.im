@@ -1,0 +1,122 @@
+---
+slug: "meron-0-7-0"
+version: "0.7.0"
+title: "Meron 0.7.0 adds Telegram, Signal, and Matrix chats"
+publishedAt: "2026-12-26"
+readingTime: "3 min read"
+summary: "Put chats and email side by side on a Kanban board or follow a project in one smart folder. You can also set reminders on emails, mute threads, and schedule quick replies."
+highlights:
+  - "Read and reply to Telegram, Signal, and Matrix chats on desktop, Android, and iOS"
+  - "Group project chats and mail on a board or in a smart folder"
+  - "Set a reminder that takes you back to an email"
+  - "Let a Meron server send scheduled mail while your devices are offline"
+image: "/screenshots/blog/meron-070-board.webp"
+releaseBadge: "Release · v0.7.0"
+---
+
+<PostSection>
+
+## One place to follow a project
+
+“Could we move the design review to Thursday?” Maya asks by email. Then she asks on Matrix if you can push the start back by half an hour. Now you can see both messages side by side before you reply.
+
+Meron 0.7.0 brings **Telegram, Signal, and Matrix** to desktop, Android, and iOS. You can read and reply to chats on their own or group them with related mail.
+
+<BlogImage
+  src="/screenshots/blog/meron-070-board.webp"
+  alt="A Kanban board with two inboxes and a Matrix column showing Maya’s follow-up about Thursday’s review"
+  width={2560}
+  height={1600}
+/>
+
+On a Kanban board, choose **Add column**. Select **All** under a chat account to see the latest message in each chat, or pick a Matrix space to show just its rooms. Then choose **Done**.
+
+Prefer a single list? Create a [smart folder](/docs/smart-folders) with your project’s mail folder and just the chats you need. Meron lists them together by date. Leave the search field empty, since a saved search only returns mail.
+
+</PostSection>
+
+<PostSection>
+
+## Connect your first chat account
+
+On desktop, choose **More → Add account**. On mobile, open the navigation drawer and tap **Add → Add account**. Open the **Chat** tab and choose the service you already use.
+
+<BlogImage
+  src="/screenshots/blog/meron-070-chat-accounts.webp"
+  alt="The Chat tab in Add Account offers Telegram, Signal, and Matrix"
+  width={2560}
+  height={1600}
+/>
+
+- **Telegram** — Scan a QR code or sign in with your phone number.
+- **Signal** — Link Meron from your phone. Only messages sent after you link it will appear.
+- **Matrix** — After signing in, verify Meron with another device or enter your recovery key to read older encrypted messages.
+
+In all three services, you can reply, react, mention someone, send a file, record a voice message, or search messages Meron has downloaded. On desktop, open a chat in its own window to keep the discussion in view while you write an email.
+
+<PlatformNote>On iOS, Meron catches up when you open the app and doesn’t send chat notifications. See the [chat accounts guide](/docs/chat-accounts) for notification settings, file limits, and what each service supports.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Come back to an email tomorrow
+
+Need to check the new time with your team tomorrow? Open **Add task or reminder** on Maya’s email and choose **Tomorrow morning** under **Remind me**. For a specific deadline, choose **Pick date and time…**.
+
+<BlogImage
+  src="/screenshots/blog/meron-070-reminder.webp"
+  alt="The Remind me menu on a design review email offers later today, tomorrow morning, Monday morning, or a custom time"
+  width={2560}
+  height={1600}
+/>
+
+The email stays in your Inbox. When the [reminder](/docs/reminders) appears, select it to open the conversation. You’ll also find a linked task in **Tasks**, where you can reschedule it or mark it complete.
+
+If the conversation has moved on by then, choose **Reply** on the message you want to answer, or swipe it on mobile. The quick reply quotes only that message.
+
+To send it later, choose **+ → Send later**. Once you’re done, **Mute** silences notifications for new replies without moving the thread.
+
+</PostSection>
+
+<PostSection>
+
+## Send scheduled mail while your devices are off
+
+If you [host a Meron server](https://github.com/nonbili/meron/tree/server/v0.7.0/server), you can schedule a reply from a server mailbox, shut down your laptop, and let the server send it. The server also delivers task and calendar reminders and checks RSS feeds for new articles.
+
+Administrators can enable **Matrix** with `MERON_SERVER_CHAT=on`. The server stays connected when you sign out and can push new messages to Android. Anyone with the server’s data and master key can read those chats, including encrypted messages. Telegram and Signal are available only on your devices.
+
+<PlatformNote>Back up your server data before upgrading. If you use Docker Compose, change the image tag from `0.6` to `0.7`. Earlier versions can’t open the upgraded data.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Review a complete draft from your assistant
+
+[Meron’s MCP tools](/docs/mcp) now work on a Meron server as well as on desktop. You choose which accounts and permissions each assistant gets. By default, sending mail and permanently deleting it require your approval.
+
+For the design review, you could ask an assistant to draft a reply to Maya with a bulleted agenda, the latest slide deck, and your studio signature. You can specify which address or alias to send from. Assistants that can upload files can attach up to 50 MB per file. If you ask for another edit, the attachments stay in place. With **Organize** permission, an assistant can also create folders.
+
+</PostSection>
+
+<PostSection>
+
+## Also in this release
+
+- Scroll to the end of a mail folder to load older messages from the server.
+- On mobile, record voice notes in emails and quick replies, and pick recipients from your device contacts.
+- On desktop, Meron now waits for outgoing mail to finish sending before it quits.
+
+See the [full changelog](/changelog) for the rest of the changes.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Get Meron 0.7.0"
+  text="Download Meron for desktop or mobile. Meron is free and open source."
+  download="Download Meron"
+  changelog="View changelog"
+  github="GitHub releases"
+/>

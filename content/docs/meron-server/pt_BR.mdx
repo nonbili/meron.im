@@ -54,11 +54,23 @@ Se a adição da caixa de e-mail falhar no Android logo depois que você voltar 
 
 <PostSection>
 
+## Acompanhar feeds RSS
+
+Um servidor também guarda feeds RSS e Atom. Escolha **Adicionar conta**, depois **RSS**, e digite o endereço de um feed. Seus feeds, pastas e o que você já leu são iguais em todos os dispositivos em que você entrar. Para trazer feeds de outro leitor, importe o arquivo OPML dele nas configurações da conta de feeds.
+
+O servidor verifica seus feeds com a frequência definida em **Intervalo de sincronização** da conta de feeds, mesmo quando o Meron não está aberto em lugar nenhum. Você é avisado de novos itens do mesmo jeito que de novos e-mails: veja [Receber notificações de novos e-mails](#get-notified-of-new-mail). Para parar de receber avisos de uma conta de feeds, ative **Silenciar notificações** nas configurações dela. Se o administrador tiver desativado o trabalho em segundo plano, os feeds só são verificados enquanto o Meron está aberto.
+
+Se **RSS** não aparecer em **Adicionar conta**, o servidor está em uma versão mais antiga, que ainda não guarda feeds.
+
+</PostSection>
+
+<PostSection id="get-notified-of-new-mail">
+
 ## Receber notificações de novos e-mails
 
 ### No Android
 
-Um servidor pode enviar notificações push de novos e-mails para o seu celular. Assim, você é avisado mesmo quando o Meron não está aberto, sem que o aplicativo fique ativo em segundo plano. Em **Configurações** › **Avançado**, **Notificações do servidor** mostra a situação atual:
+Um servidor pode enviar notificações push de novos e-mails e de novos itens dos feeds para o seu celular. Assim, você é avisado mesmo quando o Meron não está aberto, sem que o aplicativo fique ativo em segundo plano. Em **Configurações** › **Avançado**, **Notificações do servidor** mostra a situação atual:
 
 - **Entregues pelo …**: as notificações estão ativadas, por meio do aplicativo indicado.
 - **Instale um app de push, como o ntfy, para ser avisado de novos e-mails**: o celular não tem como receber notificações push. A maioria das versões do Meron as recebe pelo Google Play Services, sem precisar de mais nada. A versão do F-Droid e os celulares sem o Google Play Services precisam de um aplicativo [UnifiedPush](https://unifiedpush.org/users/distributors/), como o ntfy. Instale um e abra o Meron de novo.
@@ -117,14 +129,12 @@ Se o servidor desconectar seu dispositivo, por exemplo porque sua senha mudou ou
 
 Isto não está disponível para os e-mails em um servidor:
 
-- **Enviar mais tarde**.
 - E-mail criptografado (OpenPGP).
-- Feeds RSS.
 - Sincronização entre dispositivos por WebDAV ou por uma pasta compartilhada. O servidor já mantém seus dispositivos sincronizados.
-- Acesso para ferramentas de IA (MCP).
 
 Há mais algumas limitações:
 
+- Um servidor só busca feeds em endereços públicos, a menos que o administrador permita endereços privados.
 - Os widgets do Android abrangem somente as caixas de e-mail do seu celular.
 - Os aplicativos não conseguem se conectar a um servidor com certificado autoassinado. Use um endereço com um certificado de uma autoridade como a Let's Encrypt.
 - As caixas de e-mail do Outlook adicionadas em um servidor não mostram foto de perfil.

@@ -54,11 +54,23 @@ Ja Android ierīcē pastkasti neizdodas pievienot tūlīt pēc atgriešanās no 
 
 <PostSection>
 
+## RSS plūsmu sekošana
+
+Serveris glabā arī RSS un Atom plūsmas. Izvēlieties **Pievienot kontu**, pēc tam **RSS**, un ievadiet plūsmas adresi. Jūsu plūsmas, mapes un izlasītais ir vienāds katrā ierīcē, kurā pierakstāties. Lai pārnestu plūsmas no cita lasītāja, importējiet tā OPML failu plūsmu konta iestatījumos.
+
+Serveris pārbauda plūsmas tik bieži, cik norādīts plūsmu konta iestatījumā **Sinhronizācijas intervāls**, arī tad, kad Meron nekur nav atvērts. Par jauniem ierakstiem saņemat paziņojumus tāpat kā par jaunām vēstulēm: skatiet [Paziņojumi par jaunām vēstulēm](#get-notified-of-new-mail). Lai tos pārtrauktu plūsmu kontam, tā iestatījumos ieslēdziet **Apklusināt paziņojumus**. Ja administrators ir izslēdzis darbu fonā, plūsmas tiek pārbaudītas tikai tad, kad Meron ir atvērts.
+
+Ja sadaļā **Pievienot kontu** neredzat **RSS**, serverī darbojas vecāka versija, kas plūsmas vēl neglabā.
+
+</PostSection>
+
+<PostSection id="get-notified-of-new-mail">
+
 ## Paziņojumi par jaunām vēstulēm
 
 ### Android ierīcē
 
-Serveris var sūtīt uz tālruni push paziņojumus par jaunām vēstulēm, tāpēc jūs par tām uzzināt arī tad, kad Meron nav atvērts, un lietotnei nav pastāvīgi jādarbojas fonā. Pašreizējo stāvokli rāda **Servera paziņojumi** sadaļā **Iestatījumi** › **Papildu**:
+Serveris var sūtīt uz tālruni push paziņojumus par jaunām vēstulēm un jauniem plūsmu ierakstiem, tāpēc jūs par tām uzzināt arī tad, kad Meron nav atvērts, un lietotnei nav pastāvīgi jādarbojas fonā. Pašreizējo stāvokli rāda **Servera paziņojumi** sadaļā **Iestatījumi** › **Papildu**:
 
 - **Piegādā …**: paziņojumi ir ieslēgti un pienāk caur norādīto lietotni.
 - **Lai saņemtu paziņojumus par jaunām vēstulēm, instalējiet push lietotni, piemēram, ntfy**: tālrunim nav, ar ko saņemt push paziņojumus. Lielākā daļa Meron būvējumu tos saņem paši, izmantojot Google Play pakalpojumus. F-Droid būvējumam un tālruņiem bez Google Play pakalpojumiem vajadzīga [UnifiedPush](https://unifiedpush.org/users/distributors/) lietotne, piemēram, ntfy. Instalējiet to un pēc tam vēlreiz atveriet Meron.
@@ -117,14 +129,12 @@ Ja serveris izraksta jūsu ierīci, piemēram, tāpēc, ka mainījusies parole v
 
 Pastam serverī nav pieejams:
 
-- **Sūtīt vēlāk**.
 - Šifrēts e-pasts (OpenPGP).
-- RSS plūsmas.
 - Sinhronizācija starp ierīcēm, izmantojot WebDAV vai koplietotu mapi. Serveris jau tāpat uztur jūsu ierīcēs vienādus datus.
-- Piekļuve MI rīkiem (MCP).
 
 Ir arī daži citi ierobežojumi:
 
+- Serveris ielādē plūsmas tikai no publiskām adresēm, ja vien administrators neatļauj privātas.
 - Android logrīki aptver tikai pastkastes jūsu tālrunī.
 - Lietotnes nevar izveidot savienojumu ar serveri, kuram ir pašparakstīts sertifikāts. Izmantojiet adresi ar sertifikātu, ko izsniegusi sertificēšanas iestāde, piemēram, Let's Encrypt.
 - Serverī pievienotajām Outlook pastkastēm netiek rādīts profila attēls.

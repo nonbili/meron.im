@@ -54,11 +54,23 @@ Mislukt het toevoegen van de mailbox op Android direct nadat je uit de browser t
 
 <PostSection>
 
+## RSS-feeds volgen
+
+Een server bewaart ook RSS- en Atom-feeds. Kies **Account toevoegen**, dan **RSS**, en voer het adres van een feed in. Je feeds, mappen en wat je hebt gelezen zijn hetzelfde op elk apparaat waarop je inlogt. Wil je feeds uit een andere lezer overnemen, importeer dan het OPML-bestand daarvan in de instellingen van het feedaccount.
+
+De server controleert je feeds zo vaak als het **Synchronisatie-interval** van het feedaccount aangeeft, ook als Meron nergens open is. Van nieuwe items krijg je op dezelfde manier een melding als van nieuwe e-mail: zie [Meldingen van nieuwe e-mail krijgen](#get-notified-of-new-mail). Wil je die niet voor een feedaccount, zet dan **Meldingen dempen** aan in de instellingen ervan. Als de beheerder achtergrondwerk heeft uitgezet, worden feeds alleen gecontroleerd terwijl Meron open is.
+
+Zie je **RSS** niet onder **Account toevoegen**, dan draait de server een oudere versie die nog geen feeds bewaart.
+
+</PostSection>
+
+<PostSection id="get-notified-of-new-mail">
+
 ## Meldingen van nieuwe e-mail krijgen
 
 ### Op Android
 
-Een server kan nieuwe e-mail naar je telefoon pushen, zodat je ook een melding krijgt als Meron niet open is, zonder dat de app op de achtergrond actief blijft. In **Instellingen** › **Geavanceerd** zie je bij **Servermeldingen** hoe het ervoor staat:
+Een server kan nieuwe e-mail en nieuwe feeditems naar je telefoon pushen, zodat je ook een melding krijgt als Meron niet open is, zonder dat de app op de achtergrond actief blijft. In **Instellingen** › **Geavanceerd** zie je bij **Servermeldingen** hoe het ervoor staat:
 
 - **Bezorgd via …**: meldingen staan aan en komen binnen via de genoemde app.
 - **Installeer een push-app, zoals ntfy, om meldingen van nieuwe mail te krijgen**: de telefoon kan geen pushberichten ontvangen. De meeste builds van Meron pushen vanzelf via Google Play-services. De F-Droid-build en telefoons zonder Google Play-services hebben een [UnifiedPush](https://unifiedpush.org/users/distributors/)-app zoals ntfy nodig. Installeer er een en open Meron daarna opnieuw.
@@ -117,14 +129,12 @@ Als de server je apparaat uitlogt, bijvoorbeeld omdat je wachtwoord is gewijzigd
 
 Dit is niet beschikbaar voor e-mail op een server:
 
-- **Later verzenden**.
 - Versleutelde e-mail (OpenPGP).
-- RSS-feeds.
 - Synchroniseren tussen apparaten via WebDAV of een gedeelde map. De server houdt je apparaten al gelijk.
-- Toegang voor AI-tools (MCP).
 
 Er zijn nog een paar beperkingen:
 
+- Een server haalt alleen feeds op van openbare adressen, tenzij de beheerder privéadressen toestaat.
 - Android-widgets tonen alleen de mailboxen op je telefoon.
 - De apps kunnen geen verbinding maken met een server met een zelfondertekend certificaat. Gebruik een adres met een certificaat van een certificeringsinstantie zoals Let’s Encrypt.
 - Outlook-mailboxen die op een server zijn toegevoegd, tonen geen profielfoto.

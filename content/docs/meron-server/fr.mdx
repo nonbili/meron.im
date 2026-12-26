@@ -54,11 +54,23 @@ Si l'ajout de la boîte mail échoue sur Android juste après votre retour du na
 
 <PostSection>
 
+## Suivre des flux RSS
+
+Un serveur conserve aussi les flux RSS et Atom. Choisissez **Ajouter un compte**, puis **RSS**, et saisissez l'adresse d'un flux. Vos flux, vos dossiers et ce que vous avez lu sont identiques sur tous les appareils où vous vous connectez. Pour récupérer les flux d'un autre lecteur, importez son fichier OPML dans les paramètres du compte de flux.
+
+Le serveur vérifie vos flux à la fréquence indiquée par l'**Intervalle de synchronisation** du compte de flux, même quand Meron n'est ouvert nulle part. Vous êtes averti des nouveaux articles comme des nouveaux e-mails : voir [Être averti des nouveaux e-mails](#get-notified-of-new-mail). Pour ne plus l'être pour un compte de flux, activez **Désactiver les notifications** dans ses paramètres. Si l'administrateur a désactivé le travail en arrière-plan, les flux ne sont vérifiés que lorsque Meron est ouvert.
+
+Si **RSS** n'apparaît pas sous **Ajouter un compte**, le serveur utilise une version plus ancienne qui ne conserve pas encore les flux.
+
+</PostSection>
+
+<PostSection id="get-notified-of-new-mail">
+
 ## Être averti des nouveaux e-mails
 
 ### Sur Android
 
-Un serveur peut envoyer les nouveaux e-mails à votre téléphone par notification push : vous êtes ainsi averti même quand Meron n'est pas ouvert, sans que l'application reste active en arrière-plan. Dans **Paramètres** › **Avancé**, **Notifications du serveur** indique où en sont les choses :
+Un serveur peut envoyer les nouveaux e-mails et les nouveaux articles de vos flux à votre téléphone par notification push : vous êtes ainsi averti même quand Meron n'est pas ouvert, sans que l'application reste active en arrière-plan. Dans **Paramètres** › **Avancé**, **Notifications du serveur** indique où en sont les choses :
 
 - **Transmises par …** : les notifications sont activées et passent par l'application indiquée.
 - **Installez une app de push, comme ntfy, pour être averti des nouveaux e-mails** : le téléphone n'a aucun moyen de recevoir des notifications push. La plupart des versions de Meron passent d'elles-mêmes par les services Google Play. La version F-Droid et les téléphones sans services Google Play ont besoin d'une application [UnifiedPush](https://unifiedpush.org/users/distributors/) comme ntfy. Installez-en une, puis rouvrez Meron.
@@ -117,14 +129,12 @@ Si le serveur déconnecte votre appareil, par exemple parce que votre mot de pas
 
 Ces fonctions ne sont pas disponibles pour le courrier d'un serveur :
 
-- **Envoyer plus tard**.
 - Les e-mails chiffrés (OpenPGP).
-- Les flux RSS.
 - La synchronisation entre appareils par WebDAV ou par un dossier partagé. Le serveur garde déjà vos appareils synchronisés.
-- L'accès pour les outils d'IA (MCP).
 
 Il existe quelques autres limites :
 
+- Un serveur ne récupère les flux que depuis des adresses publiques, sauf si son administrateur autorise les adresses privées.
 - Les widgets Android ne couvrent que les boîtes mail de votre téléphone.
 - Les applications ne peuvent pas se connecter à un serveur doté d'un certificat autosigné. Utilisez une adresse dont le certificat provient d'une autorité comme Let's Encrypt.
 - Les boîtes mail Outlook ajoutées sur un serveur n'affichent pas de photo de profil.

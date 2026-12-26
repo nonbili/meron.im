@@ -54,11 +54,23 @@ Nếu không thêm được hộp thư trên Android ngay sau khi bạn quay l�
 
 <PostSection>
 
+## Theo dõi nguồn tin RSS
+
+Máy chủ cũng lưu nguồn tin RSS và Atom. Chọn **Thêm tài khoản**, rồi chọn **RSS** và nhập địa chỉ của nguồn tin. Nguồn tin, thư mục và những gì bạn đã đọc đều giống nhau trên mọi thiết bị bạn đăng nhập. Để chuyển nguồn tin từ trình đọc khác sang, hãy nhập tệp OPML của trình đọc đó trong thiết lập của tài khoản nguồn tin.
+
+Máy chủ kiểm tra nguồn tin theo **Khoảng thời gian đồng bộ** của tài khoản nguồn tin, ngay cả khi Meron không mở ở đâu cả. Bạn nhận được thông báo về mục mới giống như với thư mới: xem [Nhận thông báo thư mới](#get-notified-of-new-mail). Để ngừng nhận thông báo cho một tài khoản nguồn tin, hãy bật **Tắt tiếng thông báo** trong thiết lập của tài khoản đó. Nếu quản trị viên đã tắt hoạt động trong nền, nguồn tin chỉ được kiểm tra khi Meron đang mở.
+
+Nếu bạn không thấy **RSS** trong **Thêm tài khoản**, máy chủ đang chạy phiên bản cũ chưa lưu được nguồn tin.
+
+</PostSection>
+
+<PostSection id="get-notified-of-new-mail">
+
 ## Nhận thông báo thư mới
 
 ### Trên Android
 
-Máy chủ có thể đẩy thư mới đến điện thoại của bạn, nên bạn vẫn nhận được thông báo ngay cả khi Meron không mở, mà ứng dụng không cần chạy liên tục trong nền. Trong **Thiết lập** › **Nâng cao**, mục **Thông báo từ máy chủ** cho biết tình trạng hiện tại:
+Máy chủ có thể đẩy thư mới và mục mới trong nguồn tin đến điện thoại của bạn, nên bạn vẫn nhận được thông báo ngay cả khi Meron không mở, mà ứng dụng không cần chạy liên tục trong nền. Trong **Thiết lập** › **Nâng cao**, mục **Thông báo từ máy chủ** cho biết tình trạng hiện tại:
 
 - **Được gửi qua …**: thông báo đang bật, qua ứng dụng được nêu tên.
 - **Cài một ứng dụng push, như ntfy, để nhận thông báo thư mới**: điện thoại không có cách nào để nhận thông báo đẩy. Hầu hết các bản dựng Meron tự gửi thông báo đẩy qua Dịch vụ Google Play. Bản dựng trên F-Droid và các điện thoại không có Dịch vụ Google Play cần một ứng dụng [UnifiedPush](https://unifiedpush.org/users/distributors/) như ntfy. Hãy cài một ứng dụng như vậy, rồi mở lại Meron.
@@ -117,14 +129,12 @@ Nếu máy chủ đăng xuất thiết bị của bạn, chẳng hạn vì mật
 
 Các tính năng sau chưa dùng được cho thư trên máy chủ:
 
-- **Gửi sau**.
 - Email mã hóa (OpenPGP).
-- Nguồn tin RSS.
 - Đồng bộ giữa các thiết bị qua WebDAV hoặc thư mục dùng chung. Máy chủ vốn đã giữ cho các thiết bị của bạn khớp với nhau.
-- Quyền truy cập cho công cụ AI (MCP).
 
 Ngoài ra còn một vài hạn chế khác:
 
+- Máy chủ chỉ tải nguồn tin từ các địa chỉ công khai, trừ khi quản trị viên cho phép địa chỉ riêng tư.
 - Tiện ích Android chỉ bao gồm các hộp thư trên điện thoại của bạn.
 - Các ứng dụng không thể kết nối với máy chủ dùng chứng chỉ tự ký. Hãy dùng địa chỉ có chứng chỉ do một tổ chức cấp chứng chỉ như Let's Encrypt phát hành.
 - Hộp thư Outlook được thêm trên máy chủ không hiển thị ảnh hồ sơ.

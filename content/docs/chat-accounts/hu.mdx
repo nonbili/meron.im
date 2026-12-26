@@ -1,0 +1,115 @@
+---
+title: "Csevegőfiók hozzáadása"
+summary: "Használd a Telegramot, a Signalt és a Matrixot a leveleid mellett: hogyan jelentkezz be, mit támogatnak az egyes szolgáltatások, és mikor érkeznek az értesítések."
+section: "Fiókok"
+order: 1
+---
+
+<PostSection>
+
+A Meron a leveleid mellett meg tudja jeleníteni a Telegram-, Signal- és Matrix-csevegéseidet. Ehhez meglévő fiókra van szükséged, mert a Meron nem tud fiókot létrehozni.
+
+Csevegőfiók hozzáadása:
+
+- **Asztali gépen:** válaszd a **Továbbiak → Fiók hozzáadása** lehetőséget az oldalsávon vagy a címsorban, majd nyisd meg a **Csevegés** lapot.
+- **Androidon és iOS-en:** nyisd meg a navigációs menüt, koppints a fiókjaid alatti **Hozzáadás** gombra, majd a **Fiók hozzáadása** lehetőségre, és nyisd meg a **Csevegés** lapot.
+
+Ezután válassz szolgáltatást, és kövesd az alábbi lépéseket.
+
+</PostSection>
+
+<PostSection id="telegram">
+
+## Bejelentkezés a Telegramba
+
+1. A telefonodon nyisd meg a Telegramot, és lépj a **Beállítások → Eszközök → Eszköz hozzáadása** menüpontra.
+2. Olvasd be a Meron által megjelenített QR-kódot.
+3. Ha kétlépcsős azonosítást használsz, add meg a Telegramban beállított jelszavadat. Ez nem a bejelentkezési kód.
+
+Ha beolvasás nélkül szeretnél bejelentkezni, válaszd a **Telefonszám használata** lehetőséget. Add meg a számodat az országkóddal együtt, majd a kódot, amelyet a Telegram küld.
+
+</PostSection>
+
+<PostSection id="signal">
+
+## A Signal társítása
+
+A Meron társított eszközként csatlakozik a Signal-fiókodhoz, ezért a Signalnak a telefonodon kell lennie.
+
+1. A telefonodon nyisd meg a Signalt, és lépj a **Beállítások → Társított eszközök → Új eszköz társítása** menüpontra.
+2. Olvasd be a Meron által megjelenített QR-kódot.
+
+Ha a Signal ugyanazon a telefonon van, mint a Meron, jelenítsd meg a kódot egy másik eszköz képernyőjén. A telefon nem tudja beolvasni a saját képernyőjét.
+
+Csak a Meron társítása utáni üzenetek jelennek meg. A Signal leválaszthatja azt az eszközt, amely hetekig nem kapcsolódik, ezért időnként nyisd meg a Meront.
+
+</PostSection>
+
+<PostSection id="matrix">
+
+## Bejelentkezés a Matrixba
+
+1. Add meg a Matrix-kiszolgálódat (homeserver), például `matrix.org`, vagy a teljes Matrix-azonosítódat, például `@ada:example.org`.
+2. Jelentkezz be a jelszavaddal vagy a böngészőben, attól függően, mit kínál a kiszolgálód.
+3. Add meg a helyreállítási kulcsodat, vagy hasonlítsd össze az emodzsikat egy másik eszközzel, amelyen be vagy jelentkezve. Ez hitelesíti a Meront, és feloldja a régebbi titkosított üzeneteket.
+
+Választhatod a **Folytatás nélküle** lehetőséget is, és később is elvégezheted a hitelesítést, de addig a régebbi titkosított üzenetek zárolva maradnak.
+
+</PostSection>
+
+<PostSection id="features">
+
+## Mit támogatnak az egyes szolgáltatások
+
+Mindhárommal olvashatsz és küldhetsz üzeneteket, válaszolhatsz, szerkeszthetsz, reagálhatsz, továbbíthatsz, megemlíthetsz másokat, küldhetsz fájlokat, rögzíthetsz hangüzeneteket, és kereshetsz a Meron által letöltött üzenetekben.
+
+- **Telegram:** a bejelentkezésed előtti, régebbi üzeneteket is betölti. Csevegést felhasználónévvel, telefonszámmal vagy `t.me` hivatkozással indíthatsz, és legfeljebb 2 GB-os fájlokat küldhetsz. A Telegram-csevegések a Meronban nem végpontok között titkosítottak.
+- **Signal:** mindig végpontok között titkosított. Csevegést felhasználónévvel indíthatsz, és legfeljebb 100 MB-os fájlokat küldhetsz. Csevegések rögzítéséhez, archiválásához vagy némításához, illetve egy csoport elhagyásához használd a telefonodat.
+- **Matrix:** végpontok között titkosított azokban a szobákban, ahol a titkosítás be van kapcsolva. A régebbi üzeneteket is betölti, de a titkosítottakhoz szükség van a kulcsaikra. Csevegést Matrix-azonosítóval vagy hivatkozással indíthatsz. A fájlméret korlátját a kiszolgálód szabja meg.
+
+A hívások, a történetek, a matricák küldése és a Telegram titkos csevegései nem támogatottak.
+
+</PostSection>
+
+<PostSection id="boards">
+
+## Csevegések táblákon és intelligens mappákban
+
+A csevegéseket a leveleid mellé is teheted:
+
+- **Kanban-táblán:** válaszd az **Oszlop hozzáadása** lehetőséget, majd egy fiók összes csevegését vagy valamelyik Matrix-terét.
+- **[Intelligens mappában](/docs/smart-folders):** a mappa hozzáadásakor vagy szerkesztésekor válaszd ki az összes csevegést, egy teret vagy egyes csevegéseket. Ezek a leveleiddel együtt, dátum szerint jelennek meg. A keresést tartalmazó intelligens mappa csak leveleket listáz.
+
+</PostSection>
+
+<PostSection id="notifications">
+
+## Értesítések
+
+- **Asztali gép:** az üzenetek megérkeznek, amíg a Meron fut, akkor is, ha csak a rendszertálcán van.
+- **Android:** az üzenetek azonnal megérkeznek, amíg a Meron nyitva van, vagy a **Leküldéses értesítés** be van kapcsolva. Egyébként 15 percig vagy tovább is tarthat. Lásd: [háttérszinkronizálás](/docs/mobile-sync).
+- **iOS:** a Meron csak akkor kapcsolódik a csevegésekhez, amikor nyitva van, és nem értesít az új csevegőüzenetekről. Amikor újra megnyitod, betölti, amiről lemaradtál.
+
+Ha el szeretnél némítani egy fiókot, vagy meg szeretnéd akadályozni, hogy kapcsolódjon, nyisd meg a **Beállítások** között, és használd az **Értesítések némítása** vagy a **Fiók szüneteltetése** lehetőséget.
+
+</PostSection>
+
+<PostSection id="privacy">
+
+## Adatvédelem
+
+A Meron közvetlenül kapcsolódik minden szolgáltatáshoz, és az üzeneteidet titkosított adatbázisban tárolja az eszközödön. A letöltött mellékletek fájlként tárolódnak.
+
+Ha proxyt használsz a Meronban, a Telegram és a Matrix azon keresztül működik. **A Signal nem**, az mindig közvetlenül kapcsolódik.
+
+[Meron-kiszolgálón](/docs/meron-server) csak Matrix-fiókok érhetők el, és azok is csak akkor, ha a rendszergazda bekapcsolta a csevegést. A fiókot a kiszolgáló tárolja, így annak üzemeltetője elolvashatja az üzeneteit, a titkosítottakat is.
+
+</PostSection>
+
+<PostSection id="sign-out">
+
+## Kijelentkezés
+
+Nyisd meg a fiókot a **Beállítások** között, és válaszd a **Kijelentkezés** lehetőséget. Ez eltávolítja az üzeneteit a Meronból. A csevegőszolgáltatásban megmaradnak.
+
+</PostSection>

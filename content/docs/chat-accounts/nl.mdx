@@ -1,0 +1,115 @@
+---
+title: "Een chataccount toevoegen"
+summary: "Gebruik Telegram, Signal en Matrix naast je e-mail: hoe je inlogt, wat elke dienst ondersteunt en wanneer meldingen binnenkomen."
+section: "Accounts"
+order: 1
+---
+
+<PostSection>
+
+Meron kan je chats van Telegram, Signal en Matrix naast je e-mail tonen. Je hebt een bestaand account nodig, want Meron kan er geen aanmaken.
+
+Zo voeg je een chataccount toe:
+
+- **Op desktop:** kies **Meer → Account toevoegen** in de zijbalk of titelbalk en open dan het tabblad **Chat**.
+- **Op Android en iOS:** open het navigatiemenu, tik op **Toevoegen** onder je accounts, tik dan op **Account toevoegen** en open het tabblad **Chat**.
+
+Kies daarna een dienst en volg de stappen hieronder.
+
+</PostSection>
+
+<PostSection id="telegram">
+
+## Inloggen bij Telegram
+
+1. Open Telegram op je telefoon en ga naar **Instellingen → Apparaten → Apparaat koppelen**.
+2. Scan de QR-code die Meron toont.
+3. Gebruik je verificatie in twee stappen, voer dan het wachtwoord in dat je in Telegram hebt ingesteld. Dat is niet de inlogcode.
+
+Wil je inloggen zonder te scannen, kies dan **Telefoonnummer gebruiken**. Voer je nummer met landcode in en daarna de code die Telegram je stuurt.
+
+</PostSection>
+
+<PostSection id="signal">
+
+## Signal koppelen
+
+Meron wordt als gekoppeld apparaat aan je Signal-account toegevoegd, dus je hebt Signal op je telefoon nodig.
+
+1. Open Signal op je telefoon en ga naar **Instellingen → Gekoppelde apparaten → Nieuw apparaat koppelen**.
+2. Scan de QR-code die Meron toont.
+
+Staat Signal op dezelfde telefoon als Meron, toon de code dan op het scherm van een ander apparaat. Een telefoon kan zijn eigen scherm niet scannen.
+
+Alleen berichten van na het koppelen van Meron verschijnen. Signal kan een apparaat ontkoppelen dat wekenlang geen verbinding maakt, dus open Meron af en toe.
+
+</PostSection>
+
+<PostSection id="matrix">
+
+## Inloggen bij Matrix
+
+1. Voer je homeserver in, zoals `matrix.org`, of je volledige Matrix-ID, zoals `@ada:example.org`.
+2. Log in met je wachtwoord of in de browser, afhankelijk van wat je server aanbiedt.
+3. Voer je herstelsleutel in of vergelijk emoji met een ander apparaat waarop je bent ingelogd. Hiermee wordt Meron geverifieerd en worden oudere versleutelde berichten ontgrendeld.
+
+Je kunt **Doorgaan zonder** kiezen en later verifiëren, maar tot die tijd blijven oudere versleutelde berichten vergrendeld.
+
+</PostSection>
+
+<PostSection id="features">
+
+## Wat elke dienst ondersteunt
+
+Bij alle drie kun je berichten lezen en verzenden, beantwoorden, bewerken, doorsturen en erop reageren met emoji, mensen vermelden, bestanden verzenden, spraakberichten opnemen en zoeken in berichten die Meron heeft gedownload.
+
+- **Telegram:** laadt ook oudere berichten van voor je inlogde. Begin een chat met een gebruikersnaam, telefoonnummer of `t.me`-link en verzend bestanden tot 2 GB. Telegram-chats in Meron zijn niet end-to-end versleuteld.
+- **Signal:** altijd end-to-end versleuteld. Begin een chat met een gebruikersnaam en verzend bestanden tot 100 MB. Gebruik je telefoon om chats vast te zetten, te archiveren of te dempen, of om een groep te verlaten.
+- **Matrix:** end-to-end versleuteld in ruimtes waarin versleuteling aanstaat. Laadt oudere berichten, maar voor versleutelde berichten zijn de sleutels nodig. Begin een chat met een Matrix-ID of link. Je server bepaalt de maximale bestandsgrootte.
+
+Bellen, verhalen, stickers verzenden en geheime chats van Telegram worden niet ondersteund.
+
+</PostSection>
+
+<PostSection id="boards">
+
+## Chats op borden en in slimme mappen
+
+Je kunt chats naast je e-mail zetten:
+
+- **Op een Kanban-bord:** kies **Kolom toevoegen** en selecteer alle chats van een account of een van de Matrix-spaces ervan.
+- **In een [slimme map](/docs/smart-folders):** selecteer alle chats, een space of losse chats wanneer je de map toevoegt of bewerkt. Ze staan op datum tussen je e-mail. Een slimme map met een zoekopdracht toont alleen e-mail.
+
+</PostSection>
+
+<PostSection id="notifications">
+
+## Meldingen
+
+- **Desktop:** berichten komen binnen zolang Meron actief is, ook in het systeemvak.
+- **Android:** berichten komen meteen binnen zolang Meron open is of **Live push** aanstaat. Anders kan het 15 minuten of langer duren. Zie [synchronisatie op de achtergrond](/docs/mobile-sync).
+- **iOS:** Meron maakt alleen verbinding met chats zolang de app open is en geeft geen melding van nieuwe chatberichten. Wat je hebt gemist, wordt geladen als je Meron weer opent.
+
+Wil je een account dempen of geen verbinding meer laten maken, open het dan in **Instellingen** en gebruik **Meldingen dempen** of **Account onderbreken**.
+
+</PostSection>
+
+<PostSection id="privacy">
+
+## Privacy
+
+Meron maakt rechtstreeks verbinding met elke dienst en bewaart je berichten in een versleutelde database op je apparaat. Gedownloade bijlagen worden als bestanden opgeslagen.
+
+Als je in Meron een proxy gebruikt, lopen Telegram en Matrix daarlangs. **Signal niet**: dat maakt altijd rechtstreeks verbinding.
+
+Op een [Meron-server](/docs/meron-server) zijn alleen Matrix-accounts beschikbaar, en alleen als de beheerder chat heeft aangezet. Het account wordt op de server bewaard, dus wie die beheert, zou de berichten kunnen lezen, ook versleutelde.
+
+</PostSection>
+
+<PostSection id="sign-out">
+
+## Uitloggen
+
+Open het account in **Instellingen** en kies **Uitloggen**. De berichten ervan worden uit Meron verwijderd, maar blijven in de chatdienst staan.
+
+</PostSection>

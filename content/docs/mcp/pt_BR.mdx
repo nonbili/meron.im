@@ -49,13 +49,15 @@ Cada assistente tem o próprio formato de configuração, então copie o endere�
 
 A leitura está incluída para as contas que você selecionar. Ler uma mensagem não a marca como lida. Todas as outras permissões ficam desativadas até você ativá-las:
 
-- **Organizar** marca mensagens como lidas ou não lidas, marca com estrela, etiqueta, arquiva, move ou move para a Lixeira, em uma conta por vez. Mover para a Lixeira nunca exclui definitivamente.
-- **Rascunhos** cria novos rascunhos em texto simples e os atualiza, para você revisar e enviar no Meron.
+- **Organizar** marca mensagens como lidas ou não lidas, marca com estrela, etiqueta, arquiva, move ou move para a Lixeira, em uma conta por vez. Também cria pastas, mas não as renomeia nem exclui. Mover para a Lixeira nunca exclui definitivamente.
+- **Rascunhos** cria novos rascunhos e os atualiza, para você revisar e enviar no Meron. Os rascunhos podem ser em texto simples ou formatados, com títulos, listas, links e citações, mas sem imagens nem tabelas. Um assistente que consiga executar comandos ou fazer requisições web também pode anexar arquivos, de até 50 MB cada. Atualizar um rascunho mantém os anexos dele, a menos que se peça ao assistente para removê-los.
 - **Enviar** envia e-mails, respostas e encaminhamentos em texto simples.
 - **Excluir definitivamente** exclui as mensagens selecionadas ou esvazia a Lixeira, sem passar pela Lixeira.
 - **Gerenciar contas** mostra as configurações de todas as contas, adiciona contas IMAP/SMTP com senha e altera nomes de remetente, aliases, assinaturas e outras preferências da conta, incluindo pausar a sincronização. Não dá acesso às mensagens.
 - **Gerenciar configurações do aplicativo** lê e altera preferências compatíveis do aplicativo inteiro, como a assinatura padrão. Não dá acesso às mensagens.
 - **Gerenciar regras de e-mail** lista, cria, edita, testa e executa [regras de e-mail](/docs/mail-rules). Veja [Regras de e-mail](#mail-rules) abaixo antes de ativar.
+
+Com **Rascunhos** ou **Enviar**, um assistente pode escrever do próprio endereço da conta ou de qualquer um dos aliases dela, mas de nenhum outro endereço. Ele também pode encerrar uma mensagem com qualquer uma das assinaturas da conta.
 
 **Gerenciar contas**, **Gerenciar configurações do aplicativo** e **Gerenciar regras de e-mail** valem para o aplicativo inteiro, então você pode ativá-las sem selecionar nenhuma conta. As alterações feitas com elas entram em vigor na hora, sem perguntar. Novas contas criadas por um assistente não são adicionadas às contas selecionadas dele, a menos que ele tenha **Todas as contas, incluindo contas futuras**. O Meron nunca retorna senhas nem outras credenciais.
 
@@ -69,7 +71,7 @@ Para alterar o que um assistente pode fazer, escolha **Editar o acesso do client
 
 Para **Enviar** e **Excluir definitivamente**, escolha **Perguntar sempre** ou **Permitir sem perguntar**.
 
-Com **Perguntar sempre**, o Meron mostra cada solicitação em uma caixa de diálogo: os destinatários, o assunto e o corpo de uma mensagem, ou as mensagens exatas a serem excluídas. Só você pode aprovar ali. O assistente não pode. Solicitações sem resposta expiram após cinco minutos. Respostas a e-mails criptografados são enviadas com criptografia de ponta a ponta, e somente se todos os destinatários tiverem uma chave.
+Com **Perguntar sempre**, o Meron mostra cada solicitação em uma caixa de diálogo: os destinatários, o assunto e o corpo de uma mensagem, além do alias de envio, se o assistente tiver escolhido um, ou as mensagens exatas a serem excluídas. Só você pode aprovar ali. O assistente não pode. Solicitações sem resposta expiram após cinco minutos. Respostas a e-mails criptografados são enviadas com criptografia de ponta a ponta, e somente se todos os destinatários tiverem uma chave.
 
 Um assistente que executa uma [regra de e-mail](#mail-rules) em e-mails existentes pede aprovação da mesma forma.
 

@@ -49,13 +49,15 @@ Setiap asisten memiliki format pengaturannya sendiri, jadi salin alamat dan head
 
 Izin membaca disertakan untuk akun yang Anda pilih. Membaca pesan tidak menandainya sebagai dibaca. Semua izin lainnya nonaktif sampai Anda mengaktifkannya:
 
-- **Atur** menandai pesan sebagai dibaca atau belum dibaca, memberi bintang, memberi tag, mengarsipkan, memindahkan, atau membuangnya ke Sampah, dalam satu akun setiap kali. Membuang ke Sampah tidak pernah menghapus secara permanen.
-- **Draf** membuat draf teks biasa baru dan memperbaruinya, untuk Anda tinjau dan kirim di Meron.
+- **Atur** menandai pesan sebagai dibaca atau belum dibaca, memberi bintang, memberi tag, mengarsipkan, memindahkan, atau membuangnya ke Sampah, dalam satu akun setiap kali. Izin ini juga membuat folder, tetapi tidak mengganti nama atau menghapusnya. Membuang ke Sampah tidak pernah menghapus secara permanen.
+- **Draf** membuat draf baru dan memperbaruinya, untuk Anda tinjau dan kirim di Meron. Draf dapat berupa teks biasa atau berformat, dengan judul, daftar, tautan, dan kutipan, tetapi tanpa gambar atau tabel. Asisten yang dapat menjalankan perintah atau membuat permintaan web juga dapat melampirkan file, masing-masing hingga 50 MB. Memperbarui draf tetap mempertahankan lampirannya, kecuali asisten diminta menghapusnya.
 - **Kirim** mengirim email, balasan, dan penerusan dalam teks biasa.
 - **Hapus permanen** menghapus pesan yang dipilih atau mengosongkan Sampah, tanpa melalui Sampah.
 - **Kelola akun** menampilkan pengaturan setiap akun, menambahkan akun IMAP/SMTP dengan kata sandi, dan mengubah nama pengirim, alias, tanda tangan, serta preferensi akun lainnya, termasuk menjeda sinkronisasi. Izin ini tidak memberi akses ke pesan.
 - **Kelola pengaturan aplikasi** membaca dan mengubah preferensi seluruh aplikasi yang didukung, seperti tanda tangan default. Izin ini tidak memberi akses ke pesan.
 - **Kelola aturan email** menampilkan daftar, membuat, mengedit, menguji, dan menjalankan [aturan email](/docs/mail-rules). Baca [Aturan email](#mail-rules) di bawah sebelum mengaktifkannya.
+
+Dengan **Draf** atau **Kirim**, asisten dapat menulis dari alamat akun itu sendiri atau salah satu aliasnya, tetapi tidak dari alamat lain. Asisten juga dapat mengakhiri pesan dengan tanda tangan mana pun milik akun tersebut.
 
 **Kelola akun**, **Kelola pengaturan aplikasi**, dan **Kelola aturan email** berlaku untuk seluruh aplikasi, sehingga Anda dapat mengaktifkannya tanpa memilih akun apa pun. Perubahan yang dibuat dengan izin ini langsung berlaku, tanpa bertanya. Akun baru yang dibuat asisten tidak ditambahkan ke akun yang dipilihnya kecuali asisten memiliki **Semua akun, termasuk akun di masa mendatang**. Meron tidak pernah mengembalikan kata sandi atau kredensial lainnya.
 
@@ -69,7 +71,7 @@ Untuk mengubah apa yang dapat dilakukan asisten, pilih **Edit akses klien**. Per
 
 Untuk **Kirim** dan **Hapus permanen**, pilih **Tanya setiap kali** atau **Izinkan tanpa bertanya**.
 
-Dengan **Tanya setiap kali**, Meron menampilkan setiap permintaan dalam dialog: penerima, subjek, dan isi pesan, atau pesan yang tepat akan dihapus. Hanya Anda yang dapat menyetujuinya di sana, bukan asisten. Permintaan yang tidak Anda jawab akan kedaluwarsa setelah lima menit. Balasan untuk email terenkripsi dikirim dengan enkripsi end-to-end, dan hanya jika setiap penerima memiliki kunci.
+Dengan **Tanya setiap kali**, Meron menampilkan setiap permintaan dalam dialog: penerima, subjek, dan isi pesan, serta alias pengirimnya jika asisten memilihnya, atau pesan yang tepat akan dihapus. Hanya Anda yang dapat menyetujuinya di sana, bukan asisten. Permintaan yang tidak Anda jawab akan kedaluwarsa setelah lima menit. Balasan untuk email terenkripsi dikirim dengan enkripsi end-to-end, dan hanya jika setiap penerima memiliki kunci.
 
 Asisten yang menjalankan [aturan email](#mail-rules) pada email yang sudah ada juga meminta persetujuan dengan cara yang sama.
 

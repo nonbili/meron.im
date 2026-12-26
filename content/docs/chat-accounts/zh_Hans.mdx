@@ -1,0 +1,115 @@
+---
+title: "添加聊天账户"
+summary: "在邮件旁使用 Telegram、Signal 和 Matrix：了解如何登录、各项服务支持哪些功能，以及通知何时送达。"
+section: "账户"
+order: 1
+---
+
+<PostSection>
+
+Meron 可以在邮件旁显示你的 Telegram、Signal 和 Matrix 聊天。你需要已有账户，因为 Meron 无法创建账户。
+
+添加聊天账户的方法：
+
+- <Strong>在桌面端：</Strong>从侧边栏或标题栏选择<Strong>更多 → 添加账户</Strong>，然后打开<Strong>聊天</Strong>标签页。
+- <Strong>在 Android 和 iOS 上：</Strong>打开导航抽屉，轻触账户下方的<Strong>添加</Strong>，再轻触<Strong>添加账户</Strong>，然后打开<Strong>聊天</Strong>标签页。
+
+接着选择一项服务，并按照下面的步骤操作。
+
+</PostSection>
+
+<PostSection id="telegram">
+
+## 登录 Telegram
+
+1. 在手机上打开 Telegram，前往<Strong>设置 → 设备 → 添加设备</Strong>。
+2. 扫描 Meron 显示的二维码。
+3. 如果你使用两步验证，请输入你在 Telegram 中设置的密码。它不是登录验证码。
+
+如需不扫码登录，请选择<Strong>使用电话号码</Strong>。输入带国家/地区代码的号码，然后输入 Telegram 发给你的验证码。
+
+</PostSection>
+
+<PostSection id="signal">
+
+## 关联 Signal
+
+Meron 以已关联设备的身份加入你的 Signal 账户，因此你的手机上需要有 Signal。
+
+1. 在手机上打开 Signal，前往<Strong>设置 → 已关联设备 → 链接新设备</Strong>。
+2. 扫描 Meron 显示的二维码。
+
+如果 Signal 与 Meron 在同一部手机上，请在另一台设备的屏幕上显示二维码。手机无法扫描自己的屏幕。
+
+只会显示关联 Meron 之后的消息。如果设备连续数周未连接，Signal 可能会取消关联，因此请不时打开 Meron。
+
+</PostSection>
+
+<PostSection id="matrix">
+
+## 登录 Matrix
+
+1. 输入你的主服务器，例如 `matrix.org`，或完整的 Matrix ID，例如 `@ada:example.org`。
+2. 根据服务器提供的方式，使用密码或在浏览器中登录。
+3. 输入恢复密钥，或与另一台已登录的设备比对表情。这会验证 Meron，并解锁较早的加密消息。
+
+你也可以选择<Strong>暂不输入，继续</Strong>，稍后再验证，但在此之前，较早的加密消息会一直处于锁定状态。
+
+</PostSection>
+
+<PostSection id="features">
+
+## 各项服务支持的功能
+
+在这三项服务中，你都可以阅读和发送消息、回复、编辑、回应、转发、提及他人、发送文件、录制语音消息，以及搜索 Meron 已下载的消息。
+
+- <Strong>Telegram：</Strong>可加载登录之前的较早消息。可通过用户名、电话号码或 `t.me` 链接发起聊天，并发送不超过 2 GB 的文件。Meron 中的 Telegram 聊天未经端到端加密。
+- <Strong>Signal：</Strong>始终端到端加密。可通过用户名发起聊天，并发送不超过 100 MB 的文件。如需置顶、归档或静音聊天，或退出群组，请使用手机。
+- <Strong>Matrix：</Strong>在开启了加密的房间中采用端到端加密。可加载较早的消息，但加密消息需要相应的密钥。可通过 Matrix ID 或链接发起聊天。文件大小上限由你的服务器决定。
+
+不支持通话、动态、发送贴纸和 Telegram 私密聊天。
+
+</PostSection>
+
+<PostSection id="boards">
+
+## 看板和智能文件夹中的聊天
+
+你可以把聊天放在邮件旁边：
+
+- <Strong>在看板上：</Strong>选择<Strong>添加列</Strong>，然后选取某个账户的所有聊天，或其中一个 Matrix 空间。
+- <Strong>在[智能文件夹](/docs/smart-folders)中：</Strong>添加或编辑文件夹时，选取所有聊天、某个空间或单个聊天。它们会与邮件一起按日期列出。带有搜索条件的智能文件夹只列出邮件。
+
+</PostSection>
+
+<PostSection id="notifications">
+
+## 通知
+
+- <Strong>桌面端：</Strong>只要 Meron 在运行，包括在系统托盘中，就能收到消息。
+- <Strong>Android：</Strong>在 Meron 打开或<Strong>实时推送</Strong>开启时，消息会立即送达。否则，可能需要 15 分钟或更久。请参阅[后台同步](/docs/mobile-sync)。
+- <Strong>iOS：</Strong>Meron 仅在打开时连接聊天，不会通知你有新的聊天消息。再次打开时，它会加载你错过的消息。
+
+如需让某个账户静音或停止连接，请在<Strong>设置</Strong>中打开该账户，然后使用<Strong>静音通知</Strong>或<Strong>暂停账户</Strong>。
+
+</PostSection>
+
+<PostSection id="privacy">
+
+## 隐私
+
+Meron 直接连接各项服务，并将你的消息保存在设备上的加密数据库中。已下载的附件以文件形式存储。
+
+如果你在 Meron 中使用代理，Telegram 和 Matrix 会通过代理连接。<Strong>Signal 不会</Strong>，它始终直接连接。
+
+在 [Meron 服务器](/docs/meron-server)上，只能使用 Matrix 账户，而且必须由管理员开启聊天功能。账户保存在服务器上，因此服务器的运营者可能会读取其中的消息，包括加密消息。
+
+</PostSection>
+
+<PostSection id="sign-out">
+
+## 退出登录
+
+在<Strong>设置</Strong>中打开该账户，然后选择<Strong>退出登录</Strong>。这会从 Meron 中移除该账户的消息，但消息仍保留在聊天服务中。
+
+</PostSection>

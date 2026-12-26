@@ -49,13 +49,15 @@ Varje assistent har sitt eget inställningsformat, så kopiera adressen och `Aut
 
 Läsning ingår för de konton du väljer. Att läsa ett meddelande markerar det inte som läst. Alla andra behörigheter är avstängda tills du slår på dem:
 
-- **Ordna** markerar meddelanden som lästa eller olästa, stjärnmärker, taggar, arkiverar, flyttar eller flyttar dem till papperskorgen, inom ett konto i taget. Flytt till papperskorgen raderar aldrig permanent.
-- **Utkast** skapar nya utkast i oformaterad text och uppdaterar dem, så att du kan granska och skicka dem i Meron.
+- **Ordna** markerar meddelanden som lästa eller olästa, stjärnmärker, taggar, arkiverar, flyttar eller flyttar dem till papperskorgen, inom ett konto i taget. Behörigheten skapar också mappar, men byter inte namn på dem och raderar dem inte. Flytt till papperskorgen raderar aldrig permanent.
+- **Utkast** skapar nya utkast och uppdaterar dem, så att du kan granska och skicka dem i Meron. Utkast kan vara oformaterad text eller formaterade, med rubriker, listor, länkar och citat, men inte bilder eller tabeller. En assistent som kan köra kommandon eller göra webbförfrågningar kan också bifoga filer, upp till 50 MB vardera. När ett utkast uppdateras behålls dess bilagor, om inte assistenten ombeds att ta bort dem.
 - **Skicka** skickar e-post, svar och vidarebefordringar i oformaterad text.
 - **Radera permanent** raderar valda meddelanden eller tömmer papperskorgen, utan att gå via papperskorgen.
 - **Hantera konton** visar alla kontons inställningar, lägger till IMAP/SMTP-konton med lösenord och ändrar avsändarnamn, alias, signaturer och andra kontoinställningar, inklusive att pausa synkronisering. Den ger inte åtkomst till meddelanden.
 - **Hantera appinställningar** läser och ändrar appövergripande inställningar som stöds, till exempel standardsignaturen. Den ger inte åtkomst till meddelanden.
 - **Hantera e-postregler** listar, skapar, redigerar, testar och kör [e-postregler](/docs/mail-rules). Läs [E-postregler](#mail-rules) nedan innan du slår på den.
+
+Med **Utkast** eller **Skicka** kan en assistent skriva från kontots egen adress eller något av dess alias, men inte från någon annan adress. Den kan också avsluta ett meddelande med någon av kontots signaturer.
 
 **Hantera konton**, **Hantera appinställningar** och **Hantera e-postregler** gäller hela appen, så du kan slå på dem utan att välja några konton. Ändringar som görs med dem gäller direkt, utan att du tillfrågas. Nya konton som en assistent skapar läggs inte till bland dess valda konton om den inte har **Alla konton, inklusive framtida konton**. Meron returnerar aldrig lösenord eller andra inloggningsuppgifter.
 
@@ -69,7 +71,7 @@ Välj **Redigera klientens åtkomst** för att ändra vad en assistent får gör
 
 För **Skicka** och **Radera permanent** väljer du **Fråga varje gång** eller **Tillåt utan att fråga**.
 
-Med **Fråga varje gång** visar Meron varje begäran i en dialogruta: mottagare, ämne och innehåll i ett meddelande, eller exakt vilka meddelanden som ska raderas. Bara du kan godkänna den där. Assistenten kan inte. Förfrågningar som du inte besvarar upphör efter fem minuter. Svar på krypterad e-post skickas med end-to-end-kryptering, och bara om alla mottagare har en nyckel.
+Med **Fråga varje gång** visar Meron varje begäran i en dialogruta: mottagare, ämne och innehåll i ett meddelande, och vilket alias det skickas från om assistenten har valt ett, eller exakt vilka meddelanden som ska raderas. Bara du kan godkänna den där. Assistenten kan inte. Förfrågningar som du inte besvarar upphör efter fem minuter. Svar på krypterad e-post skickas med end-to-end-kryptering, och bara om alla mottagare har en nyckel.
 
 En assistent som kör en [e-postregel](#mail-rules) på befintlig e-post frågar på samma sätt.
 

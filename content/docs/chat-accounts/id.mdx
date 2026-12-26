@@ -1,0 +1,115 @@
+---
+title: "Menambahkan akun obrolan"
+summary: "Gunakan Telegram, Signal, dan Matrix di samping email Anda: cara masuk, apa yang didukung setiap layanan, dan kapan notifikasi tiba."
+section: "Akun"
+order: 1
+---
+
+<PostSection>
+
+Meron dapat menampilkan obrolan Telegram, Signal, dan Matrix di samping email Anda. Anda memerlukan akun yang sudah ada, karena Meron tidak dapat membuatnya.
+
+Untuk menambahkan akun obrolan:
+
+- **Di desktop:** pilih **Lainnya → Tambah akun** di bilah sisi atau bilah judul, lalu buka tab **Obrolan**.
+- **Di Android dan iOS:** buka laci navigasi, ketuk **Tambah** di bawah akun Anda, lalu ketuk **Tambah akun** dan buka tab **Obrolan**.
+
+Kemudian pilih layanan dan ikuti langkah-langkah di bawah ini.
+
+</PostSection>
+
+<PostSection id="telegram">
+
+## Masuk ke Telegram
+
+1. Di ponsel Anda, buka Telegram dan masuk ke **Pengaturan → Perangkat → Tambah Perangkat**.
+2. Pindai kode QR yang ditampilkan Meron.
+3. Jika Anda menggunakan verifikasi dua langkah, masukkan kata sandi yang Anda buat di Telegram. Ini bukan kode masuk.
+
+Untuk masuk tanpa memindai, pilih **Gunakan nomor telepon**. Masukkan nomor Anda beserta kode negaranya, lalu kode yang dikirim Telegram kepada Anda.
+
+</PostSection>
+
+<PostSection id="signal">
+
+## Menghubungkan Signal
+
+Meron bergabung ke akun Signal Anda sebagai perangkat terhubung, jadi Signal harus ada di ponsel Anda.
+
+1. Di ponsel Anda, buka Signal dan masuk ke **Pengaturan → Perangkat terhubung → Hubungkan perangkat baru**.
+2. Pindai kode QR yang ditampilkan Meron.
+
+Jika Signal berada di ponsel yang sama dengan Meron, tampilkan kode di layar perangkat lain. Ponsel tidak dapat memindai layarnya sendiri.
+
+Hanya pesan setelah Anda menghubungkan Meron yang muncul. Signal dapat memutus perangkat yang tidak tersambung selama berminggu-minggu, jadi bukalah Meron sesekali.
+
+</PostSection>
+
+<PostSection id="matrix">
+
+## Masuk ke Matrix
+
+1. Masukkan homeserver Anda, seperti `matrix.org`, atau ID Matrix lengkap Anda, seperti `@ada:example.org`.
+2. Masuk dengan kata sandi atau di browser, tergantung pada apa yang disediakan server Anda.
+3. Masukkan kunci pemulihan Anda, atau bandingkan emoji dengan perangkat lain tempat Anda sudah masuk. Langkah ini memverifikasi Meron dan membuka pesan terenkripsi yang lebih lama.
+
+Anda dapat memilih **Lanjutkan tanpa kunci** dan memverifikasi nanti, tetapi pesan terenkripsi yang lebih lama tetap terkunci sampai saat itu.
+
+</PostSection>
+
+<PostSection id="features">
+
+## Apa yang didukung setiap layanan
+
+Dengan ketiganya, Anda dapat membaca dan mengirim pesan, membalas, mengedit, bereaksi, meneruskan, menyebut orang, mengirim file, merekam pesan suara, dan mencari pesan yang telah diunduh Meron.
+
+- **Telegram:** memuat pesan lama dari sebelum Anda masuk. Mulai obrolan dengan nama pengguna, nomor telepon, atau tautan `t.me`, dan kirim file hingga 2 GB. Obrolan Telegram di Meron tidak terenkripsi end-to-end.
+- **Signal:** selalu terenkripsi end-to-end. Mulai obrolan dengan nama pengguna, dan kirim file hingga 100 MB. Untuk menyematkan, mengarsipkan, atau membisukan obrolan, atau keluar dari grup, gunakan ponsel Anda.
+- **Matrix:** terenkripsi end-to-end di ruang yang enkripsinya diaktifkan. Memuat pesan lama, tetapi pesan terenkripsi memerlukan kuncinya. Mulai obrolan dengan ID Matrix atau tautan. Server Anda menentukan batas ukuran file.
+
+Panggilan, cerita, pengiriman stiker, dan obrolan rahasia Telegram tidak didukung.
+
+</PostSection>
+
+<PostSection id="boards">
+
+## Obrolan di papan dan folder pintar
+
+Anda dapat menempatkan obrolan di samping email:
+
+- **Di papan Kanban:** pilih **Tambah kolom**, lalu pilih semua obrolan sebuah akun atau salah satu space Matrix-nya.
+- **Di [folder pintar](/docs/smart-folders):** pilih semua obrolan, sebuah space, atau obrolan tertentu saat Anda menambahkan atau mengedit folder. Obrolan tercantum bersama email Anda menurut tanggal. Folder pintar dengan pencarian hanya mencantumkan email.
+
+</PostSection>
+
+<PostSection id="notifications">
+
+## Notifikasi
+
+- **Desktop:** pesan masuk selama Meron berjalan, termasuk di baki sistem.
+- **Android:** pesan langsung masuk selama Meron terbuka atau **Push langsung** aktif. Jika tidak, pesan bisa memerlukan waktu 15 menit atau lebih. Lihat [sinkronisasi latar belakang](/docs/mobile-sync).
+- **iOS:** Meron hanya tersambung ke obrolan saat terbuka dan tidak memberi notifikasi tentang pesan obrolan baru. Meron memuat yang Anda lewatkan saat dibuka lagi.
+
+Untuk membisukan akun atau menghentikannya tersambung, buka akun itu di **Pengaturan** dan gunakan **Bisukan notifikasi** atau **Jeda akun**.
+
+</PostSection>
+
+<PostSection id="privacy">
+
+## Privasi
+
+Meron tersambung langsung ke setiap layanan dan menyimpan pesan Anda dalam database terenkripsi di perangkat Anda. Lampiran yang diunduh disimpan sebagai file.
+
+Jika Anda menggunakan proxy di Meron, Telegram dan Matrix melewatinya. **Signal tidak**, dan selalu tersambung langsung.
+
+Di [server Meron](/docs/meron-server), hanya akun Matrix yang tersedia, dan hanya jika administrator mengaktifkan obrolan. Akun disimpan di server, sehingga siapa pun yang menjalankannya dapat membaca pesannya, termasuk yang terenkripsi.
+
+</PostSection>
+
+<PostSection id="sign-out">
+
+## Keluar
+
+Buka akun di **Pengaturan** dan pilih **Keluar**. Tindakan ini menghapus pesannya dari Meron. Pesan tetap ada di layanan obrolan.
+
+</PostSection>

@@ -1,0 +1,115 @@
+---
+title: "Dodawanie konta czatu"
+summary: "Używaj Telegrama, Signala i Matriksa obok poczty: jak się zalogować, co obsługuje każda usługa i kiedy przychodzą powiadomienia."
+section: "Konta"
+order: 1
+---
+
+<PostSection>
+
+Meron może pokazywać Twoje czaty z Telegrama, Signala i Matriksa obok poczty. Potrzebujesz istniejącego konta, ponieważ Meron nie może go utworzyć.
+
+Aby dodać konto czatu:
+
+- **Na komputerze:** wybierz **Więcej → Dodaj konto** na pasku bocznym lub pasku tytułu, a potem otwórz kartę **Czat**.
+- **Na Androidzie i iOS:** otwórz szufladę nawigacji, dotknij **Dodaj** pod swoimi kontami, potem **Dodaj konto** i otwórz kartę **Czat**.
+
+Następnie wybierz usługę i wykonaj poniższe kroki.
+
+</PostSection>
+
+<PostSection id="telegram">
+
+## Logowanie do Telegrama
+
+1. Na telefonie otwórz Telegram i przejdź do **Ustawienia → Urządzenia → Dodaj urządzenie**.
+2. Zeskanuj kod QR, który pokazuje Meron.
+3. Jeśli używasz weryfikacji dwuetapowej, wpisz hasło ustawione w Telegramie. To nie jest kod logowania.
+
+Aby zalogować się bez skanowania, wybierz **Użyj numeru telefonu**. Wpisz numer z kodem kraju, a potem kod, który wyśle Ci Telegram.
+
+</PostSection>
+
+<PostSection id="signal">
+
+## Łączenie z Signalem
+
+Meron dołącza do Twojego konta Signal jako połączone urządzenie, więc Signal musi być na Twoim telefonie.
+
+1. Na telefonie otwórz Signal i przejdź do **Ustawienia → Połączone urządzenia → Połącz nowe urządzenie**.
+2. Zeskanuj kod QR, który pokazuje Meron.
+
+Jeśli Signal jest na tym samym telefonie co Meron, pokaż kod na ekranie innego urządzenia. Telefon nie może zeskanować własnego ekranu.
+
+Widoczne są tylko wiadomości od chwili połączenia z Meron. Signal może odłączyć urządzenie, które przez wiele tygodni się nie łączy, więc co jakiś czas otwieraj Meron.
+
+</PostSection>
+
+<PostSection id="matrix">
+
+## Logowanie do Matriksa
+
+1. Wpisz swój serwer domowy, na przykład `matrix.org`, lub pełny identyfikator Matrix, na przykład `@ada:example.org`.
+2. Zaloguj się hasłem lub w przeglądarce, zależnie od tego, co oferuje Twój serwer.
+3. Wpisz klucz przywracania lub porównaj emoji z innym urządzeniem, na którym jesteś zalogowany. To weryfikuje Meron i odblokowuje starsze zaszyfrowane wiadomości.
+
+Możesz wybrać **Kontynuuj bez niego** i przeprowadzić weryfikację później, ale do tego czasu starsze zaszyfrowane wiadomości pozostaną zablokowane.
+
+</PostSection>
+
+<PostSection id="features">
+
+## Co obsługuje każda usługa
+
+We wszystkich trzech możesz czytać i wysyłać wiadomości, odpowiadać, edytować, reagować, przekazywać, wspominać o innych, wysyłać pliki, nagrywać wiadomości głosowe i przeszukiwać wiadomości pobrane przez Meron.
+
+- **Telegram:** wczytuje też starsze wiadomości, sprzed zalogowania. Zacznij czat, podając nazwę użytkownika, numer telefonu lub link `t.me`, i wysyłaj pliki do 2 GB. Czaty z Telegrama w Meron nie są szyfrowane end-to-end.
+- **Signal:** zawsze szyfrowany end-to-end. Zacznij czat, podając nazwę użytkownika, i wysyłaj pliki do 100 MB. Aby przypiąć, zarchiwizować lub wyciszyć czat albo opuścić grupę, użyj telefonu.
+- **Matrix:** szyfrowany end-to-end w pokojach z włączonym szyfrowaniem. Wczytuje starsze wiadomości, ale te zaszyfrowane wymagają kluczy. Zacznij czat, podając identyfikator Matrix lub link. Limit rozmiaru plików ustala Twój serwer.
+
+Połączenia, relacje, wysyłanie naklejek i tajne czaty Telegrama nie są obsługiwane.
+
+</PostSection>
+
+<PostSection id="boards">
+
+## Czaty na tablicach i w folderach inteligentnych
+
+Czaty możesz umieścić obok poczty:
+
+- **Na tablicy Kanban:** wybierz **Dodaj kolumnę**, a potem wszystkie czaty konta lub jedną z jego przestrzeni Matrix.
+- **W [folderze inteligentnym](/docs/smart-folders):** podczas dodawania lub edytowania folderu wybierz wszystkie czaty, przestrzeń lub pojedyncze czaty. Są wyświetlane razem z pocztą według daty. Folder inteligentny z wyszukiwaniem pokazuje tylko pocztę.
+
+</PostSection>
+
+<PostSection id="notifications">
+
+## Powiadomienia
+
+- **Komputer:** wiadomości przychodzą, gdy Meron działa, także w zasobniku systemowym.
+- **Android:** wiadomości przychodzą od razu, gdy Meron jest otwarty lub opcja **Push na żywo** jest włączona. W przeciwnym razie może to potrwać 15 minut lub dłużej. Zobacz [synchronizację w tle](/docs/mobile-sync).
+- **iOS:** Meron łączy się z czatami tylko wtedy, gdy jest otwarty, i nie powiadamia o nowych wiadomościach na czacie. Po ponownym otwarciu wczytuje to, co Cię ominęło.
+
+Aby wyciszyć konto lub przerwać jego łączenie się, otwórz je w **Ustawieniach** i użyj opcji **Wycisz powiadomienia** lub **Wstrzymaj konto**.
+
+</PostSection>
+
+<PostSection id="privacy">
+
+## Prywatność
+
+Meron łączy się z każdą usługą bezpośrednio i przechowuje wiadomości w zaszyfrowanej bazie danych na Twoim urządzeniu. Pobrane załączniki są zapisywane jako pliki.
+
+Jeśli używasz w Meron serwera proxy, Telegram i Matrix łączą się przez niego. **Signal nie** i zawsze łączy się bezpośrednio.
+
+Na [serwerze Meron](/docs/meron-server) dostępne są tylko konta Matrix, i to tylko wtedy, gdy administrator włączył czat. Konto jest przechowywane na serwerze, więc osoba, która go prowadzi, mogłaby czytać jego wiadomości, także zaszyfrowane.
+
+</PostSection>
+
+<PostSection id="sign-out">
+
+## Wylogowanie
+
+Otwórz konto w **Ustawieniach** i wybierz **Wyloguj się**. Spowoduje to usunięcie jego wiadomości z Meron. W usłudze czatu pozostaną.
+
+</PostSection>

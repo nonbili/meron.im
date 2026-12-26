@@ -49,13 +49,15 @@ Każdy asystent ma własny format ustawień, więc skopiuj adres i nagłówek `A
 
 Odczyt jest dostępny dla wybranych kont. Odczytanie wiadomości nie oznacza jej jako przeczytanej. Każde inne uprawnienie jest wyłączone, dopóki go nie włączysz:
 
-- **Porządkowanie** oznacza wiadomości jako przeczytane lub nieprzeczytane, oznacza gwiazdką, taguje, archiwizuje, przenosi lub przenosi do Kosza, w obrębie jednego konta naraz. Przeniesienie do Kosza nigdy nie usuwa trwale.
-- **Robocze** tworzy nowe wersje robocze w postaci zwykłego tekstu i aktualizuje je, abyś mógł je przejrzeć i wysłać w Meron.
+- **Porządkowanie** oznacza wiadomości jako przeczytane lub nieprzeczytane, oznacza gwiazdką, taguje, archiwizuje, przenosi lub przenosi do Kosza, w obrębie jednego konta naraz. Tworzy też foldery, ale nie zmienia ich nazw ani ich nie usuwa. Przeniesienie do Kosza nigdy nie usuwa trwale.
+- **Robocze** tworzy nowe wersje robocze i aktualizuje je, abyś mógł je przejrzeć i wysłać w Meron. Mogą to być wersje w postaci zwykłego tekstu lub sformatowane, z nagłówkami, listami, linkami i cytatami, ale bez obrazów i tabel. Asystent, który potrafi uruchamiać polecenia lub wysyłać żądania sieciowe, może też dołączać pliki, każdy do 50 MB. Aktualizacja wersji roboczej zachowuje jej załączniki, chyba że asystent zostanie poproszony o ich usunięcie.
 - **Wyślij** wysyła wiadomości, odpowiedzi i przekazania w postaci zwykłego tekstu.
 - **Trwałe usuwanie** usuwa wybrane wiadomości lub opróżnia Kosz, z pominięciem Kosza.
 - **Zarządzanie kontami** pokazuje ustawienia każdego konta, dodaje konta IMAP/SMTP z hasłem oraz zmienia nazwy nadawcy, aliasy, podpisy i inne preferencje kont, w tym wstrzymywanie synchronizacji. Nie daje dostępu do wiadomości.
 - **Zarządzanie ustawieniami aplikacji** odczytuje i zmienia obsługiwane preferencje całej aplikacji, takie jak domyślny podpis. Nie daje dostępu do wiadomości.
 - **Zarządzaj regułami poczty** wyświetla, tworzy, edytuje, testuje i uruchamia [reguły poczty](/docs/mail-rules). Zanim je włączysz, przeczytaj sekcję [Reguły poczty](#mail-rules) poniżej.
+
+Z uprawnieniem **Robocze** lub **Wyślij** asystent może pisać z własnego adresu konta lub dowolnego z jego aliasów, ale z żadnego innego adresu. Może też zakończyć wiadomość dowolnym z podpisów konta.
 
 **Zarządzanie kontami**, **Zarządzanie ustawieniami aplikacji** i **Zarządzaj regułami poczty** dotyczą całej aplikacji, więc możesz je włączyć bez wybierania żadnych kont. Zmiany wprowadzone za ich pomocą obowiązują od razu, bez pytania. Nowe konta utworzone przez asystenta nie są dodawane do jego wybranych kont, chyba że ma on opcję **Wszystkie konta, także dodane w przyszłości**. Meron nigdy nie zwraca haseł ani innych danych uwierzytelniających.
 
@@ -69,7 +71,7 @@ Aby zmienić, co asystent może robić, wybierz **Edytuj dostęp klienta**. Zmia
 
 Dla uprawnień **Wyślij** i **Trwałe usuwanie** wybierz **Pytaj za każdym razem** lub **Zezwalaj bez pytania**.
 
-Przy opcji **Pytaj za każdym razem** Meron pokazuje każde żądanie w oknie dialogowym: odbiorców, temat i treść wiadomości albo dokładną listę wiadomości do usunięcia. Tylko Ty możesz je tam zatwierdzić. Asystent nie może tego zrobić. Żądania, na które nie odpowiesz, wygasają po pięciu minutach. Odpowiedzi na zaszyfrowaną pocztę są wysyłane z szyfrowaniem end-to-end i tylko wtedy, gdy każdy odbiorca ma klucz.
+Przy opcji **Pytaj za każdym razem** Meron pokazuje każde żądanie w oknie dialogowym: odbiorców, temat i treść wiadomości oraz alias, z którego zostanie wysłana, jeśli asystent go wybrał, albo dokładną listę wiadomości do usunięcia. Tylko Ty możesz je tam zatwierdzić. Asystent nie może tego zrobić. Żądania, na które nie odpowiesz, wygasają po pięciu minutach. Odpowiedzi na zaszyfrowaną pocztę są wysyłane z szyfrowaniem end-to-end i tylko wtedy, gdy każdy odbiorca ma klucz.
 
 Asystent uruchamiający [regułę poczty](#mail-rules) dla istniejącej poczty pyta w ten sam sposób.
 

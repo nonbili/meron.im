@@ -49,13 +49,15 @@ Ogni assistente ha un proprio formato di impostazioni, quindi copia l'indirizzo 
 
 La lettura è inclusa per gli account che selezioni. Leggere un messaggio non lo segna come letto. Tutte le altre autorizzazioni restano disattivate finché non le attivi:
 
-- **Organizza** segna i messaggi come letti o non letti, aggiunge stelle e tag, li archivia, li sposta o li sposta nel Cestino, un account alla volta. Lo spostamento nel Cestino non elimina mai definitivamente.
-- **Bozze** crea nuove bozze in testo semplice e le aggiorna, perché tu possa controllarle e inviarle in Meron.
+- **Organizza** segna i messaggi come letti o non letti, aggiunge stelle e tag, li archivia, li sposta o li sposta nel Cestino, un account alla volta. Crea anche cartelle, ma non le rinomina né le elimina. Lo spostamento nel Cestino non elimina mai definitivamente.
+- **Bozze** crea nuove bozze e le aggiorna, perché tu possa controllarle e inviarle in Meron. Le bozze possono essere in testo semplice o formattate, con titoli, elenchi, link e citazioni, ma senza immagini o tabelle. Un assistente in grado di eseguire comandi o effettuare richieste web può anche allegare file, fino a 50 MB ciascuno. L'aggiornamento di una bozza ne conserva gli allegati, a meno che non si chieda all'assistente di rimuoverli.
 - **Invio** invia email, risposte e inoltri in testo semplice.
 - **Elimina definitivamente** elimina i messaggi selezionati o svuota il Cestino, senza passare dal Cestino.
 - **Gestisci account** mostra le impostazioni di ogni account, aggiunge account IMAP/SMTP con password e cambia nomi del mittente, alias, firme e altre preferenze dell'account, inclusa la sospensione della sincronizzazione. Non dà accesso ai messaggi.
 - **Gestisci impostazioni dell’app** legge e cambia le preferenze supportate valide per tutta l'app, come la firma predefinita. Non dà accesso ai messaggi.
 - **Gestisci regole di posta** elenca, crea, modifica, prova ed esegue le [regole di posta](/docs/mail-rules). Leggi [Regole di posta](#mail-rules) qui sotto prima di attivarla.
+
+Con **Bozze** o **Invio**, un assistente può scrivere dall'indirizzo dell'account o da uno qualsiasi dei suoi alias, ma da nessun altro indirizzo. Può anche chiudere un messaggio con una qualsiasi delle firme dell'account.
 
 **Gestisci account**, **Gestisci impostazioni dell’app** e **Gestisci regole di posta** valgono per tutta l'app, quindi puoi attivarle senza selezionare alcun account. Le modifiche fatte con queste autorizzazioni hanno effetto subito, senza chiedere. I nuovi account creati da un assistente non vengono aggiunti ai suoi account selezionati, a meno che non abbia **Tutti gli account, inclusi quelli futuri**. Meron non restituisce mai password o altre credenziali.
 
@@ -69,7 +71,7 @@ Per cambiare cosa può fare un assistente, scegli **Modifica l'accesso del clien
 
 Per **Invio** ed **Elimina definitivamente**, scegli **Chiedi ogni volta** o **Consenti senza chiedere**.
 
-Con **Chiedi ogni volta**, Meron mostra ogni richiesta in una finestra di dialogo: destinatari, oggetto e corpo di un messaggio, oppure i messaggi esatti da eliminare. Solo tu puoi approvarla lì. L'assistente non può. Le richieste a cui non rispondi scadono dopo cinque minuti. Le risposte alla posta crittografata vengono inviate con crittografia end-to-end, e solo se ogni destinatario ha una chiave.
+Con **Chiedi ogni volta**, Meron mostra ogni richiesta in una finestra di dialogo: destinatari, oggetto e corpo di un messaggio, e l'alias da cui parte se l'assistente ne ha scelto uno, oppure i messaggi esatti da eliminare. Solo tu puoi approvarla lì. L'assistente non può. Le richieste a cui non rispondi scadono dopo cinque minuti. Le risposte alla posta crittografata vengono inviate con crittografia end-to-end, e solo se ogni destinatario ha una chiave.
 
 Un assistente che esegue una [regola di posta](#mail-rules) sulla posta esistente chiede allo stesso modo.
 

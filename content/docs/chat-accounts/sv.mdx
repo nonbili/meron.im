@@ -1,0 +1,115 @@
+---
+title: "Lägg till ett chattkonto"
+summary: "Använd Telegram, Signal och Matrix bredvid din e-post: hur du loggar in, vad varje tjänst stöder och när aviseringar kommer."
+section: "Konton"
+order: 1
+---
+
+<PostSection>
+
+Meron kan visa dina chattar från Telegram, Signal och Matrix bredvid din e-post. Du behöver ett befintligt konto, eftersom Meron inte kan skapa ett.
+
+Så här lägger du till ett chattkonto:
+
+- **På datorn:** välj **Mer → Lägg till konto** i sidofältet eller namnlisten och öppna sedan fliken **Chatt**.
+- **På Android och iOS:** öppna navigeringsmenyn, tryck på **Lägg till** under dina konton, tryck sedan på **Lägg till konto** och öppna fliken **Chatt**.
+
+Välj sedan en tjänst och följ stegen nedan.
+
+</PostSection>
+
+<PostSection id="telegram">
+
+## Logga in på Telegram
+
+1. Öppna Telegram på telefonen och gå till **Inställningar → Enheter → Lägg till enhet**.
+2. Skanna QR-koden som Meron visar.
+3. Om du använder tvåstegsverifiering anger du lösenordet du har valt i Telegram. Det är inte inloggningskoden.
+
+Om du vill logga in utan att skanna väljer du **Använd telefonnummer**. Ange ditt nummer med landskod och sedan koden som Telegram skickar till dig.
+
+</PostSection>
+
+<PostSection id="signal">
+
+## Länka Signal
+
+Meron ansluts till ditt Signal-konto som en länkad enhet, så du behöver Signal på telefonen.
+
+1. Öppna Signal på telefonen och gå till **Inställningar → Länkade enheter → Länka ny enhet**.
+2. Skanna QR-koden som Meron visar.
+
+Om Signal finns på samma telefon som Meron visar du koden på en annan enhets skärm. En telefon kan inte skanna sin egen skärm.
+
+Bara meddelanden från efter att du länkade Meron visas. Signal kan ta bort länken till en enhet som inte har varit ansluten på flera veckor, så öppna Meron då och då.
+
+</PostSection>
+
+<PostSection id="matrix">
+
+## Logga in på Matrix
+
+1. Ange din hemserver, till exempel `matrix.org`, eller ditt fullständiga Matrix-ID, till exempel `@ada:example.org`.
+2. Logga in med lösenord eller i webbläsaren, beroende på vad din server erbjuder.
+3. Ange din återställningsnyckel eller jämför emojier med en annan enhet där du är inloggad. Det verifierar Meron och låser upp äldre krypterade meddelanden.
+
+Du kan välja **Fortsätt utan** och verifiera senare, men äldre krypterade meddelanden förblir låsta tills dess.
+
+</PostSection>
+
+<PostSection id="features">
+
+## Vad varje tjänst stöder
+
+Med alla tre kan du läsa och skicka meddelanden, svara, redigera, reagera, vidarebefordra, omnämna personer, skicka filer, spela in röstmeddelanden och söka bland meddelanden som Meron har laddat ner.
+
+- **Telegram:** läser in äldre meddelanden från innan du loggade in. Starta en chatt med ett användarnamn, ett telefonnummer eller en `t.me`-länk och skicka filer på upp till 2 GB. Telegram-chattar i Meron är inte end-to-end-krypterade.
+- **Signal:** alltid end-to-end-krypterat. Starta en chatt med ett användarnamn och skicka filer på upp till 100 MB. Använd telefonen för att fästa, arkivera eller tysta chattar, eller för att lämna en grupp.
+- **Matrix:** end-to-end-krypterat i rum där kryptering är påslagen. Läser in äldre meddelanden, men krypterade meddelanden behöver sina nycklar. Starta en chatt med ett Matrix-ID eller en länk. Din server bestämmer gränsen för filstorlek.
+
+Samtal, händelser, att skicka klistermärken och hemliga chattar i Telegram stöds inte.
+
+</PostSection>
+
+<PostSection id="boards">
+
+## Chattar på tavlor och i smarta mappar
+
+Du kan placera chattar bredvid din e-post:
+
+- **På en Kanban-tavla:** välj **Lägg till kolumn** och sedan alla chattar för ett konto eller något av dess Matrix-utrymmen.
+- **I en [smart mapp](/docs/smart-folders):** välj alla chattar, ett utrymme eller enskilda chattar när du lägger till eller redigerar mappen. De listas tillsammans med din e-post efter datum. En smart mapp med en sökning listar bara e-post.
+
+</PostSection>
+
+<PostSection id="notifications">
+
+## Aviseringar
+
+- **Dator:** meddelanden kommer fram medan Meron körs, även i systemfältet.
+- **Android:** meddelanden kommer fram direkt medan Meron är öppet eller **Live-push** är på. Annars kan det ta 15 minuter eller längre. Se [bakgrundssynkronisering](/docs/mobile-sync).
+- **iOS:** Meron ansluter bara till chattar medan appen är öppen och aviserar inte om nya chattmeddelanden. Det du har missat läses in när du öppnar appen igen.
+
+Om du vill tysta ett konto eller hindra det från att ansluta öppnar du det i **Inställningar** och använder **Stäng av aviseringar** eller **Pausa konto**.
+
+</PostSection>
+
+<PostSection id="privacy">
+
+## Integritet
+
+Meron ansluter direkt till varje tjänst och sparar dina meddelanden i en krypterad databas på din enhet. Nedladdade bilagor lagras som filer.
+
+Om du använder en proxy i Meron går Telegram och Matrix via den. **Det gör inte Signal**, som alltid ansluter direkt.
+
+På en [Meron-server](/docs/meron-server) är bara Matrix-konton tillgängliga, och bara om administratören har slagit på chatt. Kontot sparas på servern, så den som driver den skulle kunna läsa kontots meddelanden, även krypterade.
+
+</PostSection>
+
+<PostSection id="sign-out">
+
+## Logga ut
+
+Öppna kontot i **Inställningar** och välj **Logga ut**. Då tas kontots meddelanden bort från Meron. De finns kvar i chattjänsten.
+
+</PostSection>

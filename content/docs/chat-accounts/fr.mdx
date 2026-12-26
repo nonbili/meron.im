@@ -1,0 +1,115 @@
+---
+title: "Ajouter un compte de chat"
+summary: "Utilisez Telegram, Signal et Matrix à côté de vos e-mails : comment vous connecter, ce que chaque service prend en charge et quand les notifications arrivent."
+section: "Comptes"
+order: 1
+---
+
+<PostSection>
+
+Meron peut afficher vos chats Telegram, Signal et Matrix à côté de vos e-mails. Il vous faut un compte existant, car Meron ne peut pas en créer.
+
+Pour ajouter un compte de chat :
+
+- **Sur ordinateur** : choisissez **Plus → Ajouter le compte** dans la barre latérale ou la barre de titre, puis ouvrez l'onglet **Chat**.
+- **Sur Android et iOS** : ouvrez le tiroir de navigation, touchez **Ajouter** sous vos comptes, puis **Ajouter le compte**, et ouvrez l'onglet **Chat**.
+
+Choisissez ensuite un service et suivez les étapes ci-dessous.
+
+</PostSection>
+
+<PostSection id="telegram">
+
+## Se connecter à Telegram
+
+1. Sur votre téléphone, ouvrez Telegram et allez dans **Paramètres → Appareils → Ajouter un appareil**.
+2. Scannez le code QR affiché par Meron.
+3. Si vous utilisez la vérification en deux étapes, saisissez le mot de passe que vous avez défini dans Telegram. Ce n'est pas le code de connexion.
+
+Pour vous connecter sans scanner, choisissez **Utiliser un numéro de téléphone**. Saisissez votre numéro avec l'indicatif du pays, puis le code que Telegram vous envoie.
+
+</PostSection>
+
+<PostSection id="signal">
+
+## Associer Signal
+
+Meron rejoint votre compte Signal en tant qu'appareil associé : il vous faut donc Signal sur votre téléphone.
+
+1. Sur votre téléphone, ouvrez Signal et allez dans **Paramètres → Appareils associés → Associer un nouvel appareil**.
+2. Scannez le code QR affiché par Meron.
+
+Si Signal est sur le même téléphone que Meron, affichez le code sur l'écran d'un autre appareil. Un téléphone ne peut pas scanner son propre écran.
+
+Seuls les messages postérieurs à l'association de Meron apparaissent. Signal peut dissocier un appareil resté déconnecté pendant des semaines, alors ouvrez Meron de temps en temps.
+
+</PostSection>
+
+<PostSection id="matrix">
+
+## Se connecter à Matrix
+
+1. Saisissez votre serveur d'accueil, comme `matrix.org`, ou votre identifiant Matrix complet, comme `@ada:example.org`.
+2. Connectez-vous avec votre mot de passe ou dans le navigateur, selon ce que propose votre serveur.
+3. Saisissez votre clé de récupération, ou comparez des émojis avec un autre appareil sur lequel vous êtes connecté. Cela vérifie Meron et déverrouille les anciens messages chiffrés.
+
+Vous pouvez choisir **Continuer sans** et effectuer la vérification plus tard, mais les anciens messages chiffrés restent verrouillés d'ici là.
+
+</PostSection>
+
+<PostSection id="features">
+
+## Ce que chaque service prend en charge
+
+Avec les trois, vous pouvez lire et envoyer des messages, répondre, modifier, réagir, transférer, mentionner des personnes, envoyer des fichiers, enregistrer des messages vocaux et rechercher dans les messages que Meron a téléchargés.
+
+- **Telegram** : charge les messages antérieurs à votre connexion. Démarrez un chat avec un nom d'utilisateur, un numéro de téléphone ou un lien `t.me`, et envoyez des fichiers jusqu'à 2 Go. Les chats Telegram dans Meron ne sont pas chiffrés de bout en bout.
+- **Signal** : toujours chiffré de bout en bout. Démarrez un chat avec un nom d'utilisateur et envoyez des fichiers jusqu'à 100 Mo. Pour épingler, archiver ou mettre en sourdine des chats, ou pour quitter un groupe, utilisez votre téléphone.
+- **Matrix** : chiffré de bout en bout dans les salons où le chiffrement est activé. Charge les anciens messages, mais ceux qui sont chiffrés nécessitent leurs clés. Démarrez un chat avec un identifiant Matrix ou un lien. Votre serveur fixe la taille maximale des fichiers.
+
+Les appels, les stories, l'envoi d'autocollants et les échanges secrets de Telegram ne sont pas pris en charge.
+
+</PostSection>
+
+<PostSection id="boards">
+
+## Chats sur les tableaux et dans les dossiers intelligents
+
+Vous pouvez placer des chats à côté de vos e-mails :
+
+- **Sur un tableau Kanban** : choisissez **Ajouter une colonne**, puis sélectionnez tous les chats d'un compte ou l'un de ses espaces Matrix.
+- **Dans un [dossier intelligent](/docs/smart-folders)** : sélectionnez tous les chats, un espace ou des chats précis lorsque vous l'ajoutez ou le modifiez. Ils sont listés avec vos e-mails, par date. Un dossier intelligent comportant une recherche n'affiche que des e-mails.
+
+</PostSection>
+
+<PostSection id="notifications">
+
+## Notifications
+
+- **Ordinateur** : les messages arrivent tant que Meron est en cours d'exécution, y compris dans la zone de notification.
+- **Android** : les messages arrivent immédiatement quand Meron est ouvert ou que **Push en direct** est activé. Sinon, ils peuvent mettre 15 minutes ou plus. Voir [synchronisation en arrière-plan](/docs/mobile-sync).
+- **iOS** : Meron ne se connecte aux chats que lorsqu'il est ouvert et ne vous avertit pas des nouveaux messages de chat. Il charge ce que vous avez manqué quand vous le rouvrez.
+
+Pour rendre un compte silencieux ou l'empêcher de se connecter, ouvrez-le dans **Paramètres** et utilisez **Désactiver les notifications** ou **Mettre le compte en pause**.
+
+</PostSection>
+
+<PostSection id="privacy">
+
+## Confidentialité
+
+Meron se connecte directement à chaque service et conserve vos messages dans une base de données chiffrée sur votre appareil. Les pièces jointes téléchargées sont enregistrées sous forme de fichiers.
+
+Si vous utilisez un proxy dans Meron, Telegram et Matrix passent par celui-ci. **Signal, non** : il se connecte toujours directement.
+
+Sur un [serveur Meron](/docs/meron-server), seuls les comptes Matrix sont disponibles, et uniquement si l'administrateur a activé le chat. Le compte est conservé sur le serveur : la personne qui le gère pourrait donc lire ses messages, y compris ceux qui sont chiffrés.
+
+</PostSection>
+
+<PostSection id="sign-out">
+
+## Se déconnecter
+
+Ouvrez le compte dans **Paramètres** et choisissez **Se déconnecter**. Ses messages sont supprimés de Meron, mais restent dans le service de chat.
+
+</PostSection>

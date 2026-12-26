@@ -49,13 +49,15 @@ Chaque assistant a son propre format de paramètres : copiez donc l'adresse et l
 
 La lecture est incluse pour les comptes que vous sélectionnez. Lire un message ne le marque pas comme lu. Toutes les autres autorisations sont désactivées tant que vous ne les activez pas :
 
-- **Organiser** marque les messages comme lus ou non lus, les met en favori, les étiquette, les archive, les déplace ou les met à la corbeille, dans un seul compte à la fois. La mise à la corbeille ne supprime jamais définitivement.
-- **Brouillons** crée de nouveaux brouillons en texte brut et les met à jour, pour que vous les relisiez et les envoyiez dans Meron.
+- **Organiser** marque les messages comme lus ou non lus, les met en favori, les étiquette, les archive, les déplace ou les met à la corbeille, dans un seul compte à la fois. Cette autorisation crée aussi des dossiers, mais ne les renomme pas et ne les supprime pas. La mise à la corbeille ne supprime jamais définitivement.
+- **Brouillons** crée de nouveaux brouillons et les met à jour, pour que vous les relisiez et les envoyiez dans Meron. Les brouillons peuvent être en texte brut ou mis en forme, avec des titres, des listes, des liens et des citations, mais sans images ni tableaux. Un assistant capable d'exécuter des commandes ou d'effectuer des requêtes web peut aussi joindre des fichiers, jusqu'à 50 Mo chacun. La mise à jour d'un brouillon conserve ses pièces jointes, sauf si l'on demande à l'assistant de les retirer.
 - **Envoi** envoie des e-mails, des réponses et des transferts en texte brut.
 - **Supprimer définitivement** supprime les messages sélectionnés ou vide la Corbeille, sans passer par la Corbeille.
 - **Gérer les comptes** affiche les paramètres de chaque compte, ajoute des comptes IMAP/SMTP avec un mot de passe, et modifie les noms d'expéditeur, alias, signatures et autres préférences de compte, y compris la mise en pause de la synchronisation. Elle ne donne pas accès aux messages.
 - **Gérer les paramètres de l’application** lit et modifie les préférences prises en charge qui s'appliquent à toute l'application, comme la signature par défaut. Elle ne donne pas accès aux messages.
 - **Gérer les règles de messagerie** liste, crée, modifie, teste et exécute des [règles de courrier](/docs/mail-rules). Consultez [Règles de courrier](#mail-rules) ci-dessous avant de l'activer.
+
+Avec **Brouillons** ou **Envoi**, un assistant peut écrire depuis l'adresse du compte ou depuis l'un de ses alias, mais depuis aucune autre adresse. Il peut aussi terminer un message par n'importe laquelle des signatures du compte.
 
 **Gérer les comptes**, **Gérer les paramètres de l’application** et **Gérer les règles de messagerie** s'appliquent à toute l'application : vous pouvez donc les activer sans sélectionner de compte. Les modifications effectuées avec elles prennent effet immédiatement, sans confirmation. Les nouveaux comptes créés par un assistant ne sont pas ajoutés à ses comptes sélectionnés, sauf s'il dispose de **Tous les comptes, y compris les futurs comptes**. Meron ne renvoie jamais de mots de passe ni d'autres identifiants.
 
@@ -69,7 +71,7 @@ Pour modifier ce qu'un assistant peut faire, choisissez **Modifier l'accès du c
 
 Pour **Envoi** et **Supprimer définitivement**, choisissez **Demander à chaque fois** ou **Autoriser sans demander**.
 
-Avec **Demander à chaque fois**, Meron affiche chaque demande dans une boîte de dialogue : les destinataires, l'objet et le corps d'un message, ou les messages exacts à supprimer. Vous seul pouvez l'approuver à cet endroit, pas l'assistant. Les demandes sans réponse expirent au bout de cinq minutes. Les réponses à du courrier chiffré sont envoyées chiffrées de bout en bout, et uniquement si chaque destinataire possède une clé.
+Avec **Demander à chaque fois**, Meron affiche chaque demande dans une boîte de dialogue : les destinataires, l'objet et le corps d'un message, ainsi que l'alias d'envoi si l'assistant en a choisi un, ou les messages exacts à supprimer. Vous seul pouvez l'approuver à cet endroit, pas l'assistant. Les demandes sans réponse expirent au bout de cinq minutes. Les réponses à du courrier chiffré sont envoyées chiffrées de bout en bout, et uniquement si chaque destinataire possède une clé.
 
 Un assistant qui exécute une [règle de courrier](#mail-rules) sur le courrier existant demande votre approbation de la même façon.
 

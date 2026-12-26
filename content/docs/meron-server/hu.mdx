@@ -54,11 +54,23 @@ Ha Androidon közvetlenül a böngészőből való visszatérés után nem siker
 
 <PostSection>
 
+## RSS-hírcsatornák követése
+
+A kiszolgáló RSS- és Atom-hírcsatornákat is tárol. Válaszd a **Fiók hozzáadása**, majd az **RSS** lehetőséget, és add meg egy hírcsatorna címét. A hírcsatornáid, a mappáid és az, hogy mit olvastál már el, minden eszközön azonos, amelyen bejelentkezel. Ha egy másik olvasóból szeretnél hírcsatornákat áthozni, importáld annak OPML-fájlját a hírcsatornafiók beállításaiban.
+
+A kiszolgáló olyan gyakran ellenőrzi a hírcsatornáidat, ahogy azt a hírcsatornafiók **Szinkronizálási időköz** beállítása megadja, akkor is, ha a Meron sehol sincs megnyitva. Az új bejegyzésekről ugyanúgy kapsz értesítést, mint az új levelekről: lásd [Értesítés az új levelekről](#get-notified-of-new-mail). Ha egy hírcsatornafióknál nem kéred ezeket, kapcsold be a beállításaiban az **Értesítések némítása** lehetőséget. Ha a rendszergazda kikapcsolta a háttérműveleteket, a hírcsatornák ellenőrzése csak a Meron megnyitott állapotában történik meg.
+
+Ha nem látod az **RSS** lehetőséget a **Fiók hozzáadása** alatt, a kiszolgálón régebbi verzió fut, amely még nem tárol hírcsatornákat.
+
+</PostSection>
+
+<PostSection id="get-notified-of-new-mail">
+
 ## Értesítés az új levelekről
 
 ### Androidon
 
-A kiszolgáló leküldéses értesítést tud küldeni a telefonodra az új levelekről, így akkor is értesülsz róluk, ha a Meron nincs megnyitva, és az alkalmazásnak nem kell a háttérben ébren maradnia. A **Beállítások** › **Speciális** részen a **Kiszolgálói értesítések** mutatja az aktuális állapotot:
+A kiszolgáló leküldéses értesítést tud küldeni a telefonodra az új levelekről és a hírcsatornák új bejegyzéseiről, így akkor is értesülsz róluk, ha a Meron nincs megnyitva, és az alkalmazásnak nem kell a háttérben ébren maradnia. A **Beállítások** › **Speciális** részen a **Kiszolgálói értesítések** mutatja az aktuális állapotot:
 
 - **Leküldés ezen keresztül: …**: az értesítések be vannak kapcsolva, és a megnevezett alkalmazáson keresztül érkeznek.
 - **Telepítsen egy leküldéses értesítési alkalmazást (például az ntfy-t), hogy értesítést kapjon az új levelekről**: a telefon jelenleg nem tud leküldéses értesítéseket fogadni. A Meron legtöbb változata ezt magától megoldja a Google Play-szolgáltatásokon keresztül. Az F-Droid-változathoz, valamint a Google Play-szolgáltatások nélküli telefonokhoz egy [UnifiedPush](https://unifiedpush.org/users/distributors/)-alkalmazás szükséges, például az ntfy. Telepíts egyet, majd nyisd meg újra a Meront.
@@ -117,14 +129,12 @@ Ha a kiszolgáló kijelentkezteti az eszközödet, például mert megváltozott 
 
 A kiszolgálón lévő leveleknél ezek nem érhetők el:
 
-- **Küldés később**.
 - Titkosított e-mail (OpenPGP).
-- RSS-hírcsatornák.
 - Eszközök közötti szinkronizálás WebDAV-on vagy megosztott mappán keresztül. A kiszolgáló eleve összhangban tartja az eszközeidet.
-- Hozzáférés MI-eszközök számára (MCP).
 
 Van még néhány korlátozás:
 
+- A kiszolgáló csak nyilvános címekről kér le hírcsatornákat, hacsak a rendszergazdája nem engedélyezi a privát címeket.
 - Az androidos widgetek csak a telefonodon lévő postafiókokat fedik le.
 - Az alkalmazások nem tudnak önaláírt tanúsítványt használó kiszolgálóhoz kapcsolódni. Olyan címet használj, amelynek a tanúsítványát egy hitelesítésszolgáltató, például a Let's Encrypt állította ki.
 - A kiszolgálón hozzáadott Outlook-postafiókoknál nem jelenik meg profilkép.

@@ -54,11 +54,23 @@ Jeśli na Androidzie nie uda się dodać skrzynki zaraz po powrocie z przegląda
 
 <PostSection>
 
+## Obserwowanie kanałów RSS
+
+Serwer przechowuje też kanały RSS i Atom. Wybierz **Dodaj konto**, potem **RSS** i wpisz adres kanału. Kanały, foldery i informacje o tym, co już przeczytano, są takie same na każdym urządzeniu, na którym się zalogujesz. Aby przenieść kanały z innego czytnika, zaimportuj jego plik OPML w ustawieniach konta z kanałami.
+
+Serwer sprawdza kanały tak często, jak określa to **Częstotliwość synchronizacji** konta z kanałami, nawet gdy Meron nie jest nigdzie otwarty. O nowych wpisach dostajesz powiadomienia tak samo jak o nowej poczcie: zobacz [Powiadomienia o nowej poczcie](#get-notified-of-new-mail). Aby je wyłączyć dla konta z kanałami, włącz w jego ustawieniach **Wycisz powiadomienia**. Jeśli administrator wyłączył pracę w tle, kanały są sprawdzane tylko wtedy, gdy Meron jest otwarty.
+
+Jeśli w **Dodaj konto** nie widać **RSS**, na serwerze działa starsza wersja, która nie przechowuje jeszcze kanałów.
+
+</PostSection>
+
+<PostSection id="get-notified-of-new-mail">
+
 ## Powiadomienia o nowej poczcie
 
 ### Na Androidzie
 
-Serwer może wysyłać na telefon powiadomienia push o nowej poczcie, więc dowiesz się o niej nawet wtedy, gdy Meron nie jest otwarty, a aplikacja nie musi stale działać w tle. Bieżący stan pokazuje pozycja **Powiadomienia z serwera** w **Ustawienia** › **Zaawansowane**:
+Serwer może wysyłać na telefon powiadomienia push o nowej poczcie i nowych wpisach z kanałów, więc dowiesz się o nich nawet wtedy, gdy Meron nie jest otwarty, a aplikacja nie musi stale działać w tle. Bieżący stan pokazuje pozycja **Powiadomienia z serwera** w **Ustawienia** › **Zaawansowane**:
 
 - **Dostarczane przez …**: powiadomienia są włączone i przychodzą przez wskazaną aplikację.
 - **Zainstaluj aplikację push, np. ntfy, aby dostawać powiadomienia o nowej poczcie**: telefon nie ma jak odbierać powiadomień push. Większość wersji Meron sama odbiera je przez Usługi Google Play. Wersja z F-Droid oraz telefony bez Usług Google Play wymagają aplikacji [UnifiedPush](https://unifiedpush.org/users/distributors/), takiej jak ntfy. Zainstaluj ją, a potem ponownie otwórz Meron.
@@ -117,14 +129,12 @@ Jeśli serwer wyloguje Twoje urządzenie, na przykład dlatego, że hasło się 
 
 W przypadku poczty na serwerze niedostępne są:
 
-- **Wyślij później**.
 - Szyfrowana poczta (OpenPGP).
-- Kanały RSS.
 - Synchronizacja między urządzeniami przez WebDAV lub udostępniony folder. Serwer i tak dba o to, aby Twoje urządzenia miały te same dane.
-- Dostęp dla narzędzi AI (MCP).
 
 Jest też kilka innych ograniczeń:
 
+- Serwer pobiera kanały tylko z adresów publicznych, chyba że administrator zezwoli na prywatne.
 - Widżety na Androidzie obejmują tylko skrzynki na telefonie.
 - Aplikacje nie mogą połączyć się z serwerem, który ma certyfikat z podpisem własnym. Użyj adresu z certyfikatem wystawionym przez urząd certyfikacji, taki jak Let's Encrypt.
 - Skrzynki Outlook dodane na serwerze nie pokazują zdjęcia profilowego.

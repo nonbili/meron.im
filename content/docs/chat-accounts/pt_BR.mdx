@@ -1,0 +1,115 @@
+---
+title: "Adicionar uma conta de chat"
+summary: "Use o Telegram, o Signal e o Matrix ao lado dos seus e-mails: como entrar, o que cada serviço oferece e quando as notificações chegam."
+section: "Contas"
+order: 1
+---
+
+<PostSection>
+
+O Meron pode mostrar seus chats do Telegram, do Signal e do Matrix ao lado dos seus e-mails. Você precisa de uma conta existente, já que o Meron não consegue criar uma.
+
+Para adicionar uma conta de chat:
+
+- **No desktop:** escolha **Mais → Adicionar conta** na barra lateral ou na barra de título e abra a aba **Chat**.
+- **No Android e no iOS:** abra a gaveta de navegação, toque em **Adicionar** abaixo das suas contas, depois em **Adicionar conta** e abra a aba **Chat**.
+
+Em seguida, escolha um serviço e siga os passos abaixo.
+
+</PostSection>
+
+<PostSection id="telegram">
+
+## Entrar no Telegram
+
+1. No celular, abra o Telegram e vá em **Configurações → Dispositivos → Conectar Dispositivo**.
+2. Escaneie o código QR que o Meron mostra.
+3. Se você usa a verificação em duas etapas, digite a senha que definiu no Telegram. Ela não é o código de login.
+
+Para entrar sem escanear, escolha **Usar um número de telefone**. Digite seu número com o código do país e, depois, o código que o Telegram enviar.
+
+</PostSection>
+
+<PostSection id="signal">
+
+## Vincular o Signal
+
+O Meron entra na sua conta do Signal como dispositivo vinculado, então você precisa do Signal no celular.
+
+1. No celular, abra o Signal e vá em **Configurações → Dispositivos vinculados → Vincular novo dispositivo**.
+2. Escaneie o código QR que o Meron mostra.
+
+Se o Signal estiver no mesmo celular que o Meron, mostre o código na tela de outro dispositivo. Um celular não consegue escanear a própria tela.
+
+Só aparecem as mensagens posteriores à vinculação do Meron. O Signal pode desvincular um dispositivo que passe semanas desconectado, então abra o Meron de vez em quando.
+
+</PostSection>
+
+<PostSection id="matrix">
+
+## Entrar no Matrix
+
+1. Digite seu servidor (homeserver), como `matrix.org`, ou seu ID do Matrix completo, como `@ada:example.org`.
+2. Entre com sua senha ou pelo navegador, dependendo do que seu servidor oferecer.
+3. Digite sua chave de recuperação ou compare emojis com outro dispositivo em que você já tenha entrado. Isso verifica o Meron e desbloqueia as mensagens criptografadas mais antigas.
+
+Você pode escolher **Continuar sem ela** e verificar mais tarde, mas até lá as mensagens criptografadas mais antigas continuam bloqueadas.
+
+</PostSection>
+
+<PostSection id="features">
+
+## O que cada serviço oferece
+
+Com os três, você pode ler e enviar mensagens, responder, editar, reagir, encaminhar, mencionar pessoas, enviar arquivos, gravar mensagens de voz e pesquisar nas mensagens que o Meron baixou.
+
+- **Telegram:** carrega mensagens anteriores ao seu login. Comece um chat com um nome de usuário, número de telefone ou link `t.me` e envie arquivos de até 2 GB. Os chats do Telegram no Meron não têm criptografia de ponta a ponta.
+- **Signal:** sempre com criptografia de ponta a ponta. Comece um chat com um nome de usuário e envie arquivos de até 100 MB. Para fixar, arquivar ou silenciar chats, ou para sair de um grupo, use o celular.
+- **Matrix:** com criptografia de ponta a ponta nas salas em que ela está ativada. Carrega mensagens mais antigas, mas as criptografadas precisam das chaves. Comece um chat com um ID do Matrix ou um link. Seu servidor define o limite de tamanho dos arquivos.
+
+Chamadas, stories, envio de figurinhas e chats secretos do Telegram não estão disponíveis.
+
+</PostSection>
+
+<PostSection id="boards">
+
+## Chats em quadros e pastas inteligentes
+
+Você pode colocar chats ao lado dos seus e-mails:
+
+- **Em um quadro Kanban:** escolha **Adicionar coluna** e selecione todos os chats de uma conta ou um dos espaços do Matrix dela.
+- **Em uma [pasta inteligente](/docs/smart-folders):** selecione todos os chats, um espaço ou chats específicos ao adicioná-la ou editá-la. Eles são listados com seus e-mails, por data. Uma pasta inteligente com uma pesquisa lista só e-mails.
+
+</PostSection>
+
+<PostSection id="notifications">
+
+## Notificações
+
+- **Desktop:** as mensagens chegam enquanto o Meron está em execução, inclusive na bandeja do sistema.
+- **Android:** as mensagens chegam na hora enquanto o Meron está aberto ou **Push ao vivo** está ativado. Caso contrário, podem levar 15 minutos ou mais. Veja [sincronização em segundo plano](/docs/mobile-sync).
+- **iOS:** o Meron só se conecta aos chats enquanto está aberto e não avisa sobre novas mensagens de chat. Quando você o abre de novo, ele carrega o que você perdeu.
+
+Para silenciar uma conta ou impedir que ela se conecte, abra-a em **Configurações** e use **Silenciar notificações** ou **Pausar conta**.
+
+</PostSection>
+
+<PostSection id="privacy">
+
+## Privacidade
+
+O Meron se conecta diretamente a cada serviço e guarda suas mensagens em um banco de dados criptografado no seu dispositivo. Os anexos baixados são armazenados como arquivos.
+
+Se você usa um proxy no Meron, o Telegram e o Matrix passam por ele. **O Signal não**, e sempre se conecta diretamente.
+
+Em um [servidor Meron](/docs/meron-server), só há contas do Matrix, e apenas se o administrador tiver ativado o chat. A conta fica guardada no servidor, então quem o administra poderia ler as mensagens dela, inclusive as criptografadas.
+
+</PostSection>
+
+<PostSection id="sign-out">
+
+## Sair
+
+Abra a conta em **Configurações** e escolha **Sair**. Isso remove as mensagens dela do Meron. Elas continuam no serviço de chat.
+
+</PostSection>

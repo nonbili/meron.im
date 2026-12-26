@@ -54,11 +54,23 @@ Jika penambahan kotak surat gagal di Android tepat setelah Anda kembali dari bro
 
 <PostSection>
 
+## Mengikuti feed RSS
+
+Server juga menyimpan feed RSS dan Atom. Pilih **Tambah akun**, lalu **RSS**, dan masukkan alamat feed. Feed, folder, dan apa yang sudah Anda baca sama di setiap perangkat tempat Anda masuk. Untuk membawa feed dari pembaca lain, impor file OPML-nya di pengaturan akun feed.
+
+Server memeriksa feed Anda sesering yang ditentukan **Interval sinkronisasi** akun feed, bahkan saat Meron tidak terbuka di mana pun. Anda mendapat notifikasi item baru dengan cara yang sama seperti email baru: lihat [Mendapat notifikasi email baru](#get-notified-of-new-mail). Untuk menghentikannya bagi sebuah akun feed, aktifkan **Bisukan notifikasi** di pengaturannya. Jika administrator telah menonaktifkan pekerjaan di latar belakang, feed hanya diperiksa saat Meron terbuka.
+
+Jika Anda tidak melihat **RSS** di bawah **Tambah akun**, server menjalankan versi lama yang belum menyimpan feed.
+
+</PostSection>
+
+<PostSection id="get-notified-of-new-mail">
+
 ## Mendapat notifikasi email baru
 
 ### Di Android
 
-Server dapat mengirim push email baru ke ponsel Anda, sehingga Anda mendapat notifikasi meskipun Meron tidak terbuka, tanpa aplikasi harus terus aktif di latar belakang. Di **Pengaturan** › **Lanjutan**, **Notifikasi server** menunjukkan status saat ini:
+Server dapat mengirim push email baru dan item feed baru ke ponsel Anda, sehingga Anda mendapat notifikasi meskipun Meron tidak terbuka, tanpa aplikasi harus terus aktif di latar belakang. Di **Pengaturan** › **Lanjutan**, **Notifikasi server** menunjukkan status saat ini:
 
 - **Dikirim melalui …**: notifikasi aktif, melalui aplikasi yang disebutkan.
 - **Pasang aplikasi push, seperti ntfy, untuk mendapat notifikasi email baru**: ponsel tidak memiliki cara untuk menerima push. Sebagian besar build Meron mengirim push melalui layanan Google Play dengan sendirinya. Build F-Droid, dan ponsel tanpa layanan Google Play, memerlukan aplikasi [UnifiedPush](https://unifiedpush.org/users/distributors/) seperti ntfy. Pasang salah satunya, lalu buka Meron lagi.
@@ -117,14 +129,12 @@ Jika server mengeluarkan perangkat Anda, misalnya karena kata sandi Anda berubah
 
 Fitur-fitur ini belum tersedia untuk email di server:
 
-- **Kirim nanti**.
 - Email terenkripsi (OpenPGP).
-- Feed RSS.
 - Sinkronisasi antarperangkat melalui WebDAV atau folder bersama. Server sudah menjaga perangkat Anda tetap selaras.
-- Akses untuk alat AI (MCP).
 
 Ada beberapa batasan lain:
 
+- Server hanya mengambil feed dari alamat publik, kecuali administratornya mengizinkan alamat privat.
 - Widget Android hanya mencakup kotak surat di ponsel Anda.
 - Aplikasi tidak dapat terhubung ke server dengan sertifikat yang ditandatangani sendiri. Gunakan alamat dengan sertifikat dari otoritas seperti Let's Encrypt.
 - Kotak surat Outlook yang ditambahkan di server tidak menampilkan foto profil.

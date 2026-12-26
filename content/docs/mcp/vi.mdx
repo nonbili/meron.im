@@ -49,13 +49,15 @@ Mỗi trợ lý có định dạng cài đặt riêng, vì vậy hãy sao chép 
 
 Quyền đọc được bao gồm cho các tài khoản bạn chọn. Đọc một thư không đánh dấu thư đó là đã đọc. Mọi quyền khác đều tắt cho đến khi bạn bật:
 
-- **Sắp xếp** đánh dấu thư đã đọc hoặc chưa đọc, gắn sao, gắn thẻ, lưu trữ, di chuyển hoặc chuyển thư vào Thùng rác, trong từng tài khoản một. Chuyển vào Thùng rác không bao giờ xóa vĩnh viễn.
-- **Bản nháp** tạo thư nháp văn bản thuần mới và cập nhật chúng, để bạn xem lại và gửi trong Meron.
+- **Sắp xếp** đánh dấu thư đã đọc hoặc chưa đọc, gắn sao, gắn thẻ, lưu trữ, di chuyển hoặc chuyển thư vào Thùng rác, trong từng tài khoản một. Quyền này cũng tạo thư mục, nhưng không đổi tên hay xóa thư mục. Chuyển vào Thùng rác không bao giờ xóa vĩnh viễn.
+- **Bản nháp** tạo thư nháp mới và cập nhật chúng, để bạn xem lại và gửi trong Meron. Thư nháp có thể là văn bản thuần hoặc có định dạng, với tiêu đề, danh sách, liên kết và trích dẫn, nhưng không có hình ảnh hay bảng. Trợ lý có thể chạy lệnh hoặc gửi yêu cầu web cũng có thể đính kèm tệp, mỗi tệp tối đa 50 MB. Khi cập nhật thư nháp, các tệp đính kèm vẫn được giữ lại, trừ khi trợ lý được yêu cầu gỡ bỏ.
 - **Gửi** gửi email, thư trả lời và thư chuyển tiếp dạng văn bản thuần.
 - **Xóa vĩnh viễn** xóa các thư đã chọn hoặc dọn sạch Thùng rác, không qua Thùng rác.
 - **Quản lý tài khoản** hiển thị cài đặt của mọi tài khoản, thêm tài khoản IMAP/SMTP bằng mật khẩu, và thay đổi tên người gửi, bí danh, chữ ký cùng các tùy chọn tài khoản khác, kể cả tạm dừng đồng bộ. Quyền này không cấp quyền truy cập thư.
 - **Quản lý cài đặt ứng dụng** đọc và thay đổi các tùy chọn được hỗ trợ trên toàn ứng dụng, chẳng hạn chữ ký mặc định. Quyền này không cấp quyền truy cập thư.
 - **Quản lý quy tắc thư** liệt kê, tạo, chỉnh sửa, thử và chạy [quy tắc thư](/docs/mail-rules). Xem [Quy tắc thư](#mail-rules) bên dưới trước khi bật.
+
+Với **Bản nháp** hoặc **Gửi**, trợ lý có thể viết thư từ địa chỉ của chính tài khoản hoặc bất kỳ bí danh nào của tài khoản, nhưng không từ địa chỉ nào khác. Trợ lý cũng có thể kết thúc thư bằng bất kỳ chữ ký nào của tài khoản.
 
 **Quản lý tài khoản**, **Quản lý cài đặt ứng dụng** và **Quản lý quy tắc thư** áp dụng cho toàn bộ ứng dụng, nên bạn có thể bật chúng mà không cần chọn tài khoản nào. Những thay đổi thực hiện qua các quyền này có hiệu lực ngay, không cần hỏi. Tài khoản mới do trợ lý tạo không được thêm vào danh sách tài khoản đã chọn của nó, trừ khi nó có **Tất cả tài khoản, bao gồm tài khoản trong tương lai**. Meron không bao giờ trả về mật khẩu hay thông tin xác thực khác.
 
@@ -69,7 +71,7 @@ Quyền đọc được bao gồm cho các tài khoản bạn chọn. Đọc m�
 
 Với **Gửi** và **Xóa vĩnh viễn**, chọn **Hỏi mỗi lần** hoặc **Cho phép mà không hỏi**.
 
-Với **Hỏi mỗi lần**, Meron hiển thị từng yêu cầu trong một hộp thoại: người nhận, tiêu đề và nội dung của thư, hoặc chính xác những thư sẽ bị xóa. Chỉ bạn mới có thể phê duyệt ở đó. Trợ lý thì không. Yêu cầu bạn không trả lời sẽ hết hạn sau năm phút. Thư trả lời cho thư được mã hóa sẽ được gửi với mã hóa đầu cuối, và chỉ khi mọi người nhận đều có khóa.
+Với **Hỏi mỗi lần**, Meron hiển thị từng yêu cầu trong một hộp thoại: người nhận, tiêu đề và nội dung của thư, cùng bí danh dùng để gửi nếu trợ lý đã chọn, hoặc chính xác những thư sẽ bị xóa. Chỉ bạn mới có thể phê duyệt ở đó. Trợ lý thì không. Yêu cầu bạn không trả lời sẽ hết hạn sau năm phút. Thư trả lời cho thư được mã hóa sẽ được gửi với mã hóa đầu cuối, và chỉ khi mọi người nhận đều có khóa.
 
 Trợ lý chạy một [quy tắc thư](#mail-rules) trên thư hiện có cũng hỏi theo cách tương tự.
 

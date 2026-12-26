@@ -54,11 +54,23 @@ Android'de tarayıcıdan döndükten hemen sonra posta kutusu eklenemezse **Hesa
 
 <PostSection>
 
+## RSS akışlarını takip edin
+
+Sunucu RSS ve Atom akışlarını da saklar. **Hesap ekle**, ardından **RSS** seçeneğini belirleyin ve akışın adresini girin. Akışlarınız, klasörleriniz ve okuduklarınız, oturum açtığınız her cihazda aynıdır. Başka bir okuyucudaki akışları getirmek için onun OPML dosyasını akış hesabının ayarlarından içe aktarın.
+
+Sunucu, Meron hiçbir yerde açık olmasa bile akışlarınızı akış hesabının **Senkronizasyon Sıklığı** ayarında belirtilen sıklıkta denetler. Yeni öğelerden, yeni e-postalarda olduğu gibi haberdar olursunuz: [Yeni e-postalardan haberdar olun](#get-notified-of-new-mail) bölümüne bakın. Bir akış hesabı için bildirimleri durdurmak üzere hesabın ayarlarında **Bildirimleri sessize al** seçeneğini açın. Yönetici arka plan çalışmasını kapattıysa akışlar yalnızca Meron açıkken denetlenir.
+
+**Hesap ekle** altında **RSS** görünmüyorsa sunucu, henüz akış saklamayan daha eski bir sürümü çalıştırıyordur.
+
+</PostSection>
+
+<PostSection id="get-notified-of-new-mail">
+
 ## Yeni e-postalardan haberdar olun
 
 ### Android'de
 
-Sunucu, yeni e-postaları telefonunuza anlık bildirim olarak iletebilir; böylece Meron açık değilken bile, uygulamanın arka planda uyanık kalmasına gerek olmadan haberdar olursunuz. **Ayarlar** › **Gelişmiş** bölümündeki **Sunucu bildirimleri** güncel durumu gösterir:
+Sunucu, yeni e-postaları ve yeni akış öğelerini telefonunuza anlık bildirim olarak iletebilir; böylece Meron açık değilken bile, uygulamanın arka planda uyanık kalmasına gerek olmadan haberdar olursunuz. **Ayarlar** › **Gelişmiş** bölümündeki **Sunucu bildirimleri** güncel durumu gösterir:
 
 - **… üzerinden iletiliyor**: Bildirimler, adı belirtilen uygulama üzerinden açıktır.
 - **Yeni postalardan haberdar olmak için ntfy gibi bir anlık bildirim uygulaması yükleyin**: Telefonun anlık bildirim almasının bir yolu yoktur. Meron'un çoğu derlemesi, anlık bildirimleri Google Play Hizmetleri üzerinden kendiliğinden alır. F-Droid derlemesi ve Google Play Hizmetleri olmayan telefonlar için ntfy gibi bir [UnifiedPush](https://unifiedpush.org/users/distributors/) uygulaması gerekir. Bir tane yükleyin, ardından Meron'u yeniden açın.
@@ -117,14 +129,12 @@ Sunucu, örneğin şifreniz değiştiği veya yönetici hesabınızı kaldırdı
 
 Aşağıdakiler sunucudaki e-postalar için kullanılamaz:
 
-- **Daha sonra gönder**.
 - Şifreli e-posta (OpenPGP).
-- RSS akışları.
 - WebDAV veya paylaşılan bir klasör üzerinden cihazlar arasında senkronizasyon. Sunucu zaten cihazlarınızı eşit durumda tutar.
-- Yapay zekâ araçları için erişim (MCP).
 
 Birkaç sınırlama daha vardır:
 
+- Yöneticisi özel adreslere izin vermedikçe sunucu, akışları yalnızca herkese açık adreslerden alır.
 - Android widget'ları yalnızca telefonunuzdaki posta kutularını kapsar.
 - Uygulamalar, kendinden imzalı sertifika kullanan bir sunucuya bağlanamaz. Let's Encrypt gibi bir otoriteden alınmış sertifikası olan bir adres kullanın.
 - Sunucuya eklenen Outlook posta kutularında profil resmi görünmez.

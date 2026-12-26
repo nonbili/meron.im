@@ -49,13 +49,15 @@ Igal abilisel on oma seadete vorming, seega kopeeri aadress ja päis `Authorizat
 
 Lugemine on valitud kontode puhul kaasas. Kirja lugemine ei märgi seda loetuks. Kõik muud õigused on välja lülitatud, kuni sa need sisse lülitad:
 
-- **Korrastamine** märgib kirju loetuks või lugemata, tähistab tärniga, sildistab, arhiveerib, teisaldab või viskab Prügikasti, korraga ühe konto piires. Prügikasti viskamine ei kustuta kunagi jäädavalt.
-- **Mustandid** loob uusi lihttekstis mustandeid ja uuendab neid, et saaksid need Meronis üle vaadata ja saata.
+- **Korrastamine** märgib kirju loetuks või lugemata, tähistab tärniga, sildistab, arhiveerib, teisaldab või viskab Prügikasti, korraga ühe konto piires. Samuti loob see kaustu, kuid ei nimeta neid ümber ega kustuta neid. Prügikasti viskamine ei kustuta kunagi jäädavalt.
+- **Mustandid** loob uusi mustandeid ja uuendab neid, et saaksid need Meronis üle vaadata ja saata. Mustandid võivad olla lihttekstina või vormindatud, pealkirjade, loendite, linkide ja tsitaatidega, kuid mitte piltide ega tabelitega. Abiline, kes saab käske käivitada või veebipäringuid teha, saab lisada ka faile, igaüks kuni 50 MB. Mustandi uuendamisel jäävad selle manused alles, kui abilisel ei paluta neid eemaldada.
 - **Saatmine** saadab lihttekstis kirju, vastuseid ja edastusi.
 - **Kustuta jäädavalt** kustutab valitud kirjad või tühjendab Prügikasti, Prügikastist mööda minnes.
 - **Kontode haldamine** näitab kõigi kontode seadeid, lisab parooliga IMAP/SMTP-kontosid ning muudab saatjanimesid, aliaseid, allkirju ja muid konto eelistusi, sealhulgas sünkroonimise peatamist. See ei anna juurdepääsu kirjadele.
 - **Rakenduse seadete haldamine** loeb ja muudab toetatud kogu rakendust puudutavaid eelistusi, näiteks vaikimisi allkirja. See ei anna juurdepääsu kirjadele.
 - **Halda meilireegleid** loetleb, loob, muudab, testib ja käivitab [e-posti reegleid](/docs/mail-rules). Enne selle sisselülitamist loe allpool jaotist [E-posti reeglid](#mail-rules).
+
+Õigusega **Mustandid** või **Saatmine** saab abiline kirjutada konto enda aadressilt või mis tahes selle aliaselt, kuid mitte üheltki teiselt aadressilt. Samuti saab ta lõpetada kirja konto mis tahes allkirjaga.
 
 **Kontode haldamine**, **Rakenduse seadete haldamine** ja **Halda meilireegleid** kehtivad kogu rakendusele, nii et saad need sisse lülitada ilma ühtegi kontot valimata. Nendega tehtud muudatused jõustuvad kohe, ilma küsimata. Abilise loodud uusi kontosid ei lisata selle valitud kontode hulka, välja arvatud juhul, kui sellel on **Kõik kontod, sealhulgas tulevased kontod**. Meron ei tagasta kunagi paroole ega muid mandaate.
 
@@ -69,7 +71,7 @@ Abilise õiguste muutmiseks vali **Muuda kliendi juurdepääsu**. Muudatused oot
 
 Õiguste **Saatmine** ja **Kustuta jäädavalt** jaoks vali **Küsi iga kord** või **Luba küsimata**.
 
-Valikuga **Küsi iga kord** näitab Meron iga taotlust dialoogis: kirja saajaid, teemat ja sisu või täpselt neid kirju, mis kustutatakse. Seal saad selle kinnitada ainult sina, mitte abiline. Vastamata taotlused aeguvad viie minuti pärast. Vastused krüpteeritud kirjadele saadetakse otspunktkrüpteerituna ja ainult siis, kui igal saajal on võti.
+Valikuga **Küsi iga kord** näitab Meron iga taotlust dialoogis: kirja saajaid, teemat ja sisu ning aliast, millelt see saadetakse, kui abiline selle valis, või täpselt neid kirju, mis kustutatakse. Seal saad selle kinnitada ainult sina, mitte abiline. Vastamata taotlused aeguvad viie minuti pärast. Vastused krüpteeritud kirjadele saadetakse otspunktkrüpteerituna ja ainult siis, kui igal saajal on võti.
 
 Abiline, mis käivitab [e-posti reeglit](#mail-rules) olemasolevatel kirjadel, küsib samamoodi.
 

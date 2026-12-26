@@ -49,13 +49,15 @@ Minden asszisztensnek saját beállításformátuma van, ezért a címet és az 
 
 A kiválasztott fiókokhoz az olvasás alapból jár. Egy üzenet elolvasása nem jelöli meg olvasottként. Minden más jogosultság ki van kapcsolva, amíg be nem kapcsolod:
 
-- A **Rendszerezés** olvasottként vagy olvasatlanként jelöli meg, csillagozza, címkézi, archiválja, áthelyezi vagy a Kukába helyezi az üzeneteket, egyszerre egy fiókon belül. A Kukába helyezés soha nem töröl véglegesen.
-- A **Piszkozatok** új, egyszerű szöveges piszkozatokat hoz létre és frissít, hogy átnézhesd és elküldhesd őket a Meronban.
+- A **Rendszerezés** olvasottként vagy olvasatlanként jelöli meg, csillagozza, címkézi, archiválja, áthelyezi vagy a Kukába helyezi az üzeneteket, egyszerre egy fiókon belül. Mappákat is létrehoz, de nem nevezi át és nem törli őket. A Kukába helyezés soha nem töröl véglegesen.
+- A **Piszkozatok** új piszkozatokat hoz létre és frissít, hogy átnézhesd és elküldhesd őket a Meronban. A piszkozatok lehetnek egyszerű szövegesek vagy formázottak, címsorokkal, listákkal, hivatkozásokkal és idézetekkel, de képek és táblázatok nélkül. Az az asszisztens, amely parancsokat tud futtatni vagy webes kéréseket tud küldeni, fájlokat is csatolhat, egyenként legfeljebb 50 MB méretben. Egy piszkozat frissítésekor a mellékletei megmaradnak, hacsak az asszisztenst meg nem kérik az eltávolításukra.
 - A **Küldés** egyszerű szöveges e-maileket, válaszokat és továbbításokat küld.
 - A **Végleges törlés** törli a kijelölt üzeneteket vagy kiüríti a Kukát, a Kuka megkerülésével.
 - A **Fiókok kezelése** megjeleníti az összes fiók beállításait, jelszóval hozzáad IMAP/SMTP-fiókokat, és módosítja a feladóneveket, álneveket, aláírásokat és más fiókbeállításokat, beleértve a szinkronizálás szüneteltetését is. Nem ad hozzáférést az üzenetekhez.
 - Az **Alkalmazásbeállítások kezelése** olvassa és módosítja a támogatott, az egész alkalmazásra vonatkozó beállításokat, például az alapértelmezett aláírást. Nem ad hozzáférést az üzenetekhez.
 - A **Levelezési szabályok kezelése** listázza, létrehozza, szerkeszti, teszteli és futtatja a [levelezési szabályokat](/docs/mail-rules). Mielőtt bekapcsolod, olvasd el lent a [Levelezési szabályok](#mail-rules) részt.
+
+A **Piszkozatok** vagy a **Küldés** jogosultsággal egy asszisztens a fiók saját címéről vagy bármelyik álnevéről írhat, más címről nem. Az üzenetet a fiók bármelyik aláírásával le is zárhatja.
 
 A **Fiókok kezelése**, az **Alkalmazásbeállítások kezelése** és a **Levelezési szabályok kezelése** az egész alkalmazásra vonatkozik, így fiókok kiválasztása nélkül is bekapcsolhatod őket. Az ezekkel végzett módosítások azonnal, rákérdezés nélkül életbe lépnek. Az asszisztens által létrehozott új fiókok nem kerülnek be a kiválasztott fiókjai közé, hacsak nem rendelkezik az **Összes fiók, beleértve a jövőbeli fiókokat is** beállítással. A Meron soha nem ad vissza jelszavakat vagy más hitelesítő adatokat.
 
@@ -69,7 +71,7 @@ Ha módosítani szeretnéd, mit tehet egy asszisztens, válaszd a **Kliens hozz�
 
 A **Küldés** és a **Végleges törlés** esetén válaszd a **Rákérdezés mindig** vagy az **Engedélyezés rákérdezés nélkül** lehetőséget.
 
-A **Rákérdezés mindig** beállításnál a Meron minden kérést egy párbeszédablakban mutat meg: az üzenet címzettjeit, tárgyát és szövegtörzsét, vagy a pontosan törlendő üzeneteket. Ott csak te hagyhatod jóvá, az asszisztens nem. A megválaszolatlan kérések öt perc után lejárnak. A titkosított levelekre adott válaszok végpontok közötti titkosítással mennek ki, és csak akkor, ha minden címzettnek van kulcsa.
+A **Rákérdezés mindig** beállításnál a Meron minden kérést egy párbeszédablakban mutat meg: az üzenet címzettjeit, tárgyát és szövegtörzsét, valamint a küldő álnevet, ha az asszisztens választott egyet, vagy a pontosan törlendő üzeneteket. Ott csak te hagyhatod jóvá, az asszisztens nem. A megválaszolatlan kérések öt perc után lejárnak. A titkosított levelekre adott válaszok végpontok közötti titkosítással mennek ki, és csak akkor, ha minden címzettnek van kulcsa.
 
 Az az asszisztens, amely meglévő leveleken futtat egy [levelezési szabályt](#mail-rules), ugyanígy kér jóváhagyást.
 

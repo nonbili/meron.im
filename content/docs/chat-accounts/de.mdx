@@ -1,0 +1,115 @@
+---
+title: "Ein Chat-Konto hinzufügen"
+summary: "Nutzen Sie Telegram, Signal und Matrix neben Ihren E-Mails: wie Sie sich anmelden, was jeder Dienst unterstützt und wann Benachrichtigungen ankommen."
+section: "Konten"
+order: 1
+---
+
+<PostSection>
+
+Meron kann Ihre Chats aus Telegram, Signal und Matrix neben Ihren E-Mails anzeigen. Sie brauchen ein bestehendes Konto, denn Meron kann keines erstellen.
+
+So fügen Sie ein Chat-Konto hinzu:
+
+- **Auf dem Desktop:** Wählen Sie in der Seitenleiste oder Titelleiste **Mehr → Konto hinzufügen** und öffnen Sie dann den Tab **Chat**.
+- **Unter Android und iOS:** Öffnen Sie das Navigationsmenü, tippen Sie unter Ihren Konten auf **Hinzufügen**, dann auf **Konto hinzufügen** und öffnen Sie den Tab **Chat**.
+
+Wählen Sie anschließend einen Dienst und folgen Sie den Schritten unten.
+
+</PostSection>
+
+<PostSection id="telegram">
+
+## Bei Telegram anmelden
+
+1. Öffnen Sie Telegram auf Ihrem Telefon und gehen Sie zu **Einstellungen → Geräte → Gerät hinzufügen**.
+2. Scannen Sie den QR-Code, den Meron anzeigt.
+3. Wenn Sie die zweistufige Bestätigung verwenden, geben Sie das Passwort ein, das Sie in Telegram festgelegt haben. Das ist nicht der Anmeldecode.
+
+Um sich ohne Scannen anzumelden, wählen Sie **Telefonnummer verwenden**. Geben Sie Ihre Nummer mit Landesvorwahl ein und danach den Code, den Telegram Ihnen sendet.
+
+</PostSection>
+
+<PostSection id="signal">
+
+## Signal koppeln
+
+Meron wird als gekoppeltes Gerät mit Ihrem Signal-Konto verbunden. Sie brauchen daher Signal auf Ihrem Telefon.
+
+1. Öffnen Sie Signal auf Ihrem Telefon und gehen Sie zu **Einstellungen → Gekoppelte Geräte → Neues Gerät koppeln**.
+2. Scannen Sie den QR-Code, den Meron anzeigt.
+
+Wenn Signal auf demselben Telefon wie Meron ist, zeigen Sie den Code auf dem Bildschirm eines anderen Geräts an. Ein Telefon kann seinen eigenen Bildschirm nicht scannen.
+
+Es erscheinen nur Nachrichten, die nach dem Koppeln von Meron eintreffen. Signal kann Geräte entkoppeln, die wochenlang nicht verbunden sind. Öffnen Sie Meron deshalb ab und zu.
+
+</PostSection>
+
+<PostSection id="matrix">
+
+## Bei Matrix anmelden
+
+1. Geben Sie Ihren Homeserver ein, etwa `matrix.org`, oder Ihre vollständige Matrix-ID, etwa `@ada:example.org`.
+2. Melden Sie sich mit Ihrem Passwort oder im Browser an, je nachdem, was Ihr Server anbietet.
+3. Geben Sie Ihren Wiederherstellungsschlüssel ein oder vergleichen Sie Emojis mit einem anderen Gerät, auf dem Sie angemeldet sind. Damit wird Meron verifiziert und ältere verschlüsselte Nachrichten werden entsperrt.
+
+Sie können **Ohne fortfahren** wählen und später verifizieren, aber ältere verschlüsselte Nachrichten bleiben bis dahin gesperrt.
+
+</PostSection>
+
+<PostSection id="features">
+
+## Was jeder Dienst unterstützt
+
+Bei allen dreien können Sie Nachrichten lesen und senden, antworten, bearbeiten, reagieren, weiterleiten, Personen erwähnen, Dateien senden, Sprachnachrichten aufnehmen und Nachrichten durchsuchen, die Meron heruntergeladen hat.
+
+- **Telegram:** Lädt auch ältere Nachrichten aus der Zeit vor Ihrer Anmeldung. Beginnen Sie einen Chat mit einem Benutzernamen, einer Telefonnummer oder einem `t.me`-Link und senden Sie Dateien bis 2 GB. Telegram-Chats in Meron sind nicht Ende-zu-Ende-verschlüsselt.
+- **Signal:** Immer Ende-zu-Ende-verschlüsselt. Beginnen Sie einen Chat mit einem Benutzernamen und senden Sie Dateien bis 100 MB. Um Chats anzuheften, zu archivieren oder stummzuschalten oder eine Gruppe zu verlassen, verwenden Sie Ihr Telefon.
+- **Matrix:** Ende-zu-Ende-verschlüsselt in Räumen, in denen die Verschlüsselung eingeschaltet ist. Lädt ältere Nachrichten, für verschlüsselte werden jedoch die Schlüssel benötigt. Beginnen Sie einen Chat mit einer Matrix-ID oder einem Link. Ihr Server legt die maximale Dateigröße fest.
+
+Anrufe, Storys, das Senden von Stickern und geheime Chats in Telegram werden nicht unterstützt.
+
+</PostSection>
+
+<PostSection id="boards">
+
+## Chats auf Boards und in intelligenten Ordnern
+
+Sie können Chats neben Ihren E-Mails anordnen:
+
+- **Auf einem Kanban-Board:** Wählen Sie **Spalte hinzufügen** und dann alle Chats eines Kontos oder einen seiner Matrix-Spaces.
+- **In einem [intelligenten Ordner](/docs/smart-folders):** Wählen Sie beim Hinzufügen oder Bearbeiten alle Chats, einen Space oder einzelne Chats aus. Sie werden zusammen mit Ihren E-Mails nach Datum aufgelistet. Ein intelligenter Ordner mit einer Suche listet nur E-Mails auf.
+
+</PostSection>
+
+<PostSection id="notifications">
+
+## Benachrichtigungen
+
+- **Desktop:** Nachrichten kommen an, solange Meron läuft, auch im Infobereich.
+- **Android:** Nachrichten kommen sofort an, solange Meron geöffnet oder **Live-Push** eingeschaltet ist. Andernfalls kann es 15 Minuten oder länger dauern. Siehe [Hintergrundsynchronisierung](/docs/mobile-sync).
+- **iOS:** Meron verbindet sich nur mit Chats, solange es geöffnet ist, und benachrichtigt Sie nicht über neue Chat-Nachrichten. Was Sie verpasst haben, wird beim nächsten Öffnen geladen.
+
+Um ein Konto stummzuschalten oder seine Verbindung zu unterbinden, öffnen Sie es in den **Einstellungen** und verwenden Sie **Benachrichtigungen stummschalten** oder **Konto pausieren**.
+
+</PostSection>
+
+<PostSection id="privacy">
+
+## Datenschutz
+
+Meron verbindet sich direkt mit jedem Dienst und speichert Ihre Nachrichten in einer verschlüsselten Datenbank auf Ihrem Gerät. Heruntergeladene Anhänge werden als Dateien gespeichert.
+
+Wenn Sie in Meron einen Proxy verwenden, laufen Telegram und Matrix darüber. **Signal nicht**: Es verbindet sich immer direkt.
+
+Auf einem [Meron-Server](/docs/meron-server) sind nur Matrix-Konten verfügbar, und nur, wenn der Administrator Chats eingeschaltet hat. Das Konto wird auf dem Server gespeichert. Wer ihn betreibt, könnte also dessen Nachrichten lesen, auch verschlüsselte.
+
+</PostSection>
+
+<PostSection id="sign-out">
+
+## Abmelden
+
+Öffnen Sie das Konto in den **Einstellungen** und wählen Sie **Abmelden**. Dadurch werden seine Nachrichten aus Meron entfernt. Im Chat-Dienst bleiben sie erhalten.
+
+</PostSection>

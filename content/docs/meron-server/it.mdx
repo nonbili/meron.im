@@ -54,11 +54,23 @@ Se su Android l'aggiunta della casella non riesce subito dopo il ritorno dal bro
 
 <PostSection>
 
+## Seguire feed RSS
+
+Un server conserva anche i feed RSS e Atom. Scegli **Aggiungi account**, poi **RSS**, e inserisci l'indirizzo di un feed. I tuoi feed, le cartelle e ciò che hai letto sono uguali su ogni dispositivo da cui accedi. Per portare i feed da un altro lettore, importa il suo file OPML nelle impostazioni dell'account dei feed.
+
+Il server controlla i tuoi feed con la frequenza indicata da **Intervallo di sincronizzazione** dell'account dei feed, anche quando Meron non è aperto da nessuna parte. Ricevi gli avvisi dei nuovi elementi come quelli della nuova posta: vedi [Ricevi avvisi di nuova posta](#get-notified-of-new-mail). Per non riceverli più per un account di feed, attiva **Disattiva notifiche** nelle sue impostazioni. Se l'amministratore ha disattivato le attività in background, i feed vengono controllati solo mentre Meron è aperto.
+
+Se non vedi **RSS** in **Aggiungi account**, il server usa una versione precedente che non conserva ancora i feed.
+
+</PostSection>
+
+<PostSection id="get-notified-of-new-mail">
+
 ## Ricevi avvisi di nuova posta
 
 ### Su Android
 
-Un server può inviare la nuova posta al tuo telefono tramite notifiche push, così ricevi gli avvisi anche quando Meron non è aperto, senza che l'app resti attiva in background. In **Impostazioni** › **Avanzate**, **Notifiche del server** mostra la situazione:
+Un server può inviare la nuova posta e i nuovi elementi dei feed al tuo telefono tramite notifiche push, così ricevi gli avvisi anche quando Meron non è aperto, senza che l'app resti attiva in background. In **Impostazioni** › **Avanzate**, **Notifiche del server** mostra la situazione:
 
 - **Recapitate tramite …**: le notifiche sono attive, tramite l'app indicata.
 - **Installa un'app di push, come ntfy, per ricevere avvisi di nuova posta**: il telefono non ha modo di ricevere notifiche push. La maggior parte delle versioni di Meron usa da sé Google Play Services a questo scopo. La versione F-Droid e i telefoni senza Google Play Services richiedono un'app [UnifiedPush](https://unifiedpush.org/users/distributors/) come ntfy. Installane una, poi apri di nuovo Meron.
@@ -117,14 +129,12 @@ Se il server disconnette il tuo dispositivo, ad esempio perché la tua password 
 
 Queste funzioni non sono disponibili per la posta su un server:
 
-- **Invia più tardi**.
 - E-mail crittografate (OpenPGP).
-- Feed RSS.
 - Sincronizzazione tra dispositivi tramite WebDAV o una cartella condivisa. Il server mantiene già allineati i tuoi dispositivi.
-- Accesso per gli strumenti di IA (MCP).
 
 Ci sono alcuni altri limiti:
 
+- Un server recupera i feed solo da indirizzi pubblici, a meno che l'amministratore non consenta quelli privati.
 - I widget Android riguardano solo le caselle sul tuo telefono.
 - Le app non possono connettersi a un server con un certificato autofirmato. Usa un indirizzo con un certificato di un'autorità come Let's Encrypt.
 - Le caselle Outlook aggiunte su un server non mostrano l'immagine del profilo.

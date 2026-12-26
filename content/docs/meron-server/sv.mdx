@@ -54,11 +54,23 @@ Om det inte går att lägga till brevlådan på Android precis när du har kommi
 
 <PostSection>
 
+## Följ RSS-flöden
+
+En server sparar även RSS- och Atom-flöden. Välj **Lägg till konto**, sedan **RSS**, och ange adressen till ett flöde. Dina flöden, mappar och vad du har läst är desamma på alla enheter där du loggar in. Om du vill ta med flöden från en annan läsare importerar du dess OPML-fil i flödeskontots inställningar.
+
+Servern kontrollerar dina flöden så ofta som flödeskontots **Synkroniseringsintervall** anger, även när Meron inte är öppet någonstans. Du får aviseringar om nya inlägg på samma sätt som om ny e-post: se [Få aviseringar om ny e-post](#get-notified-of-new-mail). Om du inte vill ha dem för ett flödeskonto slår du på **Stäng av aviseringar** i dess inställningar. Om administratören har stängt av bakgrundsarbete kontrolleras flöden bara medan Meron är öppet.
+
+Om du inte ser **RSS** under **Lägg till konto** kör servern en äldre version som ännu inte sparar flöden.
+
+</PostSection>
+
+<PostSection id="get-notified-of-new-mail">
+
 ## Få aviseringar om ny e-post
 
 ### På Android
 
-En server kan skicka push-aviseringar om ny e-post till din telefon, så att du får veta det även när Meron inte är öppet, utan att appen behöver vara aktiv i bakgrunden. I **Inställningar** › **Avancerat** visar **Serveraviseringar** hur det ligger till:
+En server kan skicka push-aviseringar om ny e-post och nya flödesinlägg till din telefon, så att du får veta det även när Meron inte är öppet, utan att appen behöver vara aktiv i bakgrunden. I **Inställningar** › **Avancerat** visar **Serveraviseringar** hur det ligger till:
 
 - **Levereras via …**: aviseringar är på och kommer via appen som anges.
 - **Installera en push-app, till exempel ntfy, för att få aviseringar om ny e-post**: telefonen har inget sätt att ta emot push-aviseringar. De flesta byggen av Meron använder Google Play-tjänster för detta utan att du behöver göra något. F-Droid-bygget och telefoner utan Google Play-tjänster behöver en [UnifiedPush](https://unifiedpush.org/users/distributors/)-app, till exempel ntfy. Installera en och öppna sedan Meron igen.
@@ -117,14 +129,12 @@ Om servern loggar ut din enhet, till exempel för att ditt lösenord har ändrat
 
 Det här är inte tillgängligt för e-post på en server:
 
-- **Skicka senare**.
 - Krypterad e-post (OpenPGP).
-- RSS-flöden.
 - Synkronisering mellan enheter via WebDAV eller en delad mapp. Servern håller redan dina enheter i fas.
-- Åtkomst för AI-verktyg (MCP).
 
 Det finns några andra begränsningar:
 
+- En server hämtar bara flöden från offentliga adresser, om inte dess administratör tillåter privata.
 - Android-widgetar omfattar bara brevlådorna på din telefon.
 - Apparna kan inte ansluta till en server med ett självsignerat certifikat. Använd en adress med ett certifikat från en certifikatutfärdare som Let’s Encrypt.
 - Outlook-brevlådor som har lagts till på en server visar ingen profilbild.

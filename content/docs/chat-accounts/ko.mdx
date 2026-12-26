@@ -1,0 +1,115 @@
+---
+title: "채팅 계정 추가하기"
+summary: "Telegram, Signal, Matrix를 메일과 나란히 사용하세요. 로그인 방법, 서비스별 지원 기능, 알림이 도착하는 시점을 알아봅니다."
+section: "계정"
+order: 1
+---
+
+<PostSection>
+
+Meron은 Telegram, Signal, Matrix 채팅을 메일과 나란히 보여 줄 수 있습니다. Meron에서는 계정을 만들 수 없으므로 기존 계정이 필요합니다.
+
+채팅 계정을 추가하려면:
+
+- <Strong>데스크톱:</Strong> 사이드바나 제목 표시줄에서 <Strong>더 보기 → 계정 추가</Strong>를 선택한 다음 <Strong>채팅</Strong> 탭을 여세요.
+- <Strong>Android 및 iOS:</Strong> 탐색 서랍을 열고 계정 아래의 <Strong>추가</Strong>를 탭한 다음, <Strong>계정 추가</Strong>를 탭하고 <Strong>채팅</Strong> 탭을 여세요.
+
+그런 다음 서비스를 선택하고 아래 단계를 따르세요.
+
+</PostSection>
+
+<PostSection id="telegram">
+
+## Telegram에 로그인하기
+
+1. 휴대전화에서 Telegram을 열고 <Strong>설정 → 기기 → 기기 추가</Strong>로 이동하세요.
+2. Meron에 표시된 QR 코드를 스캔하세요.
+3. 2단계 인증을 사용한다면 Telegram에서 설정한 비밀번호를 입력하세요. 로그인 코드가 아닙니다.
+
+스캔하지 않고 로그인하려면 <Strong>전화번호 사용</Strong>을 선택하세요. 국가 번호와 함께 전화번호를 입력한 다음, Telegram이 보낸 코드를 입력하세요.
+
+</PostSection>
+
+<PostSection id="signal">
+
+## Signal 연동하기
+
+Meron은 연동 기기로 Signal 계정에 연결되므로, 휴대전화에 Signal이 있어야 합니다.
+
+1. 휴대전화에서 Signal을 열고 <Strong>설정 → 연동 기기 → 새 기기 연동</Strong>으로 이동하세요.
+2. Meron에 표시된 QR 코드를 스캔하세요.
+
+Signal이 Meron과 같은 휴대전화에 있다면 다른 기기의 화면에 코드를 표시하세요. 휴대전화는 자기 화면을 스캔할 수 없습니다.
+
+Meron을 연동한 이후의 메시지만 표시됩니다. Signal은 몇 주 동안 연결되지 않은 기기의 연동을 해제할 수 있으므로 가끔 Meron을 열어 주세요.
+
+</PostSection>
+
+<PostSection id="matrix">
+
+## Matrix에 로그인하기
+
+1. `matrix.org` 같은 홈서버나 `@ada:example.org` 같은 전체 Matrix ID를 입력하세요.
+2. 서버가 제공하는 방식에 따라 비밀번호로 또는 브라우저에서 로그인하세요.
+3. 복구 키를 입력하거나, 로그인되어 있는 다른 기기와 이모지를 비교하세요. 그러면 Meron이 인증되고 이전의 암호화된 메시지가 잠금 해제됩니다.
+
+<Strong>입력하지 않고 계속</Strong>을 선택하고 나중에 인증할 수도 있지만, 그때까지 이전의 암호화된 메시지는 잠겨 있습니다.
+
+</PostSection>
+
+<PostSection id="features">
+
+## 서비스별 지원 기능
+
+세 서비스 모두에서 메시지를 읽고 보내기, 답장, 편집, 반응, 전달, 멘션, 파일 보내기, 음성 메시지 녹음, Meron이 다운로드한 메시지 검색을 할 수 있습니다.
+
+- <Strong>Telegram:</Strong> 로그인하기 전의 이전 메시지도 불러옵니다. 사용자 이름, 전화번호 또는 `t.me` 링크로 채팅을 시작하고, 최대 2GB의 파일을 보낼 수 있습니다. Meron의 Telegram 채팅은 종단간 암호화되지 않습니다.
+- <Strong>Signal:</Strong> 항상 종단간 암호화됩니다. 사용자 이름으로 채팅을 시작하고, 최대 100MB의 파일을 보낼 수 있습니다. 채팅을 고정, 보관 또는 음소거하거나 그룹에서 나가려면 휴대전화를 사용하세요.
+- <Strong>Matrix:</Strong> 암호화가 켜진 방에서는 종단간 암호화됩니다. 이전 메시지도 불러오지만, 암호화된 메시지에는 해당 키가 필요합니다. Matrix ID나 링크로 채팅을 시작하세요. 파일 크기 제한은 서버가 정합니다.
+
+통화, 스토리, 스티커 보내기, Telegram 비밀 채팅은 지원되지 않습니다.
+
+</PostSection>
+
+<PostSection id="boards">
+
+## 보드와 스마트 폴더의 채팅
+
+채팅을 메일과 나란히 둘 수 있습니다.
+
+- <Strong>칸반 보드:</Strong> <Strong>열 추가</Strong>를 선택한 다음 계정의 모든 채팅이나 해당 계정의 Matrix 스페이스 중 하나를 고르세요.
+- <Strong>[스마트 폴더](/docs/smart-folders):</Strong> 폴더를 추가하거나 편집할 때 모든 채팅, 스페이스 또는 개별 채팅을 고르세요. 채팅은 메일과 함께 날짜순으로 표시됩니다. 검색이 설정된 스마트 폴더에는 메일만 표시됩니다.
+
+</PostSection>
+
+<PostSection id="notifications">
+
+## 알림
+
+- <Strong>데스크톱:</Strong> 시스템 트레이에 있을 때를 포함해 Meron이 실행 중인 동안 메시지가 도착합니다.
+- <Strong>Android:</Strong> Meron이 열려 있거나 <Strong>실시간 푸시</Strong>가 켜져 있으면 메시지가 바로 도착합니다. 그렇지 않으면 15분 이상 걸릴 수 있습니다. [백그라운드 동기화](/docs/mobile-sync)를 참고하세요.
+- <Strong>iOS:</Strong> Meron은 열려 있는 동안에만 채팅에 연결되며 새 채팅 메시지를 알리지 않습니다. 다시 열면 놓친 메시지를 불러옵니다.
+
+계정의 알림을 끄거나 연결을 막으려면 <Strong>설정</Strong>에서 계정을 열고 <Strong>알림 무음 처리</Strong> 또는 <Strong>계정 일시 중지</Strong>를 사용하세요.
+
+</PostSection>
+
+<PostSection id="privacy">
+
+## 개인정보 보호
+
+Meron은 각 서비스에 직접 연결되며, 메시지를 기기의 암호화된 데이터베이스에 보관합니다. 다운로드한 첨부 파일은 파일로 저장됩니다.
+
+Meron에서 프록시를 사용하면 Telegram과 Matrix는 프록시를 거칩니다. <Strong>Signal은 거치지 않고</Strong> 항상 직접 연결됩니다.
+
+[Meron 서버](/docs/meron-server)에서는 Matrix 계정만 사용할 수 있으며, 관리자가 채팅을 켠 경우에만 가능합니다. 계정이 서버에 보관되므로 서버 운영자는 암호화된 메시지를 포함해 해당 계정의 메시지를 읽을 수 있습니다.
+
+</PostSection>
+
+<PostSection id="sign-out">
+
+## 로그아웃하기
+
+<Strong>설정</Strong>에서 계정을 열고 <Strong>로그아웃</Strong>을 선택하세요. 그러면 해당 계정의 메시지가 Meron에서 제거됩니다. 채팅 서비스에는 그대로 남아 있습니다.
+
+</PostSection>

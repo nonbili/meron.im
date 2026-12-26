@@ -54,11 +54,23 @@ Si en Android falla la adición del buzón justo después de volver del navegado
 
 <PostSection>
 
+## Seguir canales RSS
+
+Un servidor también guarda canales RSS y Atom. Elige **Añadir cuenta**, luego **RSS**, e introduce la dirección de un canal. Tus canales, tus carpetas y lo que has leído son iguales en todos los dispositivos en los que inicies sesión. Para traer canales de otro lector, importa su archivo OPML en los ajustes de la cuenta de canales.
+
+El servidor comprueba tus canales con la frecuencia que indique el **Intervalo de sincronización** de la cuenta de canales, aunque Meron no esté abierto en ningún sitio. Las entradas nuevas te avisan igual que el correo nuevo: consulta [Recibir avisos de correo nuevo](#get-notified-of-new-mail). Para dejar de recibir avisos de una cuenta de canales, activa **Silenciar notificaciones** en sus ajustes. Si el administrador ha desactivado el trabajo en segundo plano, los canales solo se comprueban mientras Meron está abierto.
+
+Si no ves **RSS** en **Añadir cuenta**, el servidor usa una versión anterior que todavía no guarda canales.
+
+</PostSection>
+
+<PostSection id="get-notified-of-new-mail">
+
 ## Recibir avisos de correo nuevo
 
 ### En Android
 
-Un servidor puede enviar el correo nuevo a tu teléfono mediante notificaciones push, así que recibes avisos aunque Meron no esté abierto y sin que la aplicación siga activa en segundo plano. En **Ajustes** › **Avanzado**, **Notificaciones del servidor** muestra cómo está la situación:
+Un servidor puede enviar el correo nuevo y las entradas nuevas de tus canales a tu teléfono mediante notificaciones push, así que recibes avisos aunque Meron no esté abierto y sin que la aplicación siga activa en segundo plano. En **Ajustes** › **Avanzado**, **Notificaciones del servidor** muestra cómo está la situación:
 
 - **Llegan a través de …**: las notificaciones están activadas, a través de la aplicación indicada.
 - **Instala una app de push, como ntfy, para recibir avisos de correo nuevo**: el teléfono no tiene forma de recibir notificaciones push. La mayoría de las versiones de Meron usan para ello los servicios de Google Play por sí solas. La versión de F-Droid y los teléfonos sin los servicios de Google Play necesitan una aplicación de [UnifiedPush](https://unifiedpush.org/users/distributors/), como ntfy. Instala una y vuelve a abrir Meron.
@@ -117,14 +129,12 @@ Si el servidor cierra la sesión de tu dispositivo, por ejemplo porque tu contra
 
 Estas funciones no están disponibles para el correo de un servidor:
 
-- **Programar envío**.
 - Correo cifrado (OpenPGP).
-- Canales RSS.
 - Sincronización entre dispositivos mediante WebDAV o una carpeta compartida. El servidor ya mantiene tus dispositivos sincronizados.
-- Acceso para herramientas de IA (MCP).
 
 Hay algunas limitaciones más:
 
+- Un servidor solo obtiene canales de direcciones públicas, salvo que su administrador permita las privadas.
 - Los widgets de Android solo abarcan los buzones de tu teléfono.
 - Las aplicaciones no pueden conectarse a un servidor con un certificado autofirmado. Usa una dirección con un certificado de una autoridad como Let's Encrypt.
 - Los buzones de Outlook añadidos en un servidor no muestran foto de perfil.

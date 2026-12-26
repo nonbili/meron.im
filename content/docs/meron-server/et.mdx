@@ -54,11 +54,23 @@ Kui postkasti lisamine Androidis kohe pärast brauserist naasmist nurjub, alusta
 
 <PostSection>
 
+## Jälgi RSS-vooge
+
+Server hoiab ka RSS- ja Atom-vooge. Vali **Lisa konto**, seejärel **RSS** ja sisesta voo aadress. Sinu vood, kaustad ja loetud kirjed on ühesugused igas seadmes, kus sisse logid. Teisest lugejast voogude toomiseks impordi selle OPML-fail voogude konto seadetes.
+
+Server kontrollib sinu vooge nii tihti, nagu määrab voogude konto **Sünkroonimise välp**, ka siis, kui Meron pole kuskil avatud. Uutest kirjetest teavitatakse sind samamoodi nagu uutest kirjadest: vaata [Saa uutest kirjadest teavitusi](#get-notified-of-new-mail). Nende peatamiseks lülita voogude konto seadetes sisse **Vaigista teavitused**. Kui administraator on taustatöö välja lülitanud, kontrollitakse vooge ainult siis, kui Meron on avatud.
+
+Kui sa valiku **Lisa konto** all valikut **RSS** ei näe, töötab serveris vanem versioon, mis veel vooge ei hoia.
+
+</PostSection>
+
+<PostSection id="get-notified-of-new-mail">
+
 ## Saa uutest kirjadest teavitusi
 
 ### Androidis
 
-Server saab saata uute kirjade kohta sinu telefoni tõuketeavitusi, nii et saad neist teada ka siis, kui Meron pole avatud, ilma et rakendus peaks taustal ärkvel püsima. Jaotises **Seaded** › **Täpsemad** näitab **Serveri teavitused** hetkeseisu:
+Server saab saata uute kirjade ja voogude uute kirjete kohta sinu telefoni tõuketeavitusi, nii et saad neist teada ka siis, kui Meron pole avatud, ilma et rakendus peaks taustal ärkvel püsima. Jaotises **Seaded** › **Täpsemad** näitab **Serveri teavitused** hetkeseisu:
 
 - **Edastab …**: teavitused on sisse lülitatud ja tulevad nimetatud rakenduse kaudu.
 - **Uute kirjade teavituste jaoks paigalda push-rakendus, näiteks ntfy**: telefonil pole võimalust tõuketeavitusi vastu võtta. Enamik Meroni järke kasutab selleks ise Google Play teenuseid. F-Droidi järk ja Google Play teenusteta telefonid vajavad [UnifiedPushi](https://unifiedpush.org/users/distributors/) rakendust, näiteks ntfy-d. Paigalda mõni neist ja ava Meron uuesti.
@@ -117,14 +129,12 @@ Kui server logib sinu seadme välja, näiteks sellepärast, et sinu parool muutu
 
 Serveris olevate kirjade puhul pole saadaval järgmine:
 
-- **Saada hiljem**.
 - Krüpteeritud e-kirjad (OpenPGP).
-- RSS-vood.
 - Seadmete vahel sünkroonimine WebDAV-i või jagatud kausta kaudu. Server hoiab sinu seadmed juba niigi ühtsena.
-- Tehisintellekti tööriistade juurdepääs (MCP).
 
 On veel mõned piirangud:
 
+- Server toob vooge ainult avalikelt aadressidelt, kui administraator pole privaatseid lubanud.
 - Androidi vidinad hõlmavad ainult sinu telefonis olevaid postkaste.
 - Rakendused ei saa ühendust serveriga, millel on iseallkirjastatud sertifikaat. Kasuta aadressi, millel on sertifitseerimisasutuse, näiteks Let's Encrypti sertifikaat.
 - Serverisse lisatud Outlooki postkastidel ei kuvata profiilipilti.

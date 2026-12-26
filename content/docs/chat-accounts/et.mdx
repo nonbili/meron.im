@@ -1,0 +1,115 @@
+---
+title: "Vestluskonto lisamine"
+summary: "Kasuta Telegrami, Signalit ja Matrixit oma kirjade kõrval: kuidas sisse logida, mida iga teenus toetab ja millal teavitused saabuvad."
+section: "Kontod"
+order: 1
+---
+
+<PostSection>
+
+Meron saab näidata sinu Telegrami, Signali ja Matrixi vestlusi kirjade kõrval. Sul peab konto juba olemas olema, sest Meron ei saa seda luua.
+
+Vestluskonto lisamiseks:
+
+- **Arvutis:** vali külgribalt või tiitliribalt **Rohkem → Lisa konto** ja ava siis vahekaart **Vestlus**.
+- **Androidis ja iOS-is:** ava navigeerimissahtel, puuduta oma kontode all valikut **Lisa**, seejärel **Lisa konto** ja ava vahekaart **Vestlus**.
+
+Seejärel vali teenus ja järgi alltoodud samme.
+
+</PostSection>
+
+<PostSection id="telegram">
+
+## Logi sisse Telegrami
+
+1. Ava telefonis Telegram ja mine **Seaded → Seadmed → Lisa seade**.
+2. Skanni QR-kood, mida Meron näitab.
+3. Kui kasutad kaheastmelist kinnitamist, sisesta parool, mille Telegramis määrasid. See ei ole sisselogimiskood.
+
+Skannimata sisselogimiseks vali **Kasuta telefoninumbrit**. Sisesta oma number koos riigikoodiga ja seejärel kood, mille Telegram sulle saadab.
+
+</PostSection>
+
+<PostSection id="signal">
+
+## Lingi Signal
+
+Meron liitub sinu Signali kontoga lingitud seadmena, seega peab Signal sinu telefonis olema.
+
+1. Ava telefonis Signal ja mine **Seaded → Lingitud seadmed → Lingi uus seade**.
+2. Skanni QR-kood, mida Meron näitab.
+
+Kui Signal on Meroniga samas telefonis, näita koodi teise seadme ekraanil. Telefon ei saa omaenda ekraani skannida.
+
+Nähtavad on ainult sõnumid, mis saabuvad pärast Meroni linkimist. Signal võib nädalaid ühenduseta olnud seadme lahti linkida, seega ava Meron aeg-ajalt.
+
+</PostSection>
+
+<PostSection id="matrix">
+
+## Logi sisse Matrixisse
+
+1. Sisesta oma koduserver, näiteks `matrix.org`, või oma täielik Matrixi ID, näiteks `@ada:example.org`.
+2. Logi sisse parooliga või brauseris, olenevalt sellest, mida sinu server pakub.
+3. Sisesta oma taastevõti või võrdle emojisid teise seadmega, kuhu oled sisse logitud. See kinnitab Meroni ja avab vanemad krüpteeritud sõnumid.
+
+Võid valida **Jätka ilma selleta** ja kinnitada hiljem, kuid vanemad krüpteeritud sõnumid jäävad seni lukku.
+
+</PostSection>
+
+<PostSection id="features">
+
+## Mida iga teenus toetab
+
+Kõigi kolmega saad sõnumeid lugeda ja saata, neile vastata, neid muuta, neile reageerida ja neid edastada, inimesi mainida, faile saata, häälsõnumeid salvestada ning otsida Meroni alla laaditud sõnumitest.
+
+- **Telegram:** laadib ka sisselogimiseelseid vanemaid sõnumeid. Alusta vestlust kasutajanime, telefoninumbri või `t.me` lingiga ja saada kuni 2 GB faile. Telegrami vestlused Meronis ei ole otspunktkrüpteeritud.
+- **Signal:** alati otspunktkrüpteeritud. Alusta vestlust kasutajanimega ja saada kuni 100 MB faile. Vestluste kinnitamiseks, arhiveerimiseks või vaigistamiseks ja grupist lahkumiseks kasuta telefoni.
+- **Matrix:** otspunktkrüpteeritud jututubades, kus krüpteerimine on sisse lülitatud. Laadib vanemaid sõnumeid, kuid krüpteeritud sõnumid vajavad oma võtmeid. Alusta vestlust Matrixi ID või lingiga. Failide suuruse piirangu määrab sinu server.
+
+Kõnesid, lugusid, kleebiste saatmist ja Telegrami salajasi vestlusi ei toetata.
+
+</PostSection>
+
+<PostSection id="boards">
+
+## Vestlused tahvlitel ja nutikates kaustades
+
+Saad paigutada vestlused oma kirjade kõrvale:
+
+- **Kanbani tahvlil:** vali **Lisa veerg** ja seejärel konto kõik vestlused või üks selle Matrixi kogukondadest.
+- **[Nutikas kaustas](/docs/smart-folders):** vali kausta lisamisel või muutmisel kõik vestlused, kogukond või üksikud vestlused. Need kuvatakse koos kirjadega kuupäeva järgi. Otsinguga nutikas kaust näitab ainult kirju.
+
+</PostSection>
+
+<PostSection id="notifications">
+
+## Teavitused
+
+- **Arvuti:** sõnumid saabuvad, kuni Meron töötab, ka süsteemisalves.
+- **Android:** sõnumid saabuvad kohe, kui Meron on avatud või **Reaalajas push** on sisse lülitatud. Muidu võib selleks kuluda 15 minutit või kauem. Vaata [taustal sünkroonimist](/docs/mobile-sync).
+- **iOS:** Meron ühendub vestlustega ainult siis, kui see on avatud, ega teavita sind uutest vestlussõnumitest. Uuesti avamisel laadib see alla selle, mis vahepeal saabus.
+
+Konto vaigistamiseks või selle ühendumise peatamiseks ava see jaotises **Seaded** ja kasuta valikut **Vaigista teavitused** või **Peata konto töö**.
+
+</PostSection>
+
+<PostSection id="privacy">
+
+## Privaatsus
+
+Meron ühendub iga teenusega otse ja hoiab sinu sõnumeid krüpteeritud andmebaasis sinu seadmes. Allalaaditud manused salvestatakse failidena.
+
+Kui kasutad Meronis puhverserverit, liiguvad Telegram ja Matrix selle kaudu. **Signal mitte**: see ühendub alati otse.
+
+[Meroni serveris](/docs/meron-server) on saadaval ainult Matrixi kontod ja sedagi vaid juhul, kui administraator on vestlused sisse lülitanud. Kontot hoitakse serveris, seega võib serveri haldaja selle sõnumeid lugeda, ka krüpteerituid.
+
+</PostSection>
+
+<PostSection id="sign-out">
+
+## Logi välja
+
+Ava konto jaotises **Seaded** ja vali **Logi välja**. See eemaldab konto sõnumid Meronist. Vestlusteenusesse jäävad need alles.
+
+</PostSection>

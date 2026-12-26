@@ -49,13 +49,15 @@ Jeder Assistent hat sein eigenes Einstellungsformat. Kopieren Sie daher die Adre
 
 Lesen ist für die ausgewählten Konten enthalten. Das Lesen einer Nachricht markiert sie nicht als gelesen. Alle anderen Berechtigungen sind ausgeschaltet, bis Sie sie einschalten:
 
-- **Organisieren** markiert Nachrichten als gelesen oder ungelesen, versieht sie mit Stern oder Tags, archiviert sie, verschiebt sie oder legt sie in den Papierkorb – jeweils innerhalb eines Kontos. Das Verschieben in den Papierkorb löscht nie endgültig.
-- **Entwürfe** erstellt neue Nur-Text-Entwürfe und aktualisiert sie, damit Sie sie in Meron prüfen und senden können.
+- **Organisieren** markiert Nachrichten als gelesen oder ungelesen, versieht sie mit Stern oder Tags, archiviert sie, verschiebt sie oder legt sie in den Papierkorb – jeweils innerhalb eines Kontos. Die Berechtigung erstellt auch Ordner, benennt sie aber nicht um und löscht sie nicht. Das Verschieben in den Papierkorb löscht nie endgültig.
+- **Entwürfe** erstellt neue Entwürfe und aktualisiert sie, damit Sie sie in Meron prüfen und senden können. Entwürfe können reiner Text oder formatiert sein, mit Überschriften, Listen, Links und Zitaten, aber ohne Bilder oder Tabellen. Ein Assistent, der Befehle ausführen oder Webanfragen stellen kann, kann auch Dateien mit jeweils bis zu 50 MB anhängen. Beim Aktualisieren eines Entwurfs bleiben seine Anhänge erhalten, es sei denn, der Assistent wird gebeten, sie zu entfernen.
 - **Senden** verschickt Nur-Text-E-Mails, Antworten und Weiterleitungen.
 - **Endgültig löschen** löscht ausgewählte Nachrichten oder leert den Papierkorb, ohne Umweg über den Papierkorb.
 - **Konten verwalten** zeigt die Einstellungen aller Konten an, fügt IMAP/SMTP-Konten mit Passwort hinzu und ändert Absendernamen, Aliasse, Signaturen und andere Kontoeinstellungen, einschließlich des Pausierens der Synchronisierung. Zugriff auf Nachrichten gewährt sie nicht.
 - **App-Einstellungen verwalten** liest und ändert unterstützte app-weite Einstellungen, etwa die Standardsignatur. Zugriff auf Nachrichten gewährt sie nicht.
 - **E-Mail-Regeln verwalten** listet [E-Mail-Regeln](/docs/mail-rules) auf, erstellt, bearbeitet, testet und führt sie aus. Lesen Sie [E-Mail-Regeln](#mail-rules) weiter unten, bevor Sie diese Berechtigung einschalten.
+
+Mit **Entwürfe** oder **Senden** kann ein Assistent von der eigenen Adresse des Kontos oder einem seiner Aliasse schreiben, aber von keiner anderen Adresse. Er kann eine Nachricht auch mit jeder der Signaturen des Kontos abschließen.
 
 **Konten verwalten**, **App-Einstellungen verwalten** und **E-Mail-Regeln verwalten** gelten für die gesamte App, Sie können sie also einschalten, ohne Konten auszuwählen. Damit vorgenommene Änderungen werden sofort und ohne Rückfrage wirksam. Neue Konten, die ein Assistent anlegt, werden nur dann zu seinen ausgewählten Konten hinzugefügt, wenn er **Alle Konten, einschließlich zukünftiger Konten** hat. Meron gibt niemals Passwörter oder andere Zugangsdaten heraus.
 
@@ -69,7 +71,7 @@ Um zu ändern, was ein Assistent tun darf, wählen Sie **Client-Zugriff bearbeit
 
 Wählen Sie für **Senden** und **Endgültig löschen** entweder **Jedes Mal fragen** oder **Ohne Nachfrage erlauben**.
 
-Bei **Jedes Mal fragen** zeigt Meron jede Anfrage in einem Dialog an: Empfänger, Betreff und Text einer Nachricht oder genau die Nachrichten, die gelöscht werden sollen. Nur Sie können sie dort genehmigen, der Assistent nicht. Unbeantwortete Anfragen verfallen nach fünf Minuten. Antworten auf verschlüsselte E-Mails werden Ende-zu-Ende-verschlüsselt gesendet, und nur, wenn für jeden Empfänger ein Schlüssel vorhanden ist.
+Bei **Jedes Mal fragen** zeigt Meron jede Anfrage in einem Dialog an: Empfänger, Betreff und Text einer Nachricht sowie den Alias, von dem sie gesendet wird, falls der Assistent einen gewählt hat, oder genau die Nachrichten, die gelöscht werden sollen. Nur Sie können sie dort genehmigen, der Assistent nicht. Unbeantwortete Anfragen verfallen nach fünf Minuten. Antworten auf verschlüsselte E-Mails werden Ende-zu-Ende-verschlüsselt gesendet, und nur, wenn für jeden Empfänger ein Schlüssel vorhanden ist.
 
 Ein Assistent, der eine [E-Mail-Regel](#mail-rules) auf vorhandene E-Mails anwendet, fragt auf dieselbe Weise.
 

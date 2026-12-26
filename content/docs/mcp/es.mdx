@@ -49,13 +49,15 @@ Cada asistente tiene su propio formato de ajustes, así que copia la dirección 
 
 La lectura está incluida para las cuentas que selecciones. Leer un mensaje no lo marca como leído. Todos los demás permisos están desactivados hasta que los actives:
 
-- **Organizar** marca mensajes como leídos o no leídos, los destaca, los etiqueta, los archiva, los mueve o los envía a la Papelera, dentro de una sola cuenta cada vez. Mover a la Papelera nunca elimina de forma permanente.
-- **Borradores** crea borradores nuevos de texto sin formato y los actualiza, para que los revises y envíes en Meron.
+- **Organizar** marca mensajes como leídos o no leídos, los destaca, los etiqueta, los archiva, los mueve o los envía a la Papelera, dentro de una sola cuenta cada vez. También crea carpetas, pero no les cambia el nombre ni las elimina. Mover a la Papelera nunca elimina de forma permanente.
+- **Borradores** crea borradores nuevos y los actualiza, para que los revises y envíes en Meron. Los borradores pueden ser de texto sin formato o con formato, con títulos, listas, enlaces y citas, pero sin imágenes ni tablas. Un asistente que pueda ejecutar comandos o hacer solicitudes web también puede adjuntar archivos, de hasta 50 MB cada uno. Al actualizar un borrador se conservan sus adjuntos, salvo que se le pida al asistente que los quite.
 - **Envío** envía correos de texto sin formato, respuestas y reenvíos.
 - **Eliminar permanentemente** elimina los mensajes seleccionados o vacía la Papelera, sin pasar por la Papelera.
 - **Gestionar cuentas** muestra los ajustes de todas las cuentas, añade cuentas IMAP/SMTP con contraseña y cambia nombres de remitente, alias, firmas y otras preferencias de la cuenta, incluida la pausa de la sincronización. No da acceso a los mensajes.
 - **Gestionar ajustes de la aplicación** lee y cambia las preferencias globales compatibles, como la firma predeterminada. No da acceso a los mensajes.
 - **Gestionar reglas de correo** lista, crea, edita, prueba y ejecuta [reglas de correo](/docs/mail-rules). Consulta [Reglas de correo](#mail-rules) más abajo antes de activarlo.
+
+Con **Borradores** o **Envío**, un asistente puede escribir desde la dirección propia de la cuenta o desde cualquiera de sus alias, pero desde ninguna otra dirección. También puede terminar un mensaje con cualquiera de las firmas de la cuenta.
 
 **Gestionar cuentas**, **Gestionar ajustes de la aplicación** y **Gestionar reglas de correo** se aplican a toda la aplicación, así que puedes activarlos sin seleccionar ninguna cuenta. Los cambios hechos con ellos se aplican de inmediato, sin preguntar. Las cuentas nuevas que crea un asistente no se añaden a sus cuentas seleccionadas a menos que tenga **Todas las cuentas, incluidas las futuras**. Meron nunca devuelve contraseñas ni otras credenciales.
 
@@ -69,7 +71,7 @@ Para cambiar lo que puede hacer un asistente, elige **Editar el acceso del clien
 
 Para **Envío** y **Eliminar permanentemente**, elige **Preguntar siempre** o **Permitir sin preguntar**.
 
-Con **Preguntar siempre**, Meron muestra cada solicitud en un cuadro de diálogo: los destinatarios, el asunto y el cuerpo de un mensaje, o exactamente qué mensajes se van a eliminar. Solo tú puedes aprobarla ahí; el asistente no. Las solicitudes que no respondas caducan a los cinco minutos. Las respuestas a correo cifrado se envían con cifrado de extremo a extremo, y solo si todos los destinatarios tienen una clave.
+Con **Preguntar siempre**, Meron muestra cada solicitud en un cuadro de diálogo: los destinatarios, el asunto y el cuerpo de un mensaje, y el alias desde el que se envía si el asistente eligió uno, o exactamente qué mensajes se van a eliminar. Solo tú puedes aprobarla ahí; el asistente no. Las solicitudes que no respondas caducan a los cinco minutos. Las respuestas a correo cifrado se envían con cifrado de extremo a extremo, y solo si todos los destinatarios tienen una clave.
 
 Un asistente que ejecuta una [regla de correo](#mail-rules) sobre el correo existente pide permiso de la misma forma.
 

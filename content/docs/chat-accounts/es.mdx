@@ -1,0 +1,115 @@
+---
+title: "Añadir una cuenta de chat"
+summary: "Usa Telegram, Signal y Matrix junto a tu correo: cómo iniciar sesión, qué admite cada servicio y cuándo llegan las notificaciones."
+section: "Cuentas"
+order: 1
+---
+
+<PostSection>
+
+Meron puede mostrar tus chats de Telegram, Signal y Matrix junto a tu correo. Necesitas una cuenta existente, ya que Meron no puede crearla.
+
+Para añadir una cuenta de chat:
+
+- **En escritorio:** elige **Más → Añadir cuenta** en la barra lateral o en la barra de título y abre la pestaña **Chat**.
+- **En Android y iOS:** abre el panel de navegación, toca **Añadir** debajo de tus cuentas, luego toca **Añadir cuenta** y abre la pestaña **Chat**.
+
+Después, elige un servicio y sigue los pasos de abajo.
+
+</PostSection>
+
+<PostSection id="telegram">
+
+## Iniciar sesión en Telegram
+
+1. En tu teléfono, abre Telegram y ve a **Ajustes → Dispositivos → Añadir dispositivo**.
+2. Escanea el código QR que muestra Meron.
+3. Si usas la verificación en dos pasos, introduce la contraseña que configuraste en Telegram. No es el código de inicio de sesión.
+
+Para iniciar sesión sin escanear, elige **Usar un número de teléfono**. Introduce tu número con el prefijo del país y después el código que te envíe Telegram.
+
+</PostSection>
+
+<PostSection id="signal">
+
+## Vincular Signal
+
+Meron se une a tu cuenta de Signal como dispositivo vinculado, así que necesitas Signal en tu teléfono.
+
+1. En tu teléfono, abre Signal y ve a **Ajustes → Dispositivos vinculados → Vincular nuevo dispositivo**.
+2. Escanea el código QR que muestra Meron.
+
+Si Signal está en el mismo teléfono que Meron, muestra el código en la pantalla de otro dispositivo. Un teléfono no puede escanear su propia pantalla.
+
+Solo aparecen los mensajes posteriores a la vinculación de Meron. Signal puede desvincular un dispositivo que pase semanas sin conectarse, así que abre Meron de vez en cuando.
+
+</PostSection>
+
+<PostSection id="matrix">
+
+## Iniciar sesión en Matrix
+
+1. Introduce tu servidor doméstico (homeserver), como `matrix.org`, o tu ID de Matrix completo, como `@ada:example.org`.
+2. Inicia sesión con tu contraseña o en el navegador, según lo que ofrezca tu servidor.
+3. Introduce tu clave de recuperación o compara emojis con otro dispositivo en el que tengas la sesión iniciada. Esto verifica Meron y desbloquea los mensajes cifrados más antiguos.
+
+Puedes elegir **Continuar sin ella** y verificar más tarde, pero hasta entonces los mensajes cifrados más antiguos seguirán bloqueados.
+
+</PostSection>
+
+<PostSection id="features">
+
+## Qué admite cada servicio
+
+Con los tres puedes leer y enviar mensajes, responder, editar, reaccionar, reenviar, mencionar a personas, enviar archivos, grabar mensajes de voz y buscar en los mensajes que Meron ha descargado.
+
+- **Telegram:** carga mensajes anteriores a tu inicio de sesión. Empieza un chat con un nombre de usuario, un número de teléfono o un enlace `t.me`, y envía archivos de hasta 2 GB. Los chats de Telegram en Meron no están cifrados de extremo a extremo.
+- **Signal:** siempre cifrado de extremo a extremo. Empieza un chat con un nombre de usuario y envía archivos de hasta 100 MB. Para fijar, archivar o silenciar chats, o para salir de un grupo, usa tu teléfono.
+- **Matrix:** cifrado de extremo a extremo en las salas que tienen el cifrado activado. Carga mensajes más antiguos, aunque los cifrados necesitan sus claves. Empieza un chat con un ID de Matrix o un enlace. Tu servidor fija el tamaño máximo de los archivos.
+
+No se admiten las llamadas, las historias, el envío de stickers ni los chats secretos de Telegram.
+
+</PostSection>
+
+<PostSection id="boards">
+
+## Chats en tableros y carpetas inteligentes
+
+Puedes poner los chats junto a tu correo:
+
+- **En un tablero Kanban:** elige **Añadir columna** y selecciona todos los chats de una cuenta o uno de sus espacios de Matrix.
+- **En una [carpeta inteligente](/docs/smart-folders):** selecciona todos los chats, un espacio o chats concretos al añadirla o editarla. Aparecen junto con tu correo, ordenados por fecha. Una carpeta inteligente con una búsqueda solo muestra correo.
+
+</PostSection>
+
+<PostSection id="notifications">
+
+## Notificaciones
+
+- **Escritorio:** los mensajes llegan mientras Meron está en ejecución, también en la bandeja del sistema.
+- **Android:** los mensajes llegan al momento mientras Meron está abierto o **Push en vivo** está activado. Si no, pueden tardar 15 minutos o más. Consulta [sincronización en segundo plano](/docs/mobile-sync).
+- **iOS:** Meron solo se conecta a los chats mientras está abierto y no te avisa de los mensajes de chat nuevos. Al volver a abrirlo, carga lo que te hayas perdido.
+
+Para silenciar una cuenta o impedir que se conecte, ábrela en **Ajustes** y usa **Silenciar notificaciones** o **Pausar cuenta**.
+
+</PostSection>
+
+<PostSection id="privacy">
+
+## Privacidad
+
+Meron se conecta directamente a cada servicio y guarda tus mensajes en una base de datos cifrada en tu dispositivo. Los adjuntos descargados se guardan como archivos.
+
+Si usas un proxy en Meron, Telegram y Matrix pasan por él. **Signal no**, y siempre se conecta directamente.
+
+En un [servidor de Meron](/docs/meron-server) solo están disponibles las cuentas de Matrix, y solo si el administrador activó el chat. La cuenta se guarda en el servidor, así que quien lo gestione podría leer sus mensajes, incluidos los cifrados.
+
+</PostSection>
+
+<PostSection id="sign-out">
+
+## Cerrar sesión
+
+Abre la cuenta en **Ajustes** y elige **Cerrar sesión**. Esto elimina sus mensajes de Meron, pero siguen en el servicio de chat.
+
+</PostSection>

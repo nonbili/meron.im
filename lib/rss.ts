@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { Locale, defaultLocale, localizePath } from "./i18n";
 import { getBlogPosts, getBlogIndexStrings } from "./blog";
 
@@ -24,6 +26,19 @@ function escapeXml(unsafe: string): string {
 
 function escapeCdata(text: string): string {
   return text.replace(/\]\]>/g, "]]]]><![CDATA[>");
+}
+
+const IMAGE_TYPES: Record<string, string> = {
+  ".jpg": "image/jpeg",
+  ".png": "image/png",
+  ".webp": "image/webp",
+};
+
+function imageEnclosure(image: string) {
+  const type = IMAGE_TYPES[path.extname(image)];
+  if (!type) throw new Error(`${image}: unknown image type for the RSS feed`);
+  const { size } = fs.statSync(path.join(process.cwd(), "public", image));
+  return `<enclosure url="${escapeXml(`${SITE_URL}${image}`)}" type="${type}" length="${size}" />`;
 }
 
 export function generateRssFeed(
@@ -64,7 +79,7 @@ export function generateRssFeed(
       <guid isPermaLink="true">${postUrl}</guid>
       <pubDate>${pubDate}</pubDate>
       <description><![CDATA[${escapeCdata(descriptionHtml)}]]></description>
-${imageUrl ? `      <enclosure url="${escapeXml(imageUrl)}" type="image/png" length="0" />\n` : ""}    </item>`;
+${post.image ? `      ${imageEnclosure(post.image)}\n` : ""}    </item>`;
     })
     .join("\n");
 

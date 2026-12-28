@@ -3,7 +3,7 @@ import { ArrowRight, CalendarDays, Rss } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { Locale, defaultLocale, localizePath } from "@/lib/i18n";
-import { formatBlogDate, getBlogIndexStrings, getBlogPosts } from "@/lib/blog";
+import { formatBlogDate, getBlogIndexStrings, getBlogPosts, versionLabel } from "@/lib/blog";
 
 export function BlogIndex({ locale = defaultLocale }: { locale?: Locale }) {
   const strings = getBlogIndexStrings(locale);
@@ -50,7 +50,7 @@ export function BlogIndex({ locale = defaultLocale }: { locale?: Locale }) {
                 >
                   <div className="flex flex-wrap items-center gap-3 text-sm text-muted">
                     <span className="inline-flex items-center rounded-full border border-accent/15 bg-accent/10 px-2.5 py-0.5 text-xs font-semibold text-accent">
-                      v{post.version}
+                      {versionLabel(post)}
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <CalendarDays size={14} aria-hidden="true" />
@@ -83,7 +83,7 @@ export function BlogIndex({ locale = defaultLocale }: { locale?: Locale }) {
                     {strings.readPost}
                     <ArrowRight
                       size={16}
-                      className="transition-transform duration-200 group-hover:translate-x-1"
+                      className="transition-transform duration-200 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
                     />
                   </div>
                 </Link>

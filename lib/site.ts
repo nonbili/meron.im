@@ -2,6 +2,7 @@ export const SITE_URL = "https://meron.im";
 export const GITHUB_URL = "https://github.com/nonbili/meron";
 export const SITE_REPO_URL = "https://github.com/nonbili/meron.im";
 export const RELEASES_URL = "https://github.com/nonbili/meron/releases";
+export const GNOME_REPO_URL = "https://github.com/nonbili/meron-lab";
 export const CONTACT_EMAIL = "hi@meron.im";
 
 type DonateLink = {
@@ -48,6 +49,8 @@ export const DOWNLOADS: Record<"macOS" | "Windows" | "Linux" | "Mobile", readonl
     { label: "Snap", url: "https://snapcraft.io/meron" },
     { label: "AppImage", file: "meron-linux-amd64.AppImage" },
     { label: "Tarball (.tar.gz)", file: "meron-linux-amd64.tar.gz" },
+    // A separate app, with releases of its own.
+    { label: "Meron GNOME", url: `${GNOME_REPO_URL}/releases/latest` },
   ],
   Mobile: [
     { label: "App Store", url: "https://apps.apple.com/us/app/meron-mail/id6782740236" },

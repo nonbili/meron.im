@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Locale, getTranslations, localizePath } from "@/lib/i18n";
-import { formatBlogDate, getBlogPosts } from "@/lib/blog";
+import { formatBlogDate, getBlogPosts, versionLabel } from "@/lib/blog";
 
 export function LatestReleases({ locale = "en" }: { locale?: Locale }) {
   const { t } = getTranslations(locale);
@@ -34,7 +34,7 @@ export function LatestReleases({ locale = "en" }: { locale?: Locale }) {
             className="inline-flex items-center gap-1.5 rounded-lg bg-background-subtle px-3.5 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-border/50"
           >
             <span>{t("releases.viewAll")}</span>
-            <ArrowRight size={13} />
+            <ArrowRight size={13} className="rtl:-scale-x-100" />
           </Link>
         </div>
       </div>
@@ -53,8 +53,8 @@ export function LatestReleases({ locale = "en" }: { locale?: Locale }) {
               {post.title}
             </h3>
             <span className="inline-flex items-center gap-2 text-xs font-medium text-muted">
-              {post.version && `v${post.version}`}
-              <ArrowRight size={14} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+              {post.version && versionLabel(post)}
+              <ArrowRight size={14} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
             </span>
           </Link>
         ))}

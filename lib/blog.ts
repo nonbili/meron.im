@@ -26,6 +26,10 @@ export type BlogPost = {
 
 const contentDirectory = path.join(process.cwd(), "content/blog");
 
+/** The version as shown on its own, naming the app when it is not Meron itself. */
+export const versionLabel = (post: BlogPost) =>
+  post.product ? `${post.product} ${post.version}` : `v${post.version}`;
+
 export function getBlogSlugs(): string[] {
   return fs.readdirSync(contentDirectory, { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(contentDirectory, entry.name, `${defaultLocale}.mdx`)))

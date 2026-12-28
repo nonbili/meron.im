@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Locale, defaultLocale, getTranslations, locales, localizePath } from "./i18n";
 import { OG_IMAGE_SIZE } from "./ogImage";
-import { DOWNLOADS, GITHUB_URL, SITE_URL } from "./site";
+import { DOWNLOADS, GITHUB_URL, GNOME_REPO_URL, SITE_URL } from "./site";
 
 // WhatsApp drops preview images over 600 KB, so this is a small JPEG crop of the Kanban screenshot.
 const defaultImage = "/og.jpg";
@@ -100,7 +100,8 @@ export function getSoftwareJsonLd(locale: Locale) {
     publisher: { "@type": "Organization", name: "Nonbili Inc." },
     sameAs: [
       GITHUB_URL,
-      ...new Set(Object.values(DOWNLOADS).flat().flatMap((download) => download.url ?? [])),
+      ...new Set(Object.values(DOWNLOADS).flat().flatMap((download) => download.url ?? [])
+        .filter((url) => !url.startsWith(GNOME_REPO_URL))),
     ],
   };
 }

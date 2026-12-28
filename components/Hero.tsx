@@ -1,7 +1,7 @@
 import { ArrowRight, Download, Github, Sparkles } from "lucide-react";
 import { GITHUB_URL } from "@/lib/site";
 import { Locale, getTranslations, localizePath } from "@/lib/i18n";
-import { getBlogPosts } from "@/lib/blog";
+import { getBlogPosts, versionLabel } from "@/lib/blog";
 import { HeroShowcase, type HeroTab } from "./HeroShowcase";
 
 export function Hero({ locale = "en" }: { locale?: Locale }) {
@@ -10,7 +10,7 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
   // The badge follows the newest release post, so it never needs a manual bump.
   const latest = getBlogPosts(locale)[0];
   const releaseBadge = latest
-    ? `v${latest.version} · ${latest.title.replace(/^[^:：]*[:：]\s*/, "")}`
+    ? `${versionLabel(latest)} · ${latest.title.replace(/^[^:：]*[:：]\s*/, "")}`
     : null;
 
   const tabs: HeroTab[] = [
@@ -55,7 +55,7 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
               <span className="truncate">{releaseBadge}</span>
               <ArrowRight
                 size={13}
-                className="shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-foreground"
+                className="shrink-0 text-muted transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5 group-hover:text-foreground"
               />
             </a>
           </div>

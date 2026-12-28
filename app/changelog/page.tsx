@@ -8,7 +8,7 @@ import { getPageMetadata } from "@/lib/metadata";
 export const metadata = getPageMetadata({
   path: "/changelog",
   title: "Changelog: Meron",
-  description: "See what is new in Meron for desktop and mobile, including the latest features, improvements, and fixes.",
+  description: "See what is new in Meron for desktop, GNOME, mobile, and servers, including the latest features, improvements, and fixes.",
   localized: false,
 });
 
@@ -28,8 +28,8 @@ export default async function ChangelogPage() {
               Changelog
             </h1>
             <p className="mx-auto mt-5 max-w-xl text-pretty text-[17px] leading-relaxed text-muted">
-              New features, improvements, and fixes across Meron
-              desktop and mobile.
+              New features, improvements, and fixes across Meron for
+              desktop, GNOME, mobile, and servers.
             </p>
           </header>
 

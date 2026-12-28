@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Github, Laptop, Smartphone } from "lucide-react";
+import { AppWindow, Github, Laptop, Server, Smartphone } from "lucide-react";
 import {
   fetchChangelogReleases,
   type ChangelogRelease,
@@ -28,9 +28,19 @@ const filters: {
     href: "/changelog?platform=desktop",
   },
   {
+    value: "gnome",
+    label: "GNOME",
+    href: "/changelog?platform=gnome",
+  },
+  {
     value: "mobile",
     label: "Mobile",
     href: "/changelog?platform=mobile",
+  },
+  {
+    value: "server",
+    label: "Server",
+    href: "/changelog?platform=server",
   },
 ];
 
@@ -46,7 +56,7 @@ function releaseDate(value: string) {
 }
 
 function releaseVersion(release: ChangelogRelease) {
-  return release.tag.replace(/^(?:android|ios)\//i, "");
+  return release.tag.replace(/^(?:android|ios|gnome|server)\//i, "");
 }
 
 /**
@@ -68,9 +78,15 @@ function mergeReleases(
   );
 }
 
+const platformBadges = {
+  desktop: { icon: Laptop, label: "Desktop" },
+  gnome: { icon: AppWindow, label: "GNOME" },
+  mobile: { icon: Smartphone, label: "Mobile" },
+  server: { icon: Server, label: "Server" },
+};
+
 function PlatformBadge({ platform }: { platform: ReleasePlatform }) {
-  const Icon = platform === "mobile" ? Smartphone : Laptop;
-  const label = platform === "mobile" ? "Mobile" : "Desktop";
+  const { icon: Icon, label } = platformBadges[platform];
 
   return (
     <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background-subtle px-2.5 py-1 text-xs font-semibold text-foreground">
@@ -113,9 +129,7 @@ export function ChangelogList({
 
   const requestedPlatform = searchParams.get("platform");
   const activeFilter: ChangelogFilter =
-    requestedPlatform === "desktop" || requestedPlatform === "mobile"
-      ? requestedPlatform
-      : "all";
+    filters.find((filter) => filter.value === requestedPlatform)?.value ?? "all";
   const visibleReleases =
     activeFilter === "all"
       ? releases
@@ -136,7 +150,7 @@ export function ChangelogList({
                 href={filter.href}
                 aria-current={active ? "page" : undefined}
                 scroll={false}
-                className={`rounded-lg px-4 py-2 text-sm font-semibold transition-all ${
+                className={`rounded-lg px-3 py-2 text-sm sm:px-4 font-semibold transition-all ${
                   active
                     ? "bg-background text-foreground shadow-sm"
                     : "text-muted hover:text-foreground"

@@ -1,8 +1,8 @@
-const RELEASES_API =
-  "https://api.github.com/repos/nonbili/meron/releases";
+// Meron GNOME has a repository of its own.
+const REPOS = ["nonbili/meron", "nonbili/meron-lab"];
 const RELEASES_PER_PAGE = 100;
 
-export type ReleasePlatform = "desktop" | "mobile";
+export type ReleasePlatform = "desktop" | "gnome" | "mobile" | "server";
 
 export type ChangelogRelease = {
   tag: string;
@@ -24,10 +24,10 @@ type GitHubRelease = {
 
 export function platformForTag(tag: string): ReleasePlatform {
   const normalizedTag = tag.toLowerCase();
-  return normalizedTag.startsWith("android/") ||
-    normalizedTag.startsWith("ios/")
-    ? "mobile"
-    : "desktop";
+  if (/^(?:android|ios)\//.test(normalizedTag)) return "mobile";
+  if (normalizedTag.startsWith("gnome/")) return "gnome";
+  if (normalizedTag.startsWith("server/")) return "server";
+  return "desktop";
 }
 
 function isFullChangelog(line: string) {
@@ -74,6 +74,35 @@ export function parseReleaseNotes(markdown: string): string[] {
     .filter((line) => line.length > 0 && !isFullChangelog(line));
 }
 
+async function fetchReleases(
+  repo: string,
+  { maxPages, headers, signal }: { maxPages: number; headers: Record<string, string>; signal?: AbortSignal },
+) {
+  const releases: GitHubRelease[] = [];
+
+  for (let page = 1; page <= maxPages; page += 1) {
+    const response = await fetch(
+      `https://api.github.com/repos/${repo}/releases?per_page=${RELEASES_PER_PAGE}&page=${page}`,
+      { headers, signal },
+    );
+
+    if (!response.ok) {
+      throw new Error(
+        `Unable to load ${repo} releases from GitHub (${response.status} ${response.statusText}).`,
+      );
+    }
+
+    const pageReleases = (await response.json()) as GitHubRelease[];
+    releases.push(...pageReleases);
+
+    if (pageReleases.length < RELEASES_PER_PAGE) {
+      break;
+    }
+  }
+
+  return releases;
+}
+
 /**
  * Fetch releases straight from GitHub. Runs both at build time (Node, with an
  * optional token) and in the browser (unauthenticated), so the changelog page
@@ -100,27 +129,9 @@ export async function fetchChangelogReleases({
     }
   }
 
-  const releases: GitHubRelease[] = [];
-
-  for (let page = 1; page <= maxPages; page += 1) {
-    const response = await fetch(
-      `${RELEASES_API}?per_page=${RELEASES_PER_PAGE}&page=${page}`,
-      { headers, signal },
-    );
-
-    if (!response.ok) {
-      throw new Error(
-        `Unable to load Meron releases from GitHub (${response.status} ${response.statusText}).`,
-      );
-    }
-
-    const pageReleases = (await response.json()) as GitHubRelease[];
-    releases.push(...pageReleases);
-
-    if (pageReleases.length < RELEASES_PER_PAGE) {
-      break;
-    }
-  }
+  const releases = (
+    await Promise.all(REPOS.map((repo) => fetchReleases(repo, { maxPages, headers, signal })))
+  ).flat();
 
   return releases
     .filter(

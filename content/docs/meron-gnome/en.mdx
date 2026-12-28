@@ -1,0 +1,130 @@
+---
+title: "Meron GNOME"
+summary: "Install the native GNOME app, share accounts with Meron for desktop, and put web pages on your boards."
+section: "Linux"
+order: 2
+---
+
+<PostSection>
+
+Meron GNOME is a native version of Meron for the GNOME desktop, built with GTK 4 and libadwaita. It has the same mail, boards, chats, calendar, and tasks as Meron for desktop, so the other pages here mostly apply to it too. Some buttons and menus are in different places.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-board.webp"
+  alt="A Kanban board in Meron GNOME with Inbox, To do, and In progress columns for a spring catalogue project"
+  width={2400}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="install">
+
+## Install it
+
+You need an x86_64 computer with Debian 13, Fedora 42, Ubuntu 25.04, or later. Meron GNOME uses these packages from your system:
+
+- **Debian, Ubuntu:** `libadwaita-1-0` and `libwebkitgtk-6.0-4`
+- **Fedora:** `libadwaita` and `webkitgtk6.0`
+- **Arch:** `libadwaita` and `webkitgtk-6.0`
+
+Download the AppImage from [GitHub](https://github.com/nonbili/meron-lab/releases/latest), then make it executable and run it:
+
+```sh
+chmod +x meron-gnome-linux-amd64.AppImage
+./meron-gnome-linux-amd64.AppImage
+```
+
+To use the tarball instead, unpack it into `~/.local`:
+
+```sh
+mkdir -p ~/.local
+tar -xzf meron-gnome-linux-amd64.tar.gz -C ~/.local --strip-components=1
+~/.local/bin/meron-gnome
+```
+
+Meron GNOME then appears among your apps. It tells you about new versions and installs them when you agree.
+
+</PostSection>
+
+<PostSection id="same-accounts">
+
+## Use it with Meron for desktop
+
+If you use Meron from its **AppImage or tarball**, Meron GNOME opens the same accounts and mail. You can switch between the two apps, but only one can run at a time. The second one offers to quit the first.
+
+The **Flatpak and snap** keep their data to themselves. To bring your accounts over, [save a backup file](/docs/backup-sync#backup) there and restore it in Meron GNOME.
+
+To try Meron GNOME without touching your mail, give it a separate profile:
+
+```sh
+MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
+```
+
+</PostSection>
+
+<PostSection id="web-pages">
+
+## Put web pages on a board
+
+In Meron GNOME, a [Kanban board](/docs/kanban-boards) can show web pages next to your mail, such as an issue tracker or a shared document.
+
+1. Choose **+** at the end of the board, then **Web page…**.
+2. Enter the address and, if you like, a name.
+3. Choose a profile, or leave it on **Automatic**.
+4. Choose **Add**, then sign in on the page if you need to.
+
+Pages with the same profile share their sign-ins. **Automatic** keeps each site apart. To use two accounts on one site, add the page twice with a different profile for each.
+
+The column’s menu has more options:
+
+- Turn off **Desktop site** to get the mobile version, which often fits a narrow column better.
+- **Open in browser** opens the page in your usual browser.
+- **Clear cookies and site data** signs you out of every page with the same profile.
+
+To see all columns without scrolling sideways, choose **Fit columns to window** in the board’s menu.
+
+Web pages and their sign-ins stay on this computer. They don’t sync to your other devices.
+
+</PostSection>
+
+<PostSection>
+
+## Show the tray icon
+
+GNOME needs an extension to show tray icons, such as [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/). Ubuntu includes it.
+
+</PostSection>
+
+<PostSection>
+
+## Record voice messages
+
+If you don’t see a button to record voice messages in chats, install these packages:
+
+- **Debian, Ubuntu:** `gstreamer1.0-tools` and `gstreamer1.0-plugins-good`
+- **Fedora:** `gstreamer1-plugins-good`
+- **Arch:** `gst-plugins-good`
+
+</PostSection>
+
+<PostSection>
+
+## Uninstall it
+
+Delete the AppImage or the unpacked files, along with these two files in `~/.local/share`:
+
+- `applications/jp.nonbili.meron.gnome.desktop`
+- `icons/hicolor/512x512/apps/jp.nonbili.meron.gnome.png`
+
+This leaves your accounts and mail in place for Meron for desktop.
+
+</PostSection>
+
+<PostSection>
+
+## Report a problem
+
+Meron GNOME is new. If something breaks or is missing, [open an issue](https://github.com/nonbili/meron-lab/issues). The log in Settings helps, but read it before you share it and remove anything personal.
+
+</PostSection>

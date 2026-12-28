@@ -1,0 +1,121 @@
+---
+title: "Install Meron on Linux"
+summary: "Choose between Flatpak, Snap, AppImage, and tarball, keep Meron up to date, and switch from one to another."
+section: "Linux"
+order: 1
+---
+
+<PostSection>
+
+If you’re not sure which package to pick, use the **Flatpak**. It includes what Meron needs, works on most distributions, and updates with your other apps.
+
+- **[Flatpak](#flatpak)** runs on x86_64 and ARM64, and updates through Flathub.
+- **[Snap](#snap)** runs on x86_64, and updates through the Snap Store.
+- **[AppImage or tarball](#appimage)** runs on recent x86_64 distributions, and updates from inside Meron.
+
+If you use GNOME, there’s also a separate native app, [Meron GNOME](/docs/meron-gnome).
+
+</PostSection>
+
+<PostSection id="flatpak">
+
+## Flatpak
+
+Install Meron from [Flathub](https://flathub.org/apps/jp.nonbili.meron), or run:
+
+```sh
+flatpak install flathub jp.nonbili.meron
+```
+
+Your software center usually updates it. To update it yourself:
+
+```sh
+flatpak update jp.nonbili.meron
+```
+
+</PostSection>
+
+<PostSection id="snap">
+
+## Snap
+
+Install Meron from the [Snap Store](https://snapcraft.io/meron), or run:
+
+```sh
+sudo snap install meron
+```
+
+Snap updates it automatically.
+
+Snaps can’t use your system keyring until you allow it. Without it, Meron keeps your passwords in an encrypted file with the key stored next to it, so anyone who can read your files can read them. To use the keyring, run this **before you start Meron for the first time**:
+
+```sh
+sudo snap connect meron:password-manager-service
+```
+
+If you’ve already started Meron, it keeps using the file.
+
+To record voice messages in chats, allow the microphone too:
+
+```sh
+sudo snap connect meron:audio-record
+```
+
+</PostSection>
+
+<PostSection id="appimage">
+
+## AppImage and tarball
+
+Both use libraries from your system. You need GTK 4.14 or newer, glibc 2.38 or newer, and WebKitGTK 6.0. Debian 13, Ubuntu 24.04, Fedora 40, and later versions have them. On older systems, use the Flatpak or snap.
+
+Install WebKitGTK if you don’t have it:
+
+- **Debian, Ubuntu:** `libwebkitgtk-6.0-4`
+- **Fedora:** `webkitgtk6.0`
+- **Arch:** `webkitgtk-6.0`
+
+Download either file from [GitHub](https://github.com/nonbili/meron/releases/latest). For the AppImage, make it executable and run it:
+
+```sh
+chmod +x meron-linux-amd64.AppImage
+./meron-linux-amd64.AppImage
+```
+
+For the tarball, unpack it and run `meron`:
+
+```sh
+tar -xzf meron-linux-amd64.tar.gz
+./meron
+```
+
+Keep the file somewhere permanent, such as a folder in your home directory. Meron adds itself to your apps when it starts. If you move the file, start it once from its new place.
+
+When there’s a new version, Meron tells you and installs it once you agree. You can turn off **Check for updates automatically** in **Settings → General**.
+
+</PostSection>
+
+<PostSection id="switch">
+
+## Switch to another package
+
+The Flatpak and the snap each keep their own data, so your accounts don’t appear by themselves after you switch. The AppImage and tarball share theirs.
+
+1. In the old package, [save a backup file](/docs/backup-sync#backup). Turn on **Include account passwords** to avoid signing in again and to bring your OpenPGP keys.
+2. If you use **Local Folders**, [back them up separately](/docs/backup-sync#local-folders). That mail isn’t in the backup file.
+3. Quit the old Meron, including from the system tray.
+4. Install the new package, start it, and [restore the backup](/docs/backup-sync#backup). Then restore your Local Folders.
+5. Check that your accounts and mail are there before you remove the old package.
+
+Meron downloads the rest of your mail from the server again.
+
+</PostSection>
+
+<PostSection>
+
+## If something goes wrong
+
+- **Meron opens a blank window:** see [Blank window](/docs/blank-window).
+- **Meron can’t open its data:** see [Linux keyring](/docs/linux-keyring).
+
+</PostSection>

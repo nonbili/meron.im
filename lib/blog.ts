@@ -5,6 +5,7 @@ import { cache } from "react";
 import type { Metadata } from "next";
 import { Locale, defaultLocale, localizePath } from "./i18n";
 import { getPageMetadata, languageTag } from "./metadata";
+import { ogImagePath } from "./ogImage";
 import { SITE_URL } from "./site";
 export { formatBlogDate, getBlogIndexStrings } from "./blogStrings";
 
@@ -75,7 +76,7 @@ export function getBlogMetadata(post: BlogPost, locale?: Locale): Metadata {
     title: `${post.title}: Meron`,
     socialTitle: post.title,
     description: post.summary,
-    image: post.image,
+    image: ogImagePath("blog", post.slug, locale ?? defaultLocale),
     type: "article",
     publishedTime: `${post.publishedAt}T00:00:00Z`,
     feed: true,

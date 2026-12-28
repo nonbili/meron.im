@@ -22,6 +22,7 @@
         "@vitejs/plugin-react": "^6.3.1",
         "@vitejs/plugin-rsc": "^0.5.41",
         "react-server-dom-webpack": "19.3.1",
+        "sharp": "0.34.5",
         "tailwindcss": "^4.1.13",
         "typescript": "^5.7.3",
         "vinext": "1.4.9",

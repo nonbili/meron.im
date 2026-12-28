@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Locale, defaultLocale, getTranslations, locales, localizePath } from "./i18n";
+import { OG_IMAGE_SIZE } from "./ogImage";
 import { DOWNLOADS, GITHUB_URL, SITE_URL } from "./site";
 
 // WhatsApp drops preview images over 600 KB, so this is a small JPEG crop of the Kanban screenshot.
@@ -16,6 +17,7 @@ type PageMetadata = {
   description: string;
   /** Title for link previews, when it differs from the page title. */
   socialTitle?: string;
+  /** Link preview image, at OG_IMAGE_SIZE. */
   image?: string;
   publishedTime?: string;
   type?: "website" | "article";
@@ -57,7 +59,7 @@ export function getPageMetadata({
       description,
       url,
       siteName: "Meron",
-      images: [image],
+      images: [{ url: image, ...OG_IMAGE_SIZE }],
       ...(type === "article" ? { type, publishedTime } : { type }),
     },
     twitter: { card: "summary_large_image", title: socialTitle, description, images: [image] },

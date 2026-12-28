@@ -5,6 +5,7 @@ import { cache } from "react";
 import type { Metadata } from "next";
 import { Locale, defaultLocale, getTranslations } from "./i18n";
 import { getPageMetadata } from "./metadata";
+import { ogImagePath } from "./ogImage";
 
 export type DocPage = {
   slug: string;
@@ -110,6 +111,7 @@ export function getDocMetadata(doc: DocPage, locale?: Locale): Metadata {
     title: `${doc.title}: Meron ${t("nav.docs")}`,
     socialTitle: doc.title,
     description: doc.summary,
+    image: ogImagePath("docs", doc.slug, locale ?? defaultLocale),
     type: "article",
   });
 }

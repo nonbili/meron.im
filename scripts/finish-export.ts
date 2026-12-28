@@ -7,6 +7,7 @@ import { defaultLocale, locales, localizePath } from "@/lib/i18n";
 import { languageTag } from "@/lib/metadata";
 import { generateRssFeed } from "@/lib/rss";
 import { SITE_URL } from "@/lib/site";
+import { generateOgImages } from "./og-images";
 
 const outDir = path.resolve(process.argv[2] ?? "dist/client");
 
@@ -56,6 +57,9 @@ ${sitemapEntries.map(({ path, lastmod }) =>
   `<url><loc>${new URL(path, SITE_URL).href}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`).join("\n")}
 </urlset>
 `);
+
+// Link preview images exist only in the export, not in development.
+console.log(`Generated ${await generateOgImages(outDir)} link preview images`);
 
 // Keep vinext's build manifests out of the deployed assets.
 write(".assetsignore", [".vite", "vinext-client-entry-manifest.json"].join("\n") + "\n");

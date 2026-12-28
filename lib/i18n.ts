@@ -33,6 +33,9 @@ export type Locale = (typeof locales)[number];
 
 export const defaultLocale: Locale = "en";
 
+/** The direction a locale is written in, for `dir`. */
+export const textDirection = (locale: Locale) => (locale === "ar" ? "rtl" : "ltr");
+
 export const localeNames: Record<Locale, string> = {
   ar: "العربية",
   de: "Deutsch",

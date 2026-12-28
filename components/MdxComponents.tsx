@@ -56,7 +56,7 @@ export function KeyboardShortcuts({ title, items, or, note }: {
         {items.map((item) => (
           <div key={item.label} className="flex items-center justify-between gap-3 rounded-xl border border-border/70 bg-background-subtle/70 px-3.5 py-2.5 text-xs sm:text-sm">
             <span className="text-muted">{item.label}</span>
-            <span className="flex shrink-0 items-center gap-1.5 font-mono text-xs">
+            <span className="flex shrink-0 items-center gap-1.5 font-mono text-xs" dir="ltr">
               {item.keys.map((key, index) => (
                 <span key={key} className="inline-flex items-center gap-1.5">
                   {index > 0 && <span className="font-sans text-muted">{or}</span>}
@@ -88,13 +88,15 @@ export const sharedMdxComponents = {
   CardTitle,
   CodeList,
   KeyboardShortcuts,
-  PlatformNote: ({ children }: { children?: ReactNode }) => <p className="border-l-2 border-border pl-4 text-sm text-muted">{children}</p>,
+  PlatformNote: ({ children }: { children?: ReactNode }) => <p className="border-s-2 border-border ps-4 text-sm text-muted">{children}</p>,
   PostSection: (props: ComponentProps<"section">) => <section className="space-y-4" {...props} />,
   h2: (props: ComponentProps<"h2">) => <h2 className="text-2xl font-bold tracking-tight text-foreground" {...props} />,
   h3: (props: ComponentProps<"h3">) => <h3 className="text-xl font-bold text-foreground" {...props} />,
   strong: Strong,
-  ul: (props: ComponentProps<"ul">) => <ul className="list-disc space-y-2 pl-6" {...props} />,
-  ol: (props: ComponentProps<"ol">) => <ol className="list-decimal space-y-2 pl-6" {...props} />,
+  ul: (props: ComponentProps<"ul">) => <ul className="list-disc space-y-2 ps-6" {...props} />,
+  ol: (props: ComponentProps<"ol">) => <ol className="list-decimal space-y-2 ps-6" {...props} />,
+  // Commands and code read left to right in every language.
+  pre: (props: ComponentProps<"pre">) => <pre dir="ltr" className="overflow-x-auto" {...props} />,
   a: (props: ComponentProps<"a">) => <a className="text-accent underline underline-offset-4 hover:text-foreground" {...props} />,
   code: (props: ComponentProps<"code">) => <code className="rounded-lg border border-border bg-background-subtle px-2.5 py-1 font-mono text-sm text-foreground" {...props} />,
   Key: (props: ComponentProps<"kbd">) => <kbd className="rounded-md border border-border bg-background px-2 py-0.5 font-semibold text-foreground shadow-2xs" {...props} />,

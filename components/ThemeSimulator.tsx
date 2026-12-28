@@ -106,7 +106,7 @@ export function ThemeSimulator({ locale = "en" }: { locale?: Locale }) {
             <div className="hidden w-56 shrink-0 flex-col md:flex" style={{ background: palette.bgChats }}>
               <div className="flex h-11 items-center gap-2 px-4 font-semibold" style={{ background: palette.bgHeader }}>
                 <span>{t("simulator.inbox")}</span><ChevronDown size={12} />
-                <MoreHorizontal size={16} className="ml-auto" style={{ color: palette.textSecondary }} />
+                <MoreHorizontal size={16} className="ms-auto" style={{ color: palette.textSecondary }} />
               </div>
               <div className="space-y-1 p-2">
                 {[
@@ -130,21 +130,21 @@ export function ThemeSimulator({ locale = "en" }: { locale?: Locale }) {
             <div className="flex min-w-0 flex-1 flex-col" style={{ background: palette.bgChat }}>
               <div className="flex h-11 shrink-0 items-center gap-2 px-4" style={{ background: palette.bgHeader }}>
                 <span className="truncate text-[11px] font-semibold">Re: Design Feedback</span>
-                <Search size={13} className="ml-auto shrink-0" style={{ color: palette.textSecondary }} />
+                <Search size={13} className="ms-auto shrink-0" style={{ color: palette.textSecondary }} />
                 <MoreHorizontal size={16} className="shrink-0" style={{ color: palette.textSecondary }} />
               </div>
               <div className="flex min-h-0 flex-1 flex-col justify-end gap-4 overflow-hidden p-4">
                 <div className="flex items-start gap-2">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[8px] font-semibold" style={{ background: tint(palette.accent, 18), color: palette.accent }}>SJ</span>
-                  <div className="max-w-[90%] rounded-xl rounded-tl-sm px-3 py-2 text-[11px] leading-relaxed" style={{ background: palette.bubbleIn, color: palette.bubbleInText }}>
+                  <div className="max-w-[90%] rounded-xl rounded-ss-sm px-3 py-2 text-[11px] leading-relaxed" style={{ background: palette.bubbleIn, color: palette.bubbleInText }}>
                     <p className="mb-1 text-[10px] font-semibold" style={{ color: palette.accent }}>Sarah Jenkins</p>
                     {t("simulator.bubbleIn1")}
                   </div>
                 </div>
-                <div className="max-w-[85%] self-end rounded-xl rounded-tr-sm px-3 py-2 text-[11px] leading-relaxed" style={{ background: palette.bubbleOut, color: palette.bubbleOutText }}>
+                <div className="max-w-[85%] self-end rounded-xl rounded-se-sm px-3 py-2 text-[11px] leading-relaxed" style={{ background: palette.bubbleOut, color: palette.bubbleOutText }}>
                   {t("simulator.bubbleOut")}
                 </div>
-                <div className="ml-8 max-w-[85%] self-start rounded-xl rounded-tl-sm px-3 py-2 text-[11px] leading-relaxed" style={{ background: palette.bubbleIn, color: palette.bubbleInText }}>
+                <div className="ms-8 max-w-[85%] self-start rounded-xl rounded-ss-sm px-3 py-2 text-[11px] leading-relaxed" style={{ background: palette.bubbleIn, color: palette.bubbleInText }}>
                   {t("simulator.bubbleIn2")}
                 </div>
               </div>
@@ -153,7 +153,7 @@ export function ThemeSimulator({ locale = "en" }: { locale?: Locale }) {
                 <div className="mt-2 flex items-center gap-3 px-1" style={{ color: palette.textSecondary }}>
                   <Paperclip size={13} /><Maximize2 size={12} /><Lock size={12} />
                   <span className="min-w-0 truncate text-[9px]">sarah@meron.im</span>
-                  <span className="ml-auto flex h-6 w-6 shrink-0 items-center justify-center rounded-full" style={{ background: palette.bgActive }}><ArrowUp size={13} /></span>
+                  <span className="ms-auto flex h-6 w-6 shrink-0 items-center justify-center rounded-full" style={{ background: palette.bgActive }}><ArrowUp size={13} /></span>
                 </div>
               </div>
             </div>

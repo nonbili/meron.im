@@ -93,7 +93,7 @@ export function TermsOfService({ locale }: { locale: Locale }) {
               <p>
                 Meron is a local-first application. You acknowledge and agree that:
               </p>
-              <ul className="list-disc pl-6 space-y-2">
+              <ul className="list-disc ps-6 space-y-2">
                 <li>Your emails, account configurations, and credentials are saved locally on your computer.</li>
                 <li>We do not host your email data or run server-side services that process or backup your email data.</li>
                 <li>You are solely responsible for securing your own device, maintaining your credentials, and backing up your local files.</li>
@@ -108,7 +108,7 @@ export function TermsOfService({ locale }: { locale: Locale }) {
                 Meron integrates with third-party email providers (such as Google / Gmail) via API/OAuth mechanisms
                 to display and manage your mail.
               </p>
-              <ul className="list-disc pl-6 space-y-2">
+              <ul className="list-disc ps-6 space-y-2">
                 <li>
                   Your use of third-party email services is governed by the terms of service and privacy policies
                   of those respective providers (e.g., Google Terms of Service).
@@ -127,7 +127,7 @@ export function TermsOfService({ locale }: { locale: Locale }) {
               <p>
                 You agree not to use the Software or Website to:
               </p>
-              <ul className="list-disc pl-6 space-y-2">
+              <ul className="list-disc ps-6 space-y-2">
                 <li>Violate any local, state, national, or international laws or regulations.</li>
                 <li>Transmit any material that is abusive, harassing, tortious, defamatory, vulgar, obscene, libelous, or otherwise objectionable.</li>
                 <li>Infringe upon the intellectual property rights of others.</li>

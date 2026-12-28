@@ -34,7 +34,7 @@ export async function DocsPage({ slug, locale = defaultLocale }: { slug: string;
                 href={localizePath("/docs", locale)}
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-foreground"
               >
-                <ArrowLeft size={15} aria-hidden="true" />
+                <ArrowLeft size={15} aria-hidden="true" className="rtl:-scale-x-100" />
                 {t("docs.allDocs")}
               </Link>
             </div>

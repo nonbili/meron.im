@@ -77,7 +77,7 @@ export function Footer({ locale = "en" }: { locale?: Locale }) {
         </div>
       </div>
       <div className="border-t border-border/60">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 py-5 text-center text-xs text-muted md:flex-row md:text-left">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 py-5 text-center text-xs text-muted md:flex-row md:text-start">
           <p>{t("footer.copyright")}</p>
           <p>{t("footer.tagline")}</p>
         </div>

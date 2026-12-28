@@ -62,7 +62,7 @@ export function DocsIndex({ locale = defaultLocale }: { locale?: Locale }) {
                           <ArrowRight
                             size={15}
                             aria-hidden="true"
-                            className="transition-transform duration-200 group-hover:translate-x-1"
+                            className="transition-transform duration-200 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
                           />
                         </div>
                       </Link>

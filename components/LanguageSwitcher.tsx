@@ -70,7 +70,7 @@ export function LanguageSwitcher() {
       {open && (
         <ul
           role="listbox"
-          className="absolute right-0 top-full z-50 mt-2 max-h-72 w-44 overflow-y-auto rounded-xl border border-border bg-background p-1 shadow-xl shadow-black/10"
+          className="absolute end-0 top-full z-50 mt-2 max-h-72 w-44 overflow-y-auto rounded-xl border border-border bg-background p-1 shadow-xl shadow-black/10"
         >
           {locales.map((loc) => {
             const active = loc === currentLocale;
@@ -81,7 +81,7 @@ export function LanguageSwitcher() {
                   role="option"
                   aria-selected={active}
                   onClick={() => handleSelect(loc)}
-                  className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors ${
+                  className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-start text-sm transition-colors ${
                     active
                       ? "bg-background-subtle font-medium text-foreground"
                       : "text-muted hover:bg-background-subtle hover:text-foreground"

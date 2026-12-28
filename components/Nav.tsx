@@ -70,7 +70,7 @@ export function Nav({
             >
               <Menu size={18} />
             </summary>
-            <div className="absolute right-0 top-full z-50 mt-2 w-48 rounded-xl border border-border bg-background p-1.5 shadow-xl shadow-black/10">
+            <div className="absolute end-0 top-full z-50 mt-2 w-48 rounded-xl border border-border bg-background p-1.5 shadow-xl shadow-black/10">
               {links.map((link) => (
                 <a
                   key={link.href}

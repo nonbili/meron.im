@@ -52,7 +52,7 @@ export async function BlogPost({ slug, locale = defaultLocale }: { slug: string;
         <article className="mx-auto max-w-3xl px-5 py-20 md:py-28">
           <div className="mb-8">
             <Link href={localizePath("/blog", locale)} className="inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-foreground">
-              <ArrowLeft size={15} aria-hidden="true" />{getBlogIndexStrings(locale).allPosts}
+              <ArrowLeft size={15} aria-hidden="true" className="rtl:-scale-x-100" />{getBlogIndexStrings(locale).allPosts}
             </Link>
           </div>
           <header className="mb-12 border-b border-border/60 pb-8">

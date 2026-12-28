@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { getBlogPosts } from "@/lib/blog";
 import { getDocSlugs } from "@/lib/docs";
-import { defaultLocale, locales, localizePath } from "@/lib/i18n";
+import { defaultLocale, locales, localizePath, textDirection } from "@/lib/i18n";
 import { languageTag } from "@/lib/metadata";
 import { generateRssFeed } from "@/lib/rss";
 import { SITE_URL } from "@/lib/site";
@@ -33,7 +33,7 @@ for (const locale of locales) {
   if (pages.length === 0) throw new Error(`No exported pages for ${locale}`);
   for (const page of pages) {
     const html = fs.readFileSync(path.join(outDir, page), "utf8");
-    const localized = html.replace(/<html lang="[^"]*"/, `<html lang="${languageTag(locale)}"`);
+    const localized = html.replace(/<html lang="[^"]*"/, `<html lang="${languageTag(locale)}" dir="${textDirection(locale)}"`);
     if (localized === html) throw new Error(`${page}: could not set <html lang>`);
     write(page, localized);
   }

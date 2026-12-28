@@ -68,7 +68,7 @@ export function PrivacyPolicyContent({ locale = defaultLocale }: { locale?: Loca
 
       <section className="space-y-4">
         <h2 className={headingClass}>{t("privacy.googleData.title")}</h2>
-        <ul className="list-disc space-y-3 pl-6">
+        <ul className="list-disc space-y-3 ps-6">
           <li>
             <strong className="text-foreground">
               {t("privacy.googleData.accountTitle")}
@@ -105,7 +105,7 @@ export function PrivacyPolicyContent({ locale = defaultLocale }: { locale?: Loca
 
       <section className="space-y-4">
         <h2 className={headingClass}>{t("privacy.recipients.title")}</h2>
-        <ul className="list-disc space-y-3 pl-6">
+        <ul className="list-disc space-y-3 ps-6">
           <li>{t("privacy.recipients.item1")}</li>
           <li>{t("privacy.recipients.item2")}</li>
           <li>{t("privacy.recipients.item3")}</li>

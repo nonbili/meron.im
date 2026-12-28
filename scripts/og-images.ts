@@ -5,7 +5,7 @@ import path from "node:path";
 import sharp, { type OverlayOptions } from "sharp";
 import { getBlogPosts } from "@/lib/blog";
 import { getDocPages } from "@/lib/docs";
-import { type Locale, getTranslations, locales } from "@/lib/i18n";
+import { type Locale, getTranslations, locales, textDirection } from "@/lib/i18n";
 import { languageTag } from "@/lib/metadata";
 import { OG_IMAGE_SIZE, ogImagePath } from "@/lib/ogImage";
 
@@ -62,7 +62,7 @@ async function drawText(text: string, locale: Locale, size: number, color: strin
     ? Array.from(new Intl.Segmenter("th", { granularity: "word" }).segment(text), (s) => s.segment).join("\u200b")
     : text;
   // Lay out an Arabic title right to left even when it starts with a Latin name.
-  const direction = locale === "ar" ? "\u200f" : "";
+  const direction = textDirection(locale) === "rtl" ? "\u200f" : "";
   const families = ["Inter", LOCALE_FONTS[locale]].filter(Boolean).join(", ");
   const { data, info } = await sharp({
     text: {
@@ -126,7 +126,7 @@ async function drawScreenshot(file: string, rtl: boolean) {
 type Card = { file: string; locale: Locale; label: string; title: string; screenshot?: OverlayOptions };
 
 async function drawCard({ file, locale, label, title, screenshot }: Card, base: Buffer, logo: Buffer) {
-  const rtl = locale === "ar";
+  const rtl = textDirection(locale) === "rtl";
   const place = (item: { input: Buffer; width: number }, top: number, inset = MARGIN) =>
     ({ input: item.input, top, left: rtl ? WIDTH - inset - item.width : inset });
   const textWidth = screenshot ? 472 : WIDTH - 2 * MARGIN;
@@ -168,7 +168,7 @@ export async function generateOgImages(outDir: string) {
     return [
       ...getBlogPosts(locale).map((post) => async () => drawCard({
         file: file("blog", post.slug), locale, label: `${post.product ?? "Meron"} ${post.version}`, title: post.title,
-        screenshot: await screenshotFor(post.image, locale === "ar"),
+        screenshot: await screenshotFor(post.image, textDirection(locale) === "rtl"),
       }, base, logo)),
       ...getDocPages(locale).map((doc) => () => drawCard({
         file: file("docs", doc.slug), locale, label: `Meron ${t("nav.docs")}`, title: doc.title,

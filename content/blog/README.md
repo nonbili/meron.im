@@ -46,6 +46,7 @@ Write normal Markdown here.
 </PostSection>
 ```
 
+`product` is optional frontmatter for a post about an app other than Meron itself, such as `Meron GNOME`. It labels the link preview image.
 `platformsSubtitle` is optional frontmatter for a subtitle beneath the summary.
 `slug` is optional; if supplied, it must match the directory name. Translations
 include their own frontmatter so titles, summaries, and highlights are localized.
@@ -59,7 +60,7 @@ Available components are defined in `components/MdxComponents.tsx` (shared with 
 - `PlatformNote`: a small inset paragraph for platform availability.
 - `CardGrid`, `Card`, `CardTitle`, `CodeList`: optional feature cards.
 - `KeyboardShortcuts`: shortcut cards with `title`, `items` (`label` and `keys`), `or`, and `note` props.
-- `ReleaseCTA`: download links with localized `heading`, `text`, `download`, `changelog`, and `github` props.
+- `ReleaseCTA`: download links with localized `heading`, `text`, `download`, `changelog`, and `github` props. Set `releasesUrl` for an app with its own GitHub releases page.
 
 Only repository-authored MDX is loaded. It is compiled on the server during the
 static build, and can include JSX expressions. Run `bun run build` to validate

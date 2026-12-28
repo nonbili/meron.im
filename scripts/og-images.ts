@@ -61,10 +61,12 @@ async function drawText(text: string, locale: Locale, size: number, color: strin
   const breakable = locale === "th"
     ? Array.from(new Intl.Segmenter("th", { granularity: "word" }).segment(text), (s) => s.segment).join("\u200b")
     : text;
+  // Lay out an Arabic title right to left even when it starts with a Latin name.
+  const direction = locale === "ar" ? "\u200f" : "";
   const families = ["Inter", LOCALE_FONTS[locale]].filter(Boolean).join(", ");
   const { data, info } = await sharp({
     text: {
-      text: `<span foreground="${color}" lang="${languageTag(locale)}">${escapeMarkup(breakable)}</span>`,
+      text: `<span foreground="${color}" lang="${languageTag(locale)}">${direction}${escapeMarkup(breakable)}</span>`,
       font: `${families} Bold ${size}`,
       // At 72 DPI, a point is a pixel.
       dpi: 72,
@@ -165,7 +167,7 @@ export async function generateOgImages(outDir: string) {
     const file = (kind: "blog" | "docs", slug: string) => path.join(outDir, ogImagePath(kind, slug, locale));
     return [
       ...getBlogPosts(locale).map((post) => async () => drawCard({
-        file: file("blog", post.slug), locale, label: `Meron ${post.version}`, title: post.title,
+        file: file("blog", post.slug), locale, label: `${post.product ?? "Meron"} ${post.version}`, title: post.title,
         screenshot: await screenshotFor(post.image, locale === "ar"),
       }, base, logo)),
       ...getDocPages(locale).map((doc) => () => drawCard({

@@ -11,6 +11,8 @@ export { formatBlogDate, getBlogIndexStrings } from "./blogStrings";
 
 export type BlogPost = {
   slug: string;
+  /** The app the post is about, when it is not Meron itself. */
+  product?: string;
   version: string;
   title: string;
   publishedAt: string;

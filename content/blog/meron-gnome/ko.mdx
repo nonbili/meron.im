@@ -1,0 +1,121 @@
+---
+slug: "meron-gnome"
+product: "Meron GNOME"
+version: "0.7.2"
+title: "Meron GNOME: GNOME 데스크톱을 위한 네이티브 Meron"
+publishedAt: "2026-12-28"
+readingTime: "3분 분량"
+summary: "GTK 4와 libadwaita로 만든 Meron의 GNOME 네이티브 앱이 나왔습니다. Meron에 이미 있는 메일을 그대로 열고, 보드에서 메일 옆에 웹 페이지를 둘 수 있습니다."
+highlights:
+  - "메일, 채팅, 캘린더, 할 일, 연락처를 GTK 4와 libadwaita 앱 하나로 이용"
+  - "Meron AppImage나 tarball에서 쓰던 계정을 그대로 열기"
+  - "칸반 보드에 웹 페이지를 추가하고 페이지마다 따로 로그인"
+  - "x86_64 Linux용 AppImage 또는 tarball 다운로드"
+image: "/screenshots/blog/meron-gnome-board.webp"
+releaseBadge: "릴리스 · Meron GNOME 0.7.2"
+---
+
+<PostSection>
+
+## 익숙한 Meron을 GNOME에 맞게
+
+GNOME을 사용한다면 이제 Meron을 네이티브 앱으로 실행할 수 있습니다. <Strong>Meron GNOME</Strong>은 GTK 4와 libadwaita로 만들었으며, 데스크톱용 Meron과 같은 메일 엔진으로 동작합니다.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-board.webp"
+  alt="봄 카탈로그 프로젝트를 위한 Inbox, To do, In progress 열이 있는 Meron GNOME의 칸반 보드"
+  width={2400}
+  height={1600}
+/>
+
+통합 받은편지함, 칸반 보드, 채팅처럼 읽히는 대화를 사용할 수 있습니다. Telegram, Signal, Matrix 채팅도 메일 옆에 있습니다. 스마트 폴더, 규칙, RSS 피드, OpenPGP 암호화도 지원합니다.
+
+첫 버전인 0.7.0은 12월 26일에 나왔습니다. 이 글에서는 0.7.2까지의 내용을 모두 다룹니다.
+
+</PostSection>
+
+<PostSection>
+
+## 이미 있는 메일 열기
+
+Meron을 AppImage나 tarball로 사용하고 있나요? Meron GNOME은 같은 계정과 메일을 열기 때문에 다시 설정할 것이 없습니다. 원할 때 언제든 다른 앱으로 돌아갈 수 있습니다.
+
+두 앱은 한 번에 하나만 실행할 수 있습니다. Meron이 아직 열려 있으면 Meron GNOME에서 바로 종료할 수 있습니다.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-chat.webp"
+  alt="카탈로그 교정쇄에 관한 대화가 말풍선으로 표시된 Meron GNOME의 통합 받은편지함"
+  width={2400}
+  height={1600}
+/>
+
+기존 메일을 건드리지 않고 써 보려면 별도의 프로필로 시작하세요.
+
+```sh
+MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
+```
+
+</PostSection>
+
+<PostSection>
+
+## 메일 옆에 웹 페이지 두기
+
+이슈 트래커나 공유 문서처럼 프로젝트 작업의 일부는 웹사이트에서 이루어집니다. Meron GNOME에서는 그 페이지를 보드의 열로 만들 수 있습니다.
+
+보드 끝에 있는 <Strong>+</Strong>를 선택하고 <Strong>웹 페이지…</Strong>를 선택한 다음 주소를 입력하세요. 한 번 로그인하면 보드를 열 때마다 그 페이지가 표시됩니다.
+
+- <Strong>한 사이트에서 두 계정을 사용하세요.</Strong> 열마다 다른 프로필을 지정하세요. 프로필이 같은 열은 로그인을 공유합니다.
+- <Strong>좁은 열에 페이지를 맞추세요.</Strong> 열 메뉴에서 <Strong>데스크톱 사이트</Strong> 옵션을 끄면 모바일 버전을 요청합니다.
+- <Strong>보드 전체를 한눈에 보세요.</Strong> 보드 메뉴에서 <Strong>열을 창에 맞추기</Strong> 옵션을 선택하세요.
+
+웹 페이지와 로그인 정보는 내 컴퓨터에만 남습니다. 다른 기기와 동기화되지 않습니다.
+
+</PostSection>
+
+<PostSection>
+
+## 한 주 계획하기
+
+전체 캘린더에는 월 보기와 주 보기가 있으며, 여러 날 이어지는 일정은 막대로 표시됩니다. 일정을 드래그하면 옮길 수 있습니다. 주 보기에서는 크기를 조절해 일정의 길이도 바꿀 수 있습니다.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-calendar.webp"
+  alt="캘린더 사이드바와 막대로 표시된 이틀간의 스튜디오 워크숍이 보이는 Meron GNOME의 월 보기"
+  width={2400}
+  height={1600}
+/>
+
+캘린더, 할 일, 연락처는 Google, CalDAV, CardDAV와 동기화됩니다.
+
+</PostSection>
+
+<PostSection>
+
+## 설치하기
+
+libadwaita 1.7 이상과 WebKitGTK 6.0이 있는 x86_64 컴퓨터가 필요합니다. Debian 13, Fedora 42, Ubuntu 25.04 이상에서 사용할 수 있습니다.
+
+AppImage를 다운로드한 다음 실행 권한을 주고 실행하세요.
+
+```sh
+chmod +x meron-gnome-linux-amd64.AppImage
+./meron-gnome-linux-amd64.AppImage
+```
+
+그러면 Meron GNOME이 앱 목록에 나타나고 새 버전이 나오면 알려 줍니다. 시작되지 않으면 [시스템에 필요한 패키지](https://github.com/nonbili/meron-lab#install)를 확인하세요.
+
+<PlatformNote>GNOME에서 Meron의 트레이 아이콘을 표시하려면 [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/) 같은 확장 프로그램이 필요합니다. Ubuntu에는 기본으로 포함되어 있습니다.</PlatformNote>
+
+Meron GNOME은 이제 막 나온 앱입니다. 문제가 있거나 빠진 기능이 있으면 [알려 주세요](https://github.com/nonbili/meron-lab/issues). [데스크톱용 Meron](/ko/#download)도 계속해서 Linux, macOS, Windows에서 사용할 수 있습니다.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron GNOME 받기"
+  text="GitHub에서 AppImage나 tarball을 다운로드하세요. Meron GNOME은 무료 오픈소스입니다."
+  download="Meron GNOME 다운로드"
+  changelog="릴리스 노트"
+  github="소스 코드"
+  releasesUrl="https://github.com/nonbili/meron-lab/releases"
+/>

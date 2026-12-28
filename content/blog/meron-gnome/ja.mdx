@@ -1,0 +1,121 @@
+---
+slug: "meron-gnome"
+product: "Meron GNOME"
+version: "0.7.2"
+title: "Meron GNOME：GNOME デスクトップのためのネイティブ版 Meron"
+publishedAt: "2026-12-28"
+readingTime: "3分で読めます"
+summary: "GTK 4 と libadwaita で作られた、Meron の GNOME ネイティブアプリが登場しました。Meron にある今のメールをそのまま開けるほか、ボード上でメールの隣にウェブページを並べられます。"
+highlights:
+  - "メール、チャット、カレンダー、タスク、連絡先を GTK 4 と libadwaita のアプリで利用"
+  - "Meron の AppImage 版や tarball 版で使っているアカウントをそのまま開く"
+  - "カンバンボードにウェブページを追加し、ページごとに別々にログイン"
+  - "x86_64 Linux 向けの AppImage または tarball をダウンロード"
+image: "/screenshots/blog/meron-gnome-board.webp"
+releaseBadge: "リリース · Meron GNOME 0.7.2"
+---
+
+<PostSection>
+
+## いつもの Meron を GNOME 向けに
+
+GNOME をお使いなら、Meron をネイティブアプリとして使えるようになりました。<Strong>Meron GNOME</Strong> は GTK 4 と libadwaita で作られており、デスクトップ版 Meron と同じメールエンジンで動作します。
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-board.webp"
+  alt="春のカタログ制作プロジェクト用に Inbox、To do、In progress の列が並ぶ Meron GNOME のカンバンボード"
+  width={2400}
+  height={1600}
+/>
+
+統合受信トレイ、カンバンボード、チャットのように読める会話表示を備えています。Telegram、Signal、Matrix のチャットもメールの隣に並びます。スマートフォルダー、ルール、RSS フィード、OpenPGP 暗号化も使えます。
+
+最初のバージョン 0.7.0 は 12 月 26 日に公開されました。この記事では 0.7.2 までの内容を紹介します。
+
+</PostSection>
+
+<PostSection>
+
+## 今あるメールをそのまま開く
+
+Meron を AppImage や tarball で使っていますか？Meron GNOME は同じアカウントとメールを開くので、設定をやり直す必要はありません。いつでも元のアプリに戻れます。
+
+同時に起動できるのはどちらか一方だけです。Meron が開いたままの場合は、Meron GNOME から終了させることができます。
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-chat.webp"
+  alt="カタログの校正刷りについての会話が吹き出しで表示された、Meron GNOME の統合受信トレイ"
+  width={2400}
+  height={1600}
+/>
+
+今のメールに触れずに試すには、別のプロファイルで起動します。
+
+```sh
+MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
+```
+
+</PostSection>
+
+<PostSection>
+
+## メールの隣にウェブページを置く
+
+課題管理ツールや共有ドキュメントなど、プロジェクトの作業にはウェブサイト上で進むものもあります。Meron GNOME なら、そのページをボードの列にできます。
+
+ボードの端にある <Strong>+</Strong> を選び、<Strong>ウェブページ…</Strong> を選んでアドレスを入力します。一度ログインすれば、ボードを開くたびにそのページが表示されます。
+
+- <Strong>1 つのサイトで 2 つのアカウントを使う。</Strong> 列ごとに別のプロファイルを割り当てます。同じプロファイルの列はログイン状態を共有します。
+- <Strong>狭い列にページを収める。</Strong> 列のメニューで <Strong>PC版サイト</Strong> をオフにすると、モバイル版を要求します。
+- <Strong>ボード全体を一度に見る。</Strong> ボードのメニューで <Strong>列をウィンドウに合わせる</Strong> を選びます。
+
+ウェブページとそのログイン情報はお使いのコンピューターにのみ保存され、ほかのデバイスには同期されません。
+
+</PostSection>
+
+<PostSection>
+
+## 1 週間の予定を立てる
+
+フルカレンダーには月表示と週表示があり、数日にわたる予定は帯で表示されます。予定はドラッグして移動できます。週表示では、サイズを変えて予定の長さを変更することもできます。
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-calendar.webp"
+  alt="カレンダーのサイドバーと、帯で表示された 2 日間のスタジオ合宿が見える Meron GNOME の月表示"
+  width={2400}
+  height={1600}
+/>
+
+カレンダー、タスク、連絡先は Google、CalDAV、CardDAV と同期します。
+
+</PostSection>
+
+<PostSection>
+
+## インストールする
+
+libadwaita 1.7 以降と WebKitGTK 6.0 を備えた x86_64 のコンピューターが必要です。Debian 13、Fedora 42、Ubuntu 25.04 以降で利用できます。
+
+AppImage をダウンロードし、実行権限を付けて起動します。
+
+```sh
+chmod +x meron-gnome-linux-amd64.AppImage
+./meron-gnome-linux-amd64.AppImage
+```
+
+その後、Meron GNOME はアプリの一覧に表示され、新しいバージョンが出ると知らせてくれます。起動しない場合は、[お使いのシステムに必要なパッケージ](https://github.com/nonbili/meron-lab#install)を確認してください。
+
+<PlatformNote>GNOME で Meron のトレイアイコンを表示するには、[AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/) などの拡張機能が必要です。Ubuntu には最初から含まれています。</PlatformNote>
+
+Meron GNOME は公開されたばかりです。不具合や足りない機能があれば、ぜひ[お知らせください](https://github.com/nonbili/meron-lab/issues)。[デスクトップ版 Meron](/ja/#download) も引き続き Linux、macOS、Windows で利用できます。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron GNOME を入手"
+  text="GitHub から AppImage または tarball をダウンロードできます。Meron GNOME は無料でオープンソースです。"
+  download="Meron GNOME をダウンロード"
+  changelog="リリースノート"
+  github="ソースコード"
+  releasesUrl="https://github.com/nonbili/meron-lab/releases"
+/>

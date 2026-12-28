@@ -1,0 +1,121 @@
+---
+slug: "meron-gnome"
+product: "Meron GNOME"
+version: "0.7.2"
+title: "Meron GNOME: Meroni oma rakendus sinu GNOME’i töölauale"
+publishedAt: "2026-12-28"
+readingTime: "3 min lugemist"
+summary: "Meronil on nüüd GNOME’i jaoks loodud rakendus, mis kasutab GTK 4 ja libadwaitat. See avab kirjad, mis sul Meronis juba on, ja võib näidata tahvlil kirjade kõrval veebilehti."
+highlights:
+  - "Kirjad, vestlused, kalender, ülesanded ja kontaktid GTK 4 ja libadwaita rakenduses"
+  - "Ava kontod, mida juba kasutad Meroni AppImage’i või tar-arhiiviga"
+  - "Lisa Kanbani tahvlile veebilehti, igaüks oma sisselogimisega"
+  - "Laadi alla AppImage või tar-arhiiv x86_64 Linuxile"
+image: "/screenshots/blog/meron-gnome-board.webp"
+releaseBadge: "Väljalase · Meron GNOME 0.7.2"
+---
+
+<PostSection>
+
+## Tuttav Meron, loodud GNOME’i jaoks
+
+Kui kasutad GNOME’i, saad Meroni nüüd käivitada sellele loodud rakendusena. **Meron GNOME** kasutab GTK 4 ja libadwaitat ning töötab sama kirjamootoriga nagu Meron töölauale.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-board.webp"
+  alt="Kanbani tahvel Meron GNOME’is veergudega Inbox, To do ja In progress kevadkataloogi projekti jaoks"
+  width={2400}
+  height={1600}
+/>
+
+Sinu käsutuses on ühendatud postkast, Kanbani tahvlid ja vestlusena loetavad kirjavahetused. Telegrami, Signali ja Matrixi vestlused on kirjade kõrval. Olemas on ka nutikad kaustad, reeglid, RSS-vood ja OpenPGP krüptimine.
+
+Esimene versioon 0.7.0 ilmus 26. detsembril. See postitus hõlmab kõike kuni versioonini 0.7.2.
+
+</PostSection>
+
+<PostSection>
+
+## Ava kirjad, mis sul juba on
+
+Kas kasutad Meroni AppImage’i või tar-arhiivi? Meron GNOME avab samad kontod ja kirjad, seega ei pea sa midagi uuesti seadistama. Teise rakenduse juurde saad naasta millal tahes.
+
+Korraga saab töötada ainult üks neist. Kui Meron on veel avatud, pakub Meron GNOME võimalust see sulgeda.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-chat.webp"
+  alt="Ühendatud postkast Meron GNOME’is kataloogi proovitrükke käsitleva vestluse kõrval, mis on kuvatud jutumullidena"
+  width={2400}
+  height={1600}
+/>
+
+Et proovida seda oma kirju puutumata, käivita rakendus eraldi profiiliga:
+
+```sh
+MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
+```
+
+</PostSection>
+
+<PostSection>
+
+## Pane veebileht kirjade kõrvale
+
+Osa projektitööst toimub veebis, näiteks veahalduses või jagatud dokumendis. Meron GNOME’is võib selline leht olla tahvli veerg.
+
+Vali tahvli lõpus **+**, seejärel **Veebileht…** ja sisesta aadress. Logi korra sisse ja leht on olemas iga kord, kui tahvli avad.
+
+- **Kasuta samal saidil kaht kontot.** Anna igale veerule oma profiil. Sama profiiliga veerud jagavad sisselogimist.
+- **Mahuta leht kitsasse veergu.** Lülita veeru menüüs **Töölauasait** välja, et küsida mobiiliversiooni.
+- **Näe kogu tahvlit korraga.** Vali tahvli menüüs **Sobita veerud aknasse**.
+
+Veebilehed ja nende sisselogimised jäävad sinu arvutisse. Neid ei sünkroonita sinu teiste seadmetega.
+
+</PostSection>
+
+<PostSection>
+
+## Planeeri oma nädalat
+
+Täiskalendril on kuu- ja nädalavaade ning mitu päeva kestvad sündmused kuvatakse ribadena. Sündmuse teisaldamiseks lohista seda. Nädalavaates saad kestuse muutmiseks muuta ka sündmuse suurust.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-calendar.webp"
+  alt="Kuuvaade Meron GNOME’is koos kalendrite külgriba ja ribana kuvatud kahepäevase stuudio väljasõiduga"
+  width={2400}
+  height={1600}
+/>
+
+Kalendrid, ülesanded ja kontaktid sünkroonitakse Google’i, CalDAV-i ja CardDAV-iga.
+
+</PostSection>
+
+<PostSection>
+
+## Paigalda
+
+Vaja on x86_64 arvutit, milles on libadwaita 1.7 või uuem ja WebKitGTK 6.0. Need on olemas Debian 13-s, Fedora 42-s, Ubuntu 25.04-s ja uuemates versioonides.
+
+Laadi AppImage alla, muuda see käivitatavaks ja käivita:
+
+```sh
+chmod +x meron-gnome-linux-amd64.AppImage
+./meron-gnome-linux-amd64.AppImage
+```
+
+Seejärel ilmub Meron GNOME sinu rakenduste hulka ja annab uuest versioonist teada. Kui see ei käivitu, vaata üle [oma süsteemi paketid](https://github.com/nonbili/meron-lab#install).
+
+<PlatformNote>Meroni salveikooni kuvamiseks vajab GNOME laiendust, näiteks [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/). Ubuntus on see juba olemas.</PlatformNote>
+
+Meron GNOME on uus, seega [anna meile teada](https://github.com/nonbili/meron-lab/issues), kui midagi ei tööta või on puudu. [Meron töölauale](/et/#download) on endiselt saadaval Linuxile, macOS-ile ja Windowsile.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Hangi Meron GNOME"
+  text="Laadi AppImage või tar-arhiiv alla GitHubist. Meron GNOME on tasuta ja avatud lähtekoodiga."
+  download="Laadi alla Meron GNOME"
+  changelog="Väljalaskemärkmed"
+  github="Lähtekood"
+  releasesUrl="https://github.com/nonbili/meron-lab/releases"
+/>

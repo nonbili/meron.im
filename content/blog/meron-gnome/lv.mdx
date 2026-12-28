@@ -1,0 +1,121 @@
+---
+slug: "meron-gnome"
+product: "Meron GNOME"
+version: "0.7.2"
+title: "Meron GNOME: Meron kā GNOME darbvirsmai veidota lietotne"
+publishedAt: "2026-12-28"
+readingTime: "3 min lasīšanai"
+summary: "Meron tagad ir GNOME lietotne, kas veidota ar GTK 4 un libadwaita. Tā atver pastu, kas jums jau ir Meron, un dēlī var rādīt tīmekļa lapas blakus pastam."
+highlights:
+  - "Pasts, tērzēšanas, kalendārs, uzdevumi un kontakti GTK 4 un libadwaita lietotnē"
+  - "Atveriet kontus, ko jau lietojat ar Meron AppImage vai tar arhīvu"
+  - "Pievienojiet Kanban dēlim tīmekļa lapas, katru ar savu pieteikšanos"
+  - "Lejupielādējiet AppImage vai tar arhīvu x86_64 Linux sistēmai"
+image: "/screenshots/blog/meron-gnome-board.webp"
+releaseBadge: "Laidiens · Meron GNOME 0.7.2"
+---
+
+<PostSection>
+
+## Pazīstamais Meron, veidots GNOME videi
+
+Ja lietojat GNOME, tagad varat izmantot Meron kā šai videi veidotu lietotni. **Meron GNOME** ir veidota ar GTK 4 un libadwaita un izmanto to pašu pasta dzinēju, ko Meron datoram.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-board.webp"
+  alt="Kanban dēlis lietotnē Meron GNOME ar kolonnām Inbox, To do un In progress pavasara kataloga projektam"
+  width={2400}
+  height={1600}
+/>
+
+Jums ir pieejama vienotā iesūtne, Kanban dēļi un sarunas, kas lasāmas kā tērzēšana. Telegram, Signal un Matrix tērzēšanas atrodas blakus pastam. Ir arī viedās mapes, kārtulas, RSS plūsmas un OpenPGP šifrēšana.
+
+Pirmā versija 0.7.0 iznāca 26. decembrī. Šis ieraksts aptver visu līdz versijai 0.7.2.
+
+</PostSection>
+
+<PostSection>
+
+## Atveriet pastu, kas jums jau ir
+
+Vai lietojat Meron no AppImage vai tar arhīva? Meron GNOME atver tos pašus kontus un pastu, tāpēc nekas nav jāiestata no jauna. Pie otras lietotnes varat atgriezties jebkurā laikā.
+
+Vienlaikus var darboties tikai viena no tām. Ja Meron vēl ir atvērta, Meron GNOME piedāvā to aizvērt.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-chat.webp"
+  alt="Vienotā iesūtne lietotnē Meron GNOME blakus sarunai par kataloga paraugnovilkumiem, kas parādīta kā tērzēšanas burbuļi"
+  width={2400}
+  height={1600}
+/>
+
+Lai to izmēģinātu, neskarot savu pastu, palaidiet lietotni ar atsevišķu profilu:
+
+```sh
+MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
+```
+
+</PostSection>
+
+<PostSection>
+
+## Novietojiet tīmekļa lapu blakus pastam
+
+Daļa projekta darba notiek tīmekļa vietnē, piemēram, problēmu izsekotājā vai koplietotā dokumentā. Lietotnē Meron GNOME šī lapa var būt kolonna jūsu dēlī.
+
+Dēļa galā atlasiet **+**, izvēlieties **Tīmekļa lapa…** un ievadiet adresi. Piesakieties vienreiz, un lapa būs pieejama ikreiz, kad atvērsiet dēli.
+
+- **Lietojiet divus kontus vienā vietnē.** Piešķiriet katrai kolonnai savu profilu. Kolonnām ar vienādu profilu ir kopīga pieteikšanās.
+- **Ietilpiniet lapu šaurā kolonnā.** Kolonnas izvēlnē izslēdziet **Datora vietne**, lai pieprasītu mobilo versiju.
+- **Skatiet visu dēli uzreiz.** Dēļa izvēlnē izvēlieties **Pielāgot kolonnas logam**.
+
+Tīmekļa lapas un to pieteikšanās paliek jūsu datorā. Tās netiek sinhronizētas ar citām jūsu ierīcēm.
+
+</PostSection>
+
+<PostSection>
+
+## Plānojiet savu nedēļu
+
+Pilnajā kalendārā ir mēneša un nedēļas skats, un vairāku dienu notikumi tiek rādīti kā joslas. Velciet notikumu, lai to pārvietotu. Nedēļas skatā varat arī mainīt tā izmēru, lai mainītu ilgumu.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-calendar.webp"
+  alt="Mēneša skats lietotnē Meron GNOME ar kalendāru sānjoslu un divu dienu studijas izbraukumu, kas parādīts kā josla"
+  width={2400}
+  height={1600}
+/>
+
+Kalendāri, uzdevumi un kontakti tiek sinhronizēti ar Google, CalDAV un CardDAV.
+
+</PostSection>
+
+<PostSection>
+
+## Instalējiet
+
+Nepieciešams x86_64 dators ar libadwaita 1.7 vai jaunāku un WebKitGTK 6.0. Tās ir pieejamas Debian 13, Fedora 42, Ubuntu 25.04 un jaunākās versijās.
+
+Lejupielādējiet AppImage, padariet to izpildāmu un palaidiet:
+
+```sh
+chmod +x meron-gnome-linux-amd64.AppImage
+./meron-gnome-linux-amd64.AppImage
+```
+
+Pēc tam Meron GNOME parādās starp jūsu lietotnēm un paziņo, kad ir pieejama jauna versija. Ja tā netiek palaista, pārbaudiet [savas sistēmas pakotnes](https://github.com/nonbili/meron-lab#install).
+
+<PlatformNote>Lai rādītu Meron ikonu paziņojumu joslā, GNOME ir nepieciešams paplašinājums, piemēram, [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/). Ubuntu tas jau ir iekļauts.</PlatformNote>
+
+Meron GNOME ir jauna lietotne, tāpēc, lūdzu, [pastāstiet mums](https://github.com/nonbili/meron-lab/issues), ja kaut kas nedarbojas vai trūkst. [Meron datoram](/lv/#download) joprojām ir pieejama Linux, macOS un Windows sistēmai.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Iegūstiet Meron GNOME"
+  text="Lejupielādējiet AppImage vai tar arhīvu no GitHub. Meron GNOME ir bezmaksas un atvērtā koda programma."
+  download="Lejupielādēt Meron GNOME"
+  changelog="Laidiena piezīmes"
+  github="Pirmkods"
+  releasesUrl="https://github.com/nonbili/meron-lab/releases"
+/>

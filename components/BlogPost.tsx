@@ -11,19 +11,21 @@ import { Locale, defaultLocale, localizePath } from "@/lib/i18n";
 import { GITHUB_URL, RELEASES_URL } from "@/lib/site";
 import { notFound } from "next/navigation";
 
-function ReleaseCTA({ heading, text, download, changelog, github, locale }: {
+function ReleaseCTA({ heading, text, download, changelog, github, releasesUrl, locale }: {
   heading: string; text: string; download: string; changelog: string; github: string; locale: Locale;
+  /** Where to download an app that has its own releases, instead of from the homepage. */
+  releasesUrl?: string;
 }) {
   return (
     <section className="rounded-2xl border border-accent/15 bg-accent/5 p-6 sm:p-8">
       <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">{heading}</h2>
       <p className="mt-2 text-muted">{text}</p>
       <div className="mt-6 flex flex-wrap items-center gap-3">
-        <Link href={localizePath("/#download", locale)} className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-accent-foreground shadow-sm shadow-accent/15 transition-all hover:brightness-105 active:scale-[0.98]">
+        <Link href={releasesUrl ? `${releasesUrl}/latest` : localizePath("/#download", locale)} className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-accent-foreground shadow-sm shadow-accent/15 transition-all hover:brightness-105 active:scale-[0.98]">
           <Download size={16} aria-hidden="true" />{download}
         </Link>
-        <Link href="/changelog" className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-foreground/20 hover:bg-background-subtle">{changelog}</Link>
-        <a href={RELEASES_URL || GITHUB_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-foreground/20 hover:bg-background-subtle">
+        <Link href={releasesUrl ?? "/changelog"} className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-foreground/20 hover:bg-background-subtle">{changelog}</Link>
+        <a href={releasesUrl?.replace(/\/releases$/, "") ?? (RELEASES_URL || GITHUB_URL)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-foreground/20 hover:bg-background-subtle">
           <Github size={16} aria-hidden="true" />{github}
         </a>
       </div>

@@ -1,0 +1,121 @@
+---
+slug: "meron-gnome"
+product: "Meron GNOME"
+version: "0.7.2"
+title: "Meron GNOME: natív Meron a GNOME asztalodra"
+publishedAt: "2026-12-28"
+readingTime: "3 perc olvasás"
+summary: "A Meronnak mostantól natív GNOME-alkalmazása is van, amely GTK 4-gyel és libadwaitával készült. Megnyitja a Meronban már meglévő leveleidet, és egy táblán weboldalakat is megjeleníthet a leveleid mellett."
+highlights:
+  - "Levelek, csevegések, naptár, feladatok és névjegyek egy GTK 4- és libadwaita-alapú alkalmazásban"
+  - "Nyisd meg azokat a fiókokat, amelyeket már használsz a Meron AppImage- vagy tarball-változatában"
+  - "Adj weboldalakat egy Kanban-táblához, mindegyiket saját bejelentkezéssel"
+  - "Töltsd le AppImage vagy tarball formában x86_64-es Linuxra"
+image: "/screenshots/blog/meron-gnome-board.webp"
+releaseBadge: "Kiadás · Meron GNOME 0.7.2"
+---
+
+<PostSection>
+
+## A jól ismert Meron, GNOME-ra tervezve
+
+Ha GNOME-ot használsz, a Meront mostantól natív alkalmazásként is futtathatod. A **Meron GNOME** GTK 4-gyel és libadwaitával készült, és ugyanazzal a levelezőmotorral működik, mint az asztali Meron.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-board.webp"
+  alt="Kanban-tábla a Meron GNOME-ban Inbox, To do és In progress oszlopokkal egy tavaszi katalógus projektjéhez"
+  width={2400}
+  height={1600}
+/>
+
+Megkapod az egyesített beérkező mappát, a Kanban-táblákat és a csevegésként olvasható beszélgetéseket. A Telegram-, Signal- és Matrix-csevegéseid a leveleid mellett vannak. Az intelligens mappák, a szabályok, az RSS-hírcsatornák és az OpenPGP-titkosítás is elérhető.
+
+Az első verzió, a 0.7.0, december 26-án jelent meg. Ez a bejegyzés mindent bemutat a 0.7.2-ig.
+
+</PostSection>
+
+<PostSection>
+
+## Nyisd meg a meglévő leveleidet
+
+AppImage-ből vagy tarballból használod a Meront? A Meron GNOME ugyanazokat a fiókokat és leveleket nyitja meg, így semmit sem kell újra beállítanod. Bármikor visszatérhetsz a másik alkalmazáshoz.
+
+Egyszerre csak az egyik futhat. Ha a Meron még nyitva van, a Meron GNOME felajánlja, hogy bezárja.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-chat.webp"
+  alt="Az egyesített beérkező mappa a Meron GNOME-ban egy katalógus próbanyomatairól szóló, csevegőbuborékokban megjelenő beszélgetés mellett"
+  width={2400}
+  height={1600}
+/>
+
+Ha a leveleid érintése nélkül próbálnád ki, indítsd külön profillal:
+
+```sh
+MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
+```
+
+</PostSection>
+
+<PostSection>
+
+## Tegyél egy weboldalt a leveleid mellé
+
+Egy projekt munkájának egy része webhelyen zajlik, például egy hibakövetőben vagy egy megosztott dokumentumban. A Meron GNOME-ban ez az oldal a táblád egyik oszlopa lehet.
+
+Válaszd a **+** gombot a tábla végén, majd a **Weboldal…** lehetőséget, és add meg a címet. Jelentkezz be egyszer, és az oldal a tábla minden megnyitásakor ott lesz.
+
+- **Használj két fiókot egy webhelyen.** Adj minden oszlopnak saját profilt. Az azonos profilú oszlopok közös bejelentkezést használnak.
+- **Igazíts egy oldalt keskeny oszlophoz.** Kapcsold ki az oszlop menüjében a(z) **Asztali webhely** beállítást a mobilos változat kéréséhez.
+- **Lásd egyszerre az egész táblát.** Válaszd a tábla menüjében a(z) **Oszlopok ablakhoz igazítása** lehetőséget.
+
+A weboldalak és a bejelentkezéseik a számítógépeden maradnak. Nem szinkronizálódnak a többi eszközödre.
+
+</PostSection>
+
+<PostSection>
+
+## Tervezd meg a heted
+
+A teljes naptárnak havi és heti nézete van, a többnapos eseményeket pedig sávként jeleníti meg. Húzz arrébb egy eseményt az áthelyezéséhez. Heti nézetben át is méretezheted, hogy módosítsd az időtartamát.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-calendar.webp"
+  alt="A Meron GNOME havi nézete a naptárak oldalsávjával és egy sávként megjelenő kétnapos stúdiós kihelyezett programmal"
+  width={2400}
+  height={1600}
+/>
+
+A naptárak, feladatok és névjegyek a Google-lel, valamint CalDAV- és CardDAV-fiókokkal szinkronizálhatók.
+
+</PostSection>
+
+<PostSection>
+
+## Telepítsd
+
+Egy x86_64-es számítógépre van szükséged libadwaita 1.7-tel vagy újabbal és WebKitGTK 6.0-val. A Debian 13, a Fedora 42, az Ubuntu 25.04 és az újabb verziók tartalmazzák ezeket.
+
+Töltsd le az AppImage-et, tedd futtathatóvá, és indítsd el:
+
+```sh
+chmod +x meron-gnome-linux-amd64.AppImage
+./meron-gnome-linux-amd64.AppImage
+```
+
+A Meron GNOME ezután megjelenik az alkalmazásaid között, és szól, ha új verzió érhető el. Ha nem indul el, ellenőrizd a [rendszeredhez való csomagokat](https://github.com/nonbili/meron-lab#install).
+
+<PlatformNote>A GNOME-nak bővítményre van szüksége a Meron tálcaikonjának megjelenítéséhez, ilyen például az [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/). Az Ubuntu tartalmazza.</PlatformNote>
+
+A Meron GNOME új, ezért kérjük, [írd meg nekünk](https://github.com/nonbili/meron-lab/issues), ha valami nem működik vagy hiányzik. Az [asztali Meron](/hu/#download) továbbra is elérhető Linuxra, macOS-re és Windowsra.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Szerezd be a Meron GNOME-ot"
+  text="Töltsd le az AppImage-et vagy a tarballt a GitHubról. A Meron GNOME ingyenes és nyílt forráskódú."
+  download="Meron GNOME letöltése"
+  changelog="Kiadási megjegyzések"
+  github="Forráskód"
+  releasesUrl="https://github.com/nonbili/meron-lab/releases"
+/>

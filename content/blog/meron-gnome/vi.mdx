@@ -1,0 +1,121 @@
+---
+slug: "meron-gnome"
+product: "Meron GNOME"
+version: "0.7.2"
+title: "Meron GNOME: Meron dành riêng cho máy tính GNOME của bạn"
+publishedAt: "2026-12-28"
+readingTime: "3 phút đọc"
+summary: "Meron nay đã có ứng dụng gốc cho GNOME, xây dựng bằng GTK 4 và libadwaita. Ứng dụng mở thư bạn đang có trong Meron và có thể đặt trang web cạnh thư trên một bảng."
+highlights:
+  - "Thư, trò chuyện, lịch, công việc và danh bạ trong một ứng dụng GTK 4 và libadwaita"
+  - "Mở các tài khoản bạn đang dùng trong Meron bản AppImage hoặc tarball"
+  - "Thêm trang web vào bảng Kanban, mỗi trang có phiên đăng nhập riêng"
+  - "Tải AppImage hoặc tarball cho Linux x86_64"
+image: "/screenshots/blog/meron-gnome-board.webp"
+releaseBadge: "Phát hành · Meron GNOME 0.7.2"
+---
+
+<PostSection>
+
+## Meron quen thuộc, xây dựng cho GNOME
+
+Nếu bạn dùng GNOME, giờ đây bạn có thể chạy Meron như một ứng dụng gốc. **Meron GNOME** được xây dựng bằng GTK 4 và libadwaita, chạy trên cùng bộ máy xử lý thư với Meron cho máy tính.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-board.webp"
+  alt="Bảng Kanban trong Meron GNOME với các cột Inbox, To do và In progress cho dự án danh mục mùa xuân"
+  width={2400}
+  height={1600}
+/>
+
+Bạn có hộp thư đến hợp nhất, bảng Kanban và các cuộc trò chuyện dễ đọc như tin nhắn. Các cuộc trò chuyện Telegram, Signal và Matrix nằm ngay cạnh thư. Thư mục thông minh, quy tắc, nguồn cấp RSS và mã hóa OpenPGP cũng có đủ.
+
+Phiên bản đầu tiên, 0.7.0, ra mắt ngày 26 tháng 12. Bài viết này trình bày mọi thứ cho đến 0.7.2.
+
+</PostSection>
+
+<PostSection>
+
+## Mở thư bạn đang có
+
+Bạn đang dùng Meron bản AppImage hoặc tarball? Meron GNOME mở cùng các tài khoản và thư đó, nên bạn không phải thiết lập lại gì. Bạn có thể quay lại ứng dụng kia bất cứ lúc nào.
+
+Mỗi lần chỉ chạy được một trong hai ứng dụng. Nếu Meron vẫn đang mở, Meron GNOME sẽ đề nghị thoát ứng dụng đó giúp bạn.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-chat.webp"
+  alt="Hộp thư đến hợp nhất trong Meron GNOME cạnh cuộc trò chuyện về bản in thử danh mục, hiển thị dạng bong bóng trò chuyện"
+  width={2400}
+  height={1600}
+/>
+
+Để dùng thử mà không động đến thư của bạn, hãy khởi động với một hồ sơ riêng:
+
+```sh
+MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
+```
+
+</PostSection>
+
+<PostSection>
+
+## Đặt trang web cạnh thư của bạn
+
+Một phần công việc của dự án diễn ra trên trang web, chẳng hạn như hệ thống theo dõi vấn đề hoặc tài liệu dùng chung. Trong Meron GNOME, trang đó có thể là một cột trên bảng của bạn.
+
+Chọn **+** ở cuối bảng, chọn **Trang web…** rồi nhập địa chỉ. Chỉ cần đăng nhập một lần, trang sẽ có sẵn mỗi khi bạn mở bảng.
+
+- **Dùng hai tài khoản trên một trang.** Đặt cho mỗi cột một hồ sơ riêng. Các cột có cùng hồ sơ dùng chung phiên đăng nhập.
+- **Hiển thị vừa trang trong cột hẹp.** Tắt **Trang web cho máy tính** trong menu của cột để yêu cầu phiên bản di động.
+- **Xem toàn bộ bảng cùng lúc.** Chọn **Vừa cột với cửa sổ** trong menu của bảng.
+
+Trang web và phiên đăng nhập nằm lại trên máy tính của bạn. Chúng không đồng bộ sang các thiết bị khác.
+
+</PostSection>
+
+<PostSection>
+
+## Lên kế hoạch cho tuần
+
+Lịch đầy đủ có chế độ xem tháng và tuần, đồng thời hiển thị các sự kiện kéo dài nhiều ngày dưới dạng thanh. Kéo một sự kiện để di chuyển. Trong chế độ xem tuần, bạn cũng có thể đổi kích thước sự kiện để thay đổi thời lượng.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-calendar.webp"
+  alt="Chế độ xem tháng trong Meron GNOME với thanh bên lịch và chuyến dã ngoại hai ngày của studio hiển thị dạng thanh"
+  width={2400}
+  height={1600}
+/>
+
+Lịch, công việc và danh bạ đồng bộ với Google, CalDAV và CardDAV.
+
+</PostSection>
+
+<PostSection>
+
+## Cài đặt
+
+Bạn cần máy tính x86_64 có libadwaita 1.7 trở lên và WebKitGTK 6.0. Debian 13, Fedora 42, Ubuntu 25.04 và các phiên bản mới hơn đều có.
+
+Tải AppImage, cấp quyền thực thi rồi chạy:
+
+```sh
+chmod +x meron-gnome-linux-amd64.AppImage
+./meron-gnome-linux-amd64.AppImage
+```
+
+Sau đó Meron GNOME xuất hiện trong danh sách ứng dụng và báo cho bạn khi có phiên bản mới. Nếu ứng dụng không khởi động, hãy kiểm tra [các gói cho hệ thống của bạn](https://github.com/nonbili/meron-lab#install).
+
+<PlatformNote>GNOME cần một tiện ích mở rộng để hiển thị biểu tượng khay của Meron, chẳng hạn như [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/). Ubuntu đã có sẵn.</PlatformNote>
+
+Meron GNOME còn mới, vì vậy hãy [cho chúng tôi biết](https://github.com/nonbili/meron-lab/issues) nếu có gì bị lỗi hoặc còn thiếu. [Meron cho máy tính](/vi/#download) vẫn có cho Linux, macOS và Windows.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Tải Meron GNOME"
+  text="Tải AppImage hoặc tarball từ GitHub. Meron GNOME hoàn toàn miễn phí và là mã nguồn mở."
+  download="Tải Meron GNOME"
+  changelog="Ghi chú phát hành"
+  github="Mã nguồn"
+  releasesUrl="https://github.com/nonbili/meron-lab/releases"
+/>

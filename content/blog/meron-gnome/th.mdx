@@ -1,0 +1,121 @@
+---
+slug: "meron-gnome"
+product: "Meron GNOME"
+version: "0.7.2"
+title: "Meron GNOME: Meron แบบเนทีฟสำหรับเดสก์ท็อป GNOME ของคุณ"
+publishedAt: "2026-12-28"
+readingTime: "อ่าน 3 นาที"
+summary: "ตอนนี้ Meron มีแอปเนทีฟสำหรับ GNOME ที่สร้างด้วย GTK 4 และ libadwaita แล้ว แอปนี้เปิดอีเมลที่คุณมีอยู่ใน Meron ได้ทันที และวางหน้าเว็บไว้ข้างอีเมลบนบอร์ดได้"
+highlights:
+  - "อีเมล แชต ปฏิทิน งาน และรายชื่อติดต่อในแอปที่สร้างด้วย GTK 4 และ libadwaita"
+  - "เปิดบัญชีที่คุณใช้อยู่แล้วใน Meron แบบ AppImage หรือ tarball"
+  - "เพิ่มหน้าเว็บลงในบอร์ด Kanban โดยแต่ละหน้าลงชื่อเข้าใช้แยกกันได้"
+  - "ดาวน์โหลด AppImage หรือ tarball สำหรับ Linux x86_64"
+image: "/screenshots/blog/meron-gnome-board.webp"
+releaseBadge: "รุ่นใหม่ · Meron GNOME 0.7.2"
+---
+
+<PostSection>
+
+## Meron ที่คุณคุ้นเคย สร้างมาเพื่อ GNOME
+
+หากคุณใช้ GNOME ตอนนี้คุณใช้ Meron เป็นแอปเนทีฟได้แล้ว <Strong>Meron GNOME</Strong> สร้างด้วย GTK 4 และ libadwaita และทำงานบนเอนจินอีเมลเดียวกับ Meron สำหรับเดสก์ท็อป
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-board.webp"
+  alt="บอร์ด Kanban ใน Meron GNOME ที่มีคอลัมน์ Inbox, To do และ In progress สำหรับโปรเจกต์แค็ตตาล็อกฤดูใบไม้ผลิ"
+  width={2400}
+  height={1600}
+/>
+
+คุณจะได้ใช้กล่องจดหมายเข้ารวม บอร์ด Kanban และการสนทนาที่อ่านเหมือนแชต แชตจาก Telegram, Signal และ Matrix อยู่ข้างอีเมลของคุณ ทั้งยังมีโฟลเดอร์อัจฉริยะ กฎ ฟีด RSS และการเข้ารหัส OpenPGP ด้วย
+
+เวอร์ชันแรกคือ 0.7.0 ออกเมื่อวันที่ 26 ธันวาคม บทความนี้ครอบคลุมทุกอย่างจนถึง 0.7.2
+
+</PostSection>
+
+<PostSection>
+
+## เปิดอีเมลที่คุณมีอยู่แล้ว
+
+คุณใช้ Meron แบบ AppImage หรือ tarball อยู่ใช่ไหม Meron GNOME เปิดบัญชีและอีเมลชุดเดียวกัน คุณจึงไม่ต้องตั้งค่าใหม่ และกลับไปใช้อีกแอปได้ทุกเมื่อ
+
+ทั้งสองแอปทำงานพร้อมกันไม่ได้ หาก Meron ยังเปิดอยู่ Meron GNOME จะเสนอปิดให้คุณ
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-chat.webp"
+  alt="กล่องจดหมายเข้ารวมใน Meron GNOME ข้างการสนทนาเรื่องปรู๊ฟแค็ตตาล็อกที่แสดงเป็นบับเบิลแชต"
+  width={2400}
+  height={1600}
+/>
+
+หากต้องการลองใช้โดยไม่แตะต้องอีเมลของคุณ ให้เริ่มแอปด้วยโปรไฟล์แยกต่างหาก:
+
+```sh
+MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
+```
+
+</PostSection>
+
+<PostSection>
+
+## วางหน้าเว็บไว้ข้างอีเมล
+
+งานบางส่วนของโปรเจกต์เกิดขึ้นบนเว็บไซต์ เช่น ระบบติดตามปัญหาหรือเอกสารที่แชร์กัน ใน Meron GNOME หน้านั้นเป็นคอลัมน์หนึ่งบนบอร์ดของคุณได้
+
+เลือก <Strong>+</Strong> ที่ท้ายบอร์ด เลือก <Strong>หน้าเว็บ…</Strong> แล้วป้อนที่อยู่ ลงชื่อเข้าใช้เพียงครั้งเดียว แล้วหน้านั้นจะอยู่ตรงนั้นทุกครั้งที่คุณเปิดบอร์ด
+
+- <Strong>ใช้สองบัญชีในเว็บไซต์เดียว</Strong> กำหนดโปรไฟล์ให้แต่ละคอลัมน์แยกกัน คอลัมน์ที่ใช้โปรไฟล์เดียวกันจะใช้การลงชื่อเข้าใช้ร่วมกัน
+- <Strong>ปรับหน้าเว็บให้พอดีกับคอลัมน์แคบ</Strong> ปิด <Strong>เว็บไซต์สำหรับเดสก์ท็อป</Strong> ในเมนูของคอลัมน์เพื่อขอเวอร์ชันมือถือ
+- <Strong>ดูทั้งบอร์ดได้ในคราวเดียว</Strong> เลือก <Strong>ปรับคอลัมน์ให้พอดีกับหน้าต่าง</Strong> ในเมนูของบอร์ด
+
+หน้าเว็บและการลงชื่อเข้าใช้จะอยู่ในคอมพิวเตอร์ของคุณเท่านั้น และจะไม่ซิงค์ไปยังอุปกรณ์อื่น
+
+</PostSection>
+
+<PostSection>
+
+## วางแผนสัปดาห์ของคุณ
+
+ปฏิทินแบบเต็มมีมุมมองเดือนและสัปดาห์ และแสดงกิจกรรมที่กินเวลาหลายวันเป็นแถบ ลากกิจกรรมเพื่อย้าย ในมุมมองสัปดาห์ คุณยังปรับขนาดเพื่อเปลี่ยนระยะเวลาของกิจกรรมได้ด้วย
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-calendar.webp"
+  alt="มุมมองเดือนใน Meron GNOME พร้อมแถบด้านข้างของปฏิทินและกิจกรรมนอกสถานที่ของสตูดิโอสองวันที่แสดงเป็นแถบ"
+  width={2400}
+  height={1600}
+/>
+
+ปฏิทิน งาน และรายชื่อติดต่อซิงค์กับ Google, CalDAV และ CardDAV
+
+</PostSection>
+
+<PostSection>
+
+## ติดตั้ง
+
+คุณต้องมีคอมพิวเตอร์ x86_64 ที่มี libadwaita 1.7 ขึ้นไปและ WebKitGTK 6.0 ซึ่งมีอยู่ใน Debian 13, Fedora 42, Ubuntu 25.04 และเวอร์ชันที่ใหม่กว่า
+
+ดาวน์โหลด AppImage ทำให้ไฟล์เรียกใช้ได้ แล้วเปิดใช้งาน:
+
+```sh
+chmod +x meron-gnome-linux-amd64.AppImage
+./meron-gnome-linux-amd64.AppImage
+```
+
+จากนั้น Meron GNOME จะปรากฏในรายการแอปของคุณ และแจ้งให้ทราบเมื่อมีเวอร์ชันใหม่ หากแอปไม่เริ่มทำงาน ให้ตรวจสอบ[แพ็กเกจสำหรับระบบของคุณ](https://github.com/nonbili/meron-lab#install)
+
+<PlatformNote>GNOME ต้องใช้ส่วนขยายเพื่อแสดงไอคอนถาดระบบของ Meron เช่น [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/) ซึ่ง Ubuntu มีมาให้แล้ว</PlatformNote>
+
+Meron GNOME เป็นแอปใหม่ โปรด[บอกเรา](https://github.com/nonbili/meron-lab/issues)หากมีสิ่งใดใช้งานไม่ได้หรือขาดหายไป [Meron สำหรับเดสก์ท็อป](/th/#download) ยังคงมีให้ใช้บน Linux, macOS และ Windows
+
+</PostSection>
+
+<ReleaseCTA
+  heading="รับ Meron GNOME"
+  text="ดาวน์โหลด AppImage หรือ tarball จาก GitHub Meron GNOME ใช้ฟรีและเป็นโอเพนซอร์ส"
+  download="ดาวน์โหลด Meron GNOME"
+  changelog="บันทึกประจำรุ่น"
+  github="ซอร์สโค้ด"
+  releasesUrl="https://github.com/nonbili/meron-lab/releases"
+/>

@@ -1,0 +1,121 @@
+---
+slug: "meron-gnome"
+product: "Meron GNOME"
+version: "0.7.2"
+title: "Meron GNOME: GNOME masaüstünüz için yerel Meron"
+publishedAt: "2026-12-28"
+readingTime: "3 dk okuma süresi"
+summary: "Meron'un artık GTK 4 ve libadwaita ile geliştirilmiş yerel bir GNOME uygulaması var. Meron'daki mevcut e-postalarınızı açar ve bir panoda e-postalarınızın yanına web sayfaları yerleştirebilir."
+highlights:
+  - "E-posta, sohbet, takvim, görev ve kişiler GTK 4 ve libadwaita ile geliştirilmiş bir uygulamada"
+  - "Meron'un AppImage veya tarball sürümünde zaten kullandığınız hesapları açın"
+  - "Kanban panosuna her biri ayrı oturuma sahip web sayfaları ekleyin"
+  - "x86_64 Linux için AppImage veya tarball indirin"
+image: "/screenshots/blog/meron-gnome-board.webp"
+releaseBadge: "Sürüm · Meron GNOME 0.7.2"
+---
+
+<PostSection>
+
+## Bildiğiniz Meron, GNOME için geliştirildi
+
+GNOME kullanıyorsanız Meron'u artık yerel bir uygulama olarak çalıştırabilirsiniz. **Meron GNOME**, GTK 4 ve libadwaita ile geliştirildi ve masaüstü için Meron ile aynı e-posta motorunu kullanır.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-board.webp"
+  alt="Meron GNOME'da bir bahar kataloğu projesi için Inbox, To do ve In progress sütunlarını içeren Kanban panosu"
+  width={2400}
+  height={1600}
+/>
+
+Birleşik gelen kutusu, Kanban panoları ve sohbet gibi okunan konuşmalar elinizin altında. Telegram, Signal ve Matrix sohbetleriniz e-postalarınızın yanında yer alır. Akıllı klasörler, kurallar, RSS akışları ve OpenPGP şifrelemesi de var.
+
+İlk sürüm olan 0.7.0, 26 Aralık'ta yayımlandı. Bu yazı 0.7.2'ye kadar olan her şeyi kapsıyor.
+
+</PostSection>
+
+<PostSection>
+
+## Mevcut e-postalarınızı açın
+
+Meron'u AppImage veya tarball olarak mı kullanıyorsunuz? Meron GNOME aynı hesapları ve e-postaları açar, bu yüzden hiçbir şeyi yeniden ayarlamanız gerekmez. İstediğiniz zaman diğer uygulamaya dönebilirsiniz.
+
+Aynı anda yalnızca biri çalışabilir. Meron hâlâ açıksa Meron GNOME onu sizin için kapatmayı önerir.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-chat.webp"
+  alt="Meron GNOME'da birleşik gelen kutusu ve yanında katalog provaları hakkında sohbet balonlarıyla gösterilen bir konuşma"
+  width={2400}
+  height={1600}
+/>
+
+E-postalarınıza dokunmadan denemek için uygulamayı ayrı bir profille başlatın:
+
+```sh
+MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
+```
+
+</PostSection>
+
+<PostSection>
+
+## E-postalarınızın yanına bir web sayfası koyun
+
+Bir projedeki işlerin bir kısmı, sorun takip sistemi veya paylaşılan bir belge gibi web sitelerinde yürür. Meron GNOME'da bu sayfa panonuzda bir sütun olabilir.
+
+Panonun sonundaki **+** simgesini seçin, **Web sayfası…** seçeneğini belirleyin ve adresi girin. Bir kez oturum açın; panoyu her açtığınızda sayfa orada olur.
+
+- **Bir sitede iki hesap kullanın.** Her sütuna kendi profilini verin. Aynı profildeki sütunlar oturumu paylaşır.
+- **Sayfayı dar bir sütuna sığdırın.** Mobil sürümü istemek için sütunun menüsünde **Masaüstü sitesi** seçeneğini kapatın.
+- **Panonun tamamını bir arada görün.** Panonun menüsünde **Sütunları pencereye sığdır** seçeneğini belirleyin.
+
+Web sayfaları ve oturumları bilgisayarınızda kalır. Diğer cihazlarınızla eşitlenmez.
+
+</PostSection>
+
+<PostSection>
+
+## Haftanızı planlayın
+
+Tam takvimde ay ve hafta görünümleri bulunur; birkaç gün süren etkinlikler çubuk olarak gösterilir. Bir etkinliği taşımak için sürükleyin. Hafta görünümünde, süresini değiştirmek için etkinliği yeniden boyutlandırabilirsiniz.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-calendar.webp"
+  alt="Meron GNOME'da takvim kenar çubuğu ve çubuk olarak gösterilen iki günlük stüdyo gezisiyle ay görünümü"
+  width={2400}
+  height={1600}
+/>
+
+Takvimler, görevler ve kişiler Google, CalDAV ve CardDAV ile eşitlenir.
+
+</PostSection>
+
+<PostSection>
+
+## Yükleyin
+
+libadwaita 1.7 veya üstü ile WebKitGTK 6.0 bulunan bir x86_64 bilgisayara ihtiyacınız var. Debian 13, Fedora 42, Ubuntu 25.04 ve sonraki sürümlerde bunlar bulunur.
+
+AppImage'ı indirin, çalıştırılabilir yapın ve çalıştırın:
+
+```sh
+chmod +x meron-gnome-linux-amd64.AppImage
+./meron-gnome-linux-amd64.AppImage
+```
+
+Ardından Meron GNOME uygulamalarınız arasında görünür ve yeni bir sürüm çıktığında size haber verir. Başlamazsa [sisteminiz için gereken paketleri](https://github.com/nonbili/meron-lab#install) kontrol edin.
+
+<PlatformNote>GNOME'un Meron'un tepsi simgesini göstermesi için [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/) gibi bir uzantı gerekir. Ubuntu bunu içerir.</PlatformNote>
+
+Meron GNOME yeni bir uygulama; bir şey bozulursa veya eksikse lütfen [bize bildirin](https://github.com/nonbili/meron-lab/issues). [Masaüstü için Meron](/tr/#download) Linux, macOS ve Windows'ta kullanılmaya devam ediyor.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron GNOME'u edinin"
+  text="AppImage'ı veya tarball'u GitHub'dan indirin. Meron GNOME ücretsiz ve açık kaynaklıdır."
+  download="Meron GNOME'u İndir"
+  changelog="Sürüm notları"
+  github="Kaynak kodu"
+  releasesUrl="https://github.com/nonbili/meron-lab/releases"
+/>

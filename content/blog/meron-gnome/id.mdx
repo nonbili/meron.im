@@ -1,0 +1,121 @@
+---
+slug: "meron-gnome"
+product: "Meron GNOME"
+version: "0.7.2"
+title: "Meron GNOME: Meron native untuk desktop GNOME Anda"
+publishedAt: "2026-12-28"
+readingTime: "3 mnt waktu baca"
+summary: "Meron kini memiliki aplikasi GNOME native yang dibuat dengan GTK 4 dan libadwaita. Aplikasi ini membuka email yang sudah Anda miliki di Meron dan dapat menampilkan halaman web di samping email Anda di papan."
+highlights:
+  - "Email, obrolan, kalender, tugas, dan kontak dalam aplikasi GTK 4 dan libadwaita"
+  - "Buka akun yang sudah Anda gunakan di AppImage atau tarball Meron"
+  - "Tambahkan halaman web ke papan Kanban, masing-masing dengan proses masuknya sendiri"
+  - "Unduh AppImage atau tarball untuk Linux x86_64"
+image: "/screenshots/blog/meron-gnome-board.webp"
+releaseBadge: "Rilis · Meron GNOME 0.7.2"
+---
+
+<PostSection>
+
+## Meron yang Anda kenal, dibuat untuk GNOME
+
+Jika Anda menggunakan GNOME, kini Anda dapat menjalankan Meron sebagai aplikasi native. **Meron GNOME** dibuat dengan GTK 4 dan libadwaita, serta berjalan dengan mesin email yang sama seperti Meron untuk desktop.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-board.webp"
+  alt="Papan Kanban di Meron GNOME dengan kolom Inbox, To do, dan In progress untuk proyek katalog musim semi"
+  width={2400}
+  height={1600}
+/>
+
+Anda mendapatkan kotak masuk terpadu, papan Kanban, dan percakapan yang terbaca seperti obrolan. Obrolan Telegram, Signal, dan Matrix berada di samping email Anda. Folder pintar, aturan, feed RSS, dan enkripsi OpenPGP juga tersedia.
+
+Versi pertama, 0.7.0, dirilis pada 26 Desember. Artikel ini mencakup semuanya hingga 0.7.2.
+
+</PostSection>
+
+<PostSection>
+
+## Buka email yang sudah Anda miliki
+
+Anda menggunakan Meron dari AppImage atau tarball? Meron GNOME membuka akun dan email yang sama, jadi tidak ada yang perlu disiapkan ulang. Anda dapat kembali ke aplikasi yang lain kapan saja.
+
+Hanya salah satunya yang dapat berjalan pada satu waktu. Jika Meron masih terbuka, Meron GNOME menawarkan untuk menutupnya bagi Anda.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-chat.webp"
+  alt="Kotak masuk terpadu di Meron GNOME di samping percakapan tentang cetak coba katalog yang ditampilkan sebagai gelembung obrolan"
+  width={2400}
+  height={1600}
+/>
+
+Untuk mencobanya tanpa menyentuh email Anda, jalankan dengan profil terpisah:
+
+```sh
+MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
+```
+
+</PostSection>
+
+<PostSection>
+
+## Letakkan halaman web di samping email Anda
+
+Sebagian pekerjaan proyek berlangsung di situs web, seperti pelacak isu atau dokumen bersama. Di Meron GNOME, halaman itu dapat menjadi kolom di papan Anda.
+
+Pilih **+** di ujung papan, pilih **Halaman web…**, lalu masukkan alamatnya. Cukup masuk sekali, dan halaman itu akan ada setiap kali Anda membuka papan.
+
+- **Gunakan dua akun di satu situs.** Beri setiap kolom profilnya sendiri. Kolom dengan profil yang sama berbagi sesi masuk.
+- **Paskan halaman di kolom sempit.** Nonaktifkan **Situs desktop** di menu kolom untuk meminta versi seluler.
+- **Lihat seluruh papan sekaligus.** Pilih **Sesuaikan kolom dengan jendela** di menu papan.
+
+Halaman web dan sesi masuknya tetap berada di komputer Anda. Semuanya tidak disinkronkan ke perangkat Anda yang lain.
+
+</PostSection>
+
+<PostSection>
+
+## Rencanakan minggu Anda
+
+Kalender penuh memiliki tampilan bulan dan minggu, serta menampilkan acara yang berlangsung beberapa hari sebagai bilah. Seret acara untuk memindahkannya. Di tampilan minggu, Anda juga dapat mengubah ukurannya untuk mengubah durasinya.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-calendar.webp"
+  alt="Tampilan bulan di Meron GNOME dengan bilah samping kalender dan acara luar studio selama dua hari yang ditampilkan sebagai bilah"
+  width={2400}
+  height={1600}
+/>
+
+Kalender, tugas, dan kontak disinkronkan dengan Google, CalDAV, dan CardDAV.
+
+</PostSection>
+
+<PostSection>
+
+## Pasang
+
+Anda memerlukan komputer x86_64 dengan libadwaita 1.7 atau yang lebih baru dan WebKitGTK 6.0. Debian 13, Fedora 42, Ubuntu 25.04, dan versi yang lebih baru memilikinya.
+
+Unduh AppImage, jadikan dapat dieksekusi, lalu jalankan:
+
+```sh
+chmod +x meron-gnome-linux-amd64.AppImage
+./meron-gnome-linux-amd64.AppImage
+```
+
+Meron GNOME kemudian muncul di antara aplikasi Anda dan memberi tahu saat ada versi baru. Jika tidak dapat dijalankan, periksa [paket untuk sistem Anda](https://github.com/nonbili/meron-lab#install).
+
+<PlatformNote>GNOME memerlukan ekstensi untuk menampilkan ikon baki Meron, seperti [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/). Ubuntu sudah menyertakannya.</PlatformNote>
+
+Meron GNOME masih baru, jadi [beri tahu kami](https://github.com/nonbili/meron-lab/issues) jika ada yang rusak atau kurang. [Meron untuk desktop](/id/#download) tetap tersedia untuk Linux, macOS, dan Windows.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Dapatkan Meron GNOME"
+  text="Unduh AppImage atau tarball dari GitHub. Meron GNOME gratis dan bersumber terbuka."
+  download="Unduh Meron GNOME"
+  changelog="Catatan rilis"
+  github="Kode sumber"
+  releasesUrl="https://github.com/nonbili/meron-lab/releases"
+/>

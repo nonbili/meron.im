@@ -1,0 +1,121 @@
+---
+slug: "meron-gnome"
+product: "Meron GNOME"
+version: "0.7.2"
+title: "Meron GNOME: ميرون كتطبيق أصلي لسطح مكتب GNOME"
+publishedAt: "2026-12-28"
+readingTime: "قراءة في 3 دقائق"
+summary: "لدى ميرون الآن تطبيق أصلي لـ GNOME، مبني باستخدام GTK 4 وlibadwaita. يفتح البريد الموجود لديك في ميرون، ويمكنه عرض صفحات الويب بجانب بريدك على لوحة."
+highlights:
+  - "البريد والدردشات والتقويم والمهام وجهات الاتصال في تطبيق مبني على GTK 4 وlibadwaita"
+  - "افتح الحسابات التي تستخدمها بالفعل في نسخة AppImage أو tarball من ميرون"
+  - "أضف صفحات ويب إلى لوحة كانبان، لكل منها تسجيل دخول خاص بها"
+  - "نزّل ملف AppImage أو tarball لنظام Linux بمعمارية x86_64"
+image: "/screenshots/blog/meron-gnome-board.webp"
+releaseBadge: "إصدار · Meron GNOME 0.7.2"
+---
+
+<PostSection>
+
+## ميرون الذي تعرفه، مصمم لـ GNOME
+
+إذا كنت تستخدم GNOME، يمكنك الآن تشغيل ميرون كتطبيق أصلي. بُني **Meron GNOME** باستخدام GTK 4 وlibadwaita، ويعمل بمحرك البريد نفسه الذي يستخدمه ميرون لسطح المكتب.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-board.webp"
+  alt="لوحة كانبان في Meron GNOME تضم أعمدة Inbox وTo do وIn progress لمشروع كتالوج الربيع"
+  width={2400}
+  height={1600}
+/>
+
+ستجد صندوق الوارد الموحد ولوحات كانبان ومحادثات تُقرأ كالدردشة. وتظهر دردشاتك على Telegram وSignal وMatrix بجانب بريدك. وتتوفر أيضاً المجلدات الذكية والقواعد وخلاصات RSS وتشفير OpenPGP.
+
+صدر الإصدار الأول، 0.7.0، في 26 ديسمبر. يغطي هذا المقال كل ما أُضيف حتى الإصدار 0.7.2.
+
+</PostSection>
+
+<PostSection>
+
+## افتح البريد الموجود لديك
+
+هل تستخدم ميرون من ملف AppImage أو tarball؟ يفتح Meron GNOME الحسابات والبريد نفسها، فلا حاجة إلى إعداد أي شيء من جديد. ويمكنك العودة إلى التطبيق الآخر متى شئت.
+
+لا يمكن تشغيل سوى واحد منهما في الوقت نفسه. إذا كان ميرون لا يزال مفتوحاً، يعرض Meron GNOME إنهاءه نيابة عنك.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-chat.webp"
+  alt="صندوق الوارد الموحد في Meron GNOME بجانب محادثة حول تجارب طباعة كتالوج، معروضة كفقاعات دردشة"
+  width={2400}
+  height={1600}
+/>
+
+لتجربته دون المساس ببريدك، شغّله بملف شخصي منفصل:
+
+```sh
+MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
+```
+
+</PostSection>
+
+<PostSection>
+
+## ضع صفحة ويب بجانب بريدك
+
+يجري جزء من العمل على أي مشروع في مواقع الويب، مثل متتبع المشكلات أو مستند مشترك. في Meron GNOME، يمكن أن تكون هذه الصفحة عموداً على لوحتك.
+
+حدد **+** في نهاية اللوحة، واختر **صفحة ويب…**، ثم أدخل العنوان. سجّل الدخول مرة واحدة، وستجد الصفحة في كل مرة تفتح فيها اللوحة.
+
+- **استخدم حسابين على موقع واحد.** امنح كل عمود ملفاً شخصياً خاصاً به. تتشارك الأعمدة ذات الملف الشخصي نفسه تسجيل الدخول.
+- **لائم الصفحة مع عمود ضيق.** أوقف **موقع سطح المكتب** في قائمة العمود لطلب نسخة الهاتف.
+- **شاهد اللوحة كاملة دفعة واحدة.** اختر **ملاءمة الأعمدة مع النافذة** في قائمة اللوحة.
+
+تبقى صفحات الويب وعمليات تسجيل الدخول إليها على جهاز الكمبيوتر لديك، ولا تتم مزامنتها مع أجهزتك الأخرى.
+
+</PostSection>
+
+<PostSection>
+
+## خطط لأسبوعك
+
+يوفر التقويم الكامل عرضاً للشهر وعرضاً للأسبوع، ويُظهر الأحداث التي تستمر عدة أيام كأشرطة. اسحب حدثاً لنقله. وفي عرض الأسبوع، يمكنك أيضاً تغيير حجمه لتعديل مدته.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-calendar.webp"
+  alt="عرض الشهر في Meron GNOME مع شريط جانبي للتقويمات ولقاء خارجي للاستوديو مدته يومان يظهر كشريط"
+  width={2400}
+  height={1600}
+/>
+
+تتم مزامنة التقويمات والمهام وجهات الاتصال مع Google وCalDAV وCardDAV.
+
+</PostSection>
+
+<PostSection>
+
+## ثبّته
+
+تحتاج إلى جهاز كمبيوتر بمعمارية x86_64 مع libadwaita 1.7 أو أحدث وWebKitGTK 6.0. وهي متوفرة في Debian 13 وFedora 42 وUbuntu 25.04 والإصدارات الأحدث.
+
+نزّل ملف AppImage، واجعله قابلاً للتنفيذ، ثم شغّله:
+
+```sh
+chmod +x meron-gnome-linux-amd64.AppImage
+./meron-gnome-linux-amd64.AppImage
+```
+
+بعد ذلك يظهر Meron GNOME بين تطبيقاتك ويخبرك عند توفر إصدار جديد. إذا لم يبدأ، فتحقق من [الحزم المناسبة لنظامك](https://github.com/nonbili/meron-lab#install).
+
+<PlatformNote>يحتاج GNOME إلى إضافة لعرض أيقونة ميرون في علبة النظام، مثل [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/). وهي مضمّنة في Ubuntu.</PlatformNote>
+
+تطبيق Meron GNOME جديد، لذا [أخبرنا](https://github.com/nonbili/meron-lab/issues) إذا تعطل شيء ما أو كان ناقصاً. ولا يزال [ميرون لسطح المكتب](/ar/#download) متاحاً لأنظمة Linux وmacOS وWindows.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="احصل على Meron GNOME"
+  text="نزّل ملف AppImage أو tarball من GitHub. Meron GNOME مجاني ومفتوح المصدر."
+  download="تنزيل Meron GNOME"
+  changelog="ملاحظات الإصدار"
+  github="الشفرة المصدرية"
+  releasesUrl="https://github.com/nonbili/meron-lab/releases"
+/>

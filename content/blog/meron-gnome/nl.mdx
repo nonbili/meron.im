@@ -1,0 +1,121 @@
+---
+slug: "meron-gnome"
+product: "Meron GNOME"
+version: "0.7.2"
+title: "Meron GNOME: Meron als native app voor je GNOME-desktop"
+publishedAt: "2026-12-28"
+readingTime: "3 min leestijd"
+summary: "Meron heeft nu een native GNOME-app, gebouwd met GTK 4 en libadwaita. De app opent de mail die je al in Meron hebt en kan webpagina's naast je mail op een bord zetten."
+highlights:
+  - "Mail, chats, agenda, taken en contacten in een app met GTK 4 en libadwaita"
+  - "Open de accounts die je al gebruikt met de AppImage of tarball van Meron"
+  - "Voeg webpagina's toe aan een Kanban-bord, elk met een eigen aanmelding"
+  - "Download een AppImage of tarball voor x86_64-Linux"
+image: "/screenshots/blog/meron-gnome-board.webp"
+releaseBadge: "Release · Meron GNOME 0.7.2"
+---
+
+<PostSection>
+
+## De Meron die je kent, gemaakt voor GNOME
+
+Gebruik je GNOME? Dan kun je Meron nu als native app gebruiken. **Meron GNOME** is gebouwd met GTK 4 en libadwaita, en draait op dezelfde mailengine als Meron voor desktop.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-board.webp"
+  alt="Een Kanban-bord in Meron GNOME met de kolommen Inbox, To do en In progress voor een project rond een voorjaarscatalogus"
+  width={2400}
+  height={1600}
+/>
+
+Je krijgt de gecombineerde inbox, Kanban-borden en gesprekken die lezen als een chat. Je chats van Telegram, Signal en Matrix staan naast je mail. Ook slimme mappen, regels, RSS-feeds en OpenPGP-versleuteling zijn aanwezig.
+
+De eerste versie, 0.7.0, verscheen op 26 december. Dit bericht behandelt alles tot en met 0.7.2.
+
+</PostSection>
+
+<PostSection>
+
+## Open de mail die je al hebt
+
+Gebruik je Meron via de AppImage of tarball? Meron GNOME opent dezelfde accounts en mail, dus je hoeft niets opnieuw in te stellen. Je kunt altijd weer terug naar de andere app.
+
+Er kan maar één van de twee tegelijk draaien. Als Meron nog openstaat, biedt Meron GNOME aan om het voor je af te sluiten.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-chat.webp"
+  alt="De gecombineerde inbox in Meron GNOME naast een gesprek over drukproeven van een catalogus, weergegeven als chatballonnen"
+  width={2400}
+  height={1600}
+/>
+
+Wil je het proberen zonder aan je mail te komen? Start het dan met een apart profiel:
+
+```sh
+MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
+```
+
+</PostSection>
+
+<PostSection>
+
+## Zet een webpagina naast je mail
+
+Een deel van het werk aan een project gebeurt op een website, zoals een issuetracker of een gedeeld document. In Meron GNOME kan die pagina een kolom op je bord zijn.
+
+Selecteer **+** aan het einde van een bord, kies **Webpagina…** en voer het adres in. Meld je één keer aan en de pagina staat klaar telkens als je het bord opent.
+
+- **Gebruik twee accounts op één site.** Geef elke kolom een eigen profiel. Kolommen met hetzelfde profiel delen een aanmelding.
+- **Laat een pagina in een smalle kolom passen.** Zet **Desktopsite** uit in het menu van de kolom om de mobiele versie op te vragen.
+- **Zie het hele bord in één keer.** Kies **Kolommen aan venster aanpassen** in het menu van het bord.
+
+Webpagina's en hun aanmeldingen blijven op je computer. Ze worden niet gesynchroniseerd met je andere apparaten.
+
+</PostSection>
+
+<PostSection>
+
+## Plan je week
+
+De volledige agenda heeft een maand- en een weekweergave en toont afspraken van meerdere dagen als balken. Sleep een afspraak om die te verplaatsen. In de weekweergave kun je ook de grootte aanpassen om de duur te wijzigen.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-calendar.webp"
+  alt="De maandweergave in Meron GNOME met een zijbalk met agenda's en een tweedaagse studio-offsite als balk"
+  width={2400}
+  height={1600}
+/>
+
+Agenda's, taken en contacten synchroniseren met Google, CalDAV en CardDAV.
+
+</PostSection>
+
+<PostSection>
+
+## Installeren
+
+Je hebt een x86_64-computer nodig met libadwaita 1.7 of nieuwer en WebKitGTK 6.0. Debian 13, Fedora 42, Ubuntu 25.04 en nieuwere versies hebben die.
+
+Download de AppImage, maak hem uitvoerbaar en start hem:
+
+```sh
+chmod +x meron-gnome-linux-amd64.AppImage
+./meron-gnome-linux-amd64.AppImage
+```
+
+Meron GNOME verschijnt daarna tussen je apps en laat het je weten als er een nieuwe versie is. Start het niet? Controleer dan de [pakketten voor je systeem](https://github.com/nonbili/meron-lab#install).
+
+<PlatformNote>GNOME heeft een extensie nodig om het systeemvakpictogram van Meron te tonen, zoals [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/). Ubuntu heeft die al.</PlatformNote>
+
+Meron GNOME is nieuw, dus [laat het ons weten](https://github.com/nonbili/meron-lab/issues) als er iets misgaat of ontbreekt. [Meron voor desktop](/nl/#download) blijft beschikbaar voor Linux, macOS en Windows.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron GNOME downloaden"
+  text="Download de AppImage of tarball van GitHub. Meron GNOME is gratis en open source."
+  download="Meron GNOME downloaden"
+  changelog="Release-opmerkingen"
+  github="Broncode"
+  releasesUrl="https://github.com/nonbili/meron-lab/releases"
+/>

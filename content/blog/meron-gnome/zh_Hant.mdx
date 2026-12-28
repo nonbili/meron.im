@@ -1,0 +1,121 @@
+---
+slug: "meron-gnome"
+product: "Meron GNOME"
+version: "0.7.2"
+title: "Meron GNOME：為 GNOME 桌面打造的原生 Meron"
+publishedAt: "2026-12-28"
+readingTime: "3 分鐘閱讀"
+summary: "Meron 現在有了使用 GTK 4 和 libadwaita 打造的 GNOME 原生應用程式。它可以直接開啟你在 Meron 中既有的郵件，還能在看板上將網頁放在郵件旁邊。"
+highlights:
+  - "在一個 GTK 4 和 libadwaita 應用程式中使用郵件、聊天、行事曆、工作和聯絡人"
+  - "開啟你已在 Meron 的 AppImage 或 tarball 版本中使用的帳戶"
+  - "將網頁加入看板，每個網頁都可個別登入"
+  - "下載適用於 x86_64 Linux 的 AppImage 或 tarball"
+image: "/screenshots/blog/meron-gnome-board.webp"
+releaseBadge: "發布 · Meron GNOME 0.7.2"
+---
+
+<PostSection>
+
+## 熟悉的 Meron，為 GNOME 而生
+
+如果你使用 GNOME，現在可以將 Meron 當作原生應用程式執行。<Strong>Meron GNOME</Strong> 使用 GTK 4 和 libadwaita 打造，並採用與桌面版 Meron 相同的郵件引擎。
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-board.webp"
+  alt="Meron GNOME 中的看板，包含春季型錄專案的 Inbox、To do 和 In progress 欄位"
+  width={2400}
+  height={1600}
+/>
+
+你可以使用統一收件匣、看板，以及像聊天一樣閱讀的對話。Telegram、Signal 和 Matrix 聊天就在郵件旁邊。智慧型資料夾、規則、RSS 訂閱來源和 OpenPGP 加密也一應俱全。
+
+首個版本 0.7.0 於 12 月 26 日推出。本文涵蓋截至 0.7.2 的所有內容。
+
+</PostSection>
+
+<PostSection>
+
+## 開啟你既有的郵件
+
+你在使用 Meron 的 AppImage 或 tarball 版本嗎？Meron GNOME 會開啟相同的帳戶和郵件，不需要重新設定。你可以隨時換回另一個應用程式。
+
+兩個應用程式不能同時執行。如果 Meron 仍在開啟狀態，Meron GNOME 會詢問是否替你結束它。
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-chat.webp"
+  alt="Meron GNOME 的統一收件匣，旁邊是以聊天泡泡顯示的型錄打樣對話"
+  width={2400}
+  height={1600}
+/>
+
+如果想在不影響現有郵件的情況下試用，請使用獨立的設定檔啟動：
+
+```sh
+MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
+```
+
+</PostSection>
+
+<PostSection>
+
+## 將網頁放在郵件旁邊
+
+專案中的部分工作會在網站上進行，例如問題追蹤系統或共用文件。在 Meron GNOME 中，這樣的網頁可以成為看板上的一個欄位。
+
+選擇看板末端的 <Strong>+</Strong>，選擇 <Strong>網頁…</Strong>，然後輸入網址。只要登入一次，之後每次開啟看板時該網頁都會在那裡。
+
+- <Strong>在同一個網站使用兩個帳戶。</Strong> 為每個欄位設定各自的設定檔。使用相同設定檔的欄位會共用登入狀態。
+- <Strong>讓網頁符合較窄的欄位。</Strong> 在欄位選單中關閉 <Strong>電腦版網站</Strong>，即可要求行動版。
+- <Strong>一次看到整個看板。</Strong> 在看板選單中選擇 <Strong>使欄位符合視窗</Strong>。
+
+網頁及其登入資訊只會保留在你的電腦上，不會同步到其他裝置。
+
+</PostSection>
+
+<PostSection>
+
+## 規劃你的一週
+
+完整行事曆提供月檢視和週檢視，並以橫條顯示持續多天的活動。拖曳活動即可移動。在週檢視中，還可以調整活動的大小來變更時間長度。
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-calendar.webp"
+  alt="Meron GNOME 的月檢視，附有行事曆側邊欄，為期兩天的工作室外出活動以橫條顯示"
+  width={2400}
+  height={1600}
+/>
+
+行事曆、工作和聯絡人可與 Google、CalDAV 和 CardDAV 同步。
+
+</PostSection>
+
+<PostSection>
+
+## 安裝
+
+你需要一台 x86_64 電腦，並裝有 libadwaita 1.7 或以上版本以及 WebKitGTK 6.0。Debian 13、Fedora 42、Ubuntu 25.04 及更新版本皆可滿足。
+
+下載 AppImage，賦予執行權限，然後執行：
+
+```sh
+chmod +x meron-gnome-linux-amd64.AppImage
+./meron-gnome-linux-amd64.AppImage
+```
+
+之後，Meron GNOME 會出現在你的應用程式清單中，並在有新版本時通知你。如果無法啟動，請檢查[你的系統所需的套件](https://github.com/nonbili/meron-lab#install)。
+
+<PlatformNote>GNOME 需要安裝擴充功能才能顯示 Meron 的系統匣圖示，例如 [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/)。Ubuntu 已內建此擴充功能。</PlatformNote>
+
+Meron GNOME 剛剛推出，如果遇到問題或發現缺少什麼，請[告訴我們](https://github.com/nonbili/meron-lab/issues)。[桌面版 Meron](/zh_Hant/#download) 仍可在 Linux、macOS 和 Windows 上使用。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="取得 Meron GNOME"
+  text="從 GitHub 下載 AppImage 或 tarball。Meron GNOME 是一款免費且開源的軟體。"
+  download="下載 Meron GNOME"
+  changelog="版本資訊"
+  github="原始碼"
+  releasesUrl="https://github.com/nonbili/meron-lab/releases"
+/>

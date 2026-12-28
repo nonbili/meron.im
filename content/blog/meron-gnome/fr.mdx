@@ -1,0 +1,121 @@
+---
+slug: "meron-gnome"
+product: "Meron GNOME"
+version: "0.7.2"
+title: "Meron GNOME : Meron en version native pour votre bureau GNOME"
+publishedAt: "2026-12-28"
+readingTime: "3 min de lecture"
+summary: "Meron a désormais une application GNOME native, conçue avec GTK 4 et libadwaita. Elle ouvre les e-mails que vous avez déjà dans Meron et peut afficher des pages web à côté de vos e-mails sur un tableau."
+highlights:
+  - "E-mails, chats, calendrier, tâches et contacts dans une application GTK 4 et libadwaita"
+  - "Ouvrir les comptes que vous utilisez déjà avec l’AppImage ou le tarball de Meron"
+  - "Ajouter des pages web à un tableau Kanban, chacune avec sa propre connexion"
+  - "Télécharger une AppImage ou un tarball pour Linux x86_64"
+image: "/screenshots/blog/meron-gnome-board.webp"
+releaseBadge: "Publication · Meron GNOME 0.7.2"
+---
+
+<PostSection>
+
+## Le Meron que vous connaissez, conçu pour GNOME
+
+Si vous utilisez GNOME, vous pouvez maintenant utiliser Meron comme application native. **Meron GNOME** est conçu avec GTK 4 et libadwaita, et repose sur le même moteur de messagerie que Meron pour ordinateur.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-board.webp"
+  alt="Un tableau Kanban dans Meron GNOME avec les colonnes Inbox, To do et In progress pour un projet de catalogue de printemps"
+  width={2400}
+  height={1600}
+/>
+
+Vous retrouvez la boîte de réception unifiée, les tableaux Kanban et des conversations qui se lisent comme un chat. Vos chats Telegram, Signal et Matrix se trouvent à côté de vos e-mails. Les dossiers intelligents, les règles, les flux RSS et le chiffrement OpenPGP sont là aussi.
+
+La première version, la 0.7.0, est sortie le 26 décembre. Cet article couvre tout jusqu’à la 0.7.2.
+
+</PostSection>
+
+<PostSection>
+
+## Ouvrez les e-mails que vous avez déjà
+
+Vous utilisez Meron avec son AppImage ou son tarball ? Meron GNOME ouvre les mêmes comptes et les mêmes e-mails : vous n’avez rien à reconfigurer. Vous pouvez revenir à l’autre application quand vous le souhaitez.
+
+Une seule des deux peut fonctionner à la fois. Si Meron est encore ouvert, Meron GNOME vous propose de le quitter.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-chat.webp"
+  alt="La boîte de réception unifiée de Meron GNOME à côté d’une conversation sur les épreuves d’un catalogue, affichée en bulles de chat"
+  width={2400}
+  height={1600}
+/>
+
+Pour l’essayer sans toucher à vos e-mails, lancez-le avec un profil distinct :
+
+```sh
+MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
+```
+
+</PostSection>
+
+<PostSection>
+
+## Placez une page web à côté de vos e-mails
+
+Une partie du travail d’un projet se fait sur un site web, comme un outil de suivi des tickets ou un document partagé. Dans Meron GNOME, cette page peut devenir une colonne de votre tableau.
+
+Sélectionnez **+** au bout d’un tableau, choisissez **Page web…**, puis saisissez l’adresse. Connectez-vous une fois, et la page sera là chaque fois que vous ouvrirez le tableau.
+
+- **Utilisez deux comptes sur un même site.** Donnez à chaque colonne son propre profil. Les colonnes qui ont le même profil partagent une connexion.
+- **Adaptez une page à une colonne étroite.** Désactivez **Site pour ordinateur** dans le menu de la colonne pour demander la version mobile.
+- **Voyez tout le tableau d’un coup.** Choisissez **Ajuster les colonnes à la fenêtre** dans le menu du tableau.
+
+Les pages web et leurs connexions restent sur votre ordinateur. Elles ne sont pas synchronisées avec vos autres appareils.
+
+</PostSection>
+
+<PostSection>
+
+## Planifiez votre semaine
+
+Le calendrier complet propose des vues par mois et par semaine, et affiche sous forme de barres les événements qui durent plusieurs jours. Faites glisser un événement pour le déplacer. Dans la vue par semaine, vous pouvez aussi le redimensionner pour changer sa durée.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-calendar.webp"
+  alt="La vue par mois de Meron GNOME avec une barre latérale des calendriers et un séminaire de deux jours affiché sous forme de barre"
+  width={2400}
+  height={1600}
+/>
+
+Les calendriers, les tâches et les contacts se synchronisent avec Google, CalDAV et CardDAV.
+
+</PostSection>
+
+<PostSection>
+
+## Installez-le
+
+Il vous faut un ordinateur x86_64 avec libadwaita 1.7 ou plus récent et WebKitGTK 6.0. Debian 13, Fedora 42, Ubuntu 25.04 et leurs versions ultérieures les proposent.
+
+Téléchargez l’AppImage, rendez-la exécutable, puis lancez-la :
+
+```sh
+chmod +x meron-gnome-linux-amd64.AppImage
+./meron-gnome-linux-amd64.AppImage
+```
+
+Meron GNOME apparaît ensuite parmi vos applications et vous prévient lorsqu’une nouvelle version est disponible. S’il ne démarre pas, vérifiez les [paquets pour votre système](https://github.com/nonbili/meron-lab#install).
+
+<PlatformNote>GNOME a besoin d’une extension pour afficher l’icône de Meron dans la zone de notification, comme [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/). Ubuntu l’inclut déjà.</PlatformNote>
+
+Meron GNOME est tout nouveau : [dites-nous](https://github.com/nonbili/meron-lab/issues) si quelque chose ne fonctionne pas ou manque. [Meron pour ordinateur](/fr/#download) reste disponible pour Linux, macOS et Windows.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Obtenir Meron GNOME"
+  text="Téléchargez l’AppImage ou le tarball depuis GitHub. Meron GNOME est gratuit et open source."
+  download="Télécharger Meron GNOME"
+  changelog="Notes de version"
+  github="Code source"
+  releasesUrl="https://github.com/nonbili/meron-lab/releases"
+/>

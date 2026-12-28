@@ -1,0 +1,121 @@
+---
+title: "Meron op Linux installeren"
+summary: "Kies tussen Flatpak, Snap, AppImage en tarball, houd Meron up-to-date en stap over van het ene naar het andere pakket."
+section: "Linux"
+order: 1
+---
+
+<PostSection>
+
+Weet je niet welk pakket je moet kiezen, neem dan de **Flatpak**. Die bevat alles wat Meron nodig heeft, werkt op de meeste distributies en wordt samen met je andere apps bijgewerkt.
+
+- **[Flatpak](#flatpak)** werkt op x86_64 en ARM64 en wordt bijgewerkt via Flathub.
+- **[Snap](#snap)** werkt op x86_64 en wordt bijgewerkt via de Snap Store.
+- **[AppImage of tarball](#appimage)** werkt op recente x86_64-distributies en wordt vanuit Meron bijgewerkt.
+
+Gebruik je GNOME, dan is er ook een aparte native app: [Meron GNOME](/docs/meron-gnome).
+
+</PostSection>
+
+<PostSection id="flatpak">
+
+## Flatpak
+
+Installeer Meron via [Flathub](https://flathub.org/apps/jp.nonbili.meron), of voer dit uit:
+
+```sh
+flatpak install flathub jp.nonbili.meron
+```
+
+Meestal werkt je softwarecentrum het bij. Zo werk je het zelf bij:
+
+```sh
+flatpak update jp.nonbili.meron
+```
+
+</PostSection>
+
+<PostSection id="snap">
+
+## Snap
+
+Installeer Meron via de [Snap Store](https://snapcraft.io/meron), of voer dit uit:
+
+```sh
+sudo snap install meron
+```
+
+Snap werkt het automatisch bij.
+
+Snaps kunnen je systeemsleutelhanger pas gebruiken als je dat toestaat. Zonder die toestemming bewaart Meron je wachtwoorden in een versleuteld bestand met de sleutel ernaast, dus iedereen die je bestanden kan lezen, kan ze lezen. Voer dit uit **voordat je Meron voor het eerst start** om de sleutelhanger te gebruiken:
+
+```sh
+sudo snap connect meron:password-manager-service
+```
+
+Heb je Meron al gestart, dan blijft het het bestand gebruiken.
+
+Sta ook de microfoon toe om spraakberichten in chats op te nemen:
+
+```sh
+sudo snap connect meron:audio-record
+```
+
+</PostSection>
+
+<PostSection id="appimage">
+
+## AppImage en tarball
+
+Beide gebruiken bibliotheken van je systeem. Je hebt GTK 4.14 of nieuwer, glibc 2.38 of nieuwer en WebKitGTK 6.0 nodig. Debian 13, Ubuntu 24.04, Fedora 40 en latere versies hebben die. Gebruik op oudere systemen de Flatpak of snap.
+
+Installeer WebKitGTK als je het nog niet hebt:
+
+- **Debian, Ubuntu:** `libwebkitgtk-6.0-4`
+- **Fedora:** `webkitgtk6.0`
+- **Arch:** `webkitgtk-6.0`
+
+Download een van beide bestanden van [GitHub](https://github.com/nonbili/meron/releases/latest). Maak de AppImage uitvoerbaar en start die:
+
+```sh
+chmod +x meron-linux-amd64.AppImage
+./meron-linux-amd64.AppImage
+```
+
+Pak de tarball uit en start `meron`:
+
+```sh
+tar -xzf meron-linux-amd64.tar.gz
+./meron
+```
+
+Bewaar het bestand op een vaste plek, zoals een map in je thuismap. Meron voegt zichzelf bij het starten toe aan je apps. Verplaats je het bestand, start het dan één keer vanaf de nieuwe plek.
+
+Als er een nieuwe versie is, laat Meron dat weten en installeert het die zodra je akkoord gaat. Je kunt **Automatisch op updates controleren** uitschakelen in **Instellingen → Algemeen**.
+
+</PostSection>
+
+<PostSection id="switch">
+
+## Overstappen op een ander pakket
+
+De Flatpak en de snap hebben elk hun eigen gegevens, dus je accounts verschijnen niet vanzelf na het overstappen. De AppImage en tarball delen hun gegevens.
+
+1. [Sla een back-upbestand op](/docs/backup-sync#backup) in het oude pakket. Schakel **Accountwachtwoorden opnemen** in, zodat je niet opnieuw hoeft in te loggen en je OpenPGP-sleutels meekomen.
+2. Gebruik je **Lokale mappen**, [maak daar dan apart een back-up van](/docs/backup-sync#local-folders). Die mail zit niet in het back-upbestand.
+3. Sluit de oude Meron af, ook vanuit het systeemvak.
+4. Installeer het nieuwe pakket, start het en [herstel de back-up](/docs/backup-sync#backup). Herstel daarna je lokale mappen.
+5. Controleer of je accounts en mail er zijn voordat je het oude pakket verwijdert.
+
+Meron downloadt de rest van je mail opnieuw van de server.
+
+</PostSection>
+
+<PostSection>
+
+## Als er iets misgaat
+
+- **Meron opent een leeg venster:** zie [Wit of leeg venster op Linux](/docs/blank-window).
+- **Meron kan zijn gegevens niet openen:** zie [Sleutelhangerfouten op Linux](/docs/linux-keyring).
+
+</PostSection>

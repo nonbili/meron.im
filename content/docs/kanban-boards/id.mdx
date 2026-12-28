@@ -1,0 +1,105 @@
+---
+title: "Papan Kanban"
+summary: "Letakkan folder, tag, feed, dan obrolan berdampingan dalam kolom, lalu seret email di antaranya."
+section: "Email"
+order: 4
+---
+
+<PostSection>
+
+Papan Kanban menampilkan beberapa folder berdampingan, masing-masing di kolomnya sendiri. Anda bisa memantau beberapa kotak masuk sekaligus, atau memindahkan email melalui tahap seperti **to-do** dan **review**.
+
+Papan berfungsi di desktop, Android, dan iOS. Meron dimulai dengan satu papan yang berisi kotak masuk terpadu Anda.
+
+<BlogImage
+  src="/screenshots/kanban-board.webp"
+  darkSrc="/screenshots/kanban-board-dark.webp"
+  alt="Papan Kanban dengan kolom kotak masuk terpadu di samping kolom untuk email bertag to-do dan review"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Membuat papan
+
+1. Di desktop, pilih **Lainnya → Tambah papan kanban** di bilah sisi atau bilah judul. Di ponsel, buka laci navigasi, ketuk **Tambah** di bawah akun Anda, lalu **Tambah papan kanban**.
+2. Beri nama papan itu.
+3. Pilih **+** di ujung papan, atau **Tambah kolom** di menu papan.
+4. Pilih folder yang Anda inginkan sebagai kolom. Anda bisa mencampur akun, feed RSS, dan [obrolan](/docs/chat-accounts#boards).
+
+Untuk kolom yang mencakup semua akun, tambahkan **Kotak masuk terpadu**. Untuk menampilkan email terkirim, berbintang, atau arsip dari semua akun, pilih nama kolom, lalu folder lain.
+
+</PostSection>
+
+<PostSection id="tags">
+
+## Melacak pekerjaan dengan tag
+
+Folder menunjukkan di mana email berada. Tag menunjukkan apa yang perlu Anda lakukan. Dengan satu kolom untuk setiap tag, Anda bisa membagi email ke dalam tahap tanpa mengeluarkannya dari folder.
+
+Pertama, tambahkan tag seperti `to-do` ke sebuah percakapan: klik kanan dan pilih **Tag**. Lalu buat kolom untuk tag itu:
+
+1. Di desktop, buka opsi pencarian dengan tombol penggeser di kotak pencarian papan.
+2. Di bawah **Cari di**, pilih kolom dari akun yang Anda inginkan, atau **Kotak masuk terpadu** untuk semua akun.
+3. Masukkan `to-do` di **Tag** dan biarkan kolom isian lain kosong.
+4. Pilih **Simpan pencarian sebagai kolom**.
+
+Kolom itu menampilkan email dengan tag tersebut dari semua folder, kecuali Sampah dan Spam. Seret percakapan ke dalamnya untuk menambahkan tag. Jika Anda lalu menyeretnya ke kolom tag lain, seperti `review`, Meron menukar tagnya.
+
+Tag disinkronkan melalui server email Anda jika didukung. [Aturan email](/docs/mail-rules) bisa menambahkannya untuk Anda.
+
+</PostSection>
+
+<PostSection id="searches">
+
+## Menyimpan pencarian apa pun sebagai kolom
+
+Langkah yang sama berlaku untuk pencarian lain, seperti email belum dibaca dari satu klien. Kolom baru berada di samping kolom tempat Anda mencari, dan terus diperbarui.
+
+Untuk mengubah pencarian nanti, pilih pencarian itu di bawah nama kolom. Di ponsel, buka menu kolom dan ketuk **Edit pencarian**.
+
+</PostSection>
+
+<PostSection id="move">
+
+## Memindahkan email antarkolom
+
+Seret percakapan ke kolom folder lain untuk memindahkannya ke sana. Di ponsel, tekan lama terlebih dahulu. Jika Anda memilih beberapa percakapan, semuanya berpindah bersama.
+
+Untuk menyalin alih-alih memindahkan, tahan <Key>Ctrl</Key> saat menyeret, atau <Key>Option</Key> di Mac.
+
+Beberapa kolom tidak menerima semua percakapan:
+
+- **Kolom gabungan** mencakup beberapa akun, jadi Meron tidak tahu folder mana yang Anda maksud. Letakkan email di kolom milik akun tertentu.
+- **Pencarian tersimpan** hanya menampilkan yang cocok. Pengecualiannya adalah kolom yang mencari satu tag.
+- **Feed RSS** hanya bisa pindah ke kolom RSS lain, dan email tidak bisa masuk ke sana.
+- **Obrolan** tetap berada di layanannya sendiri, jadi email tidak bisa dipindahkan ke sana.
+
+</PostSection>
+
+<PostSection>
+
+## Merapikan papan
+
+- **Mengurutkan ulang kolom:** seret kolom pada tajuknya. Di ponsel, tekan lama tajuknya terlebih dahulu.
+- **Menciutkan kolom:** pilih **Minimalkan** di tajuknya.
+- **Menghapus kolom dari papan:** pilih **Sembunyikan kolom** di menunya. Email Anda tetap di tempatnya.
+- **Menampilkan lebih sedikit email:** ubah seluruh papan ke **Belum dibaca** atau **Berbintang**, atau saring satu kolom dari menunya.
+- **Memuat lebih banyak di layar:** di desktop, ubah **Lebar kolom** di menu papan. Aktifkan **Kunci gulir saat menyeret** jika papan terlalu banyak bergerak saat Anda menyeret.
+
+Untuk mengganti nama papan, mengubah latarnya, atau menampilkan jumlah belum dibaca di bilah sisi, buka **Pengaturan papan...** dari menu papan di desktop. Di ponsel, ketuk **Opsi papan**. Di sana Anda juga bisa menghapus papan, dan tidak ada email yang ikut terhapus.
+
+</PostSection>
+
+<PostSection>
+
+## Papan di perangkat Anda yang lain
+
+Untuk melihat papan yang sama di mana saja, siapkan [sinkronisasi perangkat](/docs/backup-sync#sync) dan aktifkan **Pengaturan aplikasi** di setiap perangkat.
+
+Di Meron GNOME, papan juga bisa memuat [halaman web](/docs/meron-gnome#web-pages). Halaman itu tetap di komputer tersebut.
+
+</PostSection>

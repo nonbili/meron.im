@@ -1,0 +1,121 @@
+---
+title: "Meroni paigaldamine Linuxisse"
+summary: "Vali Flatpaki, Snapi, AppImage’i ja tar-arhiivi vahel, hoia Meron ajakohane ja vaheta üht teise vastu."
+section: "Linux"
+order: 1
+---
+
+<PostSection>
+
+Kui sa ei tea, millist paketti valida, kasuta **Flatpaki**. See sisaldab kõike, mida Meron vajab, töötab enamikus distributsioonides ja uueneb koos teiste rakendustega.
+
+- **[Flatpak](#flatpak)** töötab x86_64 ja ARM64 peal ning uueneb Flathubi kaudu.
+- **[Snap](#snap)** töötab x86_64 peal ning uueneb Snap Store’i kaudu.
+- **[AppImage või tar-arhiiv](#appimage)** töötab uuemates x86_64 distributsioonides ning uueneb Meroni seest.
+
+Kui kasutad GNOME’i, on olemas ka eraldi omarakendus [Meron GNOME](/docs/meron-gnome).
+
+</PostSection>
+
+<PostSection id="flatpak">
+
+## Flatpak
+
+Paigalda Meron [Flathubist](https://flathub.org/apps/jp.nonbili.meron) või käivita:
+
+```sh
+flatpak install flathub jp.nonbili.meron
+```
+
+Tavaliselt uuendab seda tarkvarakeskus. Ise uuendamiseks:
+
+```sh
+flatpak update jp.nonbili.meron
+```
+
+</PostSection>
+
+<PostSection id="snap">
+
+## Snap
+
+Paigalda Meron [Snap Store’ist](https://snapcraft.io/meron) või käivita:
+
+```sh
+sudo snap install meron
+```
+
+Snap uuendab seda automaatselt.
+
+Snapid ei saa süsteemi võtmerõngast kasutada enne, kui sa seda lubad. Ilma selleta hoiab Meron paroole krüptitud failis, mille võti on selle kõrval, nii et igaüks, kes saab lugeda sinu faile, saab lugeda ka paroole. Võtmerõnga kasutamiseks käivita see **enne Meroni esmakordset avamist**:
+
+```sh
+sudo snap connect meron:password-manager-service
+```
+
+Kui oled Meroni juba avanud, kasutab see edasi faili.
+
+Vestlustes häälsõnumite salvestamiseks luba ka mikrofon:
+
+```sh
+sudo snap connect meron:audio-record
+```
+
+</PostSection>
+
+<PostSection id="appimage">
+
+## AppImage ja tar-arhiiv
+
+Mõlemad kasutavad sinu süsteemi teeke. Vaja on GTK 4.14 või uuemat, glibc 2.38 või uuemat ja WebKitGTK 6.0. Need on olemas Debian 13-s, Ubuntu 24.04-s, Fedora 40-s ja uuemates versioonides. Vanemates süsteemides kasuta Flatpaki või snapi.
+
+Paigalda WebKitGTK, kui seda pole:
+
+- **Debian, Ubuntu:** `libwebkitgtk-6.0-4`
+- **Fedora:** `webkitgtk6.0`
+- **Arch:** `webkitgtk-6.0`
+
+Laadi üks failidest alla [GitHubist](https://github.com/nonbili/meron/releases/latest). AppImage’i puhul tee see käivitatavaks ja käivita:
+
+```sh
+chmod +x meron-linux-amd64.AppImage
+./meron-linux-amd64.AppImage
+```
+
+Tar-arhiivi puhul paki see lahti ja käivita `meron`:
+
+```sh
+tar -xzf meron-linux-amd64.tar.gz
+./meron
+```
+
+Hoia faili püsivas kohas, näiteks kodukataloogi kaustas. Meron lisab end käivitumisel sinu rakenduste hulka. Kui faili teisaldad, käivita see uuest kohast üks kord.
+
+Kui ilmub uus versioon, annab Meron sellest teada ja paigaldab selle sinu nõusolekul. Valiku **Kontrolli uuendusi automaatselt** saad välja lülitada jaotises **Seaded → Üldine**.
+
+</PostSection>
+
+<PostSection id="switch">
+
+## Vaheta paketti
+
+Flatpakil ja snapil on kummalgi oma andmed, seega ei ilmu kontod pärast vahetust ise. AppImage ja tar-arhiiv jagavad oma andmeid.
+
+1. [Salvesta varukoopiafail](/docs/backup-sync#backup) vanas paketis. Lülita sisse **Kaasa kontode paroolid**, et sa ei peaks uuesti sisse logima ja saaksid kaasa oma OpenPGP võtmed.
+2. Kui kasutad jaotist **Kohalikud kaustad**, [varunda see eraldi](/docs/backup-sync#local-folders). Neid kirju varukoopiafailis ei ole.
+3. Sulge vana Meron, ka süsteemisalves.
+4. Paigalda uus pakett, käivita see ja [taasta varukoopia](/docs/backup-sync#backup). Seejärel taasta kohalikud kaustad.
+5. Enne vana paketi eemaldamist kontrolli, et kontod ja kirjad on olemas.
+
+Ülejäänud kirjad laadib Meron uuesti serverist alla.
+
+</PostSection>
+
+<PostSection>
+
+## Kui midagi läheb valesti
+
+- **Meron avab tühja akna:** vaata [Valge või tühi aken Linuxis](/docs/blank-window).
+- **Meron ei saa oma andmeid avada:** vaata [Võtmerõnga vead Linuxis](/docs/linux-keyring).
+
+</PostSection>

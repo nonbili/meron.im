@@ -1,0 +1,130 @@
+---
+title: "Meron GNOME"
+summary: "Instala la app nativa de GNOME, comparte cuentas con Meron para escritorio y pon páginas web en tus tableros."
+section: "Linux"
+order: 2
+---
+
+<PostSection>
+
+Meron GNOME es una versión nativa de Meron para el escritorio GNOME, creada con GTK 4 y libadwaita. Tiene el mismo correo, tableros, chats, calendario y tareas que Meron para escritorio, así que las demás páginas también le sirven en su mayor parte. Algunos botones y menús están en otros sitios.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-board.webp"
+  alt="Un tablero Kanban en Meron GNOME con las columnas Inbox, To do e In progress para el proyecto de un catálogo de primavera"
+  width={2400}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="install">
+
+## Instalarlo
+
+Necesitas un ordenador x86_64 con Debian 13, Fedora 42, Ubuntu 25.04 o posterior. Meron GNOME usa estos paquetes de tu sistema:
+
+- **Debian, Ubuntu:** `libadwaita-1-0` y `libwebkitgtk-6.0-4`
+- **Fedora:** `libadwaita` y `webkitgtk6.0`
+- **Arch:** `libadwaita` y `webkitgtk-6.0`
+
+Descarga la AppImage desde [GitHub](https://github.com/nonbili/meron-lab/releases/latest), hazla ejecutable y ábrela:
+
+```sh
+chmod +x meron-gnome-linux-amd64.AppImage
+./meron-gnome-linux-amd64.AppImage
+```
+
+Si prefieres el tarball, descomprímelo en `~/.local`:
+
+```sh
+mkdir -p ~/.local
+tar -xzf meron-gnome-linux-amd64.tar.gz -C ~/.local --strip-components=1
+~/.local/bin/meron-gnome
+```
+
+Meron GNOME aparece entonces entre tus apps. Te avisa de las versiones nuevas y las instala si aceptas.
+
+</PostSection>
+
+<PostSection id="same-accounts">
+
+## Usarlo junto con Meron para escritorio
+
+Si usas Meron desde su **AppImage o tarball**, Meron GNOME abre las mismas cuentas y el mismo correo. Puedes alternar entre las dos apps, pero solo una puede estar abierta a la vez. La segunda ofrece cerrar la primera.
+
+El **Flatpak y el snap** guardan sus datos aparte. Para traer tus cuentas, [guarda allí un archivo de copia de seguridad](/docs/backup-sync#backup) y restáuralo en Meron GNOME.
+
+Para probar Meron GNOME sin tocar tu correo, dale un perfil aparte:
+
+```sh
+MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
+```
+
+</PostSection>
+
+<PostSection id="web-pages">
+
+## Poner páginas web en un tablero
+
+En Meron GNOME, un [tablero Kanban](/docs/kanban-boards) puede mostrar páginas web junto a tu correo, como un gestor de incidencias o un documento compartido.
+
+1. Elige **+** al final del tablero y luego **Página web…**.
+2. Escribe la dirección y, si quieres, un nombre.
+3. Elige un perfil o déjalo en **Automático**.
+4. Elige **Añadir** e inicia sesión en la página si hace falta.
+
+Las páginas con el mismo perfil comparten sus sesiones. **Automático** mantiene separado cada sitio. Para usar dos cuentas en un sitio, añade la página dos veces con un perfil distinto en cada una.
+
+El menú de la columna tiene más opciones:
+
+- Desactiva **Sitio de escritorio** para ver la versión móvil, que suele encajar mejor en una columna estrecha.
+- **Abrir en el navegador** abre la página en tu navegador habitual.
+- **Borrar cookies y datos de sitios** cierra tu sesión en todas las páginas con el mismo perfil.
+
+Para ver todas las columnas sin desplazarte de lado, elige **Ajustar columnas a la ventana** en el menú del tablero.
+
+Las páginas web y sus sesiones se quedan en este ordenador. No se sincronizan con tus otros dispositivos.
+
+</PostSection>
+
+<PostSection>
+
+## Mostrar el icono de la bandeja
+
+GNOME necesita una extensión para mostrar iconos en la bandeja, como [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/). Ubuntu la incluye.
+
+</PostSection>
+
+<PostSection>
+
+## Grabar mensajes de voz
+
+Si no ves un botón para grabar mensajes de voz en los chats, instala estos paquetes:
+
+- **Debian, Ubuntu:** `gstreamer1.0-tools` y `gstreamer1.0-plugins-good`
+- **Fedora:** `gstreamer1-plugins-good`
+- **Arch:** `gst-plugins-good`
+
+</PostSection>
+
+<PostSection>
+
+## Desinstalarlo
+
+Elimina la AppImage o los archivos descomprimidos, junto con estos dos archivos de `~/.local/share`:
+
+- `applications/jp.nonbili.meron.gnome.desktop`
+- `icons/hicolor/512x512/apps/jp.nonbili.meron.gnome.png`
+
+Tus cuentas y tu correo siguen disponibles para Meron para escritorio.
+
+</PostSection>
+
+<PostSection>
+
+## Informar de un problema
+
+Meron GNOME es nuevo. Si algo falla o falta, [abre una incidencia](https://github.com/nonbili/meron-lab/issues). El registro que hay en Ajustes ayuda, pero léelo antes de compartirlo y quita cualquier dato personal.
+
+</PostSection>

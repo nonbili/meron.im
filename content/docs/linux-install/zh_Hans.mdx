@@ -1,0 +1,121 @@
+---
+title: "在 Linux 上安装 Meron"
+summary: "在 Flatpak、Snap、AppImage 和 tar 压缩包之间选择，保持 Meron 为最新版本，并在它们之间切换。"
+section: "Linux"
+order: 1
+---
+
+<PostSection>
+
+如果不确定选哪个软件包，请使用 <Strong>Flatpak</Strong>。它包含 Meron 所需的一切，适用于大多数发行版，并与其他应用一起更新。
+
+- <Strong>[Flatpak](#flatpak)</Strong> 可在 x86_64 和 ARM64 上运行，通过 Flathub 更新。
+- <Strong>[Snap](#snap)</Strong> 可在 x86_64 上运行，通过 Snap Store 更新。
+- <Strong>[AppImage 或 tar 压缩包](#appimage)</Strong>可在较新的 x86_64 发行版上运行，并在 Meron 内更新。
+
+如果你使用 GNOME，还有一款单独的原生应用 [Meron GNOME](/docs/meron-gnome)。
+
+</PostSection>
+
+<PostSection id="flatpak">
+
+## Flatpak
+
+从 [Flathub](https://flathub.org/apps/jp.nonbili.meron) 安装 Meron，或运行：
+
+```sh
+flatpak install flathub jp.nonbili.meron
+```
+
+通常软件中心会更新它。要自行更新：
+
+```sh
+flatpak update jp.nonbili.meron
+```
+
+</PostSection>
+
+<PostSection id="snap">
+
+## Snap
+
+从 [Snap Store](https://snapcraft.io/meron) 安装 Meron，或运行：
+
+```sh
+sudo snap install meron
+```
+
+Snap 会自动更新它。
+
+在你允许之前，snap 无法使用系统密钥环。没有密钥环时，Meron 会将密码保存在加密文件中，而密钥就在旁边，因此任何能读取你文件的人都能读取密码。要使用密钥环，请在<Strong>首次打开 Meron 之前</Strong>运行：
+
+```sh
+sudo snap connect meron:password-manager-service
+```
+
+如果你已经打开过 Meron，它会继续使用该文件。
+
+要在聊天中录制语音消息，还需允许使用麦克风：
+
+```sh
+sudo snap connect meron:audio-record
+```
+
+</PostSection>
+
+<PostSection id="appimage">
+
+## AppImage 和 tar 压缩包
+
+两者都使用系统中的库。你需要 GTK 4.14 或更高版本、glibc 2.38 或更高版本以及 WebKitGTK 6.0。Debian 13、Ubuntu 24.04、Fedora 40 及更高版本都提供这些库。在较旧的系统上，请使用 Flatpak 或 snap。
+
+如果没有 WebKitGTK，请安装：
+
+- **Debian, Ubuntu:** `libwebkitgtk-6.0-4`
+- **Fedora:** `webkitgtk6.0`
+- **Arch:** `webkitgtk-6.0`
+
+从 [GitHub](https://github.com/nonbili/meron/releases/latest) 下载其中一个文件。如果是 AppImage，请将它设为可执行文件并运行：
+
+```sh
+chmod +x meron-linux-amd64.AppImage
+./meron-linux-amd64.AppImage
+```
+
+如果是 tar 压缩包，请解压并运行 `meron`：
+
+```sh
+tar -xzf meron-linux-amd64.tar.gz
+./meron
+```
+
+请将文件放在固定位置，例如主目录下的某个文件夹。Meron 启动时会将自己添加到应用列表。如果移动了文件，请从新位置运行一次。
+
+有新版本时，Meron 会通知你，并在你同意后安装。你可以在<Strong>设置 → 常规</Strong>中关闭<Strong>自动检查更新</Strong>。
+
+</PostSection>
+
+<PostSection id="switch">
+
+## 切换到其他软件包
+
+Flatpak 和 snap 各有自己的数据，因此切换后你的账户不会自动出现。AppImage 和 tar 压缩包共用同一份数据。
+
+1. 在旧软件包中[保存备份文件](/docs/backup-sync#backup)。开启<Strong>包含账户密码</Strong>，这样就无需重新登录，还能带上你的 OpenPGP 密钥。
+2. 如果你使用<Strong>本地文件夹</Strong>，请[单独备份](/docs/backup-sync#local-folders)。这些邮件不在备份文件中。
+3. 退出旧的 Meron，包括系统托盘中的。
+4. 安装并打开新软件包，然后[恢复备份](/docs/backup-sync#backup)。之后再恢复本地文件夹。
+5. 移除旧软件包之前，请确认账户和邮件都在。
+
+Meron 会从服务器重新下载其余邮件。
+
+</PostSection>
+
+<PostSection>
+
+## 如果出现问题
+
+- <Strong>Meron 打开空白窗口：</Strong>请参阅[Linux 上出现白屏或空白窗口](/docs/blank-window)。
+- <Strong>Meron 无法打开数据：</Strong>请参阅[Linux 上的密钥环错误](/docs/linux-keyring)。
+
+</PostSection>

@@ -1,0 +1,130 @@
+---
+title: "Meron GNOME"
+summary: "Pasang aplikasi GNOME native, berbagi akun dengan Meron untuk desktop, dan letakkan halaman web di papan Anda."
+section: "Linux"
+order: 2
+---
+
+<PostSection>
+
+Meron GNOME adalah versi native Meron untuk desktop GNOME, dibuat dengan GTK 4 dan libadwaita. Email, papan, obrolan, kalender, dan tugasnya sama dengan Meron untuk desktop, jadi halaman lain sebagian besar juga berlaku. Beberapa tombol dan menu berada di tempat berbeda.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-board.webp"
+  alt="Papan Kanban di Meron GNOME dengan kolom Inbox, To do, dan In progress untuk proyek katalog musim semi"
+  width={2400}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="install">
+
+## Memasang
+
+Anda butuh komputer x86_64 dengan Debian 13, Fedora 42, Ubuntu 25.04, atau yang lebih baru. Meron GNOME memakai paket ini dari sistem Anda:
+
+- **Debian, Ubuntu:** `libadwaita-1-0` dan `libwebkitgtk-6.0-4`
+- **Fedora:** `libadwaita` dan `webkitgtk6.0`
+- **Arch:** `libadwaita` dan `webkitgtk-6.0`
+
+Unduh AppImage dari [GitHub](https://github.com/nonbili/meron-lab/releases/latest), jadikan dapat dieksekusi, lalu jalankan:
+
+```sh
+chmod +x meron-gnome-linux-amd64.AppImage
+./meron-gnome-linux-amd64.AppImage
+```
+
+Jika ingin memakai tarball, ekstrak ke `~/.local`:
+
+```sh
+mkdir -p ~/.local
+tar -xzf meron-gnome-linux-amd64.tar.gz -C ~/.local --strip-components=1
+~/.local/bin/meron-gnome
+```
+
+Meron GNOME lalu muncul di antara aplikasi Anda. Aplikasi ini memberi tahu tentang versi baru dan memasangnya jika Anda setuju.
+
+</PostSection>
+
+<PostSection id="same-accounts">
+
+## Memakainya bersama Meron untuk desktop
+
+Jika Anda memakai Meron dari **AppImage atau tarball**, Meron GNOME membuka akun dan email yang sama. Anda bisa berpindah antara kedua aplikasi, tetapi hanya satu yang bisa berjalan pada satu waktu. Yang kedua menawarkan untuk menutup yang pertama.
+
+**Flatpak dan snap** menyimpan datanya sendiri. Untuk membawa akun Anda, [simpan file cadangan di sana](/docs/backup-sync#backup) dan pulihkan di Meron GNOME.
+
+Untuk mencoba Meron GNOME tanpa menyentuh email Anda, beri profil terpisah:
+
+```sh
+MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
+```
+
+</PostSection>
+
+<PostSection id="web-pages">
+
+## Meletakkan halaman web di papan
+
+Di Meron GNOME, [papan Kanban](/docs/kanban-boards) bisa menampilkan halaman web di samping email Anda, seperti pelacak masalah atau dokumen bersama.
+
+1. Pilih **+** di ujung papan, lalu **Halaman web…**.
+2. Masukkan alamatnya dan, jika mau, sebuah nama.
+3. Pilih profil, atau biarkan pada **Otomatis**.
+4. Pilih **Tambah**, lalu masuk di halaman itu jika perlu.
+
+Halaman dengan profil yang sama berbagi status masuk. **Otomatis** memisahkan setiap situs. Untuk memakai dua akun di satu situs, tambahkan halaman itu dua kali dengan profil berbeda.
+
+Menu kolom punya opsi lain:
+
+- Nonaktifkan **Situs desktop** untuk mendapat versi seluler, yang sering lebih pas di kolom sempit.
+- **Buka di browser** membuka halaman di peramban yang biasa Anda pakai.
+- **Hapus cookie dan data situs** mengeluarkan Anda dari semua halaman dengan profil yang sama.
+
+Untuk melihat semua kolom tanpa menggulir ke samping, pilih **Sesuaikan kolom dengan jendela** di menu papan.
+
+Halaman web dan status masuknya tetap di komputer ini. Semuanya tidak disinkronkan dengan perangkat Anda yang lain.
+
+</PostSection>
+
+<PostSection>
+
+## Menampilkan ikon baki
+
+GNOME butuh ekstensi untuk menampilkan ikon baki, seperti [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/). Ubuntu sudah menyertakannya.
+
+</PostSection>
+
+<PostSection>
+
+## Merekam pesan suara
+
+Jika Anda tidak melihat tombol untuk merekam pesan suara di obrolan, pasang paket ini:
+
+- **Debian, Ubuntu:** `gstreamer1.0-tools` dan `gstreamer1.0-plugins-good`
+- **Fedora:** `gstreamer1-plugins-good`
+- **Arch:** `gst-plugins-good`
+
+</PostSection>
+
+<PostSection>
+
+## Mencopot pemasangan
+
+Hapus AppImage atau file hasil ekstrak, beserta dua file ini di `~/.local/share`:
+
+- `applications/jp.nonbili.meron.gnome.desktop`
+- `icons/hicolor/512x512/apps/jp.nonbili.meron.gnome.png`
+
+Akun dan email Anda tetap tersedia untuk Meron desktop.
+
+</PostSection>
+
+<PostSection>
+
+## Melaporkan masalah
+
+Meron GNOME masih baru. Jika ada yang tidak berfungsi atau kurang, [buat laporan](https://github.com/nonbili/meron-lab/issues). Log di Pengaturan akan membantu, tetapi baca dulu sebelum membagikannya dan hapus semua yang bersifat pribadi.
+
+</PostSection>

@@ -1,0 +1,121 @@
+---
+title: "Installer Meron sous Linux"
+summary: "Choisissez entre Flatpak, Snap, AppImage et archive tar, gardez Meron à jour et passez de l’un à l’autre."
+section: "Linux"
+order: 1
+---
+
+<PostSection>
+
+Si vous ne savez pas quel paquet choisir, prenez le **Flatpak**. Il inclut ce dont Meron a besoin, fonctionne sur la plupart des distributions et se met à jour avec vos autres apps.
+
+- **[Flatpak](#flatpak)** fonctionne sur x86_64 et ARM64, et se met à jour via Flathub.
+- **[Snap](#snap)** fonctionne sur x86_64, et se met à jour via le Snap Store.
+- **[AppImage ou archive tar](#appimage)** fonctionne sur les distributions x86_64 récentes, et se met à jour depuis Meron.
+
+Si vous utilisez GNOME, il existe aussi une app native distincte, [Meron GNOME](/docs/meron-gnome).
+
+</PostSection>
+
+<PostSection id="flatpak">
+
+## Flatpak
+
+Installez Meron depuis [Flathub](https://flathub.org/apps/jp.nonbili.meron), ou exécutez :
+
+```sh
+flatpak install flathub jp.nonbili.meron
+```
+
+Votre logithèque le met généralement à jour. Pour le faire vous-même :
+
+```sh
+flatpak update jp.nonbili.meron
+```
+
+</PostSection>
+
+<PostSection id="snap">
+
+## Snap
+
+Installez Meron depuis le [Snap Store](https://snapcraft.io/meron), ou exécutez :
+
+```sh
+sudo snap install meron
+```
+
+Snap le met à jour automatiquement.
+
+Les snaps ne peuvent pas utiliser le trousseau de votre système tant que vous ne l’autorisez pas. Sans lui, Meron garde vos mots de passe dans un fichier chiffré dont la clé se trouve juste à côté : toute personne pouvant lire vos fichiers peut donc les lire. Pour utiliser le trousseau, exécutez ceci **avant de démarrer Meron pour la première fois** :
+
+```sh
+sudo snap connect meron:password-manager-service
+```
+
+Si vous avez déjà démarré Meron, il continue d’utiliser le fichier.
+
+Pour enregistrer des messages vocaux dans les discussions, autorisez aussi le microphone :
+
+```sh
+sudo snap connect meron:audio-record
+```
+
+</PostSection>
+
+<PostSection id="appimage">
+
+## AppImage et archive tar
+
+Les deux utilisent des bibliothèques de votre système. Il vous faut GTK 4.14 ou plus récent, glibc 2.38 ou plus récent et WebKitGTK 6.0. Debian 13, Ubuntu 24.04, Fedora 40 et les versions ultérieures les proposent. Sur les systèmes plus anciens, utilisez le Flatpak ou le snap.
+
+Installez WebKitGTK si vous ne l’avez pas :
+
+- **Debian, Ubuntu:** `libwebkitgtk-6.0-4`
+- **Fedora:** `webkitgtk6.0`
+- **Arch:** `webkitgtk-6.0`
+
+Téléchargez l’un des deux fichiers depuis [GitHub](https://github.com/nonbili/meron/releases/latest). Pour l’AppImage, rendez-la exécutable et lancez-la :
+
+```sh
+chmod +x meron-linux-amd64.AppImage
+./meron-linux-amd64.AppImage
+```
+
+Pour l’archive tar, décompressez-la et lancez `meron` :
+
+```sh
+tar -xzf meron-linux-amd64.tar.gz
+./meron
+```
+
+Gardez le fichier à un emplacement permanent, comme un dossier de votre répertoire personnel. Meron s’ajoute à vos apps au démarrage. Si vous déplacez le fichier, lancez-le une fois depuis son nouvel emplacement.
+
+Quand une nouvelle version sort, Meron vous prévient et l’installe avec votre accord. Vous pouvez désactiver **Rechercher les mises à jour automatiquement** dans **Paramètres → Général**.
+
+</PostSection>
+
+<PostSection id="switch">
+
+## Passer à un autre paquet
+
+Le Flatpak et le snap ont chacun leurs propres données : vos comptes n’apparaissent donc pas tout seuls après le changement. L’AppImage et l’archive tar partagent les leurs.
+
+1. Dans l’ancien paquet, [enregistrez un fichier de sauvegarde](/docs/backup-sync#backup). Activez **Inclure les mots de passe des comptes** pour éviter de vous reconnecter et emporter vos clés OpenPGP.
+2. Si vous utilisez **Dossiers locaux**, [sauvegardez-les séparément](/docs/backup-sync#local-folders). Ces e-mails ne sont pas dans le fichier de sauvegarde.
+3. Quittez l’ancien Meron, y compris depuis la zone de notification.
+4. Installez le nouveau paquet, démarrez-le et [restaurez la sauvegarde](/docs/backup-sync#backup). Restaurez ensuite vos dossiers locaux.
+5. Vérifiez que vos comptes et vos e-mails sont bien là avant de supprimer l’ancien paquet.
+
+Meron télécharge à nouveau le reste de vos e-mails depuis le serveur.
+
+</PostSection>
+
+<PostSection>
+
+## En cas de problème
+
+- **Meron ouvre une fenêtre vide :** voir [Fenêtre blanche ou vide sous Linux](/docs/blank-window).
+- **Meron ne peut pas ouvrir ses données :** voir [Erreurs de trousseau sous Linux](/docs/linux-keyring).
+
+</PostSection>

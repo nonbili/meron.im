@@ -1,0 +1,105 @@
+---
+title: "Quadros kanban"
+summary: "Coloque pastas, etiquetas, feeds e chats lado a lado em colunas e arraste correio entre elas."
+section: "Correio"
+order: 4
+---
+
+<PostSection>
+
+Um quadro Kanban mostra várias pastas lado a lado, cada uma na sua coluna. Pode vigiar mais do que uma caixa de entrada ao mesmo tempo, ou fazer o correio passar por etapas como **to-do** e **review**.
+
+Os quadros funcionam no computador, no Android e no iOS. O Meron começa com um quadro que contém a sua caixa de entrada unificada.
+
+<BlogImage
+  src="/screenshots/kanban-board.webp"
+  darkSrc="/screenshots/kanban-board-dark.webp"
+  alt="Um quadro Kanban com uma coluna da caixa de entrada unificada ao lado de colunas para correio com as etiquetas to-do e review"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Criar um quadro
+
+1. No computador, escolha **Mais → Adicionar quadro kanban** na barra lateral ou na barra de título. No telemóvel, abra o menu de navegação, toque em **Adicionar** por baixo das suas contas e depois em **Adicionar quadro kanban**.
+2. Dê um nome ao quadro.
+3. Escolha **+** no fim do quadro, ou **Adicionar coluna** no menu do quadro.
+4. Selecione as pastas que quer como colunas. Pode misturar contas, feeds RSS e [chats](/docs/chat-accounts#boards).
+
+Para uma coluna com todas as suas contas, adicione **Caixa de entrada unificada**. Para mostrar antes o correio enviado, com estrela ou arquivado de todas as contas, escolha o nome da coluna e depois outra pasta.
+
+</PostSection>
+
+<PostSection id="tags">
+
+## Acompanhar o trabalho com etiquetas
+
+Uma pasta diz onde está o correio. Uma etiqueta diz o que tem de fazer com ele. Com uma coluna por etiqueta, pode dividir o correio em etapas sem o tirar da pasta.
+
+Primeiro, adicione uma etiqueta como `to-do` a uma conversa: clique nela com o botão direito e escolha **Etiquetas**. Depois crie uma coluna para a etiqueta:
+
+1. No computador, abra as opções de pesquisa com o botão dos controlos deslizantes na caixa de pesquisa do quadro.
+2. Em **Pesquisar em**, escolha uma coluna da conta que quer, ou **Caixa de entrada unificada** para todas as contas.
+3. Escreva `to-do` em **Etiquetas** e deixe os outros campos vazios.
+4. Escolha **Guardar pesquisa como coluna**.
+
+A coluna mostra o correio com essa etiqueta de todas as pastas, exceto Lixo e Lixo eletrónico. Arraste uma conversa para lá para adicionar a etiqueta. Se a arrastar depois para outra coluna de etiqueta, como `review`, o Meron troca as etiquetas.
+
+As etiquetas são sincronizadas através do seu servidor de correio, se este as suportar. As [regras de correio](/docs/mail-rules) podem adicioná-las por si.
+
+</PostSection>
+
+<PostSection id="searches">
+
+## Guardar qualquer pesquisa como coluna
+
+Os mesmos passos servem para outras pesquisas, como o correio não lido de um cliente. A nova coluna fica ao lado daquela em que pesquisou e mantém-se atualizada.
+
+Para alterar a pesquisa mais tarde, escolha-a por baixo do nome da coluna. No telemóvel, abra o menu da coluna e toque em **Editar pesquisa**.
+
+</PostSection>
+
+<PostSection id="move">
+
+## Mover correio entre colunas
+
+Arraste uma conversa para a coluna de outra pasta para a mover para lá. No telemóvel, mantenha-a premida primeiro. Se tiver selecionado várias conversas, movem-se em conjunto.
+
+Para copiar em vez de mover, mantenha <Key>Ctrl</Key> premido enquanto arrasta, ou <Key>Option</Key> num Mac.
+
+Algumas colunas não aceitam todas as conversas:
+
+- **As colunas unificadas** abrangem várias contas, por isso o Meron não sabe a que pasta se refere. Largue o correio na coluna de uma conta específica.
+- **As pesquisas guardadas** só mostram o que corresponde. A exceção é uma coluna que pesquisa uma única etiqueta.
+- **Feeds RSS** só podem ser movidos para outras colunas RSS, e o correio não pode ir para lá.
+- **Conversas** ficam no seu próprio serviço, por isso não é possível mover correio para eles.
+
+</PostSection>
+
+<PostSection>
+
+## Organizar o quadro
+
+- **Reordenar colunas:** arraste uma coluna pelo cabeçalho. No telemóvel, mantenha primeiro o cabeçalho premido.
+- **Encolher uma coluna:** escolha **Minimizar** no cabeçalho.
+- **Remover uma coluna:** escolha **Ocultar coluna** no menu da coluna. O seu correio fica onde está.
+- **Mostrar menos correio:** mude todo o quadro para **Não lido** ou **Com estrela**, ou filtre uma coluna a partir do seu menu.
+- **Ver mais no ecrã:** no computador, altere **Largura da coluna** no menu do quadro. Ative **Bloquear o deslocamento ao arrastar** se o quadro se mexer demasiado enquanto arrasta.
+
+Para mudar o nome ou o fundo de um quadro, ou mostrar o número de não lidas na barra lateral, abra **Definições do quadro...** no menu do quadro no computador. No telemóvel, toque em **Opções do quadro**. Também aí pode eliminar o quadro, o que não elimina nenhum correio.
+
+</PostSection>
+
+<PostSection>
+
+## Quadros nos seus outros dispositivos
+
+Para ver os mesmos quadros em todo o lado, configure a [sincronização entre dispositivos](/docs/backup-sync#sync) e ative **Definições da aplicação** em cada um.
+
+No Meron GNOME, um quadro também pode conter [páginas web](/docs/meron-gnome#web-pages). Ficam nesse computador.
+
+</PostSection>

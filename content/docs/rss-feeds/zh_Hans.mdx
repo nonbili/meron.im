@@ -1,0 +1,107 @@
+---
+title: "RSS 订阅源"
+summary: "在邮件旁关注网站，将订阅源整理到文件夹，筛选文章，并从其他阅读器导入订阅源。"
+section: "邮件"
+order: 5
+---
+
+<PostSection>
+
+Meron 可以关注 RSS 和 Atom 订阅源，让你常读网站的新文章出现在邮件旁边。订阅源位于 RSS 账户中。一个账户可以包含任意数量的订阅源，你也可以添加更多账户，例如将工作阅读和个人阅读分开。
+
+<BlogImage
+  src="/screenshots/blog/meron-067-feeds.webp"
+  darkSrc="/screenshots/blog/meron-067-feeds-dark.webp"
+  alt="多个订阅源的全部文章汇总在同一时间线中，RSS 文件夹旁显示各自的未读数"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 添加第一个订阅源
+
+1. 像添加邮件账户一样[打开账户表单](/docs/add-account)。
+2. 选择 <Strong>RSS</Strong> 标签页。
+3. 为账户命名，并输入第一个订阅源的地址。
+4. 保存账户。
+
+要添加其他订阅源，请打开 RSS 账户。在桌面端，点击列表上方的 <Strong>+</Strong>。在移动端，点击<Strong>添加订阅源</Strong>。
+
+如果不知道订阅源的地址，可以输入网站地址。Meron 会查找该网站的订阅源。
+
+</PostSection>
+
+<PostSection id="import">
+
+## 从其他阅读器导入订阅源
+
+大多数 RSS 阅读器都能将订阅导出为 OPML 文件。请先在 Meron 中添加 RSS 账户，然后导入文件：
+
+- <Strong>在桌面端：</Strong>打开<Strong>设置</Strong>，选择 RSS 账户，然后点击 <Strong>OPML 文件</Strong>旁的<Strong>导入</Strong>。
+- <Strong>在移动端：</Strong>打开 RSS 账户，点击 <Strong>⋯</Strong>，然后点击<Strong>导入</Strong>。
+
+同一位置的<Strong>导出</Strong>可以将订阅保存到文件。
+
+</PostSection>
+
+<PostSection>
+
+## 阅读订阅源
+
+每个订阅源在列表中都像一个会话。打开某个订阅源可阅读其文章，打开<Strong>全部文章</Strong>可在同一时间线中阅读所有订阅源。为文章加星标即可保留它。
+
+你也可以将订阅源添加到[看板](/docs/kanban-boards)，但不能添加到智能文件夹。
+
+</PostSection>
+
+<PostSection id="folders">
+
+## 将订阅源整理到文件夹
+
+在桌面端，右键点击订阅源，选择<Strong>编辑</Strong>，然后在<Strong>文件夹</Strong>下选择文件夹。在移动端，打开订阅源，点击 <Strong>⋯</Strong>，然后点击<Strong>文件夹</Strong>。
+
+点击订阅源列表上方的名称可切换文件夹。打开<Strong>全部订阅源</Strong>可重新查看全部内容。
+
+</PostSection>
+
+<PostSection id="settings">
+
+## 选择要保留的文章
+
+每个订阅源都有自己的设置。在桌面端，右键点击订阅源并选择<Strong>编辑</Strong>。在移动端，打开订阅源，点击 <Strong>⋯</Strong>，然后点击<Strong>订阅源设置</Strong>。
+
+- <Strong>仅包含标题含有</Strong>保留标题中至少包含一个指定词语的文章。请用逗号分隔词语或短语。
+- <Strong>跳过标题含有</Strong>会排除包含任一指定词语的文章。
+- <Strong>保存完整文章以便离线阅读</Strong>会下载每篇文章，方便你在没有网络时阅读。
+- <Strong>保留最新</Strong>限制设备上保留的文章数量。加星标的文章始终保留，且不计入数量。
+
+筛选条件只适用于 Meron 从现在起获取的文章。
+
+<BlogImage
+  src="/screenshots/blog/meron-066-feed-settings.webp"
+  darkSrc="/screenshots/blog/meron-066-feed-settings-dark.webp"
+  alt="订阅源设置界面，配置了 typography 和 lettering 的标题过滤规则、开启了离线阅读，并限制保留最新 50 篇文章"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 更改检查频率
+
+在桌面端，Meron 运行时每小时检查一次订阅源。要更改频率，请打开<Strong>设置</Strong>，选择 RSS 账户，并将<Strong>同步间隔</Strong>设为 5 到 1440 分钟。要立即检查，请在列表菜单中选择<Strong>同步订阅源</Strong>。
+
+</PostSection>
+
+<PostSection>
+
+## 移除订阅源
+
+在桌面端，右键点击订阅源，选择<Strong>编辑</Strong>，然后选择<Strong>删除订阅源</Strong>。在移动端，打开订阅源，点击 <Strong>⋯</Strong>，然后点击<Strong>移除订阅源</Strong>。它的文章也会从 Meron 中移除，包括加星标的文章。
+
+</PostSection>

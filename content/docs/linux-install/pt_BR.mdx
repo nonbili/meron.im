@@ -1,0 +1,121 @@
+---
+title: "Instalar o Meron no Linux"
+summary: "Escolha entre Flatpak, Snap, AppImage e tarball, mantenha o Meron atualizado e troque de um para outro."
+section: "Linux"
+order: 1
+---
+
+<PostSection>
+
+Se você não sabe qual pacote escolher, use o **Flatpak**. Ele inclui o que o Meron precisa, funciona na maioria das distribuições e é atualizado com seus outros apps.
+
+- **[Flatpak](#flatpak)** roda em x86_64 e ARM64, e é atualizado pelo Flathub.
+- **[Snap](#snap)** roda em x86_64, e é atualizado pela Snap Store.
+- **[AppImage ou tarball](#appimage)** roda em distribuições x86_64 recentes, e é atualizado de dentro do Meron.
+
+Se você usa GNOME, há também um app nativo separado, o [Meron GNOME](/docs/meron-gnome).
+
+</PostSection>
+
+<PostSection id="flatpak">
+
+## Flatpak
+
+Instale o Meron pelo [Flathub](https://flathub.org/apps/jp.nonbili.meron), ou execute:
+
+```sh
+flatpak install flathub jp.nonbili.meron
+```
+
+Normalmente sua central de programas o atualiza. Para atualizar por conta própria:
+
+```sh
+flatpak update jp.nonbili.meron
+```
+
+</PostSection>
+
+<PostSection id="snap">
+
+## Snap
+
+Instale o Meron pela [Snap Store](https://snapcraft.io/meron), ou execute:
+
+```sh
+sudo snap install meron
+```
+
+O Snap o atualiza automaticamente.
+
+Os snaps só podem usar o chaveiro do sistema depois que você permitir. Sem ele, o Meron guarda suas senhas em um arquivo criptografado com a chave ao lado, então quem puder ler seus arquivos poderá lê-las. Para usar o chaveiro, execute isto **antes de abrir o Meron pela primeira vez**:
+
+```sh
+sudo snap connect meron:password-manager-service
+```
+
+Se você já abriu o Meron, ele continua usando o arquivo.
+
+Para gravar mensagens de voz nos chats, permita também o microfone:
+
+```sh
+sudo snap connect meron:audio-record
+```
+
+</PostSection>
+
+<PostSection id="appimage">
+
+## AppImage e tarball
+
+Os dois usam bibliotecas do seu sistema. Você precisa do GTK 4.14 ou mais recente, da glibc 2.38 ou mais recente e do WebKitGTK 6.0. Debian 13, Ubuntu 24.04, Fedora 40 e versões posteriores já têm tudo isso. Em sistemas mais antigos, use o Flatpak ou o snap.
+
+Instale o WebKitGTK se você não o tiver:
+
+- **Debian, Ubuntu:** `libwebkitgtk-6.0-4`
+- **Fedora:** `webkitgtk6.0`
+- **Arch:** `webkitgtk-6.0`
+
+Baixe um dos arquivos no [GitHub](https://github.com/nonbili/meron/releases/latest). No caso do AppImage, torne-o executável e abra-o:
+
+```sh
+chmod +x meron-linux-amd64.AppImage
+./meron-linux-amd64.AppImage
+```
+
+No caso do tarball, extraia-o e execute `meron`:
+
+```sh
+tar -xzf meron-linux-amd64.tar.gz
+./meron
+```
+
+Guarde o arquivo em um lugar permanente, como uma pasta no seu diretório pessoal. O Meron se adiciona aos seus apps quando inicia. Se você mover o arquivo, abra-o uma vez a partir do novo lugar.
+
+Quando há uma nova versão, o Meron avisa e a instala se você concordar. Você pode desativar **Verificar atualizações automaticamente** em **Configurações → Geral**.
+
+</PostSection>
+
+<PostSection id="switch">
+
+## Trocar de pacote
+
+O Flatpak e o snap têm cada um seus próprios dados, então suas contas não aparecem sozinhas depois da troca. O AppImage e o tarball compartilham os deles.
+
+1. No pacote antigo, [salve um arquivo de backup](/docs/backup-sync#backup). Ative **Incluir as senhas das contas** para não precisar entrar de novo e para levar suas chaves OpenPGP.
+2. Se você usa **Pastas locais**, [faça um backup separado](/docs/backup-sync#local-folders). Esses e-mails não estão no arquivo de backup.
+3. Feche o Meron antigo, inclusive na bandeja do sistema.
+4. Instale o novo pacote, abra-o e [restaure o backup](/docs/backup-sync#backup). Depois restaure suas pastas locais.
+5. Confira se suas contas e e-mails estão lá antes de remover o pacote antigo.
+
+O Meron baixa o restante dos seus e-mails do servidor de novo.
+
+</PostSection>
+
+<PostSection>
+
+## Se algo der errado
+
+- **O Meron abre uma janela em branco:** veja [Janela branca ou em branco no Linux](/docs/blank-window).
+- **O Meron não consegue abrir os dados:** veja [Erros do chaveiro no Linux](/docs/linux-keyring).
+
+</PostSection>

@@ -1,0 +1,130 @@
+---
+title: "Meron GNOME"
+summary: "Installeer de native GNOME-app, deel accounts met Meron voor desktop en zet webpagina’s op je borden."
+section: "Linux"
+order: 2
+---
+
+<PostSection>
+
+Meron GNOME is een native versie van Meron voor de GNOME-desktop, gebouwd met GTK 4 en libadwaita. Het heeft dezelfde mail, borden, chats, agenda en taken als Meron voor desktop, dus de andere pagina’s hier gelden grotendeels ook. Sommige knoppen en menu’s staan op een andere plek.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-board.webp"
+  alt="Een Kanban-bord in Meron GNOME met de kolommen Inbox, To do en In progress voor een project rond een voorjaarscatalogus"
+  width={2400}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="install">
+
+## Installeren
+
+Je hebt een x86_64-computer nodig met Debian 13, Fedora 42, Ubuntu 25.04 of nieuwer. Meron GNOME gebruikt deze pakketten van je systeem:
+
+- **Debian, Ubuntu:** `libadwaita-1-0` en `libwebkitgtk-6.0-4`
+- **Fedora:** `libadwaita` en `webkitgtk6.0`
+- **Arch:** `libadwaita` en `webkitgtk-6.0`
+
+Download de AppImage van [GitHub](https://github.com/nonbili/meron-lab/releases/latest), maak die uitvoerbaar en start die:
+
+```sh
+chmod +x meron-gnome-linux-amd64.AppImage
+./meron-gnome-linux-amd64.AppImage
+```
+
+Wil je liever de tarball gebruiken, pak die dan uit in `~/.local`:
+
+```sh
+mkdir -p ~/.local
+tar -xzf meron-gnome-linux-amd64.tar.gz -C ~/.local --strip-components=1
+~/.local/bin/meron-gnome
+```
+
+Meron GNOME verschijnt daarna tussen je apps. Het meldt nieuwe versies en installeert ze als je akkoord gaat.
+
+</PostSection>
+
+<PostSection id="same-accounts">
+
+## Samen met Meron voor desktop gebruiken
+
+Gebruik je Meron als **AppImage of tarball**, dan opent Meron GNOME dezelfde accounts en mail. Je kunt tussen de twee apps wisselen, maar er kan er maar één tegelijk actief zijn. De tweede biedt aan de eerste af te sluiten.
+
+De **Flatpak en snap** houden hun gegevens voor zichzelf. [Sla daar een back-upbestand op](/docs/backup-sync#backup) en herstel dat in Meron GNOME om je accounts over te nemen.
+
+Geef Meron GNOME een apart profiel om het te proberen zonder je mail aan te raken:
+
+```sh
+MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
+```
+
+</PostSection>
+
+<PostSection id="web-pages">
+
+## Webpagina’s op een bord zetten
+
+In Meron GNOME kan een [kanbanbord](/docs/kanban-boards) webpagina’s naast je mail tonen, zoals een issuetracker of een gedeeld document.
+
+1. Kies **+** aan het eind van het bord en daarna **Webpagina…**.
+2. Vul het adres in en, als je wilt, een naam.
+3. Kies een profiel of laat het op **Automatisch** staan.
+4. Kies **Toevoegen** en log zo nodig in op de pagina.
+
+Pagina’s met hetzelfde profiel delen hun aanmeldingen. **Automatisch** houdt elke site gescheiden. Voeg de pagina twee keer toe met verschillende profielen om twee accounts op één site te gebruiken.
+
+Het menu van de kolom heeft meer opties:
+
+- Schakel **Desktopsite** uit voor de mobiele versie, die vaak beter in een smalle kolom past.
+- **Openen in browser** opent de pagina in je gewone browser.
+- **Cookies en sitegegevens wissen** logt je uit op elke pagina met hetzelfde profiel.
+
+Kies **Kolommen aan venster aanpassen** in het menu van het bord om alle kolommen te zien zonder opzij te scrollen.
+
+Webpagina’s en hun aanmeldingen blijven op deze computer. Ze worden niet gesynchroniseerd met je andere apparaten.
+
+</PostSection>
+
+<PostSection>
+
+## Het systeemvakpictogram tonen
+
+GNOME heeft een extensie nodig om systeemvakpictogrammen te tonen, zoals [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/). Ubuntu heeft die al.
+
+</PostSection>
+
+<PostSection>
+
+## Spraakberichten opnemen
+
+Zie je in chats geen knop om spraakberichten op te nemen, installeer dan deze pakketten:
+
+- **Debian, Ubuntu:** `gstreamer1.0-tools` en `gstreamer1.0-plugins-good`
+- **Fedora:** `gstreamer1-plugins-good`
+- **Arch:** `gst-plugins-good`
+
+</PostSection>
+
+<PostSection>
+
+## Verwijderen
+
+Verwijder de AppImage of de uitgepakte bestanden, plus deze twee bestanden in `~/.local/share`:
+
+- `applications/jp.nonbili.meron.gnome.desktop`
+- `icons/hicolor/512x512/apps/jp.nonbili.meron.gnome.png`
+
+Je accounts en mail blijven zo beschikbaar voor Meron voor desktop.
+
+</PostSection>
+
+<PostSection>
+
+## Een probleem melden
+
+Meron GNOME is nieuw. Werkt iets niet of ontbreekt er iets, [open dan een issue](https://github.com/nonbili/meron-lab/issues). Het logboek in Instellingen helpt, maar lees het door voordat je het deelt en verwijder alles wat persoonlijk is.
+
+</PostSection>

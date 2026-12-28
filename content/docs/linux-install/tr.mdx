@@ -1,0 +1,121 @@
+---
+title: "Meron’u Linux’a kurma"
+summary: "Flatpak, Snap, AppImage ve tarball arasından seçin, Meron’u güncel tutun ve birinden diğerine geçin."
+section: "Linux"
+order: 1
+---
+
+<PostSection>
+
+Hangi paketi seçeceğinizi bilmiyorsanız **Flatpak** kullanın. Meron’un ihtiyaç duyduğu her şeyi içerir, çoğu dağıtımda çalışır ve diğer uygulamalarınızla birlikte güncellenir.
+
+- **[Flatpak](#flatpak)** x86_64 ve ARM64 üzerinde çalışır, Flathub üzerinden güncellenir.
+- **[Snap](#snap)** x86_64 üzerinde çalışır, Snap Store üzerinden güncellenir.
+- **[AppImage veya tarball](#appimage)** yeni x86_64 dağıtımlarında çalışır, Meron’un içinden güncellenir.
+
+GNOME kullanıyorsanız ayrı bir yerel uygulama da var: [Meron GNOME](/docs/meron-gnome).
+
+</PostSection>
+
+<PostSection id="flatpak">
+
+## Flatpak
+
+Meron’u [Flathub](https://flathub.org/apps/jp.nonbili.meron) üzerinden kurun veya şunu çalıştırın:
+
+```sh
+flatpak install flathub jp.nonbili.meron
+```
+
+Genellikle yazılım merkeziniz günceller. Kendiniz güncellemek için:
+
+```sh
+flatpak update jp.nonbili.meron
+```
+
+</PostSection>
+
+<PostSection id="snap">
+
+## Snap
+
+Meron’u [Snap Store](https://snapcraft.io/meron) üzerinden kurun veya şunu çalıştırın:
+
+```sh
+sudo snap install meron
+```
+
+Snap onu otomatik olarak günceller.
+
+Snap paketleri, siz izin verene kadar sistem anahtarlığını kullanamaz. Anahtarlık olmadan Meron parolalarınızı, anahtarı hemen yanında duran şifreli bir dosyada tutar, yani dosyalarınızı okuyabilen herkes parolaları da okuyabilir. Anahtarlığı kullanmak için **Meron’u ilk kez açmadan önce** şunu çalıştırın:
+
+```sh
+sudo snap connect meron:password-manager-service
+```
+
+Meron’u zaten açtıysanız dosyayı kullanmaya devam eder.
+
+Sohbetlerde sesli mesaj kaydetmek için mikrofona da izin verin:
+
+```sh
+sudo snap connect meron:audio-record
+```
+
+</PostSection>
+
+<PostSection id="appimage">
+
+## AppImage ve tarball
+
+İkisi de sisteminizdeki kitaplıkları kullanır. GTK 4.14 veya üstü, glibc 2.38 veya üstü ve WebKitGTK 6.0 gerekir. Debian 13, Ubuntu 24.04, Fedora 40 ve sonraki sürümlerde bunlar vardır. Daha eski sistemlerde Flatpak veya snap kullanın.
+
+WebKitGTK yoksa kurun:
+
+- **Debian, Ubuntu:** `libwebkitgtk-6.0-4`
+- **Fedora:** `webkitgtk6.0`
+- **Arch:** `webkitgtk-6.0`
+
+Dosyalardan birini [GitHub](https://github.com/nonbili/meron/releases/latest) üzerinden indirin. AppImage için dosyayı çalıştırılabilir yapın ve açın:
+
+```sh
+chmod +x meron-linux-amd64.AppImage
+./meron-linux-amd64.AppImage
+```
+
+Tarball için arşivi açın ve `meron` komutunu çalıştırın:
+
+```sh
+tar -xzf meron-linux-amd64.tar.gz
+./meron
+```
+
+Dosyayı, ev dizininizdeki bir klasör gibi kalıcı bir yerde tutun. Meron başladığında kendini uygulamalarınıza ekler. Dosyayı taşırsanız yeni yerinden bir kez açın.
+
+Yeni bir sürüm çıktığında Meron size bildirir ve kabul ederseniz kurar. **Güncellemeleri otomatik denetle** seçeneğini **Ayarlar → Genel** bölümünden kapatabilirsiniz.
+
+</PostSection>
+
+<PostSection id="switch">
+
+## Başka bir pakete geçin
+
+Flatpak ve snap paketlerinin her birinin kendi verileri vardır, bu yüzden geçişten sonra hesaplarınız kendiliğinden görünmez. AppImage ve tarball aynı verileri paylaşır.
+
+1. Eski pakette [bir yedek dosyası kaydedin](/docs/backup-sync#backup). Yeniden oturum açmamak ve OpenPGP anahtarlarınızı da götürmek için **Hesap parolalarını dahil et** seçeneğini açın.
+2. **Yerel klasörler** kullanıyorsanız [bunları ayrıca yedekleyin](/docs/backup-sync#local-folders). Bu postalar yedek dosyasında yer almaz.
+3. Eski Meron’dan, sistem tepsisi dahil, çıkın.
+4. Yeni paketi kurun, açın ve [yedeği geri yükleyin](/docs/backup-sync#backup). Ardından yerel klasörlerinizi geri yükleyin.
+5. Eski paketi kaldırmadan önce hesaplarınızın ve postalarınızın yerinde olduğunu kontrol edin.
+
+Meron geri kalan postalarınızı sunucudan yeniden indirir.
+
+</PostSection>
+
+<PostSection>
+
+## Bir sorun çıkarsa
+
+- **Meron boş bir pencere açıyor:** bkz. [Linux'ta beyaz veya boş pencere](/docs/blank-window).
+- **Meron verilerini açamıyor:** bkz. [Linux'ta anahtarlık hataları](/docs/linux-keyring).
+
+</PostSection>

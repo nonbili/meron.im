@@ -1,0 +1,130 @@
+---
+title: "Meron GNOME"
+summary: "Paigalda GNOME’i omarakendus, kasuta samu kontosid mis Meroni arvutirakenduses ja pane veebilehed oma stendidele."
+section: "Linux"
+order: 2
+---
+
+<PostSection>
+
+Meron GNOME on Meroni omaversioon GNOME’i töölauale, loodud GTK 4 ja libadwaitaga. Selles on samad kirjad, stendid, vestlused, kalender ja ülesanded nagu Meroni arvutirakenduses, seega kehtivad siinsed teised lehed enamjaolt ka sellele. Mõned nupud ja menüüd on teises kohas.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-board.webp"
+  alt="Kanbani tahvel Meron GNOME’is veergudega Inbox, To do ja In progress kevadkataloogi projekti jaoks"
+  width={2400}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="install">
+
+## Paigalda
+
+Vaja on x86_64 arvutit, milles on Debian 13, Fedora 42, Ubuntu 25.04 või uuem. Meron GNOME kasutab neid sinu süsteemi pakette:
+
+- **Debian, Ubuntu:** `libadwaita-1-0` ja `libwebkitgtk-6.0-4`
+- **Fedora:** `libadwaita` ja `webkitgtk6.0`
+- **Arch:** `libadwaita` ja `webkitgtk-6.0`
+
+Laadi AppImage alla [GitHubist](https://github.com/nonbili/meron-lab/releases/latest), tee see käivitatavaks ja käivita:
+
+```sh
+chmod +x meron-gnome-linux-amd64.AppImage
+./meron-gnome-linux-amd64.AppImage
+```
+
+Kui eelistad tar-arhiivi, paki see lahti kausta `~/.local`:
+
+```sh
+mkdir -p ~/.local
+tar -xzf meron-gnome-linux-amd64.tar.gz -C ~/.local --strip-components=1
+~/.local/bin/meron-gnome
+```
+
+Seejärel ilmub Meron GNOME sinu rakenduste hulka. See annab uutest versioonidest teada ja paigaldab need sinu nõusolekul.
+
+</PostSection>
+
+<PostSection id="same-accounts">
+
+## Kasuta koos Meroni arvutirakendusega
+
+Kui kasutad Meroni **AppImage’i või tar-arhiivina**, avab Meron GNOME samad kontod ja kirjad. Saad kahe rakenduse vahel vahetada, kuid korraga saab töötada ainult üks. Teine pakub esimese sulgemist.
+
+**Flatpak ja snap** hoiavad oma andmeid eraldi. Kontode ületoomiseks [salvesta seal varukoopiafail](/docs/backup-sync#backup) ja taasta see Meron GNOME’is.
+
+Et proovida Meron GNOME’i oma kirju puutumata, anna sellele eraldi profiil:
+
+```sh
+MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
+```
+
+</PostSection>
+
+<PostSection id="web-pages">
+
+## Pane veebilehed stendile
+
+Meron GNOME’is saab [Kanban-stend](/docs/kanban-boards) näidata kirjade kõrval veebilehti, näiteks veahaldurit või jagatud dokumenti.
+
+1. Vali stendi lõpus **+** ja seejärel **Veebileht…**.
+2. Sisesta aadress ja soovi korral nimi.
+3. Vali profiil või jäta valikuks **Automaatne**.
+4. Vali **Lisa** ja logi vajadusel lehel sisse.
+
+Sama profiiliga lehtedel on ühised sisselogimised. **Automaatne** hoiab iga saidi eraldi. Kahe konto kasutamiseks ühel saidil lisa leht kaks korda eri profiilidega.
+
+Veeru menüüs on veel valikuid:
+
+- Lülita **Töölauasait** välja, et näha mobiiliversiooni, mis sobib kitsasse veergu sageli paremini.
+- **Ava brauseris** avab lehe sinu tavalises brauseris.
+- **Kustuta küpsised ja saidi andmed** logib su välja kõigilt sama profiiliga lehtedelt.
+
+Et näha kõiki veerge külgsuunas kerimata, vali stendi menüüst **Sobita veerud aknasse**.
+
+Veebilehed ja nende sisselogimised jäävad sellesse arvutisse. Neid ei sünkroonita sinu teiste seadmetega.
+
+</PostSection>
+
+<PostSection>
+
+## Näita süsteemisalve ikooni
+
+GNOME vajab süsteemisalve ikoonide näitamiseks laiendust, näiteks [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/). Ubuntus on see olemas.
+
+</PostSection>
+
+<PostSection>
+
+## Salvesta häälsõnumeid
+
+Kui sa ei näe vestlustes häälsõnumi salvestamise nuppu, paigalda need paketid:
+
+- **Debian, Ubuntu:** `gstreamer1.0-tools` ja `gstreamer1.0-plugins-good`
+- **Fedora:** `gstreamer1-plugins-good`
+- **Arch:** `gst-plugins-good`
+
+</PostSection>
+
+<PostSection>
+
+## Eemalda rakendus
+
+Kustuta AppImage või lahtipakitud failid ning need kaks faili kaustas `~/.local/share`:
+
+- `applications/jp.nonbili.meron.gnome.desktop`
+- `icons/hicolor/512x512/apps/jp.nonbili.meron.gnome.png`
+
+Kontod ja kirjad jäävad Meroni arvutirakenduse jaoks alles.
+
+</PostSection>
+
+<PostSection>
+
+## Teata probleemist
+
+Meron GNOME on uus. Kui midagi ei tööta või on puudu, [ava teade](https://github.com/nonbili/meron-lab/issues). Abiks on seadetes olev logi, kuid loe see enne jagamist läbi ja eemalda kõik isiklik.
+
+</PostSection>

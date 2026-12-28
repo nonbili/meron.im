@@ -1,0 +1,121 @@
+---
+title: "A Meron telepítése Linuxra"
+summary: "Válassz a Flatpak, a Snap, az AppImage és a tar-archívum közül, tartsd naprakészen a Meront, és válts egyikről a másikra."
+section: "Linux"
+order: 1
+---
+
+<PostSection>
+
+Ha nem tudod, melyik csomagot válaszd, használd ezt: **Flatpak**. Tartalmaz mindent, amire a Meronnak szüksége van, a legtöbb disztribúción fut, és a többi alkalmazásoddal együtt frissül.
+
+- **[Flatpak](#flatpak)**: x86_64 és ARM64 gépeken fut, és a Flathubon keresztül frissül.
+- **[Snap](#snap)**: x86_64 gépeken fut, és a Snap Store-on keresztül frissül.
+- **[AppImage vagy tar-archívum](#appimage)**: friss x86_64 disztribúciókon fut, és a Meronból frissül.
+
+Ha GNOME-ot használsz, van egy külön natív alkalmazás is, a [Meron GNOME](/docs/meron-gnome).
+
+</PostSection>
+
+<PostSection id="flatpak">
+
+## Flatpak
+
+Telepítsd a Meront a [Flathubról](https://flathub.org/apps/jp.nonbili.meron), vagy futtasd ezt:
+
+```sh
+flatpak install flathub jp.nonbili.meron
+```
+
+Általában a szoftverközpont frissíti. Ha magad frissítenéd:
+
+```sh
+flatpak update jp.nonbili.meron
+```
+
+</PostSection>
+
+<PostSection id="snap">
+
+## Snap
+
+Telepítsd a Meront a [Snap Store-ból](https://snapcraft.io/meron), vagy futtasd ezt:
+
+```sh
+sudo snap install meron
+```
+
+A Snap automatikusan frissíti.
+
+A snapek addig nem használhatják a rendszer kulcstartóját, amíg nem engedélyezed. Nélküle a Meron egy titkosított fájlban tartja a jelszavaidat, amelynek kulcsa mellette van, így aki olvasni tudja a fájljaidat, a jelszavakat is elolvashatja. A kulcstartó használatához futtasd ezt **a Meron első indítása előtt**:
+
+```sh
+sudo snap connect meron:password-manager-service
+```
+
+Ha már elindítottad a Meront, továbbra is a fájlt használja.
+
+Ha hangüzeneteket rögzítenél a csevegésekben, a mikrofont is engedélyezd:
+
+```sh
+sudo snap connect meron:audio-record
+```
+
+</PostSection>
+
+<PostSection id="appimage">
+
+## AppImage és tar-archívum
+
+Mindkettő a rendszered könyvtárait használja. GTK 4.14 vagy újabb, glibc 2.38 vagy újabb és WebKitGTK 6.0 szükséges. Ezek megvannak a Debian 13, az Ubuntu 24.04, a Fedora 40 és az újabb kiadásokban. Régebbi rendszeren használd a Flatpakot vagy a snapet.
+
+Telepítsd a WebKitGTK-t, ha nincs meg:
+
+- **Debian, Ubuntu:** `libwebkitgtk-6.0-4`
+- **Fedora:** `webkitgtk6.0`
+- **Arch:** `webkitgtk-6.0`
+
+Töltsd le valamelyik fájlt a [GitHubról](https://github.com/nonbili/meron/releases/latest). Az AppImage-et tedd futtathatóvá, és indítsd el:
+
+```sh
+chmod +x meron-linux-amd64.AppImage
+./meron-linux-amd64.AppImage
+```
+
+A tar-archívumot csomagold ki, és futtasd ezt: `meron`:
+
+```sh
+tar -xzf meron-linux-amd64.tar.gz
+./meron
+```
+
+Tartsd a fájlt állandó helyen, például egy mappában a saját könyvtáradban. A Meron indításkor felveszi magát az alkalmazásaid közé. Ha áthelyezed a fájlt, indítsd el egyszer az új helyéről.
+
+Ha új verzió jelenik meg, a Meron szól, és ha beleegyezel, telepíti. Ezt kikapcsolhatod: **Frissítések automatikus keresése**, itt: **Beállítások → Általános**.
+
+</PostSection>
+
+<PostSection id="switch">
+
+## Váltás másik csomagra
+
+A Flatpaknak és a snapnek is saját adatai vannak, ezért váltás után a fiókjaid nem jelennek meg maguktól. Az AppImage és a tar-archívum közös adatokat használ.
+
+1. A régi csomagban [ments biztonsági másolatot fájlba](/docs/backup-sync#backup). Kapcsold be ezt, hogy ne kelljen újra bejelentkezned, és az OpenPGP-kulcsaidat is magaddal vidd: **Fiókjelszavak belefoglalása**.
+2. Ha használod ezt: **Helyi mappák**, [készíts róla külön másolatot](/docs/backup-sync#local-folders). Ezek a levelek nincsenek benne a biztonsági mentésben.
+3. Lépj ki a régi Meronból, a rendszertálcán is.
+4. Telepítsd az új csomagot, indítsd el, és [állítsd vissza a biztonsági mentést](/docs/backup-sync#backup). Ezután állítsd vissza a helyi mappáidat.
+5. A régi csomag eltávolítása előtt ellenőrizd, hogy megvannak-e a fiókjaid és a leveleid.
+
+A többi levelet a Meron újra letölti a kiszolgálóról.
+
+</PostSection>
+
+<PostSection>
+
+## Ha valami nem sikerül
+
+- **A Meron üres ablakot nyit:** lásd: [Fehér vagy üres ablak Linuxon](/docs/blank-window).
+- **A Meron nem tudja megnyitni az adatait:** lásd: [Kulcstartóhibák Linuxon](/docs/linux-keyring).
+
+</PostSection>

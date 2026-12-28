@@ -1,0 +1,105 @@
+---
+title: "Bảng Kanban"
+summary: "Đặt thư mục, thẻ, nguồn tin và cuộc chat cạnh nhau trong các cột, rồi kéo thư qua lại giữa chúng."
+section: "Thư"
+order: 4
+---
+
+<PostSection>
+
+Bảng Kanban hiển thị nhiều thư mục cạnh nhau, mỗi thư mục một cột. Bạn có thể theo dõi nhiều hộp thư đến cùng lúc, hoặc chuyển thư qua các bước như **to-do** và **review**.
+
+Bảng hoạt động trên máy tính, Android và iOS. Ban đầu Meron có một bảng chứa hộp thư đến chung của bạn.
+
+<BlogImage
+  src="/screenshots/kanban-board.webp"
+  darkSrc="/screenshots/kanban-board-dark.webp"
+  alt="Bảng Kanban có cột hộp thư đến chung bên cạnh các cột cho thư gắn thẻ to-do và review"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Tạo bảng
+
+1. Trên máy tính, chọn **Thêm → Thêm bảng kanban** trong thanh bên hoặc thanh tiêu đề. Trên di động, mở ngăn điều hướng, chạm vào **Thêm** bên dưới các tài khoản, rồi chạm vào **Thêm bảng kanban**.
+2. Đặt tên cho bảng.
+3. Chọn **+** ở cuối bảng, hoặc **Thêm cột** trong menu của bảng.
+4. Chọn những thư mục bạn muốn làm cột. Bạn có thể kết hợp tài khoản, nguồn tin RSS và [cuộc chat](/docs/chat-accounts#boards).
+
+Để có một cột gồm mọi tài khoản, hãy thêm **Hộp thư đến chung**. Để hiển thị thư đã gửi, có gắn sao hoặc đã lưu trữ của mọi tài khoản, chọn tên cột, rồi chọn thư mục khác.
+
+</PostSection>
+
+<PostSection id="tags">
+
+## Theo dõi công việc bằng thẻ
+
+Thư mục cho biết thư đang ở đâu. Thẻ cho biết bạn cần làm gì với thư. Với mỗi thẻ một cột, bạn có thể chia thư thành các bước mà không phải chuyển thư khỏi thư mục.
+
+Trước hết, thêm một thẻ như `to-do` vào cuộc trò chuyện: nhấp chuột phải vào đó và chọn **Thẻ**. Sau đó tạo cột cho thẻ:
+
+1. Trên máy tính, mở tùy chọn tìm kiếm bằng nút thanh trượt trong ô tìm kiếm của bảng.
+2. Trong **Tìm trong**, chọn một cột của tài khoản bạn muốn, hoặc **Hộp thư đến chung** cho mọi tài khoản.
+3. Nhập `to-do` vào **Thẻ** và để trống các trường khác.
+4. Chọn **Lưu tìm kiếm thành cột**.
+
+Cột hiển thị thư có thẻ đó từ mọi thư mục, trừ Thùng rác và Thư rác. Kéo cuộc trò chuyện vào cột để thêm thẻ. Nếu sau đó bạn kéo sang cột của thẻ khác, như `review`, Meron sẽ đổi thẻ cho bạn.
+
+Thẻ đồng bộ qua máy chủ thư nếu máy chủ hỗ trợ. [Quy tắc thư](/docs/mail-rules) có thể thêm thẻ thay bạn.
+
+</PostSection>
+
+<PostSection id="searches">
+
+## Lưu bất kỳ tìm kiếm nào thành cột
+
+Các bước này cũng dùng được cho những tìm kiếm khác, như thư chưa đọc từ một khách hàng. Cột mới nằm cạnh cột bạn đã tìm và luôn được cập nhật.
+
+Để đổi tìm kiếm sau này, chọn tìm kiếm bên dưới tên cột. Trên di động, mở menu của cột và chạm vào **Sửa tìm kiếm**.
+
+</PostSection>
+
+<PostSection id="move">
+
+## Chuyển thư giữa các cột
+
+Kéo cuộc trò chuyện sang cột của thư mục khác để chuyển đến đó. Trên di động, hãy chạm và giữ trước. Nếu bạn đã chọn nhiều cuộc trò chuyện, chúng sẽ chuyển cùng nhau.
+
+Để sao chép thay vì chuyển, giữ <Key>Ctrl</Key> trong khi kéo, hoặc <Key>Option</Key> trên Mac.
+
+Một số cột không nhận mọi cuộc trò chuyện:
+
+- **Cột hợp nhất** gồm nhiều tài khoản, nên Meron không biết bạn muốn thư mục nào. Hãy thả thư vào cột của một tài khoản cụ thể.
+- **Tìm kiếm đã lưu** chỉ hiển thị những gì khớp. Ngoại lệ là cột chỉ tìm một thẻ duy nhất.
+- **Nguồn tin RSS** chỉ chuyển được sang các cột RSS khác, và thư không thể chuyển vào đó.
+- **Trò chuyện** luôn ở lại dịch vụ của chúng, nên không thể chuyển thư vào đó.
+
+</PostSection>
+
+<PostSection>
+
+## Sắp xếp bảng
+
+- **Đổi thứ tự cột:** kéo cột ở phần tiêu đề. Trên di động, chạm và giữ tiêu đề trước.
+- **Thu nhỏ cột:** chọn **Thu nhỏ** ở tiêu đề cột.
+- **Bỏ cột:** chọn **Ẩn cột** trong menu của cột. Thư của bạn vẫn ở nguyên chỗ cũ.
+- **Hiển thị ít thư hơn:** chuyển cả bảng sang **Chưa đọc** hoặc **Đã gắn sao**, hoặc lọc một cột từ menu của cột đó.
+- **Xem được nhiều hơn trên màn hình:** trên máy tính, đổi **Chiều rộng cột** trong menu của bảng. Bật **Khóa cuộn khi kéo thả** nếu bảng di chuyển quá nhiều khi bạn kéo.
+
+Để đổi tên bảng, đổi nền hoặc hiện số thư chưa đọc trong thanh bên, mở **Cài đặt bảng...** từ menu của bảng trên máy tính. Trên di động, chạm vào **Tùy chọn bảng**. Bạn cũng có thể xóa bảng tại đó, và không thư nào bị xóa.
+
+</PostSection>
+
+<PostSection>
+
+## Bảng trên các thiết bị khác
+
+Để thấy cùng các bảng ở mọi nơi, hãy thiết lập [đồng bộ thiết bị](/docs/backup-sync#sync) và bật **Cài đặt ứng dụng** trên từng thiết bị.
+
+Trong Meron GNOME, bảng còn có thể chứa [trang web](/docs/meron-gnome#web-pages). Chúng chỉ nằm trên máy tính đó.
+
+</PostSection>

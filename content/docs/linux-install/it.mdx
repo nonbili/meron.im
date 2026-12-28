@@ -1,0 +1,121 @@
+---
+title: "Installare Meron su Linux"
+summary: "Scegli tra Flatpak, Snap, AppImage e tarball, tieni Meron aggiornato e passa dall’uno all’altro."
+section: "Linux"
+order: 1
+---
+
+<PostSection>
+
+Se non sai quale pacchetto scegliere, usa il **Flatpak**. Include ciò che serve a Meron, funziona sulla maggior parte delle distribuzioni e si aggiorna insieme alle altre app.
+
+- **[Flatpak](#flatpak)** funziona su x86_64 e ARM64, e si aggiorna tramite Flathub.
+- **[Snap](#snap)** funziona su x86_64, e si aggiorna tramite lo Snap Store.
+- **[AppImage o tarball](#appimage)** funziona sulle distribuzioni x86_64 recenti, e si aggiorna da dentro Meron.
+
+Se usi GNOME, c’è anche un’app nativa separata, [Meron GNOME](/docs/meron-gnome).
+
+</PostSection>
+
+<PostSection id="flatpak">
+
+## Flatpak
+
+Installa Meron da [Flathub](https://flathub.org/apps/jp.nonbili.meron), oppure esegui:
+
+```sh
+flatpak install flathub jp.nonbili.meron
+```
+
+Di solito lo aggiorna il tuo gestore di software. Per aggiornarlo tu:
+
+```sh
+flatpak update jp.nonbili.meron
+```
+
+</PostSection>
+
+<PostSection id="snap">
+
+## Snap
+
+Installa Meron dallo [Snap Store](https://snapcraft.io/meron), oppure esegui:
+
+```sh
+sudo snap install meron
+```
+
+Snap lo aggiorna automaticamente.
+
+Gli snap non possono usare il portachiavi di sistema finché non lo permetti. Senza, Meron tiene le password in un file crittografato con la chiave accanto, quindi chi può leggere i tuoi file può leggerle. Per usare il portachiavi, esegui questo **prima di avviare Meron per la prima volta**:
+
+```sh
+sudo snap connect meron:password-manager-service
+```
+
+Se hai già avviato Meron, continuerà a usare il file.
+
+Per registrare messaggi vocali nelle chat, consenti anche il microfono:
+
+```sh
+sudo snap connect meron:audio-record
+```
+
+</PostSection>
+
+<PostSection id="appimage">
+
+## AppImage e tarball
+
+Entrambi usano librerie del tuo sistema. Ti servono GTK 4.14 o successivo, glibc 2.38 o successivo e WebKitGTK 6.0. Debian 13, Ubuntu 24.04, Fedora 40 e versioni successive li includono. Sui sistemi più vecchi, usa il Flatpak o lo snap.
+
+Installa WebKitGTK se non ce l’hai:
+
+- **Debian, Ubuntu:** `libwebkitgtk-6.0-4`
+- **Fedora:** `webkitgtk6.0`
+- **Arch:** `webkitgtk-6.0`
+
+Scarica uno dei due file da [GitHub](https://github.com/nonbili/meron/releases/latest). Per l’AppImage, rendila eseguibile e avviala:
+
+```sh
+chmod +x meron-linux-amd64.AppImage
+./meron-linux-amd64.AppImage
+```
+
+Per il tarball, estrailo ed esegui `meron`:
+
+```sh
+tar -xzf meron-linux-amd64.tar.gz
+./meron
+```
+
+Tieni il file in un posto stabile, come una cartella nella tua home. Meron si aggiunge alle tue app all’avvio. Se sposti il file, avvialo una volta dalla nuova posizione.
+
+Quando c’è una nuova versione, Meron ti avvisa e la installa se accetti. Puoi disattivare **Controlla automaticamente gli aggiornamenti** in **Impostazioni → Generale**.
+
+</PostSection>
+
+<PostSection id="switch">
+
+## Passare a un altro pacchetto
+
+Il Flatpak e lo snap hanno ognuno i propri dati, quindi i tuoi account non compaiono da soli dopo il passaggio. L’AppImage e il tarball condividono i loro.
+
+1. Nel vecchio pacchetto, [salva un file di backup](/docs/backup-sync#backup). Attiva **Includi le password degli account** per non dover rifare l’accesso e per portare con te le chiavi OpenPGP.
+2. Se usi **Cartelle locali**, [fanne un backup a parte](/docs/backup-sync#local-folders). Quelle email non sono nel file di backup.
+3. Chiudi il vecchio Meron, anche dall’area di notifica.
+4. Installa il nuovo pacchetto, avvialo e [ripristina il backup](/docs/backup-sync#backup). Poi ripristina le cartelle locali.
+5. Controlla che account ed email ci siano prima di rimuovere il vecchio pacchetto.
+
+Meron scarica di nuovo il resto della posta dal server.
+
+</PostSection>
+
+<PostSection>
+
+## Se qualcosa va storto
+
+- **Meron apre una finestra vuota:** vedi [Finestra bianca o vuota su Linux](/docs/blank-window).
+- **Meron non riesce ad aprire i suoi dati:** vedi [Errori del portachiavi su Linux](/docs/linux-keyring).
+
+</PostSection>

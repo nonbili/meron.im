@@ -1,0 +1,93 @@
+---
+title: "メールの作成と送信"
+summary: "すばやく、またはフルエディターで返信し、メールをあとで送信し、署名を使い、下書きを見つけます。"
+section: "メール"
+order: 0
+---
+
+<PostSection>
+
+会話は読んでいるその場で返信できます。もっと広い場所が必要なときはフルエディターを使います。このページでは、その両方と、予約送信、署名、下書きについて説明します。
+
+</PostSection>
+
+<PostSection>
+
+## 返信する、または新しいメールを書く
+
+会話に返信するには、その下の入力欄に入力します。書式を付けたり、件名や宛先を変えたりするには、デスクトップで入力欄の横の <Strong>+</Strong> を選び、<Strong>フルエディターを開く</Strong>を選びます。
+
+新しいメールを書くには、デスクトップではサイドバーの鉛筆ボタンを選び、モバイルでは<Strong>作成</Strong>をタップします。複数のアカウントや[エイリアス](/docs/add-account#aliases)がある場合は、送信する前に<Strong>差出人</Strong>のアドレスを確認してください。
+
+デスクトップでは <Key>Ctrl</Key> + <Key>Enter</Key> で送信します。Mac では <Key>⌘</Key> + <Key>Enter</Key> です。<Key>Enter</Key> だけで送信するには、<Strong>設定 → 作成画面</Strong>を開き、<Strong>メッセージの送信方法</Strong>を変更します。
+
+同じ場所で<Strong>返信に元のメッセージを引用</Strong>をオンにしない限り、返信に元のメッセージは含まれません。
+
+</PostSection>
+
+<PostSection id="send-later">
+
+## メールをあとで送信する
+
+メールを今書いておき、都合のよい時刻に Meron に送信させることができます。デスクトップと Android で使えます。
+
+- <Strong>デスクトップでは：</Strong><Strong>送信</Strong>の横の矢印を選び、<Strong>明日の朝</Strong>などの時刻か、<Strong>日時を選択…</Strong> を選びます。クイック返信では <Strong>+ → 後で送信</Strong>を選びます。
+- <Strong>Android では：</Strong>エディターの <Strong>⋮</Strong> メニューを開き、<Strong>後で送信</Strong>をタップします。
+
+<Strong>その時刻に Meron が起動していて、オンラインである必要があります。</Strong>コンピューターがスリープしている場合、Meron は次に起動してオンラインになったときに送信します。Android でも、Meron が動作できるようになるまで送信が遅れることがあります。
+
+予約送信に対応した [Meron サーバー](/docs/meron-server)にメールがある場合は、サーバーが送信します。
+
+### 予約を変更または取り消す
+
+送信待ちのメールがある間は、デスクトップのサイドバーと Android のナビゲーションドロワーに<Strong>予約済み</Strong>が表示されます。そこでメールを開き、<Strong>送信日時を変更</Strong>または<Strong>今すぐ送信</Strong>を選びます。編集するには、メールのメニューを開いて<Strong>取り消して下書きに戻す</Strong>を選びます。
+
+<BlogImage
+  src="/screenshots/blog/meron-066-scheduled.webp"
+  darkSrc="/screenshots/blog/meron-066-scheduled-dark.webp"
+  alt="月曜日の午前 9 時に送信予約されたデザインレビューのアジェンダ。「予約を変更」と「今すぐ送信」ボタンが表示されている"
+  width={2560}
+  height={1600}
+/>
+
+メールに<Strong>配信未確認</Strong>と表示されている場合、サーバーがすでに受け取っている可能性があります。もう一度送る前に、相手に確認してください。
+
+</PostSection>
+
+<PostSection id="signatures">
+
+## 署名を追加する
+
+デスクトップで<Strong>設定 → 作成画面</Strong>を開き、<Strong>署名</Strong>を入力します。すべてのアカウントの新規メール、返信、転送に追加されます。
+
+アカウントごとに別の署名を使うこともできます。<Strong>設定</Strong>を開いてアカウントを選び、アプリの署名、署名なし、そのアカウント専用の署名のいずれかを選びます。デスクトップでは、言語別など、1 つのアカウントに複数の署名を設定できます。
+
+<BlogImage
+  src="/screenshots/blog/meron-066-signatures.webp"
+  darkSrc="/screenshots/blog/meron-066-signatures-dark.webp"
+  alt="Studio と Personal の 2 つの署名が登録され、Studio が既定に選ばれているアカウント設定"
+  width={2560}
+  height={1600}
+/>
+
+1 通だけ署名を変えるには、デスクトップのエディターにある署名ボタンを使います。
+
+</PostSection>
+
+<PostSection id="drafts">
+
+## 下書きを見つける
+
+Meron は入力中のメールを自動で保存します。モバイルでは、エディターのメニューを開いて<Strong>下書きの保存</Strong>をタップすることもできます。
+
+続きを書くには、アカウントの<Strong>下書き</Strong>フォルダを開きます。下書きがサーバーに保存されると、あるデバイスで書き始めたメールを別のデバイスで仕上げられます。アカウントに再ログインが必要な場合は、[再接続する](/docs/add-account#problems)まで下書きはサーバーに保存されません。
+
+</PostSection>
+
+<PostSection>
+
+## メールを暗号化する
+
+受信者だけが読めるメールを送るには、[OpenPGP を設定](/docs/openpgp)してください。
+
+</PostSection>

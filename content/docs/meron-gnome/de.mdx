@@ -1,0 +1,130 @@
+---
+title: "Meron GNOME"
+summary: "Installieren Sie die native GNOME-App, nutzen Sie dieselben Konten wie in Meron für den Desktop und legen Sie Webseiten auf Ihre Boards."
+section: "Linux"
+order: 2
+---
+
+<PostSection>
+
+Meron GNOME ist eine native Version von Meron für den GNOME-Desktop, entwickelt mit GTK 4 und libadwaita. E-Mails, Boards, Chats, Kalender und Aufgaben sind dieselben wie in Meron für den Desktop, daher gelten die anderen Seiten hier größtenteils auch dafür. Einige Schaltflächen und Menüs befinden sich an anderen Stellen.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-board.webp"
+  alt="Ein Kanban-Board in Meron GNOME mit den Spalten Inbox, To do und In progress für ein Frühjahrskatalog-Projekt"
+  width={2400}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="install">
+
+## Installieren
+
+Sie benötigen einen x86_64-Computer mit Debian 13, Fedora 42, Ubuntu 25.04 oder neuer. Meron GNOME verwendet diese Pakete Ihres Systems:
+
+- **Debian, Ubuntu:** `libadwaita-1-0` und `libwebkitgtk-6.0-4`
+- **Fedora:** `libadwaita` und `webkitgtk6.0`
+- **Arch:** `libadwaita` und `webkitgtk-6.0`
+
+Laden Sie das AppImage von [GitHub](https://github.com/nonbili/meron-lab/releases/latest) herunter, machen Sie es ausführbar und starten Sie es:
+
+```sh
+chmod +x meron-gnome-linux-amd64.AppImage
+./meron-gnome-linux-amd64.AppImage
+```
+
+Wenn Sie lieber den Tarball verwenden, entpacken Sie ihn nach `~/.local`:
+
+```sh
+mkdir -p ~/.local
+tar -xzf meron-gnome-linux-amd64.tar.gz -C ~/.local --strip-components=1
+~/.local/bin/meron-gnome
+```
+
+Danach erscheint Meron GNOME bei Ihren Apps. Es informiert Sie über neue Versionen und installiert sie, wenn Sie zustimmen.
+
+</PostSection>
+
+<PostSection id="same-accounts">
+
+## Zusammen mit Meron für den Desktop verwenden
+
+Wenn Sie Meron als **AppImage oder Tarball** nutzen, öffnet Meron GNOME dieselben Konten und E-Mails. Sie können zwischen beiden Apps wechseln, aber nur eine kann gleichzeitig laufen. Die zweite bietet an, die erste zu beenden.
+
+**Flatpak und Snap** behalten ihre Daten für sich. Um Ihre Konten zu übernehmen, [speichern Sie dort eine Sicherungsdatei](/docs/backup-sync#backup) und stellen Sie sie in Meron GNOME wieder her.
+
+Um Meron GNOME auszuprobieren, ohne Ihre E-Mails anzutasten, geben Sie ihm ein eigenes Profil:
+
+```sh
+MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
+```
+
+</PostSection>
+
+<PostSection id="web-pages">
+
+## Webseiten auf ein Board legen
+
+In Meron GNOME kann ein [Kanban-Board](/docs/kanban-boards) Webseiten neben Ihren E-Mails zeigen, etwa einen Issue-Tracker oder ein gemeinsames Dokument.
+
+1. Wählen Sie **+** am Ende des Boards und dann **Webseite…**.
+2. Geben Sie die Adresse und, wenn Sie möchten, einen Namen ein.
+3. Wählen Sie ein Profil oder lassen Sie es auf **Automatisch**.
+4. Wählen Sie **Hinzufügen** und melden Sie sich bei Bedarf auf der Seite an.
+
+Seiten mit demselben Profil teilen sich ihre Anmeldungen. **Automatisch** hält alle Websites voneinander getrennt. Um zwei Konten auf einer Website zu verwenden, fügen Sie die Seite zweimal mit unterschiedlichen Profilen hinzu.
+
+Im Menü der Spalte gibt es weitere Optionen:
+
+- Schalten Sie **Desktop-Website** aus, um die mobile Version zu erhalten, die oft besser in eine schmale Spalte passt.
+- **Im Browser öffnen** öffnet die Seite in Ihrem üblichen Browser.
+- **Cookies und Websitedaten löschen** meldet Sie von allen Seiten mit demselben Profil ab.
+
+Um alle Spalten ohne seitliches Scrollen zu sehen, wählen Sie **Spalten an Fenster anpassen** im Menü des Boards.
+
+Webseiten und ihre Anmeldungen bleiben auf diesem Computer. Sie werden nicht mit Ihren anderen Geräten synchronisiert.
+
+</PostSection>
+
+<PostSection>
+
+## Das Symbol im Infobereich anzeigen
+
+GNOME benötigt für Symbole im Infobereich eine Erweiterung wie [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/). Bei Ubuntu ist sie dabei.
+
+</PostSection>
+
+<PostSection>
+
+## Sprachnachrichten aufnehmen
+
+Wenn Sie in Chats keine Schaltfläche zum Aufnehmen von Sprachnachrichten sehen, installieren Sie diese Pakete:
+
+- **Debian, Ubuntu:** `gstreamer1.0-tools` und `gstreamer1.0-plugins-good`
+- **Fedora:** `gstreamer1-plugins-good`
+- **Arch:** `gst-plugins-good`
+
+</PostSection>
+
+<PostSection>
+
+## Deinstallieren
+
+Löschen Sie das AppImage oder die entpackten Dateien sowie diese beiden Dateien in `~/.local/share`:
+
+- `applications/jp.nonbili.meron.gnome.desktop`
+- `icons/hicolor/512x512/apps/jp.nonbili.meron.gnome.png`
+
+Ihre Konten und E-Mails bleiben dabei für Meron für den Desktop erhalten.
+
+</PostSection>
+
+<PostSection>
+
+## Ein Problem melden
+
+Meron GNOME ist neu. Wenn etwas nicht funktioniert oder fehlt, [eröffnen Sie ein Issue](https://github.com/nonbili/meron-lab/issues). Das Protokoll in den Einstellungen hilft dabei. Lesen Sie es vor dem Teilen durch und entfernen Sie alles Persönliche.
+
+</PostSection>

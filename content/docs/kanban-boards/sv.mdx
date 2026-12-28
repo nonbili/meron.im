@@ -1,0 +1,105 @@
+---
+title: "Kanban-tavlor"
+summary: "Lägg mappar, taggar, flöden och chattar sida vid sida i kolumner och dra e-post mellan dem."
+section: "E-post"
+order: 4
+---
+
+<PostSection>
+
+En kanbantavla visar flera mappar bredvid varandra, var och en i en egen kolumn. Du kan hålla ett öga på flera inkorgar samtidigt, eller flytta e-post genom steg som **to-do** och **review**.
+
+Tavlor fungerar på datorn, Android och iOS. Meron börjar med en tavla som innehåller din samlade inkorg.
+
+<BlogImage
+  src="/screenshots/kanban-board.webp"
+  darkSrc="/screenshots/kanban-board-dark.webp"
+  alt="En kanbantavla med en kolumn för den samlade inkorgen bredvid kolumner för e-post med taggarna to-do och review"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Skapa en tavla
+
+1. På datorn väljer du **Mer → Lägg till kanban-tavla** i sidofältet eller namnlisten. På mobilen öppnar du navigeringsmenyn och trycker på **Lägg till** under dina konton och sedan på **Lägg till kanban-tavla**.
+2. Ge tavlan ett namn.
+3. Välj **+** i slutet av tavlan, eller **Lägg till kolumn** i tavlans meny.
+4. Välj de mappar du vill ha som kolumner. Du kan blanda konton, RSS-flöden och [chattar](/docs/chat-accounts#boards).
+
+Lägg till **Samlad inkorg** för en kolumn med alla konton. För att i stället visa skickad, stjärnmärkt eller arkiverad e-post från alla konton väljer du kolumnens namn och sedan en annan mapp.
+
+</PostSection>
+
+<PostSection id="tags">
+
+## Följa arbete med taggar
+
+En mapp säger var e-posten finns. En tagg säger vad du behöver göra med den. Med en kolumn för varje tagg kan du sortera e-post i steg utan att flytta den från sin mapp.
+
+Lägg först till en tagg som `to-do` på en konversation: högerklicka på den och välj **Taggar**. Skapa sedan en kolumn för taggen:
+
+1. På datorn öppnar du sökalternativen med reglageknappen i tavlans sökruta.
+2. Under **Sök i** väljer du en kolumn från det konto du vill ha, eller **Samlad inkorg** för alla konton.
+3. Skriv `to-do` under **Taggar** och lämna de andra fälten tomma.
+4. Välj **Spara sökning som kolumn**.
+
+Kolumnen visar e-post med den taggen från alla mappar utom Papperskorg och Skräppost. Dra dit en konversation för att lägga till taggen. Drar du den vidare till en annan taggkolumn, som `review`, byter Meron tagg.
+
+Taggar synkas via din e-postserver om den har stöd för dem. [E-postregler](/docs/mail-rules) kan lägga till dem åt dig.
+
+</PostSection>
+
+<PostSection id="searches">
+
+## Spara en sökning som kolumn
+
+Samma steg fungerar för andra sökningar, till exempel oläst e-post från en kund. Den nya kolumnen hamnar bredvid den du sökte i och uppdateras löpande.
+
+För att ändra sökningen senare väljer du den under kolumnens namn. På mobilen öppnar du kolumnens meny och trycker på **Redigera sökning**.
+
+</PostSection>
+
+<PostSection id="move">
+
+## Flytta e-post mellan kolumner
+
+Dra en konversation till en annan mapps kolumn för att flytta den dit. På mobilen håller du först fingret på den. Om du har markerat flera konversationer flyttas de tillsammans.
+
+För att kopiera i stället håller du ned <Key>Ctrl</Key> medan du drar, eller <Key>Option</Key> på en Mac.
+
+Vissa kolumner kan inte ta emot alla konversationer:
+
+- **Samlade kolumner** omfattar flera konton, så Meron vet inte vilken mapp du menar. Släpp e-posten på ett enskilt kontos kolumn.
+- **Sparade sökningar** visar bara träffar. Undantaget är en kolumn som söker efter en enda tagg.
+- **RSS-flöden** kan bara flyttas till andra RSS-kolumner, och e-post kan inte flyttas dit.
+- **Chattar** stannar i sin egen tjänst, så e-post kan inte flyttas till dem.
+
+</PostSection>
+
+<PostSection>
+
+## Ordna tavlan
+
+- **Ändra ordning på kolumner:** dra en kolumn i dess rubrik. På mobilen håller du först fingret på rubriken.
+- **Fälla ihop en kolumn:** välj **Minimera** i rubriken.
+- **Ta bort en kolumn:** välj **Dölj kolumn** i dess meny. Din e-post ligger kvar där den är.
+- **Visa mindre e-post:** växla hela tavlan till **Oläst** eller **Stjärnmärkta**, eller filtrera en kolumn från dess meny.
+- **Få plats med mer på skärmen:** på datorn ändrar du **Kolumnbredd** i tavlans meny. Slå på **Lås rullningen när du drar** om tavlan rör sig för mycket när du drar.
+
+För att byta namn på en tavla, ändra bakgrund eller visa antalet olästa i sidofältet öppnar du **Tavelinställningar...** från tavlans meny på datorn. På mobilen trycker du på **Tavelalternativ**. Där kan du också ta bort tavlan, utan att någon e-post tas bort.
+
+</PostSection>
+
+<PostSection>
+
+## Tavlor på dina andra enheter
+
+För att se samma tavlor överallt ställer du in [enhetssynkronisering](/docs/backup-sync#sync) och slår på **Appinställningar** på varje enhet.
+
+I Meron GNOME kan en tavla också innehålla [webbsidor](/docs/meron-gnome#web-pages). De stannar på den datorn.
+
+</PostSection>

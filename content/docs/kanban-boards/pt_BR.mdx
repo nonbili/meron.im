@@ -1,0 +1,105 @@
+---
+title: "Quadros kanban"
+summary: "Coloque pastas, tags, feeds e chats lado a lado em colunas e arraste e-mails entre elas."
+section: "E-mail"
+order: 4
+---
+
+<PostSection>
+
+Um quadro Kanban mostra várias pastas lado a lado, cada uma em sua coluna. Você pode acompanhar mais de uma caixa de entrada ao mesmo tempo, ou fazer os e-mails passarem por etapas como **to-do** e **review**.
+
+Os quadros funcionam no desktop, Android e iOS. O Meron começa com um quadro que contém sua caixa de entrada unificada.
+
+<BlogImage
+  src="/screenshots/kanban-board.webp"
+  darkSrc="/screenshots/kanban-board-dark.webp"
+  alt="Um quadro Kanban com uma coluna da caixa de entrada unificada ao lado de colunas para e-mails com as tags to-do e review"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Criar um quadro
+
+1. No desktop, escolha **Mais → Adicionar quadro kanban** na barra lateral ou na barra de título. No celular, abra a gaveta de navegação, toque em **Adicionar** abaixo das suas contas e depois em **Adicionar quadro kanban**.
+2. Dê um nome ao quadro.
+3. Escolha **+** no fim do quadro, ou **Adicionar coluna** no menu do quadro.
+4. Selecione as pastas que você quer como colunas. Você pode misturar contas, feeds RSS e [chats](/docs/chat-accounts#boards).
+
+Para uma coluna com todas as suas contas, adicione **Caixa de entrada unificada**. Para mostrar os e-mails enviados, com estrela ou arquivados de todas as contas, escolha o nome da coluna e depois outra pasta.
+
+</PostSection>
+
+<PostSection id="tags">
+
+## Acompanhar o trabalho com tags
+
+Uma pasta diz onde o e-mail está. Uma tag diz o que você precisa fazer com ele. Com uma coluna para cada tag, você pode dividir os e-mails em etapas sem tirá-los da pasta.
+
+Primeiro, adicione uma tag como `to-do` a uma conversa: clique nela com o botão direito e escolha **Tags**. Depois crie uma coluna para a tag:
+
+1. No desktop, abra as opções de pesquisa com o botão de controles deslizantes na caixa de pesquisa do quadro.
+2. Em **Pesquisar em**, escolha uma coluna da conta desejada, ou **Caixa de entrada unificada** para todas as contas.
+3. Digite `to-do` em **Tags** e deixe os outros campos vazios.
+4. Escolha **Salvar pesquisa como coluna**.
+
+A coluna mostra os e-mails com essa tag de todas as pastas, exceto Lixeira e Spam. Arraste uma conversa para ela para adicionar a tag. Se depois você a arrastar para outra coluna de tag, como `review`, o Meron troca as tags.
+
+As tags são sincronizadas pelo seu servidor de e-mail, se ele tiver suporte. As [regras de e-mail](/docs/mail-rules) podem adicioná-las para você.
+
+</PostSection>
+
+<PostSection id="searches">
+
+## Salvar qualquer pesquisa como coluna
+
+Os mesmos passos servem para outras pesquisas, como e-mails não lidos de um cliente. A nova coluna fica ao lado daquela em que você pesquisou e continua se atualizando.
+
+Para mudar a pesquisa depois, escolha-a abaixo do nome da coluna. No celular, abra o menu da coluna e toque em **Editar pesquisa**.
+
+</PostSection>
+
+<PostSection id="move">
+
+## Mover e-mails entre colunas
+
+Arraste uma conversa para a coluna de outra pasta para movê-la para lá. No celular, mantenha-a pressionada primeiro. Se você selecionou várias conversas, elas se movem juntas.
+
+Para copiar em vez de mover, segure <Key>Ctrl</Key> enquanto arrasta, ou <Key>Option</Key> no Mac.
+
+Algumas colunas não aceitam qualquer conversa:
+
+- **As colunas unificadas** abrangem várias contas, então o Meron não sabe a qual pasta você se refere. Solte o e-mail na coluna de uma conta específica.
+- **As pesquisas salvas** só mostram o que corresponde. A exceção é uma coluna que pesquisa uma única tag.
+- **Feeds RSS** só podem ser movidos para outras colunas RSS, e e-mails não podem ir para lá.
+- **Conversas** ficam no próprio serviço, então não dá para mover e-mails para eles.
+
+</PostSection>
+
+<PostSection>
+
+## Organizar o quadro
+
+- **Reordenar colunas:** arraste uma coluna pelo cabeçalho. No celular, mantenha o cabeçalho pressionado primeiro.
+- **Encolher uma coluna:** escolha **Minimizar** no cabeçalho.
+- **Remover uma coluna:** escolha **Ocultar coluna** no menu dela. Seus e-mails ficam onde estão.
+- **Mostrar menos e-mails:** mude o quadro todo para **Não lido** ou **Com estrela**, ou filtre uma coluna pelo menu dela.
+- **Ver mais na tela:** no desktop, altere **Largura da coluna** no menu do quadro. Ative **Bloquear a rolagem ao arrastar** se o quadro se mexer demais enquanto você arrasta.
+
+Para renomear um quadro, mudar o fundo ou mostrar a contagem de não lidos na barra lateral, abra **Configurações do quadro...** no menu do quadro no desktop. No celular, toque em **Opções do quadro**. Ali você também pode excluir o quadro, o que não exclui nenhum e-mail.
+
+</PostSection>
+
+<PostSection>
+
+## Quadros nos seus outros dispositivos
+
+Para ver os mesmos quadros em todo lugar, configure a [sincronização entre dispositivos](/docs/backup-sync#sync) e ative **Configurações do aplicativo** em cada um.
+
+No Meron GNOME, um quadro também pode conter [páginas da web](/docs/meron-gnome#web-pages). Elas ficam nesse computador.
+
+</PostSection>

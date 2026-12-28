@@ -1,0 +1,105 @@
+---
+title: "Kanban Panoları"
+summary: "Klasörlerinizi, etiketlerinizi, beslemelerinizi ve sohbetlerinizi sütunlarda yan yana koyun, postaları aralarında sürükleyin."
+section: "Posta"
+order: 4
+---
+
+<PostSection>
+
+Kanban panosu birkaç klasörü yan yana, her birini kendi sütununda gösterir. Aynı anda birden fazla gelen kutusunu izleyebilir veya postaları **to-do** ve **review** gibi adımlardan geçirebilirsiniz.
+
+Panolar masaüstünde, Android’de ve iOS’ta çalışır. Meron, birleşik gelen kutunuzu içeren bir panoyla başlar.
+
+<BlogImage
+  src="/screenshots/kanban-board.webp"
+  darkSrc="/screenshots/kanban-board-dark.webp"
+  alt="Birleşik gelen kutusu sütununun yanında to-do ve review etiketli postaların sütunları bulunan bir Kanban panosu"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Pano oluşturun
+
+1. Masaüstünde kenar çubuğunda veya başlık çubuğunda **Daha fazla → Kanban panosu ekle** yolunu izleyin. Mobilde gezinme çekmecesini açın, hesaplarınızın altındaki **Ekle** düğmesine, ardından **Kanban panosu ekle** seçeneğine dokunun.
+2. Panoya bir ad verin.
+3. Panonun sonundaki **+** düğmesini veya pano menüsündeki **Sütun ekle** seçeneğini seçin.
+4. Sütun olarak istediğiniz klasörleri seçin. Hesapları, RSS beslemelerini ve [sohbetleri](/docs/chat-accounts#boards) bir arada kullanabilirsiniz.
+
+Tüm hesaplarınızı kapsayan bir sütun için **Birleşik gelen kutusu** ekleyin. Bunun yerine tüm hesaplardaki gönderilmiş, yıldızlı veya arşivlenmiş postaları göstermek için sütunun adını, ardından başka bir klasörü seçin.
+
+</PostSection>
+
+<PostSection id="tags">
+
+## İşleri etiketlerle izleyin
+
+Klasör postanın nerede olduğunu söyler. Etiket onunla ne yapmanız gerektiğini söyler. Her etiket için bir sütunla postaları klasöründen çıkarmadan adımlara ayırabilirsiniz.
+
+Önce bir konuşmaya `to-do` gibi bir etiket ekleyin: konuşmaya sağ tıklayın ve **Etiketler** seçeneğini seçin. Ardından etiket için bir sütun oluşturun:
+
+1. Masaüstünde, panonun arama kutusundaki kaydırıcılı düğmeyle arama seçeneklerini açın.
+2. **Şurada ara** altında istediğiniz hesaptan bir sütun veya tüm hesaplar için **Birleşik gelen kutusu** seçin.
+3. **Etiketler** alanına `to-do` yazın ve diğer alanları boş bırakın.
+4. **Aramayı sütun olarak kaydet** seçeneğini seçin.
+
+Sütun, Çöp Kutusu ve Önemsiz dışındaki tüm klasörlerden bu etikete sahip postaları gösterir. Etiketi eklemek için bir konuşmayı sütuna sürükleyin. Sonra onu `review` gibi başka bir etiket sütununa sürüklerseniz Meron etiketleri değiştirir.
+
+Etiketler, destekliyorsa posta sunucunuz üzerinden eşitlenir. [Posta kuralları](/docs/mail-rules) bunları sizin yerinize ekleyebilir.
+
+</PostSection>
+
+<PostSection id="searches">
+
+## Herhangi bir aramayı sütun olarak kaydedin
+
+Aynı adımlar, bir müşteriden gelen okunmamış postalar gibi başka aramalar için de geçerlidir. Yeni sütun, arama yaptığınız sütunun yanında yer alır ve güncel kalır.
+
+Aramayı sonradan değiştirmek için sütun adının altındaki aramayı seçin. Mobilde sütun menüsünü açın ve **Aramayı düzenle** seçeneğine dokunun.
+
+</PostSection>
+
+<PostSection id="move">
+
+## Postaları sütunlar arasında taşıyın
+
+Bir konuşmayı taşımak için başka bir klasörün sütununa sürükleyin. Mobilde önce konuşmaya basılı tutun. Birden fazla konuşma seçtiyseniz birlikte taşınırlar.
+
+Taşımak yerine kopyalamak için sürüklerken <Key>Ctrl</Key>, Mac’te <Key>Option</Key> tuşunu basılı tutun.
+
+Bazı sütunlar her konuşmayı kabul etmez:
+
+- **Birleşik sütunlar** birkaç hesabı kapsar, bu yüzden Meron hangi klasörü kastettiğinizi bilemez. Postayı belirli bir hesabın sütununa bırakın.
+- **Kayıtlı aramalar** yalnızca eşleşenleri gösterir. Tek bir etiketi arayan sütun bunun istisnasıdır.
+- **RSS beslemeleri** yalnızca başka RSS sütunlarına taşınabilir, postalar oraya taşınamaz.
+- **Sohbetler** kendi hizmetlerinde kalır, bu yüzden postalar bunlara taşınamaz.
+
+</PostSection>
+
+<PostSection>
+
+## Panoyu düzenleyin
+
+- **Sütunları yeniden sıralama:** sütunu başlığından sürükleyin. Mobilde önce başlığa basılı tutun.
+- **Sütunu küçültme:** başlığındaki **Küçült** düğmesini seçin.
+- **Sütunu kaldırma:** menüsündeki **Sütunu gizle** seçeneğini seçin. Postalarınız yerinde kalır.
+- **Daha az posta gösterme:** tüm panoyu **Okunmadı** veya **Yıldızlı** olarak değiştirin ya da tek bir sütunu menüsünden filtreleyin.
+- **Ekrana daha fazlasını sığdırma:** masaüstünde pano menüsünden **Sütun Genişliği** ayarını değiştirin. Sürüklerken pano fazla hareket ediyorsa **Sürüklerken kaydırmayı kilitle** seçeneğini açın.
+
+Panoyu yeniden adlandırmak, arka planını değiştirmek veya okunmamış sayısını kenar çubuğunda göstermek için masaüstünde pano menüsünden **Pano ayarları...** seçeneğini açın. Mobilde **Pano seçenekleri** seçeneğine dokunun. Panoyu oradan silebilirsiniz de, bu hiçbir postayı silmez.
+
+</PostSection>
+
+<PostSection>
+
+## Diğer cihazlarınızdaki panolar
+
+Aynı panoları her yerde görmek için [cihaz eşitlemesini](/docs/backup-sync#sync) ayarlayın ve her cihazda **Uygulama ayarları** seçeneğini açın.
+
+Meron GNOME’da bir pano [web sayfaları](/docs/meron-gnome#web-pages) da içerebilir. Bunlar o bilgisayarda kalır.
+
+</PostSection>

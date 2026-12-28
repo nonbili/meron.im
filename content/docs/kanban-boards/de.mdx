@@ -1,0 +1,105 @@
+---
+title: "Kanban-Boards"
+summary: "Ordnen Sie Ordner, Tags, Feeds und Chats nebeneinander in Spalten an und ziehen Sie E-Mails von einer zur anderen."
+section: "E-Mail"
+order: 4
+---
+
+<PostSection>
+
+Ein Kanban-Board zeigt mehrere Ordner nebeneinander, jeden in einer eigenen Spalte. So behalten Sie mehrere Posteingänge gleichzeitig im Blick oder führen E-Mails durch Schritte wie **to-do** und **review**.
+
+Boards funktionieren auf dem Desktop, unter Android und unter iOS. Zu Beginn gibt es in Meron ein Board mit Ihrem gemeinsamen Posteingang.
+
+<BlogImage
+  src="/screenshots/kanban-board.webp"
+  darkSrc="/screenshots/kanban-board-dark.webp"
+  alt="Kanban-Board mit einer Spalte für den gemeinsamen Posteingang neben Spalten für E-Mails mit den Tags to-do und review"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Ein Board erstellen
+
+1. Wählen Sie auf dem Desktop in der Seitenleiste oder Titelleiste **Mehr → Kanban-Board hinzufügen**. Öffnen Sie auf Mobilgeräten das Navigationsmenü und tippen Sie unter Ihren Konten auf **Hinzufügen** und dann auf **Kanban-Board hinzufügen**.
+2. Geben Sie dem Board einen Namen.
+3. Wählen Sie **+** am Ende des Boards oder **Spalte hinzufügen** im Menü des Boards.
+4. Wählen Sie die Ordner aus, die Sie als Spalten möchten. Sie können Konten, RSS-Feeds und [Chats](/docs/chat-accounts#boards) mischen.
+
+Für eine Spalte mit allen Konten fügen Sie **Gemeinsamer Posteingang** hinzu. Um stattdessen gesendete, markierte oder archivierte E-Mails aller Konten zu sehen, wählen Sie den Namen der Spalte und dann einen anderen Ordner.
+
+</PostSection>
+
+<PostSection id="tags">
+
+## Arbeit mit Tags verfolgen
+
+Ein Ordner sagt, wo eine E-Mail liegt. Ein Tag sagt, was Sie damit tun müssen. Mit einer Spalte pro Tag können Sie E-Mails in Schritte einteilen, ohne sie aus ihrem Ordner zu verschieben.
+
+Fügen Sie zuerst einer Unterhaltung einen Tag wie `to-do` hinzu: Klicken Sie mit der rechten Maustaste darauf und wählen Sie **Tags**. Erstellen Sie dann eine Spalte für den Tag:
+
+1. Öffnen Sie auf dem Desktop die Suchoptionen mit der Regler-Schaltfläche im Suchfeld des Boards.
+2. Wählen Sie unter **Suchen in** eine Spalte des gewünschten Kontos oder **Gemeinsamer Posteingang** für alle Konten.
+3. Geben Sie unter **Tags** `to-do` ein und lassen Sie die anderen Felder leer.
+4. Wählen Sie **Suche als Spalte speichern**.
+
+Die Spalte zeigt E-Mails mit diesem Tag aus allen Ordnern außer Papierkorb und Spam. Ziehen Sie eine Unterhaltung hinein, um den Tag hinzuzufügen. Ziehen Sie sie weiter in eine andere Tag-Spalte wie `review`, tauscht Meron die Tags aus.
+
+Tags werden über Ihren Mailserver synchronisiert, sofern er sie unterstützt. [E-Mail-Regeln](/docs/mail-rules) können sie automatisch hinzufügen.
+
+</PostSection>
+
+<PostSection id="searches">
+
+## Eine beliebige Suche als Spalte speichern
+
+Die gleichen Schritte funktionieren für andere Suchen, etwa ungelesene E-Mails eines Kunden. Die neue Spalte steht neben der, die Sie durchsucht haben, und bleibt aktuell.
+
+Um die Suche später zu ändern, wählen Sie sie unter dem Namen der Spalte. Öffnen Sie auf Mobilgeräten das Menü der Spalte und tippen Sie auf **Suche bearbeiten**.
+
+</PostSection>
+
+<PostSection id="move">
+
+## E-Mails zwischen Spalten verschieben
+
+Ziehen Sie eine Unterhaltung in die Spalte eines anderen Ordners, um sie dorthin zu verschieben. Auf Mobilgeräten halten Sie sie zuerst gedrückt. Wenn Sie mehrere Unterhaltungen ausgewählt haben, werden alle zusammen verschoben.
+
+Um stattdessen zu kopieren, halten Sie beim Ziehen <Key>Ctrl</Key> gedrückt, auf einem Mac <Key>Option</Key>.
+
+Manche Spalten nehmen nicht jede Unterhaltung an:
+
+- **Gemeinsame Spalten** umfassen mehrere Konten, daher weiß Meron nicht, welchen Ordner Sie meinen. Legen Sie die E-Mail in der Spalte eines einzelnen Kontos ab.
+- **Gespeicherte Suchen** zeigen nur Treffer. Ausgenommen ist eine Spalte, die nach einem einzelnen Tag sucht.
+- **RSS-Feeds** lassen sich nur in andere RSS-Spalten verschieben, und E-Mails können nicht dorthin.
+- **Chats** bleiben in ihrem eigenen Dienst, daher können E-Mails nicht dorthin verschoben werden.
+
+</PostSection>
+
+<PostSection>
+
+## Das Board anordnen
+
+- **Spalten umordnen:** Ziehen Sie eine Spalte an ihrer Kopfzeile. Auf Mobilgeräten halten Sie die Kopfzeile zuerst gedrückt.
+- **Eine Spalte verkleinern:** Wählen Sie **Minimieren** in ihrer Kopfzeile.
+- **Eine Spalte entfernen:** Wählen Sie **Spalte ausblenden** in ihrem Menü. Ihre E-Mails bleiben, wo sie sind.
+- **Weniger E-Mails anzeigen:** Schalten Sie das ganze Board auf **Ungelesen** oder **Markiert** um oder filtern Sie eine einzelne Spalte über ihr Menü.
+- **Mehr auf den Bildschirm bringen:** Ändern Sie auf dem Desktop **Spaltenbreite** im Menü des Boards. Schalten Sie **Scrollen beim Ziehen sperren** ein, wenn sich das Board beim Ziehen zu stark bewegt.
+
+Um ein Board umzubenennen, seinen Hintergrund zu ändern oder die Zahl der ungelesenen E-Mails in der Seitenleiste anzuzeigen, öffnen Sie auf dem Desktop **Board-Einstellungen...** im Menü des Boards. Auf Mobilgeräten tippen Sie auf **Board-Optionen**. Dort können Sie das Board auch löschen, ohne dass E-Mails gelöscht werden.
+
+</PostSection>
+
+<PostSection>
+
+## Boards auf Ihren anderen Geräten
+
+Um überall dieselben Boards zu sehen, richten Sie die [Gerätesynchronisierung](/docs/backup-sync#sync) ein und schalten Sie auf jedem Gerät **App-Einstellungen** ein.
+
+In Meron GNOME kann ein Board auch [Webseiten](/docs/meron-gnome#web-pages) enthalten. Sie bleiben auf diesem Computer.
+
+</PostSection>

@@ -1,0 +1,105 @@
+---
+title: "Bacheche kanban"
+summary: "Metti cartelle, tag, feed e chat fianco a fianco in colonne e trascina la posta dall’una all’altra."
+section: "Posta"
+order: 4
+---
+
+<PostSection>
+
+Una bacheca Kanban mostra più cartelle una accanto all’altra, ognuna nella sua colonna. Puoi tenere d’occhio più caselle insieme, o far avanzare la posta per fasi come **to-do** e **review**.
+
+Le bacheche funzionano su desktop, Android e iOS. Meron parte con una bacheca che contiene la tua posta in arrivo unificata.
+
+<BlogImage
+  src="/screenshots/kanban-board.webp"
+  darkSrc="/screenshots/kanban-board-dark.webp"
+  alt="Una bacheca Kanban con una colonna della posta in arrivo unificata accanto a colonne per le email con i tag to-do e review"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Creare una bacheca
+
+1. Su desktop, scegli **Altro → Aggiungi bacheca kanban** nella barra laterale o nella barra del titolo. Su mobile, apri il menu di navigazione, tocca **Aggiungi** sotto i tuoi account, poi **Aggiungi bacheca kanban**.
+2. Dai un nome alla bacheca.
+3. Scegli **+** alla fine della bacheca, o **Aggiungi colonna** nel menu della bacheca.
+4. Seleziona le cartelle che vuoi come colonne. Puoi mescolare account, feed RSS e [chat](/docs/chat-accounts#boards).
+
+Per una colonna con tutti i tuoi account, aggiungi **Posta in arrivo unificata**. Per mostrare invece la posta inviata, speciale o archiviata di tutti gli account, scegli il nome della colonna e poi un’altra cartella.
+
+</PostSection>
+
+<PostSection id="tags">
+
+## Seguire il lavoro con i tag
+
+Una cartella dice dove si trova un’email. Un tag dice che cosa devi farne. Con una colonna per ogni tag puoi dividere la posta in fasi senza spostarla dalla sua cartella.
+
+Per prima cosa aggiungi un tag come `to-do` a una conversazione: fai clic destro e scegli **Tag**. Poi crea una colonna per il tag:
+
+1. Su desktop, apri le opzioni di ricerca con il pulsante dei cursori nella casella di ricerca della bacheca.
+2. In **Cerca in**, scegli una colonna dell’account che vuoi, o **Posta in arrivo unificata** per tutti gli account.
+3. Scrivi `to-do` in **Tag** e lascia vuoti gli altri campi.
+4. Scegli **Salva ricerca come colonna**.
+
+La colonna mostra le email con quel tag da tutte le cartelle, tranne Cestino e Indesiderata. Trascinaci una conversazione per aggiungere il tag. Se poi la trascini in un’altra colonna di tag, come `review`, Meron sostituisce il tag.
+
+I tag si sincronizzano tramite il tuo server di posta, se li supporta. Le [regole di posta](/docs/mail-rules) possono aggiungerli per te.
+
+</PostSection>
+
+<PostSection id="searches">
+
+## Salvare qualsiasi ricerca come colonna
+
+Gli stessi passaggi valgono per altre ricerche, come le email non lette di un cliente. La nuova colonna si trova accanto a quella in cui hai cercato e resta aggiornata.
+
+Per cambiare la ricerca in seguito, sceglila sotto il nome della colonna. Su mobile, apri il menu della colonna e tocca **Modifica ricerca**.
+
+</PostSection>
+
+<PostSection id="move">
+
+## Spostare la posta tra le colonne
+
+Trascina una conversazione nella colonna di un’altra cartella per spostarla lì. Su mobile, prima tienila premuta. Se hai selezionato più conversazioni, si spostano insieme.
+
+Per copiare invece di spostare, tieni premuto <Key>Ctrl</Key> mentre trascini, o <Key>Option</Key> su un Mac.
+
+Alcune colonne non accettano tutte le conversazioni:
+
+- **Le colonne unificate** comprendono più account, quindi Meron non può sapere quale cartella intendi. Rilascia l’email nella colonna di un singolo account.
+- **Le ricerche salvate** mostrano solo ciò che corrisponde. L’eccezione è una colonna che cerca un solo tag.
+- **Feed RSS** si spostano solo in altre colonne RSS, e le email non possono andarci.
+- **Chat** restano nel loro servizio, quindi non puoi spostarci le email.
+
+</PostSection>
+
+<PostSection>
+
+## Sistemare la bacheca
+
+- **Riordinare le colonne:** trascina una colonna dall’intestazione. Su mobile, prima tieni premuta l’intestazione.
+- **Ridurre una colonna:** scegli **Riduci a icona** nell’intestazione.
+- **Togliere una colonna:** scegli **Nascondi colonna** nel suo menu. La posta resta dov’è.
+- **Mostrare meno posta:** passa l’intera bacheca a **Non letto** o **Speciali**, o filtra una colonna dal suo menu.
+- **Far stare di più sullo schermo:** su desktop, cambia **Larghezza colonna** nel menu della bacheca. Attiva **Blocca lo scorrimento durante il trascinamento** se la bacheca si muove troppo mentre trascini.
+
+Per rinominare una bacheca, cambiarne lo sfondo o mostrare i non letti nella barra laterale, apri **Impostazioni bacheca...** dal menu della bacheca su desktop. Su mobile, tocca **Opzioni bacheca**. Lì puoi anche eliminare la bacheca, senza eliminare nessuna email.
+
+</PostSection>
+
+<PostSection>
+
+## Le bacheche sugli altri dispositivi
+
+Per vedere le stesse bacheche ovunque, configura la [sincronizzazione dei dispositivi](/docs/backup-sync#sync) e attiva **Impostazioni dell’app** su ognuno.
+
+In Meron GNOME una bacheca può contenere anche [pagine web](/docs/meron-gnome#web-pages). Restano su quel computer.
+
+</PostSection>

@@ -1,0 +1,121 @@
+---
+title: "Meron instalēšana operētājsistēmā Linux"
+summary: "Izvēlieties starp Flatpak, Snap, AppImage un tar arhīvu, atjauniniet Meron un pārejiet no viena uz citu."
+section: "Linux"
+order: 1
+---
+
+<PostSection>
+
+Ja nezināt, kuru pakotni izvēlēties, lietojiet **Flatpak**. Tajā ir viss, kas Meron vajadzīgs, tā darbojas vairumā distribūciju un atjauninās kopā ar citām lietotnēm.
+
+- **[Flatpak](#flatpak)** darbojas uz x86_64 un ARM64 un atjauninās caur Flathub.
+- **[Snap](#snap)** darbojas uz x86_64 un atjauninās caur Snap Store.
+- **[AppImage vai tar arhīvs](#appimage)** darbojas jaunākās x86_64 distribūcijās un atjauninās no paša Meron.
+
+Ja lietojat GNOME, ir arī atsevišķa vietējā lietotne [Meron GNOME](/docs/meron-gnome).
+
+</PostSection>
+
+<PostSection id="flatpak">
+
+## Flatpak
+
+Instalējiet Meron no [Flathub](https://flathub.org/apps/jp.nonbili.meron) vai palaidiet:
+
+```sh
+flatpak install flathub jp.nonbili.meron
+```
+
+Parasti to atjaunina programmatūras centrs. Lai atjauninātu paši:
+
+```sh
+flatpak update jp.nonbili.meron
+```
+
+</PostSection>
+
+<PostSection id="snap">
+
+## Snap
+
+Instalējiet Meron no [Snap Store](https://snapcraft.io/meron) vai palaidiet:
+
+```sh
+sudo snap install meron
+```
+
+Snap to atjaunina automātiski.
+
+Snap pakotnes nevar izmantot sistēmas atslēgu saišķi, kamēr to neatļaujat. Bez tā Meron glabā paroles šifrētā failā, kura atslēga atrodas blakus, tāpēc ikviens, kas var lasīt jūsu failus, var izlasīt arī paroles. Lai izmantotu atslēgu saišķi, izpildiet šo **pirms pirmās Meron palaišanas**:
+
+```sh
+sudo snap connect meron:password-manager-service
+```
+
+Ja Meron jau esat palaidis, tas turpina izmantot failu.
+
+Lai tērzēšanās ierakstītu balss ziņojumus, atļaujiet arī mikrofonu:
+
+```sh
+sudo snap connect meron:audio-record
+```
+
+</PostSection>
+
+<PostSection id="appimage">
+
+## AppImage un tar arhīvs
+
+Abi izmanto jūsu sistēmas bibliotēkas. Vajadzīgs GTK 4.14 vai jaunāks, glibc 2.38 vai jaunāks un WebKitGTK 6.0. Tie ir Debian 13, Ubuntu 24.04, Fedora 40 un jaunākās versijās. Vecākās sistēmās izmantojiet Flatpak vai snap.
+
+Instalējiet WebKitGTK, ja tā nav:
+
+- **Debian, Ubuntu:** `libwebkitgtk-6.0-4`
+- **Fedora:** `webkitgtk6.0`
+- **Arch:** `webkitgtk-6.0`
+
+Lejupielādējiet vienu no failiem no [GitHub](https://github.com/nonbili/meron/releases/latest). AppImage failu padariet izpildāmu un palaidiet:
+
+```sh
+chmod +x meron-linux-amd64.AppImage
+./meron-linux-amd64.AppImage
+```
+
+Tar arhīvu izpakojiet un palaidiet `meron`:
+
+```sh
+tar -xzf meron-linux-amd64.tar.gz
+./meron
+```
+
+Glabājiet failu pastāvīgā vietā, piemēram, mapē savā mājas direktorijā. Palaižot Meron pievieno sevi jūsu lietotnēm. Ja failu pārvietojat, palaidiet to vienreiz no jaunās vietas.
+
+Kad ir jauna versija, Meron par to paziņo un instalē to ar jūsu piekrišanu. Opciju **Automātiski meklēt atjauninājumus** var izslēgt sadaļā **Iestatījumi → Vispārīgie**.
+
+</PostSection>
+
+<PostSection id="switch">
+
+## Pāriet uz citu pakotni
+
+Flatpak un snap katram ir savi dati, tāpēc pēc pārejas konti paši neparādās. AppImage un tar arhīvam dati ir kopīgi.
+
+1. Vecajā pakotnē [saglabājiet dublējuma failu](/docs/backup-sync#backup). Ieslēdziet **Iekļaut kontu paroles**, lai nebūtu jāpierakstās no jauna un lai pārnestu OpenPGP atslēgas.
+2. Ja izmantojat **Lokālās mapes**, [dublējiet tās atsevišķi](/docs/backup-sync#local-folders). Šī pasta dublējuma failā nav.
+3. Aizveriet veco Meron, arī sistēmas teknē.
+4. Instalējiet jauno pakotni, palaidiet to un [atjaunojiet dublējumu](/docs/backup-sync#backup). Pēc tam atjaunojiet lokālās mapes.
+5. Pirms noņemat veco pakotni, pārbaudiet, vai konti un pasts ir savā vietā.
+
+Pārējo pastu Meron vēlreiz lejupielādē no servera.
+
+</PostSection>
+
+<PostSection>
+
+## Ja kaut kas nogāja greizi
+
+- **Meron atver tukšu logu:** skatiet [Balts vai tukšs logs operētājsistēmā Linux](/docs/blank-window).
+- **Meron nevar atvērt savus datus:** skatiet [Atslēgu saišķa kļūdas operētājsistēmā Linux](/docs/linux-keyring).
+
+</PostSection>

@@ -1,0 +1,130 @@
+---
+title: "Meron GNOME"
+summary: "Telepítsd a natív GNOME-alkalmazást, használd ugyanazokat a fiókokat, mint az asztali Meronban, és tegyél weboldalakat a tábláidra."
+section: "Linux"
+order: 2
+---
+
+<PostSection>
+
+A Meron GNOME a Meron natív változata a GNOME asztali környezethez, GTK 4 és libadwaita alapokon. Ugyanazok a levelek, táblák, csevegések, naptár és feladatok vannak benne, mint az asztali Meronban, ezért a többi oldal is nagyrészt érvényes rá. Néhány gomb és menü máshol van.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-board.webp"
+  alt="Kanban-tábla a Meron GNOME-ban Inbox, To do és In progress oszlopokkal egy tavaszi katalógus projektjéhez"
+  width={2400}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="install">
+
+## Telepítés
+
+x86_64 számítógép kell hozzá Debian 13, Fedora 42, Ubuntu 25.04 vagy újabb rendszerrel. A Meron GNOME ezeket a rendszercsomagokat használja:
+
+- **Debian, Ubuntu:** `libadwaita-1-0` és `libwebkitgtk-6.0-4`
+- **Fedora:** `libadwaita` és `webkitgtk6.0`
+- **Arch:** `libadwaita` és `webkitgtk-6.0`
+
+Töltsd le az AppImage-et a [GitHubról](https://github.com/nonbili/meron-lab/releases/latest), tedd futtathatóvá, és indítsd el:
+
+```sh
+chmod +x meron-gnome-linux-amd64.AppImage
+./meron-gnome-linux-amd64.AppImage
+```
+
+Ha inkább a tar-archívumot használnád, csomagold ki ide: `~/.local`:
+
+```sh
+mkdir -p ~/.local
+tar -xzf meron-gnome-linux-amd64.tar.gz -C ~/.local --strip-components=1
+~/.local/bin/meron-gnome
+```
+
+A Meron GNOME ezután megjelenik az alkalmazásaid között. Szól az új verziókról, és ha beleegyezel, telepíti őket.
+
+</PostSection>
+
+<PostSection id="same-accounts">
+
+## Használat az asztali Meronnal együtt
+
+Ha a Meront **AppImage-ként vagy tar-archívumból** használod, a Meron GNOME ugyanazokat a fiókokat és leveleket nyitja meg. Válthatsz a két alkalmazás között, de egyszerre csak az egyik futhat. A második felajánlja az első bezárását.
+
+A **Flatpak és a snap** elkülönítve tartja az adatait. A fiókjaid áthozásához [ments ott biztonsági másolatot fájlba](/docs/backup-sync#backup), és állítsd vissza a Meron GNOME-ban.
+
+Ha a leveleid érintése nélkül próbálnád ki a Meron GNOME-ot, adj neki külön profilt:
+
+```sh
+MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
+```
+
+</PostSection>
+
+<PostSection id="web-pages">
+
+## Weboldalak a táblán
+
+A Meron GNOME-ban egy [Kanban-tábla](/docs/kanban-boards) weboldalakat is mutathat a leveleid mellett, például egy hibakövetőt vagy egy megosztott dokumentumot.
+
+1. Válaszd a tábla végén a **+** gombot, majd ezt: **Weboldal…**.
+2. Írd be a címet, és ha szeretnéd, egy nevet.
+3. Válassz profilt, vagy hagyd ezen: **Automatikus**.
+4. Válaszd ezt: **Hozzáadás**, majd szükség esetén jelentkezz be az oldalon.
+
+Az azonos profilú oldalak közös bejelentkezéseket használnak. **Automatikus**: minden webhelyet külön kezel. Ha egy webhelyen két fiókot használnál, add hozzá az oldalt kétszer, eltérő profillal.
+
+Az oszlop menüjében további lehetőségek vannak:
+
+- Kapcsold ki ezt a mobilos változathoz, amely gyakran jobban elfér egy keskeny oszlopban: **Asztali webhely**.
+- **Megnyitás böngészőben**: a megszokott böngésződben nyitja meg az oldalt.
+- **Sütik és webhelyadatok törlése**: kijelentkeztet az azonos profilú összes oldalról.
+
+Ha oldalra görgetés nélkül látnál minden oszlopot, válaszd a tábla menüjében ezt: **Oszlopok ablakhoz igazítása**.
+
+A weboldalak és a bejelentkezéseik ezen a számítógépen maradnak. Nem szinkronizálódnak a többi eszközöddel.
+
+</PostSection>
+
+<PostSection>
+
+## A tálcaikon megjelenítése
+
+A GNOME-nak bővítményre van szüksége a tálcaikonokhoz, ilyen például az [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/). Az Ubuntuban ez már benne van.
+
+</PostSection>
+
+<PostSection>
+
+## Hangüzenetek rögzítése
+
+Ha a csevegésekben nem látsz gombot hangüzenet rögzítéséhez, telepítsd ezeket a csomagokat:
+
+- **Debian, Ubuntu:** `gstreamer1.0-tools` és `gstreamer1.0-plugins-good`
+- **Fedora:** `gstreamer1-plugins-good`
+- **Arch:** `gst-plugins-good`
+
+</PostSection>
+
+<PostSection>
+
+## Eltávolítás
+
+Töröld az AppImage-et vagy a kicsomagolt fájlokat, valamint ezt a két fájlt innen: `~/.local/share`:
+
+- `applications/jp.nonbili.meron.gnome.desktop`
+- `icons/hicolor/512x512/apps/jp.nonbili.meron.gnome.png`
+
+A fiókjaid és a leveleid megmaradnak az asztali Meron számára.
+
+</PostSection>
+
+<PostSection>
+
+## Hiba bejelentése
+
+A Meron GNOME új. Ha valami nem működik vagy hiányzik, [nyiss egy hibajegyet](https://github.com/nonbili/meron-lab/issues). A beállításokban lévő napló segít, de megosztás előtt olvasd át, és távolíts el belőle minden személyes adatot.
+
+</PostSection>

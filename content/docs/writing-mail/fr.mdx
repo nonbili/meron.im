@@ -1,0 +1,93 @@
+---
+title: "Écrire et envoyer des e-mails"
+summary: "Répondez rapidement ou dans l’éditeur complet, envoyez des e-mails plus tard, utilisez des signatures et retrouvez vos brouillons."
+section: "Courrier"
+order: 0
+---
+
+<PostSection>
+
+Vous pouvez répondre à une conversation là où vous la lisez, ou utiliser l’éditeur complet quand il vous faut plus de place. Cette page présente les deux, ainsi que l’envoi programmé, les signatures et les brouillons.
+
+</PostSection>
+
+<PostSection>
+
+## Répondre ou commencer un nouveau message
+
+Pour répondre à une conversation, écrivez dans le champ situé en dessous. Pour mettre en forme le texte, changer l’objet ou les destinataires, choisissez **+** à côté du champ sur ordinateur, puis **Ouvrir l'éditeur complet**.
+
+Pour commencer un nouveau message, choisissez le bouton crayon dans la barre latérale sur ordinateur, ou appuyez sur **Composer** sur mobile. Si vous avez plusieurs comptes ou [alias](/docs/add-account#aliases), vérifiez l’adresse dans **De** avant l’envoi.
+
+Sur ordinateur, <Key>Ctrl</Key> + <Key>Enter</Key> envoie le message, ou <Key>⌘</Key> + <Key>Enter</Key> sur un Mac. Pour envoyer avec <Key>Enter</Key> seul, ouvrez **Paramètres → Éditeur de message** et modifiez **Envoyer le message avec**.
+
+Les réponses n’incluent pas le message d’origine, sauf si vous activez **Citer l'original dans les réponses** au même endroit.
+
+</PostSection>
+
+<PostSection id="send-later">
+
+## Envoyer un message plus tard
+
+Vous pouvez écrire un message maintenant et laisser Meron l’envoyer à un meilleur moment. Cela fonctionne sur ordinateur et Android.
+
+- **Sur ordinateur :** choisissez la flèche à côté de **Envoyer**, puis un moment comme **Demain matin**, ou **Choisir la date et l’heure…**. Dans une réponse rapide, choisissez **+ → Envoyer plus tard**.
+- **Sur Android :** ouvrez le menu **⋮** de l’éditeur et appuyez sur **Envoyer plus tard**.
+
+**Meron doit être ouvert et en ligne à ce moment-là.** Si votre ordinateur est en veille, Meron envoie le message dès qu’il est de nouveau ouvert et en ligne. Android peut aussi retarder l’envoi jusqu’à ce que Meron puisse s’exécuter.
+
+Si vos e-mails se trouvent sur un [serveur Meron](/docs/meron-server) qui gère l’envoi programmé, c’est le serveur qui envoie le message.
+
+### Modifier ou annuler l’envoi
+
+Tant que des messages sont en attente, **Programmé** apparaît dans la barre latérale sur ordinateur et dans le tiroir de navigation sur Android. Ouvrez-y un message pour choisir **Reprogrammer** ou **Envoyer maintenant**. Pour le modifier, ouvrez son menu et choisissez **Annuler et revenir aux brouillons**.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-scheduled.webp"
+  darkSrc="/screenshots/blog/meron-066-scheduled-dark.webp"
+  alt="Ordre du jour d’une revue de design programmé pour lundi à 9 h, avec les boutons Reprogrammer et Envoyer maintenant"
+  width={2560}
+  height={1600}
+/>
+
+Si un message indique **Livraison non confirmée**, le serveur l’a peut-être déjà reçu. Vérifiez auprès du destinataire avant de le renvoyer.
+
+</PostSection>
+
+<PostSection id="signatures">
+
+## Ajouter une signature
+
+Sur ordinateur, ouvrez **Paramètres → Éditeur de message** et rédigez votre **Signature**. Meron l’ajoute aux nouveaux messages, réponses et transferts de tous les comptes.
+
+Un compte peut en utiliser une autre. Ouvrez **Paramètres**, sélectionnez le compte et choisissez la signature de l’app, aucune signature ou une signature propre à ce compte. Sur ordinateur, un compte peut en avoir plusieurs, par exemple dans différentes langues.
+
+<BlogImage
+  src="/screenshots/blog/meron-066-signatures.webp"
+  darkSrc="/screenshots/blog/meron-066-signatures-dark.webp"
+  alt="Paramètres du compte avec les signatures Studio et Personal, Studio étant sélectionnée par défaut"
+  width={2560}
+  height={1600}
+/>
+
+Pour changer la signature d’un seul message, utilisez le bouton de signature de l’éditeur sur ordinateur.
+
+</PostSection>
+
+<PostSection id="drafts">
+
+## Retrouver vos brouillons
+
+Meron enregistre votre message pendant que vous écrivez. Sur mobile, vous pouvez aussi ouvrir le menu de l’éditeur et appuyer sur **Enregistrer le brouillon**.
+
+Pour continuer, ouvrez le dossier **Brouillons** du compte. Une fois le brouillon sur le serveur, vous pouvez commencer un message sur un appareil et le terminer sur un autre. Si le compte demande une nouvelle connexion, le brouillon n’atteint le serveur qu’une fois le compte [reconnecté](/docs/add-account#problems).
+
+</PostSection>
+
+<PostSection>
+
+## Chiffrer un message
+
+Pour envoyer des e-mails que seul le destinataire peut lire, [configurez OpenPGP](/docs/openpgp).
+
+</PostSection>

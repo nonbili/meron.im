@@ -1,0 +1,121 @@
+---
+title: "Installera Meron på Linux"
+summary: "Välj mellan Flatpak, Snap, AppImage och tarball, håll Meron uppdaterat och byt från det ena till det andra."
+section: "Linux"
+order: 1
+---
+
+<PostSection>
+
+Om du är osäker på vilket paket du ska välja, ta **Flatpak**. Det innehåller det Meron behöver, fungerar på de flesta distributioner och uppdateras tillsammans med dina andra appar.
+
+- **[Flatpak](#flatpak)** körs på x86_64 och ARM64 och uppdateras via Flathub.
+- **[Snap](#snap)** körs på x86_64 och uppdateras via Snap Store.
+- **[AppImage eller tarball](#appimage)** körs på nyare x86_64-distributioner och uppdateras inifrån Meron.
+
+Om du använder GNOME finns också en separat inbyggd app, [Meron GNOME](/docs/meron-gnome).
+
+</PostSection>
+
+<PostSection id="flatpak">
+
+## Flatpak
+
+Installera Meron från [Flathub](https://flathub.org/apps/jp.nonbili.meron), eller kör:
+
+```sh
+flatpak install flathub jp.nonbili.meron
+```
+
+Din programcentral uppdaterar det vanligtvis. Så här uppdaterar du själv:
+
+```sh
+flatpak update jp.nonbili.meron
+```
+
+</PostSection>
+
+<PostSection id="snap">
+
+## Snap
+
+Installera Meron från [Snap Store](https://snapcraft.io/meron), eller kör:
+
+```sh
+sudo snap install meron
+```
+
+Snap uppdaterar det automatiskt.
+
+Snap-paket kan inte använda systemets nyckelring förrän du tillåter det. Utan den sparar Meron dina lösenord i en krypterad fil med nyckeln bredvid, så alla som kan läsa dina filer kan läsa dem. För att använda nyckelringen kör du det här **innan du startar Meron för första gången**:
+
+```sh
+sudo snap connect meron:password-manager-service
+```
+
+Om du redan har startat Meron fortsätter det att använda filen.
+
+För att spela in röstmeddelanden i chattar behöver du även tillåta mikrofonen:
+
+```sh
+sudo snap connect meron:audio-record
+```
+
+</PostSection>
+
+<PostSection id="appimage">
+
+## AppImage och tarball
+
+Båda använder bibliotek från ditt system. Du behöver GTK 4.14 eller nyare, glibc 2.38 eller nyare och WebKitGTK 6.0. Debian 13, Ubuntu 24.04, Fedora 40 och senare versioner har dem. Använd Flatpak eller snap på äldre system.
+
+Installera WebKitGTK om du inte har det:
+
+- **Debian, Ubuntu:** `libwebkitgtk-6.0-4`
+- **Fedora:** `webkitgtk6.0`
+- **Arch:** `webkitgtk-6.0`
+
+Ladda ner någon av filerna från [GitHub](https://github.com/nonbili/meron/releases/latest). För AppImage gör du filen körbar och startar den:
+
+```sh
+chmod +x meron-linux-amd64.AppImage
+./meron-linux-amd64.AppImage
+```
+
+För tarball packar du upp den och kör `meron`:
+
+```sh
+tar -xzf meron-linux-amd64.tar.gz
+./meron
+```
+
+Lägg filen på ett permanent ställe, till exempel i en mapp i din hemkatalog. Meron lägger till sig bland dina appar när det startar. Om du flyttar filen startar du den en gång från den nya platsen.
+
+När det finns en ny version säger Meron till och installerar den när du godkänner. Du kan stänga av **Sök efter uppdateringar automatiskt** i **Inställningar → Allmänt**.
+
+</PostSection>
+
+<PostSection id="switch">
+
+## Byta till ett annat paket
+
+Flatpak och snap har var sina egna data, så dina konton dyker inte upp av sig själva när du byter. AppImage och tarball delar sina data.
+
+1. [Spara en säkerhetskopia](/docs/backup-sync#backup) i det gamla paketet. Slå på **Inkludera kontolösenord** för att slippa logga in igen och få med dina OpenPGP-nycklar.
+2. Om du använder **Lokala mappar**, [säkerhetskopiera dem separat](/docs/backup-sync#local-folders). Den e-posten finns inte i säkerhetskopian.
+3. Avsluta gamla Meron, även från systemfältet.
+4. Installera det nya paketet, starta det och [återställ säkerhetskopian](/docs/backup-sync#backup). Återställ sedan dina lokala mappar.
+5. Kontrollera att dina konton och din e-post finns där innan du tar bort det gamla paketet.
+
+Meron laddar ner resten av din e-post från servern igen.
+
+</PostSection>
+
+<PostSection>
+
+## Om något går fel
+
+- **Meron öppnar ett tomt fönster:** se [Vitt eller tomt fönster på Linux](/docs/blank-window).
+- **Meron kan inte öppna sina data:** se [Nyckelringsfel på Linux](/docs/linux-keyring).
+
+</PostSection>

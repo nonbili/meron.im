@@ -1,0 +1,121 @@
+---
+title: "Cài đặt Meron trên Linux"
+summary: "Chọn giữa Flatpak, Snap, AppImage và tarball, cập nhật Meron và chuyển từ gói này sang gói khác."
+section: "Linux"
+order: 1
+---
+
+<PostSection>
+
+Nếu không chắc nên chọn gói nào, hãy dùng **Flatpak**. Gói này có sẵn mọi thứ Meron cần, chạy trên hầu hết bản phân phối và cập nhật cùng các ứng dụng khác.
+
+- **[Flatpak](#flatpak)** chạy trên x86_64 và ARM64, cập nhật qua Flathub.
+- **[Snap](#snap)** chạy trên x86_64, cập nhật qua Snap Store.
+- **[AppImage hoặc tarball](#appimage)** chạy trên các bản phân phối x86_64 gần đây, cập nhật ngay trong Meron.
+
+Nếu bạn dùng GNOME, còn có một ứng dụng gốc riêng là [Meron GNOME](/docs/meron-gnome).
+
+</PostSection>
+
+<PostSection id="flatpak">
+
+## Flatpak
+
+Cài Meron từ [Flathub](https://flathub.org/apps/jp.nonbili.meron), hoặc chạy:
+
+```sh
+flatpak install flathub jp.nonbili.meron
+```
+
+Thường thì trung tâm phần mềm sẽ cập nhật ứng dụng. Để tự cập nhật:
+
+```sh
+flatpak update jp.nonbili.meron
+```
+
+</PostSection>
+
+<PostSection id="snap">
+
+## Snap
+
+Cài Meron từ [Snap Store](https://snapcraft.io/meron), hoặc chạy:
+
+```sh
+sudo snap install meron
+```
+
+Snap tự động cập nhật ứng dụng.
+
+Các gói snap không dùng được chùm khóa của hệ thống cho đến khi bạn cho phép. Khi không có chùm khóa, Meron giữ mật khẩu trong một tệp mã hóa với khóa nằm ngay bên cạnh, nên ai đọc được tệp của bạn cũng đọc được mật khẩu. Để dùng chùm khóa, chạy lệnh này **trước khi mở Meron lần đầu**:
+
+```sh
+sudo snap connect meron:password-manager-service
+```
+
+Nếu bạn đã mở Meron rồi, ứng dụng sẽ tiếp tục dùng tệp đó.
+
+Để ghi tin nhắn thoại trong cuộc chat, hãy cho phép cả micrô:
+
+```sh
+sudo snap connect meron:audio-record
+```
+
+</PostSection>
+
+<PostSection id="appimage">
+
+## AppImage và tarball
+
+Cả hai đều dùng thư viện của hệ thống. Bạn cần GTK 4.14 trở lên, glibc 2.38 trở lên và WebKitGTK 6.0. Debian 13, Ubuntu 24.04, Fedora 40 và các bản mới hơn đều có. Trên hệ thống cũ hơn, hãy dùng Flatpak hoặc snap.
+
+Cài WebKitGTK nếu chưa có:
+
+- **Debian, Ubuntu:** `libwebkitgtk-6.0-4`
+- **Fedora:** `webkitgtk6.0`
+- **Arch:** `webkitgtk-6.0`
+
+Tải một trong hai tệp từ [GitHub](https://github.com/nonbili/meron/releases/latest). Với AppImage, cho phép thực thi rồi chạy:
+
+```sh
+chmod +x meron-linux-amd64.AppImage
+./meron-linux-amd64.AppImage
+```
+
+Với tarball, giải nén rồi chạy `meron`:
+
+```sh
+tar -xzf meron-linux-amd64.tar.gz
+./meron
+```
+
+Giữ tệp ở nơi cố định, như một thư mục trong thư mục cá nhân. Meron tự thêm vào danh sách ứng dụng khi khởi động. Nếu bạn chuyển tệp, hãy chạy một lần từ vị trí mới.
+
+Khi có phiên bản mới, Meron sẽ báo và cài đặt nếu bạn đồng ý. Bạn có thể tắt **Tự động kiểm tra cập nhật** trong **Thiết lập → Chung**.
+
+</PostSection>
+
+<PostSection id="switch">
+
+## Chuyển sang gói khác
+
+Flatpak và snap có dữ liệu riêng, nên tài khoản không tự xuất hiện sau khi chuyển. AppImage và tarball dùng chung dữ liệu.
+
+1. Trong gói cũ, [lưu tệp sao lưu](/docs/backup-sync#backup). Bật **Bao gồm mật khẩu tài khoản** để không phải đăng nhập lại và mang theo khóa OpenPGP.
+2. Nếu bạn dùng **Thư mục cục bộ**, hãy [sao lưu riêng](/docs/backup-sync#local-folders). Thư ở đó không nằm trong tệp sao lưu.
+3. Thoát Meron cũ, kể cả trong khay hệ thống.
+4. Cài gói mới, mở ứng dụng và [khôi phục bản sao lưu](/docs/backup-sync#backup). Sau đó khôi phục các thư mục cục bộ.
+5. Kiểm tra tài khoản và thư đã có đủ trước khi gỡ gói cũ.
+
+Meron tải lại phần thư còn lại từ máy chủ.
+
+</PostSection>
+
+<PostSection>
+
+## Nếu gặp trục trặc
+
+- **Meron mở cửa sổ trống:** xem [Cửa sổ trắng hoặc trống trên Linux](/docs/blank-window).
+- **Meron không mở được dữ liệu:** xem [Lỗi chùm khóa trên Linux](/docs/linux-keyring).
+
+</PostSection>

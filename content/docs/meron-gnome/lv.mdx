@@ -1,0 +1,130 @@
+---
+title: "Meron GNOME"
+summary: "Instalējiet vietējo GNOME lietotni, izmantojiet kopīgus kontus ar Meron datoram un novietojiet tīmekļa lapas uz tāfelēm."
+section: "Linux"
+order: 2
+---
+
+<PostSection>
+
+Meron GNOME ir vietējā Meron versija GNOME darbvirsmai, veidota ar GTK 4 un libadwaita. Tajā ir tas pats pasts, tāfeles, tērzēšanas, kalendārs un uzdevumi kā Meron datoram, tāpēc arī citas lapas lielākoties attiecas uz to. Dažas pogas un izvēlnes ir citās vietās.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-board.webp"
+  alt="Kanban dēlis lietotnē Meron GNOME ar kolonnām Inbox, To do un In progress pavasara kataloga projektam"
+  width={2400}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="install">
+
+## Instalēšana
+
+Vajadzīgs x86_64 dators ar Debian 13, Fedora 42, Ubuntu 25.04 vai jaunāku versiju. Meron GNOME izmanto šīs jūsu sistēmas pakotnes:
+
+- **Debian, Ubuntu:** `libadwaita-1-0` un `libwebkitgtk-6.0-4`
+- **Fedora:** `libadwaita` un `webkitgtk6.0`
+- **Arch:** `libadwaita` un `webkitgtk-6.0`
+
+Lejupielādējiet AppImage no [GitHub](https://github.com/nonbili/meron-lab/releases/latest), padariet to izpildāmu un palaidiet:
+
+```sh
+chmod +x meron-gnome-linux-amd64.AppImage
+./meron-gnome-linux-amd64.AppImage
+```
+
+Ja labāk vēlaties tar arhīvu, izpakojiet to mapē `~/.local`:
+
+```sh
+mkdir -p ~/.local
+tar -xzf meron-gnome-linux-amd64.tar.gz -C ~/.local --strip-components=1
+~/.local/bin/meron-gnome
+```
+
+Pēc tam Meron GNOME parādās starp jūsu lietotnēm. Tas paziņo par jaunām versijām un instalē tās ar jūsu piekrišanu.
+
+</PostSection>
+
+<PostSection id="same-accounts">
+
+## Lietošana kopā ar Meron datoram
+
+Ja lietojat Meron no **AppImage vai tar arhīva**, Meron GNOME atver tos pašus kontus un pastu. Varat pārslēgties starp abām lietotnēm, bet vienlaikus var darboties tikai viena. Otrā piedāvā aizvērt pirmo.
+
+**Flatpak un snap** savus datus glabā atsevišķi. Lai pārnestu kontus, [saglabājiet tur dublējuma failu](/docs/backup-sync#backup) un atjaunojiet to lietotnē Meron GNOME.
+
+Lai izmēģinātu Meron GNOME, neaiztiekot savu pastu, dodiet tam atsevišķu profilu:
+
+```sh
+MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
+```
+
+</PostSection>
+
+<PostSection id="web-pages">
+
+## Tīmekļa lapas uz tāfeles
+
+Lietotnē Meron GNOME [Kanban tāfele](/docs/kanban-boards) līdzās pastam var rādīt tīmekļa lapas, piemēram, pieteikumu sistēmu vai kopīgotu dokumentu.
+
+1. Izvēlieties **+** tāfeles beigās un pēc tam **Tīmekļa lapa…**.
+2. Ievadiet adresi un, ja vēlaties, nosaukumu.
+3. Izvēlieties profilu vai atstājiet **Automātiski**.
+4. Izvēlieties **Pievienot** un pēc tam, ja vajag, pierakstieties lapā.
+
+Lapām ar vienu profilu ir kopīga pierakstīšanās. **Automātiski** katru vietni tur atsevišķi. Lai vienā vietnē izmantotu divus kontus, pievienojiet lapu divreiz ar dažādiem profiliem.
+
+Kolonnas izvēlnē ir vēl citas iespējas:
+
+- Izslēdziet **Datora vietne**, lai iegūtu mobilo versiju, kas šaurā kolonnā bieži iederas labāk.
+- **Atvērt pārlūkā** atver lapu jūsu ierastajā pārlūkā.
+- **Notīrīt sīkfailus un vietņu datus** izraksta jūs no visām lapām ar to pašu profilu.
+
+Lai redzētu visas kolonnas bez ritināšanas uz sāniem, tāfeles izvēlnē izvēlieties **Pielāgot kolonnas logam**.
+
+Tīmekļa lapas un pierakstīšanās tajās paliek šajā datorā. Ar citām ierīcēm tās netiek sinhronizētas.
+
+</PostSection>
+
+<PostSection>
+
+## Rādīt ikonu sistēmas teknē
+
+Lai rādītu ikonas sistēmas teknē, GNOME vajadzīgs paplašinājums, piemēram, [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/). Ubuntu tas jau ir.
+
+</PostSection>
+
+<PostSection>
+
+## Ierakstīt balss ziņojumus
+
+Ja tērzēšanās nav pogas balss ziņojumu ierakstīšanai, instalējiet šīs pakotnes:
+
+- **Debian, Ubuntu:** `gstreamer1.0-tools` un `gstreamer1.0-plugins-good`
+- **Fedora:** `gstreamer1-plugins-good`
+- **Arch:** `gst-plugins-good`
+
+</PostSection>
+
+<PostSection>
+
+## Atinstalēšana
+
+Izdzēsiet AppImage vai izpakotos failus, kā arī šos divus failus mapē `~/.local/share`:
+
+- `applications/jp.nonbili.meron.gnome.desktop`
+- `icons/hicolor/512x512/apps/jp.nonbili.meron.gnome.png`
+
+Konti un pasts paliek pieejami lietotnē Meron datoram.
+
+</PostSection>
+
+<PostSection>
+
+## Ziņot par problēmu
+
+Meron GNOME ir jauns. Ja kaut kas nedarbojas vai trūkst, [izveidojiet pieteikumu](https://github.com/nonbili/meron-lab/issues). Noder žurnāls iestatījumos, taču pirms kopīgošanas izlasiet to un izņemiet visu personīgo.
+
+</PostSection>

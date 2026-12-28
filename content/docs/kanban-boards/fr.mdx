@@ -1,0 +1,105 @@
+---
+title: "Tableaux Kanban"
+summary: "Placez vos dossiers, étiquettes, flux et discussions côte à côte dans des colonnes, et faites glisser les e-mails de l’une à l’autre."
+section: "Courrier"
+order: 4
+---
+
+<PostSection>
+
+Un tableau Kanban affiche plusieurs dossiers côte à côte, chacun dans sa colonne. Vous pouvez surveiller plusieurs boîtes de réception à la fois, ou faire avancer vos e-mails par étapes, comme **to-do** et **review**.
+
+Les tableaux fonctionnent sur ordinateur, Android et iOS. Au départ, Meron contient un tableau avec votre boîte de réception unifiée.
+
+<BlogImage
+  src="/screenshots/kanban-board.webp"
+  darkSrc="/screenshots/kanban-board-dark.webp"
+  alt="Un tableau Kanban avec une colonne de boîte de réception unifiée à côté de colonnes pour les e-mails étiquetés to-do et review"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Créer un tableau
+
+1. Sur ordinateur, choisissez **Plus → Ajouter un tableau Kanban** dans la barre latérale ou la barre de titre. Sur mobile, ouvrez le tiroir de navigation et appuyez sur **Ajouter** sous vos comptes, puis sur **Ajouter un tableau Kanban**.
+2. Donnez un nom au tableau.
+3. Choisissez **+** à la fin du tableau, ou **Ajouter une colonne** dans le menu du tableau.
+4. Sélectionnez les dossiers que vous voulez en colonnes. Vous pouvez mélanger des comptes, des flux RSS et des [discussions](/docs/chat-accounts#boards).
+
+Pour une colonne qui regroupe tous vos comptes, ajoutez **Boîte de réception unifiée**. Pour afficher plutôt les e-mails envoyés, suivis ou archivés de tous les comptes, choisissez le nom de la colonne, puis un autre dossier.
+
+</PostSection>
+
+<PostSection id="tags">
+
+## Suivre le travail avec des étiquettes
+
+Un dossier indique où se trouve un e-mail. Une étiquette indique ce que vous devez en faire. Avec une colonne par étiquette, vous pouvez classer vos e-mails par étapes sans les sortir de leur dossier.
+
+Ajoutez d’abord une étiquette comme `to-do` à une conversation : faites un clic droit dessus et choisissez **Étiquettes**. Créez ensuite une colonne pour l’étiquette :
+
+1. Sur ordinateur, ouvrez les options de recherche avec le bouton à curseurs dans le champ de recherche du tableau.
+2. Sous **Rechercher dans**, choisissez une colonne du compte voulu, ou **Boîte de réception unifiée** pour tous les comptes.
+3. Saisissez `to-do` sous **Étiquettes** et laissez les autres champs vides.
+4. Choisissez **Enregistrer la recherche en colonne**.
+
+La colonne affiche les e-mails portant cette étiquette dans tous les dossiers, sauf la corbeille et les indésirables. Faites-y glisser une conversation pour ajouter l’étiquette. Si vous la faites glisser vers une autre colonne d’étiquette, comme `review`, Meron remplace l’étiquette.
+
+Les étiquettes se synchronisent via votre serveur de messagerie s’il les prend en charge. Les [règles de courrier](/docs/mail-rules) peuvent les ajouter pour vous.
+
+</PostSection>
+
+<PostSection id="searches">
+
+## Enregistrer une recherche en colonne
+
+Les mêmes étapes fonctionnent pour d’autres recherches, comme les e-mails non lus d’un client. La nouvelle colonne se place à côté de celle où vous avez cherché et reste à jour.
+
+Pour modifier la recherche plus tard, choisissez-la sous le nom de la colonne. Sur mobile, ouvrez le menu de la colonne et appuyez sur **Modifier la recherche**.
+
+</PostSection>
+
+<PostSection id="move">
+
+## Déplacer des e-mails entre les colonnes
+
+Faites glisser une conversation vers la colonne d’un autre dossier pour l’y déplacer. Sur mobile, maintenez d’abord le doigt dessus. Si vous avez sélectionné plusieurs conversations, elles se déplacent ensemble.
+
+Pour copier au lieu de déplacer, maintenez <Key>Ctrl</Key> pendant le glissement, ou <Key>Option</Key> sur un Mac.
+
+Certaines colonnes n’acceptent pas toutes les conversations :
+
+- **Les colonnes unifiées** couvrent plusieurs comptes, donc Meron ne sait pas de quel dossier vous parlez. Déposez l’e-mail dans la colonne d’un compte précis.
+- **Les recherches enregistrées** n’affichent que les résultats correspondants. Seule exception : une colonne qui recherche une seule étiquette.
+- **Flux RSS** : les flux ne se déplacent que vers d’autres colonnes RSS, et les e-mails ne peuvent pas y aller.
+- **Discussions** : les discussions restent dans leur propre service, donc les e-mails ne peuvent pas y être déplacés.
+
+</PostSection>
+
+<PostSection>
+
+## Organiser le tableau
+
+- **Réordonner les colonnes :** faites glisser une colonne par son en-tête. Sur mobile, maintenez d’abord le doigt sur l’en-tête.
+- **Réduire une colonne :** choisissez **Réduire** dans son en-tête.
+- **Retirer une colonne :** choisissez **Masquer la colonne** dans son menu. Vos e-mails restent où ils sont.
+- **Afficher moins d’e-mails :** passez tout le tableau sur **Non lu** ou **Suivis**, ou filtrez une seule colonne depuis son menu.
+- **Afficher plus de contenu :** sur ordinateur, modifiez **Largeur de colonne** dans le menu du tableau. Activez **Verrouiller le défilement pendant le glisser-déposer** si le tableau bouge trop pendant le glissement.
+
+Pour renommer un tableau, changer son arrière-plan ou afficher son nombre de non-lus dans la barre latérale, ouvrez **Paramètres du tableau...** depuis le menu du tableau sur ordinateur. Sur mobile, appuyez sur **Options du tableau**. Vous pouvez aussi y supprimer le tableau, sans supprimer aucun e-mail.
+
+</PostSection>
+
+<PostSection>
+
+## Vos tableaux sur vos autres appareils
+
+Pour retrouver les mêmes tableaux partout, configurez la [synchronisation des appareils](/docs/backup-sync#sync) et activez **Paramètres de l’application** sur chaque appareil.
+
+Dans Meron GNOME, un tableau peut aussi contenir des [pages web](/docs/meron-gnome#web-pages). Elles restent sur cet ordinateur.
+
+</PostSection>

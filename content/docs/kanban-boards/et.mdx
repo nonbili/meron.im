@@ -1,0 +1,105 @@
+---
+title: "Kanban-stendid"
+summary: "Paiguta kaustad, sildid, vood ja vestlused kõrvuti veergudesse ning lohista kirju nende vahel."
+section: "E-post"
+order: 4
+---
+
+<PostSection>
+
+Kanban-stend näitab mitut kausta kõrvuti, igaüht oma veerus. Saad hoida silma peal mitmel postkastil korraga või viia kirju läbi etappide, nagu **to-do** ja **review**.
+
+Stendid toimivad arvutis, Androidis ja iOS-is. Alguses on Meronis üks stend ühendatud postkastiga.
+
+<BlogImage
+  src="/screenshots/kanban-board.webp"
+  darkSrc="/screenshots/kanban-board-dark.webp"
+  alt="Kanban-stend ühendatud postkasti veeruga, mille kõrval on veerud siltidega to-do ja review kirjade jaoks"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Loo stend
+
+1. Arvutis vali külgribalt või tiitliribalt **Rohkem → Lisa kanban-stend**. Mobiilis ava navigeerimissahtel, puuduta kontode all **Lisa** ja seejärel **Lisa kanban-stend**.
+2. Pane stendile nimi.
+3. Vali stendi lõpus **+** või stendi menüüst **Lisa veerg**.
+4. Vali kaustad, mida soovid veergudena. Võid kombineerida kontosid, RSS-vooge ja [vestlusi](/docs/chat-accounts#boards).
+
+Kõiki kontosid hõlmava veeru jaoks lisa **Ühendatud postkast**. Et näha selle asemel kõigi kontode saadetud, tärniga märgitud või arhiveeritud kirju, vali veeru nimi ja seejärel teine kaust.
+
+</PostSection>
+
+<PostSection id="tags">
+
+## Jälgi tööd siltidega
+
+Kaust ütleb, kus kiri on. Silt ütleb, mida sellega teha tuleb. Kui igal sildil on oma veerg, saad kirju etappidesse jagada neid kaustast välja viimata.
+
+Lisa esmalt vestlusele silt, näiteks `to-do`: paremklõpsa vestlust ja vali **Sildid**. Seejärel loo sildile veerg:
+
+1. Ava arvutis otsinguvalikud stendi otsingukasti liugurite nupuga.
+2. Vali jaotises **Otsi kohast** soovitud konto veerg või kõigi kontode jaoks **Ühendatud postkast**.
+3. Kirjuta väljale **Sildid** `to-do` ja jäta muud väljad tühjaks.
+4. Vali **Salvesta otsing veeruna**.
+
+Veerg näitab selle sildiga kirju kõigist kaustadest peale Prügikasti ja Rämpsposti. Sildi lisamiseks lohista vestlus veergu. Kui lohistad selle edasi teise sildi veergu, näiteks `review`, vahetab Meron sildi ära.
+
+Sildid sünkroonitakse sinu e-posti serveri kaudu, kui see neid toetab. [E-posti reeglid](/docs/mail-rules) võivad neid sinu eest lisada.
+
+</PostSection>
+
+<PostSection id="searches">
+
+## Salvesta mis tahes otsing veeruna
+
+Samad sammud toimivad ka muude otsingutega, näiteks ühe kliendi lugemata kirjadega. Uus veerg ilmub selle kõrvale, millest otsisid, ja püsib ajakohane.
+
+Otsingu hilisemaks muutmiseks vali see veeru nime alt. Mobiilis ava veeru menüü ja puuduta **Muuda otsingut**.
+
+</PostSection>
+
+<PostSection id="move">
+
+## Teisalda kirju veergude vahel
+
+Lohista vestlus teise kausta veergu, et see sinna teisaldada. Mobiilis hoia seda kõigepealt all. Kui oled valinud mitu vestlust, liiguvad need koos.
+
+Teisaldamise asemel kopeerimiseks hoia lohistades all klahvi <Key>Ctrl</Key>, Macis <Key>Option</Key>.
+
+Mõni veerg ei võta vastu kõiki vestlusi:
+
+- **Ühendatud veerud** hõlmavad mitut kontot, seega ei tea Meron, millist kausta mõtled. Lohista kiri konkreetse konto veergu.
+- **Salvestatud otsingud** näitavad ainult vasteid. Erand on veerg, mis otsib üht silti.
+- **RSS-vood** liiguvad ainult teistesse RSS-veergudesse ja kirju sinna viia ei saa.
+- **Vestlused** jäävad oma teenusesse, seega ei saa kirju neisse teisaldada.
+
+</PostSection>
+
+<PostSection>
+
+## Korrasta stendi
+
+- **Muuda veergude järjekorda:** lohista veergu päisest. Mobiilis hoia päist kõigepealt all.
+- **Ahenda veerg:** vali selle päises **Minimeeri**.
+- **Eemalda veerg:** vali selle menüüst **Peida veerg**. Kirjad jäävad oma kohale.
+- **Näita vähem kirju:** lülita kogu stend valikule **Lugemata** või **Tärniga** või filtreeri üht veergu selle menüüst.
+- **Mahuta ekraanile rohkem:** muuda arvutis stendi menüüs valikut **Veeru laius**. Lülita sisse **Lukusta kerimine lohistamise ajal**, kui stend lohistades liiga palju liigub.
+
+Stendi ümbernimetamiseks, tausta muutmiseks või lugemata kirjade arvu näitamiseks külgribal ava arvutis stendi menüüst **Stendi seaded...**. Mobiilis puuduta **Stendi valikud**. Seal saad stendi ka kustutada, kirju see ei kustuta.
+
+</PostSection>
+
+<PostSection>
+
+## Stendid sinu teistes seadmetes
+
+Et näha igal pool samu stende, seadista [seadmete sünkroonimine](/docs/backup-sync#sync) ja lülita igas seadmes sisse **Rakenduse seaded**.
+
+Meron GNOME’is võib stendil olla ka [veebilehti](/docs/meron-gnome#web-pages). Need jäävad sellesse arvutisse.
+
+</PostSection>

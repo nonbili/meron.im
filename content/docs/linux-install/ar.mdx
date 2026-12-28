@@ -1,0 +1,121 @@
+---
+title: "تثبيت Meron على Linux"
+summary: "اختر بين Flatpak وSnap وAppImage وملف tar، وحافظ على تحديث Meron، وانتقل من حزمة إلى أخرى."
+section: "Linux"
+order: 1
+---
+
+<PostSection>
+
+إذا لم تكن متأكدًا أي حزمة تختار، فاستخدم **Flatpak**. فهي تتضمن ما يحتاج إليه Meron، وتعمل على معظم التوزيعات، وتُحدَّث مع تطبيقاتك الأخرى.
+
+- **[Flatpak](#flatpak)** تعمل على x86_64 وARM64، وتُحدَّث عبر Flathub.
+- **[Snap](#snap)** تعمل على x86_64، وتُحدَّث عبر Snap Store.
+- **[AppImage أو ملف tar](#appimage)** يعمل على توزيعات x86_64 الحديثة، ويُحدَّث من داخل Meron.
+
+إذا كنت تستخدم GNOME، فهناك أيضًا تطبيق أصلي منفصل هو [Meron GNOME](/docs/meron-gnome).
+
+</PostSection>
+
+<PostSection id="flatpak">
+
+## Flatpak
+
+ثبّت Meron من [Flathub](https://flathub.org/apps/jp.nonbili.meron)، أو شغّل:
+
+```sh
+flatpak install flathub jp.nonbili.meron
+```
+
+عادةً ما يحدّثه مركز البرامج لديك. لتحديثه بنفسك:
+
+```sh
+flatpak update jp.nonbili.meron
+```
+
+</PostSection>
+
+<PostSection id="snap">
+
+## Snap
+
+ثبّت Meron من [Snap Store](https://snapcraft.io/meron)، أو شغّل:
+
+```sh
+sudo snap install meron
+```
+
+تحدّثه Snap تلقائيًا.
+
+لا تستطيع حزم snap استخدام حلقة مفاتيح النظام حتى تسمح بذلك. ومن دونها يحتفظ Meron بكلمات مرورك في ملف مشفر ومفتاحه بجانبه، فيستطيع كل من يقرأ ملفاتك أن يقرأها. لاستخدام حلقة المفاتيح، شغّل هذا الأمر **قبل فتح Meron لأول مرة**:
+
+```sh
+sudo snap connect meron:password-manager-service
+```
+
+إذا كنت قد فتحت Meron من قبل، فسيستمر في استخدام الملف.
+
+لتسجيل الرسائل الصوتية في الدردشات، اسمح أيضًا باستخدام الميكروفون:
+
+```sh
+sudo snap connect meron:audio-record
+```
+
+</PostSection>
+
+<PostSection id="appimage">
+
+## AppImage وملف tar
+
+يستخدم كلاهما مكتبات من نظامك. تحتاج إلى GTK 4.14 أو أحدث، وglibc 2.38 أو أحدث، وWebKitGTK 6.0. تتوفر هذه في Debian 13 وUbuntu 24.04 وFedora 40 والإصدارات الأحدث. على الأنظمة الأقدم، استخدم Flatpak أو snap.
+
+ثبّت WebKitGTK إذا لم يكن لديك:
+
+- **Debian, Ubuntu:** `libwebkitgtk-6.0-4`
+- **Fedora:** `webkitgtk6.0`
+- **Arch:** `webkitgtk-6.0`
+
+نزّل أحد الملفين من [GitHub](https://github.com/nonbili/meron/releases/latest). بالنسبة إلى AppImage، اجعله قابلًا للتنفيذ وشغّله:
+
+```sh
+chmod +x meron-linux-amd64.AppImage
+./meron-linux-amd64.AppImage
+```
+
+بالنسبة إلى ملف tar، فك ضغطه وشغّل `meron`:
+
+```sh
+tar -xzf meron-linux-amd64.tar.gz
+./meron
+```
+
+احتفظ بالملف في مكان دائم، مثل مجلد في دليلك الشخصي. يضيف Meron نفسه إلى تطبيقاتك عند تشغيله. إذا نقلت الملف، فشغّله مرة واحدة من مكانه الجديد.
+
+عند صدور إصدار جديد، يخبرك Meron ويثبّته إذا وافقت. يمكنك إيقاف **التحقق من التحديثات تلقائيًا** من **الإعدادات ← عام**.
+
+</PostSection>
+
+<PostSection id="switch">
+
+## الانتقال إلى حزمة أخرى
+
+لكل من Flatpak وsnap بياناتها الخاصة، فلا تظهر حساباتك من تلقاء نفسها بعد الانتقال. أما AppImage وملف tar فيتشاركان البيانات.
+
+1. في الحزمة القديمة، [احفظ ملف نسخة احتياطية](/docs/backup-sync#backup). فعّل **تضمين كلمات مرور الحسابات** كي لا تضطر إلى تسجيل الدخول من جديد ولتنقل مفاتيح OpenPGP معك.
+2. إذا كنت تستخدم **المجلدات المحلية**، [فانسخها احتياطيًا على حدة](/docs/backup-sync#local-folders). ذلك البريد ليس في ملف النسخة الاحتياطية.
+3. أغلق Meron القديم، بما في ذلك من شريط النظام.
+4. ثبّت الحزمة الجديدة وافتحها و[استعد النسخة الاحتياطية](/docs/backup-sync#backup). ثم استعد مجلداتك المحلية.
+5. تأكد من وجود حساباتك وبريدك قبل إزالة الحزمة القديمة.
+
+ينزّل Meron بقية بريدك من الخادم مرة أخرى.
+
+</PostSection>
+
+<PostSection>
+
+## إذا حدث خطأ ما
+
+- **يفتح Meron نافذة فارغة:** راجع [نافذة بيضاء أو فارغة على Linux](/docs/blank-window).
+- **لا يستطيع Meron فتح بياناته:** راجع [أخطاء حلقة المفاتيح على Linux](/docs/linux-keyring).
+
+</PostSection>

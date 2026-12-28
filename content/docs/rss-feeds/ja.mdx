@@ -1,0 +1,107 @@
+---
+title: "RSS フィード"
+summary: "メールの横でウェブサイトを購読し、フィードをフォルダに分け、記事を絞り込み、ほかのリーダーからフィードを取り込みます。"
+section: "メール"
+order: 5
+---
+
+<PostSection>
+
+Meron は RSS と Atom のフィードに対応しており、よく読むサイトの新しい記事がメールの横に届きます。フィードは RSS アカウントに入ります。1 つのアカウントにいくつでもフィードを追加でき、仕事用と個人用を分けるなど、アカウントを増やすこともできます。
+
+<BlogImage
+  src="/screenshots/blog/meron-067-feeds.webp"
+  darkSrc="/screenshots/blog/meron-067-feeds-dark.webp"
+  alt="複数フィードのすべての記事を 1 つのタイムラインに表示し、RSS フォルダの横に未読件数を表示した画面"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 最初のフィードを追加する
+
+1. メールアカウントのときと同じように、[アカウントの入力画面を開きます](/docs/add-account)。
+2. <Strong>RSS</Strong> タブを選びます。
+3. アカウントに名前を付け、最初のフィードのアドレスを入力します。
+4. アカウントを保存します。
+
+ほかのフィードを追加するには、RSS アカウントを開きます。デスクトップでは一覧の上の <Strong>+</Strong> を選び、モバイルでは<Strong>フィードを追加</Strong>をタップします。
+
+フィードのアドレスがわからない場合は、ウェブサイトのアドレスを入力します。Meron がそのサイトのフィードを探します。
+
+</PostSection>
+
+<PostSection id="import">
+
+## ほかのリーダーからフィードを取り込む
+
+ほとんどの RSS リーダーは、購読しているフィードを OPML ファイルに書き出せます。先に Meron で RSS アカウントを追加し、ファイルを読み込みます。
+
+- <Strong>デスクトップでは：</Strong><Strong>設定</Strong>を開いて RSS アカウントを選び、<Strong>OPMLファイル</Strong>の横の<Strong>インポート</Strong>を選びます。
+- <Strong>モバイルでは：</Strong> RSS アカウントを開き、<Strong>⋯</Strong> をタップしてから<Strong>インポート</Strong>をタップします。
+
+同じ場所の<Strong>エクスポート</Strong>で、購読しているフィードをファイルに保存できます。
+
+</PostSection>
+
+<PostSection>
+
+## フィードを読む
+
+各フィードは、一覧に会話のように表示されます。フィードを開くと記事を読めます。<Strong>すべての記事</Strong>を開くと、すべてのフィードを 1 つのタイムラインで読めます。残しておきたい記事にはスターを付けます。
+
+フィードは[カンバンボード](/docs/kanban-boards)にも追加できます。スマートフォルダーには追加できません。
+
+</PostSection>
+
+<PostSection id="folders">
+
+## フィードをフォルダに分ける
+
+デスクトップでは、フィードを右クリックして<Strong>編集</Strong>を選び、<Strong>フォルダー</Strong>でフォルダを選びます。モバイルでは、フィードを開き、<Strong>⋯</Strong> をタップしてから<Strong>フォルダー</Strong>をタップします。
+
+フォルダを切り替えるには、フィード一覧の上の名前を選びます。すべてをもう一度表示するには、<Strong>すべてのフィード</Strong>を開きます。
+
+</PostSection>
+
+<PostSection id="settings">
+
+## 残す記事を選ぶ
+
+フィードごとに設定があります。デスクトップでは、フィードを右クリックして<Strong>編集</Strong>を選びます。モバイルでは、フィードを開き、<Strong>⋯</Strong> をタップしてから<Strong>フィード設定</Strong>をタップします。
+
+- <Strong>タイトルに含めるキーワード</Strong>は、指定した語句の少なくとも 1 つがタイトルに含まれる記事を残します。語句はカンマで区切ります。
+- <Strong>タイトルから除外するキーワード</Strong>は、いずれかの語句を含む記事を除外します。
+- <Strong>オフラインで読むために記事の本文をダウンロード</Strong>は、オフラインでも読めるように各記事をダウンロードします。
+- <Strong>保持する最新記事の件数</Strong>は、デバイスに残す記事の数を制限します。スター付きの記事は常に残り、数に含まれません。
+
+フィルターは、これから Meron が取得する記事にだけ適用されます。
+
+<BlogImage
+  src="/screenshots/blog/meron-066-feed-settings.webp"
+  darkSrc="/screenshots/blog/meron-066-feed-settings-dark.webp"
+  alt="typography と lettering のタイトルフィルター、オフライン閲覧、50 件の保持上限が設定されたフィード設定"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 確認の頻度を変える
+
+デスクトップでは、Meron は起動中に 1 時間ごとにフィードを確認します。変更するには、<Strong>設定</Strong>を開いて RSS アカウントを選び、<Strong>同期の間隔</Strong>を 5 から 1440 分の間で設定します。今すぐ確認するには、一覧のメニューで<Strong>フィードを同期</Strong>を選びます。
+
+</PostSection>
+
+<PostSection>
+
+## フィードを削除する
+
+デスクトップでは、フィードを右クリックして<Strong>編集</Strong>を選び、<Strong>フィードを削除</Strong>を選びます。モバイルでは、フィードを開き、<Strong>⋯</Strong> をタップしてから<Strong>フィードを削除</Strong>をタップします。スター付きも含め、そのフィードの記事も Meron から削除されます。
+
+</PostSection>

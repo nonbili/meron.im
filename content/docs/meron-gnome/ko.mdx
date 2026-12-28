@@ -1,0 +1,130 @@
+---
+title: "Meron GNOME"
+summary: "GNOME 네이티브 앱을 설치하고, 데스크톱용 Meron과 계정을 공유하고, 보드에 웹 페이지를 넣습니다."
+section: "Linux"
+order: 2
+---
+
+<PostSection>
+
+Meron GNOME은 GTK 4와 libadwaita로 만든 GNOME 데스크톱용 네이티브 Meron입니다. 메일, 보드, 채팅, 캘린더, 할 일이 데스크톱용 Meron과 같으므로 다른 페이지의 내용도 대부분 적용됩니다. 일부 버튼과 메뉴는 위치가 다릅니다.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-board.webp"
+  alt="봄 카탈로그 프로젝트를 위한 Inbox, To do, In progress 열이 있는 Meron GNOME의 칸반 보드"
+  width={2400}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="install">
+
+## 설치하기
+
+Debian 13, Fedora 42, Ubuntu 25.04 또는 이후 버전을 실행하는 x86_64 컴퓨터가 필요합니다. Meron GNOME은 시스템의 다음 패키지를 사용합니다.
+
+- **Debian, Ubuntu:** `libadwaita-1-0` 및 `libwebkitgtk-6.0-4`
+- **Fedora:** `libadwaita` 및 `webkitgtk6.0`
+- **Arch:** `libadwaita` 및 `webkitgtk-6.0`
+
+[GitHub](https://github.com/nonbili/meron-lab/releases/latest)에서 AppImage를 다운로드하고, 실행 가능하게 만든 다음 실행하세요.
+
+```sh
+chmod +x meron-gnome-linux-amd64.AppImage
+./meron-gnome-linux-amd64.AppImage
+```
+
+대신 tarball을 사용하려면 `~/.local`에 압축을 푸세요.
+
+```sh
+mkdir -p ~/.local
+tar -xzf meron-gnome-linux-amd64.tar.gz -C ~/.local --strip-components=1
+~/.local/bin/meron-gnome
+```
+
+그러면 Meron GNOME이 앱 목록에 나타납니다. 새 버전이 나오면 알려 주고, 동의하면 설치합니다.
+
+</PostSection>
+
+<PostSection id="same-accounts">
+
+## 데스크톱용 Meron과 함께 사용하기
+
+Meron을 <Strong>AppImage 또는 tarball</Strong>로 사용한다면 Meron GNOME은 같은 계정과 메일을 엽니다. 두 앱을 번갈아 사용할 수 있지만 한 번에 하나만 실행할 수 있습니다. 두 번째 앱이 첫 번째 앱을 종료할지 묻습니다.
+
+<Strong>Flatpak과 snap</Strong>은 데이터를 따로 보관합니다. 계정을 옮기려면 [그곳에서 백업 파일을 저장](/docs/backup-sync#backup)하고 Meron GNOME에서 복원하세요.
+
+내 메일을 건드리지 않고 Meron GNOME을 사용해 보려면 별도의 프로필을 지정하세요.
+
+```sh
+MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
+```
+
+</PostSection>
+
+<PostSection id="web-pages">
+
+## 보드에 웹 페이지 넣기
+
+Meron GNOME에서는 [칸반 보드](/docs/kanban-boards)에 이슈 트래커나 공유 문서 같은 웹 페이지를 메일과 나란히 표시할 수 있습니다.
+
+1. 보드 끝의 <Strong>+</Strong>를 선택한 다음 <Strong>웹 페이지…</Strong>를 선택하세요.
+2. 주소를 입력하고, 원하면 이름도 입력하세요.
+3. 프로필을 선택하거나 <Strong>자동</Strong>으로 두세요.
+4. <Strong>추가</Strong>를 선택한 다음 필요하면 페이지에서 로그인하세요.
+
+프로필이 같은 페이지는 로그인을 공유합니다. <Strong>자동</Strong>은 사이트마다 따로 관리합니다. 한 사이트에서 두 계정을 사용하려면 서로 다른 프로필로 페이지를 두 번 추가하세요.
+
+열 메뉴에는 다른 옵션도 있습니다.
+
+- <Strong>데스크톱 사이트</Strong>를 끄면 좁은 열에 더 잘 맞는 경우가 많은 모바일 버전이 표시됩니다.
+- <Strong>브라우저에서 열기</Strong>: 평소 사용하는 브라우저에서 페이지를 엽니다.
+- <Strong>쿠키 및 사이트 데이터 지우기</Strong>: 같은 프로필을 쓰는 모든 페이지에서 로그아웃합니다.
+
+옆으로 스크롤하지 않고 모든 열을 보려면 보드 메뉴에서 <Strong>열을 창에 맞추기</Strong>를 선택하세요.
+
+웹 페이지와 로그인 상태는 이 컴퓨터에만 남습니다. 다른 기기와 동기화되지 않습니다.
+
+</PostSection>
+
+<PostSection>
+
+## 트레이 아이콘 표시하기
+
+GNOME에서 트레이 아이콘을 표시하려면 [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/) 같은 확장 프로그램이 필요합니다. Ubuntu에는 포함되어 있습니다.
+
+</PostSection>
+
+<PostSection>
+
+## 음성 메시지 녹음하기
+
+채팅에 음성 메시지 녹음 버튼이 보이지 않으면 다음 패키지를 설치하세요.
+
+- **Debian, Ubuntu:** `gstreamer1.0-tools` 및 `gstreamer1.0-plugins-good`
+- **Fedora:** `gstreamer1-plugins-good`
+- **Arch:** `gst-plugins-good`
+
+</PostSection>
+
+<PostSection>
+
+## 제거하기
+
+AppImage 또는 압축을 푼 파일과 `~/.local/share`에 있는 다음 두 파일을 삭제하세요.
+
+- `applications/jp.nonbili.meron.gnome.desktop`
+- `icons/hicolor/512x512/apps/jp.nonbili.meron.gnome.png`
+
+계정과 메일은 데스크톱용 Meron에서 계속 사용할 수 있습니다.
+
+</PostSection>
+
+<PostSection>
+
+## 문제 신고하기
+
+Meron GNOME은 새로운 앱입니다. 작동하지 않거나 빠진 것이 있으면 [이슈를 등록하세요](https://github.com/nonbili/meron-lab/issues). 설정에 있는 로그가 도움이 되지만, 공유하기 전에 읽어 보고 개인 정보를 모두 지우세요.
+
+</PostSection>

@@ -1,0 +1,130 @@
+---
+title: "Meron GNOME"
+summary: "Cài ứng dụng gốc cho GNOME, dùng chung tài khoản với Meron cho máy tính và đặt trang web lên bảng."
+section: "Linux"
+order: 2
+---
+
+<PostSection>
+
+Meron GNOME là phiên bản gốc của Meron cho môi trường GNOME, xây dựng bằng GTK 4 và libadwaita. Thư, bảng, cuộc chat, lịch và việc cần làm đều giống Meron cho máy tính, nên các trang khác phần lớn cũng áp dụng được. Một số nút và menu nằm ở chỗ khác.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-board.webp"
+  alt="Bảng Kanban trong Meron GNOME với các cột Inbox, To do và In progress cho dự án danh mục mùa xuân"
+  width={2400}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="install">
+
+## Cài đặt
+
+Bạn cần máy tính x86_64 chạy Debian 13, Fedora 42, Ubuntu 25.04 trở lên. Meron GNOME dùng các gói sau của hệ thống:
+
+- **Debian, Ubuntu:** `libadwaita-1-0` và `libwebkitgtk-6.0-4`
+- **Fedora:** `libadwaita` và `webkitgtk6.0`
+- **Arch:** `libadwaita` và `webkitgtk-6.0`
+
+Tải AppImage từ [GitHub](https://github.com/nonbili/meron-lab/releases/latest), cho phép thực thi rồi chạy:
+
+```sh
+chmod +x meron-gnome-linux-amd64.AppImage
+./meron-gnome-linux-amd64.AppImage
+```
+
+Nếu muốn dùng tarball, giải nén vào `~/.local`:
+
+```sh
+mkdir -p ~/.local
+tar -xzf meron-gnome-linux-amd64.tar.gz -C ~/.local --strip-components=1
+~/.local/bin/meron-gnome
+```
+
+Meron GNOME sẽ xuất hiện trong danh sách ứng dụng. Ứng dụng báo khi có phiên bản mới và cài đặt nếu bạn đồng ý.
+
+</PostSection>
+
+<PostSection id="same-accounts">
+
+## Dùng cùng Meron cho máy tính
+
+Nếu bạn dùng Meron từ **AppImage hoặc tarball**, Meron GNOME sẽ mở cùng các tài khoản và thư. Bạn có thể chuyển qua lại giữa hai ứng dụng, nhưng mỗi lúc chỉ một ứng dụng chạy được. Ứng dụng mở sau sẽ đề nghị đóng ứng dụng mở trước.
+
+**Flatpak và snap** giữ dữ liệu riêng. Để mang tài khoản sang, [lưu tệp sao lưu ở đó](/docs/backup-sync#backup) rồi khôi phục trong Meron GNOME.
+
+Để dùng thử Meron GNOME mà không động đến thư, hãy cho ứng dụng một hồ sơ riêng:
+
+```sh
+MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
+```
+
+</PostSection>
+
+<PostSection id="web-pages">
+
+## Đặt trang web lên bảng
+
+Trong Meron GNOME, [bảng Kanban](/docs/kanban-boards) có thể hiển thị trang web bên cạnh thư, như công cụ theo dõi vấn đề hoặc tài liệu dùng chung.
+
+1. Chọn **+** ở cuối bảng, rồi chọn **Trang web…**.
+2. Nhập địa chỉ và tên nếu bạn muốn.
+3. Chọn một hồ sơ, hoặc để ở **Tự động**.
+4. Chọn **Thêm**, rồi đăng nhập trên trang nếu cần.
+
+Các trang dùng cùng hồ sơ sẽ chung phiên đăng nhập. **Tự động** giữ từng trang web tách biệt. Để dùng hai tài khoản trên một trang web, thêm trang đó hai lần với hồ sơ khác nhau.
+
+Menu của cột còn có các tùy chọn khác:
+
+- Tắt **Trang web cho máy tính** để dùng bản di động, thường vừa với cột hẹp hơn.
+- **Mở trong trình duyệt** mở trang trong trình duyệt bạn thường dùng.
+- **Xóa cookie và dữ liệu trang web** đăng xuất bạn khỏi mọi trang dùng cùng hồ sơ.
+
+Để thấy mọi cột mà không phải cuộn ngang, chọn **Vừa cột với cửa sổ** trong menu của bảng.
+
+Trang web và phiên đăng nhập chỉ nằm trên máy tính này. Chúng không đồng bộ sang các thiết bị khác.
+
+</PostSection>
+
+<PostSection>
+
+## Hiện biểu tượng trong khay
+
+GNOME cần một tiện ích mở rộng để hiện biểu tượng trong khay, như [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/). Ubuntu đã có sẵn.
+
+</PostSection>
+
+<PostSection>
+
+## Ghi tin nhắn thoại
+
+Nếu không thấy nút ghi tin nhắn thoại trong cuộc chat, hãy cài các gói sau:
+
+- **Debian, Ubuntu:** `gstreamer1.0-tools` và `gstreamer1.0-plugins-good`
+- **Fedora:** `gstreamer1-plugins-good`
+- **Arch:** `gst-plugins-good`
+
+</PostSection>
+
+<PostSection>
+
+## Gỡ cài đặt
+
+Xóa AppImage hoặc các tệp đã giải nén, cùng với hai tệp này trong `~/.local/share`:
+
+- `applications/jp.nonbili.meron.gnome.desktop`
+- `icons/hicolor/512x512/apps/jp.nonbili.meron.gnome.png`
+
+Tài khoản và thư của bạn vẫn còn cho Meron cho máy tính.
+
+</PostSection>
+
+<PostSection>
+
+## Báo lỗi
+
+Meron GNOME còn mới. Nếu có gì không hoạt động hoặc còn thiếu, hãy [mở một báo cáo](https://github.com/nonbili/meron-lab/issues). Nhật ký trong Cài đặt sẽ có ích, nhưng hãy đọc trước khi chia sẻ và bỏ mọi thông tin riêng tư.
+
+</PostSection>

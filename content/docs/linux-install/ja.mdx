@@ -1,0 +1,121 @@
+---
+title: "Linux に Meron をインストールする"
+summary: "Flatpak、Snap、AppImage、tarball から選び、Meron を最新に保ち、別のパッケージに切り替えます。"
+section: "Linux"
+order: 1
+---
+
+<PostSection>
+
+どのパッケージを選べばよいかわからない場合は、<Strong>Flatpak</Strong> を使ってください。Meron に必要なものがすべて含まれ、ほとんどのディストリビューションで動作し、ほかのアプリと一緒に更新されます。
+
+- <Strong>[Flatpak](#flatpak)</Strong> は x86_64 と ARM64 で動作し、Flathub から更新されます。
+- <Strong>[Snap](#snap)</Strong> は x86_64 で動作し、Snap Store から更新されます。
+- <Strong>[AppImage または tarball](#appimage)</Strong> は新しめの x86_64 ディストリビューションで動作し、Meron の中から更新されます。
+
+GNOME を使っている場合は、別のネイティブアプリ [Meron GNOME](/docs/meron-gnome) もあります。
+
+</PostSection>
+
+<PostSection id="flatpak">
+
+## Flatpak
+
+[Flathub](https://flathub.org/apps/jp.nonbili.meron) から Meron をインストールするか、次を実行します。
+
+```sh
+flatpak install flathub jp.nonbili.meron
+```
+
+通常はソフトウェアセンターが更新します。自分で更新するには、次を実行します。
+
+```sh
+flatpak update jp.nonbili.meron
+```
+
+</PostSection>
+
+<PostSection id="snap">
+
+## Snap
+
+[Snap Store](https://snapcraft.io/meron) から Meron をインストールするか、次を実行します。
+
+```sh
+sudo snap install meron
+```
+
+Snap が自動的に更新します。
+
+snap は、許可するまでシステムのキーリングを使えません。キーリングがない場合、Meron はパスワードを暗号化ファイルに保存しますが、その鍵もすぐ横にあるため、ファイルを読める人なら誰でもパスワードを読めます。キーリングを使うには、<Strong>Meron を初めて起動する前に</Strong>次を実行します。
+
+```sh
+sudo snap connect meron:password-manager-service
+```
+
+すでに Meron を起動している場合は、そのままファイルが使われます。
+
+チャットで音声メッセージを録音するには、マイクも許可します。
+
+```sh
+sudo snap connect meron:audio-record
+```
+
+</PostSection>
+
+<PostSection id="appimage">
+
+## AppImage と tarball
+
+どちらもシステムのライブラリを使います。GTK 4.14 以降、glibc 2.38 以降、WebKitGTK 6.0 が必要です。Debian 13、Ubuntu 24.04、Fedora 40 以降には含まれています。古いシステムでは、Flatpak か snap を使ってください。
+
+WebKitGTK がない場合はインストールします。
+
+- **Debian, Ubuntu:** `libwebkitgtk-6.0-4`
+- **Fedora:** `webkitgtk6.0`
+- **Arch:** `webkitgtk-6.0`
+
+[GitHub](https://github.com/nonbili/meron/releases/latest) からどちらかのファイルをダウンロードします。AppImage の場合は、実行可能にして起動します。
+
+```sh
+chmod +x meron-linux-amd64.AppImage
+./meron-linux-amd64.AppImage
+```
+
+tarball の場合は、展開して `meron` を実行します。
+
+```sh
+tar -xzf meron-linux-amd64.tar.gz
+./meron
+```
+
+ファイルは、ホームディレクトリのフォルダなど、動かさない場所に置いてください。Meron は起動時に自分自身をアプリの一覧に追加します。ファイルを移動した場合は、新しい場所から一度起動してください。
+
+新しいバージョンが出ると Meron が知らせ、同意するとインストールします。<Strong>自動的にアップデートを確認</Strong>は<Strong>設定 → 一般</Strong>でオフにできます。
+
+</PostSection>
+
+<PostSection id="switch">
+
+## 別のパッケージに切り替える
+
+Flatpak と snap にはそれぞれ独自のデータがあるため、切り替えてもアカウントは自動では表示されません。AppImage と tarball はデータを共有します。
+
+1. 古いパッケージで[バックアップファイルを保存します](/docs/backup-sync#backup)。<Strong>アカウントのパスワードを含める</Strong>をオンにすると、再ログインが不要になり、OpenPGP の鍵も引き継げます。
+2. <Strong>ローカルフォルダ</Strong>を使っている場合は、[別にバックアップしてください](/docs/backup-sync#local-folders)。そのメールはバックアップファイルに含まれません。
+3. 古い Meron を、システムトレイからも含めて終了します。
+4. 新しいパッケージをインストールして起動し、[バックアップを復元します](/docs/backup-sync#backup)。そのあと、ローカルフォルダを復元します。
+5. 古いパッケージを削除する前に、アカウントとメールがそろっていることを確認します。
+
+残りのメールは、Meron がサーバーからもう一度ダウンロードします。
+
+</PostSection>
+
+<PostSection>
+
+## うまくいかないとき
+
+- <Strong>Meron のウィンドウが空白になる：</Strong> [Linux でウィンドウが真っ白または空白になる](/docs/blank-window)をご覧ください。
+- <Strong>Meron がデータを開けない：</Strong> [Linux でのキーリングのエラー](/docs/linux-keyring)をご覧ください。
+
+</PostSection>

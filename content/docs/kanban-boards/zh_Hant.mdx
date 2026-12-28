@@ -1,0 +1,105 @@
+---
+title: "看板"
+summary: "將資料夾、標籤、訂閱源和聊天並排放入各個欄位，並在它們之間拖曳郵件。"
+section: "郵件"
+order: 4
+---
+
+<PostSection>
+
+看板並排顯示多個資料夾，每個資料夾占一個欄位。你可以同時關注多個收件匣，或讓郵件依序經過 <Strong>to-do</Strong> 和 <Strong>review</Strong> 等步驟。
+
+看板適用於桌面版、Android 和 iOS。Meron 一開始就有一個看板，其中包含你的統一收件匣。
+
+<BlogImage
+  src="/screenshots/kanban-board.webp"
+  darkSrc="/screenshots/kanban-board-dark.webp"
+  alt="看板，統一收件匣欄位旁邊是帶有 to-do 和 review 標籤的郵件欄位"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 建立看板
+
+1. 在桌面版，從側邊欄或標題列選擇<Strong>更多 → 新增看板</Strong>。在行動版，開啟導覽抽屜，點一下帳戶下方的<Strong>新增</Strong>，然後點一下<Strong>新增看板</Strong>。
+2. 為看板命名。
+3. 點一下看板末端的 <Strong>+</Strong>，或在看板選單中選擇<Strong>新增欄位</Strong>。
+4. 選擇要作為欄位的資料夾。你可以混合使用帳戶、RSS 訂閱源和[聊天](/docs/chat-accounts#boards)。
+
+要用一個欄位涵蓋所有帳戶，請加入<Strong>統一收件匣</Strong>。如果想改為顯示所有帳戶的已傳送、已加星號或已封存郵件，請點一下欄位名稱，然後選擇其他資料夾。
+
+</PostSection>
+
+<PostSection id="tags">
+
+## 用標籤追蹤工作
+
+資料夾說明郵件在哪裡，標籤說明你需要對它做什麼。為每個標籤設定一個欄位，就能按步驟整理郵件，而不必將郵件移出資料夾。
+
+首先，為對話加入標籤，例如 `to-do`：在對話上按一下滑鼠右鍵並選擇<Strong>標籤</Strong>。然後為該標籤建立欄位：
+
+1. 在桌面版，點一下看板搜尋框中的滑桿按鈕，開啟搜尋選項。
+2. 在<Strong>搜尋範圍</Strong>下，選擇所需帳戶中的一個欄位，或選擇<Strong>統一收件匣</Strong>以搜尋所有帳戶。
+3. 在<Strong>標籤</Strong>中輸入 `to-do`，其他欄位留空。
+4. 選擇<Strong>將搜尋儲存為欄位</Strong>。
+
+該欄位顯示所有資料夾中帶有此標籤的郵件，垃圾桶和垃圾郵件除外。將對話拖入該欄位即可加入標籤。如果隨後再將它拖到另一個標籤欄位，例如 `review`，Meron 會替換標籤。
+
+如果郵件伺服器支援，標籤會透過伺服器同步。[郵件規則](/docs/mail-rules)可以為你自動加入標籤。
+
+</PostSection>
+
+<PostSection id="searches">
+
+## 將任何搜尋儲存為欄位
+
+同樣的步驟也適用於其他搜尋，例如某位客戶的未讀郵件。新欄位會出現在你搜尋的那個欄位旁邊，並保持更新。
+
+之後要變更搜尋，請點一下欄位名稱下方的搜尋條件。在行動版，開啟欄位選單並點一下<Strong>編輯搜尋</Strong>。
+
+</PostSection>
+
+<PostSection id="move">
+
+## 在欄位之間移動郵件
+
+將對話拖到另一個資料夾的欄位中，即可將它移過去。在行動版，請先長按對話。如果選取了多個對話，它們會一起移動。
+
+要複製而不是移動，請在拖曳時按住 <Key>Ctrl</Key>，在 Mac 上按住 <Key>Option</Key>。
+
+有些欄位不接受所有對話：
+
+- <Strong>統一欄位</Strong>涵蓋多個帳戶，因此 Meron 無法判斷你指的是哪個資料夾。請將郵件放到某個特定帳戶的欄位中。
+- <Strong>已儲存的搜尋</Strong>只顯示符合的內容。只搜尋單一標籤的欄位是例外。
+- <Strong>RSS 訂閱源</Strong>只能移到其他 RSS 欄位，郵件也不能移入其中。
+- <Strong>聊天</Strong>留在各自的服務中，因此無法將郵件移入其中。
+
+</PostSection>
+
+<PostSection>
+
+## 整理看板
+
+- <Strong>重新排列欄位：</Strong>拖曳欄位標題。在行動版，請先長按標題。
+- <Strong>收合欄位：</Strong>點一下欄位標題中的<Strong>最小化</Strong>。
+- <Strong>移除欄位：</Strong>在欄位選單中選擇<Strong>隱藏欄位</Strong>。你的郵件會留在原處。
+- <Strong>顯示較少郵件：</Strong>將整個看板切換為<Strong>未讀</Strong>或<Strong>已加星號</Strong>，或從某個欄位的選單中篩選該欄位。
+- <Strong>在螢幕上顯示更多內容：</Strong>在桌面版，變更看板選單中的<Strong>欄位寬度</Strong>。如果拖曳時看板移動過多，請開啟<Strong>拖曳時鎖定捲動</Strong>。
+
+要重新命名看板、變更背景或在側邊欄顯示未讀數，請在桌面版從看板選單開啟<Strong>看板設定...</Strong>。在行動版，點一下<Strong>看板選項</Strong>。你也可以在那裡刪除看板，這不會刪除任何郵件。
+
+</PostSection>
+
+<PostSection>
+
+## 其他裝置上的看板
+
+要在各處看到相同的看板，請設定[裝置同步](/docs/backup-sync#sync)，並在每部裝置上開啟<Strong>應用程式設定</Strong>。
+
+在 Meron GNOME 中，看板還可以包含[網頁](/docs/meron-gnome#web-pages)。網頁只保留在那部電腦上。
+
+</PostSection>

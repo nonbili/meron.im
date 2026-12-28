@@ -1,0 +1,130 @@
+---
+title: "Meron GNOME"
+summary: "ติดตั้งแอป GNOME แบบเนทีฟ ใช้บัญชีร่วมกับ Meron สำหรับเดสก์ท็อป และวางหน้าเว็บบนบอร์ดของคุณ"
+section: "Linux"
+order: 2
+---
+
+<PostSection>
+
+Meron GNOME คือ Meron เวอร์ชันเนทีฟสำหรับเดสก์ท็อป GNOME สร้างด้วย GTK 4 และ libadwaita มีอีเมล บอร์ด แชต ปฏิทิน และงานเหมือนกับ Meron สำหรับเดสก์ท็อป หน้าอื่นๆ จึงใช้ได้เป็นส่วนใหญ่ ปุ่มและเมนูบางอย่างอยู่คนละตำแหน่ง
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-board.webp"
+  alt="บอร์ด Kanban ใน Meron GNOME ที่มีคอลัมน์ Inbox, To do และ In progress สำหรับโปรเจกต์แค็ตตาล็อกฤดูใบไม้ผลิ"
+  width={2400}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="install">
+
+## ติดตั้ง
+
+คุณต้องมีคอมพิวเตอร์ x86_64 ที่ใช้ Debian 13, Fedora 42, Ubuntu 25.04 หรือใหม่กว่า Meron GNOME ใช้แพ็กเกจเหล่านี้จากระบบของคุณ:
+
+- **Debian, Ubuntu:** `libadwaita-1-0` และ `libwebkitgtk-6.0-4`
+- **Fedora:** `libadwaita` และ `webkitgtk6.0`
+- **Arch:** `libadwaita` และ `webkitgtk-6.0`
+
+ดาวน์โหลด AppImage จาก [GitHub](https://github.com/nonbili/meron-lab/releases/latest) ทำให้เรียกใช้ได้ แล้วเปิด:
+
+```sh
+chmod +x meron-gnome-linux-amd64.AppImage
+./meron-gnome-linux-amd64.AppImage
+```
+
+หากต้องการใช้ tarball แทน ให้แตกไฟล์ลงใน `~/.local`:
+
+```sh
+mkdir -p ~/.local
+tar -xzf meron-gnome-linux-amd64.tar.gz -C ~/.local --strip-components=1
+~/.local/bin/meron-gnome
+```
+
+จากนั้น Meron GNOME จะปรากฏในรายการแอปของคุณ แอปจะแจ้งเมื่อมีเวอร์ชันใหม่และติดตั้งให้หากคุณยอมรับ
+
+</PostSection>
+
+<PostSection id="same-accounts">
+
+## ใช้ร่วมกับ Meron สำหรับเดสก์ท็อป
+
+หากคุณใช้ Meron จาก <Strong>AppImage หรือ tarball</Strong> Meron GNOME จะเปิดบัญชีและอีเมลเดียวกัน คุณสลับใช้สองแอปได้ แต่เปิดได้ครั้งละหนึ่งแอปเท่านั้น แอปที่เปิดทีหลังจะเสนอให้ปิดแอปแรก
+
+<Strong>Flatpak และ snap</Strong> เก็บข้อมูลของตัวเองแยกไว้ หากต้องการนำบัญชีมา ให้[บันทึกไฟล์สำรองที่นั่น](/docs/backup-sync#backup) แล้วกู้คืนใน Meron GNOME
+
+หากต้องการลองใช้ Meron GNOME โดยไม่แตะต้องอีเมลของคุณ ให้กำหนดโปรไฟล์แยก:
+
+```sh
+MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
+```
+
+</PostSection>
+
+<PostSection id="web-pages">
+
+## วางหน้าเว็บบนบอร์ด
+
+ใน Meron GNOME [บอร์ดคัมบัง](/docs/kanban-boards)แสดงหน้าเว็บข้างอีเมลของคุณได้ เช่น ระบบติดตามปัญหาหรือเอกสารที่แชร์
+
+1. เลือก <Strong>+</Strong> ที่ท้ายบอร์ด แล้วเลือก <Strong>หน้าเว็บ…</Strong>
+2. ป้อนที่อยู่ และป้อนชื่อหากต้องการ
+3. เลือกโปรไฟล์ หรือปล่อยไว้ที่ <Strong>อัตโนมัติ</Strong>
+4. เลือก <Strong>เพิ่ม</Strong> แล้วลงชื่อเข้าใช้ในหน้าเว็บหากจำเป็น
+
+หน้าเว็บที่ใช้โปรไฟล์เดียวกันจะใช้การลงชื่อเข้าใช้ร่วมกัน <Strong>อัตโนมัติ</Strong> จะแยกแต่ละเว็บไซต์ออกจากกัน หากต้องการใช้สองบัญชีในเว็บไซต์เดียว ให้เพิ่มหน้านั้นสองครั้งโดยใช้โปรไฟล์ต่างกัน
+
+เมนูของคอลัมน์มีตัวเลือกเพิ่มเติม:
+
+- ปิด <Strong>เว็บไซต์สำหรับเดสก์ท็อป</Strong> เพื่อใช้เวอร์ชันมือถือ ซึ่งมักพอดีกับคอลัมน์แคบมากกว่า
+- <Strong>เปิดในเบราว์เซอร์</Strong> เปิดหน้าเว็บในเบราว์เซอร์ที่คุณใช้ประจำ
+- <Strong>ล้างคุกกี้และข้อมูลเว็บไซต์</Strong> นำคุณออกจากระบบในทุกหน้าที่ใช้โปรไฟล์เดียวกัน
+
+หากต้องการเห็นทุกคอลัมน์โดยไม่ต้องเลื่อนไปด้านข้าง ให้เลือก <Strong>ปรับคอลัมน์ให้พอดีกับหน้าต่าง</Strong> ในเมนูของบอร์ด
+
+หน้าเว็บและการลงชื่อเข้าใช้จะอยู่บนคอมพิวเตอร์เครื่องนี้ และไม่ซิงค์กับอุปกรณ์อื่นของคุณ
+
+</PostSection>
+
+<PostSection>
+
+## แสดงไอคอนในถาดระบบ
+
+GNOME ต้องใช้ส่วนขยายเพื่อแสดงไอคอนในถาดระบบ เช่น [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/) ซึ่ง Ubuntu มีมาให้แล้ว
+
+</PostSection>
+
+<PostSection>
+
+## บันทึกข้อความเสียง
+
+หากไม่เห็นปุ่มบันทึกข้อความเสียงในแชต ให้ติดตั้งแพ็กเกจเหล่านี้:
+
+- **Debian, Ubuntu:** `gstreamer1.0-tools` และ `gstreamer1.0-plugins-good`
+- **Fedora:** `gstreamer1-plugins-good`
+- **Arch:** `gst-plugins-good`
+
+</PostSection>
+
+<PostSection>
+
+## ถอนการติดตั้ง
+
+ลบ AppImage หรือไฟล์ที่แตกออกมา พร้อมกับสองไฟล์นี้ใน `~/.local/share`:
+
+- `applications/jp.nonbili.meron.gnome.desktop`
+- `icons/hicolor/512x512/apps/jp.nonbili.meron.gnome.png`
+
+บัญชีและอีเมลของคุณยังใช้ได้ใน Meron สำหรับเดสก์ท็อป
+
+</PostSection>
+
+<PostSection>
+
+## รายงานปัญหา
+
+Meron GNOME เป็นแอปใหม่ หากมีสิ่งใดใช้ไม่ได้หรือขาดไป ให้[เปิดรายงานปัญหา](https://github.com/nonbili/meron-lab/issues) บันทึกในการตั้งค่าช่วยได้มาก แต่โปรดอ่านก่อนแชร์และลบข้อมูลส่วนตัวทั้งหมดออก
+
+</PostSection>

@@ -1,0 +1,121 @@
+---
+title: "Meron unter Linux installieren"
+summary: "Wählen Sie zwischen Flatpak, Snap, AppImage und Tarball, halten Sie Meron aktuell und wechseln Sie von einem Paket zum anderen."
+section: "Linux"
+order: 1
+---
+
+<PostSection>
+
+Wenn Sie nicht sicher sind, welches Paket Sie nehmen sollen, verwenden Sie das **Flatpak**. Es enthält, was Meron braucht, funktioniert auf den meisten Distributionen und wird mit Ihren anderen Apps aktualisiert.
+
+- **[Flatpak](#flatpak)** läuft auf x86_64 und ARM64 und wird über Flathub aktualisiert.
+- **[Snap](#snap)** läuft auf x86_64 und wird über den Snap Store aktualisiert.
+- **[AppImage oder Tarball](#appimage)** läuft auf aktuellen x86_64-Distributionen und wird direkt in Meron aktualisiert.
+
+Wenn Sie GNOME verwenden, gibt es auch eine eigene native App: [Meron GNOME](/docs/meron-gnome).
+
+</PostSection>
+
+<PostSection id="flatpak">
+
+## Flatpak
+
+Installieren Sie Meron von [Flathub](https://flathub.org/apps/jp.nonbili.meron) oder führen Sie Folgendes aus:
+
+```sh
+flatpak install flathub jp.nonbili.meron
+```
+
+Normalerweise aktualisiert Ihre Softwareverwaltung es. So aktualisieren Sie es selbst:
+
+```sh
+flatpak update jp.nonbili.meron
+```
+
+</PostSection>
+
+<PostSection id="snap">
+
+## Snap
+
+Installieren Sie Meron aus dem [Snap Store](https://snapcraft.io/meron) oder führen Sie Folgendes aus:
+
+```sh
+sudo snap install meron
+```
+
+Snap aktualisiert es automatisch.
+
+Snaps können Ihren System-Schlüsselbund erst nutzen, wenn Sie es erlauben. Ohne ihn bewahrt Meron Ihre Passwörter in einer verschlüsselten Datei auf, deren Schlüssel direkt daneben liegt. Wer Ihre Dateien lesen kann, kann also auch die Passwörter lesen. Um den Schlüsselbund zu nutzen, führen Sie dies aus, **bevor Sie Meron zum ersten Mal starten**:
+
+```sh
+sudo snap connect meron:password-manager-service
+```
+
+Wenn Sie Meron bereits gestartet haben, verwendet es weiterhin die Datei.
+
+Um Sprachnachrichten in Chats aufzunehmen, erlauben Sie auch das Mikrofon:
+
+```sh
+sudo snap connect meron:audio-record
+```
+
+</PostSection>
+
+<PostSection id="appimage">
+
+## AppImage und Tarball
+
+Beide verwenden Bibliotheken Ihres Systems. Sie benötigen GTK 4.14 oder neuer, glibc 2.38 oder neuer und WebKitGTK 6.0. Debian 13, Ubuntu 24.04, Fedora 40 und spätere Versionen bringen sie mit. Verwenden Sie auf älteren Systemen das Flatpak oder den Snap.
+
+Installieren Sie WebKitGTK, falls es fehlt:
+
+- **Debian, Ubuntu:** `libwebkitgtk-6.0-4`
+- **Fedora:** `webkitgtk6.0`
+- **Arch:** `webkitgtk-6.0`
+
+Laden Sie eine der Dateien von [GitHub](https://github.com/nonbili/meron/releases/latest) herunter. Machen Sie das AppImage ausführbar und starten Sie es:
+
+```sh
+chmod +x meron-linux-amd64.AppImage
+./meron-linux-amd64.AppImage
+```
+
+Entpacken Sie den Tarball und starten Sie `meron`:
+
+```sh
+tar -xzf meron-linux-amd64.tar.gz
+./meron
+```
+
+Bewahren Sie die Datei an einem festen Ort auf, etwa in einem Ordner in Ihrem Home-Verzeichnis. Meron trägt sich beim Start in Ihre Apps ein. Wenn Sie die Datei verschieben, starten Sie sie einmal vom neuen Ort.
+
+Wenn es eine neue Version gibt, sagt Meron Ihnen Bescheid und installiert sie nach Ihrer Zustimmung. Sie können **Automatisch nach Updates suchen** unter **Einstellungen → Allgemein** ausschalten.
+
+</PostSection>
+
+<PostSection id="switch">
+
+## Zu einem anderen Paket wechseln
+
+Flatpak und Snap haben jeweils eigene Daten, daher erscheinen Ihre Konten nach einem Wechsel nicht von selbst. AppImage und Tarball teilen sich ihre Daten.
+
+1. [Speichern Sie eine Sicherungsdatei](/docs/backup-sync#backup) im alten Paket. Schalten Sie **Konto-Passwörter einschließen** ein, damit Sie sich nicht erneut anmelden müssen und Ihre OpenPGP-Schlüssel mitkommen.
+2. Wenn Sie **Lokale Ordner** verwenden, [sichern Sie diese separat](/docs/backup-sync#local-folders). Diese E-Mails sind nicht in der Sicherungsdatei enthalten.
+3. Beenden Sie das alte Meron, auch im Infobereich.
+4. Installieren Sie das neue Paket, starten Sie es und [stellen Sie die Sicherung wieder her](/docs/backup-sync#backup). Stellen Sie danach Ihre lokalen Ordner wieder her.
+5. Prüfen Sie, ob Ihre Konten und E-Mails da sind, bevor Sie das alte Paket entfernen.
+
+Ihre übrigen E-Mails lädt Meron erneut vom Server herunter.
+
+</PostSection>
+
+<PostSection>
+
+## Wenn etwas nicht klappt
+
+- **Meron öffnet ein leeres Fenster:** siehe [Weißes oder leeres Fenster unter Linux](/docs/blank-window).
+- **Meron kann seine Daten nicht öffnen:** siehe [Schlüsselbund-Fehler unter Linux](/docs/linux-keyring).
+
+</PostSection>

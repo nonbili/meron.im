@@ -1,0 +1,105 @@
+---
+title: "Tableros Kanban"
+summary: "Coloca tus carpetas, etiquetas, feeds y chats en columnas, unas junto a otras, y arrastra correo entre ellas."
+section: "Correo"
+order: 4
+---
+
+<PostSection>
+
+Un tablero Kanban muestra varias carpetas juntas, cada una en su columna. Puedes vigilar más de una bandeja de entrada a la vez, o mover el correo por pasos como **to-do** y **review**.
+
+Los tableros funcionan en escritorio, Android e iOS. Meron empieza con un tablero que contiene tu bandeja de entrada unificada.
+
+<BlogImage
+  src="/screenshots/kanban-board.webp"
+  darkSrc="/screenshots/kanban-board-dark.webp"
+  alt="Un tablero Kanban con una columna de bandeja de entrada unificada junto a columnas de correo con las etiquetas to-do y review"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Crear un tablero
+
+1. En escritorio, elige **Más → Añadir tablero Kanban** en la barra lateral o en la barra de título. En móvil, abre el panel de navegación, toca **Añadir** debajo de tus cuentas y luego **Añadir tablero Kanban**.
+2. Ponle nombre al tablero.
+3. Elige **+** al final del tablero, o **Añadir columna** en el menú del tablero.
+4. Selecciona las carpetas que quieras como columnas. Puedes mezclar cuentas, feeds RSS y [chats](/docs/chat-accounts#boards).
+
+Para una columna con todas tus cuentas, añade **Bandeja de entrada unificada**. Para ver en su lugar el correo enviado, destacado o archivado de todas las cuentas, elige el nombre de la columna y luego otra carpeta.
+
+</PostSection>
+
+<PostSection id="tags">
+
+## Organizar el trabajo con etiquetas
+
+Una carpeta indica dónde está el correo. Una etiqueta indica qué tienes que hacer con él. Con una columna por etiqueta, puedes repartir el correo en pasos sin sacarlo de su carpeta.
+
+Primero, añade una etiqueta como `to-do` a una conversación: haz clic derecho en ella y elige **Etiquetas**. Después crea una columna para la etiqueta:
+
+1. En escritorio, abre las opciones de búsqueda con el botón de controles deslizantes del cuadro de búsqueda del tablero.
+2. En **Buscar en**, elige una columna de la cuenta que quieras, o **Bandeja de entrada unificada** para todas las cuentas.
+3. Escribe `to-do` en **Etiquetas** y deja vacíos los demás campos.
+4. Elige **Guardar búsqueda como columna**.
+
+La columna muestra el correo con esa etiqueta de todas las carpetas, excepto Papelera y No deseado. Arrastra una conversación a ella para añadir la etiqueta. Si la arrastras después a otra columna de etiqueta, como `review`, Meron cambia una etiqueta por la otra.
+
+Las etiquetas se sincronizan a través de tu servidor de correo si las admite. Las [reglas de correo](/docs/mail-rules) pueden añadirlas por ti.
+
+</PostSection>
+
+<PostSection id="searches">
+
+## Guardar cualquier búsqueda como columna
+
+Los mismos pasos sirven para otras búsquedas, como el correo no leído de un cliente. La columna nueva aparece junto a la que usaste para buscar y se mantiene al día.
+
+Para cambiar la búsqueda más tarde, elígela debajo del nombre de la columna. En móvil, abre el menú de la columna y toca **Editar búsqueda**.
+
+</PostSection>
+
+<PostSection id="move">
+
+## Mover correo entre columnas
+
+Arrastra una conversación a la columna de otra carpeta para moverla allí. En móvil, primero mantenla pulsada. Si has seleccionado varias conversaciones, se mueven juntas.
+
+Para copiar en vez de mover, mantén pulsada <Key>Ctrl</Key> mientras arrastras, u <Key>Option</Key> en un Mac.
+
+Algunas columnas no aceptan cualquier conversación:
+
+- **Las columnas unificadas** abarcan varias cuentas, así que Meron no sabe a qué carpeta te refieres. Suelta el correo en la columna de una cuenta concreta.
+- **Las búsquedas guardadas** solo muestran lo que coincide. La excepción es una columna que busca una sola etiqueta.
+- **Feeds RSS** solo se mueven a otras columnas RSS, y el correo no puede ir allí.
+- **Chats** se quedan en su propio servicio, así que no se les puede mover correo.
+
+</PostSection>
+
+<PostSection>
+
+## Ordenar el tablero
+
+- **Reordenar columnas:** arrastra una columna por su encabezado. En móvil, primero mantén pulsado el encabezado.
+- **Contraer una columna:** elige **Minimizar** en su encabezado.
+- **Quitar una columna:** elige **Ocultar columna** en su menú. Tu correo se queda donde está.
+- **Mostrar menos correo:** cambia todo el tablero a **No leído** o **Destacados**, o filtra una columna desde su menú.
+- **Ver más en pantalla:** en escritorio, cambia **Ancho de columna** en el menú del tablero. Activa **Bloquear el desplazamiento al arrastrar** si el tablero se mueve demasiado al arrastrar.
+
+Para cambiar el nombre o el fondo de un tablero, o mostrar su número de no leídos en la barra lateral, abre **Ajustes de tablero...** desde el menú del tablero en escritorio. En móvil, toca **Opciones de tablero**. Ahí también puedes eliminar el tablero, y eso no elimina ningún correo.
+
+</PostSection>
+
+<PostSection>
+
+## Tus tableros en otros dispositivos
+
+Para ver los mismos tableros en todas partes, configura la [sincronización de dispositivos](/docs/backup-sync#sync) y activa **Ajustes de la aplicación** en cada uno.
+
+En Meron GNOME, un tablero también puede contener [páginas web](/docs/meron-gnome#web-pages). Se quedan en ese ordenador.
+
+</PostSection>

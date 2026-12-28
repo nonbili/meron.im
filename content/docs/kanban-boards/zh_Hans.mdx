@@ -1,0 +1,105 @@
+---
+title: "看板"
+summary: "将文件夹、标签、订阅源和聊天并排放入各列，并在它们之间拖动邮件。"
+section: "邮件"
+order: 4
+---
+
+<PostSection>
+
+看板并排显示多个文件夹，每个文件夹占一列。你可以同时关注多个收件箱，或让邮件依次经过 <Strong>to-do</Strong> 和 <Strong>review</Strong> 等步骤。
+
+看板适用于桌面端、Android 和 iOS。Meron 一开始就有一个看板，其中包含你的统一收件箱。
+
+<BlogImage
+  src="/screenshots/kanban-board.webp"
+  darkSrc="/screenshots/kanban-board-dark.webp"
+  alt="看板，统一收件箱列旁边是带有 to-do 和 review 标签的邮件列"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## 创建看板
+
+1. 在桌面端，从侧边栏或标题栏选择<Strong>更多 → 添加看板</Strong>。在移动端，打开导航抽屉，点击账户下方的<Strong>添加</Strong>，然后点击<Strong>添加看板</Strong>。
+2. 为看板命名。
+3. 点击看板末尾的 <Strong>+</Strong>，或在看板菜单中选择<Strong>添加列</Strong>。
+4. 选择要作为列的文件夹。你可以混合使用账户、RSS 订阅源和[聊天](/docs/chat-accounts#boards)。
+
+要用一列涵盖所有账户，请添加<Strong>统一收件箱</Strong>。如果想改为显示所有账户的已发送、已加星标或已归档邮件，请点击列名，然后选择其他文件夹。
+
+</PostSection>
+
+<PostSection id="tags">
+
+## 用标签跟踪工作
+
+文件夹说明邮件在哪里，标签说明你需要对它做什么。为每个标签设置一列，就能按步骤整理邮件，而不必将邮件移出文件夹。
+
+首先，为会话添加标签，例如 `to-do`：右键点击会话并选择<Strong>标签</Strong>。然后为该标签创建一列：
+
+1. 在桌面端，点击看板搜索框中的滑块按钮，打开搜索选项。
+2. 在<Strong>搜索范围</Strong>下，选择所需账户中的一列，或选择<Strong>统一收件箱</Strong>以搜索所有账户。
+3. 在<Strong>标签</Strong>中输入 `to-do`，其他字段留空。
+4. 选择<Strong>将搜索保存为列</Strong>。
+
+该列显示所有文件夹中带有此标签的邮件，已删除和垃圾邮件除外。将会话拖入该列即可添加标签。如果随后再将它拖到另一个标签列，例如 `review`，Meron 会替换标签。
+
+如果邮件服务器支持，标签会通过服务器同步。[邮件规则](/docs/mail-rules)可以为你自动添加标签。
+
+</PostSection>
+
+<PostSection id="searches">
+
+## 将任意搜索保存为列
+
+同样的步骤也适用于其他搜索，例如某位客户的未读邮件。新列会出现在你搜索的那一列旁边，并保持更新。
+
+以后要更改搜索，请点击列名下方的搜索条件。在移动端，打开列菜单并点击<Strong>编辑搜索</Strong>。
+
+</PostSection>
+
+<PostSection id="move">
+
+## 在列之间移动邮件
+
+将会话拖到另一个文件夹的列中，即可将它移动过去。在移动端，请先长按会话。如果选中了多个会话，它们会一起移动。
+
+要复制而不是移动，请在拖动时按住 <Key>Ctrl</Key>，在 Mac 上按住 <Key>Option</Key>。
+
+有些列不接受所有会话：
+
+- <Strong>统一列</Strong>涵盖多个账户，因此 Meron 无法判断你指的是哪个文件夹。请将邮件放到某个具体账户的列中。
+- <Strong>已保存的搜索</Strong>只显示匹配的内容。只搜索单个标签的列是例外。
+- <Strong>RSS 订阅源</Strong>只能移动到其他 RSS 列，邮件也不能移入其中。
+- <Strong>聊天</Strong>留在各自的服务中，因此无法将邮件移入其中。
+
+</PostSection>
+
+<PostSection>
+
+## 整理看板
+
+- <Strong>重新排列列：</Strong>拖动列标题。在移动端，请先长按标题。
+- <Strong>收起列：</Strong>点击列标题中的<Strong>最小化</Strong>。
+- <Strong>移除列：</Strong>在列菜单中选择<Strong>隐藏列</Strong>。你的邮件会留在原处。
+- <Strong>显示更少邮件：</Strong>将整个看板切换为<Strong>未读</Strong>或<Strong>星标</Strong>，或从某一列的菜单中筛选该列。
+- <Strong>在屏幕上显示更多内容：</Strong>在桌面端，更改看板菜单中的<Strong>列宽</Strong>。如果拖动时看板移动过多，请开启<Strong>拖动时锁定滚动</Strong>。
+
+要重命名看板、更改背景或在侧边栏显示未读数，请在桌面端从看板菜单打开<Strong>看板设置...</Strong>。在移动端，点击<Strong>看板选项</Strong>。你也可以在那里删除看板，这不会删除任何邮件。
+
+</PostSection>
+
+<PostSection>
+
+## 其他设备上的看板
+
+要在各处看到相同的看板，请设置[设备同步](/docs/backup-sync#sync)，并在每台设备上开启<Strong>应用设置</Strong>。
+
+在 Meron GNOME 中，看板还可以包含[网页](/docs/meron-gnome#web-pages)。网页只保留在那台电脑上。
+
+</PostSection>

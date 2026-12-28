@@ -1,0 +1,121 @@
+---
+title: "Instalar Meron en Linux"
+summary: "Elige entre Flatpak, Snap, AppImage y tarball, mantén Meron al día y cambia de uno a otro."
+section: "Linux"
+order: 1
+---
+
+<PostSection>
+
+Si no sabes qué paquete elegir, usa el **Flatpak**. Incluye lo que Meron necesita, funciona en la mayoría de las distribuciones y se actualiza con tus demás apps.
+
+- **[Flatpak](#flatpak)** funciona en x86_64 y ARM64, y se actualiza a través de Flathub.
+- **[Snap](#snap)** funciona en x86_64, y se actualiza a través de Snap Store.
+- **[AppImage o tarball](#appimage)** funciona en distribuciones x86_64 recientes, y se actualiza desde Meron.
+
+Si usas GNOME, también hay una app nativa aparte, [Meron GNOME](/docs/meron-gnome).
+
+</PostSection>
+
+<PostSection id="flatpak">
+
+## Flatpak
+
+Instala Meron desde [Flathub](https://flathub.org/apps/jp.nonbili.meron) o ejecuta:
+
+```sh
+flatpak install flathub jp.nonbili.meron
+```
+
+Normalmente lo actualiza tu centro de software. Para actualizarlo tú:
+
+```sh
+flatpak update jp.nonbili.meron
+```
+
+</PostSection>
+
+<PostSection id="snap">
+
+## Snap
+
+Instala Meron desde [Snap Store](https://snapcraft.io/meron) o ejecuta:
+
+```sh
+sudo snap install meron
+```
+
+Snap lo actualiza automáticamente.
+
+Los snaps no pueden usar el llavero del sistema hasta que lo permitas. Sin él, Meron guarda tus contraseñas en un archivo cifrado con la clave al lado, así que cualquiera que pueda leer tus archivos puede leerlas. Para usar el llavero, ejecuta esto **antes de abrir Meron por primera vez**:
+
+```sh
+sudo snap connect meron:password-manager-service
+```
+
+Si ya has abierto Meron, seguirá usando el archivo.
+
+Para grabar mensajes de voz en los chats, permite también el micrófono:
+
+```sh
+sudo snap connect meron:audio-record
+```
+
+</PostSection>
+
+<PostSection id="appimage">
+
+## AppImage y tarball
+
+Ambos usan bibliotecas de tu sistema. Necesitas GTK 4.14 o posterior, glibc 2.38 o posterior y WebKitGTK 6.0. Debian 13, Ubuntu 24.04, Fedora 40 y las versiones posteriores los incluyen. En sistemas más antiguos, usa el Flatpak o el snap.
+
+Instala WebKitGTK si no lo tienes:
+
+- **Debian, Ubuntu:** `libwebkitgtk-6.0-4`
+- **Fedora:** `webkitgtk6.0`
+- **Arch:** `webkitgtk-6.0`
+
+Descarga cualquiera de los dos archivos desde [GitHub](https://github.com/nonbili/meron/releases/latest). Si es la AppImage, hazla ejecutable y ábrela:
+
+```sh
+chmod +x meron-linux-amd64.AppImage
+./meron-linux-amd64.AppImage
+```
+
+Si es el tarball, descomprímelo y ejecuta `meron`:
+
+```sh
+tar -xzf meron-linux-amd64.tar.gz
+./meron
+```
+
+Guarda el archivo en un lugar permanente, como una carpeta de tu directorio personal. Meron se añade a tus apps al iniciarse. Si mueves el archivo, ábrelo una vez desde su nueva ubicación.
+
+Cuando hay una versión nueva, Meron te avisa y la instala si aceptas. Puedes desactivar **Buscar actualizaciones automáticamente** en **Ajustes → General**.
+
+</PostSection>
+
+<PostSection id="switch">
+
+## Cambiar a otro paquete
+
+El Flatpak y el snap tienen cada uno sus propios datos, así que tus cuentas no aparecen solas al cambiar. La AppImage y el tarball comparten los suyos.
+
+1. En el paquete antiguo, [guarda un archivo de copia de seguridad](/docs/backup-sync#backup). Activa **Incluir las contraseñas de las cuentas** para no tener que iniciar sesión otra vez y llevarte tus claves OpenPGP.
+2. Si usas **Carpetas locales**, [haz una copia de seguridad aparte](/docs/backup-sync#local-folders). Ese correo no está en el archivo de copia de seguridad.
+3. Cierra el Meron antiguo, incluido desde la bandeja del sistema.
+4. Instala el paquete nuevo, ábrelo y [restaura la copia de seguridad](/docs/backup-sync#backup). Después restaura tus carpetas locales.
+5. Comprueba que tus cuentas y tu correo están ahí antes de quitar el paquete antiguo.
+
+Meron vuelve a descargar del servidor el resto de tu correo.
+
+</PostSection>
+
+<PostSection>
+
+## Si algo va mal
+
+- **Meron abre una ventana en blanco:** consulta [Ventana blanca o en blanco en Linux](/docs/blank-window).
+- **Meron no puede abrir sus datos:** consulta [Errores del llavero en Linux](/docs/linux-keyring).
+
+</PostSection>

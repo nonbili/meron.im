@@ -1,0 +1,121 @@
+---
+title: "ติดตั้ง Meron บน Linux"
+summary: "เลือกระหว่าง Flatpak, Snap, AppImage และ tarball อัปเดต Meron อยู่เสมอ และเปลี่ยนจากแบบหนึ่งไปอีกแบบหนึ่ง"
+section: "Linux"
+order: 1
+---
+
+<PostSection>
+
+หากไม่แน่ใจว่าจะเลือกแพ็กเกจใด ให้ใช้ <Strong>Flatpak</Strong> ซึ่งมีทุกอย่างที่ Meron ต้องใช้ ทำงานได้บนดิสทริบิวชันส่วนใหญ่ และอัปเดตไปพร้อมกับแอปอื่นของคุณ
+
+- <Strong>[Flatpak](#flatpak)</Strong> ทำงานบน x86_64 และ ARM64 และอัปเดตผ่าน Flathub
+- <Strong>[Snap](#snap)</Strong> ทำงานบน x86_64 และอัปเดตผ่าน Snap Store
+- <Strong>[AppImage หรือ tarball](#appimage)</Strong> ทำงานบนดิสทริบิวชัน x86_64 รุ่นใหม่ และอัปเดตจากใน Meron
+
+หากคุณใช้ GNOME ยังมีแอปเนทีฟแยกต่างหากชื่อ [Meron GNOME](/docs/meron-gnome)
+
+</PostSection>
+
+<PostSection id="flatpak">
+
+## Flatpak
+
+ติดตั้ง Meron จาก [Flathub](https://flathub.org/apps/jp.nonbili.meron) หรือเรียกใช้:
+
+```sh
+flatpak install flathub jp.nonbili.meron
+```
+
+โดยปกติศูนย์ซอฟต์แวร์จะอัปเดตให้ หากต้องการอัปเดตเอง:
+
+```sh
+flatpak update jp.nonbili.meron
+```
+
+</PostSection>
+
+<PostSection id="snap">
+
+## Snap
+
+ติดตั้ง Meron จาก [Snap Store](https://snapcraft.io/meron) หรือเรียกใช้:
+
+```sh
+sudo snap install meron
+```
+
+Snap จะอัปเดตให้โดยอัตโนมัติ
+
+แพ็กเกจ snap ใช้พวงกุญแจของระบบไม่ได้จนกว่าคุณจะอนุญาต หากไม่มีพวงกุญแจ Meron จะเก็บรหัสผ่านของคุณไว้ในไฟล์ที่เข้ารหัสโดยมีกุญแจอยู่ข้างกัน ใครก็ตามที่อ่านไฟล์ของคุณได้จึงอ่านรหัสผ่านได้ หากต้องการใช้พวงกุญแจ ให้เรียกใช้คำสั่งนี้<Strong>ก่อนเปิด Meron ครั้งแรก</Strong>:
+
+```sh
+sudo snap connect meron:password-manager-service
+```
+
+หากคุณเคยเปิด Meron แล้ว แอปจะใช้ไฟล์ต่อไป
+
+หากต้องการบันทึกข้อความเสียงในแชต ให้อนุญาตไมโครโฟนด้วย:
+
+```sh
+sudo snap connect meron:audio-record
+```
+
+</PostSection>
+
+<PostSection id="appimage">
+
+## AppImage และ tarball
+
+ทั้งสองแบบใช้ไลบรารีจากระบบของคุณ คุณต้องมี GTK 4.14 ขึ้นไป, glibc 2.38 ขึ้นไป และ WebKitGTK 6.0 ซึ่งมีใน Debian 13, Ubuntu 24.04, Fedora 40 และรุ่นที่ใหม่กว่า บนระบบที่เก่ากว่านั้น ให้ใช้ Flatpak หรือ snap
+
+ติดตั้ง WebKitGTK หากยังไม่มี:
+
+- **Debian, Ubuntu:** `libwebkitgtk-6.0-4`
+- **Fedora:** `webkitgtk6.0`
+- **Arch:** `webkitgtk-6.0`
+
+ดาวน์โหลดไฟล์ใดไฟล์หนึ่งจาก [GitHub](https://github.com/nonbili/meron/releases/latest) สำหรับ AppImage ให้ทำให้เรียกใช้ได้แล้วเปิด:
+
+```sh
+chmod +x meron-linux-amd64.AppImage
+./meron-linux-amd64.AppImage
+```
+
+สำหรับ tarball ให้แตกไฟล์แล้วเรียกใช้ `meron`:
+
+```sh
+tar -xzf meron-linux-amd64.tar.gz
+./meron
+```
+
+เก็บไฟล์ไว้ในที่ถาวร เช่น โฟลเดอร์ในไดเรกทอรีหลักของคุณ Meron จะเพิ่มตัวเองลงในรายการแอปเมื่อเริ่มทำงาน หากย้ายไฟล์ ให้เปิดจากที่ใหม่หนึ่งครั้ง
+
+เมื่อมีเวอร์ชันใหม่ Meron จะแจ้งและติดตั้งให้หากคุณยอมรับ คุณปิด <Strong>ตรวจสอบการอัปเดตโดยอัตโนมัติ</Strong> ได้ใน <Strong>การตั้งค่า → ทั่วไป</Strong>
+
+</PostSection>
+
+<PostSection id="switch">
+
+## เปลี่ยนไปใช้แพ็กเกจอื่น
+
+Flatpak และ snap ต่างมีข้อมูลของตัวเอง บัญชีของคุณจึงไม่ปรากฏเองหลังเปลี่ยน ส่วน AppImage และ tarball ใช้ข้อมูลร่วมกัน
+
+1. ในแพ็กเกจเดิม [บันทึกไฟล์สำรอง](/docs/backup-sync#backup) เปิด <Strong>รวมรหัสผ่านบัญชี</Strong> เพื่อไม่ต้องลงชื่อเข้าใช้ใหม่และนำกุญแจ OpenPGP ไปด้วย
+2. หากคุณใช้ <Strong>โฟลเดอร์ในเครื่อง</Strong> ให้[สำรองข้อมูลแยกต่างหาก](/docs/backup-sync#local-folders) อีเมลเหล่านั้นไม่อยู่ในไฟล์สำรอง
+3. ออกจาก Meron ตัวเดิม รวมถึงจากถาดระบบ
+4. ติดตั้งแพ็กเกจใหม่ เปิดแอป แล้ว[กู้คืนข้อมูลสำรอง](/docs/backup-sync#backup) จากนั้นกู้คืนโฟลเดอร์ในเครื่องของคุณ
+5. ตรวจสอบว่าบัญชีและอีเมลของคุณอยู่ครบก่อนลบแพ็กเกจเดิม
+
+Meron จะดาวน์โหลดอีเมลที่เหลือจากเซิร์ฟเวอร์อีกครั้ง
+
+</PostSection>
+
+<PostSection>
+
+## หากมีปัญหา
+
+- <Strong>Meron เปิดเป็นหน้าต่างว่าง:</Strong> ดู[หน้าต่างสีขาวหรือว่างเปล่าบน Linux](/docs/blank-window)
+- <Strong>Meron เปิดข้อมูลของตัวเองไม่ได้:</Strong> ดู[ข้อผิดพลาดของพวงกุญแจบน Linux](/docs/linux-keyring)
+
+</PostSection>

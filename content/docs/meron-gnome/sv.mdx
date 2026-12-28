@@ -1,0 +1,130 @@
+---
+title: "Meron GNOME"
+summary: "Installera den inbyggda GNOME-appen, dela konton med Meron för dator och lägg webbsidor på dina tavlor."
+section: "Linux"
+order: 2
+---
+
+<PostSection>
+
+Meron GNOME är en inbyggd version av Meron för GNOME-skrivbordet, byggd med GTK 4 och libadwaita. Den har samma e-post, tavlor, chattar, kalender och uppgifter som Meron för dator, så de andra sidorna här gäller för det mesta även den. Vissa knappar och menyer finns på andra ställen.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-board.webp"
+  alt="En Kanban-tavla i Meron GNOME med kolumnerna Inbox, To do och In progress för ett projekt med en vårkatalog"
+  width={2400}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="install">
+
+## Installera
+
+Du behöver en x86_64-dator med Debian 13, Fedora 42, Ubuntu 25.04 eller senare. Meron GNOME använder de här paketen från ditt system:
+
+- **Debian, Ubuntu:** `libadwaita-1-0` och `libwebkitgtk-6.0-4`
+- **Fedora:** `libadwaita` och `webkitgtk6.0`
+- **Arch:** `libadwaita` och `webkitgtk-6.0`
+
+Ladda ner AppImage från [GitHub](https://github.com/nonbili/meron-lab/releases/latest), gör filen körbar och starta den:
+
+```sh
+chmod +x meron-gnome-linux-amd64.AppImage
+./meron-gnome-linux-amd64.AppImage
+```
+
+Om du hellre vill använda tarball packar du upp den i `~/.local`:
+
+```sh
+mkdir -p ~/.local
+tar -xzf meron-gnome-linux-amd64.tar.gz -C ~/.local --strip-components=1
+~/.local/bin/meron-gnome
+```
+
+Meron GNOME visas sedan bland dina appar. Den berättar om nya versioner och installerar dem när du godkänner.
+
+</PostSection>
+
+<PostSection id="same-accounts">
+
+## Använda den tillsammans med Meron för dator
+
+Om du använder Meron som **AppImage eller tarball** öppnar Meron GNOME samma konton och e-post. Du kan växla mellan apparna, men bara en kan köras åt gången. Den andra erbjuder sig att avsluta den första.
+
+**Flatpak och snap** håller sina data för sig själva. För att flytta över dina konton [sparar du en säkerhetskopia](/docs/backup-sync#backup) där och återställer den i Meron GNOME.
+
+För att prova Meron GNOME utan att röra din e-post ger du den en separat profil:
+
+```sh
+MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
+```
+
+</PostSection>
+
+<PostSection id="web-pages">
+
+## Lägga webbsidor på en tavla
+
+I Meron GNOME kan en [kanbantavla](/docs/kanban-boards) visa webbsidor bredvid din e-post, till exempel ett ärendehanteringssystem eller ett delat dokument.
+
+1. Välj **+** i slutet av tavlan och sedan **Webbsida…**.
+2. Ange adressen och, om du vill, ett namn.
+3. Välj en profil, eller låt den stå på **Automatisk**.
+4. Välj **Lägg till** och logga sedan in på sidan om det behövs.
+
+Sidor med samma profil delar inloggningar. **Automatisk** håller varje webbplats för sig. För att använda två konton på samma webbplats lägger du till sidan två gånger med olika profiler.
+
+Kolumnens meny har fler alternativ:
+
+- Stäng av **Datorwebbplats** för att få mobilversionen, som ofta passar bättre i en smal kolumn.
+- **Öppna i webbläsaren** öppnar sidan i din vanliga webbläsare.
+- **Rensa kakor och webbplatsdata** loggar ut dig från alla sidor med samma profil.
+
+För att se alla kolumner utan att rulla i sidled väljer du **Anpassa kolumner till fönstret** i tavlans meny.
+
+Webbsidor och deras inloggningar stannar på den här datorn. De synkas inte till dina andra enheter.
+
+</PostSection>
+
+<PostSection>
+
+## Visa ikonen i systemfältet
+
+GNOME behöver ett tillägg för att visa ikoner i systemfältet, till exempel [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/). Ubuntu har det redan.
+
+</PostSection>
+
+<PostSection>
+
+## Spela in röstmeddelanden
+
+Om du inte ser någon knapp för att spela in röstmeddelanden i chattar installerar du de här paketen:
+
+- **Debian, Ubuntu:** `gstreamer1.0-tools` och `gstreamer1.0-plugins-good`
+- **Fedora:** `gstreamer1-plugins-good`
+- **Arch:** `gst-plugins-good`
+
+</PostSection>
+
+<PostSection>
+
+## Avinstallera
+
+Ta bort AppImage-filen eller de uppackade filerna, tillsammans med de här två filerna i `~/.local/share`:
+
+- `applications/jp.nonbili.meron.gnome.desktop`
+- `icons/hicolor/512x512/apps/jp.nonbili.meron.gnome.png`
+
+Dina konton och din e-post finns kvar för Meron för dator.
+
+</PostSection>
+
+<PostSection>
+
+## Rapportera ett problem
+
+Meron GNOME är nytt. Om något inte fungerar eller saknas, [skapa ett ärende](https://github.com/nonbili/meron-lab/issues). Loggen i Inställningar är till hjälp, men läs igenom den innan du delar den och ta bort allt personligt.
+
+</PostSection>

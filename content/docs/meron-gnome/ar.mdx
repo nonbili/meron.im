@@ -1,0 +1,130 @@
+---
+title: "Meron GNOME"
+summary: "ثبّت تطبيق GNOME الأصلي، وشارك الحسابات مع Meron لسطح المكتب، وضع صفحات ويب على لوحاتك."
+section: "Linux"
+order: 2
+---
+
+<PostSection>
+
+Meron GNOME نسخة أصلية من Meron لسطح مكتب GNOME، مبنية باستخدام GTK 4 وlibadwaita. فيها البريد واللوحات والدردشات والتقويم والمهام نفسها الموجودة في Meron لسطح المكتب، لذلك تنطبق عليها الصفحات الأخرى في معظمها. بعض الأزرار والقوائم في أماكن مختلفة.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-board.webp"
+  alt="لوحة كانبان في Meron GNOME تضم أعمدة Inbox وTo do وIn progress لمشروع كتالوج الربيع"
+  width={2400}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="install">
+
+## التثبيت
+
+تحتاج إلى حاسوب x86_64 يعمل بنظام Debian 13 أو Fedora 42 أو Ubuntu 25.04 أو أحدث. يستخدم Meron GNOME هذه الحزم من نظامك:
+
+- **Debian, Ubuntu:** `libadwaita-1-0` و`libwebkitgtk-6.0-4`
+- **Fedora:** `libadwaita` و`webkitgtk6.0`
+- **Arch:** `libadwaita` و`webkitgtk-6.0`
+
+نزّل AppImage من [GitHub](https://github.com/nonbili/meron-lab/releases/latest)، ثم اجعله قابلًا للتنفيذ وشغّله:
+
+```sh
+chmod +x meron-gnome-linux-amd64.AppImage
+./meron-gnome-linux-amd64.AppImage
+```
+
+لاستخدام ملف tar بدلًا منه، فك ضغطه في `~/.local`:
+
+```sh
+mkdir -p ~/.local
+tar -xzf meron-gnome-linux-amd64.tar.gz -C ~/.local --strip-components=1
+~/.local/bin/meron-gnome
+```
+
+يظهر Meron GNOME بعد ذلك بين تطبيقاتك. ويخبرك بالإصدارات الجديدة ويثبّتها إذا وافقت.
+
+</PostSection>
+
+<PostSection id="same-accounts">
+
+## استخدامه مع Meron لسطح المكتب
+
+إذا كنت تستخدم Meron من **AppImage أو ملف tar**، يفتح Meron GNOME الحسابات والبريد نفسه. يمكنك التبديل بين التطبيقين، لكن لا يعمل إلا واحد منهما في الوقت نفسه. ويعرض الثاني إغلاق الأول.
+
+تحتفظ **Flatpak وsnap** ببياناتهما على حدة. لنقل حساباتك، [احفظ ملف نسخة احتياطية هناك](/docs/backup-sync#backup) واستعده في Meron GNOME.
+
+لتجربة Meron GNOME من دون المساس ببريدك، امنحه ملفًا شخصيًا منفصلًا:
+
+```sh
+MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
+```
+
+</PostSection>
+
+<PostSection id="web-pages">
+
+## وضع صفحات ويب على لوحة
+
+في Meron GNOME يمكن أن تعرض [لوحة كانبان](/docs/kanban-boards) صفحات ويب بجانب بريدك، مثل متتبع للمشكلات أو مستند مشترك.
+
+1. اختر **+** في نهاية اللوحة، ثم **صفحة ويب…**.
+2. أدخل العنوان، واسمًا إن أردت.
+3. اختر ملفًا شخصيًا، أو اتركه على **تلقائي**.
+4. اختر **إضافة**، ثم سجّل الدخول في الصفحة إذا لزم الأمر.
+
+تتشارك الصفحات ذات الملف الشخصي نفسه جلسات الدخول. ويُبقي **تلقائي** كل موقع منفصلًا. لاستخدام حسابين على موقع واحد، أضف الصفحة مرتين بملفين شخصيين مختلفين.
+
+في قائمة العمود خيارات أخرى:
+
+- أوقف **موقع سطح المكتب** للحصول على نسخة الهاتف، التي غالبًا ما تناسب العمود الضيق أكثر.
+- **فتح في المتصفح** يفتح الصفحة في متصفحك المعتاد.
+- **مسح ملفات تعريف الارتباط وبيانات الموقع** يسجّل خروجك من كل الصفحات ذات الملف الشخصي نفسه.
+
+لرؤية كل الأعمدة من دون تمرير جانبي، اختر **ملاءمة الأعمدة مع النافذة** في قائمة اللوحة.
+
+تبقى صفحات الويب وجلسات الدخول إليها على هذا الحاسوب. ولا تتم مزامنتها مع أجهزتك الأخرى.
+
+</PostSection>
+
+<PostSection>
+
+## إظهار أيقونة شريط النظام
+
+يحتاج GNOME إلى إضافة لإظهار أيقونات شريط النظام، مثل [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/). وهي مضمّنة في Ubuntu.
+
+</PostSection>
+
+<PostSection>
+
+## تسجيل الرسائل الصوتية
+
+إذا لم ترَ زرًا لتسجيل الرسائل الصوتية في الدردشات، فثبّت هذه الحزم:
+
+- **Debian, Ubuntu:** `gstreamer1.0-tools` و`gstreamer1.0-plugins-good`
+- **Fedora:** `gstreamer1-plugins-good`
+- **Arch:** `gst-plugins-good`
+
+</PostSection>
+
+<PostSection>
+
+## إلغاء التثبيت
+
+احذف AppImage أو الملفات التي فككت ضغطها، مع هذين الملفين في `~/.local/share`:
+
+- `applications/jp.nonbili.meron.gnome.desktop`
+- `icons/hicolor/512x512/apps/jp.nonbili.meron.gnome.png`
+
+تبقى حساباتك وبريدك متاحة في Meron لسطح المكتب.
+
+</PostSection>
+
+<PostSection>
+
+## الإبلاغ عن مشكلة
+
+Meron GNOME جديد. إذا كان هناك ما لا يعمل أو ما ينقص، [فافتح بلاغًا](https://github.com/nonbili/meron-lab/issues). يفيد السجل الموجود في الإعدادات، لكن اقرأه قبل مشاركته واحذف كل ما هو شخصي.
+
+</PostSection>

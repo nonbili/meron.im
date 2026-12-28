@@ -1,0 +1,121 @@
+---
+title: "Instalacja Meron w systemie Linux"
+summary: "Wybierz między Flatpakiem, Snapem, AppImage i archiwum tar, aktualizuj Meron i przechodź z jednego pakietu na drugi."
+section: "Linux"
+order: 1
+---
+
+<PostSection>
+
+Jeśli nie wiesz, który pakiet wybrać, użyj wersji **Flatpak**. Zawiera wszystko, czego potrzebuje Meron, działa w większości dystrybucji i aktualizuje się razem z innymi aplikacjami.
+
+- **[Flatpak](#flatpak)** działa na x86_64 i ARM64 i aktualizuje się przez Flathub.
+- **[Snap](#snap)** działa na x86_64 i aktualizuje się przez Snap Store.
+- **[AppImage lub archiwum tar](#appimage)** działa w nowych dystrybucjach x86_64 i aktualizuje się z poziomu Meron.
+
+Dla GNOME jest też osobna natywna aplikacja, [Meron GNOME](/docs/meron-gnome).
+
+</PostSection>
+
+<PostSection id="flatpak">
+
+## Flatpak
+
+Zainstaluj Meron z [Flathub](https://flathub.org/apps/jp.nonbili.meron) lub uruchom:
+
+```sh
+flatpak install flathub jp.nonbili.meron
+```
+
+Zwykle aktualizuje go centrum oprogramowania. Aby zaktualizować samodzielnie:
+
+```sh
+flatpak update jp.nonbili.meron
+```
+
+</PostSection>
+
+<PostSection id="snap">
+
+## Snap
+
+Zainstaluj Meron ze [Snap Store](https://snapcraft.io/meron) lub uruchom:
+
+```sh
+sudo snap install meron
+```
+
+Snap aktualizuje go automatycznie.
+
+Snapy nie mogą używać systemowego pęku kluczy, dopóki na to nie pozwolisz. Bez niego Meron trzyma hasła w zaszyfrowanym pliku z kluczem tuż obok, więc każdy, kto może czytać Twoje pliki, może je odczytać. Aby używać pęku kluczy, uruchom to polecenie **przed pierwszym uruchomieniem Meron**:
+
+```sh
+sudo snap connect meron:password-manager-service
+```
+
+Jeśli Meron był już uruchomiony, nadal będzie używać pliku.
+
+Aby nagrywać wiadomości głosowe w czatach, zezwól też na mikrofon:
+
+```sh
+sudo snap connect meron:audio-record
+```
+
+</PostSection>
+
+<PostSection id="appimage">
+
+## AppImage i archiwum tar
+
+Oba korzystają z bibliotek systemu. Potrzebujesz GTK 4.14 lub nowszego, glibc 2.38 lub nowszego i WebKitGTK 6.0. Mają je Debian 13, Ubuntu 24.04, Fedora 40 i nowsze wersje. W starszych systemach użyj Flatpaka lub snapa.
+
+Zainstaluj WebKitGTK, jeśli go nie masz:
+
+- **Debian, Ubuntu:** `libwebkitgtk-6.0-4`
+- **Fedora:** `webkitgtk6.0`
+- **Arch:** `webkitgtk-6.0`
+
+Pobierz jeden z plików z [GitHub](https://github.com/nonbili/meron/releases/latest). AppImage oznacz jako wykonywalny i uruchom:
+
+```sh
+chmod +x meron-linux-amd64.AppImage
+./meron-linux-amd64.AppImage
+```
+
+Archiwum tar rozpakuj i uruchom `meron`:
+
+```sh
+tar -xzf meron-linux-amd64.tar.gz
+./meron
+```
+
+Trzymaj plik w stałym miejscu, na przykład w folderze w katalogu domowym. Meron po uruchomieniu dodaje się do listy aplikacji. Jeśli przeniesiesz plik, uruchom go raz z nowego miejsca.
+
+Gdy pojawi się nowa wersja, Meron da znać i zainstaluje ją za Twoją zgodą. Opcję **Automatycznie sprawdzaj aktualizacje** możesz wyłączyć w **Ustawienia → Ogólne**.
+
+</PostSection>
+
+<PostSection id="switch">
+
+## Przejdź na inny pakiet
+
+Flatpak i snap mają osobne dane, więc po zmianie konta nie pojawią się same. AppImage i archiwum tar korzystają ze wspólnych danych.
+
+1. W starym pakiecie [zapisz plik kopii zapasowej](/docs/backup-sync#backup). Włącz **Dołącz hasła kont**, aby nie logować się ponownie i zabrać klucze OpenPGP.
+2. Jeśli używasz sekcji **Foldery lokalne**, [zrób jej osobną kopię](/docs/backup-sync#local-folders). Tej poczty nie ma w pliku kopii zapasowej.
+3. Zamknij stary Meron, także w zasobniku systemowym.
+4. Zainstaluj nowy pakiet, uruchom go i [przywróć kopię zapasową](/docs/backup-sync#backup). Potem przywróć foldery lokalne.
+5. Zanim usuniesz stary pakiet, sprawdź, czy konta i poczta są na miejscu.
+
+Resztę poczty Meron pobierze ponownie z serwera.
+
+</PostSection>
+
+<PostSection>
+
+## Jeśli coś pójdzie nie tak
+
+- **Meron otwiera puste okno:** zobacz [Białe lub puste okno w systemie Linux](/docs/blank-window).
+- **Meron nie może otworzyć swoich danych:** zobacz [Błędy pęku kluczy w systemie Linux](/docs/linux-keyring).
+
+</PostSection>

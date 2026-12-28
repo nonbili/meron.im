@@ -1,0 +1,105 @@
+---
+title: "Tablice Kanban"
+summary: "Umieść foldery, tagi, kanały i czaty obok siebie w kolumnach i przeciągaj między nimi wiadomości."
+section: "Poczta"
+order: 4
+---
+
+<PostSection>
+
+Tablica Kanban pokazuje kilka folderów obok siebie, każdy w osobnej kolumnie. Możesz mieć na oku kilka skrzynek odbiorczych naraz albo prowadzić wiadomości przez etapy, takie jak **to-do** i **review**.
+
+Tablice działają na komputerze, Androidzie i iOS. Na początku Meron ma jedną tablicę ze wspólną skrzynką odbiorczą.
+
+<BlogImage
+  src="/screenshots/kanban-board.webp"
+  darkSrc="/screenshots/kanban-board-dark.webp"
+  alt="Tablica Kanban z kolumną wspólnej skrzynki odbiorczej obok kolumn z wiadomościami z tagami to-do i review"
+  width={2560}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection>
+
+## Utwórz tablicę
+
+1. Na komputerze wybierz **Więcej → Dodaj tablicę Kanban** na pasku bocznym lub pasku tytułu. Na urządzeniu mobilnym otwórz szufladę nawigacji, stuknij **Dodaj** pod swoimi kontami, a potem **Dodaj tablicę Kanban**.
+2. Nadaj tablicy nazwę.
+3. Wybierz **+** na końcu tablicy albo **Dodaj kolumnę** w menu tablicy.
+4. Wybierz foldery, które mają być kolumnami. Możesz łączyć konta, kanały RSS i [czaty](/docs/chat-accounts#boards).
+
+Aby mieć kolumnę obejmującą wszystkie konta, dodaj **Wspólna skrzynka odbiorcza**. Aby zamiast tego zobaczyć wysłane, oznaczone gwiazdką lub zarchiwizowane wiadomości ze wszystkich kont, wybierz nazwę kolumny, a potem inny folder.
+
+</PostSection>
+
+<PostSection id="tags">
+
+## Śledź pracę za pomocą tagów
+
+Folder mówi, gdzie jest wiadomość. Tag mówi, co trzeba z nią zrobić. Mając kolumnę dla każdego tagu, możesz dzielić pocztę na etapy bez wyjmowania jej z folderu.
+
+Najpierw dodaj do rozmowy tag, na przykład `to-do`: kliknij ją prawym przyciskiem myszy i wybierz **Tagi**. Potem utwórz kolumnę dla tego tagu:
+
+1. Na komputerze otwórz opcje wyszukiwania przyciskiem z suwakami w polu wyszukiwania tablicy.
+2. W polu **Szukaj w** wybierz kolumnę z odpowiedniego konta albo **Wspólna skrzynka odbiorcza** dla wszystkich kont.
+3. Wpisz `to-do` w polu **Tagi**, a pozostałe pola zostaw puste.
+4. Wybierz **Zapisz wyszukiwanie jako kolumnę**.
+
+Kolumna pokazuje wiadomości z tym tagiem ze wszystkich folderów oprócz kosza i spamu. Przeciągnij do niej rozmowę, aby dodać tag. Jeśli potem przeciągniesz ją do kolumny innego tagu, na przykład `review`, Meron zamieni tagi.
+
+Tagi synchronizują się przez Twój serwer poczty, jeśli je obsługuje. [Reguły poczty](/docs/mail-rules) mogą dodawać je za Ciebie.
+
+</PostSection>
+
+<PostSection id="searches">
+
+## Zapisz dowolne wyszukiwanie jako kolumnę
+
+Te same kroki działają dla innych wyszukiwań, na przykład nieprzeczytanych wiadomości od jednego klienta. Nowa kolumna pojawia się obok tej, w której szukasz, i na bieżąco się aktualizuje.
+
+Aby później zmienić wyszukiwanie, wybierz je pod nazwą kolumny. Na urządzeniu mobilnym otwórz menu kolumny i stuknij **Edytuj wyszukiwanie**.
+
+</PostSection>
+
+<PostSection id="move">
+
+## Przenoś pocztę między kolumnami
+
+Przeciągnij rozmowę do kolumny innego folderu, aby ją tam przenieść. Na urządzeniu mobilnym najpierw ją przytrzymaj. Jeśli zaznaczysz kilka rozmów, przeniosą się razem.
+
+Aby skopiować zamiast przenieść, podczas przeciągania przytrzymaj <Key>Ctrl</Key>, a na Macu <Key>Option</Key>.
+
+Niektóre kolumny nie przyjmują każdej rozmowy:
+
+- **Wspólne kolumny** obejmują kilka kont, więc Meron nie wie, o który folder chodzi. Upuść wiadomość na kolumnie konkretnego konta.
+- **Zapisane wyszukiwania** pokazują tylko pasujące wiadomości. Wyjątkiem jest kolumna, która szuka jednego tagu.
+- **Kanały RSS** można przenosić tylko do innych kolumn RSS, a poczty nie da się tam przenieść.
+- **Czaty** pozostają w swojej usłudze, więc nie można przenieść do nich poczty.
+
+</PostSection>
+
+<PostSection>
+
+## Uporządkuj tablicę
+
+- **Zmiana kolejności kolumn:** przeciągnij kolumnę za nagłówek. Na urządzeniu mobilnym najpierw przytrzymaj nagłówek.
+- **Zwijanie kolumny:** wybierz **Minimalizuj** w jej nagłówku.
+- **Usuwanie kolumny:** wybierz **Ukryj kolumnę** w jej menu. Poczta zostaje tam, gdzie była.
+- **Mniej poczty na widoku:** przełącz całą tablicę na **Nieprzeczytane** lub **Oznaczone gwiazdką** albo przefiltruj jedną kolumnę z jej menu.
+- **Więcej na ekranie:** na komputerze zmień **Szerokość kolumny** w menu tablicy. Włącz **Zablokuj przewijanie podczas przeciągania**, jeśli tablica za bardzo się przesuwa podczas przeciągania.
+
+Aby zmienić nazwę lub tło tablicy albo pokazać liczbę nieprzeczytanych na pasku bocznym, na komputerze otwórz **Ustawienia tablicy...** w menu tablicy. Na urządzeniu mobilnym stuknij **Opcje tablicy**. Możesz tam też usunąć tablicę, co nie usuwa żadnej poczty.
+
+</PostSection>
+
+<PostSection>
+
+## Tablice na innych urządzeniach
+
+Aby wszędzie widzieć te same tablice, skonfiguruj [synchronizację urządzeń](/docs/backup-sync#sync) i włącz **Ustawienia aplikacji** na każdym z nich.
+
+W Meron GNOME tablica może też zawierać [strony internetowe](/docs/meron-gnome#web-pages). Pozostają one na tym komputerze.
+
+</PostSection>

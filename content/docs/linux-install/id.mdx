@@ -1,0 +1,121 @@
+---
+title: "Memasang Meron di Linux"
+summary: "Pilih antara Flatpak, Snap, AppImage, dan tarball, jaga Meron tetap terbaru, dan beralih dari satu ke yang lain."
+section: "Linux"
+order: 1
+---
+
+<PostSection>
+
+Jika Anda tidak yakin paket mana yang dipilih, gunakan **Flatpak**. Paket ini memuat semua yang dibutuhkan Meron, berjalan di sebagian besar distribusi, dan diperbarui bersama aplikasi lain.
+
+- **[Flatpak](#flatpak)** berjalan di x86_64 dan ARM64, dan diperbarui melalui Flathub.
+- **[Snap](#snap)** berjalan di x86_64, dan diperbarui melalui Snap Store.
+- **[AppImage atau tarball](#appimage)** berjalan di distribusi x86_64 terbaru, dan diperbarui dari dalam Meron.
+
+Jika Anda memakai GNOME, ada juga aplikasi native terpisah, [Meron GNOME](/docs/meron-gnome).
+
+</PostSection>
+
+<PostSection id="flatpak">
+
+## Flatpak
+
+Pasang Meron dari [Flathub](https://flathub.org/apps/jp.nonbili.meron), atau jalankan:
+
+```sh
+flatpak install flathub jp.nonbili.meron
+```
+
+Biasanya pusat perangkat lunak yang memperbaruinya. Untuk memperbarui sendiri:
+
+```sh
+flatpak update jp.nonbili.meron
+```
+
+</PostSection>
+
+<PostSection id="snap">
+
+## Snap
+
+Pasang Meron dari [Snap Store](https://snapcraft.io/meron), atau jalankan:
+
+```sh
+sudo snap install meron
+```
+
+Snap memperbaruinya secara otomatis.
+
+Snap tidak bisa memakai keyring sistem sampai Anda mengizinkannya. Tanpa itu, Meron menyimpan kata sandi Anda di file terenkripsi dengan kuncinya di sebelahnya, jadi siapa pun yang bisa membaca file Anda bisa membacanya. Untuk memakai keyring, jalankan ini **sebelum membuka Meron untuk pertama kali**:
+
+```sh
+sudo snap connect meron:password-manager-service
+```
+
+Jika Anda sudah pernah membuka Meron, Meron tetap memakai file itu.
+
+Untuk merekam pesan suara di obrolan, izinkan juga mikrofon:
+
+```sh
+sudo snap connect meron:audio-record
+```
+
+</PostSection>
+
+<PostSection id="appimage">
+
+## AppImage dan tarball
+
+Keduanya memakai pustaka dari sistem Anda. Anda butuh GTK 4.14 atau lebih baru, glibc 2.38 atau lebih baru, dan WebKitGTK 6.0. Debian 13, Ubuntu 24.04, Fedora 40, dan rilis yang lebih baru memilikinya. Di sistem yang lebih lama, gunakan Flatpak atau snap.
+
+Pasang WebKitGTK jika belum ada:
+
+- **Debian, Ubuntu:** `libwebkitgtk-6.0-4`
+- **Fedora:** `webkitgtk6.0`
+- **Arch:** `webkitgtk-6.0`
+
+Unduh salah satu file dari [GitHub](https://github.com/nonbili/meron/releases/latest). Untuk AppImage, jadikan dapat dieksekusi lalu jalankan:
+
+```sh
+chmod +x meron-linux-amd64.AppImage
+./meron-linux-amd64.AppImage
+```
+
+Untuk tarball, ekstrak lalu jalankan `meron`:
+
+```sh
+tar -xzf meron-linux-amd64.tar.gz
+./meron
+```
+
+Simpan file di tempat tetap, seperti folder di direktori home Anda. Meron menambahkan dirinya ke daftar aplikasi saat dijalankan. Jika Anda memindahkan file, jalankan sekali dari tempat barunya.
+
+Saat ada versi baru, Meron memberi tahu dan memasangnya jika Anda setuju. Anda bisa menonaktifkan **Periksa pembaruan secara otomatis** di **Pengaturan → Umum**.
+
+</PostSection>
+
+<PostSection id="switch">
+
+## Beralih ke paket lain
+
+Flatpak dan snap masing-masing punya data sendiri, jadi akun Anda tidak muncul dengan sendirinya setelah beralih. AppImage dan tarball berbagi data yang sama.
+
+1. Di paket lama, [simpan file cadangan](/docs/backup-sync#backup). Aktifkan **Sertakan kata sandi akun** agar tidak perlu masuk lagi dan kunci OpenPGP Anda ikut terbawa.
+2. Jika Anda memakai **Folder Lokal**, [cadangkan secara terpisah](/docs/backup-sync#local-folders). Email itu tidak ada di file cadangan.
+3. Keluar dari Meron yang lama, termasuk dari baki sistem.
+4. Pasang paket baru, buka, dan [pulihkan cadangannya](/docs/backup-sync#backup). Lalu pulihkan folder lokal Anda.
+5. Pastikan akun dan email Anda sudah ada sebelum menghapus paket lama.
+
+Meron mengunduh lagi sisa email Anda dari server.
+
+</PostSection>
+
+<PostSection>
+
+## Jika ada masalah
+
+- **Meron membuka jendela kosong:** lihat [Jendela putih atau kosong di Linux](/docs/blank-window).
+- **Meron tidak bisa membuka datanya:** lihat [Kesalahan keyring di Linux](/docs/linux-keyring).
+
+</PostSection>

@@ -1,0 +1,130 @@
+---
+title: "Meron GNOME"
+summary: "Yerel GNOME uygulamasını kurun, hesaplarınızı masaüstü için Meron’la paylaşın ve panolarınıza web sayfaları koyun."
+section: "Linux"
+order: 2
+---
+
+<PostSection>
+
+Meron GNOME, Meron’un GNOME masaüstü için GTK 4 ve libadwaita ile yapılmış yerel sürümüdür. Postalar, panolar, sohbetler, takvim ve görevler masaüstü için Meron’dakiyle aynıdır, bu yüzden diğer sayfalar da büyük ölçüde geçerlidir. Bazı düğmeler ve menüler farklı yerlerdedir.
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-board.webp"
+  alt="Meron GNOME'da bir bahar kataloğu projesi için Inbox, To do ve In progress sütunlarını içeren Kanban panosu"
+  width={2400}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="install">
+
+## Kurun
+
+Debian 13, Fedora 42, Ubuntu 25.04 veya sonraki bir sürümü çalıştıran x86_64 bir bilgisayar gerekir. Meron GNOME sisteminizdeki şu paketleri kullanır:
+
+- **Debian, Ubuntu:** `libadwaita-1-0` ve `libwebkitgtk-6.0-4`
+- **Fedora:** `libadwaita` ve `webkitgtk6.0`
+- **Arch:** `libadwaita` ve `webkitgtk-6.0`
+
+AppImage dosyasını [GitHub](https://github.com/nonbili/meron-lab/releases/latest) üzerinden indirin, çalıştırılabilir yapın ve açın:
+
+```sh
+chmod +x meron-gnome-linux-amd64.AppImage
+./meron-gnome-linux-amd64.AppImage
+```
+
+Bunun yerine tarball kullanmak için arşivi `~/.local` içine açın:
+
+```sh
+mkdir -p ~/.local
+tar -xzf meron-gnome-linux-amd64.tar.gz -C ~/.local --strip-components=1
+~/.local/bin/meron-gnome
+```
+
+Meron GNOME ardından uygulamalarınız arasında görünür. Yeni sürümleri bildirir ve kabul ederseniz kurar.
+
+</PostSection>
+
+<PostSection id="same-accounts">
+
+## Masaüstü için Meron’la birlikte kullanın
+
+Meron’u **AppImage veya tarball** olarak kullanıyorsanız Meron GNOME aynı hesapları ve postaları açar. İki uygulama arasında geçiş yapabilirsiniz, ancak aynı anda yalnızca biri çalışabilir. İkincisi, birincisini kapatmayı önerir.
+
+**Flatpak ve snap** verilerini kendilerine saklar. Hesaplarınızı getirmek için [orada bir yedek dosyası kaydedin](/docs/backup-sync#backup) ve Meron GNOME’da geri yükleyin.
+
+Meron GNOME’u postalarınıza dokunmadan denemek için ona ayrı bir profil verin:
+
+```sh
+MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
+```
+
+</PostSection>
+
+<PostSection id="web-pages">
+
+## Panoya web sayfaları koyun
+
+Meron GNOME’da bir [Kanban panosu](/docs/kanban-boards), postalarınızın yanında sorun izleyici veya paylaşılan belge gibi web sayfalarını gösterebilir.
+
+1. Panonun sonundaki **+** düğmesini, ardından **Web sayfası…** seçeneğini seçin.
+2. Adresi ve isterseniz bir ad girin.
+3. Bir profil seçin veya **Otomatik** olarak bırakın.
+4. **Ekle** düğmesini seçin, gerekirse sayfada oturum açın.
+
+Aynı profili kullanan sayfalar oturumlarını paylaşır. **Otomatik** her siteyi ayrı tutar. Bir sitede iki hesap kullanmak için sayfayı farklı profillerle iki kez ekleyin.
+
+Sütun menüsünde başka seçenekler de var:
+
+- Dar bir sütuna çoğu zaman daha iyi sığan mobil sürüm için **Masaüstü sitesi** seçeneğini kapatın.
+- **Tarayıcıda aç** sayfayı her zamanki tarayıcınızda açar.
+- **Çerezleri ve site verilerini temizle**, aynı profildeki tüm sayfalarda oturumunuzu kapatır.
+
+Yana kaydırmadan tüm sütunları görmek için pano menüsünden **Sütunları pencereye sığdır** seçeneğini seçin.
+
+Web sayfaları ve oturumları bu bilgisayarda kalır. Diğer cihazlarınızla eşitlenmez.
+
+</PostSection>
+
+<PostSection>
+
+## Tepsi simgesini gösterin
+
+GNOME’un tepsi simgelerini göstermesi için [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/) gibi bir uzantı gerekir. Ubuntu’da bu hazır gelir.
+
+</PostSection>
+
+<PostSection>
+
+## Sesli mesaj kaydedin
+
+Sohbetlerde sesli mesaj kaydetme düğmesini görmüyorsanız şu paketleri kurun:
+
+- **Debian, Ubuntu:** `gstreamer1.0-tools` ve `gstreamer1.0-plugins-good`
+- **Fedora:** `gstreamer1-plugins-good`
+- **Arch:** `gst-plugins-good`
+
+</PostSection>
+
+<PostSection>
+
+## Kaldırın
+
+AppImage dosyasını veya arşivden çıkan dosyaları, `~/.local/share` içindeki şu iki dosyayla birlikte silin:
+
+- `applications/jp.nonbili.meron.gnome.desktop`
+- `icons/hicolor/512x512/apps/jp.nonbili.meron.gnome.png`
+
+Hesaplarınız ve postalarınız masaüstü için Meron’da kullanılabilir kalır.
+
+</PostSection>
+
+<PostSection>
+
+## Sorun bildirin
+
+Meron GNOME yenidir. Bir şey çalışmıyorsa veya eksikse [bir kayıt açın](https://github.com/nonbili/meron-lab/issues). Ayarlar’daki günlük işe yarar, ancak paylaşmadan önce okuyun ve kişisel olan her şeyi çıkarın.
+
+</PostSection>

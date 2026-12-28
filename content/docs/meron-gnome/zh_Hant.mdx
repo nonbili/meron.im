@@ -1,0 +1,130 @@
+---
+title: "Meron GNOME"
+summary: "安裝 GNOME 原生應用程式，與 Meron 桌面版共用帳戶，並將網頁放到看板上。"
+section: "Linux"
+order: 2
+---
+
+<PostSection>
+
+Meron GNOME 是 Meron 專為 GNOME 桌面打造的原生版本，使用 GTK 4 和 libadwaita 建置。它的郵件、看板、聊天、行事曆和工作與 Meron 桌面版相同，因此其他頁面大多也適用。部分按鈕和選單的位置有所不同。
+
+<BlogImage
+  src="/screenshots/blog/meron-gnome-board.webp"
+  alt="Meron GNOME 中的看板，包含春季型錄專案的 Inbox、To do 和 In progress 欄位"
+  width={2400}
+  height={1600}
+/>
+
+</PostSection>
+
+<PostSection id="install">
+
+## 安裝
+
+你需要一部執行 Debian 13、Fedora 42、Ubuntu 25.04 或更新版本的 x86_64 電腦。Meron GNOME 使用系統中的這些套件：
+
+- **Debian, Ubuntu:** `libadwaita-1-0` 和 `libwebkitgtk-6.0-4`
+- **Fedora:** `libadwaita` 和 `webkitgtk6.0`
+- **Arch:** `libadwaita` 和 `webkitgtk-6.0`
+
+從 [GitHub](https://github.com/nonbili/meron-lab/releases/latest) 下載 AppImage，將它設為可執行檔並執行：
+
+```sh
+chmod +x meron-gnome-linux-amd64.AppImage
+./meron-gnome-linux-amd64.AppImage
+```
+
+如果想改用 tar 壓縮檔，請解壓縮到 `~/.local`：
+
+```sh
+mkdir -p ~/.local
+tar -xzf meron-gnome-linux-amd64.tar.gz -C ~/.local --strip-components=1
+~/.local/bin/meron-gnome
+```
+
+之後 Meron GNOME 會出現在你的應用程式中。有新版本時它會通知你，並在你同意後安裝。
+
+</PostSection>
+
+<PostSection id="same-accounts">
+
+## 與 Meron 桌面版一起使用
+
+如果你使用 Meron 的 <Strong>AppImage 或 tar 壓縮檔</Strong>，Meron GNOME 會開啟相同的帳戶和郵件。你可以在兩個應用程式之間切換，但同一時間只能執行一個。後開啟的應用程式會提示你關閉先開啟的應用程式。
+
+<Strong>Flatpak 和 snap</Strong> 的資料是獨立的。要帶入你的帳戶，請[在那裡儲存備份檔案](/docs/backup-sync#backup)，然後在 Meron GNOME 中還原。
+
+要試用 Meron GNOME 而不影響你的郵件，請為它指定單獨的設定檔：
+
+```sh
+MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
+```
+
+</PostSection>
+
+<PostSection id="web-pages">
+
+## 將網頁放到看板上
+
+在 Meron GNOME 中，[看板](/docs/kanban-boards)可以在郵件旁顯示網頁，例如問題追蹤工具或共用文件。
+
+1. 點一下看板末端的 <Strong>+</Strong>，然後選擇<Strong>網頁…</Strong>。
+2. 輸入網址，如有需要也可輸入名稱。
+3. 選擇一個設定檔，或保持<Strong>自動</Strong>。
+4. 點一下<Strong>新增</Strong>，如有需要，再在網頁中登入。
+
+使用相同設定檔的網頁共用登入狀態。<Strong>自動</Strong>會將各個網站分開。要在同一網站使用兩個帳戶，請用不同的設定檔加入該網頁兩次。
+
+欄位選單中還有更多選項：
+
+- 關閉<Strong>電腦版網站</Strong>可取得行動版網頁，通常更適合較窄的欄位。
+- <Strong>在瀏覽器中開啟</Strong>會在你常用的瀏覽器中開啟網頁。
+- <Strong>清除 Cookie 和網站資料</Strong>會讓你登出使用相同設定檔的所有網頁。
+
+要不必橫向捲動就看到所有欄位，請在看板選單中選擇<Strong>使欄位符合視窗</Strong>。
+
+網頁及其登入狀態保留在這部電腦上，不會同步到其他裝置。
+
+</PostSection>
+
+<PostSection>
+
+## 顯示系統匣圖示
+
+GNOME 需要擴充功能才能顯示系統匣圖示，例如 [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/)。Ubuntu 已內建。
+
+</PostSection>
+
+<PostSection>
+
+## 錄製語音訊息
+
+如果聊天中沒有錄製語音訊息的按鈕，請安裝以下套件：
+
+- **Debian, Ubuntu:** `gstreamer1.0-tools` 和 `gstreamer1.0-plugins-good`
+- **Fedora:** `gstreamer1-plugins-good`
+- **Arch:** `gst-plugins-good`
+
+</PostSection>
+
+<PostSection>
+
+## 解除安裝
+
+刪除 AppImage 或解壓縮出的檔案，以及 `~/.local/share` 中的這兩個檔案：
+
+- `applications/jp.nonbili.meron.gnome.desktop`
+- `icons/hicolor/512x512/apps/jp.nonbili.meron.gnome.png`
+
+你的帳戶和郵件仍可在 Meron 桌面版中使用。
+
+</PostSection>
+
+<PostSection>
+
+## 回報問題
+
+Meron GNOME 是一款新應用程式。如果有功能無法使用或缺少，請[提交問題](https://github.com/nonbili/meron-lab/issues)。設定中的記錄會有幫助，但分享前請先閱讀，並刪除所有個人資訊。
+
+</PostSection>

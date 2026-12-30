@@ -1,0 +1,82 @@
+---
+slug: "meron-0-7-1"
+version: "0.7.1"
+title: "Meron 0.7.1：メールを相手ごとにまとめて表示"
+publishedAt: "2026-12-30"
+readingTime: "2分で読めます"
+summary: "スマートフォルダーで相手を選ぶと、2 人だけでやり取りしたメールを件名やアカウントをまたいで表示できます。送信した返信やアーカイブしたメッセージも含まれます。モバイルでは、Meron の起動時にそのフォルダーを直接開けます。"
+highlights:
+  - "相手ごとのメールを 1 つの会話として読み、どのスレッドも開いて返信できます"
+  - "モバイルの起動時の画面に、スマートフォルダー、受信トレイ、カンバンボードを選べます"
+  - "メールの移動やコピーの途中でフォルダーを作成できます"
+  - "Android と iOS で RSS の記事を翻訳できます"
+image: "/screenshots/blog/meron-071-people.webp"
+releaseBadge: "リリース · v0.7.1"
+---
+
+<PostSection>
+
+## 土曜日の予定が 2 つ
+
+金曜日、Mira から「明日、新しいウェルカム画面を見てもらえますか？」と連絡が来ました。引き受ける前に、確認したいことが 1 つあります。港のそばのカフェの予約は、土曜日だったでしょうか、日曜日だったでしょうか。
+
+Meron 0.7.1 では、デスクトップ、Android、iOS のスマートフォルダーに<Strong>相手</Strong>を一覧表示できます。Mira を選ぶと、2 人だけでやり取りしたメールが順番に並びます。デザインレビューのすぐ上に、土曜日の予約が見つかりました。
+
+<BlogImage
+  src="/screenshots/blog/meron-071-people.webp"
+  darkSrc="/screenshots/blog/meron-071-people-dark.webp"
+  alt="「相手」で開いた Mira Chen との会話に、「Weekend by the coast」と「Design review for the spring launch」が一緒に表示されている"
+  width={2560}
+  height={1600}
+/>
+
+朝の電車について返信するなら<Strong>Weekend by the coast</Strong>を、別の日を提案するなら<Strong>Design review for the spring launch</Strong>を選びます。Mira のメニューから新しいメッセージを書き始めると、Mira とのやり取りで最後に使ったアカウントが選ばれます。
+
+</PostSection>
+
+<PostSection>
+
+## まずは受信トレイだけで始める
+
+[スマートフォルダー](/docs/smart-folders#people)を作成または編集し、名前の下で<Strong>相手</Strong>を選びます。含めたい各アカウントの<Strong>受信トレイ</Strong>を選択し、<Strong>完了</Strong>を選びます。
+
+<BlogImage
+  src="/screenshots/blog/meron-071-setup.webp"
+  darkSrc="/screenshots/blog/meron-071-setup-dark.webp"
+  alt="スマートフォルダーの設定。「相手」が選択され、Personal と Studio の受信トレイにチェックが入っている"
+  width={2560}
+  height={1600}
+/>
+
+<Strong>誰が一覧に表示されるか</Strong>は、選んだフォルダーで決まります。各会話には、それらのアカウントから送信した返信やアーカイブ済みのメールも含まれます。グループ宛てのメールは含まれません。Mira をアカウントごとに分けて表示するには、<Strong>アカウントを分ける</Strong>をオンにします。
+
+ひととおり読み終えたら、デスクトップでは Mira の名前を右クリック、モバイルでは長押しして、<Strong>アーカイブ</Strong>を選びます。選んだ受信トレイにある、2 人だけでやり取りしたメールがアーカイブされます。Mira から再びメールが届くと一覧に戻り、これまでのやり取りも引き続き表示されます。
+
+</PostSection>
+
+<PostSection>
+
+## Meron を開いたらすぐ「相手」へ
+
+Android と iOS で<Strong>設定 → 一般 → 起動時の画面</Strong>を開き、先ほど作成したスマートフォルダーを選びます。カンバンボード、統合受信トレイ、特定のフォルダーも選べます。前回の続きから始めたい場合は、<Strong>最後に使用した画面</Strong>を選びます。
+
+</PostSection>
+
+<PostSection>
+
+## 0.7.1 のその他の変更
+
+- <Strong>新しいフォルダーにメールを整理。</Strong> <Strong>移動先</Strong>または<Strong>コピー先</Strong>で、アカウントの下にある<Strong>新しいフォルダーまたはラベル</Strong>を選びます。フォルダーに名前を付けると、会話がそこに入ります。
+- <Strong>モバイルでメールを移動。</Strong> メール一覧のスワイプ操作に<Strong>移動</Strong>を割り当てられます。Android では、通知からメッセージを移動することもできます。
+- <Strong>[カンバンボード](/docs/kanban-boards)を整理。</Strong> 列のメニューから<Strong>移動先</Strong>を選ぶと、その列を別のボードに移せます。
+- <Strong>[RSS の記事](/docs/rss-feeds)を翻訳。</Strong> Android または iOS で記事を開き、<Strong>翻訳</Strong>を選びます。Android では、翻訳エンジンに Meronpan も加わりました。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.7.1 を入手"
+  text="Meron は無料でオープンソースです。"
+  download="Meron をダウンロード"
+  changelog="更新履歴を見る"
+  github="GitHub リリース"
+/>

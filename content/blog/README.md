@@ -18,7 +18,7 @@ summary: "A short description used in the blog index and page metadata."
 highlights:
   - "The first improvement"
   - "The second improvement"
-image: "/screenshots/blog/example.png"
+image: "/screenshots/blog/example.webp"
 releaseBadge: "Release · v0.5.0"
 ---
 
@@ -36,15 +36,20 @@ Write normal Markdown here.
 - Another useful detail.
 
 <BlogImage
-  src="/screenshots/blog/example.png"
+  src="/screenshots/blog/example.webp"
+  darkSrc="/screenshots/blog/example-dark.webp"
   alt="Describe what the screenshot shows"
   caption="An optional caption."
-  width={1280}
-  height={820}
+  width={2560}
+  height={1600}
 />
 
 </PostSection>
 ```
+
+For desktop screenshots, capture the same view in the light and Midnight
+themes. Save both WebPs in `public/screenshots/blog` and pass the Midnight
+image to `BlogImage` as `darkSrc`. Use the light image for the post preview.
 
 `product` is optional frontmatter for a post about an app other than Meron itself, such as `Meron GNOME`. It labels the link preview image.
 `platformsSubtitle` is optional frontmatter for a subtitle beneath the summary.

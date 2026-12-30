@@ -21,7 +21,7 @@ Az Egyesített beérkező levelek a beérkező mappákat vonja össze. Egy intel
 
 </PostSection>
 
-<PostSection>
+<PostSection id="create">
 
 ## Intelligens mappa létrehozása
 
@@ -73,15 +73,41 @@ A keresést tartalmazó intelligens mappában az **Összes megjelölése olvasot
 
 </PostSection>
 
+<PostSection id="people">
+
+## Személyek listázása üzenetek helyett
+
+Az intelligens mappa üzenetek helyett személyeket is listázhat. Válasszon ki valakit, hogy a csak kettejük között váltott összes levelet egyetlen beszélgetésként olvassa, még akkor is, ha az több üzenetszálra terjed ki.
+
+1. [Hozzon létre egy intelligens mappát](#create), vagy [szerkesszen egy meglévőt](#manage), és válassza a neve alatt a **Névjegyek** lehetőséget. A személyeket listázó intelligens mappa nem tárolhat [keresést](#searches) is.
+2. Jelölje ki azokat a mappákat, amelyekben a személyeket keresni szeretné, például az egyes fiókok **Beérkező levelek** mappáját.
+3. Válassza a **Kész** gombot.
+
+A lista úgy működik, mint a közvetlen üzenetek postaládája: azok szerepelnek benne, akiknek Ön ír, és mindenki, aki közvetlenül Önnek ír. A hírlevelek és az automatikus levelek kimaradnak, kivéve, ha Ön már írt a feladónak. A több címzettnek szóló levelek sem szerepelnek benne. A kijelölt mappák döntik el, ki kerül a listára. A beszélgetés ezután az Ön válaszait és az ugyanazon fiókok többi mappájában lévő leveleket is mutatja, a Kuka, a Kéretlen levelek és a Piszkozatok kivételével. A **Helyi mappák** levelei nem szerepelnek benne.
+
+Címke jelzi, hol vált az üzenetszál. Válassza ki a szál megnyitásához, ahol válaszolhat is. Ha Ön több fiókjából is levelezett az illetővel, a címke a fiók profilképét is mutatja. Ha itt olvas egy beszélgetést, az üzenetei olvasatlanok maradnak. A jelvény a listázott személyek olvasatlan leveleit számolja.
+
+A lista feletti **⋯** menüben beállíthatja, hogy csak az **Olvasatlan** levéllel rendelkező személyek jelenjenek meg. Az ottani **Összes megjelölése olvasottként** csak a jelvény által számolt leveleket jelöli meg. A mappák többi levele, például a hírlevelek, olvasatlan marad.
+
+Asztali gépen kattintson jobb gombbal egy személyre, mobilon pedig érintse meg hosszan, ha olvasottként szeretné megjelölni a leveleit, írni szeretne neki, meg szeretné nyitni a névjegyét, vagy ki szeretné másolni a címét.
+
+Ugyanebben a menüben egy személy leveleihez az **Archiválás**, a **Megjelölés levélszemétként** vagy az **Áthelyezés a kukába** műveletet is választhatja. Ez a csak kettejük között váltott, a kijelölt mappákban, például a **Beérkező levelek** mappában lévő leveleket helyezi át. Az elküldött válaszai és a más mappákban lévő levelek a helyükön maradnak. A személy lekerül a listáról, és akkor kerül vissza, amikor újra ír.
+
+Asztali gépen a beszélgetés egy üzenetére is kattinthat jobb gombbal, hogy válaszoljon rá, továbbítsa, megcsillagozza, törölje, olvasottként megjelölje, vagy megnyissa az üzenetszálát. Mobilon koppintson az üzenet feletti címkére az üzenetszál megnyitásához, ahol ugyanezeket megteheti.
+
+Ha több fiókból ír ugyanannak a személynek, a levelei egyetlen beszélgetésben jelennek meg. Ha külön szeretné tartani őket, kapcsolja be a **Fiókok szétválasztása** beállítást a **Névjegyek** alatt. A lista ekkor fiókonként egyszer mutatja az illetőt, a fiók profilképével vagy színével jelölve.
+
+</PostSection>
+
 <PostSection id="manage">
 
 ## Intelligens mappa kezelése
 
-Asztali gépen kattintson jobb gombbal az intelligens mappára az oldalsávon. Mobilon nyissa meg, és koppintson a **⋯** ikonra.
+Asztali gépen kattintson jobb gombbal az intelligens mappára az oldalsávon, vagy nyissa meg, és a szerkesztéséhez válassza a lista feletti **⋯** ikont. Mobilon nyissa meg, és koppintson a **⋯** ikonra.
 
-- Az **Intelligens mappa szerkesztése** segítségével átnevezheti, módosíthatja, mely mappákat tartalmazza, vagy megváltoztathatja a [keresését](#searches).
+- Az **Intelligens mappa szerkesztése** segítségével átnevezheti, módosíthatja, mely mappákat tartalmazza, megváltoztathatja a [keresését](#searches), vagy beállíthatja, hogy [személyeket listázzon](#people).
 - Az **Intelligens mappa törlése** eltávolítja az intelligens mappát, miközben minden mappa és üzenet érintetlen marad.
-- Az **Összes megjelölése olvasottként** a kiválasztott mappák összes üzenetét olvasottnak jelöli, beleértve azokat is, amelyek még nem töltődtek be a listába. A keresést tartalmazó intelligens mappáknál ez nem érhető el az asztali oldalsáv menüjében; használja helyette a lista menüjét.
+- Az **Összes megjelölése olvasottként** a kiválasztott mappák összes üzenetét olvasottnak jelöli, beleértve azokat is, amelyek még nem töltődtek be a listába. A keresést tartalmazó vagy [személyeket listázó](#people) intelligens mappáknál ez nem érhető el az asztali oldalsáv menüjében. Használja helyette a lista menüjét, amely ilyenkor kevesebb levelet jelöl meg.
 
 Az intelligens mappák sorrendjének módosításához húzza őket a kívánt helyre az asztali oldalsávon. A mobilalkalmazás ezt a sorrendet követi.
 
@@ -89,7 +115,7 @@ Ha átnevez egy mappát a Meronban, a neve minden intelligens mappában frissül
 
 </PostSection>
 
-<PostSection>
+<PostSection id="sync">
 
 ## Intelligens mappák szinkronizálása eszközök között
 

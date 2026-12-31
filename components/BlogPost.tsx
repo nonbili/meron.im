@@ -13,7 +13,7 @@ import { notFound } from "next/navigation";
 
 function ReleaseCTA({ heading, text, download, changelog, github, releasesUrl, locale }: {
   heading: string; text: string; download: string; changelog: string; github: string; locale: Locale;
-  /** Where to download an app that has its own releases, instead of from the homepage. */
+  /** Where to download an app that has its own releases, instead of from the download page. */
   releasesUrl?: string;
 }) {
   return (
@@ -21,7 +21,7 @@ function ReleaseCTA({ heading, text, download, changelog, github, releasesUrl, l
       <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">{heading}</h2>
       <p className="mt-2 text-muted">{text}</p>
       <div className="mt-6 flex flex-wrap items-center gap-3">
-        <Link href={releasesUrl ? `${releasesUrl}/latest` : localizePath("/#download", locale)} className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-accent-foreground shadow-sm shadow-accent/15 transition-all hover:brightness-105 active:scale-[0.98]">
+        <Link href={releasesUrl ? `${releasesUrl}/latest` : localizePath("/download", locale)} className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-accent-foreground shadow-sm shadow-accent/15 transition-all hover:brightness-105 active:scale-[0.98]">
           <Download size={16} aria-hidden="true" />{download}
         </Link>
         <Link href={releasesUrl ?? "/changelog"} className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-foreground/20 hover:bg-background-subtle">{changelog}</Link>

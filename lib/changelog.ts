@@ -165,3 +165,24 @@ export async function getChangelogReleases(): Promise<ChangelogRelease[]> {
     return [];
   }
 }
+
+export type LatestRelease = { version: string; publishedAt: string };
+
+/** The tag prefix of each app with its own version. */
+const TAG_PREFIXES = { desktop: "v", gnome: "gnome/v", android: "android/v" };
+
+export type ReleaseTrack = keyof typeof TAG_PREFIXES;
+
+export type LatestReleases = Partial<Record<ReleaseTrack, LatestRelease>>;
+
+/** The newest stable release of each app, from releases sorted newest first. */
+export function latestReleases(releases: ChangelogRelease[]): LatestReleases {
+  return Object.fromEntries(
+    Object.entries(TAG_PREFIXES).flatMap(([track, prefix]) => {
+      const release = releases.find(({ tag, prerelease }) => !prerelease && tag.startsWith(prefix));
+      return release
+        ? [[track, { version: release.tag.slice(prefix.length), publishedAt: release.publishedAt }]]
+        : [];
+    }),
+  );
+}

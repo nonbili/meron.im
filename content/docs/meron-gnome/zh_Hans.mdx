@@ -22,6 +22,18 @@ Meron GNOME 是 Meron 面向 GNOME 桌面的原生版本，使用 GTK 4 和 liba
 
 ## 安装
 
+### Flatpak
+
+支持 x86_64 和 ARM64，并包含 Meron GNOME 所需的一切：
+
+```sh
+flatpak install --user https://flatpak.meron.im/meron-gnome.flatpakref
+```
+
+更新会随你的其他 Flatpak 应用一起到来。
+
+### AppImage 和 tar 压缩包
+
 你需要一台运行 Debian 13、Fedora 42、Ubuntu 25.04 或更高版本的 x86_64 电脑。Meron GNOME 使用系统中的这些软件包：
 
 - **Debian, Ubuntu:** `libadwaita-1-0` 和 `libwebkitgtk-6.0-4`
@@ -54,6 +66,8 @@ tar -xzf meron-gnome-linux-amd64.tar.gz -C ~/.local --strip-components=1
 如果你使用 Meron 的 <Strong>AppImage 或 tar 压缩包</Strong>，Meron GNOME 会打开相同的账户和邮件。你可以在两个应用之间切换，但同一时间只能运行一个。后打开的应用会提示你关闭先打开的应用。
 
 <Strong>Flatpak 和 snap</Strong> 的数据是独立的。要带入你的账户，请[在那里保存备份文件](/docs/backup-sync#backup)，然后在 Meron GNOME 中恢复。
+
+Meron GNOME 的 Flatpak 数据同样是独立的，因此不会打开其他软件包中的账户。请用同样的方法，通过备份文件带入账户。
 
 要试用 Meron GNOME 而不影响你的邮件，请为它指定单独的配置文件：
 
@@ -111,6 +125,12 @@ GNOME 需要扩展才能显示托盘图标，例如 [AppIndicator](https://exten
 <PostSection>
 
 ## 卸载
+
+如果你安装的是 Flatpak，请运行：
+
+```sh
+flatpak uninstall jp.nonbili.meron.gnome
+```
 
 删除 AppImage 或解压出的文件，以及 `~/.local/share` 中的这两个文件：
 

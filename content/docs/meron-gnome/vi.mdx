@@ -22,6 +22,18 @@ Meron GNOME là phiên bản gốc của Meron cho môi trường GNOME, xây d�
 
 ## Cài đặt
 
+### Flatpak
+
+Chạy trên x86_64 và ARM64, kèm theo mọi thứ Meron GNOME cần:
+
+```sh
+flatpak install --user https://flatpak.meron.im/meron-gnome.flatpakref
+```
+
+Bản cập nhật đến cùng với các Flatpak khác của bạn.
+
+### AppImage và tarball
+
 Bạn cần máy tính x86_64 chạy Debian 13, Fedora 42, Ubuntu 25.04 trở lên. Meron GNOME dùng các gói sau của hệ thống:
 
 - **Debian, Ubuntu:** `libadwaita-1-0` và `libwebkitgtk-6.0-4`
@@ -54,6 +66,8 @@ Meron GNOME sẽ xuất hiện trong danh sách ứng dụng. Ứng dụng báo 
 Nếu bạn dùng Meron từ **AppImage hoặc tarball**, Meron GNOME sẽ mở cùng các tài khoản và thư. Bạn có thể chuyển qua lại giữa hai ứng dụng, nhưng mỗi lúc chỉ một ứng dụng chạy được. Ứng dụng mở sau sẽ đề nghị đóng ứng dụng mở trước.
 
 **Flatpak và snap** giữ dữ liệu riêng. Để mang tài khoản sang, [lưu tệp sao lưu ở đó](/docs/backup-sync#backup) rồi khôi phục trong Meron GNOME.
+
+Flatpak của Meron GNOME cũng giữ dữ liệu riêng, nên không mở tài khoản của gói nào khác. Hãy mang tài khoản sang theo cách tương tự, bằng tệp sao lưu.
 
 Để dùng thử Meron GNOME mà không động đến thư, hãy cho ứng dụng một hồ sơ riêng:
 
@@ -111,6 +125,12 @@ Nếu không thấy nút ghi tin nhắn thoại trong cuộc chat, hãy cài cá
 <PostSection>
 
 ## Gỡ cài đặt
+
+Nếu bạn đã cài Flatpak, hãy chạy:
+
+```sh
+flatpak uninstall jp.nonbili.meron.gnome
+```
 
 Xóa AppImage hoặc các tệp đã giải nén, cùng với hai tệp này trong `~/.local/share`:
 

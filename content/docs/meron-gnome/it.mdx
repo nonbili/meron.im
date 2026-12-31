@@ -22,6 +22,18 @@ Meron GNOME è una versione nativa di Meron per il desktop GNOME, realizzata con
 
 ## Installarlo
 
+### Flatpak
+
+Funziona su x86_64 e ARM64 e include tutto ciò che serve a Meron GNOME:
+
+```sh
+flatpak install --user https://flatpak.meron.im/meron-gnome.flatpakref
+```
+
+Gli aggiornamenti arrivano insieme a quelli degli altri tuoi Flatpak.
+
+### AppImage e tarball
+
 Ti serve un computer x86_64 con Debian 13, Fedora 42, Ubuntu 25.04 o successivo. Meron GNOME usa questi pacchetti del tuo sistema:
 
 - **Debian, Ubuntu:** `libadwaita-1-0` e `libwebkitgtk-6.0-4`
@@ -54,6 +66,8 @@ Meron GNOME compare quindi tra le tue app. Ti segnala le nuove versioni e le ins
 Se usi Meron da **AppImage o tarball**, Meron GNOME apre gli stessi account e la stessa posta. Puoi passare da un’app all’altra, ma solo una può essere aperta alla volta. La seconda propone di chiudere la prima.
 
 Il **Flatpak e lo snap** tengono i dati per sé. Per portare i tuoi account, [salva lì un file di backup](/docs/backup-sync#backup) e ripristinalo in Meron GNOME.
+
+Anche il Flatpak di Meron GNOME tiene i dati per sé, quindi non apre gli account di nessun altro pacchetto. Portali allo stesso modo, con un file di backup.
 
 Per provare Meron GNOME senza toccare la tua posta, dagli un profilo separato:
 
@@ -111,6 +125,12 @@ Se nelle chat non vedi un pulsante per registrare messaggi vocali, installa ques
 <PostSection>
 
 ## Disinstallarlo
+
+Se hai installato il Flatpak, esegui:
+
+```sh
+flatpak uninstall jp.nonbili.meron.gnome
+```
 
 Elimina l’AppImage o i file estratti, insieme a questi due file in `~/.local/share`:
 

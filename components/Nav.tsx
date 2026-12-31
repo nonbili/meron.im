@@ -58,7 +58,7 @@ export function Nav({
           {showLanguageSwitcher && <LanguageSwitcher />}
           <ThemeToggle />
           <a
-            href={localizePath("/#download", locale)}
+            href={localizePath("/download", locale)}
             className="whitespace-nowrap rounded-lg bg-accent px-3.5 py-2 text-sm font-medium text-accent-foreground shadow-sm shadow-accent/15 transition-all duration-200 hover:brightness-110 active:scale-[0.98] sm:px-4"
           >
             {t("nav.download")}

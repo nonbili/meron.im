@@ -22,6 +22,18 @@ A Meron GNOME a Meron natív változata a GNOME asztali környezethez, GTK 4 és
 
 ## Telepítés
 
+### Flatpak
+
+x86_64 és ARM64 gépeken fut, és mindent tartalmaz, amire a Meron GNOME-nak szüksége van:
+
+```sh
+flatpak install --user https://flatpak.meron.im/meron-gnome.flatpakref
+```
+
+A frissítések a többi Flatpakoddal együtt érkeznek.
+
+### AppImage és tar-archívum
+
 x86_64 számítógép kell hozzá Debian 13, Fedora 42, Ubuntu 25.04 vagy újabb rendszerrel. A Meron GNOME ezeket a rendszercsomagokat használja:
 
 - **Debian, Ubuntu:** `libadwaita-1-0` és `libwebkitgtk-6.0-4`
@@ -54,6 +66,8 @@ A Meron GNOME ezután megjelenik az alkalmazásaid között. Szól az új verzi�
 Ha a Meront **AppImage-ként vagy tar-archívumból** használod, a Meron GNOME ugyanazokat a fiókokat és leveleket nyitja meg. Válthatsz a két alkalmazás között, de egyszerre csak az egyik futhat. A második felajánlja az első bezárását.
 
 A **Flatpak és a snap** elkülönítve tartja az adatait. A fiókjaid áthozásához [ments ott biztonsági másolatot fájlba](/docs/backup-sync#backup), és állítsd vissza a Meron GNOME-ban.
+
+A Meron GNOME Flatpakja is elkülönítve tartja az adatait, ezért nem nyitja meg más csomagok fiókjait. Ugyanígy, biztonsági mentési fájllal hozhatod át őket.
 
 Ha a leveleid érintése nélkül próbálnád ki a Meron GNOME-ot, adj neki külön profilt:
 
@@ -111,6 +125,12 @@ Ha a csevegésekben nem látsz gombot hangüzenet rögzítéséhez, telepítsd e
 <PostSection>
 
 ## Eltávolítás
+
+Ha a Flatpakot telepítetted, futtasd ezt:
+
+```sh
+flatpak uninstall jp.nonbili.meron.gnome
+```
 
 Töröld az AppImage-et vagy a kicsomagolt fájlokat, valamint ezt a két fájlt innen: `~/.local/share`:
 

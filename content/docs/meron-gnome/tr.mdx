@@ -22,6 +22,18 @@ Meron GNOME, Meron’un GNOME masaüstü için GTK 4 ve libadwaita ile yapılmı
 
 ## Kurun
 
+### Flatpak
+
+x86_64 ve ARM64 üzerinde çalışır ve Meron GNOME’un ihtiyaç duyduğu her şeyi içerir:
+
+```sh
+flatpak install --user https://flatpak.meron.im/meron-gnome.flatpakref
+```
+
+Güncellemeler diğer Flatpak’lerinizinkilerle birlikte gelir.
+
+### AppImage ve tarball
+
 Debian 13, Fedora 42, Ubuntu 25.04 veya sonraki bir sürümü çalıştıran x86_64 bir bilgisayar gerekir. Meron GNOME sisteminizdeki şu paketleri kullanır:
 
 - **Debian, Ubuntu:** `libadwaita-1-0` ve `libwebkitgtk-6.0-4`
@@ -54,6 +66,8 @@ Meron GNOME ardından uygulamalarınız arasında görünür. Yeni sürümleri b
 Meron’u **AppImage veya tarball** olarak kullanıyorsanız Meron GNOME aynı hesapları ve postaları açar. İki uygulama arasında geçiş yapabilirsiniz, ancak aynı anda yalnızca biri çalışabilir. İkincisi, birincisini kapatmayı önerir.
 
 **Flatpak ve snap** verilerini kendilerine saklar. Hesaplarınızı getirmek için [orada bir yedek dosyası kaydedin](/docs/backup-sync#backup) ve Meron GNOME’da geri yükleyin.
+
+Meron GNOME’un Flatpak’i de verilerini kendine saklar, bu yüzden başka bir paketin hesaplarını açmaz. Onları aynı şekilde bir yedek dosyasıyla getirin.
 
 Meron GNOME’u postalarınıza dokunmadan denemek için ona ayrı bir profil verin:
 
@@ -111,6 +125,12 @@ Sohbetlerde sesli mesaj kaydetme düğmesini görmüyorsanız şu paketleri kuru
 <PostSection>
 
 ## Kaldırın
+
+Flatpak’i kurduysanız şunu çalıştırın:
+
+```sh
+flatpak uninstall jp.nonbili.meron.gnome
+```
 
 AppImage dosyasını veya arşivden çıkan dosyaları, `~/.local/share` içindeki şu iki dosyayla birlikte silin:
 

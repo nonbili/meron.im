@@ -22,6 +22,18 @@ order: 2
 
 ## Εγκατάσταση
 
+### Flatpak
+
+Τρέχει σε x86_64 και ARM64 και περιλαμβάνει ό,τι χρειάζεται το Meron GNOME:
+
+```sh
+flatpak install --user https://flatpak.meron.im/meron-gnome.flatpakref
+```
+
+Οι ενημερώσεις έρχονται μαζί με αυτές των άλλων Flatpak σας.
+
+### AppImage και tarball
+
 Χρειάζεστε υπολογιστή x86_64 με Debian 13, Fedora 42, Ubuntu 25.04 ή νεότερο. Το Meron GNOME χρησιμοποιεί αυτά τα πακέτα του συστήματός σας:
 
 - **Debian, Ubuntu:** `libadwaita-1-0` και `libwebkitgtk-6.0-4`
@@ -54,6 +66,8 @@ tar -xzf meron-gnome-linux-amd64.tar.gz -C ~/.local --strip-components=1
 Αν χρησιμοποιείτε το Meron από **AppImage ή tarball**, το Meron GNOME ανοίγει τους ίδιους λογαριασμούς και τα ίδια email. Μπορείτε να αλλάζετε ανάμεσα στις δύο εφαρμογές, αλλά μόνο μία εκτελείται κάθε φορά. Η δεύτερη προτείνει να κλείσει την πρώτη.
 
 Το **Flatpak και το snap** κρατούν τα δεδομένα τους χωριστά. Για να φέρετε τους λογαριασμούς σας, [αποθηκεύστε εκεί ένα αρχείο αντιγράφου ασφαλείας](/docs/backup-sync#backup) και επαναφέρετέ το στο Meron GNOME.
+
+Και το Flatpak του Meron GNOME κρατά τα δεδομένα του χωριστά, οπότε δεν ανοίγει λογαριασμούς από άλλο πακέτο. Μεταφέρετέ τους με τον ίδιο τρόπο, με ένα αρχείο αντιγράφου ασφαλείας.
 
 Για να δοκιμάσετε το Meron GNOME χωρίς να πειράξετε τα email σας, δώστε του ξεχωριστό προφίλ:
 
@@ -111,6 +125,12 @@ MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
 <PostSection>
 
 ## Απεγκατάσταση
+
+Αν εγκαταστήσατε το Flatpak, εκτελέστε:
+
+```sh
+flatpak uninstall jp.nonbili.meron.gnome
+```
 
 Διαγράψτε το AppImage ή τα αποσυμπιεσμένα αρχεία, μαζί με αυτά τα δύο αρχεία στο `~/.local/share`:
 

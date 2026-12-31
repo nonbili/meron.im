@@ -22,6 +22,18 @@ Meron GNOME は、GTK 4 と libadwaita で作られた、GNOME デスクトッ�
 
 ## インストールする
 
+### Flatpak
+
+x86_64 と ARM64 で動作し、Meron GNOME に必要なものがすべて揃います。
+
+```sh
+flatpak install --user https://flatpak.meron.im/meron-gnome.flatpakref
+```
+
+アップデートは、ほかの Flatpak と一緒に届きます。
+
+### AppImage と tarball
+
 Debian 13、Fedora 42、Ubuntu 25.04 以降が動作する x86_64 のコンピューターが必要です。Meron GNOME はシステムの次のパッケージを使います。
 
 - **Debian, Ubuntu:** `libadwaita-1-0` と `libwebkitgtk-6.0-4`
@@ -54,6 +66,8 @@ Meron GNOME がアプリの一覧に表示されます。新しいバージョ�
 Meron を <Strong>AppImage または tarball</Strong> で使っている場合、Meron GNOME は同じアカウントとメールを開きます。2 つのアプリは切り替えて使えますが、同時に起動できるのは 1 つだけです。あとから起動したほうが、先に起動しているアプリを終了するか尋ねます。
 
 <Strong>Flatpak と snap</Strong> のデータは独立しています。アカウントを移すには、[そちらでバックアップファイルを保存し](/docs/backup-sync#backup)、Meron GNOME で復元します。
+
+Meron GNOME の Flatpak もデータが独立しているため、ほかのパッケージのアカウントは開きません。同じようにバックアップファイルで移してください。
 
 自分のメールに触れずに Meron GNOME を試すには、別のプロファイルを指定します。
 
@@ -111,6 +125,12 @@ GNOME でトレイアイコンを表示するには、[AppIndicator](https://ext
 <PostSection>
 
 ## アンインストールする
+
+Flatpak をインストールした場合は、次を実行します。
+
+```sh
+flatpak uninstall jp.nonbili.meron.gnome
+```
 
 AppImage または展開したファイルと、`~/.local/share` にある次の 2 つのファイルを削除します。
 

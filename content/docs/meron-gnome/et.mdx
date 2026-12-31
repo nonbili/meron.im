@@ -22,6 +22,18 @@ Meron GNOME on Meroni omaversioon GNOME’i töölauale, loodud GTK 4 ja libadwa
 
 ## Paigalda
 
+### Flatpak
+
+See töötab x86_64- ja ARM64-arvutites ning sisaldab kõike, mida Meron GNOME vajab:
+
+```sh
+flatpak install --user https://flatpak.meron.im/meron-gnome.flatpakref
+```
+
+Uuendused tulevad koos sinu teiste Flatpakkide omadega.
+
+### AppImage ja tar-arhiiv
+
 Vaja on x86_64 arvutit, milles on Debian 13, Fedora 42, Ubuntu 25.04 või uuem. Meron GNOME kasutab neid sinu süsteemi pakette:
 
 - **Debian, Ubuntu:** `libadwaita-1-0` ja `libwebkitgtk-6.0-4`
@@ -54,6 +66,8 @@ Seejärel ilmub Meron GNOME sinu rakenduste hulka. See annab uutest versioonides
 Kui kasutad Meroni **AppImage’i või tar-arhiivina**, avab Meron GNOME samad kontod ja kirjad. Saad kahe rakenduse vahel vahetada, kuid korraga saab töötada ainult üks. Teine pakub esimese sulgemist.
 
 **Flatpak ja snap** hoiavad oma andmeid eraldi. Kontode ületoomiseks [salvesta seal varukoopiafail](/docs/backup-sync#backup) ja taasta see Meron GNOME’is.
+
+Ka Meron GNOME’i Flatpak hoiab oma andmeid eraldi, seega ei ava see ühegi teise paketi kontosid. Too need üle samal viisil, varukoopiafailiga.
 
 Et proovida Meron GNOME’i oma kirju puutumata, anna sellele eraldi profiil:
 
@@ -111,6 +125,12 @@ Kui sa ei näe vestlustes häälsõnumi salvestamise nuppu, paigalda need paketi
 <PostSection>
 
 ## Eemalda rakendus
+
+Kui paigaldasid Flatpaki, käivita:
+
+```sh
+flatpak uninstall jp.nonbili.meron.gnome
+```
 
 Kustuta AppImage või lahtipakitud failid ning need kaks faili kaustas `~/.local/share`:
 

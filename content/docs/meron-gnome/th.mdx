@@ -22,6 +22,18 @@ Meron GNOME คือ Meron เวอร์ชันเนทีฟสำหร�
 
 ## ติดตั้ง
 
+### Flatpak
+
+ใช้ได้บน x86_64 และ ARM64 และมีทุกอย่างที่ Meron GNOME ต้องใช้:
+
+```sh
+flatpak install --user https://flatpak.meron.im/meron-gnome.flatpakref
+```
+
+การอัปเดตจะมาพร้อมกับ Flatpak อื่นๆ ของคุณ
+
+### AppImage และ tarball
+
 คุณต้องมีคอมพิวเตอร์ x86_64 ที่ใช้ Debian 13, Fedora 42, Ubuntu 25.04 หรือใหม่กว่า Meron GNOME ใช้แพ็กเกจเหล่านี้จากระบบของคุณ:
 
 - **Debian, Ubuntu:** `libadwaita-1-0` และ `libwebkitgtk-6.0-4`
@@ -54,6 +66,8 @@ tar -xzf meron-gnome-linux-amd64.tar.gz -C ~/.local --strip-components=1
 หากคุณใช้ Meron จาก <Strong>AppImage หรือ tarball</Strong> Meron GNOME จะเปิดบัญชีและอีเมลเดียวกัน คุณสลับใช้สองแอปได้ แต่เปิดได้ครั้งละหนึ่งแอปเท่านั้น แอปที่เปิดทีหลังจะเสนอให้ปิดแอปแรก
 
 <Strong>Flatpak และ snap</Strong> เก็บข้อมูลของตัวเองแยกไว้ หากต้องการนำบัญชีมา ให้[บันทึกไฟล์สำรองที่นั่น](/docs/backup-sync#backup) แล้วกู้คืนใน Meron GNOME
+
+Flatpak ของ Meron GNOME ก็เก็บข้อมูลของตัวเองแยกไว้เช่นกัน จึงไม่เปิดบัญชีจากแพ็กเกจอื่น ให้นำบัญชีมาด้วยไฟล์สำรองในวิธีเดียวกัน
 
 หากต้องการลองใช้ Meron GNOME โดยไม่แตะต้องอีเมลของคุณ ให้กำหนดโปรไฟล์แยก:
 
@@ -111,6 +125,12 @@ GNOME ต้องใช้ส่วนขยายเพื่อแสดง�
 <PostSection>
 
 ## ถอนการติดตั้ง
+
+หากคุณติดตั้ง Flatpak ให้เรียกใช้:
+
+```sh
+flatpak uninstall jp.nonbili.meron.gnome
+```
 
 ลบ AppImage หรือไฟล์ที่แตกออกมา พร้อมกับสองไฟล์นี้ใน `~/.local/share`:
 

@@ -22,6 +22,18 @@ Meron GNOME نسخة أصلية من Meron لسطح مكتب GNOME، مبنية 
 
 ## التثبيت
 
+### Flatpak
+
+يعمل على x86_64 وARM64، ويتضمن كل ما يحتاجه Meron GNOME:
+
+```sh
+flatpak install --user https://flatpak.meron.im/meron-gnome.flatpakref
+```
+
+تصل التحديثات مع تحديثات تطبيقات Flatpak الأخرى لديك.
+
+### AppImage وملف tar
+
 تحتاج إلى حاسوب x86_64 يعمل بنظام Debian 13 أو Fedora 42 أو Ubuntu 25.04 أو أحدث. يستخدم Meron GNOME هذه الحزم من نظامك:
 
 - **Debian, Ubuntu:** `libadwaita-1-0` و`libwebkitgtk-6.0-4`
@@ -54,6 +66,8 @@ tar -xzf meron-gnome-linux-amd64.tar.gz -C ~/.local --strip-components=1
 إذا كنت تستخدم Meron من **AppImage أو ملف tar**، يفتح Meron GNOME الحسابات والبريد نفسه. يمكنك التبديل بين التطبيقين، لكن لا يعمل إلا واحد منهما في الوقت نفسه. ويعرض الثاني إغلاق الأول.
 
 تحتفظ **Flatpak وsnap** ببياناتهما على حدة. لنقل حساباتك، [احفظ ملف نسخة احتياطية هناك](/docs/backup-sync#backup) واستعده في Meron GNOME.
+
+تحتفظ حزمة Flatpak الخاصة بـ Meron GNOME ببياناتها على حدة أيضًا، لذا لا تفتح حسابات أي حزمة أخرى. انقلها بملف نسخة احتياطية بالطريقة نفسها.
 
 لتجربة Meron GNOME من دون المساس ببريدك، امنحه ملفًا شخصيًا منفصلًا:
 
@@ -111,6 +125,12 @@ MERON_PROFILE=meron-gnome ./meron-gnome-linux-amd64.AppImage
 <PostSection>
 
 ## إلغاء التثبيت
+
+إذا ثبّتَّ حزمة Flatpak، فشغّل:
+
+```sh
+flatpak uninstall jp.nonbili.meron.gnome
+```
 
 احذف AppImage أو الملفات التي فككت ضغطها، مع هذين الملفين في `~/.local/share`:
 

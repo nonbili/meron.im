@@ -22,6 +22,18 @@ Meron GNOME ir vietējā Meron versija GNOME darbvirsmai, veidota ar GTK 4 un li
 
 ## Instalēšana
 
+### Flatpak
+
+Tas darbojas uz x86_64 un ARM64 un ietver visu, kas Meron GNOME vajadzīgs:
+
+```sh
+flatpak install --user https://flatpak.meron.im/meron-gnome.flatpakref
+```
+
+Atjauninājumi tiek piegādāti kopā ar pārējo jūsu Flatpak lietotņu atjauninājumiem.
+
+### AppImage un tar arhīvs
+
 Vajadzīgs x86_64 dators ar Debian 13, Fedora 42, Ubuntu 25.04 vai jaunāku versiju. Meron GNOME izmanto šīs jūsu sistēmas pakotnes:
 
 - **Debian, Ubuntu:** `libadwaita-1-0` un `libwebkitgtk-6.0-4`
@@ -54,6 +66,8 @@ Pēc tam Meron GNOME parādās starp jūsu lietotnēm. Tas paziņo par jaunām v
 Ja lietojat Meron no **AppImage vai tar arhīva**, Meron GNOME atver tos pašus kontus un pastu. Varat pārslēgties starp abām lietotnēm, bet vienlaikus var darboties tikai viena. Otrā piedāvā aizvērt pirmo.
 
 **Flatpak un snap** savus datus glabā atsevišķi. Lai pārnestu kontus, [saglabājiet tur dublējuma failu](/docs/backup-sync#backup) un atjaunojiet to lietotnē Meron GNOME.
+
+Arī Meron GNOME Flatpak savus datus glabā atsevišķi, tāpēc tas neatver citu pakotņu kontus. Pārnesiet tos tāpat, ar dublējuma failu.
 
 Lai izmēģinātu Meron GNOME, neaiztiekot savu pastu, dodiet tam atsevišķu profilu:
 
@@ -111,6 +125,12 @@ Ja tērzēšanās nav pogas balss ziņojumu ierakstīšanai, instalējiet šīs 
 <PostSection>
 
 ## Atinstalēšana
+
+Ja instalējāt Flatpak, palaidiet:
+
+```sh
+flatpak uninstall jp.nonbili.meron.gnome
+```
 
 Izdzēsiet AppImage vai izpakotos failus, kā arī šos divus failus mapē `~/.local/share`:
 

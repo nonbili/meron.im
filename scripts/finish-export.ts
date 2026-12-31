@@ -42,7 +42,7 @@ for (const locale of locales) {
 // The canonical URLs only: /en/* duplicates the unprefixed English pages. The
 // pages carry their own hreflang links, so the sitemap does not repeat them.
 const localizedPages: { path: string; lastmod?: string }[] = [
-  ...["/", "/blog", "/docs", "/donate", "/privacy", "/terms"].map((path) => ({ path })),
+  ...["/", "/blog", "/docs", "/download", "/donate", "/privacy", "/terms"].map((path) => ({ path })),
   ...getDocSlugs().map((slug) => ({ path: `/docs/${slug}` })),
   ...getBlogPosts().map((post) => ({ path: `/blog/${post.slug}`, lastmod: post.publishedAt })),
 ];

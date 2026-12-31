@@ -22,6 +22,18 @@ Meron GNOME est une version native de Meron pour le bureau GNOME, conçue avec G
 
 ## L’installer
 
+### Flatpak
+
+Il fonctionne sur x86_64 et ARM64, et apporte tout ce dont Meron GNOME a besoin :
+
+```sh
+flatpak install --user https://flatpak.meron.im/meron-gnome.flatpakref
+```
+
+Les mises à jour arrivent avec celles de vos autres Flatpaks.
+
+### AppImage et archive tar
+
 Il vous faut un ordinateur x86_64 avec Debian 13, Fedora 42, Ubuntu 25.04 ou une version ultérieure. Meron GNOME utilise ces paquets de votre système :
 
 - **Debian, Ubuntu:** `libadwaita-1-0` et `libwebkitgtk-6.0-4`
@@ -54,6 +66,8 @@ Meron GNOME apparaît alors parmi vos apps. Il vous signale les nouvelles versio
 Si vous utilisez Meron en **AppImage ou archive tar**, Meron GNOME ouvre les mêmes comptes et les mêmes e-mails. Vous pouvez passer d’une app à l’autre, mais une seule peut fonctionner à la fois. La seconde propose de quitter la première.
 
 Le **Flatpak et le snap** gardent leurs données pour eux. Pour récupérer vos comptes, [enregistrez-y un fichier de sauvegarde](/docs/backup-sync#backup) et restaurez-le dans Meron GNOME.
+
+Le Flatpak de Meron GNOME garde lui aussi ses données pour lui : il n’ouvre donc les comptes d’aucun autre paquet. Récupérez-les de la même façon, avec un fichier de sauvegarde.
 
 Pour essayer Meron GNOME sans toucher à vos e-mails, donnez-lui un profil distinct :
 
@@ -111,6 +125,12 @@ Si aucun bouton ne permet d’enregistrer des messages vocaux dans les discussio
 <PostSection>
 
 ## Le désinstaller
+
+Si vous avez installé le Flatpak, exécutez :
+
+```sh
+flatpak uninstall jp.nonbili.meron.gnome
+```
 
 Supprimez l’AppImage ou les fichiers décompressés, ainsi que ces deux fichiers dans `~/.local/share` :
 

@@ -22,6 +22,18 @@ Meron GNOME adalah versi native Meron untuk desktop GNOME, dibuat dengan GTK 4 d
 
 ## Memasang
 
+### Flatpak
+
+Berjalan di x86_64 dan ARM64, serta membawa semua yang dibutuhkan Meron GNOME:
+
+```sh
+flatpak install --user https://flatpak.meron.im/meron-gnome.flatpakref
+```
+
+Pembaruan datang bersama pembaruan Flatpak Anda yang lain.
+
+### AppImage dan tarball
+
 Anda butuh komputer x86_64 dengan Debian 13, Fedora 42, Ubuntu 25.04, atau yang lebih baru. Meron GNOME memakai paket ini dari sistem Anda:
 
 - **Debian, Ubuntu:** `libadwaita-1-0` dan `libwebkitgtk-6.0-4`
@@ -54,6 +66,8 @@ Meron GNOME lalu muncul di antara aplikasi Anda. Aplikasi ini memberi tahu tenta
 Jika Anda memakai Meron dari **AppImage atau tarball**, Meron GNOME membuka akun dan email yang sama. Anda bisa berpindah antara kedua aplikasi, tetapi hanya satu yang bisa berjalan pada satu waktu. Yang kedua menawarkan untuk menutup yang pertama.
 
 **Flatpak dan snap** menyimpan datanya sendiri. Untuk membawa akun Anda, [simpan file cadangan di sana](/docs/backup-sync#backup) dan pulihkan di Meron GNOME.
+
+Flatpak Meron GNOME juga menyimpan datanya sendiri, sehingga tidak membuka akun dari paket lain. Bawa akun Anda dengan cara yang sama, memakai file cadangan.
 
 Untuk mencoba Meron GNOME tanpa menyentuh email Anda, beri profil terpisah:
 
@@ -111,6 +125,12 @@ Jika Anda tidak melihat tombol untuk merekam pesan suara di obrolan, pasang pake
 <PostSection>
 
 ## Mencopot pemasangan
+
+Jika Anda memasang Flatpak, jalankan:
+
+```sh
+flatpak uninstall jp.nonbili.meron.gnome
+```
 
 Hapus AppImage atau file hasil ekstrak, beserta dua file ini di `~/.local/share`:
 

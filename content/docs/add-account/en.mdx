@@ -120,6 +120,8 @@ If your account has extra addresses, add them as aliases:
 
 When you reply to mail sent to an alias, Meron replies from that address.
 
+New messages and forwards start from the account’s own address. To start them from an alias instead, choose it next to **From** under **Default addresses**. Replies still use the address the mail was sent to, and you can pick another address in any message before you send it.
+
 On desktop, an alias can also send through a different server. This helps when mail from another address is forwarded to this account. Choose the **Send through** button next to the alias, then select another account or **Its own SMTP server**.
 
 </PostSection>
@@ -134,7 +136,11 @@ Check whether your provider needs an [app password](#app-passwords). Some provid
 
 ### Gmail connects, then shows a sign-in error
 
-Remove the account from Meron and add it again, keeping the Gmail permission selected on Google’s page. If the error comes back, [report it](https://github.com/nonbili/meron/issues) and include your Meron version and operating system.
+On desktop, open the account in **Settings** and choose **Reconnect**. On mobile, remove the account from Meron and add it again. Either way, keep the Gmail permission selected on Google’s page. If the error comes back, [report it](https://github.com/nonbili/meron/issues) and include your Meron version and operating system.
+
+### Check which servers a Google or Microsoft account uses
+
+On desktop, open the account in **Settings**. **Server settings** lists the IMAP and SMTP servers, their ports and encryption, and whether Meron is signed in. The provider sets these, so you can’t edit them.
 
 ### An account says it needs reconnecting
 

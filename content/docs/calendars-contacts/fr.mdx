@@ -37,6 +37,12 @@ iCloud et Fastmail exigent ici un [mot de passe d’application](/docs/add-accou
 
 Vous pouvez modifier la fréquence de synchronisation d’un compte sous **Synchroniser**, ou choisir **Synchroniser maintenant** pour le mettre à jour immédiatement.
 
+### Vérifier ou modifier une connexion
+
+Ouvrez un compte et choisissez **Connexion** pour voir son serveur, son nom d’utilisateur, sa méthode de connexion, les adresses des calendriers et la date de la dernière synchronisation. **Copier les détails** copie ces informations pour une demande d’assistance. Votre mot de passe n’y figure jamais, et l’adresse d’un calendrier auquel vous êtes abonné est masquée.
+
+Si votre serveur a changé d’adresse ou si votre nom d’utilisateur a changé, choisissez **Modifier la connexion**. Meron vérifie les nouvelles informations avant de les enregistrer, vous n’avez donc pas à supprimer le compte puis à l’ajouter de nouveau. Vous ne devez ressaisir le mot de passe que s’il s’agit d’un autre serveur. Pour Google, choisissez plutôt **Reconnecter**.
+
 ### Calendriers que vous ne pouvez pas modifier
 
 Certains calendriers partagés sont en lecture seule. Vous pouvez voir leurs événements dans Meron, mais pas les modifier.
@@ -97,6 +103,36 @@ Les participants sont invités à toutes les dates d’un événement récurrent
 Pour savoir qui vient, ouvrez l’événement : la réponse de chaque participant figure à côté de son nom. Lorsque Meron envoie les invitations, il lit les réponses dans les e-mails que vous recevez : elles apparaissent donc une fois l’e-mail de réponse téléchargé. Si vous modifiez l’horaire de l’événement ou sa répétition, tout le monde doit répondre à nouveau. Une personne qui répond depuis une autre adresse que celle que vous avez invitée reste affichée comme n’ayant pas répondu.
 
 Sur iPhone et iPad, les invitations envoyées depuis votre compte de messagerie partent lorsque Meron est ouvert.
+
+</PostSection>
+
+<PostSection id="repeat">
+
+## Répéter un événement
+
+Lorsque vous créez ou modifiez un événement, choisissez sa fréquence de répétition, ou choisissez **Personnalisé…** pour plus d’options :
+
+- **Semaines :** choisissez un ou plusieurs jours, par exemple toutes les 2 semaines le lundi et le mercredi.
+- **Mois :** choisissez un jour du mois, le dernier jour, ou le premier ou le dernier jour ouvré. Vous pouvez aussi choisir des jours de la semaine, comme le premier et le troisième jeudi. Choisissez **Ajouter un autre jour** pour en combiner plusieurs.
+- **Années :** choisissez les mêmes options au sein d’un mois, comme le quatrième jeudi de novembre.
+
+L’aperçu affiche les prochaines dates. Si la date de l’événement ne correspond pas à la règle, Meron le déplace à la première date qui convient. Les mois sans la date choisie, comme le 31, sont ignorés. Choisissez **Dernier jour** pour la fin de chaque mois.
+
+Les jours ouvrés vont du lundi au vendredi. Les jours fériés ne sont pas pris en compte.
+
+</PostSection>
+
+<PostSection id="date-format">
+
+## Changer l’affichage des dates et des semaines
+
+Sur ordinateur, Meron suit par défaut la région de votre système. Pour choisir vous-même, ouvrez **Paramètres → Général** :
+
+- **Format de l’heure :** sur 12 ou 24 heures.
+- **Format de la date :** MM/DD/YYYY, DD/MM/YYYY ou YYYY-MM-DD.
+- **Premier jour de la semaine :** n’importe quel jour, pour le calendrier et les sélecteurs de date.
+
+Ces réglages s’appliquent dans toute l’application, quelle que soit la langue utilisée. Dans les e-mails auxquels vous répondez ou que vous transférez, le mois est toujours écrit en toutes lettres dans la date du message d’origine, pour que personne ne confonde le jour et le mois.
 
 </PostSection>
 
@@ -181,6 +217,7 @@ Supprimer un compte de calendrier ou déconnecter un carnet d’adresses efface 
 
 - **Aucun serveur n’est trouvé** : cherchez l’adresse CalDAV ou CardDAV dans les pages d’aide de votre fournisseur, puis saisissez-la vous-même.
 - **Le mot de passe est refusé** : utilisez un mot de passe d’application si votre fournisseur l’exige. Si vous avez changé votre mot de passe récemment, choisissez **Modifier le mot de passe** sur le compte de calendrier.
+- **Le serveur a changé d’adresse** : choisissez **Connexion**, puis **Modifier la connexion**, et saisissez la nouvelle adresse.
 - **Google vous demande de vous reconnecter** : choisissez **Reconnecter** et connectez-vous avec le même compte Google.
 - **Des événements manquent** : vérifiez que leur calendrier est sélectionné sous le compte.
 

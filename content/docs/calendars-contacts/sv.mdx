@@ -37,6 +37,12 @@ iCloud och Fastmail kräver ett [applösenord](/docs/add-account#app-passwords) 
 
 Du kan ändra hur ofta ett konto synkroniseras under **Synkronisera**, eller välja **Synkronisera nu** för att uppdatera det direkt.
 
+### Kontrollera eller ändra en anslutning
+
+Öppna ett konto och välj **Anslutning** för att se server, användarnamn, inloggningsmetod, kalenderadresser och när kontot senast synkroniserades. **Kopiera uppgifter** kopierar detta till ett supportärende. Ditt lösenord tas aldrig med, och adressen till en kalender du prenumererar på döljs.
+
+Om servern har flyttat eller ditt användarnamn har ändrats väljer du **Redigera anslutning**. Meron kontrollerar de nya uppgifterna innan de sparas, så du behöver inte ta bort kontot och lägga till det igen. Du behöver bara ange lösenordet på nytt om det är en annan server. För Google väljer du **Återanslut** i stället.
+
 ### Kalendrar som du inte kan redigera
 
 Vissa delade kalendrar är skrivskyddade. Du kan se händelserna i Meron men inte ändra dem.
@@ -97,6 +103,36 @@ Deltagare bjuds in till alla datum för en återkommande händelse. Om du ändra
 För att se vilka som kommer öppnar du händelsen: varje deltagares svar står bredvid namnet. När det är Meron som skickar inbjudningarna läser Meron av svaren i din e-post, så de visas när svarsmeddelandet har laddats ner. Om du ändrar händelsens tid eller hur den upprepas tillfrågas alla igen. Den som svarar från en annan adress än den du bjöd in står kvar som obesvarad.
 
 På iPhone och iPad skickas inbjudningar från ditt e-postkonto medan Meron är öppet.
+
+</PostSection>
+
+<PostSection id="repeat">
+
+## Upprepa en händelse
+
+När du skapar eller redigerar en händelse väljer du hur ofta den upprepas, eller **Anpassad…** för fler alternativ:
+
+- **Veckor:** välj en eller flera dagar, till exempel varannan vecka på måndag och onsdag.
+- **Månader:** välj en dag i månaden, sista dagen, eller första eller sista vardagen. Du kan också välja veckodagar, till exempel första och tredje torsdagen. Välj **Lägg till en dag till** för att kombinera flera.
+- **År:** välj samma alternativ inom en månad, till exempel fjärde torsdagen i november.
+
+Förhandsvisningen visar de närmaste datumen. Om händelsens datum inte passar mönstret flyttar Meron den till det första datum som gör det. Månader som saknar det valda datumet, till exempel den 31:a, hoppas över. Välj **Sista dagen** för slutet av varje månad.
+
+Vardagar är måndag till fredag. Ingen hänsyn tas till helgdagar.
+
+</PostSection>
+
+<PostSection id="date-format">
+
+## Ändra hur datum och veckor visas
+
+På datorn följer Meron som standard systemets region. Om du vill välja själv öppnar du **Inställningar → Allmänt**:
+
+- **Tidsformat:** 12- eller 24-timmarsklocka.
+- **Datumformat:** MM/DD/YYYY, DD/MM/YYYY eller YYYY-MM-DD.
+- **Veckans första dag:** valfri dag, för kalendern och datumväljarna.
+
+Inställningarna gäller i hela appen, oavsett vilket språk du använder. I e-post som du svarar på eller vidarebefordrar skrivs månaden i det ursprungliga meddelandets datum alltid med bokstäver, så att ingen förväxlar dag och månad.
 
 </PostSection>
 
@@ -181,6 +217,7 @@ När du tar bort ett kalenderkonto eller kopplar från en adressbok raderas dess
 
 - **Ingen server hittas:** leta efter CalDAV- eller CardDAV-adressen på leverantörens hjälpsidor och ange den själv.
 - **Lösenordet nekas:** använd ett applösenord om din leverantör kräver det. Om du nyligen har bytt lösenord väljer du **Uppdatera lösenord** för kalenderkontot.
+- **Servern har flyttat:** välj **Anslutning**, sedan **Redigera anslutning**, och ange den nya adressen.
 - **Google ber dig att återansluta:** välj **Återanslut** och logga in med samma Google-konto.
 - **Händelser saknas:** kontrollera att deras kalender är vald under kontot.
 

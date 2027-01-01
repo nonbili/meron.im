@@ -37,6 +37,12 @@ iCloud and Fastmail need an [app password](/docs/add-account#app-passwords) here
 
 You can change how often an account syncs under **Sync every**, or choose **Sync now** to update it right away.
 
+### Check or change a connection
+
+Open an account and choose **Connection** to see its server, username, sign-in method, calendar addresses, and when it last synced. **Copy details** copies this for a support request. It never includes your password, and it hides the address of a subscribed calendar.
+
+If your server moved or your username changed, choose **Edit connection**. Meron checks the new details before saving them, so you don’t have to remove the account and add it again. You need to enter the password again only if the server is a different one. For Google, choose **Reconnect** instead.
+
 ### Calendars you can’t edit
 
 Some shared calendars are read-only. You can see their events in Meron, but not change them.
@@ -97,6 +103,36 @@ Participants are invited to every date of a repeating event. If you change or de
 To see who’s coming, open the event: each participant’s answer is next to their name. When Meron sends the invitations, it reads the answers from the replies in your mail, so they appear once the reply is downloaded. If you change the time of the event or how it repeats, everyone is asked again. Someone who answers from a different address than the one you invited stays unanswered.
 
 On iPhone and iPad, invitations sent from your mail account go out while Meron is open.
+
+</PostSection>
+
+<PostSection id="repeat">
+
+## Repeat an event
+
+When you create or edit an event, choose how often it repeats, or choose **Custom…** for more options:
+
+- **Weeks:** pick one or more days, such as every 2 weeks on Monday and Wednesday.
+- **Months:** pick a day of the month, the last day, or the first or last business day. You can also pick days of the week, such as the first and third Thursday. Choose **Add another day** to combine several.
+- **Years:** pick the same options within a month, such as the fourth Thursday of November.
+
+The preview lists the next dates. If the event’s date doesn’t fit the pattern, Meron moves it to the first date that does. Months without a chosen date, such as the 31st, are skipped. Choose **Last day** for the end of every month.
+
+Business days are Monday to Friday. Public holidays aren’t taken into account.
+
+</PostSection>
+
+<PostSection id="date-format">
+
+## Change how dates and weeks look
+
+On desktop, Meron follows your system’s region by default. To choose for yourself, open **Settings → General**:
+
+- **Time format:** a 12-hour or 24-hour clock.
+- **Date format:** MM/DD/YYYY, DD/MM/YYYY, or YYYY-MM-DD.
+- **First day of the week:** any day, for the calendar and the date pickers.
+
+These apply throughout the app, whichever language you use. In mail you reply to or forward, the date of the original message always has its month as a word, so nobody mistakes the day for the month.
 
 </PostSection>
 
@@ -181,6 +217,7 @@ Removing a calendar account or disconnecting an address book deletes its data fr
 
 - **No server is found:** look for the CalDAV or CardDAV address in your provider’s help pages, then enter it yourself.
 - **The password is refused:** use an app password if your provider requires one. If you changed your password recently, choose **Update password** on the calendar account.
+- **The server moved:** choose **Connection**, then **Edit connection**, and enter the new address.
 - **Google asks you to reconnect:** choose **Reconnect** and sign in with the same Google account.
 - **Events are missing:** check that their calendar is selected under the account.
 

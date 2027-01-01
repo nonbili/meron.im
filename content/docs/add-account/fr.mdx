@@ -120,6 +120,8 @@ Si votre compte possède d’autres adresses, ajoutez-les comme alias :
 
 Lorsque vous répondez à un e-mail envoyé à un alias, Meron répond depuis cette adresse.
 
+Les nouveaux messages et les transferts partent de l’adresse propre au compte. Pour qu’ils partent plutôt d’un alias, choisissez-le à côté de **De** sous **Adresses par défaut**. Les réponses utilisent toujours l’adresse à laquelle l’e-mail a été envoyé, et vous pouvez choisir une autre adresse dans chaque message avant de l’envoyer.
+
 Sur ordinateur, un alias peut aussi envoyer par un autre serveur. C’est utile lorsque les e-mails d’une autre adresse sont transférés vers ce compte. Choisissez le bouton **Envoyer via** à côté de l’alias, puis sélectionnez un autre compte ou **Son propre serveur SMTP**.
 
 </PostSection>
@@ -134,7 +136,11 @@ Vérifiez si votre fournisseur exige un [mot de passe d’application](#app-pass
 
 ### Gmail se connecte, puis affiche une erreur de connexion
 
-Supprimez le compte de Meron et ajoutez-le de nouveau, en laissant l’autorisation Gmail cochée sur la page de Google. Si l’erreur revient, [signalez-la](https://github.com/nonbili/meron/issues) en indiquant votre version de Meron et votre système d’exploitation.
+Sur ordinateur, ouvrez le compte dans **Paramètres** et choisissez **Reconnecter**. Sur mobile, supprimez le compte de Meron et ajoutez-le de nouveau. Dans les deux cas, laissez l’autorisation Gmail cochée sur la page de Google. Si l’erreur revient, [signalez-la](https://github.com/nonbili/meron/issues) en indiquant votre version de Meron et votre système d’exploitation.
+
+### Voir quels serveurs utilise un compte Google ou Microsoft
+
+Sur ordinateur, ouvrez le compte dans **Paramètres**. **Paramètres serveur** indique les serveurs IMAP et SMTP, leurs ports et leur chiffrement, et si Meron est connecté. Ces valeurs sont fixées par le fournisseur, vous ne pouvez donc pas les modifier.
 
 ### Un compte indique qu’il doit être reconnecté
 

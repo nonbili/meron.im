@@ -120,6 +120,8 @@ Wenn Ihr Konto weitere Adressen hat, fügen Sie sie als Aliase hinzu:
 
 Wenn Sie auf eine E-Mail antworten, die an einen Alias ging, antwortet Meron von dieser Adresse.
 
+Neue Nachrichten und Weiterleitungen beginnen mit der eigenen Adresse des Kontos. Damit sie stattdessen mit einem Alias beginnen, wählen Sie ihn unter **Standardadressen** neben **Von** aus. Antworten verwenden weiterhin die Adresse, an die die E-Mail gesendet wurde, und Sie können in jeder Nachricht vor dem Senden eine andere Adresse wählen.
+
 Auf dem Desktop kann ein Alias auch über einen anderen Server senden. Das ist praktisch, wenn E-Mails von einer anderen Adresse an dieses Konto weitergeleitet werden. Wählen Sie neben dem Alias die Schaltfläche **Senden über** und dann ein anderes Konto oder **Eigener SMTP-Server**.
 
 </PostSection>
@@ -134,7 +136,11 @@ Prüfen Sie, ob Ihr Anbieter ein [App-Passwort](#app-passwords) verlangt. Bei ma
 
 ### Gmail wird verbunden, zeigt dann aber einen Anmeldefehler
 
-Entfernen Sie das Konto aus Meron und fügen Sie es erneut hinzu. Lassen Sie dabei auf der Google-Seite die Gmail-Berechtigung ausgewählt. Tritt der Fehler wieder auf, [melden Sie ihn](https://github.com/nonbili/meron/issues) und geben Sie Ihre Meron-Version und Ihr Betriebssystem an.
+Öffnen Sie auf dem Desktop das Konto in den **Einstellungen** und wählen Sie **Wieder verbinden**. Entfernen Sie auf Mobilgeräten das Konto aus Meron und fügen Sie es erneut hinzu. Lassen Sie in beiden Fällen auf der Google-Seite die Gmail-Berechtigung ausgewählt. Tritt der Fehler wieder auf, [melden Sie ihn](https://github.com/nonbili/meron/issues) und geben Sie Ihre Meron-Version und Ihr Betriebssystem an.
+
+### Prüfen, welche Server ein Google- oder Microsoft-Konto verwendet
+
+Öffnen Sie auf dem Desktop das Konto in den **Einstellungen**. Unter **Server-Einstellungen** sehen Sie die IMAP- und SMTP-Server, ihre Ports und ihre Verschlüsselung sowie ob Meron angemeldet ist. Der Anbieter gibt diese Werte vor, daher können Sie sie nicht bearbeiten.
 
 ### Ein Konto muss laut Meron wieder verbunden werden
 

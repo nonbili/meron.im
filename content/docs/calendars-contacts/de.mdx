@@ -37,6 +37,12 @@ iCloud und Fastmail verlangen hier ein [App-Passwort](/docs/add-account#app-pass
 
 Unter **Synchronisieren** legen Sie fest, wie oft ein Konto synchronisiert wird. Mit **Jetzt synchronisieren** aktualisieren Sie es sofort.
 
+### Eine Verbindung prüfen oder ändern
+
+Öffnen Sie ein Konto und wählen Sie **Verbindung**, um Server, Benutzername, Anmeldemethode, Kalenderadressen und den Zeitpunkt der letzten Synchronisierung zu sehen. **Details kopieren** kopiert diese Angaben für eine Supportanfrage. Ihr Passwort ist nie enthalten, und die Adresse eines abonnierten Kalenders wird ausgeblendet.
+
+Wenn Ihr Server umgezogen ist oder sich Ihr Benutzername geändert hat, wählen Sie **Verbindung bearbeiten**. Meron prüft die neuen Angaben vor dem Speichern, sodass Sie das Konto nicht entfernen und erneut hinzufügen müssen. Das Passwort müssen Sie nur dann noch einmal eingeben, wenn es sich um einen anderen Server handelt. Wählen Sie bei Google stattdessen **Wieder verbinden**.
+
 ### Kalender, die Sie nicht bearbeiten können
 
 Manche freigegebenen Kalender sind schreibgeschützt. Sie können deren Termine in Meron sehen, aber nicht ändern.
@@ -97,6 +103,36 @@ Teilnehmer werden zu allen Terminen einer Serie eingeladen. Wenn Sie einen einze
 Um zu sehen, wer kommt, öffnen Sie den Termin: Die Antwort jedes Teilnehmers steht neben seinem Namen. Wenn Meron die Einladungen verschickt, liest es die Antworten aus den Antwort-E-Mails in Ihrem Postfach. Sie erscheinen daher, sobald die jeweilige E-Mail heruntergeladen ist. Wenn Sie die Zeit des Termins oder seine Wiederholung ändern, werden alle erneut gefragt. Wer von einer anderen Adresse antwortet als der, die Sie eingeladen haben, wird weiter ohne Antwort angezeigt.
 
 Auf iPhone und iPad werden Einladungen über Ihr E-Mail-Konto verschickt, während Meron geöffnet ist.
+
+</PostSection>
+
+<PostSection id="repeat">
+
+## Einen Termin wiederholen
+
+Wählen Sie beim Erstellen oder Bearbeiten eines Termins, wie oft er sich wiederholt, oder wählen Sie **Benutzerdefiniert…** für weitere Optionen:
+
+- **Wochen:** Wählen Sie einen oder mehrere Tage, zum Beispiel alle 2 Wochen am Montag und Mittwoch.
+- **Monate:** Wählen Sie einen Tag des Monats, den letzten Tag oder den ersten oder letzten Werktag. Sie können auch Wochentage wählen, zum Beispiel den ersten und dritten Donnerstag. Mit **Weiteren Tag hinzufügen** kombinieren Sie mehrere.
+- **Jahre:** Wählen Sie dieselben Optionen innerhalb eines Monats, zum Beispiel den vierten Donnerstag im November.
+
+Die Vorschau zeigt die nächsten Termine. Passt das Datum des Termins nicht zum Muster, verschiebt Meron ihn auf das erste passende Datum. Monate ohne das gewählte Datum, etwa den 31., werden übersprungen. Wählen Sie **Letzter Tag** für das Ende jedes Monats.
+
+Werktage sind Montag bis Freitag. Feiertage werden nicht berücksichtigt.
+
+</PostSection>
+
+<PostSection id="date-format">
+
+## Darstellung von Datum und Woche ändern
+
+Auf dem Desktop richtet sich Meron standardmäßig nach der Region Ihres Systems. Um selbst zu wählen, öffnen Sie **Einstellungen → Allgemein**:
+
+- **Zeitformat:** 12- oder 24-Stunden-Format.
+- **Datumsformat:** MM/DD/YYYY, DD/MM/YYYY oder YYYY-MM-DD.
+- **Erster Tag der Woche:** ein beliebiger Tag, für den Kalender und die Datumsauswahl.
+
+Diese Einstellungen gelten in der gesamten App, unabhängig von der verwendeten Sprache. In E-Mails, die Sie beantworten oder weiterleiten, steht der Monat im Datum der ursprünglichen Nachricht immer als Wort, damit niemand Tag und Monat verwechselt.
 
 </PostSection>
 
@@ -181,6 +217,7 @@ Bei **Kalender löschen** ist das anders. Damit löschen Sie den Kalender und se
 
 - **Es wird kein Server gefunden:** Suchen Sie auf den Hilfeseiten Ihres Anbieters nach der CalDAV- oder CardDAV-Adresse und geben Sie sie selbst ein.
 - **Das Passwort wird abgelehnt:** Verwenden Sie ein App-Passwort, wenn Ihr Anbieter eines verlangt. Wenn Sie Ihr Passwort kürzlich geändert haben, wählen Sie beim Kalenderkonto **Passwort ändern**.
+- **Der Server ist umgezogen:** Wählen Sie **Verbindung** und dann **Verbindung bearbeiten** und geben Sie die neue Adresse ein.
 - **Google verlangt eine neue Verbindung:** Wählen Sie **Wieder verbinden** (beim Adressbuch: **Erneut verbinden**) und melden Sie sich mit demselben Google-Konto an.
 - **Termine fehlen:** Prüfen Sie, ob der zugehörige Kalender unter dem Konto ausgewählt ist.
 

@@ -120,6 +120,8 @@ Om ditt konto har fler adresser lägger du till dem som alias:
 
 När du svarar på e-post som skickats till ett alias svarar Meron från den adressen.
 
+Nya och vidarebefordrade meddelanden utgår från kontots egen adress. Om de i stället ska utgå från ett alias väljer du det bredvid **Från** under **Standardadresser**. Svar använder fortfarande adressen som meddelandet skickades till, och du kan välja en annan adress i varje meddelande innan du skickar det.
+
 På datorn kan ett alias också skicka via en annan server. Det är praktiskt när e-post från en annan adress vidarebefordras till det här kontot. Välj knappen **Skicka via** bredvid aliaset och sedan ett annat konto eller **Egen SMTP-server**.
 
 </PostSection>
@@ -134,7 +136,11 @@ Kontrollera om din leverantör kräver ett [applösenord](#app-passwords). Hos v
 
 ### Gmail ansluter men visar sedan ett inloggningsfel
 
-Ta bort kontot från Meron och lägg till det igen, och låt Gmail-behörigheten vara markerad på Googles sida. Om felet kommer tillbaka [rapporterar du det](https://github.com/nonbili/meron/issues) och anger din Meron-version och ditt operativsystem.
+På datorn öppnar du kontot i **Inställningar** och väljer **Återanslut**. På mobilen tar du bort kontot från Meron och lägger till det igen. Låt i båda fallen Gmail-behörigheten vara markerad på Googles sida. Om felet kommer tillbaka [rapporterar du det](https://github.com/nonbili/meron/issues) och anger din Meron-version och ditt operativsystem.
+
+### Se vilka servrar ett Google- eller Microsoft-konto använder
+
+På datorn öppnar du kontot i **Inställningar**. Under **Serverinställningar** visas IMAP- och SMTP-servrarna, deras portar och kryptering samt om Meron är inloggat. Leverantören bestämmer dessa värden, så du kan inte redigera dem.
 
 ### Ett konto behöver återanslutas
 

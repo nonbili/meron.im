@@ -120,6 +120,8 @@ Meron 会单独保存一份密码。如果以后在 GNOME 中更改了密码，�
 
 回复发送到别名的邮件时，Meron 会使用该别名地址回复。
 
+新邮件和转发邮件默认使用账户自身的地址。如果想改为默认使用别名，请在<Strong>默认地址</Strong>下的<Strong>发件人</Strong>旁边选择该别名。回复仍会使用原邮件发送到的地址，你也可以在发送前为任何邮件选择其他地址。
+
 在桌面端，别名还可以通过其他服务器发信。如果你把另一个地址的邮件转发到了此账户，这个功能会很有用。选择别名旁的<Strong>发送方式</Strong>按钮，然后选择另一个账户或<Strong>自己的 SMTP 服务器</Strong>。
 
 </PostSection>
@@ -134,7 +136,11 @@ Meron 会单独保存一份密码。如果以后在 GNOME 中更改了密码，�
 
 ### Gmail 连接后显示登录错误
 
-从 Meron 中移除该账户，然后重新添加，并在 Google 的页面上保持勾选 Gmail 权限。如果错误再次出现，请[报告问题](https://github.com/nonbili/meron/issues)，并附上你的 Meron 版本和操作系统。
+在桌面端，请在<Strong>设置</Strong>中打开该账户，然后选择<Strong>重新连接</Strong>。在移动端，请从 Meron 中移除该账户，然后重新添加。无论哪种方式，都请在 Google 的页面上保持勾选 Gmail 权限。如果错误再次出现，请[报告问题](https://github.com/nonbili/meron/issues)，并附上你的 Meron 版本和操作系统。
+
+### 查看 Google 或 Microsoft 账户使用的服务器
+
+在桌面端，请在<Strong>设置</Strong>中打开该账户。<Strong>服务器设置</Strong>会列出 IMAP 和 SMTP 服务器、端口和加密方式，以及 Meron 是否已登录。这些内容由服务商决定，因此无法编辑。
 
 ### 账户提示需要重新连接
 

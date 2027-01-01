@@ -120,6 +120,8 @@ Si tu cuenta tiene más direcciones, añádelas como alias:
 
 Cuando respondes a un correo enviado a un alias, Meron responde desde esa dirección.
 
+Los mensajes nuevos y los reenvíos parten de la dirección propia de la cuenta. Para que partan de un alias, elígelo junto a **De** en **Direcciones predeterminadas**. Las respuestas siguen usando la dirección a la que se envió el correo, y puedes elegir otra dirección en cualquier mensaje antes de enviarlo.
+
 En escritorio, un alias también puede enviar a través de otro servidor. Resulta útil cuando el correo de otra dirección se reenvía a esta cuenta. Elige el botón **Enviar a través de** junto al alias y selecciona otra cuenta o **Su propio servidor SMTP**.
 
 </PostSection>
@@ -134,7 +136,11 @@ Comprueba si tu proveedor exige una [contraseña de aplicación](#app-passwords)
 
 ### Gmail se conecta y luego muestra un error de inicio de sesión
 
-Elimina la cuenta de Meron y vuelve a añadirla, dejando marcado el permiso de Gmail en la página de Google. Si el error vuelve a aparecer, [infórmanos](https://github.com/nonbili/meron/issues) e indica tu versión de Meron y tu sistema operativo.
+En el escritorio, abre la cuenta en **Ajustes** y elige **Reconectar**. En el móvil, elimina la cuenta de Meron y vuelve a añadirla. En ambos casos, deja marcado el permiso de Gmail en la página de Google. Si el error vuelve a aparecer, [infórmanos](https://github.com/nonbili/meron/issues) e indica tu versión de Meron y tu sistema operativo.
+
+### Comprobar qué servidores usa una cuenta de Google o Microsoft
+
+En el escritorio, abre la cuenta en **Ajustes**. **Configuración del servidor** muestra los servidores IMAP y SMTP, sus puertos y su cifrado, y si Meron tiene la sesión iniciada. Estos valores los fija el proveedor, así que no puedes editarlos.
 
 ### Una cuenta indica que hay que reconectarla
 

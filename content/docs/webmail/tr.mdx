@@ -1,6 +1,6 @@
 ---
 title: "Meron'u webmail olarak kendi sunucunuzda barındırın"
-summary: "Meron'un web sürümünü kendi Linux sunucunuzda çalıştırın ve e-postalarınızı istediğiniz tarayıcıda okuyun."
+summary: "Meron'un web sürümünü kendi Linux veya macOS sunucunuzda çalıştırın ve e-postalarınızı istediğiniz tarayıcıda okuyun."
 section: "Kendi sunucunuz"
 order: 1
 ---
@@ -15,31 +15,37 @@ Herhangi bir şey yüklemeden önce göz atmak için [canlı demoyu](https://dem
 
 </PostSection>
 
-<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+<PostSection id="install" className="space-y-4 [&_pre]:overflow-x-auto">
 
-## Web sürümünü derleyin
+## Kurulum
 
-Henüz indirilmeye hazır bir sürüm yok; bu nedenle kaynak koddan derlemeniz gerekir. Bu adımlar Linux içindir. Git, [Go](https://go.dev/dl/) 1.26 veya üzeri, [Rust](https://rustup.rs) ve [Bun](https://bun.sh) 1.4.4 veya üzeri gerekir. Debian veya Ubuntu'da gereken diğer derleme araçlarını şu komutla yükleyin:
-
-```sh
-sudo apt install build-essential pkg-config libdbus-1-dev perl
-```
-
-Kaynak kodu indirin, ardından e-posta motorunu ve web sürümünü derleyin:
+Her sürüm, Linux ve macOS için web sürümünü içerir. Bu komut x64 Linux sürümünü indirir ve `~/.local/bin` klasörüne açar:
 
 ```sh
-git clone https://github.com/nonbili/meron.git
-cd meron
-cargo build --release --manifest-path meron-core/Cargo.toml
-bun run build:web
+mkdir -p ~/.local/bin
+curl -fL https://github.com/nonbili/meron/releases/latest/download/meron-web-linux-amd64.tar.gz \
+  | tar -xz -C ~/.local/bin
 ```
 
-`meron-web`, `meron-core` programını kendi bulunduğu klasörde aradığından iki programı da aynı klasöre yükleyin:
+Başka bir sistem için adresteki `linux-amd64` bölümünü değiştirin:
+
+- **Linux (ARM):** `linux-arm64`
+- **macOS (Apple silicon):** `darwin-arm64`
+- **macOS (Intel):** `darwin-amd64`
+
+Linux'ta D-Bus kitaplığı da gerekir. Debian veya Ubuntu'da yüklemek için:
 
 ```sh
-install -Dm755 -t ~/.local/bin \
-  web/build/bin/meron-web meron-core/target/release/meron-core
+sudo apt install libdbus-1-3
 ```
+
+`meron-web` ve `meron-core` programlarını aynı klasörde tutun. Dosyayı Mac'te bir tarayıcıyla indirirseniz, bulundukları klasörde şu komutu çalıştırana kadar macOS iki programı da engeller:
+
+```sh
+xattr -d com.apple.quarantine meron-web meron-core
+```
+
+Web sürümünü [kaynak koddan da derleyebilirsiniz](https://github.com/nonbili/meron/blob/main/docs/web.md#build-it).
 
 </PostSection>
 
@@ -94,6 +100,8 @@ Birden fazla adresi virgülle ayırın. 8080 numaralı bağlantı noktasını in
 
 ## Sürekli çalışmasını sağlayın
 
+### Linux
+
 Bir systemd kullanıcı hizmeti, Meron'u sunucuyla birlikte başlatır ve hata verip kapanırsa yeniden başlatır. Bunu `~/.config/systemd/user/meron-web.service` olarak kaydedin. SSH tüneli kullanıyorsanız `Environment` satırını eklemeyin.
 
 ```ini
@@ -117,6 +125,44 @@ sudo loginctl enable-linger "$USER"
 ```
 
 Günlüğünü görmek için `journalctl --user -u meron-web` komutunu çalıştırın.
+
+### macOS
+
+Bir launch agent, Mac'te oturum açtığınızda Meron'u başlatır ve durursa yeniden başlatır. Aşağıdakini `~/Library/LaunchAgents/im.meron.web.plist` olarak kaydedin ve `/Users/you` yerine kendi ana klasörünüzü yazın. SSH tüneli kullanıyorsanız `EnvironmentVariables` anahtarını ve ardından gelen `<dict>` bölümünü çıkarın.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>im.meron.web</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/you/.local/bin/meron-web</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>MERON_WEB_ORIGINS</key>
+    <string>https://mail.example.com</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardErrorPath</key>
+  <string>/Users/you/Library/Logs/meron-web.log</string>
+</dict>
+</plist>
+```
+
+Elle başlattığınız Meron'u durdurun, ardından hizmeti açın. Meron yalnızca oturumunuz açıkken ve Mac uyku modunda değilken kullanılabilir.
+
+```sh
+launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/im.meron.web.plist
+```
+
+Günlük `~/Library/Logs/meron-web.log` dosyasındadır.
 
 </PostSection>
 
@@ -146,20 +192,19 @@ Google ve Microsoft hesapları için bir adım daha gerekir. Erişimi onayladık
 
 ### Güncelleyin
 
-`meron` klasöründe en son kaynak kodu alın ve yeniden derleyin:
+[Kurulum](#install) bölümündeki indirme komutunu yeniden çalıştırın, ardından Meron'u yeniden başlatın:
 
 ```sh
-git pull
-cargo build --release --manifest-path meron-core/Cargo.toml
-bun run build:web
-install -Dm755 -t ~/.local/bin \
-  web/build/bin/meron-web meron-core/target/release/meron-core
+# Linux
 systemctl --user restart meron-web
+
+# macOS
+launchctl kickstart -k "gui/$(id -u)/im.meron.web"
 ```
 
 ### Verilerinizi koruyun
 
-Hesaplar, e-postalar ve ayarlar, masaüstü uygulamasınınkilerden ayrı olarak `~/.config/meron-web` klasöründe bulunur. E-postalar ve hesap şifreleri şifrelenmiştir, ancak Meron'un kendi başına başlayabilmesi için anahtar da aynı klasördedir. Klasörün tamamını okuyabilen herkes e-postalarınızı okuyabilir; bu nedenle klasörün yedeklerini de koruyun.
+Hesaplar, e-postalar ve ayarlar, masaüstü uygulamasınınkilerden ayrı olarak `~/.config/meron-web` (macOS: `~/Library/Application Support/meron-web`) klasöründe bulunur. E-postalar ve hesap şifreleri şifrelenmiştir, ancak Meron'un kendi başına başlayabilmesi için anahtar da aynı klasördedir. Klasörün tamamını okuyabilen herkes e-postalarınızı okuyabilir; bu nedenle klasörün yedeklerini de koruyun.
 
 ### Şifreyi değiştirin veya oturumu kapatın
 

@@ -1,6 +1,6 @@
 ---
 title: "Το Meron ως webmail στον δικό σας διακομιστή"
-summary: "Εκτελέστε την έκδοση web του Meron στον δικό σας διακομιστή Linux και διαβάστε την αλληλογραφία σας σε οποιοδήποτε πρόγραμμα περιήγησης."
+summary: "Εκτελέστε την έκδοση web του Meron στον δικό σας διακομιστή Linux ή macOS και διαβάστε την αλληλογραφία σας σε οποιοδήποτε πρόγραμμα περιήγησης."
 section: "Αυτοφιλοξενία"
 order: 1
 ---
@@ -15,31 +15,37 @@ order: 1
 
 </PostSection>
 
-<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+<PostSection id="install" className="space-y-4 [&_pre]:overflow-x-auto">
 
-## Μεταγλώττιση
+## Εγκατάσταση
 
-Δεν υπάρχει ακόμη έτοιμο αρχείο για λήψη, οπότε τη μεταγλωττίζετε από τον πηγαίο κώδικα. Αυτά τα βήματα αφορούν το Linux. Χρειάζεστε Git, [Go](https://go.dev/dl/) 1.26 ή νεότερο, [Rust](https://rustup.rs) και [Bun](https://bun.sh) 1.4.4 ή νεότερο. Σε Debian ή Ubuntu, εγκαταστήστε τα υπόλοιπα εργαλεία μεταγλώττισης με:
-
-```sh
-sudo apt install build-essential pkg-config libdbus-1-dev perl
-```
-
-Κατεβάστε τον πηγαίο κώδικα και έπειτα μεταγλωττίστε τη μηχανή αλληλογραφίας και την έκδοση web:
+Κάθε κυκλοφορία περιλαμβάνει την έκδοση web για Linux και macOS. Αυτή η εντολή κατεβάζει την έκδοση για Linux σε x64 και την αποσυμπιέζει στο `~/.local/bin`:
 
 ```sh
-git clone https://github.com/nonbili/meron.git
-cd meron
-cargo build --release --manifest-path meron-core/Cargo.toml
-bun run build:web
+mkdir -p ~/.local/bin
+curl -fL https://github.com/nonbili/meron/releases/latest/download/meron-web-linux-amd64.tar.gz \
+  | tar -xz -C ~/.local/bin
 ```
 
-Εγκαταστήστε τα δύο προγράμματα στον ίδιο φάκελο, γιατί το `meron-web` αναζητά το `meron-core` δίπλα του:
+Για άλλο σύστημα, αντικαταστήστε το `linux-amd64` στη διεύθυνση:
+
+- **Linux (ARM):** `linux-arm64`
+- **macOS (Apple silicon):** `darwin-arm64`
+- **macOS (Intel):** `darwin-amd64`
+
+Στο Linux χρειάζεται επίσης η βιβλιοθήκη D-Bus. Για να την εγκαταστήσετε σε Debian ή Ubuntu:
 
 ```sh
-install -Dm755 -t ~/.local/bin \
-  web/build/bin/meron-web meron-core/target/release/meron-core
+sudo apt install libdbus-1-3
 ```
+
+Κρατήστε τα `meron-web` και `meron-core` στον ίδιο φάκελο. Αν κατεβάσετε το αρχείο από πρόγραμμα περιήγησης σε Mac, το macOS αποκλείει και τα δύο προγράμματα μέχρι να εκτελέσετε αυτή την εντολή στον φάκελό τους:
+
+```sh
+xattr -d com.apple.quarantine meron-web meron-core
+```
+
+Μπορείτε επίσης να τη [μεταγλωττίσετε από τον πηγαίο κώδικα](https://github.com/nonbili/meron/blob/main/docs/web.md#build-it).
 
 </PostSection>
 
@@ -94,6 +100,8 @@ MERON_WEB_ORIGINS=https://mail.example.com ~/.local/bin/meron-web
 
 ## Συνεχής λειτουργία
 
+### Linux
+
 Μια υπηρεσία χρήστη systemd ξεκινά το Meron μαζί με τον διακομιστή και το επανεκκινεί αν αποτύχει. Αποθηκεύστε το παρακάτω ως `~/.config/systemd/user/meron-web.service`. Παραλείψτε τη γραμμή `Environment` αν χρησιμοποιείτε σήραγγα SSH.
 
 ```ini
@@ -117,6 +125,44 @@ sudo loginctl enable-linger "$USER"
 ```
 
 Για να δείτε το αρχείο καταγραφής, εκτελέστε `journalctl --user -u meron-web`.
+
+### macOS
+
+Ένας launch agent ξεκινά το Meron όταν συνδέεστε στο Mac και το επανεκκινεί αν σταματήσει. Αποθηκεύστε το παρακάτω ως `~/Library/LaunchAgents/im.meron.web.plist`, αντικαθιστώντας το `/Users/you` με τον προσωπικό σας φάκελο. Αν χρησιμοποιείτε σήραγγα SSH, παραλείψτε το `EnvironmentVariables` και το `<dict>` που ακολουθεί.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>im.meron.web</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/you/.local/bin/meron-web</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>MERON_WEB_ORIGINS</key>
+    <string>https://mail.example.com</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardErrorPath</key>
+  <string>/Users/you/Library/Logs/meron-web.log</string>
+</dict>
+</plist>
+```
+
+Σταματήστε το αντίγραφο που ξεκινήσατε χειροκίνητα και μετά ενεργοποιήστε την υπηρεσία. Το Meron είναι διαθέσιμο μόνο όσο είστε συνδεδεμένοι και το Mac δεν βρίσκεται σε αναστολή.
+
+```sh
+launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/im.meron.web.plist
+```
+
+Το αρχείο καταγραφής βρίσκεται στο `~/Library/Logs/meron-web.log`.
 
 </PostSection>
 
@@ -146,20 +192,19 @@ sudo loginctl enable-linger "$USER"
 
 ### Ενημέρωση
 
-Στον φάκελο `meron`, κατεβάστε τον πιο πρόσφατο πηγαίο κώδικα και μεταγλωττίστε ξανά:
+Εκτελέστε ξανά την εντολή λήψης από την ενότητα [Εγκατάσταση](#install) και μετά επανεκκινήστε το Meron:
 
 ```sh
-git pull
-cargo build --release --manifest-path meron-core/Cargo.toml
-bun run build:web
-install -Dm755 -t ~/.local/bin \
-  web/build/bin/meron-web meron-core/target/release/meron-core
+# Linux
 systemctl --user restart meron-web
+
+# macOS
+launchctl kickstart -k "gui/$(id -u)/im.meron.web"
 ```
 
 ### Προστασία των δεδομένων σας
 
-Οι λογαριασμοί, η αλληλογραφία και οι ρυθμίσεις βρίσκονται στο `~/.config/meron-web`, χωριστά από εκείνα της εφαρμογής για υπολογιστή. Η αλληλογραφία και οι κωδικοί των λογαριασμών είναι κρυπτογραφημένα, αλλά το κλειδί βρίσκεται στον ίδιο φάκελο, ώστε το Meron να μπορεί να ξεκινά χωρίς τη δική σας παρέμβαση. Όποιος μπορεί να διαβάσει ολόκληρο τον φάκελο μπορεί να διαβάσει την αλληλογραφία σας, οπότε προστατεύστε και τα αντίγραφα ασφαλείας του.
+Οι λογαριασμοί, η αλληλογραφία και οι ρυθμίσεις βρίσκονται στο `~/.config/meron-web` (macOS: `~/Library/Application Support/meron-web`), χωριστά από εκείνα της εφαρμογής για υπολογιστή. Η αλληλογραφία και οι κωδικοί των λογαριασμών είναι κρυπτογραφημένα, αλλά το κλειδί βρίσκεται στον ίδιο φάκελο, ώστε το Meron να μπορεί να ξεκινά χωρίς τη δική σας παρέμβαση. Όποιος μπορεί να διαβάσει ολόκληρο τον φάκελο μπορεί να διαβάσει την αλληλογραφία σας, οπότε προστατεύστε και τα αντίγραφα ασφαλείας του.
 
 ### Αλλαγή κωδικού πρόσβασης ή αποσύνδεση
 

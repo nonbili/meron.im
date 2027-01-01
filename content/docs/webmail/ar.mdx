@@ -1,6 +1,6 @@
 ---
 title: "استضافة Meron ذاتياً كبريد ويب"
-summary: "شغّل إصدار الويب من Meron على خادم Linux خاص بك واقرأ بريدك من أي متصفح."
+summary: "شغّل إصدار الويب من Meron على خادم Linux أو macOS خاص بك واقرأ بريدك من أي متصفح."
 section: "الاستضافة الذاتية"
 order: 1
 ---
@@ -15,31 +15,37 @@ order: 1
 
 </PostSection>
 
-<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+<PostSection id="install" className="space-y-4 [&_pre]:overflow-x-auto">
 
-## بناء إصدار الويب
+## التثبيت
 
-لا تتوفر نسخة جاهزة للتنزيل بعد، لذا ستبنيه من الشفرة المصدرية. هذه الخطوات مخصصة لنظام Linux. ستحتاج إلى Git و[Go](https://go.dev/dl/) 1.26 أو أحدث و[Rust](https://rustup.rs) و[Bun](https://bun.sh) 1.4.4 أو أحدث. على Debian أو Ubuntu، ثبّت بقية أدوات البناء بالأمر التالي:
-
-```sh
-sudo apt install build-essential pkg-config libdbus-1-dev perl
-```
-
-نزّل الشفرة المصدرية، ثم ابنِ محرك البريد وإصدار الويب:
+يتضمن كل إصدار نسخة الويب لنظامي Linux وmacOS. ينزّل هذا الأمر نسخة Linux لمعالجات x64 ويفك ضغطها في `~/.local/bin`:
 
 ```sh
-git clone https://github.com/nonbili/meron.git
-cd meron
-cargo build --release --manifest-path meron-core/Cargo.toml
-bun run build:web
+mkdir -p ~/.local/bin
+curl -fL https://github.com/nonbili/meron/releases/latest/download/meron-web-linux-amd64.tar.gz \
+  | tar -xz -C ~/.local/bin
 ```
 
-ثبّت البرنامجين في المجلد نفسه، لأن `meron-web` يبحث عن `meron-core` بجواره:
+لنظام آخر، استبدل `linux-amd64` في العنوان بما يلي:
+
+- **Linux (ARM):** `linux-arm64`
+- **macOS (Apple silicon):** `darwin-arm64`
+- **macOS (Intel):** `darwin-amd64`
+
+على Linux، تحتاج أيضًا إلى مكتبة D-Bus. لتثبيتها على Debian أو Ubuntu:
 
 ```sh
-install -Dm755 -t ~/.local/bin \
-  web/build/bin/meron-web meron-core/target/release/meron-core
+sudo apt install libdbus-1-3
 ```
+
+أبقِ `meron-web` و`meron-core` في المجلد نفسه. إذا نزّلت الملف عبر متصفح على جهاز Mac، فسيحظر macOS البرنامجين إلى أن تشغّل هذا الأمر في مجلدهما:
+
+```sh
+xattr -d com.apple.quarantine meron-web meron-core
+```
+
+يمكنك أيضًا [بناؤه من الشفرة المصدرية](https://github.com/nonbili/meron/blob/main/docs/web.md#build-it).
 
 </PostSection>
 
@@ -94,6 +100,8 @@ MERON_WEB_ORIGINS=https://mail.example.com ~/.local/bin/meron-web
 
 ## إبقاؤه قيد التشغيل
 
+### Linux
+
 تشغّل خدمة مستخدم systemd برنامج Meron مع بدء تشغيل الخادم، وتعيد تشغيله إذا تعطّل. احفظ ما يلي باسم `~/.config/systemd/user/meron-web.service`. احذف سطر `Environment` إذا كنت تستخدم نفق SSH.
 
 ```ini
@@ -117,6 +125,44 @@ sudo loginctl enable-linger "$USER"
 ```
 
 للاطلاع على السجل، شغّل `journalctl --user -u meron-web`.
+
+### macOS
+
+يشغّل وكيل الإطلاق (launch agent) تطبيق Meron عند تسجيل دخولك إلى جهاز Mac ويعيد تشغيله إذا توقف. احفظ ما يلي في `~/Library/LaunchAgents/im.meron.web.plist`، واستبدل `/Users/you` بمجلدك الرئيسي. إذا كنت تستخدم نفق SSH، فاحذف `EnvironmentVariables` و`<dict>` الذي يليه.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>im.meron.web</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/you/.local/bin/meron-web</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>MERON_WEB_ORIGINS</key>
+    <string>https://mail.example.com</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardErrorPath</key>
+  <string>/Users/you/Library/Logs/meron-web.log</string>
+</dict>
+</plist>
+```
+
+أوقف النسخة التي شغّلتها يدويًا، ثم فعّل الخدمة. لا يتوفر Meron إلا وأنت مسجّل الدخول وجهاز Mac في وضع التنبيه.
+
+```sh
+launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/im.meron.web.plist
+```
+
+ستجد السجل في `~/Library/Logs/meron-web.log`.
 
 </PostSection>
 
@@ -146,20 +192,19 @@ sudo loginctl enable-linger "$USER"
 
 ### التحديث
 
-في مجلد `meron`، اجلب أحدث شفرة مصدرية وأعد البناء:
+شغّل أمر التنزيل من قسم [التثبيت](#install) مرة أخرى، ثم أعد تشغيل Meron:
 
 ```sh
-git pull
-cargo build --release --manifest-path meron-core/Cargo.toml
-bun run build:web
-install -Dm755 -t ~/.local/bin \
-  web/build/bin/meron-web meron-core/target/release/meron-core
+# Linux
 systemctl --user restart meron-web
+
+# macOS
+launchctl kickstart -k "gui/$(id -u)/im.meron.web"
 ```
 
 ### حماية بياناتك
 
-توجد الحسابات والبريد والإعدادات في `~/.config/meron-web`، منفصلةً عن بيانات تطبيق سطح المكتب. البريد وكلمات مرور الحسابات مشفّرة، لكن المفتاح موجود في المجلد نفسه ليتمكن Meron من بدء التشغيل دون تدخل منك. وكل من يستطيع قراءة المجلد كاملاً يستطيع قراءة بريدك، لذا احمِ نسخه الاحتياطية أيضاً.
+توجد الحسابات والبريد والإعدادات في `~/.config/meron-web` (macOS: `~/Library/Application Support/meron-web`)، منفصلةً عن بيانات تطبيق سطح المكتب. البريد وكلمات مرور الحسابات مشفّرة، لكن المفتاح موجود في المجلد نفسه ليتمكن Meron من بدء التشغيل دون تدخل منك. وكل من يستطيع قراءة المجلد كاملاً يستطيع قراءة بريدك، لذا احمِ نسخه الاحتياطية أيضاً.
 
 ### تغيير كلمة المرور أو تسجيل الخروج
 

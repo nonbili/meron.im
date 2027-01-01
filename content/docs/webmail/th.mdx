@@ -1,6 +1,6 @@
 ---
 title: "โฮสต์ Meron เป็นเว็บเมลด้วยตัวเอง"
-summary: "เรียกใช้ Meron เวอร์ชันเว็บบนเซิร์ฟเวอร์ Linux ของคุณเอง แล้วอ่านอีเมลได้จากทุกเบราว์เซอร์"
+summary: "เรียกใช้ Meron เวอร์ชันเว็บบนเซิร์ฟเวอร์ Linux หรือ macOS ของคุณเอง แล้วอ่านอีเมลได้จากทุกเบราว์เซอร์"
 section: "การโฮสต์เอง"
 order: 1
 ---
@@ -15,31 +15,37 @@ Meron เวอร์ชันเว็บทำงานบนเซิร์�
 
 </PostSection>
 
-<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+<PostSection id="install" className="space-y-4 [&_pre]:overflow-x-auto">
 
-## บิลด์จากซอร์สโค้ด
+## ติดตั้ง
 
-ตอนนี้ยังไม่มีไฟล์สำเร็จรูปให้ดาวน์โหลด คุณจึงต้องบิลด์จากซอร์สโค้ดเอง ขั้นตอนเหล่านี้สำหรับ Linux คุณต้องมี Git, [Go](https://go.dev/dl/) 1.26 ขึ้นไป, [Rust](https://rustup.rs) และ [Bun](https://bun.sh) 1.4.4 ขึ้นไป บน Debian หรือ Ubuntu ให้ติดตั้งเครื่องมือบิลด์ที่เหลือด้วยคำสั่งนี้
-
-```sh
-sudo apt install build-essential pkg-config libdbus-1-dev perl
-```
-
-ดาวน์โหลดซอร์สโค้ด แล้วบิลด์เอนจินอีเมลและเวอร์ชันเว็บ
+ทุกรุ่นที่เผยแพร่มีเวอร์ชันเว็บสำหรับ Linux และ macOS คำสั่งนี้จะดาวน์โหลดเวอร์ชันสำหรับ Linux แบบ x64 แล้วแตกไฟล์ไปที่ `~/.local/bin`
 
 ```sh
-git clone https://github.com/nonbili/meron.git
-cd meron
-cargo build --release --manifest-path meron-core/Cargo.toml
-bun run build:web
+mkdir -p ~/.local/bin
+curl -fL https://github.com/nonbili/meron/releases/latest/download/meron-web-linux-amd64.tar.gz \
+  | tar -xz -C ~/.local/bin
 ```
 
-ติดตั้งโปรแกรมทั้งสองไว้ในโฟลเดอร์เดียวกัน เพราะ `meron-web` จะมองหา `meron-core` ที่อยู่ข้าง ๆ กัน
+สำหรับระบบอื่น ให้แทนที่ `linux-amd64` ในที่อยู่ด้วยค่าต่อไปนี้
+
+- **Linux (ARM):** `linux-arm64`
+- **macOS (Apple silicon):** `darwin-arm64`
+- **macOS (Intel):** `darwin-amd64`
+
+บน Linux ต้องมีไลบรารี D-Bus ด้วย ติดตั้งบน Debian หรือ Ubuntu ได้ด้วยคำสั่งนี้
 
 ```sh
-install -Dm755 -t ~/.local/bin \
-  web/build/bin/meron-web meron-core/target/release/meron-core
+sudo apt install libdbus-1-3
 ```
+
+เก็บ `meron-web` และ `meron-core` ไว้ในโฟลเดอร์เดียวกัน หากคุณดาวน์โหลดไฟล์ผ่านเบราว์เซอร์บน Mac ระบบ macOS จะบล็อกทั้งสองโปรแกรมจนกว่าคุณจะเรียกใช้คำสั่งนี้ในโฟลเดอร์ของโปรแกรม
+
+```sh
+xattr -d com.apple.quarantine meron-web meron-core
+```
+
+คุณยัง[บิลด์จากซอร์สโค้ด](https://github.com/nonbili/meron/blob/main/docs/web.md#build-it)ได้ด้วย
 
 </PostSection>
 
@@ -94,6 +100,8 @@ MERON_WEB_ORIGINS=https://mail.example.com ~/.local/bin/meron-web
 
 ## ให้ทำงานอยู่ตลอด
 
+### Linux
+
 บริการผู้ใช้ของ systemd จะเริ่ม Meron พร้อมกับเซิร์ฟเวอร์ และเริ่มใหม่ให้หากเกิดข้อผิดพลาดจนหยุดทำงาน บันทึกเนื้อหานี้เป็น `~/.config/systemd/user/meron-web.service` หากใช้อุโมงค์ SSH ให้ตัดบรรทัด `Environment` ออก
 
 ```ini
@@ -117,6 +125,44 @@ sudo loginctl enable-linger "$USER"
 ```
 
 หากต้องการดูบันทึก ให้เรียกใช้ `journalctl --user -u meron-web`
+
+### macOS
+
+launch agent จะเริ่ม Meron เมื่อคุณเข้าสู่ระบบ Mac และเริ่มใหม่หากหยุดทำงาน บันทึกเนื้อหานี้เป็น `~/Library/LaunchAgents/im.meron.web.plist` แล้วแทนที่ `/Users/you` ด้วยโฟลเดอร์โฮมของคุณ หากใช้อุโมงค์ SSH ให้ตัด `EnvironmentVariables` และ `<dict>` ที่ตามมาออก
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>im.meron.web</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/you/.local/bin/meron-web</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>MERON_WEB_ORIGINS</key>
+    <string>https://mail.example.com</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardErrorPath</key>
+  <string>/Users/you/Library/Logs/meron-web.log</string>
+</dict>
+</plist>
+```
+
+หยุด Meron ที่คุณเริ่มไว้เอง แล้วเปิดใช้บริการ Meron จะใช้งานได้เฉพาะเมื่อคุณเข้าสู่ระบบอยู่และ Mac ไม่ได้อยู่ในโหมดพัก
+
+```sh
+launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/im.meron.web.plist
+```
+
+บันทึกการทำงานอยู่ที่ `~/Library/Logs/meron-web.log`
 
 </PostSection>
 
@@ -146,20 +192,19 @@ sudo loginctl enable-linger "$USER"
 
 ### อัปเดต
 
-ในโฟลเดอร์ `meron` ให้ดึงซอร์สโค้ดล่าสุดแล้วบิลด์ใหม่
+เรียกใช้คำสั่งดาวน์โหลดจากหัวข้อ[ติดตั้ง](#install)อีกครั้ง แล้วรีสตาร์ต Meron
 
 ```sh
-git pull
-cargo build --release --manifest-path meron-core/Cargo.toml
-bun run build:web
-install -Dm755 -t ~/.local/bin \
-  web/build/bin/meron-web meron-core/target/release/meron-core
+# Linux
 systemctl --user restart meron-web
+
+# macOS
+launchctl kickstart -k "gui/$(id -u)/im.meron.web"
 ```
 
 ### ปกป้องข้อมูลของคุณ
 
-บัญชี อีเมล และการตั้งค่าอยู่ใน `~/.config/meron-web` แยกจากข้อมูลของแอปเดสก์ท็อป อีเมลและรหัสผ่านของบัญชีถูกเข้ารหัสไว้ แต่กุญแจเข้ารหัสอยู่ในโฟลเดอร์เดียวกันเพื่อให้ Meron เริ่มทำงานเองได้โดยไม่ต้องมีคนดูแล ใครก็ตามที่อ่านทั้งโฟลเดอร์ได้ก็อ่านอีเมลของคุณได้ จึงควรปกป้องข้อมูลสำรองของโฟลเดอร์นี้ด้วย
+บัญชี อีเมล และการตั้งค่าอยู่ใน `~/.config/meron-web` (macOS: `~/Library/Application Support/meron-web`) แยกจากข้อมูลของแอปเดสก์ท็อป อีเมลและรหัสผ่านของบัญชีถูกเข้ารหัสไว้ แต่กุญแจเข้ารหัสอยู่ในโฟลเดอร์เดียวกันเพื่อให้ Meron เริ่มทำงานเองได้โดยไม่ต้องมีคนดูแล ใครก็ตามที่อ่านทั้งโฟลเดอร์ได้ก็อ่านอีเมลของคุณได้ จึงควรปกป้องข้อมูลสำรองของโฟลเดอร์นี้ด้วย
 
 ### เปลี่ยนรหัสผ่านหรือออกจากระบบ
 

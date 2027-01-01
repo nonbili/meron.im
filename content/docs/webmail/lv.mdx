@@ -1,6 +1,6 @@
 ---
 title: "Meron kā tīmekļa pasts savā serverī"
-summary: "Palaidiet Meron tīmekļa versiju savā Linux serverī un lasiet pastu jebkurā pārlūkā."
+summary: "Palaidiet Meron tīmekļa versiju savā Linux vai macOS serverī un lasiet pastu jebkurā pārlūkā."
 section: "Savs serveris"
 order: 1
 ---
@@ -15,31 +15,37 @@ Lai apskatītos, pirms kaut ko instalējat, atveriet [demonstrācijas versiju](h
 
 </PostSection>
 
-<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+<PostSection id="install" className="space-y-4 [&_pre]:overflow-x-auto">
 
-## Būvēšana
+## Instalēšana
 
-Gatavas lejupielādes vēl nav, tāpēc programma jāuzbūvē no pirmkoda. Šīs darbības ir paredzētas Linux. Jums vajadzīgs Git, [Go](https://go.dev/dl/) 1.26 vai jaunāka versija, [Rust](https://rustup.rs) un [Bun](https://bun.sh) 1.4.4 vai jaunāka versija. Debian vai Ubuntu sistēmā pārējos būvēšanas rīkus instalējiet šādi:
-
-```sh
-sudo apt install build-essential pkg-config libdbus-1-dev perl
-```
-
-Lejupielādējiet pirmkodu un pēc tam uzbūvējiet pasta dzini un tīmekļa versiju:
+Katrā laidienā ir iekļauta tīmekļa versija Linux un macOS sistēmām. Šī komanda lejupielādē x64 Linux versiju un atarhivē to mapē `~/.local/bin`:
 
 ```sh
-git clone https://github.com/nonbili/meron.git
-cd meron
-cargo build --release --manifest-path meron-core/Cargo.toml
-bun run build:web
+mkdir -p ~/.local/bin
+curl -fL https://github.com/nonbili/meron/releases/latest/download/meron-web-linux-amd64.tar.gz \
+  | tar -xz -C ~/.local/bin
 ```
 
-Instalējiet abas programmas vienā mapē, jo `meron-web` meklē `meron-core` sev blakus:
+Citai sistēmai adresē aizstājiet `linux-amd64`:
+
+- **Linux (ARM):** `linux-arm64`
+- **macOS (Apple silicon):** `darwin-arm64`
+- **macOS (Intel):** `darwin-amd64`
+
+Linux sistēmā vajadzīga arī D-Bus bibliotēka. Lai to instalētu Debian vai Ubuntu sistēmā:
 
 ```sh
-install -Dm755 -t ~/.local/bin \
-  web/build/bin/meron-web meron-core/target/release/meron-core
+sudo apt install libdbus-1-3
 ```
+
+Glabājiet `meron-web` un `meron-core` vienā mapē. Ja failu Mac datorā lejupielādējat pārlūkā, macOS bloķē abas programmas, līdz to mapē izpildāt šo komandu:
+
+```sh
+xattr -d com.apple.quarantine meron-web meron-core
+```
+
+Varat arī [būvēt to no pirmkoda](https://github.com/nonbili/meron/blob/main/docs/web.md#build-it).
 
 </PostSection>
 
@@ -94,6 +100,8 @@ Vairākas adreses atdaliet ar komatiem. Neatveriet 8080. portu internetam: bez H
 
 ## Pastāvīga darbība
 
+### Linux
+
 Lietotāja pakalpojums sistēmā systemd palaiž Meron kopā ar serveri un restartē to kļūmes gadījumā. Saglabājiet šo kā `~/.config/systemd/user/meron-web.service`. Ja izmantojat SSH tuneli, izlaidiet rindu `Environment`.
 
 ```ini
@@ -117,6 +125,44 @@ sudo loginctl enable-linger "$USER"
 ```
 
 Lai skatītu pakalpojuma žurnālu, izpildiet `journalctl --user -u meron-web`.
+
+### macOS
+
+Palaišanas aģents (launch agent) palaiž Meron, kad piesakāties Mac datorā, un restartē to, ja tas apstājas. Saglabājiet šo kā `~/Library/LaunchAgents/im.meron.web.plist`, aizstājot `/Users/you` ar savu mājas mapi. Ja izmantojat SSH tuneli, izlaidiet `EnvironmentVariables` un tam sekojošo `<dict>`.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>im.meron.web</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/you/.local/bin/meron-web</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>MERON_WEB_ORIGINS</key>
+    <string>https://mail.example.com</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardErrorPath</key>
+  <string>/Users/you/Library/Logs/meron-web.log</string>
+</dict>
+</plist>
+```
+
+Apturiet manuāli palaisto Meron un pēc tam ieslēdziet pakalpojumu. Meron ir pieejams tikai tad, kad esat pieteicies un Mac nav miega režīmā.
+
+```sh
+launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/im.meron.web.plist
+```
+
+Žurnāls atrodas failā `~/Library/Logs/meron-web.log`.
 
 </PostSection>
 
@@ -146,20 +192,19 @@ Google un Microsoft kontiem vajadzīga vēl viena darbība. Pēc piekļuves apst
 
 ### Atjaunināšana
 
-Mapē `meron` iegūstiet jaunāko pirmkodu un uzbūvējiet visu vēlreiz:
+Vēlreiz izpildiet lejupielādes komandu no sadaļas [Instalēšana](#install) un restartējiet Meron:
 
 ```sh
-git pull
-cargo build --release --manifest-path meron-core/Cargo.toml
-bun run build:web
-install -Dm755 -t ~/.local/bin \
-  web/build/bin/meron-web meron-core/target/release/meron-core
+# Linux
 systemctl --user restart meron-web
+
+# macOS
+launchctl kickstart -k "gui/$(id -u)/im.meron.web"
 ```
 
 ### Datu aizsardzība
 
-Konti, pasts un iestatījumi atrodas mapē `~/.config/meron-web`, atsevišķi no datora lietotnes datiem. Pasts un kontu paroles ir šifrēti, taču atslēga glabājas tajā pašā mapē, lai Meron varētu startēt bez jūsu līdzdalības. Ikviens, kurš var nolasīt visu mapi, var izlasīt jūsu pastu, tāpēc aizsargājiet arī tās dublējumkopijas.
+Konti, pasts un iestatījumi atrodas mapē `~/.config/meron-web` (macOS: `~/Library/Application Support/meron-web`), atsevišķi no datora lietotnes datiem. Pasts un kontu paroles ir šifrēti, taču atslēga glabājas tajā pašā mapē, lai Meron varētu startēt bez jūsu līdzdalības. Ikviens, kurš var nolasīt visu mapi, var izlasīt jūsu pastu, tāpēc aizsargājiet arī tās dublējumkopijas.
 
 ### Paroles maiņa un izrakstīšanās
 

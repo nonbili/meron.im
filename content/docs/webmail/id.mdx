@@ -1,6 +1,6 @@
 ---
 title: "Menghosting Meron sendiri sebagai webmail"
-summary: "Jalankan versi web Meron di server Linux Anda sendiri dan baca email Anda di browser apa pun."
+summary: "Jalankan versi web Meron di server Linux atau macOS Anda sendiri dan baca email Anda di browser apa pun."
 section: "Hosting mandiri"
 order: 1
 ---
@@ -15,31 +15,37 @@ Untuk melihat-lihat sebelum memasang apa pun, buka [demo langsung](https://demo.
 
 </PostSection>
 
-<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+<PostSection id="install" className="space-y-4 [&_pre]:overflow-x-auto">
 
-## Mem-build versi web
+## Instalasi
 
-Belum ada unduhan siap pakai, jadi Anda perlu mem-build-nya dari kode sumber. Langkah-langkah ini untuk Linux. Anda memerlukan Git, [Go](https://go.dev/dl/) 1.26 atau yang lebih baru, [Rust](https://rustup.rs), dan [Bun](https://bun.sh) 1.4.4 atau yang lebih baru. Di Debian atau Ubuntu, pasang alat build lainnya dengan:
-
-```sh
-sudo apt install build-essential pkg-config libdbus-1-dev perl
-```
-
-Unduh kode sumbernya, lalu build mesin email dan versi web:
+Setiap rilis menyertakan versi web untuk Linux dan macOS. Perintah ini mengunduh versi Linux x64 dan mengekstraknya ke `~/.local/bin`:
 
 ```sh
-git clone https://github.com/nonbili/meron.git
-cd meron
-cargo build --release --manifest-path meron-core/Cargo.toml
-bun run build:web
+mkdir -p ~/.local/bin
+curl -fL https://github.com/nonbili/meron/releases/latest/download/meron-web-linux-amd64.tar.gz \
+  | tar -xz -C ~/.local/bin
 ```
 
-Pasang kedua program di folder yang sama, karena `meron-web` mencari `meron-core` di folder tempatnya berada:
+Untuk sistem lain, ganti `linux-amd64` pada alamat tersebut:
+
+- **Linux (ARM):** `linux-arm64`
+- **macOS (Apple silicon):** `darwin-arm64`
+- **macOS (Intel):** `darwin-amd64`
+
+Di Linux, pustaka D-Bus juga diperlukan. Untuk memasangnya di Debian atau Ubuntu:
 
 ```sh
-install -Dm755 -t ~/.local/bin \
-  web/build/bin/meron-web meron-core/target/release/meron-core
+sudo apt install libdbus-1-3
 ```
+
+Simpan `meron-web` dan `meron-core` di folder yang sama. Jika Anda mengunduh file lewat browser di Mac, macOS memblokir kedua program sampai Anda menjalankan perintah ini di foldernya:
+
+```sh
+xattr -d com.apple.quarantine meron-web meron-core
+```
+
+Anda juga dapat [mem-build-nya dari kode sumber](https://github.com/nonbili/meron/blob/main/docs/web.md#build-it).
 
 </PostSection>
 
@@ -94,6 +100,8 @@ Pisahkan beberapa alamat dengan koma. Jangan buka port 8080 ke internet: tanpa H
 
 ## Menjaganya tetap berjalan
 
+### Linux
+
 Layanan pengguna systemd menjalankan Meron saat server dinyalakan dan memulainya ulang jika gagal. Simpan ini sebagai `~/.config/systemd/user/meron-web.service`. Hilangkan baris `Environment` jika Anda menggunakan tunnel SSH.
 
 ```ini
@@ -117,6 +125,44 @@ sudo loginctl enable-linger "$USER"
 ```
 
 Untuk melihat log-nya, jalankan `journalctl --user -u meron-web`.
+
+### macOS
+
+Launch agent menjalankan Meron saat Anda login ke Mac dan memulainya kembali jika berhenti. Simpan ini sebagai `~/Library/LaunchAgents/im.meron.web.plist`, lalu ganti `/Users/you` dengan folder home Anda. Jika Anda memakai tunnel SSH, hilangkan `EnvironmentVariables` dan `<dict>` setelahnya.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>im.meron.web</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/you/.local/bin/meron-web</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>MERON_WEB_ORIGINS</key>
+    <string>https://mail.example.com</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardErrorPath</key>
+  <string>/Users/you/Library/Logs/meron-web.log</string>
+</dict>
+</plist>
+```
+
+Hentikan Meron yang Anda jalankan secara manual, lalu aktifkan layanannya. Meron hanya tersedia selama Anda login dan Mac tidak tidur.
+
+```sh
+launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/im.meron.web.plist
+```
+
+Log-nya ada di `~/Library/Logs/meron-web.log`.
 
 </PostSection>
 
@@ -146,20 +192,19 @@ Akun Google dan Microsoft memerlukan satu langkah lagi. Setelah Anda menyetujui 
 
 ### Memperbarui
 
-Di folder `meron`, ambil kode sumber terbaru dan build lagi:
+Jalankan lagi perintah unduhan dari bagian [Instalasi](#install), lalu mulai ulang Meron:
 
 ```sh
-git pull
-cargo build --release --manifest-path meron-core/Cargo.toml
-bun run build:web
-install -Dm755 -t ~/.local/bin \
-  web/build/bin/meron-web meron-core/target/release/meron-core
+# Linux
 systemctl --user restart meron-web
+
+# macOS
+launchctl kickstart -k "gui/$(id -u)/im.meron.web"
 ```
 
 ### Melindungi data Anda
 
-Akun, email, dan pengaturan berada di `~/.config/meron-web`, terpisah dari milik aplikasi desktop. Email dan kata sandi akun dienkripsi, tetapi kuncinya berada di folder yang sama agar Meron dapat dimulai tanpa campur tangan Anda. Siapa pun yang dapat membaca seluruh folder itu dapat membaca email Anda, jadi lindungi juga cadangannya.
+Akun, email, dan pengaturan berada di `~/.config/meron-web` (macOS: `~/Library/Application Support/meron-web`), terpisah dari milik aplikasi desktop. Email dan kata sandi akun dienkripsi, tetapi kuncinya berada di folder yang sama agar Meron dapat dimulai tanpa campur tangan Anda. Siapa pun yang dapat membaca seluruh folder itu dapat membaca email Anda, jadi lindungi juga cadangannya.
 
 ### Mengganti kata sandi atau keluar
 

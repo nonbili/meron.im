@@ -1,6 +1,6 @@
 ---
 title: "Meron を Web メールとしてセルフホストする"
-summary: "自分の Linux サーバーで Meron の Web 版を動かし、どのブラウザーからでもメールを読めるようにします。"
+summary: "自分の Linux または macOS サーバーで Meron の Web 版を動かし、どのブラウザーからでもメールを読めるようにします。"
 section: "セルフホスト"
 order: 1
 ---
@@ -15,31 +15,37 @@ Web 版は 1 人で使うためのものです。すべてが 1 つのパスワ�
 
 </PostSection>
 
-<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+<PostSection id="install" className="space-y-4 [&_pre]:overflow-x-auto">
 
-## ビルドする
+## インストールする
 
-すぐに使えるダウンロード版はまだないため、ソースからビルドします。以下は Linux 向けの手順です。Git、[Go](https://go.dev/dl/) 1.26 以降、[Rust](https://rustup.rs)、[Bun](https://bun.sh) 1.4.4 以降が必要です。Debian や Ubuntu では、残りのビルドツールを次のコマンドでインストールします。
-
-```sh
-sudo apt install build-essential pkg-config libdbus-1-dev perl
-```
-
-ソースをダウンロードし、メールエンジンと Web 版をビルドします。
+各リリースには、Linux 版と macOS 版の Web 版が含まれています。次のコマンドは、x64 の Linux 版をダウンロードして `~/.local/bin` に展開します。
 
 ```sh
-git clone https://github.com/nonbili/meron.git
-cd meron
-cargo build --release --manifest-path meron-core/Cargo.toml
-bun run build:web
+mkdir -p ~/.local/bin
+curl -fL https://github.com/nonbili/meron/releases/latest/download/meron-web-linux-amd64.tar.gz \
+  | tar -xz -C ~/.local/bin
 ```
 
-`meron-web` は自分と同じフォルダーにある `meron-core` を探すため、2 つのプログラムを同じフォルダーにインストールします。
+ほかの環境では、アドレスの `linux-amd64` を次のいずれかに置き換えます。
+
+- **Linux (ARM):** `linux-arm64`
+- **macOS (Apple silicon):** `darwin-arm64`
+- **macOS (Intel):** `darwin-amd64`
+
+Linux では D-Bus ライブラリも必要です。Debian や Ubuntu では、次のコマンドでインストールします。
 
 ```sh
-install -Dm755 -t ~/.local/bin \
-  web/build/bin/meron-web meron-core/target/release/meron-core
+sudo apt install libdbus-1-3
 ```
+
+`meron-web` と `meron-core` は同じフォルダーに置いてください。Mac のブラウザーでファイルをダウンロードした場合は、両方のプログラムが macOS にブロックされます。解除するには、そのフォルダーで次のコマンドを実行します。
+
+```sh
+xattr -d com.apple.quarantine meron-web meron-core
+```
+
+[ソースからビルド](https://github.com/nonbili/meron/blob/main/docs/web.md#build-it)することもできます。
 
 </PostSection>
 
@@ -94,6 +100,8 @@ MERON_WEB_ORIGINS=https://mail.example.com ~/.local/bin/meron-web
 
 ## 常に動かしておく
 
+### Linux
+
 systemd のユーザーサービスを使うと、サーバーの起動時に Meron も起動し、異常終了したときは自動で再起動します。次の内容を `~/.config/systemd/user/meron-web.service` として保存します。SSH トンネルを使う場合は、`Environment` の行を省いてください。
 
 ```ini
@@ -117,6 +125,44 @@ sudo loginctl enable-linger "$USER"
 ```
 
 ログを見るには、`journalctl --user -u meron-web` を実行します。
+
+### macOS
+
+launch agent を使うと、Mac へのログイン時に Meron が起動し、停止した場合は再起動します。次の内容を `~/Library/LaunchAgents/im.meron.web.plist` として保存し、`/Users/you` を自分のホームフォルダーに置き換えてください。SSH トンネルを使う場合は、`EnvironmentVariables` とその次の `<dict>` を省きます。
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>im.meron.web</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/you/.local/bin/meron-web</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>MERON_WEB_ORIGINS</key>
+    <string>https://mail.example.com</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardErrorPath</key>
+  <string>/Users/you/Library/Logs/meron-web.log</string>
+</dict>
+</plist>
+```
+
+手動で起動した Meron を停止してから、サービスを有効にします。Meron を利用できるのは、ログイン中で Mac がスリープしていない間だけです。
+
+```sh
+launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/im.meron.web.plist
+```
+
+ログは `~/Library/Logs/meron-web.log` にあります。
 
 </PostSection>
 
@@ -146,20 +192,19 @@ Google と Microsoft のアカウントでは、もう 1 つ手順が必要で�
 
 ### アップデートする
 
-`meron` フォルダーで最新のソースを取得し、もう一度ビルドします。
+[インストールする](#install)のダウンロードコマンドをもう一度実行し、Meron を再起動します。
 
 ```sh
-git pull
-cargo build --release --manifest-path meron-core/Cargo.toml
-bun run build:web
-install -Dm755 -t ~/.local/bin \
-  web/build/bin/meron-web meron-core/target/release/meron-core
+# Linux
 systemctl --user restart meron-web
+
+# macOS
+launchctl kickstart -k "gui/$(id -u)/im.meron.web"
 ```
 
 ### データを保護する
 
-アカウント、メール、設定は `~/.config/meron-web` に保存され、デスクトップアプリのデータとは別になっています。メールとアカウントのパスワードは暗号化されていますが、Meron が無人で起動できるように、鍵も同じフォルダーにあります。フォルダー全体を読み取れる人は誰でもメールを読めるため、バックアップも同様に保護してください。
+アカウント、メール、設定は `~/.config/meron-web` (macOS: `~/Library/Application Support/meron-web`) に保存され、デスクトップアプリのデータとは別になっています。メールとアカウントのパスワードは暗号化されていますが、Meron が無人で起動できるように、鍵も同じフォルダーにあります。フォルダー全体を読み取れる人は誰でもメールを読めるため、バックアップも同様に保護してください。
 
 ### パスワードの変更とサインアウト
 

@@ -1,6 +1,6 @@
 ---
 title: "Meron veebipostina oma serveris"
-summary: "Käita Meroni veebiversiooni oma Linuxi serveris ja loe oma kirju mis tahes brauseris."
+summary: "Käita Meroni veebiversiooni oma Linuxi või macOS-i serveris ja loe oma kirju mis tahes brauseris."
 section: "Isemajutus"
 order: 1
 ---
@@ -15,31 +15,37 @@ Kui soovid enne paigaldamist ringi vaadata, ava [demo](https://demo.meron.im). S
 
 </PostSection>
 
-<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+<PostSection id="install" className="space-y-4 [&_pre]:overflow-x-auto">
 
-## Ehita veebiversioon
+## Paigaldamine
 
-Valmis allalaadimist veel pole, seega tuleb veebiversioon lähtekoodist ehitada. Need juhised on Linuxi jaoks. Vajad Giti, [Go](https://go.dev/dl/) versiooni 1.26 või uuemat, [Rusti](https://rustup.rs) ja [Buni](https://bun.sh) versiooni 1.4.4 või uuemat. Debianis või Ubuntus paigalda ülejäänud ehitustööriistad nii:
-
-```sh
-sudo apt install build-essential pkg-config libdbus-1-dev perl
-```
-
-Laadi lähtekood alla ning ehita seejärel meilimootor ja veebiversioon:
+Iga väljalase sisaldab veebiversiooni Linuxi ja macOS-i jaoks. See käsk laadib alla x64 Linuxi versiooni ja pakib selle lahti kausta `~/.local/bin`:
 
 ```sh
-git clone https://github.com/nonbili/meron.git
-cd meron
-cargo build --release --manifest-path meron-core/Cargo.toml
-bun run build:web
+mkdir -p ~/.local/bin
+curl -fL https://github.com/nonbili/meron/releases/latest/download/meron-web-linux-amd64.tar.gz \
+  | tar -xz -C ~/.local/bin
 ```
 
-Paigalda mõlemad programmid samasse kausta, sest `meron-web` otsib programmi `meron-core` enda kõrvalt:
+Muu süsteemi jaoks asenda aadressis `linux-amd64`:
+
+- **Linux (ARM):** `linux-arm64`
+- **macOS (Apple silicon):** `darwin-arm64`
+- **macOS (Intel):** `darwin-amd64`
+
+Linuxis on vaja ka D-Busi teeki. Selle paigaldamiseks Debianis või Ubuntus:
 
 ```sh
-install -Dm755 -t ~/.local/bin \
-  web/build/bin/meron-web meron-core/target/release/meron-core
+sudo apt install libdbus-1-3
 ```
+
+Hoia `meron-web` ja `meron-core` samas kaustas. Kui laadid faili Macis alla brauseriga, blokeerib macOS mõlemad programmid, kuni käivitad nende kaustas selle käsu:
+
+```sh
+xattr -d com.apple.quarantine meron-web meron-core
+```
+
+Võid veebiversiooni ka [lähtekoodist ehitada](https://github.com/nonbili/meron/blob/main/docs/web.md#build-it).
 
 </PostSection>
 
@@ -94,6 +100,8 @@ Mitu aadressi eralda komadega. Ära ava porti 8080 internetile: ilma HTTPS-ita l
 
 ## Hoia Meron töös
 
+### Linux
+
 Meroni käivitab koos serveriga systemd kasutajateenus, mis selle tõrke korral ka taaskäivitab. Salvesta järgmine sisu failina `~/.config/systemd/user/meron-web.service`. Kui kasutad SSH-tunnelit, jäta rida `Environment` välja.
 
 ```ini
@@ -117,6 +125,44 @@ sudo loginctl enable-linger "$USER"
 ```
 
 Logi vaatamiseks käivita `journalctl --user -u meron-web`.
+
+### macOS
+
+Käivitusagent (launch agent) käivitab Meroni, kui Maci sisse logid, ja taaskäivitab selle, kui see seiskub. Salvesta järgmine sisu failina `~/Library/LaunchAgents/im.meron.web.plist` ja asenda `/Users/you` oma kodukaustaga. Kui kasutad SSH-tunnelit, jäta `EnvironmentVariables` ja sellele järgnev `<dict>` välja.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>im.meron.web</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/you/.local/bin/meron-web</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>MERON_WEB_ORIGINS</key>
+    <string>https://mail.example.com</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardErrorPath</key>
+  <string>/Users/you/Library/Logs/meron-web.log</string>
+</dict>
+</plist>
+```
+
+Peata käsitsi käivitatud Meron ja lülita siis teenus sisse. Meron on saadaval ainult siis, kui oled sisse logitud ja Mac ei ole unerežiimis.
+
+```sh
+launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/im.meron.web.plist
+```
+
+Logi asub failis `~/Library/Logs/meron-web.log`.
 
 </PostSection>
 
@@ -146,20 +192,19 @@ Google'i ja Microsofti kontode puhul on vaja veel üht sammu. Kui oled juurdepä
 
 ### Uuenda
 
-Hangi kaustas `meron` uusim lähtekood ja ehita uuesti:
+Käivita uuesti allalaadimiskäsk jaotisest [Paigaldamine](#install) ja taaskäivita Meron:
 
 ```sh
-git pull
-cargo build --release --manifest-path meron-core/Cargo.toml
-bun run build:web
-install -Dm755 -t ~/.local/bin \
-  web/build/bin/meron-web meron-core/target/release/meron-core
+# Linux
 systemctl --user restart meron-web
+
+# macOS
+launchctl kickstart -k "gui/$(id -u)/im.meron.web"
 ```
 
 ### Kaitse oma andmeid
 
-Kontod, kirjad ja seaded on kaustas `~/.config/meron-web`, töölauarakenduse omadest eraldi. Kirjad ja kontode paroolid on krüpteeritud, kuid võti on samas kaustas, et Meron saaks ilma sinu sekkumiseta käivituda. Igaüks, kes saab lugeda kogu kausta, saab lugeda sinu kirju, seega kaitse ka selle varukoopiaid.
+Kontod, kirjad ja seaded on kaustas `~/.config/meron-web` (macOS: `~/Library/Application Support/meron-web`), töölauarakenduse omadest eraldi. Kirjad ja kontode paroolid on krüpteeritud, kuid võti on samas kaustas, et Meron saaks ilma sinu sekkumiseta käivituda. Igaüks, kes saab lugeda kogu kausta, saab lugeda sinu kirju, seega kaitse ka selle varukoopiaid.
 
 ### Muuda parooli või logi välja
 

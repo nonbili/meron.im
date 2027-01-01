@@ -1,6 +1,6 @@
 ---
 title: "Tự lưu trữ Meron làm webmail"
-summary: "Chạy phiên bản web của Meron trên máy chủ Linux của riêng bạn và đọc thư trong bất kỳ trình duyệt nào."
+summary: "Chạy phiên bản web của Meron trên máy chủ Linux hoặc macOS của riêng bạn và đọc thư trong bất kỳ trình duyệt nào."
 section: "Tự lưu trữ"
 order: 1
 ---
@@ -15,31 +15,37 @@ Phiên bản này dành cho một người: mọi thứ nằm sau một mật kh
 
 </PostSection>
 
-<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+<PostSection id="install" className="space-y-4 [&_pre]:overflow-x-auto">
 
-## Biên dịch
+## Cài đặt
 
-Hiện chưa có bản dựng sẵn để tải về, nên bạn cần biên dịch từ mã nguồn. Các bước này dành cho Linux. Bạn cần có Git, [Go](https://go.dev/dl/) 1.26 trở lên, [Rust](https://rustup.rs) và [Bun](https://bun.sh) 1.4.4 trở lên. Trên Debian hoặc Ubuntu, cài các công cụ biên dịch còn lại bằng lệnh:
-
-```sh
-sudo apt install build-essential pkg-config libdbus-1-dev perl
-```
-
-Tải mã nguồn, rồi biên dịch bộ xử lý thư và phiên bản web:
+Mỗi bản phát hành đều có phiên bản web cho Linux và macOS. Lệnh này tải bản dành cho Linux x64 và giải nén vào `~/.local/bin`:
 
 ```sh
-git clone https://github.com/nonbili/meron.git
-cd meron
-cargo build --release --manifest-path meron-core/Cargo.toml
-bun run build:web
+mkdir -p ~/.local/bin
+curl -fL https://github.com/nonbili/meron/releases/latest/download/meron-web-linux-amd64.tar.gz \
+  | tar -xz -C ~/.local/bin
 ```
 
-Cài hai chương trình vào cùng một thư mục, vì `meron-web` tìm `meron-core` ở ngay bên cạnh nó:
+Với hệ thống khác, hãy thay `linux-amd64` trong địa chỉ:
+
+- **Linux (ARM):** `linux-arm64`
+- **macOS (Apple silicon):** `darwin-arm64`
+- **macOS (Intel):** `darwin-amd64`
+
+Trên Linux, bạn cũng cần thư viện D-Bus. Để cài trên Debian hoặc Ubuntu:
 
 ```sh
-install -Dm755 -t ~/.local/bin \
-  web/build/bin/meron-web meron-core/target/release/meron-core
+sudo apt install libdbus-1-3
 ```
+
+Giữ `meron-web` và `meron-core` trong cùng một thư mục. Nếu bạn tải tệp bằng trình duyệt trên máy Mac, macOS sẽ chặn cả hai chương trình cho đến khi bạn chạy lệnh này trong thư mục của chúng:
+
+```sh
+xattr -d com.apple.quarantine meron-web meron-core
+```
+
+Bạn cũng có thể [biên dịch từ mã nguồn](https://github.com/nonbili/meron/blob/main/docs/web.md#build-it).
 
 </PostSection>
 
@@ -94,6 +100,8 @@ Nếu có nhiều địa chỉ, hãy phân tách bằng dấu phẩy. Đừng m�
 
 ## Giữ cho Meron luôn chạy
 
+### Linux
+
 Một dịch vụ người dùng systemd sẽ khởi động Meron cùng máy chủ và khởi động lại nếu Meron gặp lỗi. Lưu nội dung sau thành `~/.config/systemd/user/meron-web.service`. Bỏ dòng `Environment` nếu bạn dùng đường hầm SSH.
 
 ```ini
@@ -117,6 +125,44 @@ sudo loginctl enable-linger "$USER"
 ```
 
 Để xem nhật ký, chạy `journalctl --user -u meron-web`.
+
+### macOS
+
+Một launch agent sẽ khởi động Meron khi bạn đăng nhập vào máy Mac và khởi động lại nếu Meron dừng. Lưu nội dung này thành `~/Library/LaunchAgents/im.meron.web.plist`, thay `/Users/you` bằng thư mục chính của bạn. Nếu dùng đường hầm SSH, hãy bỏ `EnvironmentVariables` và `<dict>` theo sau.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>im.meron.web</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/you/.local/bin/meron-web</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>MERON_WEB_ORIGINS</key>
+    <string>https://mail.example.com</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardErrorPath</key>
+  <string>/Users/you/Library/Logs/meron-web.log</string>
+</dict>
+</plist>
+```
+
+Dừng bản bạn đã khởi động thủ công, rồi bật dịch vụ. Meron chỉ hoạt động khi bạn đang đăng nhập và máy Mac không ngủ.
+
+```sh
+launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/im.meron.web.plist
+```
+
+Nhật ký nằm trong `~/Library/Logs/meron-web.log`.
 
 </PostSection>
 
@@ -146,20 +192,19 @@ Tài khoản Google và Microsoft cần thêm một bước. Sau khi bạn chấ
 
 ### Cập nhật
 
-Trong thư mục `meron`, tải mã nguồn mới nhất và biên dịch lại:
+Chạy lại lệnh tải xuống trong phần [Cài đặt](#install), rồi khởi động lại Meron:
 
 ```sh
-git pull
-cargo build --release --manifest-path meron-core/Cargo.toml
-bun run build:web
-install -Dm755 -t ~/.local/bin \
-  web/build/bin/meron-web meron-core/target/release/meron-core
+# Linux
 systemctl --user restart meron-web
+
+# macOS
+launchctl kickstart -k "gui/$(id -u)/im.meron.web"
 ```
 
 ### Bảo vệ dữ liệu của bạn
 
-Tài khoản, thư và cài đặt nằm trong `~/.config/meron-web`, tách biệt với dữ liệu của ứng dụng máy tính. Thư và mật khẩu tài khoản được mã hóa, nhưng khóa nằm trong cùng thư mục để Meron có thể tự khởi động mà không cần bạn can thiệp. Bất kỳ ai đọc được toàn bộ thư mục này đều đọc được thư của bạn, nên hãy bảo vệ cả các bản sao lưu của nó.
+Tài khoản, thư và cài đặt nằm trong `~/.config/meron-web` (macOS: `~/Library/Application Support/meron-web`), tách biệt với dữ liệu của ứng dụng máy tính. Thư và mật khẩu tài khoản được mã hóa, nhưng khóa nằm trong cùng thư mục để Meron có thể tự khởi động mà không cần bạn can thiệp. Bất kỳ ai đọc được toàn bộ thư mục này đều đọc được thư của bạn, nên hãy bảo vệ cả các bản sao lưu của nó.
 
 ### Đổi mật khẩu hoặc đăng xuất
 

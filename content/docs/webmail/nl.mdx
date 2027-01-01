@@ -1,6 +1,6 @@
 ---
 title: "Meron zelf hosten als webmail"
-summary: "Draai de webversie van Meron op je eigen Linux-server en lees je e-mail in elke browser."
+summary: "Draai de webversie van Meron op je eigen Linux- of macOS-server en lees je e-mail in elke browser."
 section: "Zelf hosten"
 order: 1
 ---
@@ -15,31 +15,37 @@ Wil je rondkijken voordat je iets installeert, open dan de [livedemo](https://de
 
 </PostSection>
 
-<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+<PostSection id="install" className="space-y-4 [&_pre]:overflow-x-auto">
 
-## Meron bouwen
+## Installeren
 
-Er is nog geen kant-en-klare download, dus je bouwt de webversie vanuit de broncode. Deze stappen zijn voor Linux. Je hebt Git, [Go](https://go.dev/dl/) 1.26 of nieuwer, [Rust](https://rustup.rs) en [Bun](https://bun.sh) 1.4.4 of nieuwer nodig. Op Debian of Ubuntu installeer je de overige bouwtools met:
-
-```sh
-sudo apt install build-essential pkg-config libdbus-1-dev perl
-```
-
-Download de broncode en bouw daarna de mail-engine en de webversie:
+Elke release bevat de webversie voor Linux en macOS. Deze opdracht downloadt die voor Linux op x64 en pakt hem uit in `~/.local/bin`:
 
 ```sh
-git clone https://github.com/nonbili/meron.git
-cd meron
-cargo build --release --manifest-path meron-core/Cargo.toml
-bun run build:web
+mkdir -p ~/.local/bin
+curl -fL https://github.com/nonbili/meron/releases/latest/download/meron-web-linux-amd64.tar.gz \
+  | tar -xz -C ~/.local/bin
 ```
 
-Installeer de twee programma’s in dezelfde map, want `meron-web` zoekt `meron-core` in zijn eigen map:
+Vervang voor een ander systeem `linux-amd64` in het adres:
+
+- **Linux (ARM):** `linux-arm64`
+- **macOS (Apple silicon):** `darwin-arm64`
+- **macOS (Intel):** `darwin-amd64`
+
+Op Linux is ook de D-Bus-bibliotheek nodig. Zo installeer je die op Debian of Ubuntu:
 
 ```sh
-install -Dm755 -t ~/.local/bin \
-  web/build/bin/meron-web meron-core/target/release/meron-core
+sudo apt install libdbus-1-3
 ```
+
+Bewaar `meron-web` en `meron-core` in dezelfde map. Als je het bestand op een Mac met een browser downloadt, blokkeert macOS beide programma's totdat je dit in hun map uitvoert:
+
+```sh
+xattr -d com.apple.quarantine meron-web meron-core
+```
+
+Je kunt de webversie ook [vanuit de broncode bouwen](https://github.com/nonbili/meron/blob/main/docs/web.md#build-it).
 
 </PostSection>
 
@@ -94,6 +100,8 @@ Scheid meerdere adressen met komma’s. Stel poort 8080 niet open voor het inter
 
 ## Meron actief houden
 
+### Linux
+
 Een systemd-gebruikersservice start Meron samen met de server en herstart het als het door een fout stopt. Sla dit op als `~/.config/systemd/user/meron-web.service`. Laat de regel met `Environment` weg als je een SSH-tunnel gebruikt.
 
 ```ini
@@ -117,6 +125,44 @@ sudo loginctl enable-linger "$USER"
 ```
 
 Voer `journalctl --user -u meron-web` uit om het logboek te bekijken.
+
+### macOS
+
+Een launch agent start Meron wanneer je inlogt op de Mac en herstart het als het stopt. Sla dit op als `~/Library/LaunchAgents/im.meron.web.plist` en vervang `/Users/you` door je thuismap. Laat `EnvironmentVariables` en de `<dict>` erna weg als je een SSH-tunnel gebruikt.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>im.meron.web</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/you/.local/bin/meron-web</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>MERON_WEB_ORIGINS</key>
+    <string>https://mail.example.com</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardErrorPath</key>
+  <string>/Users/you/Library/Logs/meron-web.log</string>
+</dict>
+</plist>
+```
+
+Stop de versie die je handmatig hebt gestart en schakel daarna de service in. Meron is alleen beschikbaar zolang je bent ingelogd en de Mac niet slaapt.
+
+```sh
+launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/im.meron.web.plist
+```
+
+Het logboek staat in `~/Library/Logs/meron-web.log`.
 
 </PostSection>
 
@@ -146,20 +192,19 @@ Voor Google- en Microsoft-accounts is nog een stap nodig. Nadat je toegang hebt 
 
 ### Bijwerken
 
-Haal in de map `meron` de nieuwste broncode op en bouw opnieuw:
+Voer de downloadopdracht onder [Installeren](#install) opnieuw uit en herstart Meron:
 
 ```sh
-git pull
-cargo build --release --manifest-path meron-core/Cargo.toml
-bun run build:web
-install -Dm755 -t ~/.local/bin \
-  web/build/bin/meron-web meron-core/target/release/meron-core
+# Linux
 systemctl --user restart meron-web
+
+# macOS
+launchctl kickstart -k "gui/$(id -u)/im.meron.web"
 ```
 
 ### Je gegevens beschermen
 
-Accounts, e-mail en instellingen staan in `~/.config/meron-web`, los van die van de desktopapp. E-mail en accountwachtwoorden zijn versleuteld, maar de sleutel staat in dezelfde map, zodat Meron zonder tussenkomst kan starten. Iedereen die de hele map kan lezen, kan je e-mail lezen, dus bescherm ook de back-ups ervan.
+Accounts, e-mail en instellingen staan in `~/.config/meron-web` (macOS: `~/Library/Application Support/meron-web`), los van die van de desktopapp. E-mail en accountwachtwoorden zijn versleuteld, maar de sleutel staat in dezelfde map, zodat Meron zonder tussenkomst kan starten. Iedereen die de hele map kan lezen, kan je e-mail lezen, dus bescherm ook de back-ups ervan.
 
 ### Het wachtwoord wijzigen of afmelden
 

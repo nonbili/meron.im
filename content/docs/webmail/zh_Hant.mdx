@@ -1,6 +1,6 @@
 ---
 title: "自行架設 Meron 網頁郵件"
-summary: "在自己的 Linux 伺服器上執行 Meron 網頁版，用任何瀏覽器都能閱讀郵件。"
+summary: "在自己的 Linux 或 macOS 伺服器上執行 Meron 網頁版，用任何瀏覽器都能閱讀郵件。"
 section: "自行架設"
 order: 1
 ---
@@ -15,31 +15,37 @@ Meron 網頁版在伺服器上執行，並透過瀏覽器開啟。如果你使�
 
 </PostSection>
 
-<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+<PostSection id="install" className="space-y-4 [&_pre]:overflow-x-auto">
 
-## 建置
+## 安裝
 
-目前還沒有可直接下載的版本，因此需要從原始碼建置。以下步驟適用於 Linux。你需要 Git、[Go](https://go.dev/dl/) 1.26 以上版本、[Rust](https://rustup.rs)，以及 [Bun](https://bun.sh) 1.4.4 以上版本。在 Debian 或 Ubuntu 上，請用以下指令安裝其餘的建置工具：
-
-```sh
-sudo apt install build-essential pkg-config libdbus-1-dev perl
-```
-
-下載原始碼，然後建置郵件引擎與網頁版：
+每個版本都提供適用於 Linux 和 macOS 的網頁版。以下指令會下載 x64 Linux 版，並解壓縮到 `~/.local/bin`：
 
 ```sh
-git clone https://github.com/nonbili/meron.git
-cd meron
-cargo build --release --manifest-path meron-core/Cargo.toml
-bun run build:web
+mkdir -p ~/.local/bin
+curl -fL https://github.com/nonbili/meron/releases/latest/download/meron-web-linux-amd64.tar.gz \
+  | tar -xz -C ~/.local/bin
 ```
 
-`meron-web` 會在自己所在的資料夾中尋找 `meron-core`，因此請將這兩個程式安裝在同一個資料夾：
+如果是其他系統，請將網址中的 `linux-amd64` 換成：
+
+- **Linux (ARM):** `linux-arm64`
+- **macOS (Apple silicon):** `darwin-arm64`
+- **macOS (Intel):** `darwin-amd64`
+
+在 Linux 上還需要 D-Bus 函式庫。在 Debian 或 Ubuntu 上，請用以下指令安裝：
 
 ```sh
-install -Dm755 -t ~/.local/bin \
-  web/build/bin/meron-web meron-core/target/release/meron-core
+sudo apt install libdbus-1-3
 ```
+
+請將 `meron-web` 和 `meron-core` 放在同一個資料夾。如果在 Mac 上用瀏覽器下載，macOS 會阻擋這兩個程式，需要先在它們所在的資料夾執行：
+
+```sh
+xattr -d com.apple.quarantine meron-web meron-core
+```
+
+你也可以[從原始碼建置](https://github.com/nonbili/meron/blob/main/docs/web.md#build-it)。
 
 </PostSection>
 
@@ -94,6 +100,8 @@ MERON_WEB_ORIGINS=https://mail.example.com ~/.local/bin/meron-web
 
 ## 讓它持續執行
 
+### Linux
+
 使用 systemd 使用者服務，可以讓 Meron 隨伺服器一起啟動，並在發生錯誤而中止時重新啟動。請將以下內容儲存為 `~/.config/systemd/user/meron-web.service`。如果使用 SSH 通道，請略去 `Environment` 那一行。
 
 ```ini
@@ -117,6 +125,44 @@ sudo loginctl enable-linger "$USER"
 ```
 
 若要查看記錄，請執行 `journalctl --user -u meron-web`。
+
+### macOS
+
+launch agent 會在你登入 Mac 時啟動 Meron，並在它停止後重新啟動。將以下內容儲存為 `~/Library/LaunchAgents/im.meron.web.plist`，並把 `/Users/you` 換成你的個人專屬資料夾。如果使用 SSH 通道，請去掉 `EnvironmentVariables` 及其後的 `<dict>`。
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>im.meron.web</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/you/.local/bin/meron-web</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>MERON_WEB_ORIGINS</key>
+    <string>https://mail.example.com</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardErrorPath</key>
+  <string>/Users/you/Library/Logs/meron-web.log</string>
+</dict>
+</plist>
+```
+
+先停止手動啟動的 Meron，再啟用服務。只有在你已登入且 Mac 未睡眠時，才能使用 Meron。
+
+```sh
+launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/im.meron.web.plist
+```
+
+記錄檔位於 `~/Library/Logs/meron-web.log`。
 
 </PostSection>
 
@@ -146,20 +192,19 @@ Google 與 Microsoft 帳戶還需要多一個步驟。你核准存取後，瀏�
 
 ### 更新
 
-在 `meron` 資料夾中取得最新的原始碼，並重新建置：
+再次執行[安裝](#install)部分的下載指令，然後重新啟動 Meron：
 
 ```sh
-git pull
-cargo build --release --manifest-path meron-core/Cargo.toml
-bun run build:web
-install -Dm755 -t ~/.local/bin \
-  web/build/bin/meron-web meron-core/target/release/meron-core
+# Linux
 systemctl --user restart meron-web
+
+# macOS
+launchctl kickstart -k "gui/$(id -u)/im.meron.web"
 ```
 
 ### 保護你的資料
 
-帳戶、郵件與設定都存放在 `~/.config/meron-web`，與桌面應用程式的資料分開。郵件與帳戶密碼都經過加密，但為了讓 Meron 能在無人操作時啟動，金鑰也放在同一個資料夾中。任何能讀取整個資料夾的人都能閱讀你的郵件，因此它的備份也請一併妥善保護。
+帳戶、郵件與設定都存放在 `~/.config/meron-web` (macOS: `~/Library/Application Support/meron-web`)，與桌面應用程式的資料分開。郵件與帳戶密碼都經過加密，但為了讓 Meron 能在無人操作時啟動，金鑰也放在同一個資料夾中。任何能讀取整個資料夾的人都能閱讀你的郵件，因此它的備份也請一併妥善保護。
 
 ### 變更密碼或登出
 

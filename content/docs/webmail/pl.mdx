@@ -1,6 +1,6 @@
 ---
 title: "Meron jako webmail na własnym serwerze"
-summary: "Uruchom wersję webową Meron na własnym serwerze z Linuksem i czytaj pocztę w dowolnej przeglądarce."
+summary: "Uruchom wersję webową Meron na własnym serwerze z systemem Linux lub macOS i czytaj pocztę w dowolnej przeglądarce."
 section: "Własny serwer"
 order: 1
 ---
@@ -15,31 +15,37 @@ Aby rozejrzeć się przed instalacją, otwórz [wersję demonstracyjną](https:/
 
 </PostSection>
 
-<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+<PostSection id="install" className="space-y-4 [&_pre]:overflow-x-auto">
 
-## Kompilacja
+## Instalacja
 
-Nie ma jeszcze gotowej wersji do pobrania, więc trzeba ją zbudować ze źródeł. Te instrukcje dotyczą Linuksa. Potrzebujesz Git, [Go](https://go.dev/dl/) w wersji 1.26 lub nowszej, [Rust](https://rustup.rs) oraz [Bun](https://bun.sh) w wersji 1.4.4 lub nowszej. W Debianie lub Ubuntu pozostałe narzędzia do kompilacji zainstalujesz tak:
-
-```sh
-sudo apt install build-essential pkg-config libdbus-1-dev perl
-```
-
-Pobierz kod źródłowy, a następnie zbuduj silnik pocztowy i wersję webową:
+Każde wydanie zawiera wersję webową dla systemów Linux i macOS. To polecenie pobiera wersję dla Linuksa x64 i rozpakowuje ją do `~/.local/bin`:
 
 ```sh
-git clone https://github.com/nonbili/meron.git
-cd meron
-cargo build --release --manifest-path meron-core/Cargo.toml
-bun run build:web
+mkdir -p ~/.local/bin
+curl -fL https://github.com/nonbili/meron/releases/latest/download/meron-web-linux-amd64.tar.gz \
+  | tar -xz -C ~/.local/bin
 ```
 
-Zainstaluj oba programy w tym samym folderze, ponieważ `meron-web` szuka `meron-core` obok siebie:
+W przypadku innego systemu zastąp `linux-amd64` w adresie:
+
+- **Linux (ARM):** `linux-arm64`
+- **macOS (Apple silicon):** `darwin-arm64`
+- **macOS (Intel):** `darwin-amd64`
+
+W Linuksie potrzebna jest też biblioteka D-Bus. Aby zainstalować ją w Debianie lub Ubuntu:
 
 ```sh
-install -Dm755 -t ~/.local/bin \
-  web/build/bin/meron-web meron-core/target/release/meron-core
+sudo apt install libdbus-1-3
 ```
+
+Trzymaj `meron-web` i `meron-core` w tym samym folderze. Jeśli pobierzesz plik w przeglądarce na Macu, macOS zablokuje oba programy, dopóki nie uruchomisz tego polecenia w ich folderze:
+
+```sh
+xattr -d com.apple.quarantine meron-web meron-core
+```
+
+Możesz też [zbudować wersję webową ze źródeł](https://github.com/nonbili/meron/blob/main/docs/web.md#build-it).
 
 </PostSection>
 
@@ -94,6 +100,8 @@ Kilka adresów rozdziel przecinkami. Nie otwieraj portu 8080 na internet: bez HT
 
 ## Stałe działanie
 
+### Linux
+
 Usługa użytkownika systemd uruchamia Meron razem z serwerem i uruchamia go ponownie po awarii. Zapisz poniższą treść jako `~/.config/systemd/user/meron-web.service`. Jeśli korzystasz z tunelu SSH, pomiń wiersz `Environment`.
 
 ```ini
@@ -117,6 +125,44 @@ sudo loginctl enable-linger "$USER"
 ```
 
 Aby zobaczyć dziennik usługi, uruchom `journalctl --user -u meron-web`.
+
+### macOS
+
+Agent uruchamiania (launch agent) uruchamia Meron po zalogowaniu się na Macu i ponownie go uruchamia, jeśli się zatrzyma. Zapisz poniższą treść jako `~/Library/LaunchAgents/im.meron.web.plist`, zastępując `/Users/you` swoim folderem domowym. Jeśli używasz tunelu SSH, pomiń `EnvironmentVariables` i następujący po nim `<dict>`.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>im.meron.web</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/you/.local/bin/meron-web</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>MERON_WEB_ORIGINS</key>
+    <string>https://mail.example.com</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardErrorPath</key>
+  <string>/Users/you/Library/Logs/meron-web.log</string>
+</dict>
+</plist>
+```
+
+Zatrzymaj kopię uruchomioną ręcznie, a następnie włącz usługę. Meron jest dostępny tylko wtedy, gdy trwa Twoja sesja, a Mac nie jest uśpiony.
+
+```sh
+launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/im.meron.web.plist
+```
+
+Dziennik znajduje się w `~/Library/Logs/meron-web.log`.
 
 </PostSection>
 
@@ -146,20 +192,19 @@ Konta Google i Microsoft wymagają jeszcze jednego kroku. Gdy zezwolisz na dost�
 
 ### Aktualizacja
 
-W folderze `meron` pobierz najnowszy kod źródłowy i zbuduj wszystko ponownie:
+Ponownie uruchom polecenie pobierania z sekcji [Instalacja](#install), a potem uruchom Meron ponownie:
 
 ```sh
-git pull
-cargo build --release --manifest-path meron-core/Cargo.toml
-bun run build:web
-install -Dm755 -t ~/.local/bin \
-  web/build/bin/meron-web meron-core/target/release/meron-core
+# Linux
 systemctl --user restart meron-web
+
+# macOS
+launchctl kickstart -k "gui/$(id -u)/im.meron.web"
 ```
 
 ### Ochrona danych
 
-Konta, poczta i ustawienia znajdują się w `~/.config/meron-web`, oddzielnie od danych aplikacji na komputer. Poczta i hasła do kont są zaszyfrowane, ale klucz leży w tym samym folderze, aby Meron mógł uruchamiać się bez Twojego udziału. Każdy, kto może odczytać cały folder, może przeczytać Twoją pocztę, dlatego chroń także jego kopie zapasowe.
+Konta, poczta i ustawienia znajdują się w `~/.config/meron-web` (macOS: `~/Library/Application Support/meron-web`), oddzielnie od danych aplikacji na komputer. Poczta i hasła do kont są zaszyfrowane, ale klucz leży w tym samym folderze, aby Meron mógł uruchamiać się bez Twojego udziału. Każdy, kto może odczytać cały folder, może przeczytać Twoją pocztę, dlatego chroń także jego kopie zapasowe.
 
 ### Zmiana hasła i wylogowanie
 

@@ -1,6 +1,6 @@
 ---
 title: "Meron как веб-почта на своём сервере"
-summary: "Запустите веб-версию Meron на собственном сервере Linux и читайте почту в любом браузере."
+summary: "Запустите веб-версию Meron на собственном сервере Linux или macOS и читайте почту в любом браузере."
 section: "Свой сервер"
 order: 1
 ---
@@ -15,31 +15,37 @@ order: 1
 
 </PostSection>
 
-<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+<PostSection id="install" className="space-y-4 [&_pre]:overflow-x-auto">
 
-## Сборка
+## Установка
 
-Готовой сборки для скачивания пока нет, поэтому программу нужно собрать из исходного кода. Эти инструкции рассчитаны на Linux. Вам понадобятся Git, [Go](https://go.dev/dl/) 1.26 или новее, [Rust](https://rustup.rs) и [Bun](https://bun.sh) 1.4.4 или новее. В Debian или Ubuntu остальные инструменты сборки устанавливаются так:
-
-```sh
-sudo apt install build-essential pkg-config libdbus-1-dev perl
-```
-
-Скачайте исходный код, затем соберите почтовый движок и веб-версию:
+Каждый выпуск включает веб-версию для Linux и macOS. Эта команда скачивает версию для Linux x64 и распаковывает её в `~/.local/bin`:
 
 ```sh
-git clone https://github.com/nonbili/meron.git
-cd meron
-cargo build --release --manifest-path meron-core/Cargo.toml
-bun run build:web
+mkdir -p ~/.local/bin
+curl -fL https://github.com/nonbili/meron/releases/latest/download/meron-web-linux-amd64.tar.gz \
+  | tar -xz -C ~/.local/bin
 ```
 
-Установите обе программы в одну папку, потому что `meron-web` ищет `meron-core` рядом с собой:
+Для другой системы замените `linux-amd64` в адресе:
+
+- **Linux (ARM):** `linux-arm64`
+- **macOS (Apple silicon):** `darwin-arm64`
+- **macOS (Intel):** `darwin-amd64`
+
+В Linux также нужна библиотека D-Bus. Чтобы установить её в Debian или Ubuntu:
 
 ```sh
-install -Dm755 -t ~/.local/bin \
-  web/build/bin/meron-web meron-core/target/release/meron-core
+sudo apt install libdbus-1-3
 ```
+
+Храните `meron-web` и `meron-core` в одной папке. Если скачать файл через браузер на Mac, macOS будет блокировать обе программы, пока вы не выполните эту команду в их папке:
+
+```sh
+xattr -d com.apple.quarantine meron-web meron-core
+```
+
+Веб-версию также можно [собрать из исходного кода](https://github.com/nonbili/meron/blob/main/docs/web.md#build-it).
 
 </PostSection>
 
@@ -94,6 +100,8 @@ MERON_WEB_ORIGINS=https://mail.example.com ~/.local/bin/meron-web
 
 ## Постоянная работа
 
+### Linux
+
 Пользовательская служба systemd запускает Meron вместе с сервером и перезапускает его при сбое. Сохраните этот текст в файл `~/.config/systemd/user/meron-web.service`. Если вы используете SSH-туннель, уберите строку `Environment`.
 
 ```ini
@@ -117,6 +125,44 @@ sudo loginctl enable-linger "$USER"
 ```
 
 Чтобы посмотреть журнал службы, выполните `journalctl --user -u meron-web`.
+
+### macOS
+
+Агент запуска (launch agent) запускает Meron при входе в систему на Mac и перезапускает его, если он остановится. Сохраните это как `~/Library/LaunchAgents/im.meron.web.plist`, заменив `/Users/you` на свою домашнюю папку. Если вы используете SSH-туннель, уберите `EnvironmentVariables` и следующий за ним `<dict>`.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>im.meron.web</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/you/.local/bin/meron-web</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>MERON_WEB_ORIGINS</key>
+    <string>https://mail.example.com</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardErrorPath</key>
+  <string>/Users/you/Library/Logs/meron-web.log</string>
+</dict>
+</plist>
+```
+
+Остановите копию, запущенную вручную, и включите службу. Meron доступен, только пока вы в системе и Mac не спит.
+
+```sh
+launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/im.meron.web.plist
+```
+
+Журнал находится в `~/Library/Logs/meron-web.log`.
 
 </PostSection>
 
@@ -146,20 +192,19 @@ sudo loginctl enable-linger "$USER"
 
 ### Обновление
 
-В папке `meron` получите свежий исходный код и выполните сборку заново:
+Снова выполните команду скачивания из раздела [Установка](#install), затем перезапустите Meron:
 
 ```sh
-git pull
-cargo build --release --manifest-path meron-core/Cargo.toml
-bun run build:web
-install -Dm755 -t ~/.local/bin \
-  web/build/bin/meron-web meron-core/target/release/meron-core
+# Linux
 systemctl --user restart meron-web
+
+# macOS
+launchctl kickstart -k "gui/$(id -u)/im.meron.web"
 ```
 
 ### Защита данных
 
-Аккаунты, почта и настройки хранятся в `~/.config/meron-web`, отдельно от данных приложения для компьютера. Почта и пароли аккаунтов зашифрованы, но ключ лежит в той же папке, чтобы Meron мог запускаться без вашего участия. Любой, кто может прочитать всю папку, может прочитать и вашу почту, поэтому защищайте и её резервные копии.
+Аккаунты, почта и настройки хранятся в `~/.config/meron-web` (macOS: `~/Library/Application Support/meron-web`), отдельно от данных приложения для компьютера. Почта и пароли аккаунтов зашифрованы, но ключ лежит в той же папке, чтобы Meron мог запускаться без вашего участия. Любой, кто может прочитать всю папку, может прочитать и вашу почту, поэтому защищайте и её резервные копии.
 
 ### Смена пароля и выход
 

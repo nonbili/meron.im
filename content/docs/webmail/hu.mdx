@@ -1,6 +1,6 @@
 ---
 title: "A Meron futtatása webmailként saját kiszolgálón"
-summary: "Futtasd a Meron webes verzióját a saját Linux-kiszolgálódon, és olvasd a leveleidet bármelyik böngészőben."
+summary: "Futtasd a Meron webes verzióját a saját Linux- vagy macOS-kiszolgálódon, és olvasd a leveleidet bármelyik böngészőben."
 section: "Saját üzemeltetés"
 order: 1
 ---
@@ -15,31 +15,37 @@ Ha telepítés előtt szétnéznél benne, nyisd meg az [élő demót](https://d
 
 </PostSection>
 
-<PostSection className="space-y-4 [&_pre]:overflow-x-auto">
+<PostSection id="install" className="space-y-4 [&_pre]:overflow-x-auto">
 
-## Fordítás forráskódból
+## Telepítés
 
-Egyelőre nincs kész, letölthető változat, ezért forráskódból kell lefordítanod. Ezek a lépések Linuxra vonatkoznak. Szükséged lesz a Gitre, a [Go](https://go.dev/dl/) 1.26-os vagy újabb verziójára, a [Rustra](https://rustup.rs) és a [Bun](https://bun.sh) 1.4.4-es vagy újabb verziójára. Debianon vagy Ubuntun a további fordítóeszközöket ezzel telepítheted:
-
-```sh
-sudo apt install build-essential pkg-config libdbus-1-dev perl
-```
-
-Töltsd le a forráskódot, majd fordítsd le a levelezőmotort és a webes verziót:
+Minden kiadás tartalmazza a webes verziót Linuxra és macOS-re. Ez a parancs az x64-es Linux-változatot tölti le, és kicsomagolja ide: `~/.local/bin`.
 
 ```sh
-git clone https://github.com/nonbili/meron.git
-cd meron
-cargo build --release --manifest-path meron-core/Cargo.toml
-bun run build:web
+mkdir -p ~/.local/bin
+curl -fL https://github.com/nonbili/meron/releases/latest/download/meron-web-linux-amd64.tar.gz \
+  | tar -xz -C ~/.local/bin
 ```
 
-Telepítsd a két programot ugyanabba a mappába, mert a `meron-web` maga mellett keresi a `meron-core` programot:
+Más rendszerhez cseréld le a címben ezt: `linux-amd64`.
+
+- **Linux (ARM):** `linux-arm64`
+- **macOS (Apple silicon):** `darwin-arm64`
+- **macOS (Intel):** `darwin-amd64`
+
+Linuxon a D-Bus könyvtárra is szükség van. Telepítés Debianon vagy Ubuntun:
 
 ```sh
-install -Dm755 -t ~/.local/bin \
-  web/build/bin/meron-web meron-core/target/release/meron-core
+sudo apt install libdbus-1-3
 ```
+
+A `meron-web` és a `meron-core` maradjon ugyanabban a mappában. Ha Macen böngészővel töltöd le a fájlt, a macOS mindkét programot letiltja, amíg ezt le nem futtatod a mappájukban:
+
+```sh
+xattr -d com.apple.quarantine meron-web meron-core
+```
+
+A webes verziót [forráskódból is lefordíthatod](https://github.com/nonbili/meron/blob/main/docs/web.md#build-it).
 
 </PostSection>
 
@@ -94,6 +100,8 @@ Több címet vesszővel válassz el. Ne nyisd meg a 8080-as portot az internet f
 
 ## Folyamatos futtatás
 
+### Linux
+
 Egy systemd felhasználói szolgáltatás a kiszolgálóval együtt elindítja a Meront, és hiba esetén újraindítja. Mentsd el ezt `~/.config/systemd/user/meron-web.service` néven. Ha SSH-alagutat használsz, hagyd ki az `Environment` sort.
 
 ```ini
@@ -117,6 +125,44 @@ sudo loginctl enable-linger "$USER"
 ```
 
 A napló megtekintéséhez futtasd a `journalctl --user -u meron-web` parancsot.
+
+### macOS
+
+Egy indítási ügynök (launch agent) elindítja a Meront, amikor bejelentkezel a Macre, és újraindítja, ha leáll. Mentsd el az alábbit `~/Library/LaunchAgents/im.meron.web.plist` néven, és a `/Users/you` helyére írd a saját mappádat. Ha SSH-alagutat használsz, hagyd ki az `EnvironmentVariables` kulcsot és az utána következő `<dict>` részt.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>im.meron.web</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/you/.local/bin/meron-web</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>MERON_WEB_ORIGINS</key>
+    <string>https://mail.example.com</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardErrorPath</key>
+  <string>/Users/you/Library/Logs/meron-web.log</string>
+</dict>
+</plist>
+```
+
+Állítsd le a kézzel indított példányt, majd kapcsold be a szolgáltatást. A Meron csak akkor érhető el, ha be vagy jelentkezve, és a Mac nem alszik.
+
+```sh
+launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/im.meron.web.plist
+```
+
+A napló helye: `~/Library/Logs/meron-web.log`.
 
 </PostSection>
 
@@ -146,20 +192,19 @@ A Google- és Microsoft-fiókokhoz még egy lépés szükséges. Miután jóváh
 
 ### Frissítés
 
-A `meron` mappában töltsd le a legújabb forráskódot, és fordítsd le újra:
+Futtasd újra a letöltési parancsot a [Telepítés](#install) szakaszból, majd indítsd újra a Meront:
 
 ```sh
-git pull
-cargo build --release --manifest-path meron-core/Cargo.toml
-bun run build:web
-install -Dm755 -t ~/.local/bin \
-  web/build/bin/meron-web meron-core/target/release/meron-core
+# Linux
 systemctl --user restart meron-web
+
+# macOS
+launchctl kickstart -k "gui/$(id -u)/im.meron.web"
 ```
 
 ### Az adataid védelme
 
-A fiókok, a levelek és a beállítások a `~/.config/meron-web` mappában vannak, az asztali alkalmazás adataitól elkülönítve. A levelek és a fiókok jelszavai titkosítva vannak, de a kulcs ugyanabban a mappában található, hogy a Meron felügyelet nélkül is el tudjon indulni. Aki a teljes mappát el tudja olvasni, a leveleidet is el tudja olvasni, ezért a mappa biztonsági mentéseit is védd.
+A fiókok, a levelek és a beállítások a `~/.config/meron-web` (macOS: `~/Library/Application Support/meron-web`) mappában vannak, az asztali alkalmazás adataitól elkülönítve. A levelek és a fiókok jelszavai titkosítva vannak, de a kulcs ugyanabban a mappában található, hogy a Meron felügyelet nélkül is el tudjon indulni. Aki a teljes mappát el tudja olvasni, a leveleidet is el tudja olvasni, ezért a mappa biztonsági mentéseit is védd.
 
 ### Jelszómódosítás vagy kijelentkezés
 

@@ -23,7 +23,7 @@ export type DocSection = {
 const contentDirectory = path.join(process.cwd(), "content/docs");
 
 // Sections shown first and last, by their English name. The rest follow alphabetically in between.
-const leadingSections = ["Accounts", "Mail", "Calendar and tasks", "Mobile"];
+const leadingSections = ["Accounts", "Mail", "Calendar and tasks", "Mobile", "AI assistants", "Self-hosting"];
 const trailingSections = ["Community", "About"];
 
 function compareSections(a: string, b: string): number {

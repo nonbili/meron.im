@@ -1,14 +1,5 @@
-import { ImageLightbox } from "@/components/ImageLightbox";
+import { DocsLayout } from "@/components/DocsLayout";
 
-export default function DocsLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <>
-      {children}
-      <ImageLightbox />
-    </>
-  );
+export default function DocsRouteLayout({ children }: { children: React.ReactNode }) {
+  return <DocsLayout>{children}</DocsLayout>;
 }

@@ -125,7 +125,7 @@
   "privacy.changes.body2": "プライバシーに関するご質問や、Nonbiliと共有したデータに関するご要望は、{emailLink}までお問い合わせください。",
   "docs.eyebrow": "ドキュメント",
   "docs.subtitle": "あらゆるデバイスでの Meron の使い方、貢献の方法、そして Meron が大切にしていること。",
-  "docs.readMore": "続きを読む",
+  "docs.onThisPage": "このページの内容",
   "docs.allDocs": "すべてのドキュメント",
   "docs.editOnGitHub": "GitHub でこのページを編集",
   "donate.title": "寄付",

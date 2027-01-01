@@ -8,9 +8,12 @@ import { getBlogIndexStrings } from "@/lib/blog";
 export function Nav({
   locale = "en",
   showLanguageSwitcher = true,
+  wide = false,
 }: {
   locale?: Locale;
   showLanguageSwitcher?: boolean;
+  /** Match the wider docs layout. */
+  wide?: boolean;
 }) {
   const { t } = getTranslations(locale);
   const blogTitle = getBlogIndexStrings(locale).title;
@@ -27,7 +30,7 @@ export function Nav({
     <header className="sticky top-0 z-50 border-b border-glass-border bg-glass-bg backdrop-blur-xl">
       <nav
         aria-label="Primary"
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:px-6"
+        className={`mx-auto flex h-16 items-center justify-between gap-2 px-3 sm:px-6 ${wide ? "max-w-[88rem]" : "max-w-6xl"}`}
       >
         <a href={localizePath("/", locale)} className="group flex shrink-0 items-center gap-2">
           <Image

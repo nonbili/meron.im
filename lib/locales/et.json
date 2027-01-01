@@ -125,7 +125,7 @@
   "privacy.changes.body2": "Privaatsusküsimuste või Nonbiliga jagatud andmeid puudutavate taotluste korral võtke ühendust aadressil {emailLink}.",
   "docs.eyebrow": "Dokumentatsioon",
   "docs.subtitle": "Kuidas kasutada Meronit mis tahes seadmes, kuidas aidata ja mille eest Meron seisab.",
-  "docs.readMore": "Loe edasi",
+  "docs.onThisPage": "Sellel lehel",
   "docs.allDocs": "Kõik dokumendid",
   "docs.editOnGitHub": "Muuda seda lehte GitHubis",
   "donate.title": "Anneta",

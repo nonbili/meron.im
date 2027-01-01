@@ -1,14 +1,15 @@
-import { ImageLightbox } from "@/components/ImageLightbox";
+import { notFound } from "next/navigation";
+import { DocsLayout } from "@/components/DocsLayout";
+import { Locale, locales } from "@/lib/i18n";
 
-export default function LocalizedDocsLayout({
+export default async function LocalizedDocsRouteLayout({
   children,
+  params,
 }: {
   children: React.ReactNode;
+  params: Promise<{ locale: string }>;
 }) {
-  return (
-    <>
-      {children}
-      <ImageLightbox />
-    </>
-  );
+  const { locale } = await params;
+  if (!locales.includes(locale as Locale)) notFound();
+  return <DocsLayout locale={locale as Locale}>{children}</DocsLayout>;
 }

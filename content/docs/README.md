@@ -49,6 +49,11 @@ Required frontmatter fields:
 
 `slug` is optional; if supplied, it must match the directory name.
 
+The table of contents is built from the page's `##` and `###` headings, and each
+heading gets an anchor from its text. Anchors differ between languages, so to link
+to a section, give its `PostSection` an `id` (for example,
+`<PostSection id="permissions">`) and use the same one in every locale.
+
 Shared MDX components are defined in `components/MdxComponents.tsx`:
 
 - `PostSection`: groups a heading and its paragraphs with consistent spacing.

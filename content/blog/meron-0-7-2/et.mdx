@@ -1,0 +1,99 @@
+---
+slug: "meron-0-7-2"
+version: "0.7.2"
+title: "Meron 0.7.2 võimaldab kutsuda inimesi kalendrisündmustele"
+publishedAt: "2027-01-01"
+readingTime: "2 min lugemist"
+summary: "Kutsu inimesi korduvale sündmusele ja vaata, kes tulevad. Kui üks kohtumine nihkub, saavad kutsutud vastata ainult selle kuupäeva kohta. Lisaks saad tellida kalendreid lingi kaudu ja määrata igale e-posti kontole vaikeaadressid."
+highlights:
+  - "Kutsu kohustuslikke ja valikulisi osalejaid ning vaata nende vastuseid sündmuse juures"
+  - "Korda sündmusi mitmel nädalapäeval ja vaata kuupäevad enne salvestamist üle"
+  - "Telli kalender iCalendari või webcali lingiga"
+  - "Vali igale kontole saatja aadress, vastuse aadress, koopia, pimekoopia ja kirja vorming"
+image: "/screenshots/blog/meron-072-invite.webp"
+releaseBadge: "Väljalase · v0.7.2"
+---
+
+<PostSection>
+
+## Kes tulevad kolmapäeval?
+
+Mira lubas tulla kõigile kujunduse ülevaatustele. Nüüd tuleb 13. jaanuari kohtumine nihutada kella 10-lt kella 14-le. Kas ta saab ikka tulla?
+
+Meron 0.7.2-s saad saata uuendatud kutse ainult selle kolmapäeva kohta. Kõigi teiste kuupäevade puhul jääb Mira „jah“ kehtima.
+
+Sarja loomiseks lisa arvutis, Androidis või iOS-is sündmus **Design review**. Kirjuta Mira nimi väljale **Osalejad** ja vali ta oma kontaktide seast. Leo käib kuulamas siis, kui tal on aega, nii et lisa ta väljale **Valikulised osalejad**.
+
+<BlogImage
+  src="/screenshots/blog/meron-072-invite.webp"
+  darkSrc="/screenshots/blog/meron-072-invite-dark.webp"
+  alt="Design review 11. jaanuaril kell 10, kohustuslik osaleja Mira Chen, valikuline osaleja Leo Park ja saatja demo2@mail.localhost"
+  width={2560}
+  height={1600}
+/>
+
+Kui sündmus on sinu seadme kohalikus kalendris, vali e-posti konto jaotises **Saada kutsed aadressilt**. Kui kasutad Google’i kalendrit või CalDAV-serverit, mis saadab kutseid ise, hoolitseb saatmise eest server.
+
+</PostSection>
+
+<PostSection>
+
+## Kaks hommikut üle nädala
+
+Meeskond kohtub esmaspäeval ja kolmapäeval ning jätab siis nädala vahele. Vali kordusmenüüst **Kohandatud…**, määra intervalliks **2 nädalat** ja vali mõlemad päevad. Kontrolli, et eelvaates oleksid 11. ja 13. jaanuar ning seejärel 25. ja 27. jaanuar.
+
+<BlogImage
+  src="/screenshots/blog/meron-072-repeat.webp"
+  darkSrc="/screenshots/blog/meron-072-repeat-dark.webp"
+  alt="Kohandatud korduse seaded, kus on valitud esmaspäev ja kolmapäev iga kahe nädala tagant, ning järgmiste kuupäevade eelvaade"
+  width={2560}
+  height={1600}
+/>
+
+Salvesta sündmus, et [kutsed välja saata](/docs/calendars-contacts#invite-people). Ava see hiljem uuesti, et näha iga inimese vastust tema nime kõrval.
+
+13. jaanuari ülevaatuse nihutamiseks ava see, vali **Muuda** ja pane uueks kellaajaks 14. Kui Meron küsib, milliseid sündmusi muuta, vali **See sündmus**. Mira ja Leo saavad uuenduse selle pärastlõuna kohta. Kui muudad ainult enda meeldetuletust, ei saadeta ühtegi kirja.
+
+<PlatformNote>iPhone’is ja iPadis hoia Meron avatuna, kuni see sinu e-posti kontolt kutseid saadab.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Jälgi kalendrit lingi kaudu
+
+Kui sinu kool avaldab kalendri, näed koolivaheaegu ja teisi tähtpäevi oma kohtumiste kõrval. Ava **Seaded → Kalendrid ja ülesanded → Telli kalender** ning kleebi kooli `https://`- või `webcal://`-link.
+
+[Tellitud kalendrid](/docs/calendars-contacts#subscribe) on kirjutuskaitstud. Meron kontrollib muudatusi vaikimisi iga tunni tagant, nii et kui kool tõstab kontserdi teisele päevale, ilmub uus kuupäev automaatselt.
+
+</PostSection>
+
+<PostSection>
+
+## Saada oma tavapäraselt aadressilt
+
+Oletame, et saadad projektiuudiseid Studio konto aliaselt ja soovid, et vastused läheksid ühisesse postkasti. Ava **Seaded**, vali Studio konto ja leia [Vaikeaadressid](/docs/writing-mail#default-addresses). Vali alias väljal **Saatja** ja sisesta ühise postkasti aadress väljale **Vastus**.
+
+Uute ja edasi saadetavate kirjade saatjaks on alguses alias. Vastates kasutab Meron endiselt aadressi, millele kiri saadeti. Samuti saad määrata kirjade vaikevormingu ja lisada igale sellelt kontolt saadetavale kirjale, ka vastustele, saajad väljale **Koopia** või **Pimekoopia**.
+
+</PostSection>
+
+<PostSection>
+
+## Veel versioonis 0.7.2
+
+- **Vasta saatjale.** Kui soovid kaasata ka algse kirja koopia saajad, kasuta valikut **Vasta kõigile**. Arvutis saad vaikevaliku määrata jaotises **Seaded → Koostaja → Vaikevastus**.
+- **Otsi arvutis seadetest.** Proovi otsida **Nädala esimene päev**, et valida, mis päevaga sinu kalender algab.
+- **Pane [e-posti reeglile](/docs/mail-rules) nimi.** Vali **Mis tahes osaline**, et leida aadress saatja, saaja, koopia või pimekoopia väljalt ühe tingimusega.
+- **Ühenda [GNOME Online Accounts](/docs/add-account#gnome).** Linuxi AppImage’i ja tar-arhiivi versioonid saavad kasutada e-posti-, kalendri- ja kontaktikontosid, mille oled GNOME-is juba seadistanud.
+- **Esita animeeritud kleepse** Telegrami, Signali ja Matrixi vestlustes nii arvutis kui ka mobiilis.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Hangi Meron 0.7.2"
+  text="Meron on tasuta ja avatud lähtekoodiga."
+  download="Laadi alla Meron"
+  changelog="Vaata muudatuste logi"
+  github="GitHubi väljalasked"
+/>

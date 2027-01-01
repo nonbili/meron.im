@@ -1,0 +1,99 @@
+---
+slug: "meron-0-7-2"
+version: "0.7.2"
+title: "Meron 0.7.2 cho phép bạn mời người khác tham gia sự kiện trên lịch"
+publishedAt: "2027-01-01"
+readingTime: "2 phút đọc"
+summary: "Mời mọi người tham gia sự kiện lặp lại và xem ai sẽ đến. Nếu một buổi họp đổi giờ, khách mời có thể trả lời riêng cho ngày đó. Bạn cũng có thể đăng ký lịch bằng liên kết và đặt địa chỉ mặc định cho từng tài khoản thư."
+highlights:
+  - "Mời người tham gia bắt buộc và không bắt buộc, rồi xem câu trả lời của họ ngay trong sự kiện"
+  - "Lặp lại sự kiện vào nhiều ngày trong tuần và xem trước các ngày trước khi lưu"
+  - "Đăng ký lịch bằng liên kết iCalendar hoặc webcal"
+  - "Chọn địa chỉ gửi, địa chỉ nhận trả lời, Cc, Bcc và định dạng thư cho từng tài khoản"
+image: "/screenshots/blog/meron-072-invite.webp"
+releaseBadge: "Phát hành · v0.7.2"
+---
+
+<PostSection>
+
+## Thứ Tư này ai sẽ đến?
+
+Mira đã nhận lời tham gia cả chuỗi buổi xem lại thiết kế. Giờ buổi ngày 13 tháng 1 phải chuyển từ 10 giờ sáng sang 2 giờ chiều. Cô ấy còn đến được không?
+
+Trong Meron 0.7.2, bạn có thể gửi lời mời cập nhật chỉ cho thứ Tư đó. Lời đồng ý của Mira vẫn giữ nguyên cho mọi ngày khác.
+
+Để tạo chuỗi sự kiện, hãy tạo sự kiện **Design review** trên máy tính, Android hoặc iOS. Nhập tên Mira vào phần **Người tham gia** và chọn cô ấy trong danh bạ. Leo thích dự thính khi rảnh, vì vậy hãy thêm anh ấy vào phần **Người tham gia không bắt buộc**.
+
+<BlogImage
+  src="/screenshots/blog/meron-072-invite.webp"
+  darkSrc="/screenshots/blog/meron-072-invite-dark.webp"
+  alt="Design review ngày 11 tháng 1 lúc 10 giờ sáng, Mira Chen là người tham gia bắt buộc, Leo Park không bắt buộc và người gửi là demo2@mail.localhost"
+  width={2560}
+  height={1600}
+/>
+
+Với sự kiện trong lịch cục bộ trên thiết bị, hãy chọn một tài khoản thư trong **Gửi lời mời từ**. Nếu bạn dùng Google Lịch hoặc máy chủ CalDAV có gửi lời mời, máy chủ sẽ lo việc gửi.
+
+</PostSection>
+
+<PostSection>
+
+## Hai buổi sáng, cách tuần một lần
+
+Nhóm họp vào thứ Hai và thứ Tư, rồi nghỉ một tuần. Chọn **Tùy chỉnh…** trong menu lặp lại, đặt khoảng cách là **2 tuần** và chọn cả hai ngày. Kiểm tra để chắc rằng phần xem trước hiện ngày 11 và 13 tháng 1, sau đó là ngày 25 và 27 tháng 1.
+
+<BlogImage
+  src="/screenshots/blog/meron-072-repeat.webp"
+  darkSrc="/screenshots/blog/meron-072-repeat-dark.webp"
+  alt="Cài đặt lặp lại tùy chỉnh với thứ Hai và thứ Tư được chọn hai tuần một lần, cùng phần xem trước các ngày sắp tới"
+  width={2560}
+  height={1600}
+/>
+
+Lưu sự kiện để [gửi lời mời](/docs/calendars-contacts#invite-people). Mở lại sự kiện để xem câu trả lời của từng người bên cạnh tên họ.
+
+Để dời buổi xem lại ngày 13 tháng 1, hãy mở sự kiện, chọn **Sửa** và đổi giờ thành 2 giờ chiều. Khi Meron hỏi cần thay đổi sự kiện nào, hãy chọn **Sự kiện này**. Mira và Leo sẽ nhận được thông tin cập nhật cho buổi chiều hôm đó. Nếu bạn chỉ thay đổi lời nhắc của riêng mình thì không có email nào được gửi.
+
+<PlatformNote>Trên iPhone và iPad, hãy để Meron mở trong khi ứng dụng gửi lời mời từ tài khoản thư của bạn.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Theo dõi lịch bằng liên kết
+
+Nếu trường học của bạn công bố lịch, bạn có thể xem các mốc của học kỳ bên cạnh những cuộc họp của mình. Mở **Thiết lập → Lịch & công việc → Đăng ký lịch** rồi dán liên kết `https://` hoặc `webcal://` của trường.
+
+[Lịch đã đăng ký](/docs/calendars-contacts#subscribe) ở chế độ chỉ đọc. Theo mặc định, Meron kiểm tra thay đổi mỗi giờ, nên nếu trường dời buổi hòa nhạc, ngày mới sẽ tự động xuất hiện.
+
+</PostSection>
+
+<PostSection>
+
+## Gửi từ địa chỉ quen thuộc của bạn
+
+Giả sử bạn gửi tin cập nhật dự án từ một bí danh của tài khoản Studio và muốn thư trả lời đến một hộp thư dùng chung. Trong **Thiết lập**, hãy mở tài khoản Studio và tìm [Địa chỉ mặc định](/docs/writing-mail#default-addresses). Chọn bí danh ở mục **Từ** và nhập địa chỉ hộp thư dùng chung vào mục **Trả lời**.
+
+Thư mới và thư chuyển tiếp sẽ bắt đầu với bí danh đó. Khi bạn trả lời, Meron vẫn dùng địa chỉ mà thư được gửi đến. Bạn cũng có thể đặt định dạng thư mặc định và thêm người nhận **Cc** hoặc **Bcc** vào mọi thư gửi từ tài khoản đó, kể cả thư trả lời.
+
+</PostSection>
+
+<PostSection>
+
+## Các thay đổi khác trong 0.7.2
+
+- **Trả lời người gửi.** Dùng **Trả lời tất cả** để bao gồm những người được gửi bản sao của thư gốc. Trên máy tính, chọn cách trả lời mặc định trong **Thiết lập → Soạn thư → Trả lời mặc định**.
+- **Tìm kiếm trong Thiết lập trên máy tính.** Hãy thử tìm **Ngày đầu tuần** để chọn ngày bắt đầu tuần trên lịch của bạn.
+- **Đặt tên cho [quy tắc thư](/docs/mail-rules).** Chọn **Bất kỳ người tham gia nào** để khớp một địa chỉ trong Từ, Đến, Cc hoặc Bcc chỉ bằng một điều kiện.
+- **Kết nối [GNOME Online Accounts](/docs/add-account#gnome).** Bản AppImage và tarball cho Linux có thể dùng các tài khoản thư, lịch và danh bạ bạn đã thiết lập trong GNOME.
+- **Phát nhãn dán động** trong các cuộc trò chuyện Telegram, Signal và Matrix trên máy tính và di động.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Tải Meron 0.7.2"
+  text="Meron hoàn toàn miễn phí và là mã nguồn mở."
+  download="Tải Meron"
+  changelog="Xem nhật ký thay đổi"
+  github="Bản phát hành GitHub"
+/>

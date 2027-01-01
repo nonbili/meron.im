@@ -1,0 +1,99 @@
+---
+slug: "meron-0-7-2"
+version: "0.7.2"
+title: "Meron 0.7.2：カレンダーの予定に人を招待"
+publishedAt: "2027-01-01"
+readingTime: "2分で読めます"
+summary: "繰り返しの予定に人を招待し、誰が参加するかを確認できます。1 回だけ日時が変わっても、招待された人はその日についてだけ回答できます。リンクでカレンダーを購読したり、メールアカウントごとに既定のアドレスを設定したりすることもできます。"
+highlights:
+  - "必須の参加者と任意参加者を招待し、予定の画面で回答を確認できます"
+  - "複数の曜日で予定を繰り返し、保存前に日付をプレビューできます"
+  - "iCalendar または webcal のリンクでカレンダーを購読できます"
+  - "送信元アドレス、返信先、Cc、Bcc、メッセージ形式をアカウントごとに選べます"
+image: "/screenshots/blog/meron-072-invite.webp"
+releaseBadge: "リリース · v0.7.2"
+---
+
+<PostSection>
+
+## 水曜日は誰が来る？
+
+Mira は、デザインレビューのすべての回に「参加」と答えてくれました。ところが、1 月 13 日の回を午前 10 時から午後 2 時に変更することになりました。それでも来られるでしょうか。
+
+Meron 0.7.2 では、その水曜日の分だけ、更新した招待を送れます。ほかの日程については、Mira の「参加」がそのまま有効です。
+
+まず、デスクトップ、Android、iOS のいずれかで<Strong>Design review</Strong>という予定を作成します。<Strong>参加者</Strong>に Mira の名前を入力し、連絡先から選びます。Leo は都合がつくときに顔を出したいそうなので、<Strong>任意参加者</Strong>に追加します。
+
+<BlogImage
+  src="/screenshots/blog/meron-072-invite.webp"
+  darkSrc="/screenshots/blog/meron-072-invite-dark.webp"
+  alt="1 月 11 日午前 10 時の Design review。Mira Chen は必須、Leo Park は任意で、送信元は demo2@mail.localhost"
+  width={2560}
+  height={1600}
+/>
+
+デバイスのローカルカレンダーにある予定の場合は、<Strong>招待の送信元</Strong>でメールアカウントを選びます。Google カレンダーや、招待を送信する CalDAV サーバーを使っている場合は、サーバーが送信します。
+
+</PostSection>
+
+<PostSection>
+
+## 隔週で 2 日、午前中に
+
+チームは月曜日と水曜日に集まり、翌週は休みます。繰り返しのメニューで<Strong>カスタム…</Strong>を選び、間隔を<Strong>2 週間</Strong>に設定して、両方の曜日を選びます。プレビューに 1 月 11 日と 13 日、続いて 1 月 25 日と 27 日が表示されることを確認してください。
+
+<BlogImage
+  src="/screenshots/blog/meron-072-repeat.webp"
+  darkSrc="/screenshots/blog/meron-072-repeat-dark.webp"
+  alt="カスタムの繰り返し設定。2 週間ごとの月曜日と水曜日が選択され、今後の日付がプレビューされている"
+  width={2560}
+  height={1600}
+/>
+
+予定を保存すると、[招待が送信されます](/docs/calendars-contacts#invite-people)。あとで予定を開くと、それぞれの名前の横に回答が表示されます。
+
+1 月 13 日のレビューを変更するには、予定を開いて<Strong>編集</Strong>を選び、時刻を午後 2 時にします。どの予定を変更するか聞かれたら、<Strong>この予定</Strong>を選びます。Mira と Leo に、その日の午後についての更新が届きます。自分のリマインダーだけを変更した場合、メールは送信されません。
+
+<PlatformNote>iPhone と iPad では、メールアカウントから招待を送信している間、Meron を開いたままにしてください。</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## リンクでカレンダーを購読
+
+学校がカレンダーを公開していれば、学期の日程を自分の会議と並べて表示できます。<Strong>設定 → カレンダーとタスク → カレンダーを購読</Strong>を開き、学校の `https://` または `webcal://` のリンクを貼り付けます。
+
+[購読したカレンダー](/docs/calendars-contacts#subscribe)は読み取り専用です。Meron は既定で 1 時間ごとに変更を確認するので、学校が演奏会の日程を変えると、新しい日付が自動的に表示されます。
+
+</PostSection>
+
+<PostSection>
+
+## いつものアドレスから送信
+
+たとえば、プロジェクトの近況を Studio アカウントのエイリアスから送り、返信は共有の受信トレイで受け取りたいとします。<Strong>設定</Strong>で Studio アカウントを開き、[既定のアドレス](/docs/writing-mail#default-addresses)を探します。<Strong>差出人</Strong>でエイリアスを選び、<Strong>返信先</Strong>に共有の受信トレイのアドレスを入力します。
+
+新しいメッセージと転送では、最初からエイリアスが差出人になります。返信するときは、これまでどおりメッセージの宛先になっていたアドレスが使われます。既定のメッセージ形式を設定したり、そのアカウントから送るすべてのメッセージ（返信を含む）に<Strong>Cc</Strong>や<Strong>Bcc</Strong>の宛先を追加したりすることもできます。
+
+</PostSection>
+
+<PostSection>
+
+## 0.7.2 のその他の変更
+
+- <Strong>差出人に返信。</Strong> 元のメッセージの Cc に入っていた人も含めるには、<Strong>全員に返信</Strong>を使います。デスクトップでは、<Strong>設定 → 作成画面 → 既定の返信</Strong>で既定の動作を選べます。
+- <Strong>デスクトップで設定を検索。</Strong> たとえば<Strong>週の開始曜日</Strong>を検索すると、カレンダーを何曜日から始めるかを選べます。
+- <Strong>[メールルール](/docs/mail-rules)に名前を付ける。</Strong> <Strong>いずれかの参加者</Strong>を選ぶと、差出人、宛先、Cc、Bcc のどこかにあるアドレスを 1 つの条件で指定できます。
+- <Strong>[GNOME Online Accounts](/docs/add-account#gnome)に接続。</Strong> Linux の AppImage 版と tarball 版では、GNOME で設定済みのメール、カレンダー、連絡先のアカウントを利用できます。
+- <Strong>アニメーションステッカーを再生。</Strong> デスクトップとモバイルの Telegram、Signal、Matrix のチャットに対応しています。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.7.2 を入手"
+  text="Meron は無料でオープンソースです。"
+  download="Meron をダウンロード"
+  changelog="更新履歴を見る"
+  github="GitHub リリース"
+/>

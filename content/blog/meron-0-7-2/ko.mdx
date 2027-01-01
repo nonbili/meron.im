@@ -1,0 +1,99 @@
+---
+slug: "meron-0-7-2"
+version: "0.7.2"
+title: "Meron 0.7.2: 캘린더 일정에 사람을 초대하세요"
+publishedAt: "2027-01-01"
+readingTime: "2분 분량"
+summary: "반복 일정에 사람을 초대하고 누가 오는지 확인하세요. 모임 하나의 시간이 바뀌면 초대받은 사람은 그 날짜에 대해서만 응답할 수 있습니다. 링크로 캘린더를 구독하고 메일 계정마다 기본 주소를 설정할 수도 있습니다."
+highlights:
+  - "필수 참석자와 선택 참석자를 초대하고 일정에서 응답을 확인하세요"
+  - "여러 요일에 일정을 반복하고 저장하기 전에 날짜를 미리 확인하세요"
+  - "iCalendar 또는 webcal 링크로 캘린더를 구독하세요"
+  - "계정마다 보내는 주소, 회신 주소, 참조, 숨은 참조, 메시지 형식을 선택하세요"
+image: "/screenshots/blog/meron-072-invite.webp"
+releaseBadge: "릴리스 · v0.7.2"
+---
+
+<PostSection>
+
+## 수요일에는 누가 오나요?
+
+Mira는 디자인 리뷰 전체 일정에 참석하겠다고 했습니다. 그런데 1월 13일 모임을 오전 10시에서 오후 2시로 옮겨야 합니다. 그래도 올 수 있을까요?
+
+Meron 0.7.2에서는 그 수요일에 대해서만 업데이트된 초대를 보낼 수 있습니다. 나머지 날짜에는 Mira의 참석 응답이 그대로 유지됩니다.
+
+반복 일정을 만들려면 데스크톱, Android 또는 iOS에서 <Strong>Design review</Strong> 일정을 만드세요. <Strong>참석자</Strong>에 Mira의 이름을 입력하고 연락처에서 선택합니다. Leo는 시간이 될 때 함께하고 싶어 하므로 <Strong>선택 참석자</Strong>에 추가하세요.
+
+<BlogImage
+  src="/screenshots/blog/meron-072-invite.webp"
+  darkSrc="/screenshots/blog/meron-072-invite-dark.webp"
+  alt="1월 11일 오전 10시 Design review 일정. Mira Chen은 필수, Leo Park은 선택 참석자이며 보내는 계정은 demo2@mail.localhost"
+  width={2560}
+  height={1600}
+/>
+
+기기의 로컬 캘린더에 있는 일정이라면 <Strong>초대를 보낼 계정</Strong>에서 메일 계정을 선택하세요. Google 캘린더나 초대를 직접 보내는 CalDAV 서버를 사용한다면 서버가 전송을 처리합니다.
+
+</PostSection>
+
+<PostSection>
+
+## 격주로 이틀, 오전에
+
+팀은 월요일과 수요일에 모이고 그다음 주는 쉽니다. 반복 메뉴에서 <Strong>사용자 지정…</Strong>을 선택하고 간격을 <Strong>2주</Strong>로 설정한 뒤 두 요일을 모두 선택하세요. 미리보기에 1월 11일과 13일, 이어서 1월 25일과 27일이 표시되는지 확인하세요.
+
+<BlogImage
+  src="/screenshots/blog/meron-072-repeat.webp"
+  darkSrc="/screenshots/blog/meron-072-repeat-dark.webp"
+  alt="2주마다 월요일과 수요일이 선택된 사용자 지정 반복 설정과 다가오는 날짜 미리보기"
+  width={2560}
+  height={1600}
+/>
+
+일정을 저장하면 [초대가 전송됩니다](/docs/calendars-contacts#invite-people). 나중에 다시 열면 각 사람의 이름 옆에서 응답을 볼 수 있습니다.
+
+1월 13일 리뷰를 옮기려면 일정을 열고 <Strong>편집</Strong>을 선택한 다음 시간을 오후 2시로 바꾸세요. Meron이 어떤 일정을 변경할지 물으면 <Strong>이 일정</Strong>을 선택합니다. Mira와 Leo는 그날 오후 모임에 대한 업데이트를 받습니다. 내 알림만 변경하면 메일이 전송되지 않습니다.
+
+<PlatformNote>iPhone과 iPad에서는 메일 계정으로 초대를 보내는 동안 Meron을 열어 두세요.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## 링크로 캘린더 구독하기
+
+학교에서 캘린더를 공개한다면 학사 일정을 내 회의와 나란히 볼 수 있습니다. <Strong>설정 → 캘린더 및 작업 → 캘린더 구독</Strong>을 열고 학교의 `https://` 또는 `webcal://` 링크를 붙여 넣으세요.
+
+[구독한 캘린더](/docs/calendars-contacts#subscribe)는 읽기 전용입니다. Meron은 기본적으로 한 시간마다 변경 사항을 확인하므로, 학교가 음악회 일정을 바꾸면 새 날짜가 자동으로 표시됩니다.
+
+</PostSection>
+
+<PostSection>
+
+## 평소 쓰는 주소로 보내기
+
+Studio 계정의 별칭으로 프로젝트 소식을 보내고 답장은 공유 받은편지함으로 받고 싶다고 해 보겠습니다. <Strong>설정</Strong>에서 Studio 계정을 열고 [기본 주소](/docs/writing-mail#default-addresses)를 찾으세요. <Strong>보내는 사람</Strong>에서 별칭을 선택하고 <Strong>회신</Strong>에 공유 받은편지함 주소를 입력합니다.
+
+새 메시지와 전달 메시지는 별칭으로 시작됩니다. 답장할 때는 지금처럼 메시지를 받은 주소가 사용됩니다. 기본 메시지 형식을 설정하고, 답장을 포함해 그 계정에서 보내는 모든 메시지에 <Strong>참조</Strong>나 <Strong>숨은 참조</Strong> 수신자를 추가할 수도 있습니다.
+
+</PostSection>
+
+<PostSection>
+
+## 0.7.2의 그 밖의 변경 사항
+
+- <Strong>보낸 사람에게 답장.</Strong> 원본 메시지에 참조된 사람도 포함하려면 <Strong>전체 답장</Strong>을 사용하세요. 데스크톱에서는 <Strong>설정 → 메시지 작성 → 기본 답장</Strong>에서 기본값을 선택할 수 있습니다.
+- <Strong>데스크톱에서 설정 검색.</Strong> <Strong>한 주의 시작 요일</Strong>을 검색해 캘린더가 시작되는 요일을 선택해 보세요.
+- <Strong>[메일 규칙](/docs/mail-rules)에 이름 붙이기.</Strong> <Strong>모든 참여자 중 하나</Strong>를 선택하면 보내는 사람, 받는 사람, 참조, 숨은 참조에 있는 주소를 조건 하나로 찾을 수 있습니다.
+- <Strong>[GNOME Online Accounts](/docs/add-account#gnome) 연결.</Strong> Linux용 AppImage 및 tarball 버전에서 GNOME에 이미 설정한 메일, 캘린더, 연락처 계정을 사용할 수 있습니다.
+- <Strong>움직이는 스티커 재생.</Strong> 데스크톱과 모바일의 Telegram, Signal, Matrix 채팅에서 지원됩니다.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.7.2 받기"
+  text="Meron은 무료 오픈소스입니다."
+  download="Meron 다운로드"
+  changelog="변경 이력 보기"
+  github="GitHub Releases"
+/>

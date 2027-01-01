@@ -1,0 +1,99 @@
+---
+slug: "meron-0-7-2"
+version: "0.7.2"
+title: "Meron 0.7.2 ile takvim etkinliklerine kişi davet edin"
+publishedAt: "2027-01-01"
+readingTime: "2 dk okuma süresi"
+summary: "Yinelenen bir etkinliğe kişileri davet edin ve kimlerin geleceğini görün. Bir toplantının saati değişirse davetliler yalnızca o tarih için yanıt verebilir. Ayrıca takvimlere bağlantıyla abone olabilir ve her e-posta hesabı için varsayılan adresler belirleyebilirsiniz."
+highlights:
+  - "Zorunlu ve isteğe bağlı katılımcıları davet edin, yanıtlarını etkinlikte görün"
+  - "Etkinlikleri haftanın birkaç gününde yineleyin ve kaydetmeden önce tarihleri önizleyin"
+  - "iCalendar veya webcal bağlantısıyla bir takvime abone olun"
+  - "Her hesap için gönderen adresini, yanıt adresini, Bilgi ve Gizli alıcılarını ve ileti biçimini seçin"
+image: "/screenshots/blog/meron-072-invite.webp"
+releaseBadge: "Sürüm · v0.7.2"
+---
+
+<PostSection>
+
+## Çarşamba günü kimler geliyor?
+
+Mira, tasarım değerlendirmelerinin tamamına evet dedi. Şimdi 13 Ocak toplantısının 10.00'dan 14.00'e alınması gerekiyor. Yine de gelebilir mi?
+
+Meron 0.7.2'de yalnızca o çarşamba için güncellenmiş bir davet gönderebilirsiniz. Mira'nın “evet” yanıtı diğer tüm tarihler için geçerli kalır.
+
+Seriyi oluşturmak için masaüstü, Android veya iOS'ta bir **Design review** etkinliği oluşturun. **Katılımcılar** altına Mira'nın adını yazın ve onu kişilerinizden seçin. Leo müsait olduğunda katılmayı sever; onu da **İsteğe bağlı katılımcılar** altına ekleyin.
+
+<BlogImage
+  src="/screenshots/blog/meron-072-invite.webp"
+  darkSrc="/screenshots/blog/meron-072-invite-dark.webp"
+  alt="11 Ocak saat 10.00'daki Design review: Mira Chen zorunlu, Leo Park isteğe bağlı katılımcı, gönderen demo2@mail.localhost"
+  width={2560}
+  height={1600}
+/>
+
+Cihazınızın yerel takvimindeki bir etkinlik için **Davetleri şuradan gönder** altında bir e-posta hesabı seçin. Google Takvim veya davetleri kendisi gönderen bir CalDAV sunucusu kullanıyorsanız gönderimi sunucu üstlenir.
+
+</PostSection>
+
+<PostSection>
+
+## İki haftada bir, iki sabah
+
+Ekip pazartesi ve çarşamba günleri toplanıyor, ardından bir hafta ara veriyor. Yineleme menüsünde **Özel…** seçeneğini seçin, aralığı **2 hafta** olarak ayarlayın ve iki günü de işaretleyin. Önizlemede 11 ve 13 Ocak'ın, ardından 25 ve 27 Ocak'ın göründüğünü kontrol edin.
+
+<BlogImage
+  src="/screenshots/blog/meron-072-repeat.webp"
+  darkSrc="/screenshots/blog/meron-072-repeat-dark.webp"
+  alt="İki haftada bir pazartesi ve çarşambanın seçili olduğu özel yineleme ayarları ve yaklaşan tarihlerin önizlemesi"
+  width={2560}
+  height={1600}
+/>
+
+[Davetleri göndermek](/docs/calendars-contacts#invite-people) için etkinliği kaydedin. Herkesin yanıtını adının yanında görmek için etkinliği yeniden açın.
+
+13 Ocak değerlendirmesini taşımak için etkinliği açın, **Düzenle** seçeneğini seçin ve saati 14.00 yapın. Meron hangi etkinliklerin değiştirileceğini sorduğunda **Bu etkinlik** seçeneğini seçin. Mira ve Leo'ya o öğleden sonra için bir güncelleme gider. Yalnızca kendi anımsatıcınızı değiştirirseniz e-posta gönderilmez.
+
+<PlatformNote>iPhone ve iPad'de, e-posta hesabınızdan davetler gönderilirken Meron'u açık tutun.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Bir takvimi bağlantıyla takip edin
+
+Okulunuz bir takvim yayımlıyorsa dönem tarihlerini toplantılarınızın yanında görebilirsiniz. **Ayarlar → Takvimler ve görevler → Takvime abone ol** bölümünü açın ve okulun `https://` veya `webcal://` bağlantısını yapıştırın.
+
+[Abone olunan takvimler](/docs/calendars-contacts#subscribe) salt okunurdur. Meron varsayılan olarak her saat değişiklikleri denetler; okul bir konseri ertelerse yeni tarih kendiliğinden görünür.
+
+</PostSection>
+
+<PostSection>
+
+## Her zamanki adresinizden gönderin
+
+Diyelim ki proje haberlerini Studio hesabındaki bir takma addan gönderiyor ve yanıtların ortak bir gelen kutusuna gitmesini istiyorsunuz. **Ayarlar** içinde Studio hesabını açın ve [Varsayılan adresler](/docs/writing-mail#default-addresses) bölümünü bulun. **Kimden** altında takma adı seçin ve **Yanıtla** altına ortak gelen kutusunun adresini girin.
+
+Yeni ve iletilen postalar bu takma adla başlar. Yanıt verirken Meron yine iletinin gönderildiği adresi kullanır. Ayrıca varsayılan bir ileti biçimi belirleyebilir ve yanıtlar dahil o hesaptan gönderdiğiniz her iletiye **Bilgi** veya **Gizli** alıcıları ekleyebilirsiniz.
+
+</PostSection>
+
+<PostSection>
+
+## 0.7.2'de ayrıca
+
+- **Gönderene yanıt verin.** Özgün iletinin kopyasını alan kişileri de eklemek için **Tümünü yanıtla** seçeneğini kullanın. Masaüstünde varsayılanı **Ayarlar → E-posta Yazıcısı → Varsayılan yanıt** altında seçin.
+- **Masaüstünde Ayarlar'da arama yapın.** Takviminizin hangi günle başlayacağını seçmek için **Haftanın ilk günü** araması yapmayı deneyin.
+- **Bir [posta kuralına](/docs/mail-rules) ad verin.** Kimden, Kime, Bilgi veya Gizli alanlarındaki bir adresi tek koşulla eşleştirmek için **Herhangi bir katılımcı** seçeneğini seçin.
+- **[GNOME Online Accounts](/docs/add-account#gnome) hizmetini bağlayın.** Linux için AppImage ve tarball sürümleri, GNOME'da önceden ayarladığınız e-posta, takvim ve kişi hesaplarını kullanabilir.
+- **Hareketli çıkartmaları oynatın.** Masaüstü ve mobilde Telegram, Signal ve Matrix sohbetlerinde çalışır.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.7.2'i Edinin"
+  text="Meron ücretsiz ve açık kaynaklıdır."
+  download="Meron'u İndir"
+  changelog="Değişiklik Günlüğünü Gör"
+  github="GitHub Sürümleri"
+/>

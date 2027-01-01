@@ -1,0 +1,99 @@
+---
+slug: "meron-0-7-2"
+version: "0.7.2"
+title: "Meron 0.7.2：邀请他人参加日历活动"
+publishedAt: "2027-01-01"
+readingTime: "2 分钟阅读"
+summary: "邀请他人参加重复活动，并查看谁会来。如果其中一次会议改了时间，受邀者可以只针对那一天答复。你还可以通过链接订阅日历，并为每个邮件账户设置默认地址。"
+highlights:
+  - "邀请必需参与者和可选参与者，并在活动中查看他们的答复"
+  - "在一周中的多天重复活动，保存前先预览日期"
+  - "通过 iCalendar 或 webcal 链接订阅日历"
+  - "为每个账户选择发件地址、回复地址、抄送、密送和邮件格式"
+image: "/screenshots/blog/meron-072-invite.webp"
+releaseBadge: "发布 · v0.7.2"
+---
+
+<PostSection>
+
+## 周三谁会来？
+
+Mira 答应参加全部设计评审。现在，1 月 13 日的会议要从上午 10 点改到下午 2 点。她还能来吗？
+
+在 Meron 0.7.2 中，你可以只针对那个周三发送更新后的邀请。对于其他日期，Mira 之前的答复依然有效。
+
+要设置这一系列活动，请在桌面端、Android 或 iOS 上创建一个名为<Strong>Design review</Strong>的活动。在<Strong>参与者</Strong>下输入 Mira 的名字，并从联系人中选择她。Leo 有空时喜欢来旁听，所以把他添加到<Strong>可选参与者</Strong>下。
+
+<BlogImage
+  src="/screenshots/blog/meron-072-invite.webp"
+  darkSrc="/screenshots/blog/meron-072-invite-dark.webp"
+  alt="1 月 11 日上午 10 点的 Design review，Mira Chen 为必需参与者，Leo Park 为可选参与者，发件账户为 demo2@mail.localhost"
+  width={2560}
+  height={1600}
+/>
+
+如果活动位于设备的本地日历中，请在<Strong>邀请发件账户</Strong>下选择一个邮件账户。如果你使用 Google 日历或会发送邀请的 CalDAV 服务器，则由服务器负责发送。
+
+</PostSection>
+
+<PostSection>
+
+## 每隔一周的两个上午
+
+团队在周一和周三开会，然后休息一周。在重复菜单中选择<Strong>自定义…</Strong>，将间隔设为<Strong>2 周</Strong>，并选中这两天。确认预览中显示 1 月 11 日和 13 日，然后是 1 月 25 日和 27 日。
+
+<BlogImage
+  src="/screenshots/blog/meron-072-repeat.webp"
+  darkSrc="/screenshots/blog/meron-072-repeat-dark.webp"
+  alt="自定义重复设置，已选中每两周的周一和周三，并显示接下来日期的预览"
+  width={2560}
+  height={1600}
+/>
+
+保存活动即可[发送邀请](/docs/calendars-contacts#invite-people)。再次打开活动，就能在每个人的姓名旁看到答复。
+
+要更改 1 月 13 日的评审，请打开它，选择<Strong>编辑</Strong>，并将时间改为下午 2 点。当 Meron 询问要更改哪些活动时，选择<Strong>此日程</Strong>。Mira 和 Leo 会收到关于那天下午的更新。如果只更改你自己的提醒，则不会发送邮件。
+
+<PlatformNote>在 iPhone 和 iPad 上，通过邮件账户发送邀请时，请保持 Meron 打开。</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## 通过链接关注日历
+
+如果你的学校发布了日历，你就可以把学期日期和自己的会议放在一起查看。打开<Strong>设置 → 日历与任务 → 订阅日历</Strong>，粘贴学校的 `https://` 或 `webcal://` 链接。
+
+[订阅的日历](/docs/calendars-contacts#subscribe)为只读。Meron 默认每小时检查一次更改，因此如果学校调整了音乐会的日期，新日期会自动显示。
+
+</PostSection>
+
+<PostSection>
+
+## 使用你惯用的地址发件
+
+假设你用 Studio 账户的别名发送项目进展，并希望回复进入一个共享收件箱。在<Strong>设置</Strong>中打开 Studio 账户，找到[默认地址](/docs/writing-mail#default-addresses)。在<Strong>发件人</Strong>下选择该别名，并在<Strong>回复</Strong>下输入共享收件箱的地址。
+
+新邮件和转发邮件会默认使用该别名。回复时，Meron 仍会使用对方来信所发往的地址。你还可以设置默认邮件格式，并为从该账户发出的每封邮件（包括回复）添加<Strong>抄送</Strong>或<Strong>密送</Strong>收件人。
+
+</PostSection>
+
+<PostSection>
+
+## 0.7.2 的其他更新
+
+- <Strong>回复发件人。</Strong> 如果要包含原邮件的抄送对象，请使用<Strong>全部回复</Strong>。在桌面端，可在<Strong>设置 → 编辑器 → 默认回复方式</Strong>中选择默认方式。
+- <Strong>在桌面端搜索设置。</Strong> 试试搜索<Strong>每周的第一天</Strong>，选择日历从星期几开始。
+- <Strong>为[邮件规则](/docs/mail-rules)命名。</Strong> 选择<Strong>任一参与者</Strong>，只用一个条件即可匹配发件人、收件人、抄送或密送中的地址。
+- <Strong>连接 [GNOME Online Accounts](/docs/add-account#gnome)。</Strong> Linux 的 AppImage 和 tarball 版本可以使用你已在 GNOME 中设置的邮件、日历和联系人账户。
+- <Strong>播放动态贴纸。</Strong> 支持桌面端和移动端的 Telegram、Signal 和 Matrix 聊天。
+
+</PostSection>
+
+<ReleaseCTA
+  heading="获取 Meron 0.7.2"
+  text="Meron 是一款免费且开源的软件。"
+  download="下载 Meron"
+  changelog="查看更新日志"
+  github="GitHub Releases"
+/>

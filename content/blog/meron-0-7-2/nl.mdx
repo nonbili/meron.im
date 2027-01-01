@@ -1,0 +1,99 @@
+---
+slug: "meron-0-7-2"
+version: "0.7.2"
+title: "Met Meron 0.7.2 nodig je mensen uit voor afspraken"
+publishedAt: "2027-01-01"
+readingTime: "2 min leestijd"
+summary: "Nodig mensen uit voor een terugkerende afspraak en zie wie er komt. Wordt één bijeenkomst verplaatst, dan kunnen gasten alleen voor die datum antwoorden. Je kunt ook via een link op agenda’s abonneren en per e-mailaccount standaardadressen instellen."
+highlights:
+  - "Nodig verplichte en optionele deelnemers uit en bekijk hun antwoorden bij de afspraak"
+  - "Herhaal afspraken op meerdere weekdagen en bekijk de datums voordat je opslaat"
+  - "Abonneer je op een agenda met een iCalendar- of webcal-link"
+  - "Kies per account een afzenderadres, antwoordadres, Cc, Bcc en berichtopmaak"
+image: "/screenshots/blog/meron-072-invite.webp"
+releaseBadge: "Release · v0.7.2"
+---
+
+<PostSection>
+
+## Wie komt er woensdag?
+
+Mira heeft ja gezegd tegen de hele reeks designreviews. Nu moet de bijeenkomst van 13 januari van 10.00 naar 14.00 uur. Kan ze dan nog steeds komen?
+
+In Meron 0.7.2 kun je een bijgewerkte uitnodiging sturen voor alleen die woensdag. Mira’s ‘ja’ blijft gelden voor alle andere datums.
+
+Maak voor de reeks een afspraak **Design review** op desktop, Android of iOS. Typ Mira’s naam onder **Deelnemers** en kies haar uit je contacten. Leo schuift graag aan als hij tijd heeft, dus voeg hem toe onder **Optionele deelnemers**.
+
+<BlogImage
+  src="/screenshots/blog/meron-072-invite.webp"
+  darkSrc="/screenshots/blog/meron-072-invite-dark.webp"
+  alt="Design review op 11 januari om 10.00 uur met Mira Chen als verplichte deelnemer, Leo Park als optionele deelnemer en demo2@mail.localhost als afzender"
+  width={2560}
+  height={1600}
+/>
+
+Kies voor een afspraak in de lokale agenda van je apparaat een e-mailaccount onder **Uitnodigingen versturen vanaf**. Gebruik je Google Agenda of een CalDAV-server die uitnodigingen verstuurt, dan zorgt de server voor de verzending.
+
+</PostSection>
+
+<PostSection>
+
+## Twee ochtenden om de week
+
+Het team komt op maandag en woensdag bij elkaar en slaat dan een week over. Kies **Aangepast…** in het herhaalmenu, zet het interval op **2 weken** en selecteer beide dagen. Controleer of het voorbeeld 11 en 13 januari toont, en daarna 25 en 27 januari.
+
+<BlogImage
+  src="/screenshots/blog/meron-072-repeat.webp"
+  darkSrc="/screenshots/blog/meron-072-repeat-dark.webp"
+  alt="Instellingen voor aangepaste herhaling met maandag en woensdag om de twee weken geselecteerd en een voorbeeld van de komende datums"
+  width={2560}
+  height={1600}
+/>
+
+Sla de afspraak op om [de uitnodigingen te versturen](/docs/calendars-contacts#invite-people). Open de afspraak later opnieuw om ieders antwoord naast de naam te zien.
+
+Om de review van 13 januari te verplaatsen, open je die, kies je **Bewerken** en wijzig je de tijd naar 14.00 uur. Kies **Deze afspraak** als Meron vraagt welke afspraken je wilt wijzigen. Mira en Leo krijgen een update voor die middag. Wijzig je alleen je eigen herinnering, dan wordt er geen mail verstuurd.
+
+<PlatformNote>Houd Meron op iPhone en iPad geopend terwijl het uitnodigingen verstuurt vanaf je e-mailaccount.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Volg een agenda via een link
+
+Als je school een agenda publiceert, kun je de schooldata naast je afspraken zien. Open **Instellingen → Agenda’s en taken → Abonneren op agenda** en plak de `https://`- of `webcal://`-link van de school.
+
+[Agenda’s waarop je bent geabonneerd](/docs/calendars-contacts#subscribe) zijn alleen-lezen. Meron controleert standaard elk uur op wijzigingen, dus als de school een concert verzet, verschijnt de nieuwe datum vanzelf.
+
+</PostSection>
+
+<PostSection>
+
+## Verstuur vanaf je vertrouwde adres
+
+Stel dat je projectupdates verstuurt vanaf een Studio-alias en antwoorden in een gedeelde inbox wilt ontvangen. Open in **Instellingen** het Studio-account en ga naar [Standaardadressen](/docs/writing-mail#default-addresses). Kies de alias onder **Van** en vul het adres van de gedeelde inbox in onder **Antwoorden aan**.
+
+Nieuwe en doorgestuurde berichten beginnen met de alias. Als je antwoordt, gebruikt Meron nog steeds het adres waarnaar het bericht is gestuurd. Je kunt ook een standaardopmaak voor berichten instellen en **Cc**- of **Bcc**-ontvangers toevoegen aan elk bericht dat je vanaf dat account verstuurt, ook aan antwoorden.
+
+</PostSection>
+
+<PostSection>
+
+## Verder in 0.7.2
+
+- **Antwoord de afzender.** Gebruik **Allen beantwoorden** om ook mensen mee te nemen die een kopie van het oorspronkelijke bericht kregen. Op desktop kies je de standaard onder **Instellingen → Opsteller → Standaardantwoord**.
+- **Zoek in de instellingen op desktop.** Zoek bijvoorbeeld naar **Eerste dag van de week** om te kiezen op welke dag je agenda begint.
+- **Geef een [mailregel](/docs/mail-rules) een naam.** Kies **Willekeurige deelnemer** om een adres in Van, Aan, Cc of Bcc met één voorwaarde te vinden.
+- **Koppel [GNOME Online Accounts](/docs/add-account#gnome).** De AppImage- en tarballversies voor Linux kunnen e-mail-, agenda- en contactaccounts gebruiken die je al in GNOME hebt ingesteld.
+- **Speel geanimeerde stickers af** in chats van Telegram, Signal en Matrix, op desktop en mobiel.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Download Meron 0.7.2"
+  text="Meron is gratis en open source."
+  download="Meron downloaden"
+  changelog="Bekijk changelog"
+  github="GitHub-releases"
+/>

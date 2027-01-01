@@ -1,0 +1,99 @@
+---
+slug: "meron-0-7-2"
+version: "0.7.2"
+title: "O Meron 0.7.2 permite convidar pessoas para eventos do calendário"
+publishedAt: "2027-01-01"
+readingTime: "2 min de leitura"
+summary: "Convide pessoas para um evento recorrente e veja quem vem. Se uma reunião mudar de hora, os convidados podem responder apenas para essa data. Também pode subscrever calendários através de uma ligação e definir endereços predefinidos para cada conta de correio."
+highlights:
+  - "Convide participantes obrigatórios e opcionais e veja as respostas no evento"
+  - "Repita eventos em vários dias da semana e pré-visualize as datas antes de guardar"
+  - "Subscreva um calendário com uma ligação iCalendar ou webcal"
+  - "Escolha o endereço de envio, Responder a, Cc, Bcc e o formato das mensagens para cada conta"
+image: "/screenshots/blog/meron-072-invite.webp"
+releaseBadge: "Lançamento · v0.7.2"
+---
+
+<PostSection>
+
+## Quem vem na quarta-feira?
+
+A Mira disse que sim a toda a série de revisões de design. Agora a reunião de 13 de janeiro tem de passar das 10h para as 14h. Ela ainda poderá vir?
+
+No Meron 0.7.2, pode enviar um convite atualizado apenas para essa quarta-feira. O “sim” da Mira continua válido para todas as outras datas.
+
+Para preparar a série, crie um evento **Design review** no computador, no Android ou no iOS. Escreva o nome da Mira em **Participantes** e escolha-a entre os seus contactos. O Leo gosta de assistir quando está livre, por isso adicione-o em **Participantes opcionais**.
+
+<BlogImage
+  src="/screenshots/blog/meron-072-invite.webp"
+  darkSrc="/screenshots/blog/meron-072-invite-dark.webp"
+  alt="Design review a 11 de janeiro às 10h, com Mira Chen como participante obrigatória, Leo Park como opcional e demo2@mail.localhost como remetente"
+  width={2560}
+  height={1600}
+/>
+
+Para um evento no calendário local do seu dispositivo, escolha uma conta de correio em **Enviar convites de**. Se utiliza o Google Calendar ou um servidor CalDAV que envia convites, o servidor trata do envio.
+
+</PostSection>
+
+<PostSection>
+
+## Duas manhãs, semana sim, semana não
+
+A equipa reúne-se à segunda e à quarta-feira e depois faz uma semana de pausa. Escolha **Personalizado…** no menu de repetição, defina o intervalo para **2 semanas** e selecione ambos os dias. Confirme que a pré-visualização mostra 11 e 13 de janeiro e, depois, 25 e 27 de janeiro.
+
+<BlogImage
+  src="/screenshots/blog/meron-072-repeat.webp"
+  darkSrc="/screenshots/blog/meron-072-repeat-dark.webp"
+  alt="Definições de repetição personalizada com segunda e quarta-feira selecionadas de duas em duas semanas e uma pré-visualização das próximas datas"
+  width={2560}
+  height={1600}
+/>
+
+Guarde o evento para [enviar os convites](/docs/calendars-contacts#invite-people). Volte a abri-lo para ver a resposta de cada pessoa ao lado do nome.
+
+Para mudar a revisão de 13 de janeiro, abra-a, escolha **Editar** e altere a hora para as 14h. Quando o Meron perguntar que eventos quer alterar, escolha **Este evento**. A Mira e o Leo recebem uma atualização para essa tarde. Se alterar apenas o seu próprio lembrete, não é enviado nenhum e-mail.
+
+<PlatformNote>No iPhone e no iPad, mantenha o Meron aberto enquanto envia convites a partir da sua conta de correio.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Siga um calendário através de uma ligação
+
+Se a sua escola publicar um calendário, pode ver as datas do ano letivo ao lado das suas reuniões. Abra **Definições → Calendários e tarefas → Subscrever calendário** e cole a ligação `https://` ou `webcal://` da escola.
+
+Os [calendários subscritos](/docs/calendars-contacts#subscribe) são só de leitura. Por predefinição, o Meron procura alterações de hora a hora, por isso, se a escola reagendar um concerto, a nova data aparece automaticamente.
+
+</PostSection>
+
+<PostSection>
+
+## Envie a partir do seu endereço habitual
+
+Imagine que envia novidades de projetos a partir de um alias da conta Studio e quer que as respostas cheguem a uma caixa de entrada partilhada. Em **Definições**, abra a conta Studio e procure [Endereços predefinidos](/docs/writing-mail#default-addresses). Escolha o alias em **De** e introduza o endereço da caixa partilhada em **Responder a**.
+
+As mensagens novas e os reencaminhamentos partem do alias. Quando responde, o Meron continua a utilizar o endereço para o qual a mensagem foi enviada. Também pode definir um formato de mensagem predefinido e adicionar destinatários em **Cc** ou **Bcc** a todas as mensagens que enviar dessa conta, incluindo respostas.
+
+</PostSection>
+
+<PostSection>
+
+## Também na versão 0.7.2
+
+- **Responder ao remetente.** Utilize **Responder a todos** para incluir quem recebeu uma cópia da mensagem original. No computador, escolha a opção predefinida em **Definições → Editor → Resposta predefinida**.
+- **Pesquisar nas definições no computador.** Experimente pesquisar **Primeiro dia da semana** para escolher o dia em que o seu calendário começa.
+- **Dar um nome a uma [regra de correio](/docs/mail-rules).** Escolha **Qualquer participante** para encontrar um endereço em De, Para, Cc ou Bcc com uma única condição.
+- **Ligar as [GNOME Online Accounts](/docs/add-account#gnome).** As versões AppImage e tarball para Linux podem utilizar contas de correio, calendário e contactos que já tenha configurado no GNOME.
+- **Reproduzir autocolantes animados** nas conversas do Telegram, Signal e Matrix, no computador e no telemóvel.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Obtenha o Meron 0.7.2"
+  text="O Meron é gratuito e de código aberto."
+  download="Descarregar Meron"
+  changelog="Ver histórico de versões"
+  github="GitHub Releases"
+/>

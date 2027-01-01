@@ -1,0 +1,99 @@
+---
+slug: "meron-0-7-2"
+version: "0.7.2"
+title: "Meron 0.7.2: Laden Sie andere zu Kalenderterminen ein"
+publishedAt: "2027-01-01"
+readingTime: "2 Min. Lesezeit"
+summary: "Laden Sie andere zu einem Serientermin ein und sehen Sie, wer kommt. Verschiebt sich eine Besprechung, können die Gäste nur für dieses Datum neu antworten. Außerdem können Sie Kalender per Link abonnieren und Standardadressen für jedes E-Mail-Konto festlegen."
+highlights:
+  - "Laden Sie erforderliche und optionale Teilnehmer ein und sehen Sie deren Antworten im Termin"
+  - "Wiederholen Sie Termine an mehreren Wochentagen und prüfen Sie die Daten vor dem Speichern in der Vorschau"
+  - "Abonnieren Sie einen Kalender über einen iCalendar- oder webcal-Link"
+  - "Wählen Sie Absenderadresse, Antwortadresse, Cc, Bcc und Nachrichtenformat für jedes Konto"
+image: "/screenshots/blog/meron-072-invite.webp"
+releaseBadge: "Release · v0.7.2"
+---
+
+<PostSection>
+
+## Wer kommt am Mittwoch?
+
+Mira hat für die ganze Reihe von Design-Reviews zugesagt. Jetzt muss das Treffen am 13. Januar von 10 auf 14 Uhr verschoben werden. Kann sie trotzdem kommen?
+
+In Meron 0.7.2 können Sie eine aktualisierte Einladung nur für diesen Mittwoch senden. Miras Zusage gilt für alle anderen Termine weiterhin.
+
+Um die Serie anzulegen, erstellen Sie auf Desktop, Android oder iOS einen Termin namens **Design review**. Geben Sie unter **Teilnehmer** Miras Namen ein und wählen Sie sie aus Ihren Kontakten aus. Leo ist gern dabei, wenn er Zeit hat. Fügen Sie ihn deshalb unter **Optionale Teilnehmer** hinzu.
+
+<BlogImage
+  src="/screenshots/blog/meron-072-invite.webp"
+  darkSrc="/screenshots/blog/meron-072-invite-dark.webp"
+  alt="Design review am 11. Januar um 10 Uhr mit Mira Chen als erforderlicher Teilnehmerin, Leo Park als optionalem Teilnehmer und demo2@mail.localhost als Absender"
+  width={2560}
+  height={1600}
+/>
+
+Wählen Sie für einen Termin im lokalen Kalender Ihres Geräts unter **Einladungen senden von** ein E-Mail-Konto aus. Wenn Sie Google Kalender oder einen CalDAV-Server verwenden, der Einladungen verschickt, übernimmt der Server den Versand.
+
+</PostSection>
+
+<PostSection>
+
+## Zwei Vormittage alle zwei Wochen
+
+Das Team trifft sich am Montag und Mittwoch und setzt dann eine Woche aus. Wählen Sie im Wiederholungsmenü **Benutzerdefiniert…**, stellen Sie das Intervall auf **2 Wochen** und wählen Sie beide Tage aus. Die Vorschau sollte den 11. und 13. Januar und danach den 25. und 27. Januar zeigen.
+
+<BlogImage
+  src="/screenshots/blog/meron-072-repeat.webp"
+  darkSrc="/screenshots/blog/meron-072-repeat-dark.webp"
+  alt="Benutzerdefinierte Wiederholung mit Montag und Mittwoch alle zwei Wochen und einer Vorschau der nächsten Termine"
+  width={2560}
+  height={1600}
+/>
+
+Speichern Sie den Termin, um [die Einladungen zu senden](/docs/calendars-contacts#invite-people). Öffnen Sie ihn später wieder, um die Antwort jeder Person neben ihrem Namen zu sehen.
+
+Um das Review am 13. Januar zu verschieben, öffnen Sie es, wählen **Bearbeiten** und ändern die Uhrzeit auf 14 Uhr. Wenn Meron fragt, welche Termine geändert werden sollen, wählen Sie **Dieser Termin**. Mira und Leo erhalten eine Aktualisierung für diesen Nachmittag. Ändern Sie nur Ihre eigene Erinnerung, wird keine E-Mail verschickt.
+
+<PlatformNote>Lassen Sie Meron auf iPhone und iPad geöffnet, während es Einladungen über Ihr E-Mail-Konto sendet.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Einem Kalender per Link folgen
+
+Wenn Ihre Schule einen Kalender veröffentlicht, können Sie die Schultermine neben Ihren Besprechungen sehen. Öffnen Sie **Einstellungen → Kalender & Aufgaben → Kalender abonnieren** und fügen Sie den `https://`- oder `webcal://`-Link der Schule ein.
+
+[Abonnierte Kalender](/docs/calendars-contacts#subscribe) sind schreibgeschützt. Meron sucht standardmäßig stündlich nach Änderungen. Verlegt die Schule ein Konzert, erscheint das neue Datum automatisch.
+
+</PostSection>
+
+<PostSection>
+
+## Von Ihrer gewohnten Adresse senden
+
+Angenommen, Sie verschicken Projekt-Updates über einen Alias Ihres Studio-Kontos und möchten, dass Antworten in einem gemeinsamen Postfach landen. Öffnen Sie in den **Einstellungen** das Studio-Konto und gehen Sie zu [Standardadressen](/docs/writing-mail#default-addresses). Wählen Sie unter **Von** den Alias aus und geben Sie unter **Antwort an** das gemeinsame Postfach ein.
+
+Für neue Nachrichten und Weiterleitungen ist dann der Alias voreingestellt. Beim Antworten verwendet Meron weiterhin die Adresse, an die die Nachricht ging. Sie können auch ein Standardformat für Nachrichten festlegen und jeder Nachricht aus diesem Konto, auch Antworten, Empfänger unter **Cc** oder **Bcc** hinzufügen.
+
+</PostSection>
+
+<PostSection>
+
+## Außerdem in 0.7.2
+
+- **Dem Absender antworten.** Mit **Allen antworten** beziehen Sie auch die Personen ein, die die ursprüngliche Nachricht in Kopie erhalten haben. Auf dem Desktop legen Sie die Vorgabe unter **Einstellungen → Verfassen → Standardantwort** fest.
+- **Einstellungen auf dem Desktop durchsuchen.** Suchen Sie zum Beispiel nach **Erster Tag der Woche**, um festzulegen, mit welchem Tag Ihr Kalender beginnt.
+- **Einer [E-Mail-Regel](/docs/mail-rules) einen Namen geben.** Wählen Sie **Beliebiger Teilnehmer**, um eine Adresse in „Von“, „An“, „Cc“ oder „Bcc“ mit einer einzigen Bedingung zu finden.
+- **[GNOME Online Accounts](/docs/add-account#gnome) verbinden.** Die Linux-Versionen als AppImage und Tarball können E-Mail-, Kalender- und Kontaktkonten verwenden, die Sie bereits in GNOME eingerichtet haben.
+- **Animierte Sticker abspielen**, und zwar in Chats von Telegram, Signal und Matrix auf Desktop und Mobilgeräten.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Meron 0.7.2 herunterladen"
+  text="Meron ist kostenlos und Open Source."
+  download="Meron herunterladen"
+  changelog="Changelog ansehen"
+  github="GitHub Releases"
+/>

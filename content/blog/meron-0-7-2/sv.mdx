@@ -1,0 +1,99 @@
+---
+slug: "meron-0-7-2"
+version: "0.7.2"
+title: "Med Meron 0.7.2 kan du bjuda in personer till kalenderhändelser"
+publishedAt: "2027-01-01"
+readingTime: "2 min läsning"
+summary: "Bjud in personer till en återkommande händelse och se vilka som kommer. Om ett möte flyttas kan gästerna svara för bara det datumet. Du kan också prenumerera på kalendrar via länk och ange standardadresser för varje e-postkonto."
+highlights:
+  - "Bjud in obligatoriska och valfria deltagare och se deras svar i händelsen"
+  - "Upprepa händelser på flera veckodagar och förhandsgranska datumen innan du sparar"
+  - "Prenumerera på en kalender med en iCalendar- eller webcal-länk"
+  - "Välj avsändaradress, svarsadress, kopia, dold kopia och meddelandeformat för varje konto"
+image: "/screenshots/blog/meron-072-invite.webp"
+releaseBadge: "Utgåva · v0.7.2"
+---
+
+<PostSection>
+
+## Vilka kommer på onsdag?
+
+Mira har tackat ja till hela serien av designgenomgångar. Nu måste mötet den 13 januari flyttas från kl. 10 till kl. 14. Kan hon fortfarande komma?
+
+I Meron 0.7.2 kan du skicka en uppdaterad inbjudan för bara den onsdagen. Miras ”ja” gäller fortfarande för alla andra datum.
+
+Skapa serien genom att lägga till en händelse, **Design review**, på dator, Android eller iOS. Skriv Miras namn under **Deltagare** och välj henne bland dina kontakter. Leo sitter gärna med när han har tid, så lägg till honom under **Valfria deltagare**.
+
+<BlogImage
+  src="/screenshots/blog/meron-072-invite.webp"
+  darkSrc="/screenshots/blog/meron-072-invite-dark.webp"
+  alt="Design review den 11 januari kl. 10 med Mira Chen som obligatorisk deltagare, Leo Park som valfri och demo2@mail.localhost som avsändare"
+  width={2560}
+  height={1600}
+/>
+
+För en händelse i enhetens lokala kalender väljer du ett e-postkonto under **Skicka inbjudningar från**. Om du använder Google Kalender eller en CalDAV-server som skickar inbjudningar sköter servern utskicket.
+
+</PostSection>
+
+<PostSection>
+
+## Två förmiddagar varannan vecka
+
+Teamet träffas på måndag och onsdag och tar sedan en veckas uppehåll. Välj **Anpassad…** i upprepningsmenyn, ställ in intervallet på **2 veckor** och markera båda dagarna. Kontrollera att förhandsvisningen visar 11 och 13 januari och sedan 25 och 27 januari.
+
+<BlogImage
+  src="/screenshots/blog/meron-072-repeat.webp"
+  darkSrc="/screenshots/blog/meron-072-repeat-dark.webp"
+  alt="Inställningar för anpassad upprepning med måndag och onsdag valda varannan vecka och en förhandsvisning av kommande datum"
+  width={2560}
+  height={1600}
+/>
+
+Spara händelsen för att [skicka inbjudningarna](/docs/calendars-contacts#invite-people). Öppna den igen för att se varje persons svar bredvid namnet.
+
+För att flytta genomgången den 13 januari öppnar du den, väljer **Redigera** och ändrar tiden till kl. 14. När Meron frågar vilka händelser du vill ändra väljer du **Den här händelsen**. Mira och Leo får en uppdatering om den eftermiddagen. Om du bara ändrar din egen påminnelse skickas ingen e-post.
+
+<PlatformNote>På iPhone och iPad behöver du ha Meron öppet medan inbjudningar skickas från ditt e-postkonto.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Följ en kalender via länk
+
+Om din skola publicerar en kalender kan du se terminsdatumen bredvid dina möten. Öppna **Inställningar → Kalendrar och uppgifter → Prenumerera på kalender** och klistra in skolans `https://`- eller `webcal://`-länk.
+
+[Kalendrar du prenumererar på](/docs/calendars-contacts#subscribe) är skrivskyddade. Meron söker efter ändringar varje timme som standard, så om skolan flyttar en konsert visas det nya datumet automatiskt.
+
+</PostSection>
+
+<PostSection>
+
+## Skicka från din vanliga adress
+
+Säg att du skickar projektnyheter från ett alias i kontot Studio och vill att svaren ska hamna i en delad inkorg. Öppna Studio-kontot i **Inställningar** och leta upp [Standardadresser](/docs/writing-mail#default-addresses). Välj aliaset under **Från** och ange den delade inkorgens adress under **Svara-till**.
+
+Nya och vidarebefordrade meddelanden utgår från aliaset. När du svarar använder Meron fortfarande adressen som meddelandet skickades till. Du kan också ange ett standardformat för meddelanden och lägga till mottagare under **Kopia** eller **Dold kopia** i varje meddelande du skickar från kontot, även svar.
+
+</PostSection>
+
+<PostSection>
+
+## Även i 0.7.2
+
+- **Svara avsändaren.** Använd **Svara alla** för att ta med personer som fick en kopia av det ursprungliga meddelandet. På dator väljer du standard under **Inställningar → Skrivfönster → Standardsvar**.
+- **Sök i inställningarna på dator.** Prova att söka efter **Veckans första dag** för att välja vilken dag kalendern börjar på.
+- **Namnge en [e-postregel](/docs/mail-rules).** Välj **Valfri deltagare** för att matcha en adress i Från, Till, Kopia eller Dold kopia med ett enda villkor.
+- **Anslut [GNOME Online Accounts](/docs/add-account#gnome).** AppImage- och tarball-versionerna för Linux kan använda konton för e-post, kalender och kontakter som du redan har konfigurerat i GNOME.
+- **Spela upp animerade klistermärken** i Telegram-, Signal- och Matrix-chattar på dator och mobil.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Skaffa Meron 0.7.2"
+  text="Meron är gratis och har öppen källkod."
+  download="Ladda ner Meron"
+  changelog="Visa ändringslogg"
+  github="GitHub Releases"
+/>

@@ -1,0 +1,99 @@
+---
+slug: "meron-0-7-2"
+version: "0.7.2"
+title: "A Meron 0.7.2-vel másokat is meghívhatsz a naptáreseményekre"
+publishedAt: "2027-01-01"
+readingTime: "2 perc olvasás"
+summary: "Hívj meg másokat egy ismétlődő eseményre, és nézd meg, ki jön el. Ha egy megbeszélés átkerül máskorra, a meghívottak csak arra az alkalomra is válaszolhatnak. Emellett linkkel is feliratkozhatsz naptárakra, és minden levelezőfiókhoz beállíthatsz alapértelmezett címeket."
+highlights:
+  - "Hívj meg kötelező és nem kötelező résztvevőket, és nézd meg a válaszaikat az eseménynél"
+  - "Ismételd az eseményeket a hét több napján, és mentés előtt ellenőrizd a dátumokat"
+  - "Iratkozz fel egy naptárra iCalendar- vagy webcal-linkkel"
+  - "Válassz feladócímet, válaszcímet, másolatot, titkos másolatot és üzenetformátumot minden fiókhoz"
+image: "/screenshots/blog/meron-072-invite.webp"
+releaseBadge: "Kiadás · v0.7.2"
+---
+
+<PostSection>
+
+## Ki jön el szerdán?
+
+Mira a teljes tervátnézés-sorozatra igent mondott. Most viszont a január 13-i megbeszélést délelőtt 10-ről délután 2-re kell áttenni. Így is el tud jönni?
+
+A Meron 0.7.2-ben csak arra a szerdára is küldhetsz frissített meghívót. Mira igenje az összes többi időpontra továbbra is érvényes.
+
+A sorozathoz hozz létre egy **Design review** eseményt asztali gépen, Androidon vagy iOS-en. Írd be Mira nevét a **Résztvevők** mezőbe, és válaszd ki őt a névjegyeid közül. Leo szívesen beül, amikor ráér, ezért őt a **Nem kötelező résztvevők** mezőben add hozzá.
+
+<BlogImage
+  src="/screenshots/blog/meron-072-invite.webp"
+  darkSrc="/screenshots/blog/meron-072-invite-dark.webp"
+  alt="A Design review január 11-én délelőtt 10-kor, Mira Chen kötelező, Leo Park nem kötelező résztvevőként, a feladó demo2@mail.localhost"
+  width={2560}
+  height={1600}
+/>
+
+Ha az esemény az eszközöd helyi naptárában van, válassz egy levelezőfiókot a **Meghívók küldése innen** beállításnál. Ha Google Naptárat vagy olyan CalDAV-kiszolgálót használsz, amely maga küldi a meghívókat, a kézbesítésről a kiszolgáló gondoskodik.
+
+</PostSection>
+
+<PostSection>
+
+## Két délelőtt minden második héten
+
+A csapat hétfőn és szerdán találkozik, aztán kihagy egy hetet. Az ismétlés menüjében válaszd az **Egyéni…** lehetőséget, állítsd az időközt **2 hétre**, és jelöld ki mindkét napot. Ellenőrizd, hogy az előnézetben január 11. és 13., majd január 25. és 27. szerepel-e.
+
+<BlogImage
+  src="/screenshots/blog/meron-072-repeat.webp"
+  darkSrc="/screenshots/blog/meron-072-repeat-dark.webp"
+  alt="Egyéni ismétlés beállításai kéthetente hétfővel és szerdával, valamint a következő dátumok előnézete"
+  width={2560}
+  height={1600}
+/>
+
+Mentsd az eseményt [a meghívók elküldéséhez](/docs/calendars-contacts#invite-people). Ha később újra megnyitod, mindenkinek a neve mellett látod a válaszát.
+
+A január 13-i átnézés áthelyezéséhez nyisd meg, válaszd a **Szerkesztés** lehetőséget, és állítsd az időpontot délután 2-re. Amikor a Meron megkérdezi, mely eseményeket módosítsa, válaszd az **Ez az esemény** lehetőséget. Mira és Leo frissítést kap arról a délutánról. Ha csak a saját emlékeztetődet módosítod, nem megy ki e-mail.
+
+<PlatformNote>iPhone-on és iPaden tartsd nyitva a Meront, amíg a levelezőfiókodból küldi a meghívókat.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Kövess egy naptárat linkkel
+
+Ha az iskolátok közzétesz egy naptárat, a tanév dátumait a megbeszéléseid mellett láthatod. Nyisd meg a **Beállítások → Naptárak és feladatok → Feliratkozás naptárra** lehetőséget, és illeszd be az iskola `https://` vagy `webcal://` linkjét.
+
+A [feliratkozással hozzáadott naptárak](/docs/calendars-contacts#subscribe) csak olvashatók. A Meron alapesetben óránként keres változásokat, így ha az iskola máskorra tesz egy koncertet, az új dátum magától megjelenik.
+
+</PostSection>
+
+<PostSection>
+
+## Küldj a megszokott címedről
+
+Tegyük fel, hogy a projekthíreket a Studio-fiók egyik aliasáról küldöd, a válaszokat pedig egy közös postafiókba várod. A **Beállításokban** nyisd meg a Studio-fiókot, és keresd meg az [Alapértelmezett címek](/docs/writing-mail#default-addresses) részt. A **Feladó** mezőben válaszd ki az aliast, a **Válaszcím** mezőbe pedig írd be a közös postafiók címét.
+
+Az új és a továbbított levelek az aliasról indulnak. Válaszkor a Meron továbbra is azt a címet használja, amelyre az üzenet érkezett. Alapértelmezett üzenetformátumot is beállíthatsz, és a **Másolatot kap** vagy a **Titkos másolatot kap** mezőben címzetteket adhatsz minden levélhez, amelyet abból a fiókból küldesz, a válaszokhoz is.
+
+</PostSection>
+
+<PostSection>
+
+## További újdonságok a 0.7.2-ben
+
+- **Válasz a feladónak.** A **Válasz mindenkinek** lehetőséggel azok is megkapják a választ, akik az eredeti levélből másolatot kaptak. Asztali gépen a **Beállítások → Levélszerkesztő → Alapértelmezett válasz** résznél választhatod ki az alapbeállítást.
+- **Keresés a beállításokban asztali gépen.** Keress rá például erre: **A hét első napja**, és válaszd ki, melyik nappal kezdődjön a naptárad.
+- **Nevezd el a [levelezési szabályokat](/docs/mail-rules).** A **Bármely résztvevő** lehetőséggel egyetlen feltétellel kereshetsz egy címet a feladó, a címzett, a másolat és a titkos másolat mezőjében.
+- **[GNOME Online Accounts](/docs/add-account#gnome) összekapcsolása.** A Linuxra készült AppImage- és tarball-változat használni tudja a GNOME-ban már beállított levelező-, naptár- és névjegyfiókjaidat.
+- **Animált matricák lejátszása** a Telegram-, Signal- és Matrix-csevegésekben, asztali gépen és mobilon is.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Szerezd be a Meron 0.7.2-et"
+  text="A Meron ingyenes és nyílt forráskódú."
+  download="Meron letöltése"
+  changelog="Változásnapló megtekintése"
+  github="GitHub-kiadások"
+/>

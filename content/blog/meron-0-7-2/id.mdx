@@ -1,0 +1,99 @@
+---
+slug: "meron-0-7-2"
+version: "0.7.2"
+title: "Meron 0.7.2 memungkinkan Anda mengundang orang ke acara kalender"
+publishedAt: "2027-01-01"
+readingTime: "2 mnt waktu baca"
+summary: "Undang orang ke acara berulang dan lihat siapa yang akan datang. Jika satu rapat berpindah waktu, tamu dapat menjawab untuk tanggal itu saja. Anda juga dapat berlangganan kalender lewat tautan dan mengatur alamat default untuk setiap akun email."
+highlights:
+  - "Undang peserta wajib dan opsional, lalu lihat jawaban mereka di acara"
+  - "Ulangi acara pada beberapa hari dalam seminggu dan pratinjau tanggalnya sebelum menyimpan"
+  - "Berlangganan kalender dengan tautan iCalendar atau webcal"
+  - "Pilih alamat pengirim, Balas ke, Cc, Bcc, dan format pesan untuk setiap akun"
+image: "/screenshots/blog/meron-072-invite.webp"
+releaseBadge: "Rilis · v0.7.2"
+---
+
+<PostSection>
+
+## Siapa yang datang hari Rabu?
+
+Mira sudah menyanggupi seluruh rangkaian tinjauan desain. Sekarang pertemuan 13 Januari harus dipindah dari pukul 10.00 ke pukul 14.00. Apakah ia masih bisa datang?
+
+Di Meron 0.7.2, Anda dapat mengirim undangan yang diperbarui untuk hari Rabu itu saja. Jawaban “ya” dari Mira tetap berlaku untuk semua tanggal lainnya.
+
+Untuk menyiapkan rangkaiannya, buat acara **Design review** di desktop, Android, atau iOS. Ketik nama Mira di bawah **Peserta** dan pilih dari kontak Anda. Leo suka ikut menyimak saat senggang, jadi tambahkan ia di bawah **Peserta opsional**.
+
+<BlogImage
+  src="/screenshots/blog/meron-072-invite.webp"
+  darkSrc="/screenshots/blog/meron-072-invite-dark.webp"
+  alt="Design review pada 11 Januari pukul 10.00 dengan Mira Chen sebagai peserta wajib, Leo Park opsional, dan demo2@mail.localhost sebagai pengirim"
+  width={2560}
+  height={1600}
+/>
+
+Untuk acara di kalender lokal perangkat Anda, pilih akun email di **Kirim undangan dari**. Jika Anda menggunakan Google Kalender atau server CalDAV yang mengirim undangan, server itulah yang mengurus pengirimannya.
+
+</PostSection>
+
+<PostSection>
+
+## Dua pagi setiap dua minggu
+
+Tim bertemu pada hari Senin dan Rabu, lalu libur seminggu. Pilih **Kustom…** di menu pengulangan, atur intervalnya ke **2 minggu**, dan pilih kedua hari itu. Pastikan pratinjau menampilkan 11 dan 13 Januari, lalu 25 dan 27 Januari.
+
+<BlogImage
+  src="/screenshots/blog/meron-072-repeat.webp"
+  darkSrc="/screenshots/blog/meron-072-repeat-dark.webp"
+  alt="Pengaturan pengulangan kustom dengan Senin dan Rabu dipilih setiap dua minggu serta pratinjau tanggal mendatang"
+  width={2560}
+  height={1600}
+/>
+
+Simpan acara untuk [mengirim undangan](/docs/calendars-contacts#invite-people). Buka lagi untuk melihat jawaban setiap orang di samping namanya.
+
+Untuk memindahkan tinjauan 13 Januari, buka acaranya, pilih **Edit**, dan ubah waktunya ke pukul 14.00. Saat Meron menanyakan acara mana yang akan diubah, pilih **Acara ini**. Mira dan Leo menerima pembaruan untuk siang itu. Jika Anda hanya mengubah pengingat Anda sendiri, tidak ada email yang dikirim.
+
+<PlatformNote>Di iPhone dan iPad, biarkan Meron terbuka selama mengirim undangan dari akun email Anda.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Ikuti kalender lewat tautan
+
+Jika sekolah Anda menerbitkan kalender, Anda dapat melihat jadwal sekolah di samping rapat Anda. Buka **Pengaturan → Kalender & tugas → Berlangganan kalender** dan tempelkan tautan `https://` atau `webcal://` dari sekolah.
+
+[Kalender langganan](/docs/calendars-contacts#subscribe) bersifat hanya baca. Secara default Meron memeriksa perubahan setiap jam, jadi jika sekolah menjadwalkan ulang konser, tanggal barunya muncul secara otomatis.
+
+</PostSection>
+
+<PostSection>
+
+## Kirim dari alamat yang biasa Anda pakai
+
+Misalnya Anda mengirim kabar proyek dari alias Studio dan ingin balasannya masuk ke kotak masuk bersama. Di **Pengaturan**, buka akun Studio dan cari [Alamat default](/docs/writing-mail#default-addresses). Pilih alias di bawah **Dari** dan masukkan alamat kotak masuk bersama di bawah **Balas ke**.
+
+Pesan baru dan pesan terusan dimulai dari alias itu. Saat Anda membalas, Meron tetap menggunakan alamat tujuan pesan tersebut. Anda juga dapat mengatur format pesan default dan menambahkan penerima **Cc** atau **Bcc** ke setiap pesan yang dikirim dari akun itu, termasuk balasan.
+
+</PostSection>
+
+<PostSection>
+
+## Juga di 0.7.2
+
+- **Balas ke pengirim.** Gunakan **Balas semua** untuk menyertakan orang yang mendapat salinan pesan aslinya. Di desktop, pilih default Anda di **Pengaturan → Penulis pesan → Balasan default**.
+- **Cari di Pengaturan pada desktop.** Coba cari **Hari pertama dalam seminggu** untuk memilih hari awal kalender Anda.
+- **Beri nama [aturan email](/docs/mail-rules).** Pilih **Peserta mana pun** untuk mencocokkan alamat di Dari, Kepada, Cc, atau Bcc dengan satu syarat.
+- **Hubungkan [GNOME Online Accounts](/docs/add-account#gnome).** Versi AppImage dan tarball untuk Linux dapat menggunakan akun email, kalender, dan kontak yang sudah Anda siapkan di GNOME.
+- **Putar stiker animasi** di obrolan Telegram, Signal, dan Matrix, baik di desktop maupun seluler.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Dapatkan Meron 0.7.2"
+  text="Meron gratis dan bersumber terbuka."
+  download="Unduh Meron"
+  changelog="Lihat catatan perubahan"
+  github="Rilis GitHub"
+/>

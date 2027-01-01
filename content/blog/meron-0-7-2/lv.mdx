@@ -1,0 +1,99 @@
+---
+slug: "meron-0-7-2"
+version: "0.7.2"
+title: "Meron 0.7.2 ļauj ielūgt cilvēkus uz kalendāra notikumiem"
+publishedAt: "2027-01-01"
+readingTime: "2 min lasīšanai"
+summary: "Ielūdziet cilvēkus uz notikumu, kas atkārtojas, un uzziniet, kas ieradīsies. Ja viena tikšanās tiek pārcelta, viesi var atbildēt tikai par šo datumu. Varat arī abonēt kalendārus ar saiti un iestatīt noklusējuma adreses katram pasta kontam."
+highlights:
+  - "Ielūdziet obligātos un neobligātos dalībniekus un skatiet viņu atbildes notikumā"
+  - "Atkārtojiet notikumus vairākās nedēļas dienās un pirms saglabāšanas pārbaudiet datumus priekšskatījumā"
+  - "Abonējiet kalendāru ar iCalendar vai webcal saiti"
+  - "Izvēlieties sūtītāja adresi, atbildes adresi, kopiju, slēpto kopiju un ziņojuma formātu katram kontam"
+image: "/screenshots/blog/meron-072-invite.webp"
+releaseBadge: "Laidiens · v0.7.2"
+---
+
+<PostSection>
+
+## Kas nāks trešdien?
+
+Mira piekrita visai dizaina apskatu sērijai. Tagad 13. janvāra tikšanās jāpārceļ no plkst. 10 uz plkst. 14. Vai viņa joprojām var ierasties?
+
+Programmā Meron 0.7.2 varat nosūtīt atjauninātu ielūgumu tikai par šo trešdienu. Miras “jā” paliek spēkā visiem pārējiem datumiem.
+
+Lai izveidotu sēriju, datorā, Android vai iOS ierīcē izveidojiet notikumu **Design review**. Laukā **Dalībnieki** ierakstiet Miras vārdu un izvēlieties viņu no kontaktiem. Leo labprāt piedalās, kad ir brīvs, tāpēc pievienojiet viņu laukā **Neobligātie dalībnieki**.
+
+<BlogImage
+  src="/screenshots/blog/meron-072-invite.webp"
+  darkSrc="/screenshots/blog/meron-072-invite-dark.webp"
+  alt="Design review 11. janvārī plkst. 10: Mira Chen ir obligātā dalībniece, Leo Park ir neobligāts dalībnieks, sūtītājs ir demo2@mail.localhost"
+  width={2560}
+  height={1600}
+/>
+
+Ja notikums ir ierīces lokālajā kalendārā, iestatījumā **Sūtīt ielūgumus no** izvēlieties pasta kontu. Ja izmantojat Google kalendāru vai CalDAV serveri, kas sūta ielūgumus, par nosūtīšanu parūpējas serveris.
+
+</PostSection>
+
+<PostSection>
+
+## Divi rīti katru otro nedēļu
+
+Komanda tiekas pirmdien un trešdien, pēc tam nedēļu izlaiž. Atkārtošanas izvēlnē izvēlieties **Pielāgots…**, iestatiet intervālu **2 nedēļas** un atlasiet abas dienas. Pārbaudiet, vai priekšskatījumā redzams 11. un 13. janvāris un pēc tam 25. un 27. janvāris.
+
+<BlogImage
+  src="/screenshots/blog/meron-072-repeat.webp"
+  darkSrc="/screenshots/blog/meron-072-repeat-dark.webp"
+  alt="Pielāgotas atkārtošanas iestatījumi ar atlasītu pirmdienu un trešdienu ik pēc divām nedēļām un nākamo datumu priekšskatījumu"
+  width={2560}
+  height={1600}
+/>
+
+Saglabājiet notikumu, lai [nosūtītu ielūgumus](/docs/calendars-contacts#invite-people). Atveriet to vēlreiz, lai pie katra vārda redzētu šī cilvēka atbildi.
+
+Lai pārceltu 13. janvāra apskatu, atveriet to, izvēlieties **Rediģēt** un nomainiet laiku uz plkst. 14. Kad Meron jautā, kurus notikumus mainīt, izvēlieties **Šis notikums**. Mira un Leo saņem atjauninājumu par šo pēcpusdienu. Ja maināt tikai savu atgādinājumu, neviena vēstule netiek nosūtīta.
+
+<PlatformNote>iPhone un iPad ierīcēs turiet Meron atvērtu, kamēr tas sūta ielūgumus no jūsu pasta konta.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Sekojiet kalendāram ar saiti
+
+Ja jūsu skola publicē kalendāru, mācību gada datumus varat redzēt līdzās savām sapulcēm. Atveriet **Iestatījumi → Kalendāri un uzdevumi → Abonēt kalendāru** un ielīmējiet skolas `https://` vai `webcal://` saiti.
+
+[Abonētie kalendāri](/docs/calendars-contacts#subscribe) ir tikai lasāmi. Pēc noklusējuma Meron pārbauda izmaiņas katru stundu, tāpēc, ja skola pārceļ koncertu, jaunais datums parādās automātiski.
+
+</PostSection>
+
+<PostSection>
+
+## Sūtiet no savas ierastās adreses
+
+Pieņemsim, ka projektu jaunumus sūtāt no Studio konta aizstājadreses un vēlaties, lai atbildes nonāktu kopīgā pastkastē. Sadaļā **Iestatījumi** atveriet Studio kontu un atrodiet [Noklusējuma adreses](/docs/writing-mail#default-addresses). Laukā **No** izvēlieties aizstājadresi un laukā **Atbildēt uz** ievadiet kopīgās pastkastes adresi.
+
+Jauni un pārsūtīti ziņojumi sākas ar aizstājadresi. Atbildot Meron joprojām izmanto adresi, uz kuru ziņojums tika nosūtīts. Varat arī iestatīt noklusējuma ziņojuma formātu un pievienot adresātus laukā **Kopija** vai **Slēptā kopija** katram ziņojumam, ko sūtāt no šī konta, arī atbildēm.
+
+</PostSection>
+
+<PostSection>
+
+## Vēl versijā 0.7.2
+
+- **Atbildiet sūtītājam.** Lai iekļautu cilvēkus, kuri saņēma sākotnējā ziņojuma kopiju, izmantojiet **Atbildēt visiem**. Datorā noklusējumu izvēlieties sadaļā **Iestatījumi → Rakstītājs → Noklusējuma atbilde**.
+- **Meklējiet iestatījumos datorā.** Pamēģiniet meklēt **Nedēļas pirmā diena**, lai izvēlētos, ar kuru dienu sākas jūsu kalendārs.
+- **Piešķiriet nosaukumu [pasta kārtulai](/docs/mail-rules).** Izvēlieties **Jebkurš dalībnieks**, lai ar vienu nosacījumu atrastu adresi sūtītāja, adresāta, kopijas vai slēptās kopijas laukā.
+- **Pievienojiet [GNOME Online Accounts](/docs/add-account#gnome).** Linux AppImage un tar arhīva versijas var izmantot pasta, kalendāra un kontaktu kontus, ko jau esat iestatījis GNOME vidē.
+- **Atskaņojiet animētas uzlīmes** Telegram, Signal un Matrix tērzēšanā datorā un mobilajās ierīcēs.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Iegūstiet Meron 0.7.2"
+  text="Meron ir bezmaksas un atvērtā koda programma."
+  download="Lejupielādēt Meron"
+  changelog="Skatīt izmaiņu žurnālu"
+  github="GitHub laidieni"
+/>

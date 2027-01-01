@@ -43,6 +43,63 @@ Alcuni calendari condivisi sono di sola lettura. Puoi vederne gli eventi in Mero
 
 </PostSection>
 
+<PostSection id="subscribe">
+
+## Iscriviti a un calendario pubblico
+
+Festività, periodi scolastici, partite e altri calendari pubblicati hanno spesso un indirizzo a cui puoi iscriverti, senza bisogno di un account. Google Calendar e altri servizi offrono un indirizzo privato di questo tipo anche per i tuoi calendari.
+
+1. Apri **Impostazioni → Calendari e attività** e scegli **Iscriviti a un calendario**.
+2. Incolla l’indirizzo del calendario. Inizia con `https://` o `webcal://` e spesso termina con `.ics`.
+3. Se vuoi, dagli un nome, poi scegli **Iscriviti**.
+
+Un calendario a cui sei iscritto è di sola lettura. Meron controlla ogni ora se ci sono modifiche. Per cambiare la frequenza, il nome o il colore, apri il calendario sotto **Account**. Scegli **Annulla iscrizione** per rimuoverlo.
+
+Chiunque abbia un indirizzo privato può leggere il calendario, quindi non condividerlo.
+
+</PostSection>
+
+<PostSection id="event-details">
+
+## Leggi un evento
+
+Fai clic su un evento nel calendario, o toccalo, per vederne i dettagli: quando e dove si svolge, come si ripete, gli avvisi, le note e chi è invitato. I link alle riunioni nel luogo e nelle note si aprono nel browser.
+
+Per modificare l’evento, scegli **Modifica**. Gli eventi di un calendario di sola lettura non hanno questo pulsante. Di un invito puoi modificare solo le note, gli avvisi e il calendario in cui si trova.
+
+</PostSection>
+
+<PostSection id="default-calendar">
+
+## Scegli dove vanno i nuovi eventi
+
+Apri **Impostazioni → Calendari e attività** e scegli un **Calendario predefinito**. I nuovi eventi vengono creati lì, e puoi comunque scegliere un altro calendario per ogni evento. Con **Ultimo calendario usato**, un nuovo evento viene creato nel calendario a cui ne hai aggiunto uno l’ultima volta.
+
+Se il calendario predefinito viene rimosso o diventa di sola lettura, Meron ti chiede di scegliere un calendario prima di poter salvare un nuovo evento. L’opzione compare dopo che hai collegato un calendario modificabile e vale solo per il dispositivo su cui la cambi.
+
+</PostSection>
+
+<PostSection id="invite-people">
+
+## Invita persone a un evento
+
+Quando aggiungi o modifichi un evento, scrivi nomi o indirizzi sotto **Partecipanti**. Meron suggerisce persone dai tuoi contatti. Chi non è tenuto a partecipare va sotto **Partecipanti facoltativi**.
+
+Quando salvi l’evento, gli inviti vengono inviati. Se in seguito modifichi l’evento, i partecipanti ricevono un aggiornamento; se lo elimini o rimuovi qualcuno, le persone interessate ricevono un annullamento. Se cambi solo gli avvisi, nessuno viene informato.
+
+La riga sotto i partecipanti mostra chi invia i messaggi:
+
+- **Il server del tuo calendario**, per Google e per i server CalDAV che inviano gli inviti da soli.
+- **Il tuo account di posta**, per gli altri calendari e per quello sul tuo dispositivo. Se hai più account, scegline uno sotto **Invia gli inviti da** la prima volta che inviti qualcuno. Serve almeno un account di posta collegato.
+
+I partecipanti sono invitati a tutte le date di un evento ricorrente. Se modifichi o elimini una sola data, vengono informati solo di quella, e se l’orario è nuovo viene chiesto loro di rispondere di nuovo per quella data.
+
+Per vedere chi partecipa, apri l’evento: la risposta di ogni partecipante è accanto al suo nome. Quando è Meron a inviare gli inviti, legge le risposte dai messaggi che ricevi nella tua posta, quindi compaiono dopo che il messaggio di risposta è stato scaricato. Se cambi l’orario dell’evento o il modo in cui si ripete, viene chiesto a tutti di rispondere di nuovo. Chi risponde da un indirizzo diverso da quello che hai invitato continua a risultare senza risposta.
+
+Su iPhone e iPad, gli inviti inviati dal tuo account di posta partono mentre Meron è aperto.
+
+</PostSection>
+
 <PostSection>
 
 ## Scegli dove vanno gli inviti
@@ -52,6 +109,21 @@ Quando accetti un invito, Meron aggiunge l’evento al calendario indicato in **
 Per vedere gli inviti nel calendario prima di rispondere, attiva **Aggiungi automaticamente gli inviti al calendario**. L’organizzatore non viene informato finché non rispondi.
 
 Per gli avvisi, vedi [Promemoria di calendario e attività](/docs/reminders).
+
+</PostSection>
+
+<PostSection id="local-calendar">
+
+## Disattiva il calendario su questo dispositivo
+
+Se usi solo calendari sincronizzati, puoi nascondere quello che si trova sul tuo dispositivo. Apri **Impostazioni → Calendari e attività** e disattiva **Usa il calendario su questo dispositivo**. L’opzione compare dopo che hai collegato un calendario modificabile.
+
+- I suoi eventi vengono conservati, ma non li vedrai e non ne riceverai gli avvisi finché non lo riattivi.
+- I nuovi eventi e gli inviti che accetti vanno in un calendario sincronizzato.
+
+Alcuni inviti restano sul tuo dispositivo e compaiono comunque nel calendario: quelli a cui non hai ancora risposto, quelli crittografati e le singole date di un evento ricorrente.
+
+Questa impostazione vale solo per il dispositivo su cui la cambi.
 
 </PostSection>
 
@@ -67,13 +139,28 @@ Per un account Gmail, Meron apre la pagina di accesso di Google per permetterti 
 
 </PostSection>
 
+<PostSection id="gnome">
+
+## Usa un account delle impostazioni di GNOME
+
+Su Linux, Meron può collegare un account Nextcloud o WebDAV che hai già aggiunto in **Impostazioni → Account online** di GNOME. Calendari e contatti si collegano separatamente:
+
+- **Calendari:** apri **Impostazioni → Calendari e attività**.
+- **Contatti:** apri **Gestisci rubriche…**.
+
+Sotto **GNOME Online Accounts**, scegli **Configura** accanto all’account. Lascia vuota la password per usare quella di GNOME, poi scegli **Connetti**.
+
+Meron salva una propria copia della password, quindi se in seguito la cambi in GNOME devi cambiarla anche in Meron. Il Flatpak e lo snap non possono vedere gli account di GNOME.
+
+</PostSection>
+
 <PostSection id="files">
 
 ## Trasferisci eventi e contatti con i file
 
 Puoi trasferire i dati anche senza collegare un account:
 
-- **Calendari:** nel calendario, scegli **Importa .ics…** o **Esporta calendario…**.
+- **Calendari:** nel calendario, scegli **Importa .ics…** o **Esporta calendario…**. Puoi importare nel calendario sul tuo dispositivo o in uno sincronizzato. Gli eventi importati in un calendario sincronizzato vengono aggiunti senza gli invitati, quindi nessuno riceve un invito.
 - **Contatti:** in **Gestisci rubriche…**, scegli **Importa vCard…** o **Esporta vCard…** sotto **Rubrica locale**. I contatti senza indirizzo e-mail vengono saltati.
 
 </PostSection>

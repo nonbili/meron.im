@@ -43,6 +43,63 @@ Vissa delade kalendrar är skrivskyddade. Du kan se händelserna i Meron men int
 
 </PostSection>
 
+<PostSection id="subscribe">
+
+## Prenumerera på en offentlig kalender
+
+Helgdagar, skolterminer, matchscheman och andra publicerade kalendrar har ofta en adress som du kan prenumerera på, utan att du behöver något konto. Google Kalender och andra tjänster ger även dina egna kalendrar en sådan adress, som är privat.
+
+1. Öppna **Inställningar → Kalendrar och uppgifter** och välj **Prenumerera på kalender**.
+2. Klistra in kalenderns adress. Den börjar med `https://` eller `webcal://` och slutar ofta på `.ics`.
+3. Ge den ett namn om du vill och välj **Prenumerera**.
+
+En kalender som du prenumererar på är skrivskyddad. Meron kontrollerar varje timme om den har ändrats. För att ändra det, eller kalenderns namn eller färg, öppnar du kalendern under **Konton**. Välj **Avsluta prenumeration** för att ta bort den.
+
+Alla som har en privat adress kan läsa kalendern, så dela den inte.
+
+</PostSection>
+
+<PostSection id="event-details">
+
+## Visa en händelse
+
+Klicka eller tryck på en händelse i kalendern för att se detaljerna: när och var den är, hur den upprepas, dess påminnelser, dess anteckningar och vilka som är inbjudna. Möteslänkar i platsen och anteckningarna öppnas i webbläsaren.
+
+För att ändra händelsen väljer du **Redigera**. Händelser i en skrivskyddad kalender har inte den knappen. För en inbjudan kan du bara ändra anteckningarna, påminnelserna och vilken kalender den ligger i.
+
+</PostSection>
+
+<PostSection id="default-calendar">
+
+## Välj var nya händelser hamnar
+
+Öppna **Inställningar → Kalendrar och uppgifter** och välj en **Standardkalender**. Nya händelser hamnar i den från början, och du kan fortfarande välja en annan kalender för varje händelse. Med **Senast använda kalender** hamnar en ny händelse i den kalender som du senast lade till en händelse i.
+
+Om din standardkalender tas bort eller blir skrivskyddad ber Meron dig att välja en kalender innan du kan spara en ny händelse. Alternativet visas när du har anslutit en kalender som du kan redigera, och gäller bara den enhet du ändrar det på.
+
+</PostSection>
+
+<PostSection id="invite-people">
+
+## Bjud in personer till en händelse
+
+När du lägger till eller redigerar en händelse skriver du namn eller adresser under **Deltagare**. Meron föreslår personer från dina kontakter. Den som inte måste komma lägger du under **Valfria deltagare**.
+
+När du sparar händelsen skickas inbjudningarna. Om du ändrar händelsen senare får deltagarna en uppdatering, och om du raderar den eller tar bort någon får de en avbokning. Om du bara ändrar påminnelserna meddelas ingen.
+
+Raden under deltagarna visar vem som skickar e-posten:
+
+- **Kalenderns server**, för Google och för CalDAV-servrar som själva skickar inbjudningar.
+- **Ditt e-postkonto**, för andra kalendrar och kalendern på din enhet. Om du har flera konton väljer du ett under **Skicka inbjudningar från** första gången du bjuder in någon. Du behöver ha minst ett e-postkonto anslutet.
+
+Deltagare bjuds in till alla datum för en återkommande händelse. Om du ändrar eller raderar ett enskilt datum får de bara besked om det datumet, och vid en ny tid får de frågan om det datumet igen.
+
+För att se vilka som kommer öppnar du händelsen: varje deltagares svar står bredvid namnet. När det är Meron som skickar inbjudningarna läser Meron av svaren i din e-post, så de visas när svarsmeddelandet har laddats ner. Om du ändrar händelsens tid eller hur den upprepas tillfrågas alla igen. Den som svarar från en annan adress än den du bjöd in står kvar som obesvarad.
+
+På iPhone och iPad skickas inbjudningar från ditt e-postkonto medan Meron är öppet.
+
+</PostSection>
+
 <PostSection>
 
 ## Välj var inbjudningar hamnar
@@ -52,6 +109,21 @@ När du accepterar en inbjudan lägger Meron till händelsen i kalendern under *
 Om du vill se inbjudningar i kalendern innan du svarar slår du på **Lägg till inbjudningar i kalendern automatiskt**. Arrangören får inte veta något förrän du svarar.
 
 Läs om påminnelser i [Påminnelser för kalender och uppgifter](/docs/reminders).
+
+</PostSection>
+
+<PostSection id="local-calendar">
+
+## Stäng av kalendern på den här enheten
+
+Om du bara använder synkroniserade kalendrar kan du dölja den som finns på din enhet. Öppna **Inställningar → Kalendrar och uppgifter** och stäng av **Använd kalendern på den här enheten**. Alternativet visas när du har anslutit en kalender som du kan redigera.
+
+- Händelserna sparas, men du ser dem inte och får inga påminnelser om dem förrän du slår på kalendern igen.
+- Nya händelser och de inbjudningar du accepterar hamnar i en synkroniserad kalender.
+
+Vissa inbjudningar stannar på din enhet och visas fortfarande i kalendern: de du inte har svarat på än, krypterade inbjudningar och enskilda datum för en återkommande händelse.
+
+Inställningen gäller bara den enhet du ändrar den på.
 
 </PostSection>
 
@@ -67,13 +139,28 @@ För ett Gmail-konto öppnar Meron Googles inloggningssida så att du kan anslut
 
 </PostSection>
 
+<PostSection id="gnome">
+
+## Använd ett konto från GNOME-inställningarna
+
+På Linux kan Meron ansluta ett Nextcloud- eller WebDAV-konto som du redan har lagt till under **Inställningar → Nätkonton** i GNOME. Kalendrar och kontakter ansluts var för sig:
+
+- **Kalendrar:** öppna **Inställningar → Kalendrar och uppgifter**.
+- **Kontakter:** öppna **Hantera adressböcker…**.
+
+Under **GNOME Online Accounts** väljer du **Konfigurera** bredvid kontot. Lämna lösenordet tomt för att använda det i GNOME och välj sedan **Anslut**.
+
+Meron sparar en egen kopia av lösenordet, så om du ändrar det i GNOME senare måste du ändra det i Meron också. Flatpak- och snap-versionerna kan inte se kontona i GNOME.
+
+</PostSection>
+
 <PostSection id="files">
 
 ## Flytta händelser och kontakter med filer
 
 Du kan också flytta data utan att ansluta ett konto:
 
-- **Kalendrar:** i kalendern väljer du **Importera .ics…** eller **Exportera kalender…**.
+- **Kalendrar:** i kalendern väljer du **Importera .ics…** eller **Exportera kalender…**. Du kan importera till kalendern på din enhet eller till en synkroniserad kalender. Händelser som importeras till en synkroniserad kalender tas in utan sina gäster, så att ingen får en inbjudan.
 - **Kontakter:** i **Hantera adressböcker…** väljer du **Importera vCard…** eller **Exportera vCard…** under **Lokal adressbok**. Kontakter utan e-postadress hoppas över.
 
 </PostSection>

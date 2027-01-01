@@ -13,7 +13,7 @@ Las reglas se ejecutan en tu dispositivo mientras Meron sincroniza el correo. Es
 
 ## Crear una regla
 
-1. Abre **Ajustes → Reglas** y elige **Añadir regla**.
+1. Abre **Ajustes → Reglas** y elige **Añadir regla**. Ponle un **Nombre** si quieres, como el de un proyecto o un cliente. La lista de reglas muestra el nombre encima de las condiciones y acciones de la regla.
 2. En **Ejecutar en**, elige **Correo que recibo** o **Correo que envío**. Usa **Se aplica a** para limitar la regla a cuentas concretas.
 3. En **Cuando el correo nuevo coincida con**, usa **Añadir condición** para elegir a qué mensajes se aplica la regla. Si añades varias condiciones, usa **Coincidir** para elegir si deben cumplirse todas o cualquiera de ellas.
 4. Para el correo entrante, usa **Cuándo ejecutar** para elegir el momento.
@@ -57,11 +57,11 @@ Meron comprueba el correo ya almacenado en este dispositivo. En una regla de cor
 
 Cada condición comprueba una parte del mensaje. Con varias condiciones, elige **Todas las condiciones** para exigir que se cumplan todas las filas o **Cualquier condición** para que baste con una. Si dejas las condiciones vacías, coincidirán todos los mensajes dentro del alcance de la regla.
 
-- **De**, **Para**, **Asunto**, **Cuerpo**, **Asunto o cuerpo** y **Nombre del adjunto** admiten **contiene**, **no contiene**, **coincide con el patrón** y **no coincide con el patrón**. **De** comprueba el nombre y la dirección del remitente. **Para** comprueba tanto Para como Cc.
+- **De**, **Para**, **Cualquier participante**, **Asunto**, **Cuerpo**, **Asunto o cuerpo** y **Nombre del adjunto** admiten **contiene**, **no contiene**, **coincide con el patrón** y **no coincide con el patrón**. **De** comprueba el nombre y la dirección del remitente. **Para** comprueba tanto Para como Cc, pero no Cco. **Cualquier participante** comprueba De, Para, Cc y Cco a la vez, así que una sola fila abarca a todas las personas de un mensaje. Normalmente, Cco solo se ve en el correo que has enviado y, en el correo más antiguo, Meron solo lo comprueba una vez descargado el mensaje.
 - **Etiqueta** y **Carpeta** te permiten elegir una etiqueta o carpeta existente y compararla con **es** o **no es**.
 - **Con adjunto**, **No leídos** y **Destacados** aceptan **Sí** o **No**.
 
-En **De**, **Para**, **Asunto** y **Nombre del adjunto**, separa los valores con comas para coincidir con cualquiera de ellos. Por ejemplo, **Asunto** **contiene** `Invoice,Receipt` coincide con un asunto que contenga cualquiera de las dos palabras.
+En **De**, **Para**, **Cualquier participante**, **Asunto** y **Nombre del adjunto**, separa los valores con comas para coincidir con cualquiera de ellos. Por ejemplo, **Asunto** **contiene** `Invoice,Receipt` coincide con un asunto que contenga cualquiera de las dos palabras, y **no contiene** con el mismo valor coincide con un asunto que no contenga ninguna de las dos. Esto se cumple tanto si **Coincidir** está en **Todas las condiciones** como en **Cualquier condición**, ya que esa opción solo decide cómo se combinan condiciones distintas. En **De**, **Para** y **Cualquier participante**, si introduces un destinatario como `Lee, Ann <ann@client.example>`, se conserva solo la dirección.
 
 Para etiquetar correo usando lógica AND/OR anidada como `(A AND B) OR (C AND D)`, crea una regla por grupo. Configura **Coincidir** en **Todas las condiciones** en ambas reglas y usa las mismas cuentas, momento de ejecución y etiqueta. Por ejemplo, aplica **Receipts** a los mensajes de `billing@studio.example` que tengan un adjunto, o a los mensajes de `orders@shop.example` con `Receipt` en el asunto.
 
@@ -71,7 +71,7 @@ Las reglas de correo recibido pueden actuar sobre el correo que llega a cualquie
 
 ### Patrones y opciones de texto
 
-**coincide con el patrón** y **no coincide con el patrón** tratan todo el valor como una única expresión regular sin distinción entre mayúsculas y minúsculas. Por ejemplo, `^order #\d{5}` coincide con un asunto que empieza por «order #» seguido de cinco dígitos. Las comas son partes literales del patrón. **De** se compara con el nombre del remitente, su dirección y ambos juntos como `Name <address>`. **Para** comprueba del mismo modo cada destinatario de Para y Cc, y **Nombre del adjunto** comprueba el nombre de archivo de cada adjunto. Meron valida los patrones al guardar. Los patrones no admiten lookaround ni referencias inversas. Para consultar la sintaxis y las funciones compatibles, consulta la [referencia de expresiones regulares de Rust](https://docs.rs/regex/latest/regex/#syntax).
+**coincide con el patrón** y **no coincide con el patrón** tratan todo el valor como una única expresión regular sin distinción entre mayúsculas y minúsculas. Por ejemplo, `^order #\d{5}` coincide con un asunto que empieza por «order #» seguido de cinco dígitos. Las comas son partes literales del patrón. **De** se compara con el nombre del remitente, su dirección y ambos juntos como `Name <address>`. **Para** comprueba del mismo modo cada destinatario de Para y Cc, **Cualquier participante** comprueba el remitente y cada destinatario de Para, Cc y Cco, y **Nombre del adjunto** comprueba el nombre de archivo de cada adjunto. Meron valida los patrones al guardar. Los patrones no admiten lookaround ni referencias inversas. Para consultar la sintaxis y las funciones compatibles, consulta la [referencia de expresiones regulares de Rust](https://docs.rs/regex/latest/regex/#syntax).
 
 Usa **Ignorar acentos** para que un texto como «Łódź» coincida con `lodz`, o «Straße» con `strasse`, en una comparación de texto o un patrón. En **Cuerpo** y **Asunto o cuerpo**, usa **Omitir texto citado** para comprobar solo lo que escribió el remitente, sin los mensajes anteriores citados en respuestas ni las líneas citadas con `>` en respuestas intercaladas. Meron conserva el contenido citado de los reenvíos, ya que es precisamente lo que transmiten.
 

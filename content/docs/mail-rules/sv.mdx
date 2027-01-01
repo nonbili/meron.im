@@ -13,7 +13,7 @@ Regler körs på din enhet medan Meron synkroniserar e-post. De finns på datorn
 
 ## Skapa en regel
 
-1. Öppna **Inställningar → Regler** och välj **Lägg till regel**.
+1. Öppna **Inställningar → Regler** och välj **Lägg till regel**. Ange ett **Namn** om du vill, till exempel ett projekt eller en kund. I regellistan visas namnet ovanför regelns villkor och åtgärder.
 2. Under **Kör på** väljer du **E-post jag tar emot** eller **E-post jag skickar**. Använd **Gäller** för att begränsa regeln till specifika konton.
 3. Under **När ny e-post matchar** använder du **Lägg till villkor** för att välja vilka meddelanden regeln gäller. Om du lägger till flera villkor använder du **Matcha** för att välja om alla eller något av dem måste matcha.
 4. För inkommande e-post använder du **När den körs** för att välja tidpunkt.
@@ -57,11 +57,11 @@ Meron kontrollerar e-post som redan är lagrad på den här enheten. För en reg
 
 Varje villkor kontrollerar en del av meddelandet. Med flera villkor väljer du **Alla villkor** för att kräva att varje rad matchar eller **Något villkor** för att minst ett ska matcha. Om villkoren lämnas tomma matchas varje meddelande inom regelns omfattning.
 
-- **Från**, **Till**, **Ämne**, **Meddelandetext**, **Ämne eller meddelandetext** och **Bilagans namn** stöder **innehåller**, **innehåller inte**, **matchar mönster** och **matchar inte mönster**. **Från** kontrollerar avsändarens namn och adress. **Till** kontrollerar både Till och Kopia.
+- **Från**, **Till**, **Valfri deltagare**, **Ämne**, **Meddelandetext**, **Ämne eller meddelandetext** och **Bilagans namn** stöder **innehåller**, **innehåller inte**, **matchar mönster** och **matchar inte mönster**. **Från** kontrollerar avsändarens namn och adress. **Till** kontrollerar både Till och Kopia, men inte Dold kopia. **Valfri deltagare** kontrollerar Från, Till, Kopia och Dold kopia på en gång, så att en rad täcker alla i ett meddelande. Dold kopia syns oftast bara i e-post som du har skickat, och för äldre e-post kontrollerar Meron den först när meddelandet har laddats ner.
 - Med **Tagg** och **Mapp** kan du välja en befintlig tagg eller mapp och jämföra med **är** eller **är inte**.
 - **Med bilaga**, **Olästa** och **Stjärnmärkta** tar **Ja** eller **Nej**.
 
-I **Från**, **Till**, **Ämne** och **Bilagans namn** kan du separera värden med kommatecken för att matcha vilket som helst av dem. Till exempel matchar **Ämne** **innehåller** `Invoice,Receipt` ett ämne som innehåller något av orden.
+I **Från**, **Till**, **Valfri deltagare**, **Ämne** och **Bilagans namn** kan du separera värden med kommatecken för att matcha vilket som helst av dem. Till exempel matchar **Ämne** **innehåller** `Invoice,Receipt` ett ämne som innehåller något av orden, och **innehåller inte** med samma värde matchar ett ämne som inte innehåller något av dem. Det gäller oavsett om **Matcha** är **Alla villkor** eller **Något villkor**, som bara avgör hur separata villkor kombineras. I **Från**, **Till** och **Valfri deltagare** sparas bara adressen för en mottagare som du anger som `Lee, Ann <ann@client.example>`.
 
 För att tagga e-post med kapslad OCH/ELLER-logik som `(A AND B) OR (C AND D)` skapar du en regel per grupp. Ställ in **Matcha** på **Alla villkor** i båda reglerna och använd samma konton, tidpunkt och tagg. Tillämpa till exempel **Receipts** på meddelanden från `billing@studio.example` som har en bilaga, eller på meddelanden från `orders@shop.example` med `Receipt` i ämnet.
 
@@ -71,7 +71,7 @@ Regler för mottagen e-post kan agera på e-post som kommer in i vilken mapp som
 
 ### Mönster och textalternativ
 
-**matchar mönster** och **matchar inte mönster** behandlar hela värdet som ett skiftlägesokänsligt reguljärt uttryck. Till exempel matchar `^order #\d{5}` ett ämne som börjar med ”order #” följt av fem siffror. Kommatecken är bokstavliga delar av ett mönster. **Från** jämförs med avsändarens namn, adress och båda tillsammans som `Namn <adress>`. **Till** kontrollerar varje mottagare i Till och Kopia på samma sätt, och **Bilagans namn** kontrollerar varje bilagas filnamn. Meron validerar mönster när du sparar. Mönster stöder inte lookaround eller bakåtreferenser. För syntax och funktioner som stöds, se [Rusts regex-referens](https://docs.rs/regex/latest/regex/#syntax).
+**matchar mönster** och **matchar inte mönster** behandlar hela värdet som ett skiftlägesokänsligt reguljärt uttryck. Till exempel matchar `^order #\d{5}` ett ämne som börjar med ”order #” följt av fem siffror. Kommatecken är bokstavliga delar av ett mönster. **Från** jämförs med avsändarens namn, adress och båda tillsammans som `Namn <adress>`. **Till** kontrollerar varje mottagare i Till och Kopia på samma sätt, **Valfri deltagare** kontrollerar avsändaren och varje mottagare i Till, Kopia och Dold kopia, och **Bilagans namn** kontrollerar varje bilagas filnamn. Meron validerar mönster när du sparar. Mönster stöder inte lookaround eller bakåtreferenser. För syntax och funktioner som stöds, se [Rusts regex-referens](https://docs.rs/regex/latest/regex/#syntax).
 
 Använd **Ignorera accenter** för att matcha text som ”Łódź” med `lodz`, eller ”Straße” med `strasse`, i en textjämförelse eller ett mönster. För **Meddelandetext** och **Ämne eller meddelandetext** använder du **Hoppa över citerad text** för att bara kontrollera det avsändaren skrev, utan tidigare meddelanden som citeras i svar och rader som citeras med `>` i svar mellan raderna. Meron behåller det citerade innehållet i vidarebefordrade meddelanden, eftersom det är just det de skickar vidare.
 

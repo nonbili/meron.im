@@ -13,7 +13,7 @@ order: 1
 
 ## 创建规则
 
-1. 打开<Strong>设置 → 规则</Strong>，然后选择<Strong>添加规则</Strong>。
+1. 打开<Strong>设置 → 规则</Strong>，然后选择<Strong>添加规则</Strong>。如有需要，可以填写<Strong>名称</Strong>，例如项目或客户的名称。规则列表会在规则的条件和操作上方显示该名称。
 2. 在<Strong>运行于</Strong>下，选择<Strong>我收到的邮件</Strong>或<Strong>我发送的邮件</Strong>。使用<Strong>适用于</Strong>可将规则限制在特定账户。
 3. 在<Strong>当新邮件匹配</Strong>下，使用<Strong>添加条件</Strong>选择规则适用的邮件。如果添加了多个条件，使用<Strong>匹配</Strong>选择必须满足全部条件还是满足任一条件。
 4. 对于收到的邮件，使用<Strong>何时运行</Strong>选择触发时机。
@@ -57,11 +57,11 @@ Meron 会检查当前设备上已存储的邮件。对于收件规则，它会�
 
 每条条件用于检查邮件的一个部分。包含多条条件时，选择<Strong>所有条件</Strong>要求每一行都满足，或选择<Strong>任一条件</Strong>满足至少一行即可。留空条件则会匹配规则范围内的所有邮件。
 
-- <Strong>发件人</Strong>、<Strong>收件人</Strong>、<Strong>主题</Strong>、<Strong>正文</Strong>、<Strong>主题或正文</Strong>和<Strong>附件名称</Strong>支持<Strong>包含</Strong>、<Strong>不包含</Strong>、<Strong>匹配模式</Strong>和<Strong>不匹配模式</Strong>。<Strong>发件人</Strong>会检查发件人姓名和地址；<Strong>收件人</Strong>会同时检查收件人（To）和抄送（Cc）。
+- <Strong>发件人</Strong>、<Strong>收件人</Strong>、<Strong>任一参与者</Strong>、<Strong>主题</Strong>、<Strong>正文</Strong>、<Strong>主题或正文</Strong>和<Strong>附件名称</Strong>支持<Strong>包含</Strong>、<Strong>不包含</Strong>、<Strong>匹配模式</Strong>和<Strong>不匹配模式</Strong>。<Strong>发件人</Strong>会检查发件人姓名和地址；<Strong>收件人</Strong>会同时检查收件人（To）和抄送（Cc），但不检查密送（Bcc）。<Strong>任一参与者</Strong>会一次检查发件人（From）、收件人（To）、抄送（Cc）和密送（Bcc），因此只需一行即可涵盖邮件中的所有人。密送通常只在你发送的邮件中可见；对于较早的邮件，Meron 只有在邮件下载后才会检查密送。
 - <Strong>标签</Strong>和<Strong>文件夹</Strong>允许你选择已有标签或文件夹，并使用<Strong>是</Strong>或<Strong>不是</Strong>进行比较。
 - <Strong>有附件</Strong>、<Strong>未读</Strong>和<Strong>星标</Strong>接受<Strong>是</Strong>或<Strong>否</Strong>。
 
-在<Strong>发件人</Strong>、<Strong>收件人</Strong>、<Strong>主题</Strong>和<Strong>附件名称</Strong>中，可以用英文逗号分隔多个值以匹配其中任意一个。例如，<Strong>主题</Strong> <Strong>包含</Strong> `Invoice,Receipt` 会匹配主题中包含这两个词之一的邮件。
+在<Strong>发件人</Strong>、<Strong>收件人</Strong>、<Strong>任一参与者</Strong>、<Strong>主题</Strong>和<Strong>附件名称</Strong>中，可以用英文逗号分隔多个值以匹配其中任意一个。例如，<Strong>主题</Strong> <Strong>包含</Strong> `Invoice,Receipt` 会匹配主题中包含这两个词之一的邮件，而对相同的值使用<Strong>不包含</Strong>，则会匹配主题中两个词都不包含的邮件。无论<Strong>匹配</Strong>设为<Strong>所有条件</Strong>还是<Strong>任一条件</Strong>，都是如此，该设置只决定不同条件之间如何组合。在<Strong>发件人</Strong>、<Strong>收件人</Strong>和<Strong>任一参与者</Strong>中，以 `Lee, Ann <ann@client.example>` 形式输入的联系人只会保留地址。
 
 若需使用类似 `(A AND B) OR (C AND D)` 的嵌套与/或逻辑为邮件打标签，请为每组条件各创建一条规则。在两条规则中都将<Strong>匹配</Strong>设为<Strong>所有条件</Strong>，并使用相同的账户、运行时间和标签。例如，为来自 `billing@studio.example` 且带附件的邮件，或来自 `orders@shop.example` 且主题含 `Receipt` 的邮件添加<Strong>Receipts</Strong>标签。
 
@@ -71,7 +71,7 @@ Meron 会检查当前设备上已存储的邮件。对于收件规则，它会�
 
 ### 模式与文本选项
 
-<Strong>匹配模式</Strong>和<Strong>不匹配模式</Strong>会将整个值视为一个不区分大小写的正则表达式。例如，`^order #\d{5}` 会匹配以“order #”开头并紧跟五位数字的主题。逗号在模式中按字面字符处理。<Strong>发件人</Strong>会分别以发件人姓名、地址以及 `Name <address>` 形式的两者组合进行检查。<Strong>收件人</Strong>以同样方式检查每个收件人（To）和抄送（Cc），<Strong>附件名称</Strong>则检查每个附件的文件名。保存时 Meron 会校验模式是否有效。模式不支持环视（lookaround）或反向引用。有关语法和支持的特性，请参阅 [Rust 正则表达式参考](https://docs.rs/regex/latest/regex/#syntax)。
+<Strong>匹配模式</Strong>和<Strong>不匹配模式</Strong>会将整个值视为一个不区分大小写的正则表达式。例如，`^order #\d{5}` 会匹配以“order #”开头并紧跟五位数字的主题。逗号在模式中按字面字符处理。<Strong>发件人</Strong>会分别以发件人姓名、地址以及 `Name <address>` 形式的两者组合进行检查。<Strong>收件人</Strong>以同样方式检查每个收件人（To）和抄送（Cc），<Strong>任一参与者</Strong>会检查发件人以及每个收件人（To）、抄送（Cc）和密送（Bcc），<Strong>附件名称</Strong>则检查每个附件的文件名。保存时 Meron 会校验模式是否有效。模式不支持环视（lookaround）或反向引用。有关语法和支持的特性，请参阅 [Rust 正则表达式参考](https://docs.rs/regex/latest/regex/#syntax)。
 
 在文本比较或模式中启用<Strong>忽略重音符号</Strong>，即可用 `lodz` 匹配“Łódź”，或用 `strasse` 匹配“Straße”这类文本。对于<Strong>正文</Strong>和<Strong>主题或正文</Strong>，启用<Strong>跳过引用文本</Strong>可只检查发件人自己写的内容，排除回复中引用的较早邮件，以及行内回复中以 `>` 引用的行。Meron 会保留转发邮件中的引用内容，因为那正是转发要传递的内容。
 

@@ -13,7 +13,7 @@ Quy tắc chạy trên thiết bị của bạn khi Meron đồng bộ thư. Tí
 
 ## Tạo quy tắc
 
-1. Mở **Thiết lập → Quy tắc** và chọn **Thêm quy tắc**.
+1. Mở **Thiết lập → Quy tắc** và chọn **Thêm quy tắc**. Đặt **Tên** cho quy tắc nếu muốn, chẳng hạn tên dự án hoặc khách hàng. Danh sách quy tắc hiển thị tên phía trên các điều kiện và hành động của quy tắc.
 2. Trong mục **Chạy với**, chọn **Thư tôi nhận** hoặc **Thư tôi gửi**. Dùng **Áp dụng cho** để giới hạn quy tắc cho các tài khoản cụ thể.
 3. Trong mục **Khi thư mới khớp với**, dùng **Thêm điều kiện** để chọn những thư mà quy tắc sẽ áp dụng. Nếu bạn thêm nhiều điều kiện, hãy dùng **Khớp** để chọn cần khớp tất cả hay chỉ cần bất kỳ điều kiện nào.
 4. Với thư đến, dùng **Khi nào chạy** để chọn thời điểm thực thi.
@@ -57,11 +57,11 @@ Meron kiểm tra các thư đã được lưu trên thiết bị này. Với quy
 
 Mỗi điều kiện kiểm tra một phần của thư. Khi có nhiều điều kiện, chọn **Tất cả điều kiện** để yêu cầu mọi dòng đều khớp hoặc **Bất kỳ điều kiện nào** để chỉ cần khớp ít nhất một dòng. Để trống phần điều kiện sẽ khớp với mọi thư trong phạm vi của quy tắc.
 
-- **Từ**, **Đến**, **Tiêu đề**, **Nội dung**, **Tiêu đề hoặc nội dung**, và **Tên tệp đính kèm** hỗ trợ **chứa**, **không chứa**, **khớp mẫu**, và **không khớp mẫu**. **Từ** kiểm tra cả tên và địa chỉ người gửi. **Đến** kiểm tra cả trường Đến (To) và Cc.
+- **Từ**, **Đến**, **Bất kỳ người tham gia nào**, **Tiêu đề**, **Nội dung**, **Tiêu đề hoặc nội dung**, và **Tên tệp đính kèm** hỗ trợ **chứa**, **không chứa**, **khớp mẫu**, và **không khớp mẫu**. **Từ** kiểm tra cả tên và địa chỉ người gửi. **Đến** kiểm tra cả trường Đến (To) và Cc, nhưng không kiểm tra Bcc. **Bất kỳ người tham gia nào** kiểm tra cùng lúc Từ, Đến, Cc và Bcc, nên chỉ một dòng là bao quát mọi người trong thư. Bcc thường chỉ hiển thị trên thư bạn đã gửi, và với thư cũ hơn, Meron chỉ kiểm tra Bcc sau khi thư đã được tải xuống.
 - **Thẻ** và **Thư mục** cho phép bạn chọn một thẻ hoặc thư mục hiện có và so sánh với **là** hoặc **không là**.
 - **Có tệp đính kèm**, **Chưa đọc**, và **Đã gắn sao** nhận giá trị **Có** hoặc **Không**.
 
-Trong **Từ**, **Đến**, **Tiêu đề**, và **Tên tệp đính kèm**, hãy phân tách các giá trị bằng dấu phẩy để khớp bất kỳ giá trị nào trong số đó. Ví dụ: **Tiêu đề** **chứa** `Invoice,Receipt` sẽ khớp với tiêu đề chứa một trong hai từ này.
+Trong **Từ**, **Đến**, **Bất kỳ người tham gia nào**, **Tiêu đề**, và **Tên tệp đính kèm**, hãy phân tách các giá trị bằng dấu phẩy để khớp bất kỳ giá trị nào trong số đó. Ví dụ: **Tiêu đề** **chứa** `Invoice,Receipt` sẽ khớp với tiêu đề chứa một trong hai từ này, còn **không chứa** với cùng giá trị đó sẽ khớp với tiêu đề không chứa từ nào trong hai từ. Điều này đúng dù **Khớp** là **Tất cả điều kiện** hay **Bất kỳ điều kiện nào**, vì tùy chọn này chỉ quyết định cách kết hợp các điều kiện riêng biệt. Trong **Từ**, **Đến**, và **Bất kỳ người tham gia nào**, người nhận mà bạn nhập dưới dạng `Lee, Ann <ann@client.example>` chỉ được giữ lại phần địa chỉ.
 
 Để gắn thẻ thư theo logic AND/OR lồng nhau như `(A AND B) OR (C AND D)`, hãy tạo một quy tắc cho mỗi nhóm. Đặt **Khớp** thành **Tất cả điều kiện** ở cả hai quy tắc và dùng cùng tài khoản, thời điểm và thẻ. Ví dụ: gắn thẻ **Receipts** cho thư từ `billing@studio.example` có tệp đính kèm, hoặc thư từ `orders@shop.example` có `Receipt` trong tiêu đề.
 
@@ -71,7 +71,7 @@ Quy tắc thư đến có thể hoạt động trên thư đến bất kỳ thư
 
 ### Mẫu và tùy chọn văn bản
 
-**khớp mẫu** và **không khớp mẫu** coi toàn bộ giá trị là một biểu thức chính quy không phân biệt chữ hoa chữ thường. Ví dụ: `^order #\d{5}` khớp với tiêu đề bắt đầu bằng “order #” theo sau là năm chữ số. Dấu phẩy được hiểu đúng theo nghĩa ký tự trong mẫu. **Từ** được kiểm tra với tên người gửi, địa chỉ của họ và cả hai dưới dạng `Name <address>`. **Đến** kiểm tra từng người nhận trong To và Cc theo cách tương tự, còn **Tên tệp đính kèm** kiểm tra tên tệp của từng tệp đính kèm. Meron xác thực mẫu khi bạn lưu. Mẫu không hỗ trợ lookaround hoặc tham chiếu ngược (backreference). Để xem cú pháp và các tính năng được hỗ trợ, hãy tham khảo [tài liệu biểu thức chính quy Rust](https://docs.rs/regex/latest/regex/#syntax).
+**khớp mẫu** và **không khớp mẫu** coi toàn bộ giá trị là một biểu thức chính quy không phân biệt chữ hoa chữ thường. Ví dụ: `^order #\d{5}` khớp với tiêu đề bắt đầu bằng “order #” theo sau là năm chữ số. Dấu phẩy được hiểu đúng theo nghĩa ký tự trong mẫu. **Từ** được kiểm tra với tên người gửi, địa chỉ của họ và cả hai dưới dạng `Name <address>`. **Đến** kiểm tra từng người nhận trong To và Cc theo cách tương tự, **Bất kỳ người tham gia nào** kiểm tra người gửi và mọi người nhận trong To, Cc và Bcc, còn **Tên tệp đính kèm** kiểm tra tên tệp của từng tệp đính kèm. Meron xác thực mẫu khi bạn lưu. Mẫu không hỗ trợ lookaround hoặc tham chiếu ngược (backreference). Để xem cú pháp và các tính năng được hỗ trợ, hãy tham khảo [tài liệu biểu thức chính quy Rust](https://docs.rs/regex/latest/regex/#syntax).
 
 Dùng **Bỏ qua dấu** để khớp các chuỗi như “Łódź” với `lodz`, hoặc “Straße” với `strasse`, trong phép so sánh văn bản hoặc mẫu. Với **Nội dung** và **Tiêu đề hoặc nội dung**, dùng **Bỏ qua văn bản trích dẫn** để chỉ kiểm tra những gì người gửi viết, loại trừ các thư trước đó được trích dẫn trong phần trả lời và các dòng trích dẫn bằng `>` trong câu trả lời xen kẽ. Meron vẫn giữ nội dung trích dẫn của thư chuyển tiếp, vì đó chính là phần được chuyển đi.
 

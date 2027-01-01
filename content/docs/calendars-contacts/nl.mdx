@@ -43,6 +43,63 @@ Sommige gedeelde agenda’s zijn alleen-lezen. Je kunt de afspraken erin bekijke
 
 </PostSection>
 
+<PostSection id="subscribe">
+
+## Je abonneren op een openbare agenda
+
+Feestdagen, schoolvakanties, wedstrijdschema’s en andere gepubliceerde agenda’s hebben vaak een adres waarop je je kunt abonneren, zonder dat je een account nodig hebt. Google Agenda en andere diensten geven ook je eigen agenda’s zo’n adres, dat privé is.
+
+1. Open **Instellingen → Agenda’s en taken** en kies **Abonneren op agenda**.
+2. Plak het adres van de agenda. Het begint met `https://` of `webcal://` en eindigt vaak op `.ics`.
+3. Geef de agenda eventueel een naam en kies **Abonneren**.
+
+Een agenda waarop je je abonneert is alleen-lezen. Meron controleert elk uur of er iets is gewijzigd. Wil je dat aanpassen, of de naam of kleur, open de agenda dan onder **Accounts**. Kies **Abonnement opzeggen** om de agenda te verwijderen.
+
+Iedereen die een privéadres heeft, kan de agenda lezen, dus deel het niet.
+
+</PostSection>
+
+<PostSection id="event-details">
+
+## Een afspraak bekijken
+
+Klik of tik in de agenda op een afspraak om de details te zien: wanneer en waar die is, hoe die wordt herhaald, de meldingen, de notities en wie er is uitgenodigd. Vergaderlinks in de locatie en notities worden in je browser geopend.
+
+Kies **Bewerken** om de afspraak te wijzigen. Bij afspraken in een alleen-lezen agenda ontbreekt deze knop. Bij een uitnodiging kun je alleen de notities, de meldingen en de agenda waarin die staat wijzigen.
+
+</PostSection>
+
+<PostSection id="default-calendar">
+
+## Kiezen waar nieuwe afspraken terechtkomen
+
+Open **Instellingen → Agenda’s en taken** en kies een **Standaardagenda**. Nieuwe afspraken komen standaard in die agenda, maar je kunt per afspraak nog een andere kiezen. Met **Laatst gebruikte agenda** komt een nieuwe afspraak in de agenda waaraan je het laatst een afspraak hebt toegevoegd.
+
+Wordt je standaardagenda verwijderd of alleen-lezen, dan vraagt Meron je een agenda te kiezen voordat je een nieuwe afspraak kunt opslaan. De optie verschijnt zodra je een agenda hebt verbonden die je kunt bewerken, en geldt alleen voor het apparaat waarop je de instelling wijzigt.
+
+</PostSection>
+
+<PostSection id="invite-people">
+
+## Mensen uitnodigen voor een afspraak
+
+Typ bij het toevoegen of bewerken van een afspraak namen of adressen onder **Deelnemers**. Meron stelt mensen uit je contacten voor. Wie er niet per se bij hoeft te zijn, zet je onder **Optionele deelnemers**.
+
+Als je de afspraak opslaat, worden de uitnodigingen verstuurd. Wijzig je de afspraak later, dan krijgen de deelnemers een update. Verwijder je de afspraak of haal je iemand weg, dan krijgen zij een annulering. Als je alleen de meldingen wijzigt, krijgt niemand bericht.
+
+De regel onder de deelnemers laat zien wie de mail verstuurt:
+
+- **De server van je agenda**, bij Google en bij CalDAV-servers die zelf uitnodigingen versturen.
+- **Je e-mailaccount**, bij andere agenda’s en de agenda op je apparaat. Heb je meerdere accounts, kies er dan een onder **Uitnodigingen versturen vanaf** wanneer je voor het eerst iemand uitnodigt. Er moet minstens één e-mailaccount verbonden zijn.
+
+Deelnemers worden uitgenodigd voor alle datums van een terugkerende afspraak. Wijzig of verwijder je één datum, dan krijgen ze alleen over die datum bericht, en bij een nieuw tijdstip wordt hun voor die datum opnieuw gevraagd of ze komen.
+
+Open de afspraak om te zien wie er komt: het antwoord van elke deelnemer staat naast de naam. Als Meron de uitnodigingen verstuurt, leest het de antwoorden uit de reacties in je mail, dus ze verschijnen zodra de reactie is gedownload. Als je het tijdstip of de herhaling van de afspraak wijzigt, wordt iedereen opnieuw gevraagd. Wie antwoordt vanaf een ander adres dan je hebt uitgenodigd, blijft staan als niet beantwoord.
+
+Op iPhone en iPad worden uitnodigingen vanaf je e-mailaccount verstuurd terwijl Meron open is.
+
+</PostSection>
+
 <PostSection>
 
 ## Kiezen waar uitnodigingen terechtkomen
@@ -52,6 +109,21 @@ Als je een uitnodiging accepteert, voegt Meron de afspraak toe aan de agenda ond
 Wil je uitnodigingen in je agenda zien voordat je antwoordt, schakel dan **Uitnodigingen automatisch aan de agenda toevoegen** in. De organisator krijgt niets te horen totdat je antwoordt.
 
 Lees over meldingen in [Herinneringen voor agenda en taken](/docs/reminders).
+
+</PostSection>
+
+<PostSection id="local-calendar">
+
+## De agenda op dit apparaat uitzetten
+
+Gebruik je alleen gesynchroniseerde agenda’s, dan kun je de agenda op je apparaat verbergen. Open **Instellingen → Agenda’s en taken** en zet **Agenda op dit apparaat gebruiken** uit. De optie verschijnt zodra je een agenda hebt verbonden die je kunt bewerken.
+
+- De afspraken blijven bewaard, maar je ziet ze niet en krijgt er geen meldingen van totdat je de agenda weer aanzet.
+- Nieuwe afspraken en de uitnodigingen die je accepteert, komen in een gesynchroniseerde agenda.
+
+Sommige uitnodigingen blijven op je apparaat en staan nog steeds in de agenda: uitnodigingen die je nog niet hebt beantwoord, versleutelde uitnodigingen en losse datums van een terugkerende afspraak.
+
+Deze instelling geldt alleen voor het apparaat waarop je die wijzigt.
 
 </PostSection>
 
@@ -67,13 +139,28 @@ Bij een Gmail-account opent Meron de inlogpagina van Google, zodat je Google Con
 
 </PostSection>
 
+<PostSection id="gnome">
+
+## Een account uit de GNOME-instellingen gebruiken
+
+Op Linux kan Meron een Nextcloud- of WebDAV-account verbinden dat je in GNOME al hebt toegevoegd onder **Instellingen → Online accounts**. Agenda’s en contacten verbind je afzonderlijk:
+
+- **Agenda’s:** open **Instellingen → Agenda’s en taken**.
+- **Contacten:** open **Adresboeken beheren…**.
+
+Kies onder **GNOME Online Accounts** de knop **Instellen** naast het account. Laat het wachtwoord leeg om dat van GNOME te gebruiken en kies **Verbinden**.
+
+Meron bewaart een eigen kopie van het wachtwoord, dus als je het later in GNOME wijzigt, moet je dat ook in Meron doen. De Flatpak en snap kunnen de accounts in GNOME niet zien.
+
+</PostSection>
+
 <PostSection id="files">
 
 ## Afspraken en contacten overzetten met bestanden
 
 Je kunt gegevens ook overzetten zonder een account te verbinden:
 
-- **Agenda’s:** kies in de agenda **.ics importeren…** of **Agenda exporteren…**.
+- **Agenda’s:** kies in de agenda **.ics importeren…** of **Agenda exporteren…**. Je kunt importeren in de agenda op je apparaat of in een gesynchroniseerde agenda. Afspraken die je in een gesynchroniseerde agenda importeert, worden zonder hun gasten overgenomen, zodat niemand een uitnodiging krijgt.
 - **Contacten:** kies in **Adresboeken beheren…** onder **Lokaal adresboek** de optie **vCard importeren…** of **vCard exporteren…**. Contacten zonder e-mailadres worden overgeslagen.
 
 </PostSection>

@@ -13,7 +13,7 @@ Aturan dijalankan di perangkat Anda saat Meron menyinkronkan email. Fitur ini te
 
 ## Membuat aturan
 
-1. Buka **Pengaturan → Aturan** lalu pilih **Tambah aturan**.
+1. Buka **Pengaturan → Aturan** lalu pilih **Tambah aturan**. Isi **Nama** jika mau, misalnya nama proyek atau klien. Daftar aturan menampilkan nama itu di atas kondisi dan tindakan aturan.
 2. Di bawah **Jalankan pada**, pilih **Email yang saya terima** atau **Email yang saya kirim**. Gunakan **Berlaku untuk** untuk membatasi aturan pada akun tertentu.
 3. Di bawah **Saat email cocok**, gunakan **Tambah kondisi** untuk memilih pesan mana yang dikenai aturan. Jika Anda menambahkan beberapa kondisi, gunakan **Cocokkan** untuk memilih apakah semua kondisi atau salah satunya harus terpenuhi.
 4. Untuk email masuk, gunakan **Waktu penjalanan** untuk menentukan waktunya.
@@ -57,11 +57,11 @@ Meron memeriksa email yang sudah tersimpan di perangkat ini. Untuk aturan email 
 
 Setiap kondisi memeriksa satu bagian dari pesan. Jika ada beberapa kondisi, pilih **Semua kondisi** agar setiap baris harus terpenuhi, atau **Salah satu kondisi** agar minimal satu baris cocok. Membiarkan kondisi kosong akan mencocokkan setiap pesan dalam cakupan aturan.
 
-- **Dari**, **Kepada**, **Subjek**, **Isi**, **Subjek atau isi**, dan **Nama lampiran** mendukung **berisi**, **tidak berisi**, **cocok dengan pola**, dan **tidak cocok dengan pola**. **Dari** memeriksa nama dan alamat pengirim. **Kepada** memeriksa kolom Kepada dan Cc.
+- **Dari**, **Kepada**, **Peserta mana pun**, **Subjek**, **Isi**, **Subjek atau isi**, dan **Nama lampiran** mendukung **berisi**, **tidak berisi**, **cocok dengan pola**, dan **tidak cocok dengan pola**. **Dari** memeriksa nama dan alamat pengirim. **Kepada** memeriksa kolom Kepada dan Cc, tetapi tidak Bcc. **Peserta mana pun** memeriksa Dari, Kepada, Cc, dan Bcc sekaligus, sehingga satu baris mencakup semua orang dalam pesan. Bcc biasanya hanya terlihat pada email yang Anda kirim, dan untuk email lama, Meron baru memeriksanya setelah pesan diunduh.
 - **Tag** dan **Folder** memungkinkan Anda memilih tag atau folder yang sudah ada lalu membandingkannya dengan **adalah** atau **bukan**.
 - **Memiliki lampiran**, **Belum dibaca**, dan **Berbintang** menggunakan **Ya** atau **Tidak**.
 
-Pada **Dari**, **Kepada**, **Subjek**, dan **Nama lampiran**, pisahkan nilai dengan koma untuk mencocokkan salah satunya. Misalnya, **Subjek** **berisi** `Invoice,Receipt` akan mencocokkan subjek yang berisi salah satu kata tersebut.
+Pada **Dari**, **Kepada**, **Peserta mana pun**, **Subjek**, dan **Nama lampiran**, pisahkan nilai dengan koma untuk mencocokkan salah satunya. Misalnya, **Subjek** **berisi** `Invoice,Receipt` akan mencocokkan subjek yang berisi salah satu kata tersebut, sedangkan **tidak berisi** dengan nilai yang sama mencocokkan subjek yang tidak berisi satu pun dari keduanya. Ini berlaku baik saat **Cocokkan** diatur ke **Semua kondisi** maupun **Salah satu kondisi**, yang hanya menentukan cara kondisi yang terpisah digabungkan. Pada **Dari**, **Kepada**, dan **Peserta mana pun**, penerima yang Anda masukkan sebagai `Lee, Ann <ann@client.example>` hanya disimpan alamatnya.
 
 Untuk memberi tag pada email dengan logika DAN/ATAU bertingkat seperti `(A AND B) OR (C AND D)`, buat satu aturan untuk setiap kelompok. Atur **Cocokkan** ke **Semua kondisi** di kedua aturan serta gunakan akun, waktu, dan tag yang sama. Misalnya, terapkan **Receipts** pada pesan dari `billing@studio.example` yang memiliki lampiran, atau pada pesan dari `orders@shop.example` dengan `Receipt` di subjeknya.
 
@@ -71,7 +71,7 @@ Aturan email masuk dapat bekerja pada email yang masuk ke folder mana pun yang d
 
 ### Pola dan opsi teks
 
-**cocok dengan pola** dan **tidak cocok dengan pola** memperlakukan seluruh nilai sebagai satu ekspresi reguler yang tidak peka huruf besar/kecil. Misalnya, `^order #\d{5}` mencocokkan subjek yang diawali “order #” diikuti lima digit. Koma dianggap sebagai bagian harfiah dari pola. **Dari** dicocokkan dengan nama pengirim, alamatnya, serta keduanya sekaligus dalam bentuk `Name <address>`. **Kepada** memeriksa setiap penerima Kepada dan Cc dengan cara yang sama, dan **Nama lampiran** memeriksa nama file setiap lampiran. Meron memvalidasi pola saat Anda menyimpan. Pola tidak mendukung lookaround atau backreference. Untuk sintaks dan fitur yang didukung, lihat [referensi regex Rust](https://docs.rs/regex/latest/regex/#syntax).
+**cocok dengan pola** dan **tidak cocok dengan pola** memperlakukan seluruh nilai sebagai satu ekspresi reguler yang tidak peka huruf besar/kecil. Misalnya, `^order #\d{5}` mencocokkan subjek yang diawali “order #” diikuti lima digit. Koma dianggap sebagai bagian harfiah dari pola. **Dari** dicocokkan dengan nama pengirim, alamatnya, serta keduanya sekaligus dalam bentuk `Name <address>`. **Kepada** memeriksa setiap penerima Kepada dan Cc dengan cara yang sama, **Peserta mana pun** memeriksa pengirim serta setiap penerima Kepada, Cc, dan Bcc, dan **Nama lampiran** memeriksa nama file setiap lampiran. Meron memvalidasi pola saat Anda menyimpan. Pola tidak mendukung lookaround atau backreference. Untuk sintaks dan fitur yang didukung, lihat [referensi regex Rust](https://docs.rs/regex/latest/regex/#syntax).
 
 Gunakan **Abaikan aksen** untuk mencocokkan teks seperti “Łódź” dengan `lodz`, atau “Straße” dengan `strasse`, dalam perbandingan teks atau pola. Untuk **Isi** dan **Subjek atau isi**, gunakan **Lewati teks kutipan** untuk memeriksa hanya apa yang ditulis pengirim, tanpa pesan sebelumnya yang dikutip dalam balasan dan baris yang dikutip dengan `>` dalam balasan sisipan. Meron tetap mempertahankan konten kutipan pada pesan yang diteruskan, karena itulah yang ingin diteruskan.
 

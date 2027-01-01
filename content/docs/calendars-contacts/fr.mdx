@@ -43,6 +43,63 @@ Certains calendriers partagés sont en lecture seule. Vous pouvez voir leurs év
 
 </PostSection>
 
+<PostSection id="subscribe">
+
+## S’abonner à un calendrier public
+
+Les jours fériés, les vacances scolaires, les rencontres sportives et d’autres calendriers publiés ont souvent une adresse à laquelle vous pouvez vous abonner, sans avoir besoin d’un compte. Google Agenda et d’autres services donnent aussi à vos propres calendriers une adresse privée de ce type.
+
+1. Ouvrez **Paramètres → Calendriers et tâches** et choisissez **S’abonner à un calendrier**.
+2. Collez l’adresse du calendrier. Elle commence par `https://` ou `webcal://` et se termine souvent par `.ics`.
+3. Donnez-lui un nom si vous le souhaitez, puis choisissez **S’abonner**.
+
+Un calendrier auquel vous êtes abonné est en lecture seule. Meron vérifie toutes les heures s’il a changé. Pour modifier cette fréquence, son nom ou sa couleur, ouvrez le calendrier sous **Comptes**. Choisissez **Se désabonner** pour le retirer.
+
+Toute personne qui possède une adresse privée peut lire le calendrier : ne la partagez donc pas.
+
+</PostSection>
+
+<PostSection id="event-details">
+
+## Consulter un événement
+
+Cliquez ou appuyez sur un événement du calendrier pour afficher ses détails : sa date et son lieu, sa répétition, ses alertes, ses notes et les personnes invitées. Les liens de réunion dans le lieu et les notes s’ouvrent dans votre navigateur.
+
+Pour modifier l’événement, choisissez **Modifier**. Les événements d’un calendrier en lecture seule n’ont pas ce bouton. Pour une invitation, vous ne pouvez modifier que ses notes, ses alertes et le calendrier où elle se trouve.
+
+</PostSection>
+
+<PostSection id="default-calendar">
+
+## Choisir où vont les nouveaux événements
+
+Ouvrez **Paramètres → Calendriers et tâches** et sélectionnez un **Calendrier par défaut**. Les nouveaux événements y sont créés, et vous pouvez toujours choisir un autre calendrier pour chaque événement. Avec **Dernier calendrier utilisé**, un nouvel événement est créé dans le calendrier où vous en avez ajouté un en dernier.
+
+Si votre calendrier par défaut est supprimé ou passe en lecture seule, Meron vous demande de choisir un calendrier avant de pouvoir enregistrer un nouvel événement. L’option apparaît une fois que vous avez connecté un calendrier modifiable, et ne s’applique qu’à l’appareil sur lequel vous la changez.
+
+</PostSection>
+
+<PostSection id="invite-people">
+
+## Inviter des personnes à un événement
+
+Lorsque vous ajoutez ou modifiez un événement, saisissez des noms ou des adresses sous **Participants**. Meron suggère des personnes de vos contacts. Les personnes dont la présence n’est pas indispensable vont sous **Participants facultatifs**.
+
+L’enregistrement de l’événement envoie les invitations. Si vous modifiez ensuite l’événement, ses participants reçoivent une mise à jour. Si vous le supprimez ou retirez quelqu’un, les personnes concernées reçoivent une annulation. Si vous ne modifiez que les alertes, personne n’est prévenu.
+
+La ligne sous les participants indique qui envoie les e-mails :
+
+- **Le serveur de votre calendrier**, pour Google et pour les serveurs CalDAV qui envoient eux-mêmes les invitations.
+- **Votre compte de messagerie**, pour les autres calendriers et celui de votre appareil. Si vous avez plusieurs comptes, choisissez-en un sous **Envoyer les invitations depuis** la première fois que vous invitez quelqu’un. Au moins un compte de messagerie doit être connecté.
+
+Les participants sont invités à toutes les dates d’un événement récurrent. Si vous modifiez ou supprimez une seule date, ils ne sont informés que de celle-ci et, si l’horaire change, ils doivent répondre à nouveau pour cette date.
+
+Pour savoir qui vient, ouvrez l’événement : la réponse de chaque participant figure à côté de son nom. Lorsque Meron envoie les invitations, il lit les réponses dans les e-mails que vous recevez : elles apparaissent donc une fois l’e-mail de réponse téléchargé. Si vous modifiez l’horaire de l’événement ou sa répétition, tout le monde doit répondre à nouveau. Une personne qui répond depuis une autre adresse que celle que vous avez invitée reste affichée comme n’ayant pas répondu.
+
+Sur iPhone et iPad, les invitations envoyées depuis votre compte de messagerie partent lorsque Meron est ouvert.
+
+</PostSection>
+
 <PostSection>
 
 ## Choisir où vont les invitations
@@ -52,6 +109,21 @@ Lorsque vous acceptez une invitation, Meron ajoute l’événement au calendrier
 Pour voir les invitations dans votre calendrier avant d’y répondre, activez **Ajouter automatiquement les invitations au calendrier**. L’organisateur n’est pas informé tant que vous n’avez pas répondu.
 
 Pour les alertes, consultez [Rappels de calendrier et de tâches](/docs/reminders).
+
+</PostSection>
+
+<PostSection id="local-calendar">
+
+## Désactiver le calendrier de cet appareil
+
+Si vous n’utilisez que des calendriers synchronisés, vous pouvez masquer celui qui se trouve sur votre appareil. Ouvrez **Paramètres → Calendriers et tâches** et désactivez **Utiliser le calendrier de cet appareil**. L’option apparaît une fois que vous avez connecté un calendrier modifiable.
+
+- Ses événements sont conservés, mais vous ne les voyez plus et ne recevez plus leurs alertes tant que vous ne le réactivez pas.
+- Les nouveaux événements et les invitations que vous acceptez vont dans un calendrier synchronisé.
+
+Certaines invitations restent sur votre appareil et apparaissent toujours dans le calendrier : celles auxquelles vous n’avez pas encore répondu, celles qui sont chiffrées et les dates isolées d’un événement récurrent.
+
+Ce réglage ne s’applique qu’à l’appareil sur lequel vous le changez.
 
 </PostSection>
 
@@ -67,13 +139,28 @@ Pour un compte Gmail, Meron ouvre la page de connexion de Google afin que vous p
 
 </PostSection>
 
+<PostSection id="gnome">
+
+## Utiliser un compte des paramètres de GNOME
+
+Sous Linux, Meron peut connecter un compte Nextcloud ou WebDAV que vous avez déjà ajouté sous **Paramètres → Comptes en ligne** dans GNOME. Les calendriers et les contacts se connectent séparément :
+
+- **Calendriers** : ouvrez **Paramètres → Calendriers et tâches**.
+- **Contacts** : ouvrez **Gérer les carnets d’adresses…**.
+
+Sous **GNOME Online Accounts**, choisissez **Configurer** à côté du compte. Laissez le mot de passe vide pour utiliser celui de GNOME, puis choisissez **Se connecter**.
+
+Meron enregistre sa propre copie du mot de passe : si vous le changez plus tard dans GNOME, vous devez donc aussi le changer dans Meron. Le Flatpak et le snap ne peuvent pas voir les comptes de GNOME.
+
+</PostSection>
+
 <PostSection id="files">
 
 ## Transférer des événements et des contacts avec des fichiers
 
 Vous pouvez aussi transférer des données sans connecter de compte :
 
-- **Calendriers** : dans le calendrier, choisissez **Importer .ics…** ou **Exporter le calendrier…**.
+- **Calendriers** : dans le calendrier, choisissez **Importer .ics…** ou **Exporter le calendrier…**. Vous pouvez importer dans le calendrier de votre appareil ou dans un calendrier synchronisé. Les événements importés dans un calendrier synchronisé le sont sans leurs invités : personne ne reçoit donc d’invitation.
 - **Contacts** : dans **Gérer les carnets d’adresses…**, choisissez **Importer une vCard…** ou **Exporter en vCard…** sous **Carnet d’adresses local**. Les contacts sans adresse e-mail sont ignorés.
 
 </PostSection>

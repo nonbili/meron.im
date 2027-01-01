@@ -43,6 +43,63 @@ Alguns calendários partilhados são só de leitura. Pode ver os respetivos even
 
 </PostSection>
 
+<PostSection id="subscribe">
+
+## Subscrever um calendário público
+
+Feriados, períodos letivos, jogos e outros calendários publicados têm muitas vezes um endereço que pode subscrever, sem precisar de uma conta. O Calendário Google e outros serviços também dão aos seus próprios calendários um endereço privado deste tipo.
+
+1. Abra **Definições → Calendários e tarefas** e escolha **Subscrever calendário**.
+2. Cole o endereço do calendário. Começa por `https://` ou `webcal://` e termina muitas vezes em `.ics`.
+3. Dê-lhe um nome, se quiser, e escolha **Subscrever**.
+
+Um calendário subscrito é só de leitura. O Meron verifica de hora a hora se há alterações. Para mudar essa frequência, o nome ou a cor, abra o calendário em **Contas**. Escolha **Cancelar subscrição** para o remover.
+
+Qualquer pessoa que tenha um endereço privado pode ler o calendário, por isso não o partilhe.
+
+</PostSection>
+
+<PostSection id="event-details">
+
+## Consultar um evento
+
+Clique ou toque num evento do calendário para ver os detalhes: quando e onde é, como se repete, os alertas, as notas e quem foi convidado. As ligações para reuniões no local e nas notas abrem no seu navegador.
+
+Para alterar o evento, escolha **Editar**. Os eventos de um calendário só de leitura não têm este botão. Num convite, só pode alterar as notas, os alertas e o calendário em que se encontra.
+
+</PostSection>
+
+<PostSection id="default-calendar">
+
+## Escolher para onde vão os novos eventos
+
+Abra **Definições → Calendários e tarefas** e escolha um **Calendário predefinido**. Os novos eventos são criados nele, e pode sempre escolher outro calendário para cada evento. Com **Último calendário utilizado**, um novo evento é criado no calendário a que adicionou um evento pela última vez.
+
+Se o calendário predefinido for removido ou passar a ser só de leitura, o Meron pede-lhe que escolha um calendário antes de poder guardar um novo evento. A opção aparece depois de ligar um calendário que possa editar e aplica-se apenas ao dispositivo em que a altera.
+
+</PostSection>
+
+<PostSection id="invite-people">
+
+## Convidar pessoas para um evento
+
+Quando adiciona ou edita um evento, escreva nomes ou endereços em **Participantes**. O Meron sugere pessoas dos seus contactos. Quem não tem de comparecer fica em **Participantes opcionais**.
+
+Ao guardar o evento, os convites são enviados. Se alterar o evento mais tarde, os participantes recebem uma atualização e, se o eliminar ou remover alguém, as pessoas afetadas recebem um cancelamento. Se alterar apenas os alertas, ninguém é informado.
+
+A linha por baixo dos participantes mostra quem envia o correio:
+
+- **O servidor do seu calendário**, para o Google e para os servidores CalDAV que enviam eles próprios os convites.
+- **A sua conta de correio**, para outros calendários e para o calendário do seu dispositivo. Se tiver várias contas, escolha uma em **Enviar convites de** quando convidar alguém pela primeira vez. Precisa de ter pelo menos uma conta de correio ligada.
+
+Os participantes são convidados para todas as datas de um evento recorrente. Se alterar ou eliminar uma única data, são informados apenas sobre essa data e, se a hora mudar, é-lhes pedido que respondam de novo para essa data.
+
+Para ver quem vai, abra o evento: a resposta de cada participante está ao lado do nome. Quando é o Meron a enviar os convites, lê as respostas nas mensagens que chegam ao seu correio, por isso só aparecem depois de a mensagem de resposta ser descarregada. Se alterar a hora do evento ou a forma como se repete, é pedido a todos que respondam de novo. Quem responder a partir de um endereço diferente daquele que convidou continua a aparecer sem resposta.
+
+No iPhone e no iPad, os convites enviados a partir da sua conta de correio saem enquanto o Meron está aberto.
+
+</PostSection>
+
 <PostSection>
 
 ## Escolher para onde vão os convites
@@ -52,6 +109,21 @@ Quando aceita um convite, o Meron adiciona o evento ao calendário indicado em *
 Para ver os convites no seu calendário antes de responder, ative **Adicionar convites ao calendário automaticamente**. O organizador não é informado até que responda.
 
 Para saber mais sobre os alertas, consulte [Lembretes de calendário e tarefas](/docs/reminders).
+
+</PostSection>
+
+<PostSection id="local-calendar">
+
+## Desativar o calendário deste dispositivo
+
+Se só usa calendários sincronizados, pode ocultar o que está no seu dispositivo. Abra **Definições → Calendários e tarefas** e desative **Usar o calendário deste dispositivo**. A opção aparece depois de ligar um calendário que possa editar.
+
+- Os eventos são mantidos, mas não os verá nem receberá os respetivos alertas até voltar a ativá-lo.
+- Os novos eventos e os convites que aceitar vão para um calendário sincronizado.
+
+Alguns convites ficam no seu dispositivo e continuam a aparecer no calendário: aqueles a que ainda não respondeu, os encriptados e as datas isoladas de um evento recorrente.
+
+Esta definição aplica-se apenas ao dispositivo em que a altera.
 
 </PostSection>
 
@@ -67,13 +139,28 @@ Para uma conta Gmail, o Meron abre a página de início de sessão da Google par
 
 </PostSection>
 
+<PostSection id="gnome">
+
+## Usar uma conta das definições do GNOME
+
+No Linux, o Meron pode ligar uma conta Nextcloud ou WebDAV que já tenha adicionado em **Definições → Contas online** no GNOME. Os calendários e os contactos são ligados separadamente:
+
+- **Calendários:** abra **Definições → Calendários e tarefas**.
+- **Contactos:** abra **Gerir livros de endereços…**.
+
+Em **GNOME Online Accounts**, escolha **Configurar** junto à conta. Deixe a palavra-passe vazia para usar a do GNOME e escolha **Ligar**.
+
+O Meron guarda a sua própria cópia da palavra-passe, por isso, se a alterar mais tarde no GNOME, tem de a alterar também no Meron. O Flatpak e o snap não conseguem ver as contas do GNOME.
+
+</PostSection>
+
 <PostSection id="files">
 
 ## Mover eventos e contactos com ficheiros
 
 Também pode mover dados sem ligar uma conta:
 
-- **Calendários:** no calendário, escolha **Importar .ics…** ou **Exportar calendário…**.
+- **Calendários:** no calendário, escolha **Importar .ics…** ou **Exportar calendário…**. Pode importar para o calendário do seu dispositivo ou para um sincronizado. Os eventos importados para um calendário sincronizado são adicionados sem os convidados, por isso ninguém recebe um convite.
 - **Contactos:** em **Gerir livros de endereços…**, escolha **Importar vCard…** ou **Exportar vCard…** em **Livro de endereços local**. Os contactos sem endereço de e-mail são ignorados.
 
 </PostSection>

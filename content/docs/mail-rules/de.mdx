@@ -13,7 +13,7 @@ Regeln laufen auf Ihrem Gerät, während Meron E-Mails synchronisiert. Sie sind 
 
 ## Eine Regel erstellen
 
-1. Öffnen Sie **Einstellungen → Regeln** und wählen Sie **Regel hinzufügen**.
+1. Öffnen Sie **Einstellungen → Regeln** und wählen Sie **Regel hinzufügen**. Füllen Sie auf Wunsch das Feld **Name** aus, zum Beispiel mit einem Projekt oder Kunden. In der Regelliste steht der Name über den Bedingungen und Aktionen der Regel.
 2. Wählen Sie unter **Ausführen für** entweder **Empfangene E-Mails** oder **Gesendete E-Mails**. Mit **Gilt für** schränken Sie die Regel auf bestimmte Konten ein.
 3. Wählen Sie unter **Wenn eine neue E-Mail passt zu** die Option **Bedingung hinzufügen**, um festzulegen, für welche Nachrichten die Regel gilt. Wenn Sie mehrere Bedingungen hinzufügen, bestimmen Sie über **Erfüllen**, ob alle oder mindestens eine davon erfüllt sein müssen.
 4. Wählen Sie bei eingehenden E-Mails unter **Wann ausführen** den Zeitpunkt.
@@ -57,11 +57,11 @@ Meron prüft E-Mails, die bereits auf diesem Gerät gespeichert sind. Bei einer 
 
 Jede Bedingung prüft einen Teil der Nachricht. Bei mehreren Bedingungen wählen Sie **Alle Bedingungen**, damit jede Zeile zutreffen muss, oder **Eine Bedingung**, damit mindestens eine genügt. Bleiben die Bedingungen leer, gilt die Regel für jede Nachricht in ihrem Geltungsbereich.
 
-- **Von**, **An**, **Betreff**, **Nachrichtentext**, **Betreff oder Nachrichtentext** und **Anhangsname** unterstützen **enthält**, **enthält nicht**, **entspricht Muster** und **entspricht nicht Muster**. **Von** prüft Name und Adresse des Absenders. **An** prüft sowohl An als auch Cc.
+- **Von**, **An**, **Beliebiger Teilnehmer**, **Betreff**, **Nachrichtentext**, **Betreff oder Nachrichtentext** und **Anhangsname** unterstützen **enthält**, **enthält nicht**, **entspricht Muster** und **entspricht nicht Muster**. **Von** prüft Name und Adresse des Absenders. **An** prüft sowohl An als auch Cc, aber nicht Bcc. **Beliebiger Teilnehmer** prüft Von, An, Cc und Bcc gleichzeitig, sodass eine Zeile alle Beteiligten einer Nachricht abdeckt. Bcc ist meist nur bei E-Mails sichtbar, die Sie gesendet haben, und bei älteren E-Mails prüft Meron es erst, wenn die Nachricht heruntergeladen wurde.
 - Mit **Tag** und **Ordner** wählen Sie ein vorhandenes Tag oder einen vorhandenen Ordner und vergleichen mit **ist** oder **ist nicht**.
 - **Mit Anhang**, **Ungelesen** und **Markiert** akzeptieren **Ja** oder **Nein**.
 
-In **Von**, **An**, **Betreff** und **Anhangsname** können Sie mehrere Werte durch Kommas trennen, um einen beliebigen davon abzugleichen. Zum Beispiel trifft **Betreff** **enthält** `Invoice,Receipt` auf Betreffzeilen zu, die eines der beiden Wörter enthalten.
+In **Von**, **An**, **Beliebiger Teilnehmer**, **Betreff** und **Anhangsname** können Sie mehrere Werte durch Kommas trennen, um einen beliebigen davon abzugleichen. Zum Beispiel trifft **Betreff** **enthält** `Invoice,Receipt` auf Betreffzeilen zu, die eines der beiden Wörter enthalten, und **enthält nicht** mit demselben Wert auf Betreffzeilen, die keines der beiden enthalten. Das gilt unabhängig davon, ob **Erfüllen** auf **Alle Bedingungen** oder **Eine Bedingung** steht, denn das legt nur fest, wie einzelne Bedingungen verknüpft werden. In **Von**, **An** und **Beliebiger Teilnehmer** wird von einem Empfänger, den Sie als `Lee, Ann <ann@client.example>` eingeben, nur die Adresse übernommen.
 
 Um E-Mails mit verschachtelter UND/ODER-Logik wie `(A AND B) OR (C AND D)` zu taggen, erstellen Sie eine Regel pro Gruppe. Stellen Sie in beiden Regeln **Erfüllen** auf **Alle Bedingungen** und verwenden Sie dieselben Konten, denselben Zeitpunkt und dasselbe Tag. So weisen Sie beispielsweise das Tag **Receipts** Nachrichten von `billing@studio.example` mit Anhang sowie Nachrichten von `orders@shop.example` mit `Receipt` im Betreff zu.
 
@@ -71,7 +71,7 @@ Regeln für eingehende E-Mails können auf Nachrichten wirken, die in beliebigen
 
 ### Muster und Textoptionen
 
-**entspricht Muster** und **entspricht nicht Muster** behandeln den gesamten Wert als einen regulären Ausdruck ohne Berücksichtigung der Groß-/Kleinschreibung. Zum Beispiel passt `^order #\d{5}` auf einen Betreff, der mit „order #“ gefolgt von fünf Ziffern beginnt. Kommas sind dabei wörtliche Bestandteile des Musters. **Von** wird mit dem Namen des Absenders, seiner Adresse und beidem zusammen als `Name <address>` abgeglichen. **An** prüft jeden An- und Cc-Empfänger auf dieselbe Weise, und **Anhangsname** prüft den Dateinamen jedes Anhangs. Meron prüft Muster beim Speichern. Lookaround und Rückverweise werden in Mustern nicht unterstützt. Syntax und unterstützte Funktionen finden Sie in der [Rust-Regex-Referenz](https://docs.rs/regex/latest/regex/#syntax).
+**entspricht Muster** und **entspricht nicht Muster** behandeln den gesamten Wert als einen regulären Ausdruck ohne Berücksichtigung der Groß-/Kleinschreibung. Zum Beispiel passt `^order #\d{5}` auf einen Betreff, der mit „order #“ gefolgt von fünf Ziffern beginnt. Kommas sind dabei wörtliche Bestandteile des Musters. **Von** wird mit dem Namen des Absenders, seiner Adresse und beidem zusammen als `Name <address>` abgeglichen. **An** prüft jeden An- und Cc-Empfänger auf dieselbe Weise, **Beliebiger Teilnehmer** prüft den Absender und jeden An-, Cc- und Bcc-Empfänger, und **Anhangsname** prüft den Dateinamen jedes Anhangs. Meron prüft Muster beim Speichern. Lookaround und Rückverweise werden in Mustern nicht unterstützt. Syntax und unterstützte Funktionen finden Sie in der [Rust-Regex-Referenz](https://docs.rs/regex/latest/regex/#syntax).
 
 Nutzen Sie **Akzente ignorieren**, um bei einem Textvergleich oder Muster Text wie „Łódź“ mit `lodz` oder „Straße“ mit `strasse` abzugleichen. Für **Nachrichtentext** und **Betreff oder Nachrichtentext** prüft **Zitierten Text überspringen** nur, was der Absender selbst geschrieben hat: Frühere, in Antworten zitierte Nachrichten und in Inline-Antworten mit `>` zitierte Zeilen werden ausgelassen. Zitierte Inhalte in Weiterleitungen behält Meron bei, da genau diese weitergegeben werden.
 

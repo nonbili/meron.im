@@ -13,7 +13,7 @@ Les règles s'exécutent sur votre appareil pendant que Meron synchronise votre 
 
 ## Créer une règle
 
-1. Ouvrez **Paramètres → Règles** et choisissez **Ajouter une règle**.
+1. Ouvrez **Paramètres → Règles** et choisissez **Ajouter une règle**. Donnez-lui un **Nom** si vous le souhaitez, par exemple celui d'un projet ou d'un client. La liste des règles affiche le nom au-dessus des conditions et des actions de la règle.
 2. Sous **Exécuter sur**, choisissez **Le courrier que je reçois** ou **Le courrier que j'envoie**. Utilisez **S'applique à** pour limiter la règle à certains comptes.
 3. Sous **Quand le nouveau courrier correspond à**, utilisez **Ajouter une condition** pour choisir les messages concernés. Si vous ajoutez plusieurs conditions, utilisez **Correspondance** pour indiquer si toutes les conditions ou au moins une doivent correspondre.
 4. Pour le courrier entrant, utilisez **Quand exécuter** pour choisir le moment d'exécution.
@@ -57,11 +57,11 @@ Meron vérifie le courrier déjà stocké sur cet appareil. Pour une règle sur 
 
 Chaque condition vérifie une partie du message. Avec plusieurs conditions, choisissez **Toutes les conditions** pour exiger que chaque ligne corresponde, ou **Une condition** pour qu'au moins une corresponde. Si vous laissez les conditions vides, tous les messages dans le champ de la règle correspondent.
 
-- **De**, **À**, **Objet**, **Corps**, **Objet ou corps** et **Nom de la pièce jointe** prennent en charge **contient**, **ne contient pas**, **correspond au motif** et **ne correspond pas au motif**. **De** vérifie le nom et l'adresse de l'expéditeur. **À** vérifie à la fois À et Cc.
+- **De**, **À**, **N'importe quel participant**, **Objet**, **Corps**, **Objet ou corps** et **Nom de la pièce jointe** prennent en charge **contient**, **ne contient pas**, **correspond au motif** et **ne correspond pas au motif**. **De** vérifie le nom et l'adresse de l'expéditeur. **À** vérifie à la fois À et Cc, mais pas Cci. **N'importe quel participant** vérifie De, À, Cc et Cci en même temps : une seule ligne couvre donc toutes les personnes d'un message. Cci n'est généralement visible que sur le courrier que vous avez envoyé et, pour le courrier plus ancien, Meron ne le vérifie qu'une fois le message téléchargé.
 - **Étiquette** et **Dossier** vous permettent de choisir une étiquette ou un dossier existant et de comparer avec **est** ou **n'est pas**.
 - **Avec pièce jointe**, **Non lus** et **Suivis** acceptent **Oui** ou **Non**.
 
-Dans **De**, **À**, **Objet** et **Nom de la pièce jointe**, séparez les valeurs par des virgules pour correspondre à n'importe laquelle d'entre elles. Par exemple, **Objet** **contient** `Invoice,Receipt` correspond à un objet contenant l'un ou l'autre mot.
+Dans **De**, **À**, **N'importe quel participant**, **Objet** et **Nom de la pièce jointe**, séparez les valeurs par des virgules pour correspondre à n'importe laquelle d'entre elles. Par exemple, **Objet** **contient** `Invoice,Receipt` correspond à un objet contenant l'un ou l'autre mot, et **ne contient pas** avec la même valeur correspond à un objet ne contenant aucun des deux. Cela vaut que **Correspondance** soit réglé sur **Toutes les conditions** ou sur **Une condition**, ce choix déterminant seulement comment se combinent les conditions distinctes. Dans **De**, **À** et **N'importe quel participant**, si vous saisissez un destinataire sous la forme `Lee, Ann <ann@client.example>`, seule l'adresse est conservée.
 
 Pour étiqueter des messages avec une logique ET/OU imbriquée telle que `(A AND B) OR (C AND D)`, créez une règle par groupe. Réglez **Correspondance** sur **Toutes les conditions** dans les deux règles et utilisez les mêmes comptes, le même moment d'exécution et la même étiquette. Par exemple, appliquez **Receipts** aux messages de `billing@studio.example` comportant une pièce jointe, ou aux messages de `orders@shop.example` contenant `Receipt` dans l'objet.
 
@@ -71,7 +71,7 @@ Les règles de courrier reçu peuvent agir sur les messages arrivant dans n'impo
 
 ### Motifs et options de texte
 
-**correspond au motif** et **ne correspond pas au motif** traitent toute la valeur comme une seule expression régulière insensible à la casse. Par exemple, `^order #\d{5}` correspond à un objet qui commence par « order # » suivi de cinq chiffres. Les virgules font partie littéralement du motif. **De** est comparé au nom de l'expéditeur, à son adresse et aux deux ensemble sous la forme `Name <address>`. **À** vérifie chaque destinataire À et Cc de la même façon, et **Nom de la pièce jointe** vérifie le nom de fichier de chaque pièce jointe. Meron valide les motifs à l'enregistrement. Les motifs ne prennent pas en charge les assertions avant ou arrière (lookaround) ni les références arrière. Pour la syntaxe et les fonctionnalités prises en charge, consultez la [référence regex de Rust](https://docs.rs/regex/latest/regex/#syntax).
+**correspond au motif** et **ne correspond pas au motif** traitent toute la valeur comme une seule expression régulière insensible à la casse. Par exemple, `^order #\d{5}` correspond à un objet qui commence par « order # » suivi de cinq chiffres. Les virgules font partie littéralement du motif. **De** est comparé au nom de l'expéditeur, à son adresse et aux deux ensemble sous la forme `Name <address>`. **À** vérifie chaque destinataire À et Cc de la même façon, **N'importe quel participant** vérifie l'expéditeur et chaque destinataire À, Cc et Cci, et **Nom de la pièce jointe** vérifie le nom de fichier de chaque pièce jointe. Meron valide les motifs à l'enregistrement. Les motifs ne prennent pas en charge les assertions avant ou arrière (lookaround) ni les références arrière. Pour la syntaxe et les fonctionnalités prises en charge, consultez la [référence regex de Rust](https://docs.rs/regex/latest/regex/#syntax).
 
 Utilisez **Ignorer les accents** pour faire correspondre un texte tel que « Łódź » avec `lodz`, ou « Straße » avec `strasse`, dans une comparaison de texte ou un motif. Pour **Corps** et **Objet ou corps**, utilisez **Ignorer le texte cité** pour ne vérifier que ce que l'expéditeur a écrit, en excluant les messages précédents cités dans les réponses et les lignes citées avec `>` dans les réponses intercalées. Meron conserve le contenu cité des transferts, puisque c'est justement ce qu'ils transmettent.
 

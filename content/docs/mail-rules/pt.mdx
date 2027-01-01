@@ -13,7 +13,7 @@ As regras são executadas no seu dispositivo enquanto o Meron sincroniza o corre
 
 ## Criar uma regra
 
-1. Abra **Definições → Regras** e escolha **Adicionar regra**.
+1. Abra **Definições → Regras** e escolha **Adicionar regra**. Se quiser, dê-lhe um **Nome**, como o de um projeto ou cliente. A lista de regras mostra o nome por cima das condições e ações da regra.
 2. Em **Executar em**, escolha **Correio que recebo** ou **Correio que envio**. Utilize **Aplica-se a** para limitar a regra a contas específicas.
 3. Em **Quando o correio novo corresponder a**, utilize **Adicionar condição** para escolher a que mensagens a regra se aplica. Se adicionar várias condições, utilize **Corresponder** para escolher se todas ou qualquer uma delas tem de corresponder.
 4. Para correio recebido, utilize **Quando executar** para escolher o momento.
@@ -57,11 +57,11 @@ O Meron verifica o correio já guardado neste dispositivo. Para uma regra de cor
 
 Cada condição verifica uma parte da mensagem. Com várias condições, escolha **Todas as condições** para exigir todas as linhas ou **Qualquer condição** para corresponder pelo menos a uma. Deixar as condições vazias faz corresponder todas as mensagens no âmbito da regra.
 
-- **De**, **Para**, **Assunto**, **Corpo**, **Assunto ou corpo** e **Nome do anexo** suportam **contém**, **não contém**, **corresponde ao padrão** e **não corresponde ao padrão**. **De** verifica o nome e o endereço do remetente. **Para** verifica tanto Para como Cc.
+- **De**, **Para**, **Qualquer participante**, **Assunto**, **Corpo**, **Assunto ou corpo** e **Nome do anexo** suportam **contém**, **não contém**, **corresponde ao padrão** e **não corresponde ao padrão**. **De** verifica o nome e o endereço do remetente. **Para** verifica tanto Para como Cc, mas não Bcc. **Qualquer participante** verifica De, Para, Cc e Bcc em simultâneo, por isso uma única linha abrange todas as pessoas de uma mensagem. Normalmente, Bcc só é visível no correio que enviou e, no correio mais antigo, o Meron só o verifica depois de a mensagem ter sido descarregada.
 - **Etiqueta** e **Pasta** permitem escolher uma etiqueta ou pasta existente e compará-la com **é** ou **não é**.
 - **Com anexo**, **Não lidos** e **Com estrela** aceitam **Sim** ou **Não**.
 
-Em **De**, **Para**, **Assunto** e **Nome do anexo**, separe valores com vírgulas para corresponder a qualquer um deles. Por exemplo, **Assunto** **contém** `Invoice,Receipt` corresponde a um assunto que contenha qualquer uma das palavras.
+Em **De**, **Para**, **Qualquer participante**, **Assunto** e **Nome do anexo**, separe valores com vírgulas para corresponder a qualquer um deles. Por exemplo, **Assunto** **contém** `Invoice,Receipt` corresponde a um assunto que contenha qualquer uma das palavras, e **não contém** com o mesmo valor corresponde a um assunto que não contenha nenhuma delas. Isto aplica-se quer **Corresponder** esteja definido como **Todas as condições** quer como **Qualquer condição**, uma vez que essa opção só decide como se combinam condições distintas. Em **De**, **Para** e **Qualquer participante**, um destinatário introduzido como `Lee, Ann <ann@client.example>` é guardado apenas com o endereço.
 
 Para etiquetar correio usando lógica E/OU aninhada, como `(A AND B) OR (C AND D)`, crie uma regra por grupo. Defina **Corresponder** como **Todas as condições** em ambas as regras e utilize as mesmas contas, temporização e etiqueta. Por exemplo, aplique **Receipts** a mensagens de `billing@studio.example` que tenham um anexo, ou a mensagens de `orders@shop.example` com `Receipt` no assunto.
 
@@ -71,7 +71,7 @@ As regras de correio recebido podem atuar sobre correio que chegue a qualquer pa
 
 ### Padrões e opções de texto
 
-**corresponde ao padrão** e **não corresponde ao padrão** tratam o valor inteiro como uma expressão regular insensível a maiúsculas e minúsculas. Por exemplo, `^order #\d{5}` corresponde a um assunto que comece por “order #” seguido de cinco dígitos. As vírgulas fazem parte literal de um padrão. **De** é verificado em relação ao nome do remetente, ao seu endereço e a ambos em conjunto como `Name <address>`. **Para** verifica cada destinatário em Para e Cc da mesma forma, e **Nome do anexo** verifica o nome de ficheiro de cada anexo. O Meron valida os padrões quando guarda. Os padrões não suportam lookaround nem referências anteriores (backreferences). Para a sintaxe e funcionalidades suportadas, consulte a [referência de regex do Rust](https://docs.rs/regex/latest/regex/#syntax).
+**corresponde ao padrão** e **não corresponde ao padrão** tratam o valor inteiro como uma expressão regular insensível a maiúsculas e minúsculas. Por exemplo, `^order #\d{5}` corresponde a um assunto que comece por “order #” seguido de cinco dígitos. As vírgulas fazem parte literal de um padrão. **De** é verificado em relação ao nome do remetente, ao seu endereço e a ambos em conjunto como `Name <address>`. **Para** verifica cada destinatário em Para e Cc da mesma forma, **Qualquer participante** verifica o remetente e cada destinatário em Para, Cc e Bcc, e **Nome do anexo** verifica o nome de ficheiro de cada anexo. O Meron valida os padrões quando guarda. Os padrões não suportam lookaround nem referências anteriores (backreferences). Para a sintaxe e funcionalidades suportadas, consulte a [referência de regex do Rust](https://docs.rs/regex/latest/regex/#syntax).
 
 Utilize **Ignorar acentos** para fazer corresponder texto como “Łódź” com `lodz`, ou “Straße” com `strasse`, numa comparação de texto ou padrão. Para **Corpo** e **Assunto ou corpo**, utilize **Ignorar texto citado** para verificar apenas o que o remetente escreveu, excluindo mensagens anteriores citadas em respostas e linhas citadas com `>` em respostas intercaladas. O Meron mantém o conteúdo citado de reencaminhamentos, uma vez que é isso que transmitem.
 

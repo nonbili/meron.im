@@ -13,7 +13,7 @@ Rules run on your device while Meron syncs mail. They’re available on desktop,
 
 ## Create a rule
 
-1. Open **Settings → Rules** and choose **Add rule**.
+1. Open **Settings → Rules** and choose **Add rule**. Give it a **Name** if you like, such as a project or client. The rules list shows the name above the rule's conditions and actions.
 2. Under **Run on**, choose **Mail I receive** or **Mail I send**. Use **Applies to** to limit the rule to specific accounts.
 3. Under **When mail matches**, use **Add condition** to choose which messages the rule applies to. If you add multiple conditions, use **Match** to choose whether all or any of them must match.
 4. For incoming mail, use **When to run** to choose the timing.
@@ -57,11 +57,11 @@ Meron checks mail already stored on this device. For a received-mail rule, it ch
 
 Each condition checks one part of the message. With multiple conditions, choose **All conditions** to require every row or **Any condition** to match at least one. Leaving the conditions empty matches every message in the rule's scope.
 
-- **From**, **To**, **Subject**, **Body**, **Subject or body**, and **Attachment name** support **contains**, **doesn't contain**, **matches pattern**, and **doesn't match pattern**. **From** checks the sender's name and address. **To** checks both To and Cc.
+- **From**, **To**, **Any participant**, **Subject**, **Body**, **Subject or body**, and **Attachment name** support **contains**, **doesn't contain**, **matches pattern**, and **doesn't match pattern**. **From** checks the sender's name and address. **To** checks both To and Cc, but not Bcc. **Any participant** checks From, To, Cc, and Bcc at once, so one row covers everyone on a message. Bcc is usually visible only on mail you sent, and for older mail, Meron checks it only once the message has been downloaded.
 - **Tag** and **Folder** let you pick an existing tag or folder and compare it with **is** or **isn't**.
 - **Has attachment**, **Unread**, and **Starred** take **Yes** or **No**.
 
-In **From**, **To**, **Subject**, and **Attachment name**, separate values with commas to match any of them. For example, **Subject** **contains** `Invoice,Receipt` matches a subject containing either word.
+In **From**, **To**, **Any participant**, **Subject**, and **Attachment name**, separate values with commas to match any of them. For example, **Subject** **contains** `Invoice,Receipt` matches a subject containing either word, and **doesn't contain** with the same value matches a subject containing neither. This holds whether **Match** is **All conditions** or **Any condition**, which only decides how separate conditions combine. In **From**, **To**, and **Any participant**, a recipient you enter as `Lee, Ann <ann@client.example>` is kept as the address alone.
 
 To tag mail using nested AND/OR logic such as `(A AND B) OR (C AND D)`, create one rule per group. Set **Match** to **All conditions** in both rules and use the same accounts, timing, and tag. For example, apply **Receipts** to messages from `billing@studio.example` that have an attachment, or to messages from `orders@shop.example` with `Receipt` in the subject.
 
@@ -71,7 +71,7 @@ Received-mail rules can act on mail arriving in any folder this device syncs, ex
 
 ### Patterns and text options
 
-**matches pattern** and **doesn't match pattern** treat the whole value as one case-insensitive regular expression. For example, `^order #\d{5}` matches a subject that starts with “order #” followed by five digits. Commas are literal parts of a pattern. **From** is checked against the sender's name, their address, and both together as `Name <address>`. **To** checks each To and Cc recipient the same way, and **Attachment name** checks each attachment's filename. Meron validates patterns when you save. Patterns don't support lookaround or backreferences. For syntax and supported features, see the [Rust regex reference](https://docs.rs/regex/latest/regex/#syntax).
+**matches pattern** and **doesn't match pattern** treat the whole value as one case-insensitive regular expression. For example, `^order #\d{5}` matches a subject that starts with “order #” followed by five digits. Commas are literal parts of a pattern. **From** is checked against the sender's name, their address, and both together as `Name <address>`. **To** checks each To and Cc recipient the same way, **Any participant** checks the sender and every To, Cc, and Bcc recipient, and **Attachment name** checks each attachment's filename. Meron validates patterns when you save. Patterns don't support lookaround or backreferences. For syntax and supported features, see the [Rust regex reference](https://docs.rs/regex/latest/regex/#syntax).
 
 Use **Ignore accents** to match text such as “Łódź” with `lodz`, or “Straße” with `strasse`, in a text comparison or pattern. For **Body** and **Subject or body**, use **Skip quoted text** to check only what the sender wrote, leaving out earlier messages quoted in replies and lines quoted with `>` in inline answers. Meron keeps the quoted content of forwards, since that is what they pass on.
 

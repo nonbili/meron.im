@@ -13,7 +13,7 @@ Le regole vengono eseguite sul tuo dispositivo mentre Meron sincronizza la posta
 
 ## Crea una regola
 
-1. Apri **Impostazioni → Regole** e scegli **Aggiungi regola**.
+1. Apri **Impostazioni → Regole** e scegli **Aggiungi regola**. Se vuoi, inserisci un **Nome**, ad esempio quello di un progetto o di un cliente. L'elenco delle regole mostra il nome sopra le condizioni e le azioni della regola.
 2. Sotto **Esegui su**, scegli **Posta che ricevo** o **Posta che invio**. Usa **Si applica a** per limitare la regola ad account specifici.
 3. Sotto **Quando la nuova posta corrisponde a**, usa **Aggiungi condizione** per scegliere a quali messaggi applicare la regola. Se aggiungi più condizioni, usa **Corrispondenza** per scegliere se devono corrispondere tutte o almeno una.
 4. Per la posta in arrivo, usa **Quando eseguire** per scegliere la tempistica.
@@ -57,11 +57,11 @@ Meron controlla la posta già archiviata su questo dispositivo. Per una regola s
 
 Ogni condizione controlla una parte del messaggio. Con più condizioni, scegli **Tutte le condizioni** per richiedere che ogni riga corrisponda oppure **Una qualsiasi condizione** per farne corrispondere almeno una. Lasciare le condizioni vuote corrisponde a ogni messaggio nell'ambito della regola.
 
-- **Da**, **A**, **Oggetto**, **Corpo**, **Oggetto o corpo** e **Nome dell'allegato** supportano **contiene**, **non contiene**, **corrisponde al modello** e **non corrisponde al modello**. **Da** controlla il nome e l'indirizzo del mittente. **A** controlla sia A che Cc.
+- **Da**, **A**, **Qualsiasi partecipante**, **Oggetto**, **Corpo**, **Oggetto o corpo** e **Nome dell'allegato** supportano **contiene**, **non contiene**, **corrisponde al modello** e **non corrisponde al modello**. **Da** controlla il nome e l'indirizzo del mittente. **A** controlla sia A che Cc, ma non Ccn. **Qualsiasi partecipante** controlla Da, A, Cc e Ccn insieme, quindi una sola riga comprende tutte le persone di un messaggio. Di solito Ccn è visibile solo nella posta che hai inviato e, per la posta meno recente, Meron lo controlla solo dopo che il messaggio è stato scaricato.
 - **Tag** e **Cartella** ti consentono di scegliere un tag o una cartella esistente e confrontarlo con **è** o **non è**.
 - **Con allegato**, **Non letti** e **Speciali** accettano **Sì** o **No**.
 
-In **Da**, **A**, **Oggetto** e **Nome dell'allegato**, separa i valori con virgole per trovare una corrispondenza con uno qualsiasi di essi. Ad esempio, **Oggetto** **contiene** `Invoice,Receipt` corrisponde a un oggetto che contiene l'una o l'altra parola.
+In **Da**, **A**, **Qualsiasi partecipante**, **Oggetto** e **Nome dell'allegato**, separa i valori con virgole per trovare una corrispondenza con uno qualsiasi di essi. Ad esempio, **Oggetto** **contiene** `Invoice,Receipt` corrisponde a un oggetto che contiene l'una o l'altra parola, e **non contiene** con lo stesso valore corrisponde a un oggetto che non contiene nessuna delle due. Questo vale sia che **Corrispondenza** sia impostata su **Tutte le condizioni** sia su **Una qualsiasi condizione**, perché quella scelta decide solo come si combinano condizioni distinte. In **Da**, **A** e **Qualsiasi partecipante**, di un destinatario inserito come `Lee, Ann <ann@client.example>` viene conservato solo l'indirizzo.
 
 Per taggare la posta usando logica AND/OR annidata come `(A AND B) OR (C AND D)`, crea una regola per ciascun gruppo. Imposta **Corrispondenza** su **Tutte le condizioni** in entrambe le regole e usa gli stessi account, la stessa tempistica e lo stesso tag. Ad esempio, applica **Receipts** ai messaggi da `billing@studio.example` che hanno un allegato, oppure ai messaggi da `orders@shop.example` con `Receipt` nell'oggetto.
 
@@ -71,7 +71,7 @@ Le regole sulla posta ricevuta possono agire sui messaggi in arrivo in qualsiasi
 
 ### Pattern e opzioni di testo
 
-**corrisponde al modello** e **non corrisponde al modello** trattano l'intero valore come una singola espressione regolare senza distinzione tra maiuscole e minuscole. Ad esempio, `^order #\d{5}` corrisponde a un oggetto che inizia con “order #” seguito da cinque cifre. Le virgole fanno parte letteralmente del pattern. **Da** viene confrontato con il nome del mittente, con il suo indirizzo e con entrambi insieme nella forma `Name <address>`. **A** controlla allo stesso modo ogni destinatario in A e Cc, e **Nome dell'allegato** controlla il nome di file di ogni allegato. Meron convalida i pattern al momento del salvataggio. I pattern non supportano lookaround né backreference. Per sintassi e funzionalità supportate, consulta il [riferimento regex di Rust](https://docs.rs/regex/latest/regex/#syntax).
+**corrisponde al modello** e **non corrisponde al modello** trattano l'intero valore come una singola espressione regolare senza distinzione tra maiuscole e minuscole. Ad esempio, `^order #\d{5}` corrisponde a un oggetto che inizia con “order #” seguito da cinque cifre. Le virgole fanno parte letteralmente del pattern. **Da** viene confrontato con il nome del mittente, con il suo indirizzo e con entrambi insieme nella forma `Name <address>`. **A** controlla allo stesso modo ogni destinatario in A e Cc, **Qualsiasi partecipante** controlla il mittente e ogni destinatario in A, Cc e Ccn, e **Nome dell'allegato** controlla il nome di file di ogni allegato. Meron convalida i pattern al momento del salvataggio. I pattern non supportano lookaround né backreference. Per sintassi e funzionalità supportate, consulta il [riferimento regex di Rust](https://docs.rs/regex/latest/regex/#syntax).
 
 Usa **Ignora gli accenti** per far corrispondere testi come “Łódź” con `lodz`, o “Straße” con `strasse`, in un confronto di testo o pattern. Per **Corpo** e **Oggetto o corpo**, usa **Salta il testo citato** per controllare solo ciò che ha scritto il mittente, escludendo i messaggi precedenti citati nelle risposte e le righe citate con `>` nelle risposte inline. Meron mantiene il contenuto citato negli inoltri, perché è proprio ciò che trasmettono.
 

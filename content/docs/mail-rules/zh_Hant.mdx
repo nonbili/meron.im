@@ -13,7 +13,7 @@ order: 1
 
 ## 建立規則
 
-1. 開啟<Strong>設定 → 規則</Strong>，然後選擇<Strong>新增規則</Strong>。
+1. 開啟<Strong>設定 → 規則</Strong>，然後選擇<Strong>新增規則</Strong>。如有需要，可以填寫<Strong>名稱</Strong>，例如專案或客戶的名稱。規則清單會在規則的條件與動作上方顯示這個名稱。
 2. 在<Strong>執行於</Strong>下，選擇<Strong>我收到的郵件</Strong>或<Strong>我寄出的郵件</Strong>。使用<Strong>適用於</Strong>可將規則限制於特定帳戶。
 3. 在<Strong>當新郵件符合</Strong>下，使用<Strong>新增條件</Strong>選擇規則套用的郵件。若新增多個條件，請使用<Strong>符合</Strong>決定需符合所有條件或任一條件。
 4. 針對收到的郵件，使用<Strong>何時執行</Strong>選擇觸發時間。
@@ -57,11 +57,11 @@ Meron 會檢查已儲存在這台裝置上的郵件。針對收件規則，它�
 
 每個條件會檢查郵件的其中一部分。設定多個條件時，選擇<Strong>所有條件</Strong>要求每一列皆須符合，或選擇<Strong>任一條件</Strong>只要符合至少一列即可。若留空條件，則會符合規則範圍內的所有郵件。
 
-- <Strong>寄件者</Strong>、<Strong>收件者</Strong>、<Strong>主旨</Strong>、<Strong>內文</Strong>、<Strong>主旨或內文</Strong>與<Strong>附件名稱</Strong>支援<Strong>包含</Strong>、<Strong>不包含</Strong>、<Strong>符合模式</Strong>與<Strong>不符合模式</Strong>。<Strong>寄件者</Strong>會檢查寄件者名稱與地址；<Strong>收件者</Strong>會同時檢查收件者（To）與副本（Cc）。
+- <Strong>寄件者</Strong>、<Strong>收件者</Strong>、<Strong>任一參與者</Strong>、<Strong>主旨</Strong>、<Strong>內文</Strong>、<Strong>主旨或內文</Strong>與<Strong>附件名稱</Strong>支援<Strong>包含</Strong>、<Strong>不包含</Strong>、<Strong>符合模式</Strong>與<Strong>不符合模式</Strong>。<Strong>寄件者</Strong>會檢查寄件者名稱與地址；<Strong>收件者</Strong>會同時檢查收件者（To）與副本（Cc），但不檢查密件副本（Bcc）。<Strong>任一參與者</Strong>會一次檢查寄件者（From）、收件者（To）、副本（Cc）與密件副本（Bcc），因此只需一列即可涵蓋郵件中的所有人。密件副本通常只在你寄出的郵件中可見；若是較舊的郵件，Meron 只有在郵件下載後才會檢查密件副本。
 - <Strong>標籤</Strong>與<Strong>資料夾</Strong>可讓你挑選現有標籤或資料夾，並以<Strong>是</Strong>或<Strong>不是</Strong>進行比對。
 - <Strong>有附件</Strong>、<Strong>未讀</Strong>與<Strong>已加星號</Strong>接受<Strong>是</Strong>或<Strong>否</Strong>。
 
-在<Strong>寄件者</Strong>、<Strong>收件者</Strong>、<Strong>主旨</Strong>與<Strong>附件名稱</Strong>中，可用半形逗號分隔多個值以符合其中任一項。例如，<Strong>主旨</Strong> <Strong>包含</Strong> `Invoice,Receipt` 會符合主旨中含有這兩個詞之一的任何郵件。
+在<Strong>寄件者</Strong>、<Strong>收件者</Strong>、<Strong>任一參與者</Strong>、<Strong>主旨</Strong>與<Strong>附件名稱</Strong>中，可用半形逗號分隔多個值以符合其中任一項。例如，<Strong>主旨</Strong> <Strong>包含</Strong> `Invoice,Receipt` 會符合主旨中含有這兩個詞之一的任何郵件，而對相同的值使用<Strong>不包含</Strong>，則會符合主旨中兩個詞都不包含的郵件。無論<Strong>符合</Strong>設為<Strong>所有條件</Strong>或<Strong>任一條件</Strong>，都是如此，這項設定只決定不同條件之間如何組合。在<Strong>寄件者</Strong>、<Strong>收件者</Strong>與<Strong>任一參與者</Strong>中，以 `Lee, Ann <ann@client.example>` 形式輸入的對象只會保留地址。
 
 若要使用如 `(A AND B) OR (C AND D)` 的巢狀 AND/OR 邏輯為郵件加上標籤，請為每組條件各建立一條規則。在兩條規則中皆將<Strong>符合</Strong>設為<Strong>所有條件</Strong>，並使用相同的帳戶、執行時機與標籤。例如，將<Strong>Receipts</Strong>套用於來自 `billing@studio.example` 且含有附件的郵件，或來自 `orders@shop.example` 且主旨含 `Receipt` 的郵件。
 
@@ -71,7 +71,7 @@ Meron 會檢查已儲存在這台裝置上的郵件。針對收件規則，它�
 
 ### 模式與文字選項
 
-<Strong>符合模式</Strong>與<Strong>不符合模式</Strong>會將整個值視為一個不區分大小寫的規則運算式。例如，`^order #\d{5}` 會符合以「order #」開頭並接著五個數字的主旨。逗號會被視為模式中的字面字元。<Strong>寄件者</Strong>會分別比對寄件者名稱、地址，以及兩者合併的 `Name <address>` 形式。<Strong>收件者</Strong>會以相同方式檢查每位收件者（To）與副本（Cc）收件者，<Strong>附件名稱</Strong>則會檢查每個附件的檔名。儲存時 Meron 會驗證模式是否有效。模式不支援環視（lookaround）或反向參照（backreference）。語法與支援功能請參閱 [Rust 規則運算式參考](https://docs.rs/regex/latest/regex/#syntax)。
+<Strong>符合模式</Strong>與<Strong>不符合模式</Strong>會將整個值視為一個不區分大小寫的規則運算式。例如，`^order #\d{5}` 會符合以「order #」開頭並接著五個數字的主旨。逗號會被視為模式中的字面字元。<Strong>寄件者</Strong>會分別比對寄件者名稱、地址，以及兩者合併的 `Name <address>` 形式。<Strong>收件者</Strong>會以相同方式檢查每位收件者（To）與副本（Cc）收件者，<Strong>任一參與者</Strong>會檢查寄件者以及每位收件者（To）、副本（Cc）與密件副本（Bcc）收件者，<Strong>附件名稱</Strong>則會檢查每個附件的檔名。儲存時 Meron 會驗證模式是否有效。模式不支援環視（lookaround）或反向參照（backreference）。語法與支援功能請參閱 [Rust 規則運算式參考](https://docs.rs/regex/latest/regex/#syntax)。
 
 在文字比對或模式中使用<Strong>忽略重音符號</Strong>，即可用 `lodz` 比對「Łódź」，或用 `strasse` 比對「Straße」等文字。針對<Strong>內文</Strong>與<Strong>主旨或內文</Strong>，使用<Strong>略過引用文字</Strong>可只檢查寄件者親自撰寫的內容，排除回覆中引用的較早郵件，以及行內回覆中以 `>` 開頭的引用行。Meron 會保留轉寄郵件的引用內容，因為那正是轉寄要傳達的內容。
 

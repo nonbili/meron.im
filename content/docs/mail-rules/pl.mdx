@@ -13,7 +13,7 @@ Reguły działają na Twoim urządzeniu podczas synchronizacji poczty przez Mero
 
 ## Tworzenie reguły
 
-1. Otwórz **Ustawienia → Reguły** i wybierz **Dodaj regułę**.
+1. Otwórz **Ustawienia → Reguły** i wybierz **Dodaj regułę**. Jeśli chcesz, wypełnij pole **Nazwa**, na przykład nazwą projektu lub klienta. Lista reguł pokazuje nazwę nad warunkami i akcjami reguły.
 2. W sekcji **Uruchamiaj dla** wybierz **Poczty, którą odbieram** lub **Poczty, którą wysyłam**. Użyj opcji **Dotyczy**, aby ograniczyć regułę do wybranych kont.
 3. W sekcji **Gdy nowa poczta pasuje do** użyj **Dodaj warunek**, aby wskazać wiadomości objęte regułą. Jeśli dodasz kilka warunków, użyj opcji **Dopasuj**, aby wybrać, czy muszą być spełnione wszystkie, czy dowolny z nich.
 4. Dla poczty przychodzącej użyj **Kiedy uruchomić**, aby ustawić moment działania.
@@ -57,11 +57,11 @@ Meron sprawdza pocztę zapisaną już na tym urządzeniu. Dla reguły poczty prz
 
 Każdy warunek sprawdza jedną część wiadomości. Przy wielu warunkach wybierz **Wszystkie warunki**, aby wymagać spełnienia każdego wiersza, lub **Dowolny warunek**, aby wystarczyło dopasowanie przynajmniej jednego. Pozostawienie warunków pustych dopasowuje każdą wiadomość w zakresie reguły.
 
-- **Od**, **Do**, **Temat**, **Treść**, **Temat lub treść** oraz **Nazwa załącznika** obsługują opcje **zawiera**, **nie zawiera**, **pasuje do wzorca** i **nie pasuje do wzorca**. **Od** sprawdza nazwę i adres nadawcy. **Do** sprawdza zarówno pole Do, jak i DW.
+- **Od**, **Do**, **Dowolny uczestnik**, **Temat**, **Treść**, **Temat lub treść** oraz **Nazwa załącznika** obsługują opcje **zawiera**, **nie zawiera**, **pasuje do wzorca** i **nie pasuje do wzorca**. **Od** sprawdza nazwę i adres nadawcy. **Do** sprawdza zarówno pole Do, jak i DW, ale nie UDW. **Dowolny uczestnik** sprawdza jednocześnie pola Od, Do, DW i UDW, więc jeden wiersz obejmuje wszystkie osoby w wiadomości. Pole UDW jest zwykle widoczne tylko w wysłanej przez Ciebie poczcie, a w starszej poczcie Meron sprawdza je dopiero po pobraniu wiadomości.
 - **Tag** i **Folder** pozwalają wybrać istniejący tag lub folder i porównać go za pomocą **jest** albo **nie jest**.
 - **Z załącznikiem**, **Nieprzeczytane** i **Oznaczone gwiazdką** przyjmują wartość **Tak** lub **Nie**.
 
-W polach **Od**, **Do**, **Temat** i **Nazwa załącznika** rozdzielaj wartości przecinkami, aby dopasować dowolną z nich. Na przykład **Temat** **zawiera** `Invoice,Receipt` dopasuje temat zawierający którekolwiek z tych słów.
+W polach **Od**, **Do**, **Dowolny uczestnik**, **Temat** i **Nazwa załącznika** rozdzielaj wartości przecinkami, aby dopasować dowolną z nich. Na przykład **Temat** **zawiera** `Invoice,Receipt` dopasuje temat zawierający którekolwiek z tych słów, a **nie zawiera** z tą samą wartością dopasuje temat, w którym nie ma żadnego z nich. Jest tak niezależnie od tego, czy opcja **Dopasuj** ma wartość **Wszystkie warunki**, czy **Dowolny warunek**, ponieważ określa ona tylko sposób łączenia osobnych warunków. W polach **Od**, **Do** i **Dowolny uczestnik** z odbiorcy wpisanego jako `Lee, Ann <ann@client.example>` zachowywany jest sam adres.
 
 Aby tagować pocztę przy użyciu zagnieżdżonej logiki ORAZ/LUB, np. `(A AND B) OR (C AND D)`, utwórz jedną regułę dla każdej grupy. W obu regułach ustaw **Dopasuj** na **Wszystkie warunki** i wybierz te same konta, moment uruchomienia oraz tag. Możesz na przykład nadawać tag **Receipts** wiadomościom od `billing@studio.example` z załącznikiem albo wiadomościom od `orders@shop.example` zawierającym `Receipt` w temacie.
 
@@ -71,7 +71,7 @@ Warunki **Treść** oraz **Temat lub treść** czekają na pobranie wiadomości.
 
 ### Wzorce i opcje tekstu
 
-Opcje **pasuje do wzorca** i **nie pasuje do wzorca** traktują całą wartość jako jedno wyrażenie regularne bez rozróżniania wielkości liter. Na przykład `^order #\d{5}` dopasuje temat zaczynający się od „order #”, po którym następuje pięć cyfr. Przecinki są traktowane dosłownie jako część wzorca. **Od** jest porównywane z nazwą nadawcy, jego adresem oraz z obydwoma razem w postaci `Name <address>`. **Do** sprawdza w ten sam sposób każdego odbiorcę z pól Do i DW, a **Nazwa załącznika** sprawdza nazwę pliku każdego załącznika. Meron sprawdza poprawność wzorców podczas zapisywania. Wzorce nie obsługują asercji lookaround ani odwołań wstecznych. Składnię i obsługiwane funkcje znajdziesz w [dokumentacji Rust regex](https://docs.rs/regex/latest/regex/#syntax).
+Opcje **pasuje do wzorca** i **nie pasuje do wzorca** traktują całą wartość jako jedno wyrażenie regularne bez rozróżniania wielkości liter. Na przykład `^order #\d{5}` dopasuje temat zaczynający się od „order #”, po którym następuje pięć cyfr. Przecinki są traktowane dosłownie jako część wzorca. **Od** jest porównywane z nazwą nadawcy, jego adresem oraz z obydwoma razem w postaci `Name <address>`. **Do** sprawdza w ten sam sposób każdego odbiorcę z pól Do i DW, **Dowolny uczestnik** sprawdza nadawcę oraz każdego odbiorcę z pól Do, DW i UDW, a **Nazwa załącznika** sprawdza nazwę pliku każdego załącznika. Meron sprawdza poprawność wzorców podczas zapisywania. Wzorce nie obsługują asercji lookaround ani odwołań wstecznych. Składnię i obsługiwane funkcje znajdziesz w [dokumentacji Rust regex](https://docs.rs/regex/latest/regex/#syntax).
 
 Użyj opcji **Ignoruj znaki diakrytyczne**, aby dopasować tekst taki jak „Łódź” do `lodz` lub „Straße” do `strasse` w porównaniu tekstowym lub wzorcu. W przypadku pól **Treść** oraz **Temat lub treść** użyj opcji **Pomiń cytowany tekst**, aby sprawdzać tylko to, co napisał nadawca, z pominięciem wcześniejszych wiadomości cytowanych w odpowiedziach oraz wierszy cytowanych znakiem `>` w odpowiedziach udzielanych w tekście. Meron zachowuje cytowaną treść wiadomości przekazywanych dalej, ponieważ to właśnie ją przekazują.
 

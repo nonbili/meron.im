@@ -43,6 +43,63 @@ Manche freigegebenen Kalender sind schreibgeschützt. Sie können deren Termine 
 
 </PostSection>
 
+<PostSection id="subscribe">
+
+## Einen öffentlichen Kalender abonnieren
+
+Für Feiertage, Schulferien, Spielpläne und andere veröffentlichte Kalender gibt es oft eine Adresse, die Sie ganz ohne Konto abonnieren können. Google Kalender und andere Dienste stellen auch für Ihre eigenen Kalender eine solche private Adresse bereit.
+
+1. Öffnen Sie **Einstellungen → Kalender & Aufgaben** und wählen Sie **Kalender abonnieren**.
+2. Fügen Sie die Adresse des Kalenders ein. Sie beginnt mit `https://` oder `webcal://` und endet oft auf `.ics`.
+3. Geben Sie dem Kalender auf Wunsch einen Namen und wählen Sie **Abonnieren**.
+
+Ein abonnierter Kalender ist schreibgeschützt. Meron prüft ihn stündlich auf Änderungen. Um das Intervall, den Namen oder die Farbe zu ändern, öffnen Sie den Kalender unter **Konten**. Mit **Abo beenden** entfernen Sie ihn.
+
+Wer eine private Adresse kennt, kann den Kalender lesen. Geben Sie sie deshalb nicht weiter.
+
+</PostSection>
+
+<PostSection id="event-details">
+
+## Einen Termin ansehen
+
+Klicken oder tippen Sie im Kalender auf einen Termin, um seine Details zu sehen: wann und wo er stattfindet, wie er sich wiederholt, seine Erinnerungen, seine Notizen und wer eingeladen ist. Besprechungslinks in Ort und Notizen werden in Ihrem Browser geöffnet.
+
+Um den Termin zu ändern, wählen Sie **Bearbeiten**. Bei Terminen in einem schreibgeschützten Kalender fehlt diese Schaltfläche. Bei einer Einladung können Sie nur die Notizen, die Erinnerungen und den zugehörigen Kalender ändern.
+
+</PostSection>
+
+<PostSection id="default-calendar">
+
+## Festlegen, wo neue Termine landen
+
+Öffnen Sie **Einstellungen → Kalender & Aufgaben** und wählen Sie einen **Standardkalender**. Neue Termine werden zunächst dort angelegt, Sie können aber für jeden Termin einen anderen Kalender wählen. Mit **Zuletzt verwendeter Kalender** wird ein neuer Termin in dem Kalender angelegt, dem Sie zuletzt einen hinzugefügt haben.
+
+Wenn Ihr Standardkalender entfernt oder schreibgeschützt wird, fordert Meron Sie auf, einen Kalender zu wählen, bevor Sie einen neuen Termin speichern können. Die Option erscheint, sobald Sie einen Kalender verbunden haben, den Sie bearbeiten können, und gilt nur für das Gerät, auf dem Sie sie ändern.
+
+</PostSection>
+
+<PostSection id="invite-people">
+
+## Personen zu einem Termin einladen
+
+Geben Sie beim Hinzufügen oder Bearbeiten eines Termins Namen oder Adressen unter **Teilnehmer** ein. Meron schlägt Personen aus Ihren Kontakten vor. Wer nicht unbedingt dabei sein muss, kommt unter **Optionale Teilnehmer**.
+
+Beim Speichern des Termins werden die Einladungen verschickt. Wenn Sie den Termin später ändern, erhalten die Teilnehmer eine Aktualisierung. Wenn Sie ihn löschen oder jemanden entfernen, erhalten die Betroffenen eine Absage. Ändern Sie nur die Erinnerungen, wird niemand benachrichtigt.
+
+Die Zeile unter den Teilnehmern zeigt, wer die E-Mails verschickt:
+
+- **Der Server Ihres Kalenders**, bei Google und bei CalDAV-Servern, die Einladungen selbst verschicken.
+- **Ihr E-Mail-Konto**, bei anderen Kalendern und dem Kalender auf Ihrem Gerät. Wenn Sie mehrere Konten haben, wählen Sie eines unter **Einladungen senden von**, wenn Sie zum ersten Mal jemanden einladen. Es muss mindestens ein E-Mail-Konto verbunden sein.
+
+Teilnehmer werden zu allen Terminen einer Serie eingeladen. Wenn Sie einen einzelnen Termin ändern oder löschen, werden sie nur über diesen informiert, und bei einer neuen Zeit werden sie für diesen Termin erneut gefragt.
+
+Um zu sehen, wer kommt, öffnen Sie den Termin: Die Antwort jedes Teilnehmers steht neben seinem Namen. Wenn Meron die Einladungen verschickt, liest es die Antworten aus den Antwort-E-Mails in Ihrem Postfach. Sie erscheinen daher, sobald die jeweilige E-Mail heruntergeladen ist. Wenn Sie die Zeit des Termins oder seine Wiederholung ändern, werden alle erneut gefragt. Wer von einer anderen Adresse antwortet als der, die Sie eingeladen haben, wird weiter ohne Antwort angezeigt.
+
+Auf iPhone und iPad werden Einladungen über Ihr E-Mail-Konto verschickt, während Meron geöffnet ist.
+
+</PostSection>
+
 <PostSection>
 
 ## Festlegen, wo Einladungen landen
@@ -52,6 +109,21 @@ Wenn Sie eine Einladung annehmen, trägt Meron den Termin in den Kalender ein, d
 Um Einladungen schon vor Ihrer Antwort im Kalender zu sehen, schalten Sie **Einladungen automatisch in den Kalender eintragen** ein. Der Organisator erfährt davon nichts, bis Sie antworten.
 
 Informationen zu Hinweisen finden Sie unter [Erinnerungen für Kalender und Aufgaben](/docs/reminders).
+
+</PostSection>
+
+<PostSection id="local-calendar">
+
+## Den Kalender auf diesem Gerät ausschalten
+
+Wenn Sie nur synchronisierte Kalender nutzen, können Sie den Kalender auf Ihrem Gerät ausblenden. Öffnen Sie **Einstellungen → Kalender & Aufgaben** und schalten Sie **Kalender auf diesem Gerät verwenden** aus. Die Option erscheint, sobald Sie einen Kalender verbunden haben, den Sie bearbeiten können.
+
+- Die Termine bleiben erhalten, aber Sie sehen sie nicht und bekommen keine Erinnerungen dafür, bis Sie den Kalender wieder einschalten.
+- Neue Termine und die Einladungen, die Sie annehmen, kommen in einen synchronisierten Kalender.
+
+Manche Einladungen bleiben auf Ihrem Gerät und erscheinen weiterhin im Kalender: noch nicht beantwortete, verschlüsselte und solche für einzelne Termine einer Serie.
+
+Diese Einstellung gilt nur für das Gerät, auf dem Sie sie ändern.
 
 </PostSection>
 
@@ -67,13 +139,28 @@ Bei einem Gmail-Konto öffnet Meron die Anmeldeseite von Google, damit Sie Googl
 
 </PostSection>
 
+<PostSection id="gnome">
+
+## Ein Konto aus den GNOME-Einstellungen verwenden
+
+Unter Linux kann Meron ein Nextcloud- oder WebDAV-Konto verbinden, das Sie in GNOME bereits unter **Einstellungen → Online-Konten** hinzugefügt haben. Kalender und Kontakte werden getrennt verbunden:
+
+- **Kalender:** Öffnen Sie **Einstellungen → Kalender & Aufgaben**.
+- **Kontakte:** Öffnen Sie **Adressbücher verwalten…**.
+
+Wählen Sie unter **GNOME Online Accounts** neben dem Konto **Einrichten**. Lassen Sie das Passwort leer, um das in GNOME gespeicherte zu verwenden, und wählen Sie dann **Verbinden**.
+
+Meron speichert eine eigene Kopie des Passworts. Wenn Sie es später in GNOME ändern, müssen Sie es deshalb auch in Meron ändern. Flatpak und Snap haben keinen Zugriff auf die Konten in GNOME.
+
+</PostSection>
+
 <PostSection id="files">
 
 ## Termine und Kontakte mit Dateien übertragen
 
 Sie können Daten auch übertragen, ohne ein Konto zu verbinden:
 
-- **Kalender:** Wählen Sie im Kalender **.ics importieren…** oder **Kalender exportieren…**.
+- **Kalender:** Wählen Sie im Kalender **.ics importieren…** oder **Kalender exportieren…**. Importieren können Sie in den Kalender auf Ihrem Gerät oder in einen synchronisierten. In einen synchronisierten Kalender werden Termine ohne ihre Gäste importiert, damit niemand eine Einladung erhält.
 - **Kontakte:** Wählen Sie in **Adressbücher verwalten…** unter **Lokales Adressbuch** die Option **vCard importieren…** oder **vCard exportieren…**. Kontakte ohne E-Mail-Adresse werden übersprungen.
 
 </PostSection>

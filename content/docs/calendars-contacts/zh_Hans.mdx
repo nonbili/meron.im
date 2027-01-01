@@ -43,6 +43,63 @@ iCloud 和 Fastmail 在这里需要使用[应用专用密码](/docs/add-account#
 
 </PostSection>
 
+<PostSection id="subscribe">
+
+## 订阅公开日历
+
+节假日、学校学期、体育赛程等公开发布的日历通常会提供一个可订阅的地址，无需账户。Google 日历等服务也会为你自己的日历提供类似的私密地址。
+
+1. 打开<Strong>设置 → 日历与任务</Strong>，选择<Strong>订阅日历</Strong>。
+2. 粘贴日历的地址。它以 `https://` 或 `webcal://` 开头，通常以 `.ics` 结尾。
+3. 如有需要，可以为它命名，然后选择<Strong>订阅</Strong>。
+
+订阅的日历是只读的。Meron 每小时检查一次更改。要修改检查频率，或更改日历的名称或颜色，请在<Strong>账户</Strong>下打开该日历。选择<Strong>取消订阅</Strong>即可将其移除。
+
+任何拥有私密地址的人都能查看该日历，因此请不要分享它。
+
+</PostSection>
+
+<PostSection id="event-details">
+
+## 查看活动
+
+点击日历中的活动即可查看详情：时间和地点、重复方式、提醒、备注以及受邀者。地点和备注中的会议链接会在浏览器中打开。
+
+要更改活动，请选择<Strong>编辑</Strong>。只读日历中的活动没有这个按钮。对于邀请，你只能更改它的备注、提醒和所在的日历。
+
+</PostSection>
+
+<PostSection id="default-calendar">
+
+## 选择新活动的添加位置
+
+打开<Strong>设置 → 日历与任务</Strong>，选择一个<Strong>默认日历</Strong>。新活动会默认使用该日历，你仍可以为每个活动选择其他日历。如果选择<Strong>上次使用的日历</Strong>，新活动会默认使用你上次添加活动的日历。
+
+如果默认日历被移除或变为只读，Meron 会要求你先选择一个日历，然后才能保存新活动。连接了可编辑的日历后，此选项才会出现，并且只对你更改它的设备生效。
+
+</PostSection>
+
+<PostSection id="invite-people">
+
+## 邀请他人参加活动
+
+添加或编辑活动时，在<Strong>参与者</Strong>下输入姓名或地址。Meron 会从你的联系人中给出建议。不必到场的人请填在<Strong>可选参与者</Strong>下。
+
+保存活动时会发送邀请。如果之后更改了活动，参与者会收到更新；如果删除活动或移除某人，相应的人会收到取消通知。如果只更改提醒，则不会通知任何人。
+
+参与者下方的一行会显示由谁发送邮件：
+
+- <Strong>日历的服务器：</Strong>适用于 Google，以及会自行发送邀请的 CalDAV 服务器。
+- <Strong>你的邮件账户：</Strong>适用于其他日历和设备上的日历。如果你有多个账户，请在首次邀请他人时，在<Strong>邀请发件账户</Strong>下选择一个。你至少需要连接一个邮件账户。
+
+对于重复活动，参与者会受邀参加每一次活动。如果你只更改或删除其中一次，他们只会收到关于那一次的通知；如果改了时间，则会就那一次重新征询他们是否参加。
+
+要查看谁会参加，请打开活动：每位参与者的答复会显示在其姓名旁。如果邀请由 Meron 发送，它会从你邮件中的回复读取答复，因此要等回复下载后才会显示。如果你更改了活动的时间或重复方式，所有人都会被重新征询。如果有人使用与受邀地址不同的地址答复，则仍会显示为未答复。
+
+在 iPhone 和 iPad 上，通过邮件账户发送的邀请会在 Meron 打开时发出。
+
+</PostSection>
+
 <PostSection>
 
 ## 选择邀请的添加位置
@@ -52,6 +109,21 @@ iCloud 和 Fastmail 在这里需要使用[应用专用密码](/docs/add-account#
 如果想在答复之前就在日历中看到邀请，请开启<Strong>自动将邀请添加到日历</Strong>。在你回复之前，组织者不会收到通知。
 
 有关提醒的说明，请参阅[日历与任务提醒](/docs/reminders)。
+
+</PostSection>
+
+<PostSection id="local-calendar">
+
+## 关闭此设备上的日历
+
+如果只使用同步日历，可以隐藏保存在设备上的日历。打开<Strong>设置 → 日历与任务</Strong>，关闭<Strong>使用此设备上的日历</Strong>。连接了可编辑的日历后，此选项才会出现。
+
+- 其中的活动会保留，但在重新开启之前，你不会看到它们，也不会收到提醒。
+- 新活动和你接受的邀请会添加到同步日历中。
+
+有些邀请会留在你的设备上，并且仍会显示在日历中：尚未答复的邀请、加密的邀请，以及重复活动中单独某一次的邀请。
+
+此设置只对你更改它的设备生效。
 
 </PostSection>
 
@@ -67,13 +139,28 @@ iCloud 和 Fastmail 在这里需要使用[应用专用密码](/docs/add-account#
 
 </PostSection>
 
+<PostSection id="gnome">
+
+## 使用 GNOME 设置中的账户
+
+在 Linux 上，Meron 可以连接你已在 GNOME 的<Strong>设置 → 在线账户</Strong>中添加的 Nextcloud 或 WebDAV 账户。日历和联系人需要分别连接：
+
+- <Strong>日历：</Strong>打开<Strong>设置 → 日历与任务</Strong>。
+- <Strong>联系人：</Strong>打开<Strong>管理通讯录…</Strong>。
+
+在 <Strong>GNOME Online Accounts</Strong> 下，选择该账户旁的<Strong>设置</Strong>。将密码留空即可使用 GNOME 中的密码，然后选择<Strong>连接</Strong>。
+
+Meron 会单独保存一份密码，因此以后在 GNOME 中更改密码时，也必须在 Meron 中更改。Flatpak 和 snap 版本无法看到 GNOME 中的账户。
+
+</PostSection>
+
 <PostSection id="files">
 
 ## 通过文件迁移活动和联系人
 
 你也可以不连接账户，直接迁移数据：
 
-- <Strong>日历：</Strong>在日历中，选择<Strong>导入 .ics…</Strong> 或<Strong>导出日历…</Strong>。
+- <Strong>日历：</Strong>在日历中，选择<Strong>导入 .ics…</Strong> 或<Strong>导出日历…</Strong>。你可以导入到设备上的日历或同步日历。导入同步日历的活动不会包含受邀者，因此不会向任何人发送邀请。
 - <Strong>联系人：</Strong>在<Strong>管理通讯录…</Strong> 中，选择<Strong>本地通讯录</Strong>下的<Strong>导入 vCard…</Strong> 或<Strong>导出 vCard…</Strong>。没有邮箱地址的联系人会被跳过。
 
 </PostSection>

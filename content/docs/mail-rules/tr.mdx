@@ -13,7 +13,7 @@ Kurallar, Meron e-postaları senkronize ederken cihazınızda çalışır. Masa�
 
 ## Kural oluşturun
 
-1. **Ayarlar → Kurallar** bölümünü açın ve **Kural ekle** seçeneğini seçin.
+1. **Ayarlar → Kurallar** bölümünü açın ve **Kural ekle** seçeneğini seçin. İsterseniz **Ad** alanına proje veya müşteri gibi bir ad girin. Kurallar listesi bu adı kuralın koşullarının ve eylemlerinin üstünde gösterir.
 2. **Şunlarda çalıştır** altında **Aldığım postalar** veya **Gönderdiğim postalar** seçeneğini belirleyin. Kuralı belirli hesaplarla sınırlamak için **Uygulanacağı yer** seçeneğini kullanın.
 3. **Yeni posta şununla eşleştiğinde** altında, kuralın hangi iletilere uygulanacağını seçmek için **Koşul ekle** seçeneğini kullanın. Birden fazla koşul eklerseniz, tümünün mü yoksa herhangi birinin mi eşleşmesi gerektiğini seçmek için **Eşleşme** ayarını kullanın.
 4. Gelen e-postalar için zamanlamayı seçmek üzere **Ne zaman çalışsın** ayarını kullanın.
@@ -57,11 +57,11 @@ Meron bu cihazda halihazırda saklanan e-postaları kontrol eder. Gelen e-posta 
 
 Her koşul iletinin bir bölümünü kontrol eder. Birden fazla koşulda, her satırın eşleşmesini zorunlu kılmak için **Tüm koşullar** veya en az birinin eşleşmesi için **Herhangi bir koşul** seçeneğini seçin. Koşulları boş bırakmak kuralın kapsamındaki her iletiyle eşleşir.
 
-- **Kimden**, **Kime**, **Konu**, **Gövde**, **Konu veya gövde** ve **Ek adı** alanları **içerir**, **içermez**, **kalıpla eşleşir** ve **kalıpla eşleşmez** karşılaştırmalarını destekler. **Kimden** gönderenin adını ve adresini kontrol eder. **Kime** hem Kime hem de Bilgi (Cc) alanlarını kontrol eder.
+- **Kimden**, **Kime**, **Herhangi bir katılımcı**, **Konu**, **Gövde**, **Konu veya gövde** ve **Ek adı** alanları **içerir**, **içermez**, **kalıpla eşleşir** ve **kalıpla eşleşmez** karşılaştırmalarını destekler. **Kimden** gönderenin adını ve adresini kontrol eder. **Kime** hem Kime hem de Bilgi (Cc) alanlarını kontrol eder, ancak Gizli (Bcc) alanını kontrol etmez. **Herhangi bir katılımcı** Kimden, Kime, Bilgi (Cc) ve Gizli (Bcc) alanlarını aynı anda kontrol eder; böylece tek bir satır iletideki herkesi kapsar. Gizli (Bcc) alanı genellikle yalnızca gönderdiğiniz e-postalarda görünür; Meron daha eski e-postalarda bu alanı ancak ileti indirildikten sonra kontrol eder.
 - **Etiket** ve **Klasör**, mevcut bir etiketi veya klasörü seçip **eşittir** ya da **eşit değildir** ile karşılaştırmanıza olanak tanır.
 - **Eki var**, **Okunmamış** ve **Yıldızlı** alanları **Evet** veya **Hayır** değerini alır.
 
-**Kimden**, **Kime**, **Konu** ve **Ek adı** alanlarında, değerlerden herhangi biriyle eşleşmek için değerleri virgülle ayırın. Örneğin **Konu** **içerir** `Invoice,Receipt`, bu kelimelerden herhangi birini içeren konularla eşleşir.
+**Kimden**, **Kime**, **Herhangi bir katılımcı**, **Konu** ve **Ek adı** alanlarında, değerlerden herhangi biriyle eşleşmek için değerleri virgülle ayırın. Örneğin **Konu** **içerir** `Invoice,Receipt`, bu kelimelerden herhangi birini içeren konularla eşleşir; aynı değerle **içermez** ise bu kelimelerin hiçbirini içermeyen konularla eşleşir. Bu, **Eşleşme** ayarı **Tüm koşullar** da olsa **Herhangi bir koşul** da olsa geçerlidir; bu ayar yalnızca ayrı koşulların nasıl birleştirileceğini belirler. **Kimden**, **Kime** ve **Herhangi bir katılımcı** alanlarında `Lee, Ann <ann@client.example>` olarak girdiğiniz bir alıcının yalnızca adresi tutulur.
 
 `(A AND B) OR (C AND D)` gibi iç içe VE/VEYA mantığıyla e-postaları etiketlemek için her grup için bir kural oluşturun. Her iki kuralda da **Eşleşme** ayarını **Tüm koşullar** olarak belirleyin ve aynı hesapları, zamanlamayı ve etiketi kullanın. Örneğin, `billing@studio.example` adresinden gelen ve eki bulunan iletilere veya `orders@shop.example` adresinden gelen ve konusunda `Receipt` geçen iletilere **Receipts** etiketini uygulayın.
 
@@ -71,7 +71,7 @@ Gelen e-posta kuralları, Gönderilenler, Taslaklar, Çöp Kutusu ve İstenmeyen
 
 ### Kalıplar ve metin seçenekleri
 
-**kalıpla eşleşir** ve **kalıpla eşleşmez**, tüm değeri büyük/küçük harf duyarsız tek bir düzenli ifade olarak ele alır. Örneğin `^order #\d{5}`, “order #” ile başlayıp ardından beş rakam gelen bir konuyla eşleşir. Virgüller kalıbın birebir parçasıdır. **Kimden**, gönderenin adına, adresine ve ikisinin `Ad <adres>` biçimindeki birleşimine göre kontrol edilir. **Kime**, her Kime ve Bilgi (Cc) alıcısını aynı şekilde kontrol eder; **Ek adı** ise her ekin dosya adını kontrol eder. Meron kaydettiğinizde kalıpları doğrular. Kalıplar ileri/geri bakma (lookaround) ve geri başvuruları desteklemez. Sözdizimi ve desteklenen özellikler için [Rust regex başvuru kılavuzuna](https://docs.rs/regex/latest/regex/#syntax) bakın.
+**kalıpla eşleşir** ve **kalıpla eşleşmez**, tüm değeri büyük/küçük harf duyarsız tek bir düzenli ifade olarak ele alır. Örneğin `^order #\d{5}`, “order #” ile başlayıp ardından beş rakam gelen bir konuyla eşleşir. Virgüller kalıbın birebir parçasıdır. **Kimden**, gönderenin adına, adresine ve ikisinin `Ad <adres>` biçimindeki birleşimine göre kontrol edilir. **Kime**, her Kime ve Bilgi (Cc) alıcısını aynı şekilde kontrol eder; **Herhangi bir katılımcı**, göndereni ve her Kime, Bilgi (Cc) ve Gizli (Bcc) alıcısını kontrol eder; **Ek adı** ise her ekin dosya adını kontrol eder. Meron kaydettiğinizde kalıpları doğrular. Kalıplar ileri/geri bakma (lookaround) ve geri başvuruları desteklemez. Sözdizimi ve desteklenen özellikler için [Rust regex başvuru kılavuzuna](https://docs.rs/regex/latest/regex/#syntax) bakın.
 
 Metin karşılaştırmasında veya kalıpta “Łódź” gibi metinleri `lodz` ile ya da “Straße” metnini `strasse` ile eşleştirmek için **Aksanları yok say** seçeneğini kullanın. **Gövde** ve **Konu veya gövde** için yalnızca gönderenin yazdıklarını kontrol etmek üzere **Alıntılanan metni atla** seçeneğini kullanın; bu, yanıtlarda alıntılanan önceki iletileri ve satır içi yanıtlarda `>` ile alıntılanan satırları hariç tutar. Meron, iletilen (yönlendirilen) e-postaların alıntılanan içeriğini korur, çünkü bu e-postaların aktardığı şey odur.
 

@@ -13,7 +13,7 @@ order: 1
 
 ## ルールを作成する
 
-1. <Strong>設定 → ルール</Strong>を開き、<Strong>ルールを追加</Strong>を選びます。
+1. <Strong>設定 → ルール</Strong>を開き、<Strong>ルールを追加</Strong>を選びます。必要に応じて、プロジェクト名や顧客名などの<Strong>名前</Strong>を付けます。ルールの一覧では、条件とアクションの上に名前が表示されます。
 2. <Strong>実行対象</Strong>で<Strong>受信するメール</Strong>または<Strong>送信するメール</Strong>を選びます。特定のアカウントに限定したい場合は<Strong>適用先</Strong>を使います。
 3. <Strong>新着メールが次に一致したら</Strong>で<Strong>条件を追加</Strong>を使い、ルールの対象とするメッセージを指定します。複数の条件を追加した場合は、<Strong>一致条件</Strong>ですべての条件に一致させるか、いずれかの条件に一致させるかを選びます。
 4. 受信メールの場合は、<Strong>実行のタイミング</Strong>で実行する時期を選びます。
@@ -57,11 +57,11 @@ Meron はこのデバイスに保存済みのメールをチェックします�
 
 各条件はメッセージの特定の部分を検査します。複数の条件がある場合は、すべての行に一致させる<Strong>すべての条件</Strong>、または少なくとも1つに一致させる<Strong>いずれかの条件</Strong>を選びます。条件を空のままにすると、ルールの適用範囲内にあるすべてのメッセージに一致します。
 
-- <Strong>差出人</Strong>、<Strong>宛先</Strong>、<Strong>件名</Strong>、<Strong>本文</Strong>、<Strong>件名または本文</Strong>、<Strong>添付ファイル名</Strong>では、<Strong>を含む</Strong>、<Strong>を含まない</Strong>、<Strong>がパターンに一致</Strong>、<Strong>がパターンに一致しない</Strong>が使えます。<Strong>差出人</Strong>は送信者の名前とアドレスをチェックします。<Strong>宛先</Strong>は To と Cc の両方をチェックします。
+- <Strong>差出人</Strong>、<Strong>宛先</Strong>、<Strong>いずれかの参加者</Strong>、<Strong>件名</Strong>、<Strong>本文</Strong>、<Strong>件名または本文</Strong>、<Strong>添付ファイル名</Strong>では、<Strong>を含む</Strong>、<Strong>を含まない</Strong>、<Strong>がパターンに一致</Strong>、<Strong>がパターンに一致しない</Strong>が使えます。<Strong>差出人</Strong>は送信者の名前とアドレスをチェックします。<Strong>宛先</Strong>は To と Cc の両方をチェックしますが、Bcc はチェックしません。<Strong>いずれかの参加者</Strong>は From、To、Cc、Bcc をまとめてチェックするため、1 行でメッセージの関係者全員を対象にできます。Bcc は通常、自分が送信したメールでのみ確認できます。また、古いメールの Bcc は、メッセージがダウンロードされてからチェックされます。
 - <Strong>タグ</Strong>と<Strong>フォルダ</Strong>では、既存のタグやフォルダーを選び、<Strong>である</Strong>または<Strong>ではない</Strong>で比較できます。
 - <Strong>添付あり</Strong>、<Strong>未読</Strong>、<Strong>スター付き</Strong>では<Strong>はい</Strong>または<Strong>いいえ</Strong>を指定します。
 
-<Strong>差出人</Strong>、<Strong>宛先</Strong>、<Strong>件名</Strong>、<Strong>添付ファイル名</Strong>では、値をカンマで区切ると、そのいずれかに一致させることができます。たとえば、<Strong>件名</Strong>が `Invoice,Receipt` <Strong>を含む</Strong>と指定すると、どちらの語を含む件名にも一致します。
+<Strong>差出人</Strong>、<Strong>宛先</Strong>、<Strong>いずれかの参加者</Strong>、<Strong>件名</Strong>、<Strong>添付ファイル名</Strong>では、値をカンマで区切ると、そのいずれかに一致させることができます。たとえば、<Strong>件名</Strong>が `Invoice,Receipt` <Strong>を含む</Strong>と指定すると、どちらの語を含む件名にも一致します。同じ値で<Strong>を含まない</Strong>を指定すると、どちらの語も含まない件名に一致します。これは<Strong>一致条件</Strong>が<Strong>すべての条件</Strong>でも<Strong>いずれかの条件</Strong>でも変わりません。この設定が決めるのは、別々の条件の組み合わせ方だけです。<Strong>差出人</Strong>、<Strong>宛先</Strong>、<Strong>いずれかの参加者</Strong>では、`Lee, Ann <ann@client.example>` のように入力した相手は、アドレスだけが保存されます。
 
 `(A AND B) OR (C AND D)` のようにネストした AND/OR ロジックでメールにタグを付けたい場合は、グループごとにルールを1つずつ作成します。両方のルールで<Strong>一致条件</Strong>を<Strong>すべての条件</Strong>にし、同じアカウント、実行タイミング、タグを設定します。たとえば、`billing@studio.example` からの添付ファイル付きメッセージ、または `orders@shop.example` からの件名に `Receipt` を含むメッセージに <Strong>Receipts</Strong> を付けることができます。
 
@@ -71,7 +71,7 @@ Meron はこのデバイスに保存済みのメールをチェックします�
 
 ### パターンとテキストオプション
 
-<Strong>がパターンに一致</Strong>と<Strong>がパターンに一致しない</Strong>は、入力値全体を大文字・小文字を区別しない1つの正規表現として扱います。たとえば、`^order #\d{5}` は「order #」に続いて5桁の数字で始まる件名に一致します。カンマはパターン内の通常の文字として扱われます。<Strong>差出人</Strong>は、送信者の名前、アドレス、そして両方を合わせた `Name <address>` の形式に対してチェックされます。<Strong>宛先</Strong>は To と Cc の各受信者を同じ方法でチェックし、<Strong>添付ファイル名</Strong>は各添付ファイルのファイル名をチェックします。Meron は保存時にパターンを検証します。パターンは先読み・後読みや後方参照には対応していません。構文と対応機能については、[Rust 正規表現リファレンス](https://docs.rs/regex/latest/regex/#syntax)をご覧ください。
+<Strong>がパターンに一致</Strong>と<Strong>がパターンに一致しない</Strong>は、入力値全体を大文字・小文字を区別しない1つの正規表現として扱います。たとえば、`^order #\d{5}` は「order #」に続いて5桁の数字で始まる件名に一致します。カンマはパターン内の通常の文字として扱われます。<Strong>差出人</Strong>は、送信者の名前、アドレス、そして両方を合わせた `Name <address>` の形式に対してチェックされます。<Strong>宛先</Strong>は To と Cc の各受信者を同じ方法でチェックし、<Strong>いずれかの参加者</Strong>は送信者と、To、Cc、Bcc のすべての受信者をチェックし、<Strong>添付ファイル名</Strong>は各添付ファイルのファイル名をチェックします。Meron は保存時にパターンを検証します。パターンは先読み・後読みや後方参照には対応していません。構文と対応機能については、[Rust 正規表現リファレンス](https://docs.rs/regex/latest/regex/#syntax)をご覧ください。
 
 テキスト比較やパターンで「Łódź」と `lodz`、「Straße」と `strasse` のように一致させたい場合は、<Strong>アクセントを無視</Strong>を使います。<Strong>本文</Strong>および<Strong>件名または本文</Strong>では、<Strong>引用テキストを除外</Strong>を使うと送信者が書いた部分だけをチェックし、返信に引用された過去のメッセージや、インライン返信で `>` を付けて引用された行を除外できます。転送メールの引用内容は、それこそが転送される内容なので保持されます。
 

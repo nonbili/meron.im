@@ -13,7 +13,7 @@ Reeglid töötavad sinu seadmes samal ajal, kui Meron kirju sünkroonib. Need on
 
 ## Loo reegel
 
-1. Ava **Seaded → Reeglid** ja vali **Lisa reegel**.
+1. Ava **Seaded → Reeglid** ja vali **Lisa reegel**. Soovi korral täida väli **Nimi**, näiteks projekti või kliendi nimega. Reeglite loendis on nimi reegli tingimuste ja toimingute kohal.
 2. Jaotises **Käivita** vali **Saabuvatele kirjadele** või **Saadetavatele kirjadele**. Kasuta valikut **Kehtib**, et piirata reegel kindlate kontodega.
 3. Jaotises **Kui uus kiri vastab otsingule** kasuta nuppu **Lisa tingimus**, et määrata, millistele kirjadele reegel kehtib. Kui lisad mitu tingimust, vali jaotises **Vastavus**, kas peavad vastama kõik või mõni neist.
 4. Saabuvate kirjade puhul vali jaotises **Millal käivitada** ajastus.
@@ -57,11 +57,11 @@ Meron kontrollib kirju, mis on juba selles seadmes salvestatud. Saabuvate kirjad
 
 Iga tingimus kontrollib ühte kirja osa. Mitme tingimuse korral vali **Kõik tingimused**, et iga rida peab vastama, või **Mõni tingimus**, et piisab vähemalt ühest. Tingimuste tühjaks jätmine vastab igale kirjale reegli ulatuses.
 
-- **Saatja**, **Saaja**, **Teema**, **Sisu**, **Teema või sisu** ja **Manuse nimi** toetavad valikuid **sisaldab**, **ei sisalda**, **vastab mustrile** ja **ei vasta mustrile**. **Saatja** kontrollib saatja nime ja aadressi. **Saaja** kontrollib nii Saaja (To) kui ka Koopia (Cc) välja.
+- **Saatja**, **Saaja**, **Mis tahes osaline**, **Teema**, **Sisu**, **Teema või sisu** ja **Manuse nimi** toetavad valikuid **sisaldab**, **ei sisalda**, **vastab mustrile** ja **ei vasta mustrile**. **Saatja** kontrollib saatja nime ja aadressi. **Saaja** kontrollib nii Saaja (To) kui ka Koopia (Cc) välja, kuid mitte Pimekoopia (Bcc) välja. **Mis tahes osaline** kontrollib korraga välju Saatja, Saaja, Koopia ja Pimekoopia, nii et üks rida hõlmab kõiki kirjaga seotud inimesi. Pimekoopia on tavaliselt nähtav ainult sinu saadetud kirjadel ja vanemate kirjade puhul kontrollib Meron seda alles siis, kui kiri on alla laaditud.
 - **Silt** ja **Kaust** võimaldavad valida olemasoleva sildi või kausta ja võrrelda seda valikutega **on** või **ei ole**.
 - **Manusega**, **Lugemata** ja **Tärniga** võtavad väärtuseks **Jah** või **Ei**.
 
-Väljadel **Saatja**, **Saaja**, **Teema** ja **Manuse nimi** eralda väärtused komadega, et sobitada ükskõik milline neist. Näiteks **Teema** **sisaldab** `Invoice,Receipt` vastab teemale, mis sisaldab kumbagi sõna.
+Väljadel **Saatja**, **Saaja**, **Mis tahes osaline**, **Teema** ja **Manuse nimi** eralda väärtused komadega, et sobitada ükskõik milline neist. Näiteks **Teema** **sisaldab** `Invoice,Receipt` vastab teemale, mis sisaldab kumbagi sõna, ja **ei sisalda** sama väärtusega vastab teemale, milles pole neist ühtegi. See kehtib nii siis, kui **Vastavus** on **Kõik tingimused**, kui ka siis, kui see on **Mõni tingimus**, sest see määrab ainult, kuidas eraldi tingimused kombineeritakse. Väljadel **Saatja**, **Saaja** ja **Mis tahes osaline** jäetakse kujul `Lee, Ann <ann@client.example>` sisestatud adressaadist alles ainult aadress.
 
 Kirjade sildistamiseks pesastatud AND/OR-loogikaga, näiteks `(A AND B) OR (C AND D)`, loo iga rühma jaoks eraldi reegel. Määra mõlemas reeglis **Vastavus** väärtusele **Kõik tingimused** ning kasuta samu kontosid, ajastust ja silti. Näiteks lisa silt **Receipts** kirjadele aadressilt `billing@studio.example`, millel on manus, või kirjadele aadressilt `orders@shop.example`, mille teemas on `Receipt`.
 
@@ -71,7 +71,7 @@ Saabuvate kirjade reeglid saavad toimida kirjadele, mis saabuvad mis tahes selle
 
 ### Mustrid ja tekstivalikud
 
-**vastab mustrile** ja **ei vasta mustrile** käsitlevad kogu väärtust ühe tõstutundetu regulaaravaldisena. Näiteks `^order #\d{5}` vastab teemale, mis algab tekstiga „order #“, millele järgneb viis numbrit. Komad on mustri sõnasõnalised osad. **Saatja** puhul kontrollitakse saatja nime, aadressi ja mõlemat koos kujul `Name <address>`. **Saaja** kontrollib samamoodi iga Saaja (To) ja Koopia (Cc) adressaati ning **Manuse nimi** iga manuse failinime. Meron kontrollib mustrite õigsust salvestamisel. Mustrid ei toeta ette- ja tahavaateid (lookaround) ega tagasiviiteid. Süntaksi ja toetatud võimaluste kohta vaata [Rusti regulaaravaldiste juhendit](https://docs.rs/regex/latest/regex/#syntax).
+**vastab mustrile** ja **ei vasta mustrile** käsitlevad kogu väärtust ühe tõstutundetu regulaaravaldisena. Näiteks `^order #\d{5}` vastab teemale, mis algab tekstiga „order #“, millele järgneb viis numbrit. Komad on mustri sõnasõnalised osad. **Saatja** puhul kontrollitakse saatja nime, aadressi ja mõlemat koos kujul `Name <address>`. **Saaja** kontrollib samamoodi iga Saaja (To) ja Koopia (Cc) adressaati, **Mis tahes osaline** saatjat ning iga Saaja (To), Koopia (Cc) ja Pimekoopia (Bcc) adressaati ja **Manuse nimi** iga manuse failinime. Meron kontrollib mustrite õigsust salvestamisel. Mustrid ei toeta ette- ja tahavaateid (lookaround) ega tagasiviiteid. Süntaksi ja toetatud võimaluste kohta vaata [Rusti regulaaravaldiste juhendit](https://docs.rs/regex/latest/regex/#syntax).
 
 Kasuta valikut **Eira diakriitikuid**, et tekstivõrdluses või mustris vastaks näiteks „Łódź“ väärtusele `lodz` või „Straße“ väärtusele `strasse`. Väljade **Sisu** ja **Teema või sisu** puhul kasuta valikut **Jäta tsiteeritud tekst vahele**, et kontrollida ainult seda, mida saatja ise kirjutas, jättes välja vastustes tsiteeritud varasemad kirjad ja teksti sees vastates `>`-ga tsiteeritud read. Edastatud kirjade tsiteeritud sisu jätab Meron alles, sest just seda need edasi annavad.
 

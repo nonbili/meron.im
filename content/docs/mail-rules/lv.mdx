@@ -13,7 +13,7 @@ Kārtulas darbojas jūsu ierīcē, kamēr Meron sinhronizē pastu. Tās ir pieej
 
 ## Kārtulas izveide
 
-1. Atveriet **Iestatījumi → Kārtulas** un izvēlieties **Pievienot noteikumu**.
+1. Atveriet **Iestatījumi → Kārtulas** un izvēlieties **Pievienot noteikumu**. Ja vēlaties, laukā **Nosaukums** ierakstiet, kā to saukt, piemēram, projekta vai klienta nosaukumu. Kārtulu sarakstā nosaukums redzams virs kārtulas nosacījumiem un darbībām.
 2. Sadaļā **Izpildīt** izvēlieties **Saņemtajiem e-pastiem** vai **Nosūtītajiem e-pastiem**. Izmantojiet **Attiecas uz**, lai ierobežotu kārtulu konkrētiem kontiem.
 3. Sadaļā **Kad jauns e-pasts atbilst** izmantojiet **Pievienot nosacījumu**, lai noteiktu, uz kuriem ziņojumiem kārtula attiecas. Ja pievienojat vairākus nosacījumus, izmantojiet **Atbilstība**, lai izvēlētos, vai jāatbilst visiem nosacījumiem vai jebkuram no tiem.
 4. Ienākošajam pastam izmantojiet **Kad izpildīt**, lai izvēlētos izpildes laiku.
@@ -57,11 +57,11 @@ Meron pārbauda pastu, kas jau ir saglabāts šajā ierīcē. Saņemtā pasta k�
 
 Katrs nosacījums pārbauda vienu ziņojuma daļu. Ja ir vairāki nosacījumi, izvēlieties **Visi nosacījumi**, lai pieprasītu visu rindu atbilstību, vai **Jebkurš nosacījums**, lai pietiktu ar vismaz vienu. Ja nosacījumus atstājat tukšus, atbildīs katrs ziņojums kārtulas tvērumā.
 
-- **No**, **Kam**, **Temats**, **Saturs**, **Temats vai saturs** un **Pielikuma nosaukums** atbalsta **satur**, **nesatur**, **atbilst šablonam** un **neatbilst šablonam**. **No** pārbauda sūtītāja vārdu un adresi. **Kam** pārbauda gan Kam, gan kopijas (Cc) laukus.
+- **No**, **Kam**, **Jebkurš dalībnieks**, **Temats**, **Saturs**, **Temats vai saturs** un **Pielikuma nosaukums** atbalsta **satur**, **nesatur**, **atbilst šablonam** un **neatbilst šablonam**. **No** pārbauda sūtītāja vārdu un adresi. **Kam** pārbauda gan Kam, gan kopijas (Cc) laukus, bet ne slēptās kopijas (Bcc) lauku. **Jebkurš dalībnieks** vienlaikus pārbauda No, Kam, kopijas (Cc) un slēptās kopijas (Bcc) laukus, tāpēc viena rinda aptver visus ziņojumā norādītos. Slēptā kopija parasti ir redzama tikai jūsu nosūtītajā pastā, un vecākam pastam Meron to pārbauda tikai tad, kad ziņojums ir lejupielādēts.
 - **Birka** un **Mape** ļauj izvēlēties esošu birku vai mapi un salīdzināt ar **ir** vai **nav**.
 - **Ar pielikumu**, **Nelasītie** un **Ar zvaigznīti** pieņem **Jā** vai **Nē**.
 
-Laukos **No**, **Kam**, **Temats** un **Pielikuma nosaukums** atdaliet vērtības ar komatiem, lai atbilstu jebkurai no tām. Piemēram, **Temats** **satur** `Invoice,Receipt` atbilst tematam, kas satur jebkuru no abiem vārdiem.
+Laukos **No**, **Kam**, **Jebkurš dalībnieks**, **Temats** un **Pielikuma nosaukums** atdaliet vērtības ar komatiem, lai atbilstu jebkurai no tām. Piemēram, **Temats** **satur** `Invoice,Receipt` atbilst tematam, kas satur jebkuru no abiem vārdiem, bet **nesatur** ar to pašu vērtību atbilst tematam, kas nesatur nevienu no tiem. Tas ir spēkā gan tad, ja **Atbilstība** ir **Visi nosacījumi**, gan tad, ja tā ir **Jebkurš nosacījums**, jo tā nosaka tikai to, kā tiek apvienoti atsevišķi nosacījumi. Laukos **No**, **Kam** un **Jebkurš dalībnieks** no saņēmēja, ko ievadāt kā `Lee, Ann <ann@client.example>`, tiek saglabāta tikai adrese.
 
 Lai atzīmētu pastu ar birkām, izmantojot ligzdotu UN/VAI loģiku, piemēram, `(A AND B) OR (C AND D)`, izveidojiet pa vienai kārtulai katrai grupai. Abās kārtulās iestatiet **Atbilstība** uz **Visi nosacījumi** un izmantojiet tos pašus kontus, laiku un birku. Piemēram, piešķiriet birku **Receipts** ziņojumiem no `billing@studio.example`, kuriem ir pielikums, vai ziņojumiem no `orders@shop.example`, kuru tematā ir `Receipt`.
 
@@ -71,7 +71,7 @@ Saņemtā pasta kārtulas var darboties ar pastu, kas pienāk jebkurā šajā ie
 
 ### Šabloni un teksta opcijas
 
-**atbilst šablonam** un **neatbilst šablonam** visu vērtību apstrādā kā vienu reģistrnejutīgu regulāro izteiksmi. Piemēram, `^order #\d{5}` atbilst tematam, kas sākas ar “order #”, kam seko pieci cipari. Komati ir šablona burtiska daļa. **No** tiek salīdzināts ar sūtītāja vārdu, adresi un abiem kopā formā `Name <address>`. **Kam** tādā pašā veidā pārbauda katru Kam un kopijas (Cc) saņēmēju, bet **Pielikuma nosaukums** pārbauda katra pielikuma faila nosaukumu. Saglabājot Meron pārbauda šablonu pareizību. Šabloni neatbalsta apskates (lookaround) konstrukcijas un atpakaļatsauces. Sintaksi un atbalstītās iespējas skatiet [Rust regulāro izteiksmju uzziņā](https://docs.rs/regex/latest/regex/#syntax).
+**atbilst šablonam** un **neatbilst šablonam** visu vērtību apstrādā kā vienu reģistrnejutīgu regulāro izteiksmi. Piemēram, `^order #\d{5}` atbilst tematam, kas sākas ar “order #”, kam seko pieci cipari. Komati ir šablona burtiska daļa. **No** tiek salīdzināts ar sūtītāja vārdu, adresi un abiem kopā formā `Name <address>`. **Kam** tādā pašā veidā pārbauda katru Kam un kopijas (Cc) saņēmēju, **Jebkurš dalībnieks** pārbauda sūtītāju un katru Kam, kopijas (Cc) un slēptās kopijas (Bcc) saņēmēju, bet **Pielikuma nosaukums** pārbauda katra pielikuma faila nosaukumu. Saglabājot Meron pārbauda šablonu pareizību. Šabloni neatbalsta apskates (lookaround) konstrukcijas un atpakaļatsauces. Sintaksi un atbalstītās iespējas skatiet [Rust regulāro izteiksmju uzziņā](https://docs.rs/regex/latest/regex/#syntax).
 
 Izmantojiet **Ignorēt diakritiskās zīmes**, lai teksta salīdzinājumā vai šablonā tādu tekstu kā “Łódź” salīdzinātu ar `lodz` vai “Straße” ar `strasse`. Laukos **Saturs** un **Temats vai saturs** izmantojiet **Izlaist citēto tekstu**, lai pārbaudītu tikai to, ko uzrakstīja sūtītājs, neiekļaujot atbildēs citētos iepriekšējos ziņojumus un ar `>` citētās rindas atbildēs teksta starpā. Pārsūtītajos ziņojumos Meron saglabā citēto saturu, jo tieši to tie nodod tālāk.
 

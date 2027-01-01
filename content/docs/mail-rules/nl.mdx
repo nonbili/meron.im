@@ -13,7 +13,7 @@ Regels draaien op je apparaat terwijl Meron mail synchroniseert. Ze zijn beschik
 
 ## Een regel maken
 
-1. Open **Instellingen → Regels** en kies **Regel toevoegen**.
+1. Open **Instellingen → Regels** en kies **Regel toevoegen**. Vul eventueel een **Naam** in, zoals een project of klant. In de lijst met regels staat de naam boven de voorwaarden en acties van de regel.
 2. Kies onder **Uitvoeren op** voor **E-mail die ik ontvang** of **E-mail die ik verstuur**. Gebruik **Van toepassing op** om de regel te beperken tot specifieke accounts.
 3. Gebruik onder **Wanneer e-mail overeenkomt** de optie **Voorwaarde toevoegen** om te kiezen voor welke berichten de regel geldt. Als je meerdere voorwaarden toevoegt, gebruik je **Voldoen aan** om te kiezen of ze allemaal of minstens één moeten overeenkomen.
 4. Voor binnenkomende mail gebruik je **Wanneer uitvoeren** om de timing te kiezen.
@@ -57,11 +57,11 @@ Meron controleert mail die al op dit apparaat is opgeslagen. Voor een regel voor
 
 Elke voorwaarde controleert één onderdeel van het bericht. Bij meerdere voorwaarden kies je **Alle voorwaarden** om elke rij te vereisen of **Eén voorwaarde** om er minstens één te laten overeenkomen. Als je de voorwaarden leeg laat, voldoet elk bericht binnen het bereik van de regel.
 
-- **Van**, **Aan**, **Onderwerp**, **Berichttekst**, **Onderwerp of berichttekst** en **Naam van bijlage** ondersteunen **bevat**, **bevat niet**, **komt overeen met patroon** en **komt niet overeen met patroon**. **Van** controleert de naam en het adres van de afzender. **Aan** controleert zowel Aan als Cc.
+- **Van**, **Aan**, **Willekeurige deelnemer**, **Onderwerp**, **Berichttekst**, **Onderwerp of berichttekst** en **Naam van bijlage** ondersteunen **bevat**, **bevat niet**, **komt overeen met patroon** en **komt niet overeen met patroon**. **Van** controleert de naam en het adres van de afzender. **Aan** controleert zowel Aan als Cc, maar niet Bcc. **Willekeurige deelnemer** controleert Van, Aan, Cc en Bcc tegelijk, zodat één rij iedereen bij een bericht dekt. Bcc is meestal alleen zichtbaar bij mail die je hebt verstuurd, en bij oudere mail controleert Meron het pas als het bericht is gedownload.
 - Met **Label** en **Map** kies je een bestaande tag of map en vergelijk je met **is** of **is niet**.
 - **Heeft bijlage**, **Ongelezen** en **Met ster** gebruiken **Ja** of **Nee**.
 
-In **Van**, **Aan**, **Onderwerp** en **Naam van bijlage** kun je waarden scheiden met komma’s om met een van die waarden overeen te komen. Zo komt **Onderwerp** **bevat** `Invoice,Receipt` overeen met een onderwerp dat een van beide woorden bevat.
+In **Van**, **Aan**, **Willekeurige deelnemer**, **Onderwerp** en **Naam van bijlage** kun je waarden scheiden met komma’s om met een van die waarden overeen te komen. Zo komt **Onderwerp** **bevat** `Invoice,Receipt` overeen met een onderwerp dat een van beide woorden bevat, en **bevat niet** met dezelfde waarde met een onderwerp dat geen van beide bevat. Dat geldt ongeacht of **Voldoen aan** op **Alle voorwaarden** of **Eén voorwaarde** staat, want dat bepaalt alleen hoe afzonderlijke voorwaarden worden gecombineerd. In **Van**, **Aan** en **Willekeurige deelnemer** wordt van een ontvanger die je invoert als `Lee, Ann <ann@client.example>` alleen het adres bewaard.
 
 Om mail te taggen met geneste EN/OF-logica zoals `(A AND B) OR (C AND D)`, maak je één regel per groep. Zet **Voldoen aan** in beide regels op **Alle voorwaarden** en gebruik dezelfde accounts, timing en tag. Pas bijvoorbeeld **Receipts** toe op berichten van `billing@studio.example` met een bijlage, of op berichten van `orders@shop.example` met `Receipt` in het onderwerp.
 
@@ -71,7 +71,7 @@ Regels voor ontvangen mail kunnen werken op mail die binnenkomt in elke map die 
 
 ### Patronen en tekstopties
 
-**komt overeen met patroon** en **komt niet overeen met patroon** behandelen de volledige waarde als één hoofdletterongevoelige reguliere expressie. Zo komt `^order #\d{5}` overeen met een onderwerp dat begint met “order #” gevolgd door vijf cijfers. Komma’s maken letterlijk deel uit van een patroon. **Van** wordt vergeleken met de naam van de afzender, het adres en beide samen als `Name <address>`. **Aan** controleert elke Aan- en Cc-ontvanger op dezelfde manier, en **Naam van bijlage** controleert de bestandsnaam van elke bijlage. Meron valideert patronen wanneer je opslaat. Patronen ondersteunen geen lookaround of backreferences. Zie de [Rust regex-referentie](https://docs.rs/regex/latest/regex/#syntax) voor de syntaxis en ondersteunde functies.
+**komt overeen met patroon** en **komt niet overeen met patroon** behandelen de volledige waarde als één hoofdletterongevoelige reguliere expressie. Zo komt `^order #\d{5}` overeen met een onderwerp dat begint met “order #” gevolgd door vijf cijfers. Komma’s maken letterlijk deel uit van een patroon. **Van** wordt vergeleken met de naam van de afzender, het adres en beide samen als `Name <address>`. **Aan** controleert elke Aan- en Cc-ontvanger op dezelfde manier, **Willekeurige deelnemer** controleert de afzender en elke Aan-, Cc- en Bcc-ontvanger, en **Naam van bijlage** controleert de bestandsnaam van elke bijlage. Meron valideert patronen wanneer je opslaat. Patronen ondersteunen geen lookaround of backreferences. Zie de [Rust regex-referentie](https://docs.rs/regex/latest/regex/#syntax) voor de syntaxis en ondersteunde functies.
 
 Gebruik **Accenten negeren** om tekst zoals “Łódź” te laten overeenkomen met `lodz`, of “Straße” met `strasse`, in een tekstvergelijking of patroon. Gebruik voor **Berichttekst** en **Onderwerp of berichttekst** de optie **Geciteerde tekst overslaan** om alleen te controleren wat de afzender schreef, zonder eerdere berichten die in antwoorden worden geciteerd en regels die met `>` worden geciteerd in tussendoor gegeven antwoorden. Meron behoudt de geciteerde inhoud van doorgestuurde berichten, omdat die juist wordt doorgegeven.
 

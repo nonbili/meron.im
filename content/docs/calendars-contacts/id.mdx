@@ -43,6 +43,63 @@ Beberapa kalender bersama hanya dapat dibaca. Anda dapat melihat acaranya di Mer
 
 </PostSection>
 
+<PostSection id="subscribe">
+
+## Berlangganan kalender publik
+
+Hari libur, jadwal semester sekolah, jadwal pertandingan olahraga, dan kalender lain yang dipublikasikan sering kali memiliki alamat yang dapat Anda langgani tanpa memerlukan akun. Google Kalender dan layanan lain juga menyediakan alamat pribadi seperti ini untuk kalender Anda sendiri.
+
+1. Buka **Pengaturan → Kalender & tugas** dan pilih **Berlangganan kalender**.
+2. Tempelkan alamat kalender. Alamat ini diawali `https://` atau `webcal://` dan sering kali diakhiri `.ics`.
+3. Beri nama jika mau, lalu pilih **Berlangganan**.
+
+Kalender langganan hanya dapat dibaca. Meron memeriksa perubahannya setiap jam. Untuk mengubah frekuensi itu, atau nama maupun warna kalender, buka kalender tersebut di bawah **Akun**. Pilih **Berhenti berlangganan** untuk menghapusnya.
+
+Siapa pun yang memiliki alamat pribadi dapat membaca kalendernya, jadi jangan bagikan alamat itu.
+
+</PostSection>
+
+<PostSection id="event-details">
+
+## Membaca acara
+
+Klik atau ketuk acara di kalender untuk melihat detailnya: waktu dan tempatnya, cara berulangnya, peringatannya, catatannya, dan siapa yang diundang. Tautan rapat di lokasi dan catatan terbuka di browser Anda.
+
+Untuk mengubah acara, pilih **Edit**. Acara di kalender yang hanya dapat dibaca tidak memiliki tombol ini. Untuk undangan, Anda hanya dapat mengubah catatan, peringatan, dan kalender tempatnya berada.
+
+</PostSection>
+
+<PostSection id="default-calendar">
+
+## Memilih tujuan acara baru
+
+Buka **Pengaturan → Kalender & tugas** dan pilih **Kalender default**. Acara baru dibuat di kalender itu, dan Anda tetap dapat memilih kalender lain untuk setiap acara. Dengan **Kalender terakhir digunakan**, acara baru dibuat di kalender tempat Anda terakhir kali menambahkan acara.
+
+Jika kalender default Anda dihapus atau menjadi hanya dapat dibaca, Meron meminta Anda memilih kalender sebelum Anda dapat menyimpan acara baru. Opsi ini muncul setelah Anda menghubungkan kalender yang dapat Anda edit, dan hanya berlaku di perangkat tempat Anda mengubahnya.
+
+</PostSection>
+
+<PostSection id="invite-people">
+
+## Mengundang orang ke acara
+
+Saat menambahkan atau mengedit acara, ketik nama atau alamat di bawah **Peserta**. Meron menyarankan orang dari kontak Anda. Siapa pun yang tidak wajib hadir dimasukkan di bawah **Peserta opsional**.
+
+Menyimpan acara akan mengirim undangannya. Jika nanti Anda mengubah acara, pesertanya menerima pembaruan, dan jika Anda menghapus acara atau mengeluarkan seseorang, mereka menerima pembatalan. Jika Anda hanya mengubah peringatan, tidak ada yang diberi tahu.
+
+Baris di bawah peserta menunjukkan siapa yang mengirim emailnya:
+
+- **Server kalender Anda**, untuk Google dan server CalDAV yang mengirim undangan sendiri.
+- **Akun email Anda**, untuk kalender lain dan kalender di perangkat Anda. Jika Anda memiliki beberapa akun, pilih salah satu di **Kirim undangan dari** saat pertama kali mengundang seseorang. Anda memerlukan setidaknya satu akun email yang terhubung.
+
+Peserta diundang ke setiap tanggal acara berulang. Jika Anda mengubah atau menghapus satu tanggal saja, mereka hanya diberi tahu tentang tanggal itu, dan jika waktunya berubah, mereka diminta menjawab lagi untuk tanggal itu.
+
+Untuk melihat siapa yang akan hadir, buka acaranya: jawaban setiap peserta ada di samping namanya. Jika Meron yang mengirim undangan, Meron membaca jawaban dari balasan di email Anda, sehingga jawaban baru muncul setelah balasannya diunduh. Jika Anda mengubah waktu acara atau cara berulangnya, semua orang diminta menjawab lagi. Orang yang menjawab dari alamat yang berbeda dengan alamat yang Anda undang tetap tercatat belum menjawab.
+
+Di iPhone dan iPad, undangan dari akun email Anda dikirim selama Meron terbuka.
+
+</PostSection>
+
 <PostSection>
 
 ## Memilih tujuan undangan
@@ -52,6 +109,21 @@ Saat Anda menerima undangan, Meron menambahkan acara ke kalender yang dipilih di
 Untuk melihat undangan di kalender sebelum Anda menjawab, aktifkan **Tambahkan undangan ke kalender secara otomatis**. Penyelenggara tidak diberi tahu sampai Anda membalas.
 
 Untuk peringatan, lihat [Pengingat kalender dan tugas](/docs/reminders).
+
+</PostSection>
+
+<PostSection id="local-calendar">
+
+## Menonaktifkan kalender di perangkat ini
+
+Jika Anda hanya menggunakan kalender yang disinkronkan, Anda dapat menyembunyikan kalender yang berada di perangkat Anda. Buka **Pengaturan → Kalender & tugas** dan nonaktifkan **Gunakan kalender di perangkat ini**. Opsi ini muncul setelah Anda menghubungkan kalender yang dapat Anda edit.
+
+- Acaranya tetap disimpan, tetapi Anda tidak akan melihatnya atau mendapatkan peringatannya sampai Anda mengaktifkannya lagi.
+- Acara baru dan undangan yang Anda terima masuk ke kalender yang disinkronkan.
+
+Beberapa undangan tetap berada di perangkat Anda dan masih muncul di kalender: undangan yang belum Anda jawab, undangan terenkripsi, dan undangan untuk satu tanggal dari acara berulang.
+
+Pengaturan ini hanya berlaku di perangkat tempat Anda mengubahnya.
 
 </PostSection>
 
@@ -67,13 +139,28 @@ Untuk akun Gmail, Meron membuka halaman masuk Google agar Anda dapat menghubungk
 
 </PostSection>
 
+<PostSection id="gnome">
+
+## Menggunakan akun dari Pengaturan GNOME
+
+Di Linux, Meron dapat menghubungkan akun Nextcloud atau WebDAV yang sudah Anda tambahkan di **Pengaturan → Akun Daring** di GNOME. Kalender dan kontak dihubungkan secara terpisah:
+
+- **Kalender:** buka **Pengaturan → Kalender & tugas**.
+- **Kontak:** buka **Kelola buku alamat…**.
+
+Di bawah **GNOME Online Accounts**, pilih **Siapkan** di samping akun. Kosongkan kata sandi untuk memakai yang ada di GNOME, lalu pilih **Hubungkan**.
+
+Meron menyimpan salinan kata sandinya sendiri, jadi jika nanti Anda mengubahnya di GNOME, Anda juga harus mengubahnya di Meron. Flatpak dan Snap tidak dapat melihat akun di GNOME.
+
+</PostSection>
+
 <PostSection id="files">
 
 ## Memindahkan acara dan kontak dengan file
 
 Anda juga dapat memindahkan data tanpa menghubungkan akun:
 
-- **Kalender:** di kalender, pilih **Impor .ics…** atau **Ekspor kalender…**.
+- **Kalender:** di kalender, pilih **Impor .ics…** atau **Ekspor kalender…**. Anda dapat mengimpor ke kalender di perangkat Anda atau ke kalender yang disinkronkan. Acara yang diimpor ke kalender yang disinkronkan tidak menyertakan tamunya, sehingga tidak ada yang dikirimi undangan.
 - **Kontak:** di **Kelola buku alamat…**, pilih **Impor vCard…** atau **Ekspor vCard…** di bawah **Buku alamat lokal**. Kontak tanpa alamat email akan dilewati.
 
 </PostSection>

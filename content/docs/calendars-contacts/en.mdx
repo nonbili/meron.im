@@ -43,6 +43,63 @@ Some shared calendars are read-only. You can see their events in Meron, but not 
 
 </PostSection>
 
+<PostSection id="subscribe">
+
+## Subscribe to a public calendar
+
+Holidays, school terms, sports fixtures, and other published calendars often have an address you can subscribe to, with no account needed. Google Calendar and others also give your own calendars a private address like this.
+
+1. Open **Settings → Calendars & tasks** and choose **Subscribe to calendar**.
+2. Paste the calendar’s address. It starts with `https://` or `webcal://` and often ends in `.ics`.
+3. Give it a name if you like, and choose **Subscribe**.
+
+A subscribed calendar is read-only. Meron checks it for changes every hour. To change that, or its name or color, open the calendar under **Accounts**. Choose **Unsubscribe** to remove it.
+
+Anyone who has a private address can read the calendar, so don’t share it.
+
+</PostSection>
+
+<PostSection id="event-details">
+
+## Read an event
+
+Click or tap an event in the calendar to see its details: when and where it is, how it repeats, its alerts, its notes, and who is invited. Meeting links in the location and notes open in your browser.
+
+To change the event, choose **Edit**. Events in a read-only calendar don’t have this button. For an invitation, you can change only its notes, its alerts, and the calendar it’s in.
+
+</PostSection>
+
+<PostSection id="default-calendar">
+
+## Choose where new events go
+
+Open **Settings → Calendars & tasks** and pick a **Default calendar**. New events start in it, and you can still choose another calendar for each event. With **Last used calendar**, a new event starts in the calendar you last added one to.
+
+If your default calendar is removed or becomes read-only, Meron asks you to choose a calendar before you can save a new event. The option appears once you’ve connected a calendar you can edit, and applies only to the device you change it on.
+
+</PostSection>
+
+<PostSection id="invite-people">
+
+## Invite people to an event
+
+When you add or edit an event, type names or addresses under **Participants**. Meron suggests people from your contacts. Anyone who doesn’t have to come goes under **Optional participants**.
+
+Saving the event sends the invitations. If you later change the event, its participants get an update, and if you delete it or remove someone, they get a cancellation. Changing only the alerts tells nobody.
+
+The line below the participants shows who sends the mail:
+
+- **Your calendar’s server**, for Google and for CalDAV servers that send invitations themselves.
+- **Your mail account**, for other calendars and the calendar on your device. If you have several accounts, choose one under **Send invitations from** when you first invite someone. You need at least one mail account connected.
+
+Participants are invited to every date of a repeating event. If you change or delete a single date, they’re told about that date only, and a new time asks them about it again.
+
+To see who’s coming, open the event: each participant’s answer is next to their name. When Meron sends the invitations, it reads the answers from the replies in your mail, so they appear once the reply is downloaded. If you change the time of the event or how it repeats, everyone is asked again. Someone who answers from a different address than the one you invited stays unanswered.
+
+On iPhone and iPad, invitations sent from your mail account go out while Meron is open.
+
+</PostSection>
+
 <PostSection>
 
 ## Choose where invitations go
@@ -52,6 +109,21 @@ When you accept an invitation, Meron adds the event to the calendar under **Add 
 To see invitations in your calendar before you answer, turn on **Add invitations to the calendar automatically**. The organizer isn’t told until you reply.
 
 For alerts, see [Calendar and task reminders](/docs/reminders).
+
+</PostSection>
+
+<PostSection id="local-calendar">
+
+## Turn off the calendar on this device
+
+If you use only synced calendars, you can hide the one that lives on your device. Open **Settings → Calendars & tasks** and turn off **Use the calendar on this device**. The option appears once you’ve connected a calendar you can edit.
+
+- Its events are kept, but you won’t see them or get their alerts until you turn it back on.
+- New events and the invitations you accept go in a synced calendar.
+
+Some invitations stay on your device and still appear in the calendar: those you haven’t answered yet, encrypted ones, and single dates of a repeating event.
+
+This setting applies only to the device you change it on.
 
 </PostSection>
 
@@ -67,13 +139,28 @@ For a Gmail account, Meron opens Google’s sign-in page so you can connect Goog
 
 </PostSection>
 
+<PostSection id="gnome">
+
+## Use an account from GNOME Settings
+
+On Linux, Meron can connect a Nextcloud or WebDAV account you already added under **Settings → Online Accounts** in GNOME. Calendars and contacts are connected separately:
+
+- **Calendars:** open **Settings → Calendars & tasks**.
+- **Contacts:** open **Manage address books…**.
+
+Under **GNOME Online Accounts**, choose **Set up** next to the account. Leave the password empty to use the one in GNOME, then choose **Connect**.
+
+Meron saves its own copy of the password, so a later change in GNOME has to be made in Meron too. The Flatpak and snap can’t see the accounts in GNOME.
+
+</PostSection>
+
 <PostSection id="files">
 
 ## Move events and contacts with files
 
 You can also move data without connecting an account:
 
-- **Calendars:** in the calendar, choose **Import .ics…** or **Export calendar…**.
+- **Calendars:** in the calendar, choose **Import .ics…** or **Export calendar…**. You can import into the calendar on your device or a synced one. Events imported into a synced calendar leave out their guests, so nobody is sent an invitation.
 - **Contacts:** in **Manage address books…**, choose **Import vCard…** or **Export vCard…** under **Local address book**. Contacts without an email address are skipped.
 
 </PostSection>

@@ -43,6 +43,63 @@ iCloud 與 Fastmail 在這裡需要使用[應用程式專用密碼](/docs/add-ac
 
 </PostSection>
 
+<PostSection id="subscribe">
+
+## 訂閱公開行事曆
+
+節日、學校學期、運動賽程等公開發布的行事曆，通常會提供可訂閱的網址，不需要帳戶。Google 日曆等服務也會為你自己的行事曆提供類似的私人網址。
+
+1. 開啟<Strong>設定 → 行事曆與任務</Strong>，選擇<Strong>訂閱行事曆</Strong>。
+2. 貼上行事曆的網址。它以 `https://` 或 `webcal://` 開頭，結尾通常是 `.ics`。
+3. 如有需要，可以為它命名，然後選擇<Strong>訂閱</Strong>。
+
+訂閱的行事曆是唯讀的。Meron 每小時會檢查一次變更。若要調整檢查頻率，或變更行事曆的名稱或顏色，請在<Strong>帳號</Strong>底下開啟該行事曆。選擇<Strong>取消訂閱</Strong>即可將它移除。
+
+任何擁有私人網址的人都能查看該行事曆，因此請不要分享它。
+
+</PostSection>
+
+<PostSection id="event-details">
+
+## 查看活動
+
+在行事曆中點一下活動即可查看詳細資料：時間與地點、重複方式、提醒、備註，以及受邀者。地點與備註中的會議連結會在瀏覽器中開啟。
+
+若要變更活動，請選擇<Strong>編輯</Strong>。唯讀行事曆中的活動沒有這個按鈕。若是邀請，你只能變更它的備註、提醒和所在的行事曆。
+
+</PostSection>
+
+<PostSection id="default-calendar">
+
+## 選擇新活動要加入的行事曆
+
+開啟<Strong>設定 → 行事曆與任務</Strong>，選擇一個<Strong>預設行事曆</Strong>。新活動會預設使用該行事曆，你仍可以為每個活動選擇其他行事曆。如果選擇<Strong>上次使用的行事曆</Strong>，新活動會預設使用你上次加入活動的行事曆。
+
+如果預設行事曆遭到移除或變成唯讀，Meron 會要求你先選擇行事曆，才能儲存新活動。連接可編輯的行事曆後，這個選項才會出現，而且只會套用到你變更它的裝置。
+
+</PostSection>
+
+<PostSection id="invite-people">
+
+## 邀請他人參加活動
+
+新增或編輯活動時，在<Strong>參與者</Strong>底下輸入姓名或地址。Meron 會從你的聯絡人中提供建議。不一定要出席的人，請填在<Strong>選擇性參與者</Strong>底下。
+
+儲存活動時會寄出邀請。如果之後變更活動，參與者會收到更新；如果刪除活動或移除某人，相關的人會收到取消通知。如果只變更提醒，則不會通知任何人。
+
+參與者下方的一行會顯示由誰寄出郵件：
+
+- <Strong>行事曆的伺服器：</Strong>適用於 Google，以及會自行寄出邀請的 CalDAV 伺服器。
+- <Strong>你的郵件帳戶：</Strong>適用於其他行事曆和裝置上的行事曆。如果你有多個帳戶，請在第一次邀請他人時，在<Strong>邀請寄件帳號</Strong>底下選擇一個。你至少需要連接一個郵件帳戶。
+
+若是重複活動，參與者會受邀參加每一次活動。如果你只變更或刪除其中一次，他們只會收到關於那一次的通知；如果改了時間，則會針對那一次重新詢問他們是否參加。
+
+若要查看誰會參加，請開啟活動：每位參與者的答覆會顯示在姓名旁。如果邀請是由 Meron 寄出，它會從你郵件中的回覆讀取答覆，因此要等回覆下載後才會顯示。如果你變更活動的時間或重複方式，所有人都會重新收到詢問。如果有人使用與受邀地址不同的地址答覆，則仍會顯示為未答覆。
+
+在 iPhone 與 iPad 上，透過郵件帳戶寄送的邀請會在 Meron 開啟時寄出。
+
+</PostSection>
+
 <PostSection>
 
 ## 選擇邀請要加入的行事曆
@@ -52,6 +109,21 @@ iCloud 與 Fastmail 在這裡需要使用[應用程式專用密碼](/docs/add-ac
 如果想在答覆前就在行事曆中看到邀請，請開啟<Strong>自動將邀請加入行事曆</Strong>。在你回覆之前，主辦人不會收到通知。
 
 關於提醒，請參閱[行事曆與任務提醒](/docs/reminders)。
+
+</PostSection>
+
+<PostSection id="local-calendar">
+
+## 關閉這部裝置上的行事曆
+
+如果只使用同步的行事曆，可以隱藏保存在裝置上的行事曆。開啟<Strong>設定 → 行事曆與任務</Strong>，關閉<Strong>使用此裝置上的行事曆</Strong>。連接可編輯的行事曆後，這個選項才會出現。
+
+- 其中的活動會保留，但在重新開啟之前，你不會看到它們，也不會收到提醒。
+- 新活動和你接受的邀請會加入同步的行事曆。
+
+有些邀請會留在你的裝置上，而且仍會顯示在行事曆中：尚未答覆的邀請、加密的邀請，以及重複活動中單獨某一次的邀請。
+
+這項設定只會套用到你變更它的裝置。
 
 </PostSection>
 
@@ -67,13 +139,28 @@ iCloud 與 Fastmail 在這裡需要使用[應用程式專用密碼](/docs/add-ac
 
 </PostSection>
 
+<PostSection id="gnome">
+
+## 使用 GNOME 設定中的帳戶
+
+在 Linux 上，Meron 可以連接你已在 GNOME 的<Strong>設定 → 線上帳號</Strong>中新增的 Nextcloud 或 WebDAV 帳戶。行事曆與聯絡人需要分別連接：
+
+- <Strong>行事曆：</Strong>開啟<Strong>設定 → 行事曆與任務</Strong>。
+- <Strong>聯絡人：</Strong>開啟<Strong>管理通訊錄…</Strong>。
+
+在 <Strong>GNOME Online Accounts</Strong> 底下，選擇該帳戶旁的<Strong>設定</Strong>。將密碼留空即可使用 GNOME 中的密碼，然後選擇<Strong>連線</Strong>。
+
+Meron 會另外儲存一份密碼，因此日後在 GNOME 中變更密碼時，也必須在 Meron 中變更。Flatpak 與 snap 版本無法看到 GNOME 中的帳戶。
+
+</PostSection>
+
 <PostSection id="files">
 
 ## 用檔案移轉活動與聯絡人
 
 你也可以不連接帳戶，直接移轉資料：
 
-- <Strong>行事曆：</Strong>在行事曆中，選擇<Strong>匯入 .ics…</Strong> 或<Strong>匯出行事曆…</Strong>。
+- <Strong>行事曆：</Strong>在行事曆中，選擇<Strong>匯入 .ics…</Strong> 或<Strong>匯出行事曆…</Strong>。你可以匯入到裝置上的行事曆或同步的行事曆。匯入同步行事曆的活動不會包含受邀者，因此不會向任何人寄出邀請。
 - <Strong>聯絡人：</Strong>在<Strong>管理通訊錄…</Strong> 中，選擇<Strong>本機通訊錄</Strong>底下的<Strong>匯入 vCard…</Strong> 或<Strong>匯出 vCard…</Strong>。沒有電子郵件地址的聯絡人會略過。
 
 </PostSection>

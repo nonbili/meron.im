@@ -1,0 +1,99 @@
+---
+slug: "meron-0-7-2"
+version: "0.7.2"
+title: "Meron 0.7.2 lets you invite people to calendar events"
+publishedAt: "2027-01-01"
+readingTime: "2 min read"
+summary: "Invite people to a recurring event and see who’s coming. If one meeting moves, guests can answer for that date alone. You can also subscribe to calendars by link and set default addresses for each mail account."
+highlights:
+  - "Invite required and optional participants and see their replies on the event"
+  - "Repeat events on several weekdays and preview the dates before saving"
+  - "Subscribe to a calendar with an iCalendar or webcal link"
+  - "Choose a sending address, Reply-To, Cc, Bcc, and message format for each account"
+image: "/screenshots/blog/meron-072-invite.webp"
+releaseBadge: "Release · v0.7.2"
+---
+
+<PostSection>
+
+## Who’s coming on Wednesday?
+
+Mira said yes to the whole series of design reviews. Now the January 13 meeting has to move from 10 a.m. to 2 p.m. Can she still come?
+
+In Meron 0.7.2, you can send an updated invitation for just that Wednesday. Mira’s “yes” still stands for all the other dates.
+
+To set up the series, create a **Design review** event on desktop, Android, or iOS. Type Mira’s name under **Participants** and pick her from your contacts. Leo likes to sit in when he’s free, so add him under **Optional participants**.
+
+<BlogImage
+  src="/screenshots/blog/meron-072-invite.webp"
+  darkSrc="/screenshots/blog/meron-072-invite-dark.webp"
+  alt="Design review on January 11 at 10 a.m. with Mira Chen required, Leo Park optional, and demo2@mail.localhost as the sender"
+  width={2560}
+  height={1600}
+/>
+
+For an event on your device’s local calendar, choose a mail account under **Send invitations from**. If you use Google Calendar or a CalDAV server that sends invitations, the server takes care of delivery.
+
+</PostSection>
+
+<PostSection>
+
+## Two mornings every other week
+
+The team meets on Monday and Wednesday, then takes a week off. Choose **Custom…** in the repeat menu, set the interval to **2 weeks**, and select both days. Check the preview for January 11 and 13, then January 25 and 27.
+
+<BlogImage
+  src="/screenshots/blog/meron-072-repeat.webp"
+  darkSrc="/screenshots/blog/meron-072-repeat-dark.webp"
+  alt="Custom repeat settings with Monday and Wednesday selected every two weeks and a preview of upcoming dates"
+  width={2560}
+  height={1600}
+/>
+
+Save the event to [send the invitations](/docs/calendars-contacts#invite-people). Open it again to see each person’s answer beside their name.
+
+To move the January 13 review, open it, choose **Edit**, and change the time to 2 p.m. When Meron asks which events to change, choose **This event**. Mira and Leo get an update for that afternoon. Changing only your own reminder sends no email.
+
+<PlatformNote>On iPhone and iPad, keep Meron open while it sends invitations from your mail account.</PlatformNote>
+
+</PostSection>
+
+<PostSection>
+
+## Follow a calendar by link
+
+If your school publishes a calendar, you can see term dates alongside your meetings. Open **Settings → Calendars & tasks → Subscribe to calendar** and paste the school’s `https://` or `webcal://` link.
+
+[Subscribed calendars](/docs/calendars-contacts#subscribe) are read-only. Meron checks for changes every hour by default, so if the school reschedules a concert, the new date shows up automatically.
+
+</PostSection>
+
+<PostSection>
+
+## Send from your usual address
+
+Say you send project updates from a Studio alias and want replies to go to a shared inbox. In **Settings**, open the Studio account and find [Default addresses](/docs/writing-mail#default-addresses). Pick the alias under **From** and enter the shared inbox under **Reply-To**.
+
+New messages and forwards start from the alias. When you reply, Meron still uses the address the message was sent to. You can also set a default message format and add **Cc** or **Bcc** recipients to every message you send from that account, including replies.
+
+</PostSection>
+
+<PostSection>
+
+## Also in 0.7.2
+
+- **Reply to the sender.** Use **Reply all** to include people copied on the original message. On desktop, choose your default under **Settings → Composer → Default reply**.
+- **Search Settings on desktop.** Try searching for **First day of the week** to choose which day starts your calendar.
+- **Name a [mail rule](/docs/mail-rules).** Choose **Any participant** to match an address in From, To, Cc, or Bcc with one condition.
+- **Connect [GNOME Online Accounts](/docs/add-account#gnome).** The Linux AppImage and tarball builds can use mail, calendar, and contacts accounts you’ve already set up in GNOME.
+- **Play animated stickers** in Telegram, Signal, and Matrix chats on desktop and mobile.
+
+</PostSection>
+
+<ReleaseCTA
+  heading="Get Meron 0.7.2"
+  text="Meron is free and open source."
+  download="Download Meron"
+  changelog="View changelog"
+  github="GitHub releases"
+/>

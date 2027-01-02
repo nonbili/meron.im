@@ -67,3 +67,7 @@ Shared MDX components are defined in `components/MdxComponents.tsx`:
 Only repository-authored MDX is loaded. It is compiled on the server during the
 static build. Run `bun run build` to validate all content and export the static
 site.
+
+Search covers the docs pages in the reader's language. `scripts/search-index.ts` builds
+its [Pagefind](https://pagefind.app) index at the end of `bun run build`, so search
+doesn't work in `bun run dev`. To try it, run `bun run build && bun run preview`.

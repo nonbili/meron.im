@@ -83,7 +83,7 @@ export function DocsInlineToc({ label, headings }: { label: string; headings: re
   if (headings.length === 0) return null;
 
   return (
-    <details className="group mb-10 rounded-xl border border-border bg-card xl:hidden">
+    <details data-pagefind-ignore className="group mb-10 rounded-xl border border-border bg-card xl:hidden">
       <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-medium text-foreground [&::-webkit-details-marker]:hidden">
         {label}
         <ChevronDown

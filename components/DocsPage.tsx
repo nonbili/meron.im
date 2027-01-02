@@ -18,9 +18,9 @@ export async function DocsPage({ slug, locale = defaultLocale }: { slug: string;
 
   return (
     <div className="flex items-start gap-12">
-      <article className="mx-auto min-w-0 max-w-3xl flex-1 py-8 lg:py-10">
+      <article data-pagefind-body className="mx-auto min-w-0 max-w-3xl flex-1 py-8 lg:py-10">
         <header className="mb-10 border-b border-border/60 pb-8">
-          <p className="text-sm font-semibold text-accent">{doc.section}</p>
+          <p data-pagefind-ignore className="text-sm font-semibold text-accent">{doc.section}</p>
           <h1 className="mt-2 text-balance text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
             {doc.title}
           </h1>
@@ -33,7 +33,7 @@ export async function DocsPage({ slug, locale = defaultLocale }: { slug: string;
           <Content components={sharedMdxComponents} />
         </div>
 
-        <footer className="mt-16 border-t border-border/60 pt-6">
+        <footer data-pagefind-ignore className="mt-16 border-t border-border/60 pt-6">
           <a
             href={`${SITE_REPO_URL}/edit/main/${file}`}
             target="_blank"

@@ -26,6 +26,12 @@ export function DocsLayout({ locale = defaultLocale, children }: { locale?: Loca
             label={t("docs.eyebrow")}
             index={{ href: localizePath("/docs", locale), title: t("docs.allDocs") }}
             sections={sections}
+            search={{
+              label: t("docs.search"),
+              noResults: t("docs.searchNoResults"),
+              unavailable: t("docs.searchUnavailable"),
+              close: t("docs.searchClose"),
+            }}
           />
           <div className="min-w-0 flex-1 lg:ps-10 xl:ps-12">{children}</div>
         </div>

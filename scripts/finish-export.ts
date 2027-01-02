@@ -8,6 +8,7 @@ import { languageTag } from "@/lib/metadata";
 import { generateRssFeed } from "@/lib/rss";
 import { SITE_URL } from "@/lib/site";
 import { generateOgImages } from "./og-images";
+import { generateSearchIndex } from "./search-index";
 
 const outDir = path.resolve(process.argv[2] ?? "dist/client");
 
@@ -58,8 +59,9 @@ ${sitemapEntries.map(({ path, lastmod }) =>
 </urlset>
 `);
 
-// Link preview images exist only in the export, not in development.
-console.log(`Generated ${await generateOgImages(outDir)} link preview images`);
+// Link preview images and the docs search index exist only in the export, not in development.
+const [imageCount, indexedCount] = await Promise.all([generateOgImages(outDir), generateSearchIndex(outDir)]);
+console.log(`Generated ${imageCount} link preview images and indexed ${indexedCount} docs pages`);
 
 // Keep vinext's build manifests out of the deployed assets.
 write(".assetsignore", [".vite", "vinext-client-entry-manifest.json"].join("\n") + "\n");
